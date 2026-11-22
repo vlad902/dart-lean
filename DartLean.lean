@@ -4864,7 +4864,6 @@ public import DartLean.Slop.Rings.R_193.IntValuedPolyPadic
 public import DartLean.Slop.Rings.R_193.P_125
 public import DartLean.Slop.Rings.R_193.P_138
 public import DartLean.Slop.Rings.R_193.P_88
-public import DartLean.Slop.Rings.R_193.P_generated
 public import DartLean.Slop.Rings.R_193.Properties
 public import DartLean.Slop.Rings.R_193.Prufer
 public import DartLean.Slop.Rings.R_193.Subsets
@@ -5249,7 +5248,6 @@ public import DartLean.Slop.Rings.R_33.Dimension
 public import DartLean.Slop.Rings.R_33.FractionField
 public import DartLean.Slop.Rings.R_33.P_166
 public import DartLean.Slop.Rings.R_33.P_6
-public import DartLean.Slop.Rings.R_33.P_generated
 public import DartLean.Slop.Rings.R_33.Properties
 public import DartLean.Slop.Rings.R_33.Subsets
 public import DartLean.Slop.Rings.R_34.Def
@@ -5274,7 +5272,6 @@ public import DartLean.Slop.Rings.R_36.P_125
 public import DartLean.Slop.Rings.R_36.P_138
 public import DartLean.Slop.Rings.R_36.P_141
 public import DartLean.Slop.Rings.R_36.P_142
-public import DartLean.Slop.Rings.R_36.P_generated
 public import DartLean.Slop.Rings.R_36.Properties
 public import DartLean.Slop.Rings.R_36.Subsets
 public import DartLean.Slop.Rings.R_37.Def
@@ -5302,7 +5299,6 @@ public import DartLean.Slop.Rings.R_39.Dimension
 public import DartLean.Slop.Rings.R_39.OffAnnihilator
 public import DartLean.Slop.Rings.R_39.OpIsoR78
 public import DartLean.Slop.Rings.R_39.P_71
-public import DartLean.Slop.Rings.R_39.P_generated
 public import DartLean.Slop.Rings.R_39.Properties
 public import DartLean.Slop.Rings.R_39.Rickart
 public import DartLean.Slop.Rings.R_39.Subsets
@@ -5742,7 +5738,6 @@ public import DartLean.Slop.Rings.R_86.Model
 public import DartLean.Slop.Rings.R_86.P_144
 public import DartLean.Slop.Rings.R_86.P_163
 public import DartLean.Slop.Rings.R_86.P_87
-public import DartLean.Slop.Rings.R_86.P_generated
 public import DartLean.Slop.Rings.R_86.Properties
 public import DartLean.Slop.Rings.R_86.QuatNormDegree
 public import DartLean.Slop.Rings.R_86.Spec
