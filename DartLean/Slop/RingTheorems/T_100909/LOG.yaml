@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,101)
+hyps: ring_deduced("has",2,81) AND ring_deduced("has",3,91)
+readable: ring is Kasch on the left AND ring is dual on the right ===> ring is essential socle on the
+  left
+symmetric: false
+variety: 0

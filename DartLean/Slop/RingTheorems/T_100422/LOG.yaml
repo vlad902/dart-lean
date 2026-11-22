@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,107)
+hyps: ring_deduced("has",0,121)
+readable: ring is Gorenstein ===> ring is simple-injective on the left and right
+symmetric: true
+variety: 0

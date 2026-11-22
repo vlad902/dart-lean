@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,23)
+hyps: ring_deduced("has",0,17) AND ring_deduced("has",2,96)
+readable: ring is fully prime AND ring is quasi-duo on the left ===> ring is local
+symmetric: false
+variety: 0

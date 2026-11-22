@@ -1,0 +1,5 @@
+location: Theorem 2.4 (a Noetherian FPF ring is a finite product of bounded Dedekind prime rings
+  and a quasi-Frobenius ring); the formalization uses the block decomposition and the
+  directly-irreducible case of T_100551 (semiprime or QF), then simple-injectivity of QF rings and
+  of rings with zero socle
+publication: PUB

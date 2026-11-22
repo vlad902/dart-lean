@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,75) AND ring_deduced("has",2,75)
+hyps: ring_deduced("has",0,14) AND ring_deduced("has",2,79)
+readable: ring is von Neumann regular AND ring is finitely pseudo-Frobenius on the left ===> ring is V ring on the right AND ring is V ring on the left
+symmetric: false
+variety: 0

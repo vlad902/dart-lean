@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,22)
+hyps: ring_dim_deduced("0",0,1)
+readable: has Krull dimension (classical) 0 ===> ring is nil radical
+symmetric: true
+variety: 0

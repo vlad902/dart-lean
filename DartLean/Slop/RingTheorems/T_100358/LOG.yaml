@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,20)
+hyps: ring_deduced("has",0,143) AND ring_deduced("has",0,149)
+readable: ring is complete local AND ring is countable ===> ring is semiprimary
+symmetric: true
+variety: 0

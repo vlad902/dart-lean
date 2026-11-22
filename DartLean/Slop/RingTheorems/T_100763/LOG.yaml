@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,98) AND ring_deduced("has",2,103)
+hyps: ring_deduced("has",0,178) AND ring_deduced("has",2,84)
+readable: ring is subdirectly irreducible AND ring is duo on the left ===> ring is simple socle on the
+  left AND ring is finitely cogenerated on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,88)
+hyps: ring_deduced("has",2,70) AND ring_deduced("has",0,8)
+readable: ring is hereditary on the left AND ring is domain ===> ring is ACC principal on the left
+symmetric: false
+variety: 0

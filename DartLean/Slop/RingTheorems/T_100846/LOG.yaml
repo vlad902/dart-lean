@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,177)
+hyps: ring_deduced("has",2,91) AND ring_deduced("has",3,91) AND ring_deduced("has",2,176)
+readable: ring is dual on the left AND ring is dual on the right AND ring is semi-Noetherian
+  on the left ===> ring is semi-Artinian on the right
+symmetric: false
+variety: 0

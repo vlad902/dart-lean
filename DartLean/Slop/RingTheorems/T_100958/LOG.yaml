@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,5)
+hyps: ring_deduced("has",2,70) AND ring_deduced("has",3,92) AND ring_deduced("has",3,97)
+readable: ring is hereditary on the left AND ring is continuous on the right AND ring is T-nilpotent
+  radical on the right ===> ring is semisimple
+symmetric: false
+variety: 0

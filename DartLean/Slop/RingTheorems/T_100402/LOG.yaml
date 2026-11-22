@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,144)
+hyps: ring_deduced("has",3,147)
+readable: ring is PCI ring on the right ===> ring is compressible
+symmetric: false
+variety: 0

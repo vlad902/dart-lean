@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,94)
+hyps: ring_deduced("has",0,46)
+readable: ring is $\pi$-regular ===> ring is Ore ring on the left and right
+symmetric: true
+variety: 0

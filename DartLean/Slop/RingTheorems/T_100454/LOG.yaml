@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("2",2,4)
+hyps: ring_dim_deduced("$\\aleph_0$",0,3) AND ring_dim_deduced("1",0,5) AND ring_deduced("lacks",2,70)
+readable: has cardinality $\\aleph_0$ AND has weak global dimension 1 AND ring is not hereditary on the
+  left ===> has global dimension 2 on the left
+symmetric: false
+variety: 0

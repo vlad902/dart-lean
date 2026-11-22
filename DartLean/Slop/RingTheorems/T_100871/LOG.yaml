@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,77)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",2,95)
+readable: ring is serial on the left AND ring is principally injective on the left ===> ring
+  is serial on the right
+symmetric: false
+variety: 0

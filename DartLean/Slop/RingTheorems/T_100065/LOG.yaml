@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,156)
+hyps: ring_deduced("has",0,20) AND ring_deduced("has",0,40)
+readable: ring is semiprimary AND ring is Abelian ===> ring is McCoy on the left and right
+symmetric: true
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,64)
+hyps: ring_deduced("has",3,91) AND ring_deduced("has",3,89)
+readable: ring is dual on the right AND ring is ACC annihilator on the right ===> ring is Noetherian on
+  the right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81) AND ring_deduced("has",2,103)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,134) AND ring_deduced("has",2,92) AND ring_deduced("has",0,149)
+readable: ring is commutative AND ring is J-2 AND ring is continuous on the left AND ring is countable ===> ring is Kasch on the left AND ring is finitely cogenerated on the left
+symmetric: true
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("lacks",0,160)
+hyps: ring_deduced("has",0,22)
+readable: ring is nil radical ===> ring is not discrete valuation ring
+symmetric: true
+variety: 0

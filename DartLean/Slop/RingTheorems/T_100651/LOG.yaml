@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",0,30) AND ring_deduced("has",2,100)
+readable: ring is top simple Artinian AND ring is nonzero socle on the left ===> ring is Kasch on the
+  left
+symmetric: false
+variety: 0

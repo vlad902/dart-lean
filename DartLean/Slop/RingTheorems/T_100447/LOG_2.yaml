@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_subset_deduced(X,3)
+hyps: ring_deduced("has",0,128) AND ring_subset_deduced(X,1)
+readable: ring is rad-nil AND has Jacobson radical X ===> has Nilpotents X
+symmetric: true
+variety: 0

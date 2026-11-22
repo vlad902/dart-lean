@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,157)
+hyps: ring_deduced("has",2,109) AND ring_deduced("has",2,89)
+readable: ring is quasi-continuous on the left AND ring is ACC annihilator on the left ===> ring is
+  UGP ring on the right
+symmetric: false
+variety: 0

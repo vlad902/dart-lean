@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,170)
+hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,170)
+readable: ring is duo on the left AND ring is linearly compact on the right ===> ring is linearly compact on the left
+symmetric: false
+variety: 0

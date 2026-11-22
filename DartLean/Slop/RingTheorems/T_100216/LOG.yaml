@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,10) AND ring_deduced("has",3,72)
+hyps: ring_deduced("has",3,156) AND ring_deduced("has",3,72)
+readable: ring is McCoy on the right AND ring is Rickart on the right <==> ring is reduced AND
+  ring is Rickart on the right
+symmetric: false
+variety: 1

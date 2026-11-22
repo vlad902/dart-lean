@@ -1,0 +1,8 @@
+*.swp
+*.pyc
+.lake
+__pycache__
+.claude/settings.local.json
+CLAUDE.local.md
+closure.json
+site/data.json

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,39)
+hyps: ring_deduced("has",0,7) AND ring_deduced("has",0,149)
+readable: ring is Baer AND ring is countable ===> ring is orthogonally finite
+symmetric: true
+variety: 0

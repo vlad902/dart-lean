@@ -1,0 +1,4 @@
+location: Exercise 15.3, p 419 (right self-injective with ACC on left annihilators is QF; the
+  proof's only use of self-injectivity is l(r(L)) = L for f.g. left L, which right P-injective
+  and right IN already give, cf. Nicholson-Yousif Lemma 1.1 and Cor. 1.38)
+publication: PUB_000001

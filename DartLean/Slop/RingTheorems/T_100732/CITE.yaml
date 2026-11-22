@@ -1,0 +1,5 @@
+location: 'Tag 07PJ (Proposition 15.49.7), item (4) (Noetherian local rings of dimension 1 are J-2);
+  the row generalizes it to semilocal rings, since the proof (via Tag 07PC (3)) only uses that the
+  spectrum of a finite R-algebra is finite, which holds for every semilocal Noetherian ring of
+  dimension at most 1, e.g. a commutative semilocal principal ideal ring'
+publication: PUB_000108

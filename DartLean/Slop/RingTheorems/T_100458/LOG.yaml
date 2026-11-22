@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("$\infty$",0,5) AND ring_dim_deduced("$\infty$",2,4) AND ring_dim_deduced("$\infty$",3,4)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,23) AND ring_deduced("has",0,21) AND ring_deduced("lacks",0,54)
+readable: ring is commutative AND ring is local AND ring is nilpotent radical AND ring is not field ===>
+  has weak global dimension $\infty$ AND has global dimension $\infty$ on the left AND has global dimension
+  $\infty$ on the right
+symmetric: true
+variety: 0

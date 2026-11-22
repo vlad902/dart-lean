@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,91) AND ring_deduced("has",0,24)
+readable: ring is duo on the left AND ring is dual on the right AND ring is semilocal ===> ring is
+  Kasch on the left
+symmetric: false
+variety: 0

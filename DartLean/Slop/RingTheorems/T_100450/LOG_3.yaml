@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_subset_deduced(X,5)
+hyps: ring_deduced("has",3,95) AND ring_subset_deduced(X,1)
+readable: ring is principally injective on the right AND has Jacobson radical X ===>
+  has Right singular ideal X
+symmetric: true
+variety: 0

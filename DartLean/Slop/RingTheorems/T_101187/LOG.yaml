@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",2,100)
+hyps: ring_deduced("lacks",0,44) AND ring_deduced("has",2,89) AND ring_deduced("has",2,73)
+readable: ring is not IBN AND ring is ACC annihilator on the left AND ring is nonsingular on the
+  left ===> ring is not nonzero socle on the left
+symmetric: false
+variety: 0

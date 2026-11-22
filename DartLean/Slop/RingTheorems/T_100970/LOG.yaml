@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,85)
+hyps: ring_deduced("has",2,110) AND ring_deduced("has",3,177)
+readable: ring is CS on the left AND ring is semi-Artinian on the right ===> ring is finite uniform dimension
+  on the left
+symmetric: false
+variety: 0

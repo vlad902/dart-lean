@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE_2
+concs: ring_deduced("has",0,27)
+hyps: ring_deduced("has",0,47) AND ring_deduced("has",0,51)
+readable: ring is exchange AND ring is polynomial identity ===> ring is stable range 1
+symmetric: true
+variety: 0

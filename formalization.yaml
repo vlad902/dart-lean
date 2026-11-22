@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml v0.4 (mathlib-initiative format).
+#
+# This repo formalizes a database, not one theorem, so `alignment` lists one
+# statement per *kind* of database entry, plus the closure soundness theorem.
+# The full entry-by-entry table is produced by `lake exe export_results`.
+# Deliberately free of counts and pinned commits, so it does not need updating
+# as dart_data and this repository change.
+version: "v0.4"
+
+project:
+  name: "Lean formalization of the Database of Ring Theory (DaRT)"
+  description: >-
+    Lean 4 formalization of the Database of Ring Theory: definitions of
+    its ring properties, meta-properties, rings, and ring relations, along
+    with proofs of its logic rules (ring theorems), ring relations, and
+    ring/property, ring/subset, ring/dimension and meta-property/property
+    facts.
+
+    The project also proves many facts that DaRT does not record, and adds
+    some rings, theorems and relations not in DaRT (numbered 100000+n).
+    Every database entry is tagged with a `dart_*` attribute that checks its
+    statement shape and that it is sorry-free;
+    `lake exe export_results --closure` exports all tagged facts plus their
+    closure under the logic rules, and `scripts/compare_dart.py` diffs the
+    result against the pinned dart_data submodule.
+
+    The basic Lean skeleton was human-written, everything else was written
+    by AI models. Code under DartLean/ (outside Slop/) is human-written
+    or -reviewed; code under DartLean/Slop/ is not.
+  authors:
+    - "Vlad Tsyrklevich"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Vlad Tsyrklevich"
+
+classification:
+  arxiv: ["math.RA", "math.AC"]
+  msc2020: ["16-00", "13-00", "16P40", "16D50", "16E10", "16N20", "16U99", "68V20"]
+
+sources:
+  - title: "dart_data"
+    authors:
+      - "Database of Ring Theory Community"   # as in dart_data's CITATION.cff
+      - "Ryan C. Schwiebert"
+    type: dataset             # free-form in the schema; matches CITATION.cff
+    id: "https://github.com/rschwiebert/dart_data"
+    location: >-
+      The commit pinned by this repository's dart_data/ submodule.
+    license: "CC-BY-4.0"
+    relationship: formalizes
+    note: >-
+      The specification. Each PROP_n, RING_n, LOG_n, metaproperty and
+      relation entry maps to P_n, R_n, T_n, MP_n, RR_n. The literature that
+      DaRT cites for individual entries is recorded in dart_data's
+      citation files and in the docstrings of the Lean declarations; it is
+      not repeated here.
+  - title: "Theorems and rings new to this repository (T_1nnnnn, R_1nnnnn)"
+    type: original-proof
+    relationship: other
+    note: >-
+      Entries numbered 100000+n are not in DaRT. Each T_1nnnnn directory has
+      LOG/CITE/PUB yaml files with its source, or marks it as new; R_1nnnnn
+      rings give their source, if any, in their docstrings. Results
+      that are new here have been checked only by Lean and AI sessions.
+
+related_formalizations:
+  - id: "https://github.com/TauCetiProject/TauCeti"
+    relationship: builds-on
+  - id: "https://github.com/tadamcz/koethe"
+    relationship: adapts
+    note: >-
+      Its proof module is vendored, adapted to this repository's toolchain and
+      rechecked as ring R_100110, which shows that meta-properties MP_1 and
+      MP_2 fail for P_22 and P_49.
+  - id: "https://github.com/vlad902/left-pci-v-domain-not-right-pci-v-domain"
+    relationship: adapts
+    note: >-
+      Adapted into this repository as the ring R_100115, a left PCI domain
+      that is neither right PCI nor a right V-ring, which refutes the "if"
+      direction of Damiano (1979) Theorem 2 (docs/errata.md). Its general API
+      (Cohn's free field, free algebras, Ore extensions) was split out into
+      shared modules.
+
+status:
+  scope: >-
+    Aims to cover all of DaRT at the pinned dart_data commit: its ring
+    properties, meta-properties, logic rules, rings and ring relations are
+    formalized, and the database's facts are proved directly or follow by
+    the kernel-checked closure. Exceptions and remaining disagreements with
+    DaRT are listed in the README, by scripts/compare_dart.py, and in
+    docs/definition_deviations.md. Derived facts are trustworthy up to the
+    Lean compiler: the closure algorithm runs compiled, while its soundness
+    theorem and the index-to-name links are kernel-checked.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "DartLean.Closure.closure_sound"
+      file: "DartLean/Slop/Closure/Sound.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      note: >-
+        Generic soundness of the closure algorithm. `lake exe export_results
+        --closure` instantiates it as `DartClosure.sound` for the input built
+        from every `@[dart_*]`-tagged declaration, and checks that instance's
+        axioms before printing results.
+
+automation:
+  methods:
+    - method: agent
+      models:
+        - "Claude Opus (Anthropic), several versions"
+        - "Claude Fable (Anthropic)"
+        - "Claude Sonnet (Anthropic)"
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code with lean-lsp MCP, Mathlib/TauCeti search tools, a local
+        library of papers, many parallel subagents orchestrated by a top-level
+        session.
+      cost:
+        wall_time: "2026-08-03 onward (ongoing)"
+        spend_usd: "not tracked (subscription usage)"
+        hardware: "single Linux workstation; API inference"
+      prompting_notes: >-
+        Human-written CLAUDE.md conventions (left-handed properties, Slop/
+        layout, Nontrivial allowance, side-code mapping); per-task skills for
+        adding rings/properties/theorems.
+  notes: >-
+    The maintainer wrote the Lean skeleton. Then they directed the work, wrote the
+    conventions and additionally reviewed any files outside DartLean/Slop/.
+
+fidelity:
+  divergences: >-
+    DaRT assumes nontrivial rings; theorems are stated for all rings except
+    where a `Nontrivial R` hypothesis is needed. Parameterized DaRT rings
+    (families) carry an `R_n.Param` structure, and a witness is constructed.
+    Closure facts are about universe-0 instances. Free-text subset/dimension
+    values are compared mechanically only for common normal forms; the rest
+    have been checked by an LLM only. All other deviations from
+    DaRT's wording are listed in docs/definition_deviations.md; errors found
+    in the literature are in docs/errata.md.
+
+review:
+  status: >-
+    partial human review of definitions (everything outside DartLean/Slop/);
+    proofs machine-checked only
+  reviewers:
+    - "Vlad Tsyrklevich (files outside DartLean/Slop/)"
+  notes: >-
+    The human-written or -reviewed definitions live outside of DartLean/Slop/.
+    Two mechanical checks support statement fidelity: each `@[dart_*]` attribute rejects a declaration
+    whose statement does not have the shape of the DaRT entry it is tagged
+    with (or that uses sorry), and scripts/compare_dart.py compares every
+    exported and derived fact against dart_data and reports conflicts and
+    missing entries.
+    Findings sent upstream: https://github.com/rschwiebert/dart_data/issues?q=is%3Aissue+author%3Avlad902
+
+alignment:
+  namespace: "DartLean"
+  # One representative per entry kind; the complete table (tens of thousands
+  # of entries) is the output of `lake exe export_results`, i.e. every
+  # `@[dart_*]`-tagged declaration.
+  statements:
+    - source: "dart_data PROP_000008 (domain)"
+      lean: "DartLean.P_8"
+      module: "DartLean.RingProperties.P_8.Def"
+      status: definition
+      note: "Ring properties: `@[dart_property]` defs `P_n`."
+    - source: "dart_data metaproperty 3 for PROP_000001"
+      lean: "DartLean.MP_3_P_1"
+      module: "DartLean.RingProperties.P_1.Meta"
+      status: proved
+      note: "Meta-property facts: `@[dart_metaproperty]`; refutations `not_MP_n_P_m`."
+    - source: "dart_data LOG_000002"
+      lean: "DartLean.T_2"
+      module: "DartLean.RingTheorems.T_2"
+      status: proved
+      note: "Logic rules: `@[dart_ring_theorem]`."
+    - source: "dart_data RING_000001 has PROP_000001"
+      lean: "DartLean.P_1_R_1"
+      module: "DartLean.Rings.R_1.Properties"
+      status: proved
+      note: "Ring/property facts: `@[dart_ring_property]`; most are derived by the closure, not stated."
+    - source: "dart_data RING_000001 Krull dimension"
+      lean: "DartLean.R_1_krullDim_eq"
+      module: "DartLean.Rings.R_1.Dimension"
+      status: proved
+      note: "Subset and dimension facts: `@[dart_ring_fact]`."
+    - source: "Closure of all tagged facts under all tagged rules"
+      lean: "DartLean.Closure.closure_sound"
+      status: proved
+      note: >-
+        Kernel-checked soundness of the closure algorithm used by
+        `export_results --closure`; running it trusts the compiler.
+
+acknowledgements: >-
+  The Database of Ring Theory community and its maintainer Ryan C.
+  Schwiebert for DaRT; Lean 4, Mathlib, TauCeti; Nailin Guan for the
+  vendored commutative-algebra PRs; Tom Adamczewski for the Köthe
+  formalization.

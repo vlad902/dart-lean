@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,34)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",0,155)
+readable: ring is polynomial identity AND ring is Armendariz ===> ring is 2-primal
+symmetric: true
+variety: 0

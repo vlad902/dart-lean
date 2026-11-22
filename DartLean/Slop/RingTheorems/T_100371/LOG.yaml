@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,94)
+hyps: ring_deduced("has",2,92)
+readable: ring is continuous on the left ===> ring is Ore ring on the left and right
+symmetric: false
+variety: 0

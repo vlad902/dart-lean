@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,84) AND ring_deduced("has",1,64)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",1,104) AND ring_deduced("has",3,64)
+readable: ring is semiprime AND ring is distributive on the left and right AND ring is Noetherian
+  on the right ===> ring is duo on the left and right AND ring is Noetherian on the left and right
+symmetric: false
+variety: 0

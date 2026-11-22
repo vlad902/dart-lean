@@ -1,0 +1,10 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,25) AND ring_deduced("has",2,85) AND ring_deduced("has",2,103)
+  AND ring_deduced("has",2,101)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",2,91)
+readable: ring is reversible AND ring is dual on the left ===> ring is semiperfect AND ring is finite
+  uniform dimension on the left AND ring is finitely cogenerated on the left AND ring is essential socle
+  on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,106)
+hyps: ring_deduced("has",3,77) AND ring_deduced("has",0,40)
+readable: ring is serial on the right AND ring is Abelian ===> ring is Ikeda-Nakayama on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,97)
+hyps: ring_deduced("has",2,108) AND ring_deduced("has",2,81) AND ring_deduced("has",2,88)
+readable: ring is FI-injective on the left AND ring is Kasch on the left AND ring is ACC principal on
+  the left ===> ring is T-nilpotent radical on the left
+symmetric: false
+variety: 0

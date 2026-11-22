@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_subset_deduced(X,8)
+hyps: ring_deduced("has",0,1) AND ring_subset_deduced(X,7)
+readable: ring is commutative AND has Right socle X ===> has Left socle X
+symmetric: true
+variety: 0

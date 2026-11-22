@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,7) AND ring_deduced("has",2,86)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,88) AND ring_deduced("has",0,118)
+readable: ring is commutative AND ring is ACC principal on the left AND ring is normal ===> ring is Baer
+  AND ring is Goldie on the left
+symmetric: false
+variety: 0

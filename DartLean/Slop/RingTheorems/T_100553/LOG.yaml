@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,54)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",3,177) AND ring_deduced("has",0,120)
+readable: ring is commutative AND ring is semi-Artinian on the right AND ring is analytically
+  unramified ===> ring is field
+symmetric: false
+variety: 0

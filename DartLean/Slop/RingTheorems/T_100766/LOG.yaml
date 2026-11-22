@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,18)
+hyps: ring_deduced("has",0,43) AND ring_deduced("has",2,67)
+readable: ring is finite AND ring is Bezout on the left ===> ring is Frobenius
+symmetric: false
+variety: 0

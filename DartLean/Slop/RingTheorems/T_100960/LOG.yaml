@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,2)
+hyps: ring_deduced("has",0,3) AND ring_deduced("has",2,156) AND ring_deduced("has",2,83)
+readable: ring is simple AND ring is McCoy on the left AND ring is co-Hopfian on the left ===>
+  ring is division ring
+symmetric: false
+variety: 0

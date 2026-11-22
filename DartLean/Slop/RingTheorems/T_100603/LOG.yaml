@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,71) AND ring_deduced("has",0,7)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,10) AND ring_deduced("has",2,79)
+readable: ring is commutative AND ring is reduced AND ring is finitely pseudo-Frobenius on the
+  left ===> ring is semihereditary on the left and right AND ring is Baer
+symmetric: false
+variety: 0

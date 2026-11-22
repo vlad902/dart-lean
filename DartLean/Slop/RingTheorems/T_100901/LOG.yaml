@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,67) AND ring_deduced("has",2,104)
+hyps: ring_deduced("has",0,155) AND ring_deduced("has",3,95) AND ring_deduced("has",3,110)
+readable: ring is Armendariz AND ring is principally injective on the right AND ring is CS on the right ===> ring is Bezout on the left AND ring is distributive on the left
+symmetric: false
+variety: 0

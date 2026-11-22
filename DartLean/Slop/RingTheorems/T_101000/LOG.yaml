@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,65)
+hyps: ring_deduced("has",2,93) AND ring_deduced("has",3,170)
+readable: ring is free ideal ring on the left AND ring is linearly compact on the right ===> ring
+  is principal ideal domain on the left
+symmetric: false
+variety: 0

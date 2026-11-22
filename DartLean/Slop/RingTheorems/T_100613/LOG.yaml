@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,80)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,110) AND ring_deduced("has",0,171) AND ring_deduced("has",2,101)
+readable: ring is commutative AND ring is CS on the left AND ring is maximal ring AND ring is essential
+  socle on the left ===> ring is self-injective on the left
+symmetric: false
+variety: 0

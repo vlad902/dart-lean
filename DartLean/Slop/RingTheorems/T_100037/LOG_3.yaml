@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_subset_deduced(X,6)
+hyps: ring_deduced("has",0,1) AND ring_subset_deduced(X,5)
+readable: ring is commutative AND has Right singular ideal X ===> has Left singular
+  ideal X
+symmetric: true
+variety: 0

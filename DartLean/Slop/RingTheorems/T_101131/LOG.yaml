@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,107)
+hyps: ring_deduced("has",3,91) AND ring_deduced("has",3,95)
+readable: ring is dual on the right AND ring is principally injective on the right ===> ring
+  is simple-injective on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,42)
+hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,101)
+readable: ring is finitely pseudo-Frobenius on the right AND ring is essential socle on the right ===>
+  ring is stably finite
+symmetric: false
+variety: 0

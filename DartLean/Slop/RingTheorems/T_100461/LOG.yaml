@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_subset_deduced(X,7)
+hyps: ring_deduced("has",0,11) AND ring_subset_deduced(X,8)
+readable: ring is semiprime AND has Left socle X ===> has Right socle X
+symmetric: true
+variety: 0

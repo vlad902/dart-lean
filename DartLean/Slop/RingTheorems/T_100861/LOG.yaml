@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,81)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",0,25) AND ring_deduced("has",0,22) AND ring_deduced("has",2,101)
+readable: ring is Bezout on the left AND ring is semiperfect AND ring is nil radical AND ring is essential
+  socle on the left ===> ring is Kasch on the right
+symmetric: false
+variety: 0

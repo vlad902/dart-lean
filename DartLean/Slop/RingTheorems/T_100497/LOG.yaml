@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("lacks",0,161)
+hyps: ring_deduced("has",0,149)
+readable: ring is countable ===> ring is not complete discrete valuation ring
+symmetric: true
+variety: 0

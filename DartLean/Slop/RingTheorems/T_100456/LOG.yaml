@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("$\infty$",2,4) AND ring_dim_deduced("$\infty$",3,4) AND ring_dim_deduced("$\infty$",0,5)
+hyps: ring_deduced("has",0,159) AND ring_deduced("lacks",0,10)
+readable: ring is arithmetical AND ring is not reduced ===> has global dimension $\infty$ on the left
+  AND has global dimension $\infty$ on the right AND has weak global dimension $\infty$
+symmetric: true
+variety: 0

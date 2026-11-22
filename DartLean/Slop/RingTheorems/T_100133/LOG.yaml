@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,64)
+hyps: ring_deduced("has",4,64) AND ring_deduced("has",1,76)
+readable: ring is Noetherian on the left or right AND ring is uniserial ring on the left and right ===> ring is Noetherian on the left and right
+symmetric: false
+variety: 0

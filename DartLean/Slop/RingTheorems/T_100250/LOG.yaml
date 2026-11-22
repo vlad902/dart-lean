@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,71)
+hyps: ring_deduced("has",2,87) AND ring_dim_deduced("1",0,5)
+readable: ring is coherent on the left AND has weak global dimension 1 ===> ring is semihereditary
+  on the left
+symmetric: false
+variety: 0

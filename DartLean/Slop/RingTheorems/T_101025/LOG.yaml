@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,159)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,155) AND ring_deduced("has",2,79)
+readable: ring is commutative AND ring is Armendariz AND ring is finitely pseudo-Frobenius on
+  the left ===> ring is arithmetical
+symmetric: true
+variety: 0

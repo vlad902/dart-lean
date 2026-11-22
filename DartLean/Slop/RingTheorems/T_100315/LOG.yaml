@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,6)
+hyps: ring_deduced("has",2,101) AND ring_deduced("has",0,11)
+readable: ring is essential socle on the left AND ring is semiprime ===> ring is semiprimitive
+symmetric: false
+variety: 0

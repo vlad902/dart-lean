@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,159) AND ring_deduced("has",0,10)
+hyps: ring_dim_deduced("1",0,5) AND ring_deduced("has",0,1)
+readable: has weak global dimension 1 AND ring is commutative ===> ring is arithmetical AND ring is reduced
+symmetric: true
+variety: 0

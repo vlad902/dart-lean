@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,105)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",2,105)
+readable: ring is distributive on the right AND ring is uniform on the left ===> ring is uniform on the right
+symmetric: false
+variety: 0

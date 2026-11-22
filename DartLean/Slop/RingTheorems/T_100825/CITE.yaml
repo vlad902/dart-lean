@@ -1,0 +1,4 @@
+location: Corollary 13 (applied to the opposite ring; uses Theorem 12); left FPF makes the domain
+  left bounded (a map D/Da -> D sends 1 to an element killed by a, so D/Da is not a generator,
+  hence not faithful), and right Ore by Burgess (Comm. Algebra 12 (1984), Thm 1.3)
+publication: PUB

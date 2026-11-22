@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,64)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",2,88)
+readable: ring is serial on the left AND ring is ACC principal on the left ===> ring is Noetherian on the left
+symmetric: false
+variety: 0

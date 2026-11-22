@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,129)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,173) AND ring_deduced("has",1,64)
+readable: ring is commutative AND ring is valuation ring AND ring is Noetherian on the left and right ===> ring is local
+  complete intersection
+symmetric: true
+variety: 0

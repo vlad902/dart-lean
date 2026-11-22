@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,16)
+hyps: ring_deduced("has",0,14)
+readable: ring is von Neumann regular ===> ring is fully semiprime
+symmetric: true
+variety: 0

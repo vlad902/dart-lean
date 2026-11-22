@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,110)
+hyps: ring_deduced("has",0,162) AND ring_deduced("has",2,110)
+readable: ring is anti-automorphic AND ring is CS on the left ===> ring is CS on the right
+symmetric: false
+variety: 0

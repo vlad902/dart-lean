@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,8) AND ring_dim_deduced("1",1,6)
+hyps: ring_deduced("has",0,10) AND ring_deduced("has",0,38) AND ring_deduced("has",0,159) AND ring_deduced("has",1,85)
+readable: ring is reduced AND ring is directly irreducible AND ring is arithmetical AND ring is finite uniform dimension on the left and right ===> ring is domain AND has uniform dimension 1 on the left and right
+symmetric: true
+variety: 0

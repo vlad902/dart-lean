@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,66)
+hyps: ring_deduced("has",0,8) AND ring_deduced("has",2,66) AND ring_deduced("has",2,79)
+readable: ring is domain AND ring is principal ideal ring on the left AND ring is finitely
+  pseudo-Frobenius on the left ===> ring is principal ideal ring on the right
+symmetric: false
+variety: 0

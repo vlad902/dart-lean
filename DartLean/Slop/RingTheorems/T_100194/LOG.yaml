@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,148)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",2,177)
+readable: ring is Abelian AND ring is semi-Artinian on the left ===> ring is max ring on the right
+symmetric: false
+variety: 0

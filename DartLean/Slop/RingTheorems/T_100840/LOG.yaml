@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+- CITE_2
+concs: ring_deduced("has",0,136)
+hyps: ring_deduced("has",0,140) AND ring_deduced("has",2,79)
+readable: ring is Nagata AND ring is finitely pseudo-Frobenius on the left ===> ring is excellent
+symmetric: false
+variety: 0

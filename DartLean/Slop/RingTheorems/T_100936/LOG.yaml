@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,36) AND ring_deduced("has",2,105)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,105)
+readable: ring is principal ideal ring on the left AND ring is uniform on the right ===> ring is
+  symmetric AND ring is uniform on the left
+symmetric: false
+variety: 0

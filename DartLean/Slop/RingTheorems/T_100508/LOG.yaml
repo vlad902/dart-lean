@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+- CITE_2
+concs: ring_deduced("has",1,99)
+hyps: ring_deduced("has",4,147)
+readable: ring is PCI ring on the left or right ===> ring is finitely generated socle on the
+  left and right
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,80)
+hyps: ring_deduced("has",3,102) AND ring_deduced("has",0,24)
+readable: ring is cogenerator ring on the right AND ring is semilocal ===> ring is self-injective on the right
+symmetric: false
+variety: 0

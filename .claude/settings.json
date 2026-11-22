@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "payload=$(cat); path=$(printf '%s' \"$payload\" | jq -r '.tool_input.file_path // empty' 2>/dev/null); cmd=$(printf '%s' \"$payload\" | jq -r '.tool_input.command // empty' 2>/dev/null); f=\"DartLean.lean\"; case \"$path $cmd\" in *DartLean.lean*) if [ -f \"$f\" ]; then awk 'NF' \"$f\" | LC_ALL=C sort -u > \"$f.sorttmp\" && mv \"$f.sorttmp\" \"$f\"; fi ;; esac; true",
+            "statusMessage": "Sorting DartLean.lean imports"
+          }
+        ]
+      }
+    ]
+  }
+}

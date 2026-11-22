@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,14)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,72) AND ring_deduced("has",2,83)
+readable: ring is commutative AND ring is Rickart on the left AND ring is co-Hopfian on the left ===> ring is von Neumann regular
+symmetric: true
+variety: 0

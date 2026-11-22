@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,8) AND ring_deduced("has",1,87) AND ring_deduced("has",0,123)
+hyps: ring_dim_deduced("2",2,4) AND ring_deduced("has",0,1) AND ring_deduced("has",0,23)
+readable: has global dimension 2 on the left AND ring is commutative AND ring is local ===> ring is domain
+  AND ring is coherent on the left and right AND ring is GCD domain
+symmetric: false
+variety: 0

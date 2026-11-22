@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,67)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",0,40)
+readable: ring is serial on the left AND ring is Abelian ===> ring is Bezout on the left
+symmetric: false
+variety: 0

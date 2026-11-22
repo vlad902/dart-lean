@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,75) AND ring_deduced("has",1,64) AND ring_deduced("has",1,70)
+hyps: ring_deduced("has",3,75) AND ring_deduced("has",1,64) AND ring_deduced("has",1,70)
+readable: ring is V ring on the right AND ring is Noetherian on the left and right AND ring is hereditary
+  on the left and right <==> ring is V ring on the left AND ring is Noetherian on the left and right
+  AND ring is hereditary on the left and right
+symmetric: false
+variety: 1

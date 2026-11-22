@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,85)
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",0,9) AND ring_deduced("has",2,108)
+readable: ring is countable AND ring is prime AND ring is FI-injective on the left ===> ring is finite
+  uniform dimension on the left
+symmetric: false
+variety: 0

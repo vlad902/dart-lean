@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,26)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",0,7) AND ring_deduced("has",0,48)
+readable: ring is Abelian AND ring is Baer AND ring is $I_0$ ===> ring is lift/rad
+symmetric: true
+variety: 0

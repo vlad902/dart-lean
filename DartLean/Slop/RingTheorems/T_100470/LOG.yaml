@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,31) AND ring_deduced("has",0,22) AND ring_deduced("has",0,40)
+hyps: ring_deduced("has",0,45) AND ring_deduced("has",0,40)
+readable: ring is strongly $\pi$-regular AND ring is Abelian <==> ring is top regular AND ring is nil
+  radical AND ring is Abelian
+symmetric: true
+variety: 1

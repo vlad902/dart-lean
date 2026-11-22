@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,67) AND ring_deduced("has",3,67)
+hyps: ring_deduced("has",3,92) AND ring_deduced("lacks",0,44)
+readable: ring is continuous on the right AND ring is not IBN ===> ring is Bezout on the left
+  AND ring is Bezout on the right
+symmetric: false
+variety: 0

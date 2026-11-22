@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,81) AND ring_deduced("has",1,101) AND ring_deduced("has",2,103)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",0,25) AND ring_deduced("has",3,101)
+readable: ring is principally injective on the right AND ring is semiperfect AND ring is essential socle
+  on the right ===> ring is Kasch on the left and right AND ring is essential socle on the left and right
+  AND ring is finitely cogenerated on the left
+symmetric: false
+variety: 0

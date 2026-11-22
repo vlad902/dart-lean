@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",0,60) AND ring_deduced("lacks",0,55)
+hyps: ring_deduced("has",0,43)
+readable: ring is finite ===> ring is not characteristic 0 field AND ring is not algebraically
+  closed field
+symmetric: true
+variety: 0

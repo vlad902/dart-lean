@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,168)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",0,174)
+readable: ring is Bezout on the left AND ring is almost maximal ring ===> ring is FGC
+symmetric: false
+variety: 0

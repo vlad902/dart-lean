@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,110)
+hyps: ring_deduced("has",2,63) AND ring_deduced("has",2,95) AND ring_deduced("has",0,51)
+readable: ring is Artinian on the left AND ring is principally injective on the left AND ring is polynomial
+  identity ===> ring is CS on the right
+symmetric: false
+variety: 0

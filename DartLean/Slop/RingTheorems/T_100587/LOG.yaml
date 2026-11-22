@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,103)
+hyps: ring_deduced("has",3,84) AND ring_deduced("has",2,103)
+readable: ring is duo on the right AND ring is finitely cogenerated on the left ===> ring is finitely
+  cogenerated on the right
+symmetric: false
+variety: 0

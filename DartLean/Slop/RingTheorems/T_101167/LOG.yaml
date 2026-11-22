@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,63)
+hyps: ring_deduced("has",2,103) AND ring_deduced("has",3,70)
+readable: ring is finitely cogenerated on the left AND ring is hereditary on the right ===> ring
+  is Artinian on the left
+symmetric: false
+variety: 0

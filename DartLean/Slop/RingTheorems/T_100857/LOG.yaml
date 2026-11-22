@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,149)
+hyps: ring_deduced("has",0,151) AND ring_deduced("has",0,39)
+readable: ring is periodic AND ring is orthogonally finite ===> ring is countable
+symmetric: true
+variety: 0

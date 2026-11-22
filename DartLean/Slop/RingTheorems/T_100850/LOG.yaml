@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,45)
+hyps: ring_deduced("has",0,39) AND ring_deduced("has",0,46)
+readable: ring is orthogonally finite AND ring is $\pi$-regular ===> ring is strongly $\pi$-regular
+symmetric: true
+variety: 0

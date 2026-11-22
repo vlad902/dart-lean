@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,9) AND ring_deduced("has",1,70)
+hyps: ring_deduced("has",1,64) AND ring_deduced("lacks",1,63) AND ring_deduced("has",1,77) AND ring_deduced("has",0,38)
+readable: ring is Noetherian on the left and right AND ring is not Artinian on the left and right AND ring is serial on the left and right AND ring is directly irreducible ===> ring is prime AND ring is hereditary on the left and right
+symmetric: true
+variety: 0

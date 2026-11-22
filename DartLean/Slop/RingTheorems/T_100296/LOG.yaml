@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,89) AND ring_deduced("has",2,95) AND ring_deduced("has",2,99)
+hyps: ring_deduced("has",2,89) AND ring_deduced("has",2,95) AND ring_deduced("has",2,63)
+readable: ring is ACC annihilator on the left AND ring is principally injective on the left AND
+  ring is Artinian on the left <==> ring is ACC annihilator on the left AND ring is principally
+  injective on the left AND ring is finitely generated socle on the left
+symmetric: false
+variety: 1

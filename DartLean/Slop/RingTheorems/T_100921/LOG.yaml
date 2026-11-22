@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",2,67) AND ring_deduced("has",3,88)
+readable: ring is semiperfect AND ring is Bezout on the left AND ring is ACC principal on the right ===>
+  ring is Ore ring on the left
+symmetric: false
+variety: 0

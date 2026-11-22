@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,79)
+hyps: ring_deduced("has",2,154) AND ring_deduced("has",3,69) AND ring_deduced("lacks",0,178)
+readable: ring is uniserial domain on the left AND ring is Ore domain on the right AND ring
+  is not subdirectly irreducible ===> ring is finitely pseudo-Frobenius on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,3)
+hyps: ring_deduced("has",0,16) AND ring_deduced("has",2,93)
+readable: ring is fully semiprime AND ring is free ideal ring on the left ===> ring is simple
+symmetric: false
+variety: 0

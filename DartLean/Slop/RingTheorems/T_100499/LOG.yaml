@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",0,175)
+hyps: ring_deduced("has",4,88)
+readable: ring is ACC principal on the left or right ===> ring is not ?-ring
+symmetric: false
+variety: 0

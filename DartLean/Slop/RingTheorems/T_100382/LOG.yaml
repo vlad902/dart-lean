@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,27)
+hyps: ring_deduced("has",3,96) AND ring_deduced("has",0,31)
+readable: ring is quasi-duo on the right AND ring is top regular ===> ring is stable range 1
+symmetric: false
+variety: 0

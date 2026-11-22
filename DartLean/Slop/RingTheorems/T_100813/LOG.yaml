@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,66)
+hyps: ring_deduced("has",2,76) AND ring_deduced("has",3,88)
+readable: ring is uniserial ring on the left AND ring is ACC principal on the right ===> ring is
+  principal ideal ring on the left
+symmetric: false
+variety: 0

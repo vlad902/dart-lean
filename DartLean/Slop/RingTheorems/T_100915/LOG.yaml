@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,101)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",3,101) AND ring_deduced("has",3,89)
+readable: ring is reversible AND ring is essential socle on the right AND ring is ACC annihilator on the
+  right ===> ring is essential socle on the left
+symmetric: false
+variety: 0

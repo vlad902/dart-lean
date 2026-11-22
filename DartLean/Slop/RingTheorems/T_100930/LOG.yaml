@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,2)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",2,98) AND ring_deduced("has",0,38)
+readable: ring is semiprime AND ring is simple socle on the left AND ring is directly irreducible ===>
+  ring is division ring
+symmetric: false
+variety: 0

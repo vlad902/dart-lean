@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("2",2,4) AND ring_dim_deduced("2",0,5)
+hyps: ring_deduced("has",2,64) AND ring_dim_deduced("2",3,4) AND ring_deduced("lacks",2,70)
+readable: ring is Noetherian on the left AND has global dimension 2 on the right AND ring is not hereditary
+  on the left ===> has global dimension 2 on the left AND has weak global dimension 2
+symmetric: false
+variety: 0

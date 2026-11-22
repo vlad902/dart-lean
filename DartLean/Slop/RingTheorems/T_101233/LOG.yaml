@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,103)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,103)
+readable: ring is finitely pseudo-Frobenius on the left AND ring is finitely cogenerated on the
+  right ===> ring is finitely cogenerated on the left
+symmetric: false
+variety: 0

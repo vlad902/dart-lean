@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,118)
+hyps: ring_deduced("has",0,159) AND ring_deduced("has",0,10)
+readable: ring is arithmetical AND ring is reduced ===> ring is normal
+symmetric: true
+variety: 0

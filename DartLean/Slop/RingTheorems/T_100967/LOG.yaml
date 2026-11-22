@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,14)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",0,11) AND ring_deduced("has",2,80)
+readable: ring is distributive on the right AND ring is semiprime AND ring is self-injective on
+  the left ===> ring is von Neumann regular
+symmetric: false
+variety: 0

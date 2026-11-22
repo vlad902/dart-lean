@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,123)
+hyps: ring_deduced("has",0,126) AND ring_deduced("has",2,87)
+readable: ring is Schreier domain AND ring is coherent on the left ===> ring is GCD domain
+symmetric: false
+variety: 0

@@ -1,0 +1,2 @@
+location: §12, example (6) after (12.2), p. 193 (in a prime ring with nonzero socle every minimal left ideal lies in every nonzero ideal); essentiality follows since soc(R)·K is a nonzero subset of soc(R) ∩ K. Self-contained proof in T_100060.lean
+publication: PUB_000002

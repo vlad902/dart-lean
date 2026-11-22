@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,45)
+hyps: ring_deduced("has",0,14) AND ring_deduced("has",2,79)
+readable: ring is von Neumann regular AND ring is finitely pseudo-Frobenius on the left ===> ring is strongly
+  $\pi$-regular
+symmetric: false
+variety: 0

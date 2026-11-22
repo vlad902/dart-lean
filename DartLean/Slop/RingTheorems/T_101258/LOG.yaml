@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,91)
+hyps: ring_deduced("has",0,23) AND ring_deduced("has",2,82) AND ring_deduced("has",3,106) AND ring_deduced("has",2,98)
+readable: ring is local AND ring is perfect on the left AND ring is Ikeda-Nakayama on the right AND ring
+  is simple socle on the left ===> ring is dual on the right
+symmetric: false
+variety: 0

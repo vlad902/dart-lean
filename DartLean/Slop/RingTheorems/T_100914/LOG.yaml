@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,101)
+hyps: ring_deduced("has",0,36) AND ring_deduced("has",2,101)
+readable: ring is symmetric AND ring is essential socle on the left ===> ring is essential socle on the
+  right
+symmetric: false
+variety: 0

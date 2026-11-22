@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,36)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",0,35)
+readable: ring is principal ideal ring on the left AND ring is reversible ===> ring is symmetric
+symmetric: false
+variety: 0

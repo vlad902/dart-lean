@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,88)
+hyps: ring_deduced("has",0,23) AND ring_deduced("has",3,176)
+readable: ring is local AND ring is semi-Noetherian on the right ===> ring is ACC principal on the right
+symmetric: false
+variety: 0

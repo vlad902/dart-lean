@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_dim_deduced("1",2,2)
+hyps: ring_deduced("has",0,2)
+readable: ring is division ring <==> has composition length 1 on the left
+symmetric: false
+variety: 1

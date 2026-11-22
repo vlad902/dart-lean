@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,83)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",2,83)
+readable: ring is reversible AND ring is co-Hopfian on the left ===> ring is co-Hopfian on the
+  right
+symmetric: false
+variety: 0

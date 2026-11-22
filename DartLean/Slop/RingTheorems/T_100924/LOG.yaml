@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,87) AND ring_deduced("has",3,67) AND ring_deduced("has",3,94)
+hyps: ring_deduced("has",0,33) AND ring_deduced("has",2,66) AND ring_deduced("has",3,110)
+readable: ring is NI ring AND ring is principal ideal ring on the left AND ring is CS on the right ===>
+  ring is coherent on the right AND ring is Bezout on the right AND ring is Ore ring on the right
+symmetric: false
+variety: 0

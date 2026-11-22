@@ -1,0 +1,3 @@
+location: Exercise 24.8 p 359 (a right perfect ring with ACC on right annihilators of ideals has
+  nilpotent J(R)); the Lean row drops the semilocal half of perfectness, which the proof never uses
+publication: PUB_000002

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,176)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",2,86) AND ring_deduced("has",3,88) AND ring_deduced("has",2,67)
+readable: ring is semiprime AND ring is Goldie on the left AND ring is ACC principal on the right AND ring is Bezout on the left ===> ring is semi-Noetherian on the left
+symmetric: false
+variety: 0

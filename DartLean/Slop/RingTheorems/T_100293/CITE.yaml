@@ -1,0 +1,3 @@
+location: Section 5.3, introduction (used in the proof of Corollary 5.3.17); the stated reason is
+  incomplete, see the docstring of T_100293.lean for a correct proof
+publication: PUB_000080

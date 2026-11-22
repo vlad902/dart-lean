@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,94)
+hyps: ring_deduced("has",3,79) AND ring_deduced("has",0,11) AND ring_deduced("has",3,87)
+readable: ring is finitely pseudo-Frobenius on the right AND ring is semiprime AND ring is
+  coherent on the right ===> ring is Ore ring on the left and right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,82)
+hyps: ring_deduced("has",2,110) AND ring_deduced("has",2,177)
+readable: ring is CS on the left AND ring is semi-Artinian on the left ===> ring is perfect on the right
+symmetric: false
+variety: 0

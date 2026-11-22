@@ -1,0 +1,11 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,80)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",3,79) AND ring_deduced("has",3,107)
+  AND ring_deduced("has",3,101)
+readable: ring is semiperfect AND ring is finitely pseudo-Frobenius on the right AND ring
+  is simple-injective on the right AND ring is essential socle on the right ===> ring is
+  self-injective on the right
+symmetric: false
+variety: 0

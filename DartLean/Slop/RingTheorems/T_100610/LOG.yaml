@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,108)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",3,106)
+readable: ring is principally injective on the right AND ring is Ikeda-Nakayama on the right ===> ring is FI-injective on the right
+symmetric: false
+variety: 0

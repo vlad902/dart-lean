@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,100)
+hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,98)
+readable: ring is duo on the left AND ring is simple socle on the right ===> ring is nonzero socle on
+  the left
+symmetric: false
+variety: 0

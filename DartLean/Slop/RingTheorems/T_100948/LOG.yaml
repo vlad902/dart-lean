@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,136)
+hyps: ring_deduced("has",0,171) AND ring_deduced("has",2,64)
+readable: ring is maximal ring AND ring is Noetherian on the left ===> ring is excellent
+symmetric: false
+variety: 0

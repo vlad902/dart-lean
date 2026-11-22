@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,157)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",0,33)
+readable: ring is principal ideal ring on the left AND ring is NI ring ===> ring is UGP ring on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,99)
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",2,107)
+readable: ring is J-2 AND ring is simple-injective on the left ===> ring is finitely generated socle on
+  the left
+symmetric: false
+variety: 0

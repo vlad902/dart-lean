@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,73)
+hyps: ring_deduced("has",3,75)
+readable: "ring is V ring on the right ===> ring is nonsingular on the left"
+symmetric: false
+variety: 0

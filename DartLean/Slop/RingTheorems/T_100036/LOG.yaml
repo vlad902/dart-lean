@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,63)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",4,64) AND ring_dim_deduced("0",0,1)
+readable: ring is commutative AND ring is Noetherian on the left or right AND has Krull
+  dimension (classical) 0 ===> ring is Artinian on the left and right
+symmetric: false
+variety: 0

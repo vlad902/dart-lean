@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,83) AND ring_deduced("has",3,83)
+hyps: ring_deduced("has",0,158) AND ring_deduced("has",0,50) AND ring_deduced("has",0,22)
+readable: ring is IC ring AND ring is semiregular AND ring is nil radical ===> ring is co-Hopfian
+  on the left AND ring is co-Hopfian on the right
+symmetric: false
+variety: 0

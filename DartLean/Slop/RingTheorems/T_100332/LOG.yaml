@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,136)
+hyps: ring_deduced("has",0,140) AND ring_dim_deduced("1",0,1)
+readable: ring is Nagata AND has Krull dimension (classical) 1 ===> ring is excellent
+symmetric: true
+variety: 0

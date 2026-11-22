@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,89) AND ring_deduced("has",1,90)
+hyps: ring_deduced("has",0,24) AND ring_dim_deduced("2",3,7)
+readable: ring is semilocal AND has Loewy length 2 on the right ===> ring is ACC annihilator on the left
+  and right AND ring is DCC annihilator on the left and right
+symmetric: false
+variety: 0

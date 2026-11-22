@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,161)
+hyps: ring_deduced("has",0,160) AND ring_deduced("has",0,143)
+readable: ring is discrete valuation ring AND ring is complete local <==> ring is complete discrete valuation ring
+symmetric: true
+variety: 1

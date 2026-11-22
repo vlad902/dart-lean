@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,144)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",0,11) AND ring_deduced("has",2,86)
+readable: ring is Bezout on the left AND ring is semiprime AND ring is Goldie on the left ===> ring is compressible
+symmetric: false
+variety: 0

@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+- CITE_2
+concs: ring_deduced("has",3,92)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",3,110)
+readable: ring is principally injective on the right AND ring is CS on the right ===> ring is continuous on the right
+symmetric: false
+variety: 0

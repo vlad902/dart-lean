@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,94)
+hyps: ring_deduced("has",3,64) AND ring_deduced("has",3,105) AND ring_deduced("has",2,105) AND
+  ring_deduced("has",2,89)
+readable: ring is Noetherian on the right AND ring is uniform on the right AND ring is uniform
+  on the left AND ring is ACC annihilator on the left ===> ring is Ore ring on the right
+symmetric: false
+variety: 0

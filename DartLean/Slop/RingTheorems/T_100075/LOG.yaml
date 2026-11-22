@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",3,97) AND ring_deduced("has",3,89)
+readable: ring is T-nilpotent radical on the right AND ring is ACC annihilator on the right ===> ring
+  is nilpotent radical
+symmetric: false
+variety: 0

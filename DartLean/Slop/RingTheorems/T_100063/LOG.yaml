@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,85)
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",3,74) AND ring_deduced("has",3,75)
+readable: ring is countable AND ring is primitive on the right AND ring is V ring on the right
+  ===> ring is finite uniform dimension on the right
+symmetric: false
+variety: 0

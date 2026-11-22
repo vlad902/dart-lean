@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,78)
+hyps: ring_deduced("has",3,102) AND ring_deduced("has",2,107)
+readable: ring is cogenerator ring on the right AND ring is simple-injective on the left ===> ring is pseudo-Frobenius on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+- CITE_2
+concs: ring_deduced("has",1,85)
+hyps: ring_deduced("has",0,174)
+readable: ring is almost maximal ring ===> ring is finite uniform dimension on the left and right
+symmetric: true
+variety: 0

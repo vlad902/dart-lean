@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,169) AND ring_deduced("has",0,145)
+readable: ring is almost maximal domain AND ring is Goldman domain ===> ring is semilocal
+symmetric: true
+variety: 0

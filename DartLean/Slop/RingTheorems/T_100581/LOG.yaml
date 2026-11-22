@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,145)
+hyps: ring_deduced("has",0,172) AND ring_deduced("has",0,142)
+readable: ring is valuation domain AND ring is J-0 ===> ring is Goldman domain
+symmetric: true
+variety: 0

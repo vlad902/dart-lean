@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,80)
+hyps: ring_deduced("has",2,109) AND ring_deduced("lacks",0,44)
+readable: ring is quasi-continuous on the left AND ring is not IBN ===> ring is self-injective on the
+  left
+symmetric: false
+variety: 0

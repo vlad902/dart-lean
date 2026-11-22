@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",0,175)
+hyps: ring_deduced("has",0,48)
+readable: ring is $I_0$ ===> ring is not ?-ring
+symmetric: true
+variety: 0

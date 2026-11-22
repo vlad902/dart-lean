@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,99)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,177)
+readable: ring is finitely pseudo-Frobenius on the left AND ring is semi-Artinian on the right ===> ring
+  is finitely generated socle on the left
+symmetric: false
+variety: 0

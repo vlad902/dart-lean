@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,94)
+hyps: ring_deduced("has",3,83)
+readable: ring is co-Hopfian on the right ===> ring is Ore ring on the left and right
+symmetric: false
+variety: 0

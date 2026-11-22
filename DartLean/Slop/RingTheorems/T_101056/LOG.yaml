@@ -1,0 +1,13 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,86) AND ring_deduced("has",2,86) AND ring_deduced("has",2,94) AND
+  ring_deduced("has",3,94) AND ring_deduced("has",3,85) AND ring_deduced("has",2,85) AND ring_deduced("has",3,89)
+  AND ring_deduced("has",2,89) AND ring_deduced("has",3,90) AND ring_deduced("has",2,90)
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",0,11) AND ring_deduced("has",3,79)
+readable: ring is countable AND ring is semiprime AND ring is finitely pseudo-Frobenius on the right ===>
+  ring is Goldie on the right AND ring is Goldie on the left AND ring is Ore ring on the left AND ring
+  is Ore ring on the right AND ring is finite uniform dimension on the right AND ring is finite uniform
+  dimension on the left AND ring is ACC annihilator on the right AND ring is ACC annihilator on the left
+  AND ring is DCC annihilator on the right AND ring is DCC annihilator on the left
+symmetric: false
+variety: 0

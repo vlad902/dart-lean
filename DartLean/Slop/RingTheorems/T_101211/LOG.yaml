@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,87)
+readable: ring is principal ideal ring on the left AND ring is coherent on the right ===> ring is Ore
+  ring on the left
+symmetric: false
+variety: 0

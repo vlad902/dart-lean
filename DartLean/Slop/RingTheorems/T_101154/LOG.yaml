@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,150)
+hyps: ring_deduced("has",2,80) AND ring_deduced("has",0,38) AND ring_deduced("has",0,1)
+readable: ring is self-injective on the left AND ring is directly irreducible AND ring is commutative
+  ===> ring is Henselian local
+symmetric: false
+variety: 0

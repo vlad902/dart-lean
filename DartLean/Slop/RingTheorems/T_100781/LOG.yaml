@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,30)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",2,67) AND ring_deduced("has",0,38)
+readable: ring is semiperfect AND ring is Bezout on the left AND ring is directly irreducible ===>
+  ring is top simple Artinian
+symmetric: false
+variety: 0

@@ -1,0 +1,1367 @@
+# Errata in the published literature
+
+> [!WARNING]
+> AI-generated text. The errata have mostly not been human-verified.
+
+Errors in published theorems, proofs and constructions in ring theory, found while formalizing
+results from the Database of Ring Theory (DaRT) in Lean 4.
+
+## What counts as an erratum
+
+An entry needs one of the following:
+
+1. **A false statement.** A theorem, lemma, corollary or flat assertion of fact in the source is false. The
+   entry gives a counterexample that satisfies the source's own definitions and standing hypotheses.
+2. **A broken proof.** A specific step in the published proof is wrong or unjustified. The entry names
+   the step and says why it fails, ideally with an instance where it fails. The statement may still be true.
+
+The following are not errata and do not appear here:
+
+- Remarks about what is known), open questions and conjectures.
+- Claims that are only *unproved in the source*.
+- Wrong page numbers, years or journal names, typos and OCR damage.
+
+## Ground rules
+
+- **The source's definitions apply.** Each term is read as the source defines it, together with its
+  standing hypotheses and its left/right conventions. When the source defines nothing, the entry
+  says which standard definition it uses. Where `dart-lean`'s definition differs, the entry says so.
+- **Quotes are verbatim.** Each quote and locator (theorem number, page) was checked against the text
+  of the edition named in the heading. If only a preprint was seen, the entry says so.
+- **Check the published version.** Before filing or citing an entry, check the journal version, not the arXiv
+  preprint. Published versions fix typos and can drop the defective result altogether. If it is unavailable,
+  ask for it.
+- **The verification status is explicit.** Each claim is marked as one of: *formalized in Lean*, with
+  the declaration named and sorry-free unless stated otherwise; *informal, independently checked*,
+  meaning the argument was checked by an LLM referee rather than by a human or a journal; or
+  *informal*. Nothing here has been refereed by a journal unless a publication is cited.
+- **Entries are self-contained.** The entry itself states every counterexample ring, with its
+  construction and the key checks. The only references are published literature, DaRT identifiers
+  (`RING_`, `PROP_`, `CITE_`, `ERR_`, `METAPROP_`) and declarations in `dart-lean`.
+- **Downstream citations.** A later work whose only defect is that it cites or relies on an erroneous result is listed
+  under that result's entry, in a `### Downstream citations` subsection, not as an entry of its own. A later work with a
+  defect of its own gets its own entry, which cross-references the original.
+- **Status words.** *false*: a counterexample to the statement is given. *gap*: a proof step fails and
+  the statement is still open. *true, proof repaired*: the proof fails but a corrected proof is given.
+
+## Entry format
+
+Entries use these fields, as applicable, in this order:
+
+```
+## Author(s), *Title*, venue (year), pages, exact locator
+
+- **Result / Claim:** the statement under audit, quoted, plus its DaRT relevance if any.
+- **Status:** false / gap / true, proof repaired, plus what survives. The verification status.
+- **Definitions:** the source's definitions of the key terms, if any differ from the obvious ones or
+  from dart-lean's.
+- **Defect:** the failing step or assertion and why it fails.
+- **Counterexample:** the construction and the key checks (for false statements).
+- **Repair:** a corrected statement or proof, or "none known".
+- **Lean:** the declarations and files in dart-lean, or "none".
+- **Published errata / prior reports:** errata, or later papers that flag the problem; "none known".
+```
+
+## P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, §2.10 (transfinite weak algorithm, pp. 171–175)
+
+- **Result:** Theorem 2.10.3 (p. 174): "Let S be a conical rigid monoid with right ACC₁. Then the
+  monoid algebra kS satisfies the right transfinite weak algorithm relative to the partial ordering
+  by left divisibility, and hence is a right fir." DaRT cites the example that follows it
+  (`CITE_000386`, pp. 174–175) for `RING_000120`: `PROP_000093` (fir) and `PROP_000088` (ACC on
+  principal one-sided ideals) hold on the right and fail on the left. The same lemma, theorem and
+  proof appear in *Free Rings and their Relations*, 2nd ed., LMS Monographs 19, Academic Press 1985,
+  §2.10 (Lemma 10.2, Theorem 10.3, pp. 141–142).
+- **Setting.** `S` is a conical, rigid (cancellative, with the left factors of each element forming a
+  chain) monoid with right ACC₁. `w(s)` is the order type of the set of proper left divisors of `s`.
+  (Cohn writes "{x ∈ S | x ≤ s}", but `w(1) = 0` forces the strict segment.) On `kS`,
+  `w(Σ λₛ s) = max{w(s) | λₛ ≠ 0}`. Fix `u ∈ S`. The left transduction `a ↦ a*` is defined by
+  `a = a*·u + (terms not ending in u)`. Cohn's example monoid (p. 174) is
+  `S = ⟨y, xᵢ (i ∈ ℤ) | y xᵢ = x_{i−1}⟩`, with normal form `x_{i₁}⋯x_{i_r} yᵐ` and
+  `w(x_{i₁}⋯x_{i_r} yᵐ) = ω·r + m`. In particular `w(y) = 1` and `w(x₀) = w(x₋₁) = ω`, since
+  `x₋₁ = y x₀` and `1 + ω = ω`.
+- **Status:** **true, proof repaired**, formalized in Lean. The gap (Defect 2) is that the side condition
+  `w(aᵢcᵢ) ≤ w(a)` of definition (1) is never checked. It affects the literal claim that `kS` "satisfies the right
+  transfinite weak algorithm". The right-fir conclusion, which is what DaRT uses, also follows by a routine variant
+  of Cohn's text. Drop the side condition throughout: in the definition of dependence, in the construction of the
+  basis `B` and in the proof of Theorem 2.10.1. The proof of 2.10.1 then still works: `B` generates by induction on
+  degree, and the independence and IBN arguments need only display (2) there. Cohn's argument on p. 174 does
+  establish (2).
+- **Defect 1 (harmless slip).** Lemma 2.10.2(ii) (pp. 173–174) assumes only that `u` is one of the leading terms
+  of `c`. In its proof, the step "`(bc)* = b + lower terms`" needs `u` to be maximal for right
+  divisibility in `supp c`. Having maximal degree is not enough. Counterexample: `b = 1`,
+  `c = x₀ + x₋₁`, `u = x₀`. Then `c = (1 + y)x₀`, so `(bc)* = 1 + y`, of degree 1, not
+  `w(b) = 0`. The lemma's conclusion still holds. By (i), `(bc)* = b·c* + (terms of degree < w(b))`,
+  and `w(b·c*) ≥ w(b)` by T.3, so `w((bc)*) ≥ w(b) > w(a*)`. In the main argument (p. 174), Cohn
+  does choose `u` maximal for right divisibility among the leading terms of `bₙ`.
+- **Defect 2 (unchecked side condition).** For `a` to be right `w`-dependent on `(aᵢ)` (definition (1), p. 171),
+  we need both `w(a − Σ aᵢcᵢ) < w(a)` and `w(aᵢcᵢ) ≤ w(a)` for all `i`. The proof after Lemma 2.10.2 (p. 174)
+  checks only the first condition, with coefficients `cᵢ = −λ⁻¹bᵢ*`, and concludes "this shows aₙ to be right
+  w-dependent on a₁, …, aₙ₋₁". The second condition can fail. Take `a₁ = 1`, `a₂ = y`, `a₃ = y²` (degrees
+  `0 < 1 < 2`, so the ordering is forced), and `b₁ = x₋₃ − x₋₂`, `b₂ = −x₋₂`, `b₃ = x₀`. Then `Σ aᵢbᵢ = 0` and
+  `w(aᵢbᵢ) = ω` for all `i`. Cohn's recipe takes `u = x₀` and `λ = 1`, which gives `b₁* = y³ − y²`, `b₂* = −y²`,
+  `b₃* = 1`. So `w(a₁b₁*) = w(a₂b₂*) = 3 > 2 = w(a₃)`. (`a₃ = a₂·y` is a valid dependence, but Cohn's coefficients
+  do not give it.) The cause is structural. The bookkeeping only yields `w(aᵢcᵢ) + w(u) ≤ w(aₙ) + w(u)`, and ordinal
+  addition cannot be cancelled on the right (`1 + ω = 0 + ω`).
+- **Defect 3 (harmless slip).** On p. 175, the criterion "`x_{i₁}⋯x_{i_r}yᵐS ⊃ x_{j₁}⋯x_{j_s}yⁿS` if and only if
+  `r ≤ s`, `i_ρ = j_ρ`, `m ≤ n`" is false. For example, `yS ⊋ x₀S`, since `x₀ = y x₁`, although `m = 1 > n = 0`. When
+  `r < s`, no condition on `m, n` is needed. Right ACC₁ still holds.
+- **Repair:** first prove that `w` is additive on `kS`: `w(ab) = w(a) + w(b)` (ordinal sum) for nonzero `a, b`. Cohn
+  never states this, and it is stronger than T.3. Then use strong induction on `α = maxᵢ w(aᵢbᵢ)`. Suppose Cohn's
+  coefficients violate the side condition. Then `(a₁, …, aₙ)` with the new coefficients `(bᵢ*)` is again a
+  `w`-dependent family. Its maximum `β` satisfies `β < β + w(u) ≤ α`, since `w(u) > 0` (if `u = 1`, the side
+  condition holds outright). Alternatively, induct on `n`: the terms `v` of `cᵢ` with `w(aᵢv) > w(aₙ)` form a
+  dependence among `a₁, …, aₙ₋₁`. This also needs additivity. Choosing `u` maximal for right divisibility in
+  `⋃ᵢ supp bᵢ` does **not** work. In the example, that `u` is `x₋₃`, and `b₁* = 1`, `b₂* = b₃* = 0`, so
+  `Σ aᵢbᵢ* = 1` gives no dependence.
+- **Lean:** `DartLean.Cohn.hasTransfiniteWeakAlgorithm_opDegree` and
+  `DartLean.P_93_right_monoidAlgebra` (Theorem 2.10.3) in
+  `DartLean/Slop/FreeAlgebra/TransfiniteWeakAlgorithm.lean`. Both are machine-checked and sorry-free.
+  The additivity lemma is `DartLean.Cohn.adeg_mul`, and the repaired induction is
+  `DartLean.Cohn.exists_dep_of_relation`. The counterexamples of Defects 1 and 2 are worked out in docstrings
+  (`ltrans_eq_single_one_of_rightDvd_maximal` and the section "Steps 9–10"), not as Lean theorems.
+- **Published errata:** none known. The right-fir conclusion does not depend on Defect 2 (see **Status**). Cohn's
+  Notes to Ch. 2 (p. 185) also attribute to I. B. Kozhukhov, *Free
+  left ideal semigroup rings*, Algebra i Logika 21(1) (1982) 37–59, the theorem that `kS` is a right
+  fir whenever `S` is rigid with right ACC₁ and suitable conditions hold on its units. These
+  conditions hold trivially for conical `S`.
+
+## P. M. Cohn, *Quadratic Extensions of Skew Fields*, Proc. London Math. Soc. (3) 11 (1961), 531–556, §6
+
+- **Result:** Theorem 6 (p. 547): "Given any commutative field F, there exists a quadratic extension K/k such that
+  F is the centre of k (and K) and [K:k]_L > 2." Here `K/k` is an extension of skew fields, and quadratic means
+  `[K:k]_R = 2`. DaRT cites the paper (`CITE_000676`) for `RING_000205`, the field `K`.
+- **Status:** **true, proof repaired**, for the degree statement: over every commutative ground field `F` there is
+  an extension of skew fields of right degree 2 and left degree greater than 2. The 1961 construction fails as
+  written, and Cohn's later construction replaces it (see **Repair**). The later sources do not state the clause "F
+  is the centre of k (and K)", so the repair does not cover it. The defect is formalized in Lean, sorry-free. The
+  repair is informal: it rests on Cohn's published proofs, and the degree statements are not formalized.
+- **Definitions:** the construction of pp. 543–546.
+  - `A = F⟨a, b₀, b₁, …⟩` is the free algebra, and `S` is the endomorphism of `A` with `a ↦ −a`, `bᵢ ↦ bᵢ₊₁`.
+  - `D` is the inner `S`-derivation `xD = xa − a·xS`.
+  - Basic products are twisted: `[[v][w]] = [v][w] − [w][v]` if `w ≠ a`, and `[[v][w]] = [v]a − a[vS]` if `w = a`.
+    The ascending products of basic products form a basis of `A`, the standard basis. Its elements are the
+    standard monomials.
+  - The grade `v` is defined in three steps. On a basic product, `v([u]) = l(u) − 1`, where `l(u)` is the length
+    of `u`. On a standard monomial, `v` is the sum of the grades of the factors. On a general element, `v` is the
+    minimum over the support. In particular `v(a) = 0`.
+  - Cohn asserts (p. 545): "If Aₙ denotes the set of elements of grade ≥ n in A, then (Aₙ) is a filtration of A",
+    that is, `AₘAₙ ⊆ Aₘ₊ₙ`. He describes the associated graded ring as the skew polynomial ring `F[U₁][a; S]`,
+    with `ua = a·uS`, and concludes: "This shows incidentally that v is a valuation of A".
+  - From this, Cohn's embedding theorem gives a valued field `V ⊇ A`. The fields `K`, `k` and `E` of §6 are
+    defined as subfields of `V`.
+- **Defect:** the grade is not a filtration.
+  - Take the basic product `u = [[b₁b₀]b₀] = b₁b₀b₀ − 2b₀b₁b₀ + b₀b₀b₁`. Then `v(u) = 2` and `v(a) = 0`. The
+    standard-basis expansion of `ua` contains the standard monomial `[b₁a]·b₁·b₁` with coefficient 1, and this
+    monomial has grade `1 + 0 + 0 = 1`. So `v(ua) ≤ 1 < v(u) + v(a)`.
+  - The failure does not depend on the conventions of the bracket. Take `x = [b₁b₀]`, of grade 1. The twisted
+    Leibniz rule `(yz)D = y·zD + yD·zS` gives `xD = b₁[b₀a] + [b₁a]b₁ − b₀[b₁a] − [b₀a]b₂`. The class of `xD` in
+    grade 1 is a nonzero element of `F[U₁]`. But the relation `x̄ā = ā·x̄S` in Cohn's graded ring would put `xD`
+    in `A₂`.
+  - So the paper's argument does not construct the valued field `V`, or its subfields `K`, `k` and `E`.
+  - The defect lies in the pair (grade on the `a`-free part, `v(a) = 0`), not in the way the grade is extended to
+    `A`. Let `C = F⟨bⱼDⁱ⟩`, and let `w` be any valuation on a ring containing `A` that agrees with Cohn's grade
+    on `C`. Since `D` is the inner `S`-derivation given by `a`, `w(uD) ≥ w(u) + w(a)`. Hence `w(a) ≤ −1`.
+  - More generally, let `xₙ = [[⋯[b₁b₀]b₀⋯]b₀]` (`n` letters). Then `v(xₙ) = n − 1` and `v(xₙD) = 1`, which
+    forces `w(a) ≤ 2 − n` for every `n`. This general claim is checked by hand, and by computer for `n ≤ 6` only.
+- **Repair:** use Cohn's later form of the construction: P. M. Cohn, *Skew Field Constructions*, LMS Lecture
+  Notes 27, CUP 1977, §5.6, and P. M. Cohn, *Skew Fields*, CUP 1995, §5.9 (pp. 259–261) with `n = 2` and `ω = −1`.
+  - *The construction.* Let `Λ` be a set and let `E = 𝔘(F⟨x_{λij}⟩)` be the free field on indeterminates indexed
+    by `Λ × ℕ²`. For `|Λ| = 1` write `x_{ij}`. Define `α` and `δ` on `E` by `x_{ij}^α = (−1)ⁱ x_{i,j+1}` and
+    `x_{ij}^δ = x_{i+1,j}`. Put `L = E(t; α, δ)` and `K = E(t²; α², δ²)`.
+  - *Relation to 1961.* Take `|Λ| = 1`. Under `t = a` and `x_{ij} = bⱼDⁱ`, the algebra `A` becomes
+    `F⟨x_{ij}⟩[t; α, δ]`, so `L` is the field intended in 1961. The extension `L/K` is Cohn 1961's own Theorem 5
+    and Cor. 5.1 applied to `(E, α, δ)`.
+  - *Right degree.* `[L:K]_R = 2` (*Skew Fields* Th. 3.5.4).
+  - *Left degree, infinite `Λ`.* *Skew Fields* p. 261 proves `[L:K]_L ≥ |Λ|`. This is part of the proof of
+    Th. 5.9.1: "Given any two cardinal numbers λ, μ of which at least one is infinite, both greater than 1, there is
+    a field extension L/K of left degree λ and right degree μ, and of prescribed characteristic." With `μ = 2`,
+    this gives an extension of right degree 2 and infinite left degree over any commutative ground field `F`.
+    That proves the degree statement of Theorem 6.
+  - *What Th. 5.9.1 does not give.* The theorem prescribes the characteristic only. Neither its statement nor the
+    text of §5.9 says that `F` is the centre of `K` or of `L`. So the clause "F is the centre of k (and K)" of
+    Theorem 6 is not recovered from *Skew Fields*.
+  - *Left degree, `|Λ| = 1`.* *Skew Fields* p. 260 says that for `[L:K]_L > 2` "it is enough to prove that
+    K^α ≠ K", and that this "can be done quite easily whatever Λ". No proof is printed for `|Λ| = 1`.
+    Alternatively, argument (ii) of 1961, p. 547, still works when read inside `E`, using the valuation on `𝔘(C)`
+    from A. I. Lichtman, *On universal fields of fractions for free algebras*, J. Algebra 231 (2000). This
+    alternative is informal and has not been checked by a human.
+  - *Open point.* Whether the left degree is infinite for `|Λ| = 1` is unsettled. Cohn: "It is almost certainly
+    infinite, but this does not seem easy to show when |Λ| = 1" (*Skew Fields* pp. 260–261).
+- **Lean:** all sorry-free. The declarations of the first two files are in the namespace
+  `DartLean.R_205.Grade.Counterexample`.
+  - `DartLean/Slop/Counterexamples/Issue204/GradeCounterexample.lean`: `cohnGrade₀_mul_lt` proves
+    `v(ua) < v(u) + v(a)`, and `not_exists_addValuation_eq_cohnGrade₀` shows that no additive valuation equals the
+    grade.
+  - `DartLean/Slop/Counterexamples/Issue204/GradeNoExtension.lean`: `valuation_extending_cohnGrade_on_C_le` proves
+    `w(a) ≤ −1` (the `n = 3` case). The general-`n` family is not formalized.
+  - `DartLean/Slop/Rings/R_205/Def.lean`: builds `RING_000205` by the 1995 route with `|Λ| = 1`, as the field `L`.
+    The degree statements `[L:K]_R = 2` and `[L:K]_L > 2` are not formalized.
+- **Published errata / prior reports:** no published erratum is known. The defect is reported as dart_data
+  issue #204.
+  - *Skew Field Constructions* p. 28 says only "we shall achieve the same end more simply by using method 4 in 5.5
+    below".
+  - The Notes to *Skew Fields* Ch. 5 (p. 276) still describe the 1961 example as "a construction based on the
+    embedding theorem of 2.6" of "infinite left degree".
+  - P. M. Cohn, *On a class of binomial extensions*, Illinois J. Math. 10 (1966) 418–424, §4, reuses the same
+    twisted grade and asserts that it is a filtration, so it has the same gap. Its Theorem 5.1 asserts, for a
+    field `F` satisfying a root-of-unity condition, a skew field with centre `F` and a subfield of finite degree
+    `n` on one side and infinite degree on the other. *Skew Fields* Th. 5.9.1 proves the degree statement of that
+    theorem. It does not give the clause "with centre F".
+
+## R. F. Damiano, *A right PCI ring is right Noetherian*, Proc. Amer. Math. Soc. 77 (1979), 11–14, Theorem 2
+
+- **Result:** Theorem 2 (p. 14): "A right PCI ring R is left PCI if and only if R is left
+  coherent." (A ring is *right PCI* if every proper cyclic right module, i.e. every cyclic right module `C` with
+  `C ≇ R_R`, is injective; Cozzens–Faith, *Simple Noetherian Rings*, CUP 1975, Ch. 6.) Theorem 1 of the same
+  paper (p. 11: a right PCI ring is semisimple or a simple right Noetherian, right hereditary, right Ore
+  V-domain) is not affected, and it gives the "only if" direction. DaRT records the error as `ERR_000009`
+  (error location `CITE_000214`).
+- **Status:** the proof is **wrong**, and the "if" direction is **false**.
+- **Defect.** The proof cites B. Stenström, *Rings of Quotients*, Springer 1975, XI Cor. 3.2, to say that
+  `E(R_R)`, the maximal right quotient ring, is flat, and uses this flatness as a **right** `R`-module (with
+  Levy's theorem) to conclude that `R` is Ore on the missing side; Cozzens–Faith 6.25, 6.26 and Theorem 1 then
+  give left PCI. Stenström XI Cor. 3.2 reads "If A is right coherent and q is exact, then A_𝔉 is flat as a
+  **left** A-module." So only left flatness is available. (The printed text says "R is right Ore"; a right PCI
+  ring is already right Ore, and the step Cozzens–Faith 6.25 needs is left Ore.)
+- **Said to be wrong in:**
+  1. S. K. Jain, T. Y. Lam, A. Leroy, *Ore extensions and V-domains*,
+     Contemp. Math. 480, Amer. Math. Soc. (2009), 249–261, Remark 6.3: "Damiano showed that a right PCI-domain R
+     which is left coherent is a left PCI-domain ([D]). However his proof contains an error. He claims, by
+     invoking a result in Stenstrom's book ([S] XI, Corollary 3.2) that the right maximal quotient ring of R is
+     flat as right R-module. In fact the right maximal quotient ring is flat as a left R-module. This leads
+     Damiano to the wrong conclusion that the right and left maximal quotient rings of R are isomorphic and R
+     must be a left Ore domain." The remark continues: "Since a polynomial ring R = K[t; σ, δ] is always a
+     semifir, it is both left and right coherent. If correct, Damiano's theorem would imply that if
+     R = K[t; σ, δ] is a left Ore V-domain then it is also a right Ore domain. Consequently σ would be onto."
+  2. S. K. Jain, A. K. Srivastava, *Rings determined by the properties of cyclic modules and duals: a survey-I*,
+     preprint (2009), §2: "In [25], Damiano had proved that a right PCI ring R is left PCI if and only if R is
+     left coherent. But this is incorrect (see e.g. Remark 6.3, [60])." Here [25] is Damiano and [60] is
+     Jain–Lam–Leroy.
+  Neither source gives a counterexample to the statement.
+- **Counterexample to the statement.** Let `K` be the free field (Cohn's universal field of fractions) of
+  `ℚ⟨Y⟩`, `Y = {y₀, y₁, …} ⊔ Z` countable. Let `σ` be the endomorphism of `K` induced by `yᵢ ↦ yᵢ₊₁` and the
+  identity on `Z`, and `δ` a `σ`-derivation, both extended from `ℚ⟨Y⟩` to `K` through the homomorphism
+  `y ↦ [[σ(y), δ(y)], [0, y]]` into upper-triangular `2 × 2` matrices over `K`. Then `y₀ ∉ σ(K)`. The values
+  `δ(z)`, `z ∈ Z`, are chosen so that for all monic `f, g ∈ R = K[t; σ, δ]` (`t a = σ(a) t + δ(a)`) of positive
+  degree, left multiplication by `g` is onto `R/Rf`. Then:
+  - `R` is a principal left ideal domain (left division by monic polynomials), so every proper cyclic left
+    module `R/Rf` is divisible, hence injective by Baer's criterion: `R` is **left PCI**.
+  - `σ` is not onto: for `c ∉ σ(K)`, `tR ∩ ctR = 0`, so `R` is not right Ore; since `R` is countable, a
+    Lawrence-type cardinality argument (`⊕ᵢ bⁱaR` is a free right ideal of countable rank, so an injective
+    countable right module `E ≠ 0` would satisfy `|E^ℕ| ≤ |E|`) shows that no nonzero countable right module
+    is injective. So `R` is **not right PCI** (and not right V).
+  - `R` is a principal left ideal domain, hence a left fir (left Noetherian rings have IBN), hence a semifir
+    (Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, Thm 2.3.1: the `n`-fir condition is
+    left–right symmetric). So every finitely generated right ideal is free of finite rank, hence finitely
+    presented: `R` is **right coherent**. This is the semifir claim of Jain–Lam–Leroy, which holds for every
+    `K[t; σ, δ]` over a division ring (Cohn 2006, Thm 1.3.2: `K[x; α, δ]` is a one-sided PID).
+
+  Hence `S = Rᵒᵖ` is right PCI and left coherent but not left PCI, refuting the "if" direction of Theorem 2.
+- **Lean:** formalized sorry-free in `dart-lean`: `DartLean.R_100115.exists_P_147_left_not_right` (a domain that
+  is left PCI, not right PCI, not right V) and `DartLean.R_100115.not_forall_P_147_right_imp_left`, in
+  `DartLean/Slop/Rings/R_100115/Properties.lean`; right coherence of every `K[t; σ, δ]` over a division ring is
+  `OrePoly.P_87_right` (`DartLean/Slop/Rings/R_100115/OrePolyPCI.lean`, via `T_51`, `T_139`, `T_141`, `T_60`).
+- **Published errata:** none by Damiano known.
+
+## W. K. Nicholson and M. F. Yousif, *Quasi-Frobenius Rings*, Cambridge Tracts in Math. 158, CUP 2003, Example 6.6 (pp. 133–134)
+
+- **Result:** Example 6.6 ("Clark Example"): for a discrete valuation ring `D` with field of fractions `Q`,
+  the trivial extension `R = D ⋉ V`, `V = Q/D`, is local with simple essential socle, P-injective and simple
+  injective, "but not self-injective". The book explicitly allows "`D = ℤ_(p)`, with `p` a prime, or
+  `D = F[[x]]`, with `F` any field". DaRT cites the example (`CITE_000086`) for `RING_000054`
+  (`D = ℤ_(2)`).
+- **Status:** the non-self-injectivity claim is **false for complete `D`** such as `F[[x]]`, and true for
+  non-complete `D` such as `ℤ_(p)`. The published proof is wrong in both cases. The other claims of the example
+  (ideal lattice, P-injective, simple injective) are correct.
+- **Defect.** With `v_m = p^{−m} + D`, the witness is `γ : V → R`, `γ(0 + d·v_m) = 0 + d·v_{m−1}`, and the
+  book asserts that "`γ = c·` is impossible for `c ∈ R`". But `v_{m−1} = p·v_m`, so `γ` is multiplication by
+  `c = (p, 0)`. Nothing in the proof refutes self-injectivity for any `D`.
+- **What is true.** By Baer's criterion only the non-principal ideal `V` matters: maps from principal ideals
+  extend because every ideal is an annihilator (`R` is P-injective). An `R`-linear map `V → R` has divisible
+  image, so it lands in `V` and is some `μ ∈ End_D(Q/D) = D̂` (Matlis), the completion; it extends to `R` iff
+  `μ` is multiplication by an element of `D`. So `R` is self-injective iff `D` is complete. For `D = ℤ_(p)`,
+  multiplication by a `p`-adic integer outside `ℤ_(p)` does not extend.
+- **Downstream in the book.** Example 6.21 (p. 144: right simple injectivity is not a Morita invariant, via
+  `M₂(R)`) uses "not self-injective", so its proof is valid only for non-complete `D` (e.g. `ℤ_(p)`). The
+  remarks after Theorems 6.39 and 6.44 use only "not QF" and "no ACC on annihilators", which hold for every `D`.
+- **Lean (`dart-lean`, sorry-free):** complete case: `DartLean.R_122.P_80_left` in
+  `DartLean/Slop/Rings/R_122/P_78.lean` — `RING_000122 = T(ℤ₂, ℚ₂/ℤ₂)` is self-injective. Non-complete case:
+  `DartLean.R_54.not_baer` in `DartLean/Slop/Rings/R_54/NotBaer.lean` — Baer's criterion fails for
+  `RING_000054 = T(ℤ_(2), ℚ/ℤ_(2))`, via the map `(0, v) ↦ (0, βv)` for a 2-adic integer `β ∉ ℤ_(2)`; so
+  `RING_000054` is not self-injective.
+- **Origin of the error: introduced by Nicholson–Yousif, not by Clark.** The example is from J. Clark, *On a
+  question of Faith in commutative endomorphism rings*, Proc. Amer. Math. Soc. 98 (1986), 196–198, credited in
+  the book's Notes to Ch. 6 (p. 162). Clark's version is correct: "assume that `A` is not complete, for example
+  `A` can be taken to be countable" (p. 196); his non-extendable map is multiplication on `M = K/A` by some
+  `b ∈ Â ∖ A` (p. 197), which is the argument above. The book dropped the non-completeness hypothesis, offered
+  `F[[x]]` as an example, and replaced Clark's witness by `γ`.
+- **Published errata:** none known. The underlying fact is published: C. Faith, *Self-injective rings*, Proc.
+  Amer. Math. Soc. 77 (1979), 157–164, Theorem 4C (p. 161): for `B` Noetherian local and `E = E(B/rad B)`, the
+  trivial extension `(B, E)` is injective iff `B` is complete (and then PF). For a DVR `D`, `Q/D = E(D/𝔪)`.
+  DaRT records the error as `ERR_000011` (error location `CITE_000086`, corrected by Faith Thm 4C,
+  `CITE_000707`).
+
+## Y. C. Jeon, N. K. Kim and Y. Lee, *On fully idempotent rings*, Bull. Korean Math. Soc. 47 (2010), 715–726, Proposition 3.2(1), p. 724
+
+- **Result:** Proposition 3.2(1): for rings `Rᵢ` (`i ∈ I`), `∏ᵢRᵢ` is fully idempotent if and only
+  if every `Rᵢ` is. The paper's rings have identity, and "fully idempotent" means every factor ring
+  is semiprime (equivalently `I² = I` for every ideal `I`, equivalently `a ∈ (RaR)²` for every `a`;
+  their Lemma 1.2). For an arbitrary index set this is `METAPROP_000006` for `PROP_000016` (fully
+  semiprime: every proper ideal is semiprime, the same class), a cell DaRT leaves blank.
+- **Status:** the proof is **wrong**, and the statement is **false** for infinite products. The
+  finite case is true (`MP_5_P_16`), and the "only if" direction is true for any index set.
+- **Defect.** The proof of the "if" direction (every `Rᵢ` fully idempotent ⟹ `∏ᵢRᵢ` fully
+  idempotent) reads `a ∈ ∏ᵢ(RᵢaᵢRᵢ)² = (RaR)²` for `R = ∏ᵢRᵢ` and `a = (aᵢ)`. The inclusion it uses,
+  `∏ᵢ(RᵢaᵢRᵢ)² ⊆ (RaR)²`, is false. An element of `(RaR)²` is a finite sum
+  `∑_{k<n} uₖ·a·rₖ·a·vₖ` of *sandwiches*, with one `n` for all coordinates at once, whereas an element
+  of `∏ᵢ(RᵢaᵢRᵢ)²` may need unboundedly many sandwiches as `i` varies. Counterexample:
+  `Rᵢ = Mᵢ₊₁(ℚ)`, `aᵢ = E₀₀`. Each `Rᵢ` is simple, so `1 ∈ ∏ᵢ(RᵢaᵢRᵢ)²`. But a sum of `n` sandwiches
+  through `E₀₀` has rank `≤ n` in every coordinate, while `1` has rank `i + 1` in coordinate `i`, so
+  `1 ∉ (RaR)²`. This family does not refute the proposition, since `∏ᵢMᵢ₊₁(ℚ)` is von Neumann
+  regular (there one sandwich always suffices: `a = a·x·a·x·a` if `a = axa`).
+- **The statement is false, not just the proof.**
+  - *Reduction.* The class of fully idempotent rings is closed under arbitrary products if and only
+    if there is an absolute bound `N` such that, in every fully idempotent ring, every `a` is a sum
+    of `N` sandwiches `u·a·r·a·v`. (If such `N` exists, write each coordinate with `N` sandwiches and
+    assemble. Conversely, if `aₙ ∈ Rₙ` needs more than `n` sandwiches, then `(aₙ)ₙ ∈ ∏ₙRₙ` is not a
+    sum of any finite number of sandwiches.) So one fully idempotent ring with elements of unbounded
+    sandwich length is enough.
+  - *The ring `B`.* `B` is the direct limit of `Lvl n = ∏_{s=0}^{n} M_{Dₙ}(ℚ)` (all `n + 1` summands
+    of the same size `Dₙ`). Summand `0` is the *reservoir*, summands `1, …, n` are *towers*. With
+    `Lₙ = (n+1)·2^{n+5}` and `Cₙ = Lₙ + n + 1`, the unital embedding `Lvl n → Lvl (n+1)` is
+    block-diagonal with `Cₙ` blocks in each summand (so `D_{n+1} = Dₙ Cₙ`): the new reservoir gets
+    `Lₙ` copies of the old reservoir followed by one copy of each old summand `0, …, n`; an old tower
+    `s` gets `Lₙ` copies of itself followed by `n + 1` copies of the reservoir; the new tower `n + 1`
+    gets `Cₙ` copies of the reservoir. Every summand reaches the reservoir in one step and every
+    summand contains the reservoir one step later, so `B` is a simple (locally matricial)
+    `ℚ`-algebra.
+  - *The idempotents.* All elements below are diagonal `0/1` matrices. `q₀ = 0`. At level `J ≥ 1`,
+    `q_J` is the diagonal projection onto the positions of the new tower `J` that lie in the first
+    `⌊C_{J−1}/2⌋` blocks and whose reservoir source position is not used by any earlier `qⱼ`. The
+    `qⱼ` are pairwise orthogonal idempotents of `B`. Tracking normalized ranks: the earlier
+    idempotents never use more than `1/16` of the reservoir, `q_J` keeps at least `465/1024 − 1/32`
+    of tower `J` at every later level, and the tail `∑_{j₀ ≤ j < J} qⱼ` occupies at most
+    `2^{−(m+4)}` of tower `J`. Hence (*rank certificate*) for every `m` there is `j₀` such that for
+    all `J > j₀` and all levels `n ≥ J`, `m · rank(∑_{j₀≤j<J} qⱼ) < rank(q_J)` in tower `J`.
+  - *The ring `B((t))`* `= HahnSeries ℤ B`, Laurent series with coefficients in `B` and central `t`.
+    It is simple (Laurent series over a simple ring), hence fully idempotent.
+  - *Lower bound.* Fix `N`, take `j₀` from the certificate with `m = 2N`, and
+    `a = ∑_{i≥0} q_{j₀+i} tⁱ`. Suppose `a = ∑_{k<N} xₖ a rₖ a zₖ`. Put `P = q_{j₀} + ⋯ + q_{J−1}`
+    (commutes with `a`) and `q = q_J`, so `q a q = t^{J−j₀} q` and `a − aP` has `t`-order
+    `≥ J − j₀`. In each sandwich the part with both copies of `a` replaced by `a − aP` has order
+    `≥ 2(J − j₀) − D`, where `D` bounds the orders of the `xₖ, rₖ, zₖ`; for `J` large this exceeds
+    `J − j₀`. Multiplying by `q` on both sides and inverting a unit `1 − s` with `s` of positive
+    order then writes `q_J` as a sum of `2N` terms `α·P·β` in `B((t))` (a valuation analogue of a
+    Banach-algebra estimate). Truncating `α, β` to finitely many coefficients and correcting by
+    another unit pushes this decomposition down to `(Lvl n)((t))` for some finite level `n`, i.e. to
+    matrices over the field `ℚ((t))`. There it gives `rank(q_J) ≤ 2N · rank(P)` in tower `J`,
+    contradicting the certificate. So `a` is not a sum of `N` sandwiches, and `∏_ℕ B((t))` is not
+    fully idempotent.
+  - No published version of this construction is known to us. It cannot be replaced by a simpler
+    family: sandwich length is bounded by `1` in von Neumann regular rings, by `2` in the Weyl
+    algebras `Aₙ(k)`, char `0` (J. T. Stafford, *Module structure of Weyl algebras*, J. London
+    Math. Soc. (2) 18 (1978) 429–442, Cor. 3.2(b)), and by `Kdim R + udim R` in every simple left
+    Noetherian ring (J. T. Stafford, *Stable structure of noncommutative Noetherian rings II*,
+    J. Algebra 52 (1978), Thm 5.5).
+- **Lean (sorry-free):** `not_MP_6_P_16` in
+  `DartLean/Slop/RingProperties/P_16/MetaRefutations.lean` (arbitrary products of fully semiprime
+  rings need not be fully semiprime). The reduction is `MP_6_P_16_iff_uniformSandwichBound` in
+  `DartLean/Slop/RingProperties/P_16/Meta.lean`; the ring `B` and the rank certificate
+  (`rank_certificate`) are in `DartLean/Slop/Rings/R_100255/BratteliTowers.lean`; the lower bound is
+  `R_100255.exists_not_sandwichLen` in `DartLean/Slop/Rings/R_100255/Def.lean` (using
+  `DartLean/Slop/Valuation/HahnSandwich.lean`, `DartLean/Slop/Matrix/HahnMatrixRank.lean`, and
+  `HahnTruncation.lean` and `SandwichNormLowerBound.lean` in `DartLean/Slop/Rings/R_100255/`). The finite case is `MP_5_P_16`
+  (`DartLean/Slop/RingProperties/P_16/Meta.lean`).
+- **Said to be unclear in:** B. J. Gardner, *Radical classes closed under products*, An. Şt. Univ.
+  Ovidius Constanţa 21(3) (2013) 103–132, p. 107. His table lists hereditarily idempotent (= fully
+  idempotent) rings as product-closed "Yes(?) (Jeon, Kim, Lee [53])", and he writes "It is claimed
+  in [53] that products of hereditarily idempotent rings are hereditarily idempotent, but this is
+  unclear." He does not refute it. His counterexample for the weaker class of idempotent rings
+  (`R² = R`), from G. M. Bergman and N. Nahlus, *Homomorphisms on infinite direct product algebras,
+  especially Lie algebras*, J. Algebra (2011), arXiv:0910.5181, Lemma 31, is the same rank
+  obstruction as the counterexample to the inclusion above.
+- **Published errata:** none known.
+
+## A. A. Tuganbaev, *Rings Close to Regular*, Mathematics and Its Applications 545, Kluwer 2002, §23, p. 188 (finite products of π-regular rings)
+
+- **Claim:** the paragraph just before Thm 23.2: "It is directly verified that every factor ring of
+  a finite direct product of strongly π-regular (resp. π-regular) rings is a strongly π-regular
+  (resp. π-regular) ring." No argument is given. In Ex. 23.3 the proof of the ⟸ direction of (2)
+  ("is similar to the proof of (1)") needs it: the eventually-constant-sequence ring `R` is
+  π-regular if `A` and `B` are, because each element lies in a unital subring `≅ Aᵏ × B`. Here
+  π-regular means: for every `a` there are `b` and `n ≥ 1` with `aⁿ = aⁿbaⁿ`; strongly π-regular
+  means: for every `a`, `aⁿ ∈ aⁿ⁺¹A` for some `n ≥ 1` (Lemma 23.1).
+- **Status:** the strongly π-regular half is **true** (`MP_5_P_45`). The π-regular half is **false**:
+  there are π-regular rings `R`, `S` with `R × S` not π-regular (`not_MP_5_P_46`).
+- **Defect.** The obvious verification raises each coordinate's exponent to a common one. That
+  works for strongly π-regular rings, where `{n : aⁿ ∈ aⁿ⁺¹R}` is upward closed. For π-regular rings
+  `A(a) = {n ≥ 1 : aⁿ ∈ aⁿRaⁿ}` is **not** upward closed, even in finite rings. H.-P. Yu, *On
+  strongly π-regular rings of stable range one*, Bull. Austral. Math. Soc. 51 (1995) 433–437, p. 437,
+  takes `a = [[0,1],[0,x]] ∈ M₂(F[x]/(x²))` and shows that `a` is regular and `a²` is not; since
+  `a³ = 0`, `A(a) = ℕ⁺∖{2}`. For a product, `(a,b)ⁿ` is regular only when one `n` lies in both
+  `A(a)` and `A(b)`. π-regularity only says that `A(a)` meets every `kℕ⁺` (apply it to `aᵏ`), and two
+  such sets can be disjoint.
+- **Repair:** none for π-regular rings in general. The product `R × S` is π-regular whenever one
+  factor has `A(a)` cofinite for every `a` (e.g. it is strongly π-regular: then `aᵐ` is regular for
+  all large `m`). This covers abelian, bounded-index and PI π-regular rings, which are strongly
+  π-regular (P. Danchev and J. Šter, *Generalizing π-regular rings*, Taiwanese J. Math. 19(6) (2015)
+  1577–1592, Prop. 3.8 and the introduction, citing Azumaya). The proof of Ex. 23.3(2) ⟸ is valid
+  under such hypotheses. Whether Ex. 23.3(2) ⟸ itself fails is not settled here.
+- **Counterexample** (new; no published version known to us). Work over `K = 𝔽₂`.
+  - *Blocks.* For `k ≥ 1` let `χₖ = t^{k−deg Lₖ}·Lₖ` (monic, degree `k`), where `Lₖ ∈ K[t]` is monic,
+    `4·deg Lₖ ≤ k`, and every power of every fixed nonzero polynomial divides `Lₖ` for all large
+    `k`. Let `Vₖ = K[t]/(χₖ)`, with basis `1, t, …, t^{k−1}`.
+  - *The ring `Q`.* In `∏ₖ End_K(Vₖ)`, let `m_g` be multiplication by `g` (mod `χₖ`) and
+    `D_g = ⌊·/g⌋` (Euclidean quotient of the degree-`< k` representative) in every block. `Q` is
+    the subring generated by all `m_g`, `D_g` (`g ≠ 0`) plus the ideal `⊕ₖ End_K(Vₖ)` of
+    finitely supported families. `Q` is countable and **von Neumann regular**: modulo the "small"
+    families every element is congruent to some `m_h D_g` and the quotient is a homomorphic image of
+    `K(t)`; small elements are regular modulo `⊕ₖ End(Vₖ)`; Goodearl's lemma (K. R. Goodearl,
+    *Von Neumann Regular Rings*, Lemma 1.3) assembles these.
+  - *The triangular ring.* Let `μ_φ(f)` be the coefficient of `t^{k−1}` in `φ·f mod χₖ`,
+    `ξₖ = t^{h−deg Lₖ}Lₖ` with `h = ⌊k/2⌋`, `ψₖ = t^{k−1−h−deg Lₖ}Lₖ`, and `x = (ξₖ ⊗ μ_{ψₖ})ₖ`
+    (rank one in each block). Let `M = QxQ` (additive span of `q x q'`) and
+    `T = {[[s, m],[0, t]] : s, t ∈ Q, m ∈ M} ⊆ ∏ₖ M₂(End_K Vₖ)`. For `S ⊆ ℕ` let `T_S` be the image
+    of `T` under restriction to the blocks in `S`.
+  - *Blockwise criterion.* For `y = [[s, m],[0, t]]`, `yⁿ = [[sⁿ, Dₙ],[0, tⁿ]]` with
+    `Dₙ = ∑_{i<n} sⁱ m t^{n−1−i}`. Call `(y, n)` *good in block k* if `Dₙ(ker tⁿ) ⊆ im sⁿ` there.
+    Since `Q` is regular, `yⁿ` is regular in `T_S` iff `(y, n)` is good in every block of `S`.
+    Every `(y, n)` with `n ≥ 2k` is good in block `k` (Fitting's lemma on `Vₖ ⊕ Vₖ`).
+  - *Bad element.* `y* = [[N, x],[0, N]]` with `N = D_t`: in block `k`, `Nᵏ = 0` while
+    `Dₖ = 1 ⊗ μ₁ ≠ 0` (only the term `i = ⌊k/2⌋` survives), so `(y*, k)` is not good in block `k`.
+  - *Germ lemma.* Every `q ∈ Q` has a symbol `σ(q) ∈ K(t)` (`m_g ↦ g`, `D_g ↦ 1/g`, finitely
+    supported ↦ `0`): for each `ρ ∈ K(t)`, eventually `q(ρξₖ) = σ(q)ρξₖ` and
+    `μ_{ρψₖ} ∘ q = μ_{σ(q)ρψₖ}`. From this, for every `y ∈ T` and every `n ≥ 2`, `(y, n)` is good in
+    all sufficiently large blocks.
+  - *Diagonalization.* Enumerate `T = {y₀, y₁, …}` and choose `1 = L₀ < L₁ < ⋯` such that for all
+    `i ≤ j + 1`, every `(yᵢ, n)` with `2 ≤ n ≤ 2Lⱼ` is good in all blocks `≥ L_{j+1}`. Let `S₁`
+    (`S₂`) be the union of the intervals `[Lⱼ, L_{j+1})` with `j` even (odd). Each `T_{S_r}` is
+    π-regular: given `yᵢ`, pick `j ≥ i` with `[Lⱼ, L_{j+1}) ⊄ S_r` and `n = 2Lⱼ`; blocks `< Lⱼ` are
+    good by Fitting and blocks `≥ L_{j+1}` by the choice of `L_{j+1}`. But `(y*|S₁, y*|S₂)` is not
+    π-regular in `T_{S₁} × T_{S₂}`: for any `n ≥ 1`, block `n` lies in `S₁` or `S₂` and `(y*, n)` is
+    bad there.
+- **Lean (sorry-free):** `MP_5_P_45` in `DartLean/Slop/RingProperties/P_45/Meta.lean` (finite
+  products of strongly π-regular rings are strongly π-regular); the refutation `not_MP_5_P_46` in
+  `DartLean/Slop/RingProperties/P_46/MetaRefutations.lean` (a product of two π-regular rings need
+  not be π-regular), with the model in `DartLean/Slop/Rings/R_100257/` (regularity of `Q`:
+  `ChiData.isVonNeumannRegular_Q` in `Regular.lean`) and the diagonalization in
+  `DartLean/Slop/Products/PiRegularDiagonal.lean` (`Hyp.exists_split`).
+- **Published errata:** none known.
+
+### Downstream citations
+
+Both papers cite this book for the expectation that a finite product of π-regular rings need not be π-regular.
+That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite.
+
+- **P. Danchev and J. Šter, *Generalizing π-regular rings*, Taiwanese J. Math. 19(6) (2015) 1577–1592, Ex. 3.3(2),
+  p. 1582:** whether a finite product of π-regular rings is π-regular is "not known to the authors", "but it seems that
+  in general this is not the case (see [38])". [38] is this book.
+- **P. V. Danchev, *A symmetric generalization of π-regular rings*, Ricerche Mat. 73(1) (2024) 179–190, §3
+  (preprint: arXiv:1912.02579, same sentence):** "it cannot be expected that these finite direct products will be again
+  (strongly) π-regular even in the case of two direct components – see, e.g., [32]". [32] is this book. The aside also extends the claim to
+  strongly π-regular rings, where it is false: a finite product of strongly π-regular rings is strongly π-regular
+  (`MP_5_P_45`; raise each coordinate's exponent to the maximum).
+
+## C. Faith and S. Page, *FPF Ring Theory: Faithful Modules and Generators of Mod-R*, LMS Lecture Note Series 88, CUP 1984, Theorems 4.6 and 4.15 (one-sided case)
+
+- **Result:** Thm 4.6 (p. 4.6) says that the following are equivalent for a ring `R`: (4.6.1) `R` is a Noetherian prime
+  right FPF ring; (4.6.2) `R` is a bounded Dedekind prime ring; (4.6.3) `R` is a Noetherian prime left FPF ring.
+  Thm 4.15 (p. 4.11) repeats this: "4.15.1 R is a Noetherian prime right (left) FPF ring" ⟺ "4.15.2 R is a bounded
+  Dedekind prime ring". The introduction to Chapter 2 (p. 2.2) says the same: "two-sided FPF Noetherian prime rings are
+  hereditary, as are Noetherian prime one-sided FPF rings, a result proved in Chapter 4".
+- **Status:** **gap** in the one-sided implication 4.6.1 ⟹ 4.6.2, and likewise in 4.15.1 ⟹ 4.15.2 when FPF is assumed
+  on one side only. One step of the printed proof is unjustified, and no other source known to us proves the
+  statement, so it is open. The two-sided case is proved in the book (3.21, 4.24), and its consequence "hereditary on
+  both sides" is formalized in Lean, sorry-free. The analysis of the defect is informal, independently checked.
+- **Definitions:** a ring is right FPF if every finitely generated faithful right module is a generator of mod-`R`
+  (Def. 1.1B); left FPF is the same condition for left modules. Below, `R` is a Noetherian prime ring, `Q` is its
+  classical quotient ring, and for a nonzero ideal `I` of `R`:
+  - `I' = {q ∈ Q : Iq ⊆ R}`;
+  - `O_l(I) = {q ∈ Q : qI ⊆ I}`, which equals `End(I_R)`.
+- **Defect:** assume 4.6.1. The proof of 4.6 must show that `II' = R` for every nonzero ideal `I`. It puts
+  `S = End(I_R)` and concludes "by 4.4 and 4.5 S = R".
+  - *Thm 4.4 does not apply to `S`.* Thm 4.4 (p. 4.6) reads "If R is a right Noetherian prime right FPF ring, R is a
+    maximal right order in Q." Its proof shows the following: if `R ⊆ S ⊆ Q` and `dS ⊆ R` for a regular element `d`,
+    then `S = R`. That is correct. But the overring `S = O_l(I)` satisfies only `O_l(I)c ⊆ R` for a regular `c ∈ I`.
+    This is the same condition on the other side. Nothing in the proof gives a regular `d` with `dO_l(I) ⊆ R`. Such a
+    `d` exists if `R` is left bounded, that is, if `Rc` contains a nonzero ideal. Right FPF gives only right
+    boundedness (the book's "1.13B", which is Prop. 1.3B).
+  - *Prop. 4.5 is not the gap.* Prop. 4.5 (p. 4.6) says that `End(I_R)` is a finitely generated left `R`-module. Its
+    proof writes `I = Σ Rxᵢ` with left generators `xᵢ` and assigns a matrix to a right-linear map `f ∈ End(I_R)`. This
+    does not define an injective map into `Mₙ(R)`. The conclusion of 4.5 is still true here: `O_l(I) ⊆ Rc⁻¹`, so
+    `O_l(I)` is a submodule of a cyclic left module over a left Noetherian ring.
+  - *Lenagan's theorem comes too late.* The proof obtains left boundedness only in its last line: "by 1.13B R is right
+    bounded and by 4.2 left bounded". That uses Lenagan's Thm 4.2B, which needs the invertibility of ideals that the
+    step in question is meant to prove. So 4.2B cannot supply the left boundedness that the step needs.
+  - *The tools of Chapter 3 do not apply.* 3.21.1 needs FPF on the other side. 3.21.2, 3.23.2 and 3.23.3 need `I` to
+    generate both mod-`R` and `R`-mod. The book's own proof of 4.24 obtains Dedekind only "In case the assumptions are
+    placed on both sides".
+  - *No later source closes the gap.*
+    - T. G. Faticoni, *FPF rings I: The Noetherian case*, Comm. Algebra 13 (1985) 2119–2136, assumes FPF on both sides
+      (Thm 1.6, Cor 1.7, Thm 2.4). Its one-sided Cor 2.2 (left Noetherian, right FPF, right order in a QF ring) gives
+      only right essential boundedness.
+    - The introduction to Chapter 5 of the book (p. 5.1) says "It is not known if one sided FPF and Noetherian is
+      enough to achieve a splitting into a product of Dedekind domains and Quasi Frobenius rings".
+    - C. Faith, *Rings and Things and a Fine Array of Twentieth Century Associative Algebra*, AMS 1999, Thm 5.48,
+      states the Noetherian splitting without naming a side.
+- **Repair:** assume FPF on both sides, or right FPF together with left boundedness. Without one of these, the
+  one-sided case reduces to the following statement: `M' ≠ R` for every nonzero maximal ideal `M`. A proof would show
+  that every Noetherian prime right FPF ring is left bounded. A counterexample would be a Noetherian prime ring that
+  is bounded on the right and not on the left. Compare K. R. Goodearl and R. B. Warfield, *An Introduction to
+  Noncommutative Noetherian Rings*, 2nd ed., CUP 2004, p. 156: "there are no known examples of noetherian rings which
+  are fully bounded on one side but not on the other".
+- **Lean:** all of the following are sorry-free.
+  - `T_100253` (`DartLean/Slop/RingTheorems/T_100253.lean`): a prime ring that is FPF on both sides and Noetherian on
+    both sides is hereditary on both sides. Its docstring records the failed attempt at the one-sided statement.
+  - `DartLean.FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`
+    (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`) is the result behind `T_100253`. The same file proves the
+    one-sided version under left boundedness (`hereditary_of_rightFPF_of_leftBounded`) and under the hypothesis "every
+    nonzero ideal generates `R`-Mod" (`hereditary_of_rightFPF_of_leftGenerator`).
+  - Lenagan's step is in `DartLean/Slop/ChainConditions/InvertibleIdealLenagan.lean`.
+- **Published errata / prior reports:** none known. Faticoni 1985, T. G. Faticoni, *Localization in finite-dimensional
+  FPF rings*, Pacific J. Math. 134 (1988) 79–99, and Faith 1999 do not mention the gap.
+
+## G. Baccella, *On flat factor rings and fully right idempotent rings*, Ann. Univ. Ferrara Sez. VII (N.S.) 26 (1980) 125–141, Lemma 4.3 and Thm 4.5
+
+- **Result:** Lemma 4.3 (p. 139): "A prime fully idempotent ring is right and left nonsingular." Here *fully idempotent*
+  is Courter's notion (every two-sided ideal is idempotent, p. 135), which every fully right idempotent ring satisfies.
+  Thm 4.5 (p. 140): for a ring R, (a) R is fully right idempotent and has finite right (resp. left) dimension;
+  (b) R is a fully right idempotent right (resp. left) Goldie ring; (c) R is isomorphic to a direct product of finitely
+  many simple right (resp. left) Goldie rings — are equivalent. The proof of (a) ⟹ (b) goes through Lemma 4.4, whose proof
+  uses Lemma 4.3.
+- **Status:** Lemma 4.3 is **false**. M. Medina-Bárcenas and A. Ç. Özcan, *Primitive submodules, co-semisimple and regular
+  modules*, Taiwanese J. Math. 22 (2018) 545–565, Remark 5.17, gave a counterexample: Bergman's prime uniform ring
+  (A. W. Chatters, C. R. Hajarnavis, *Rings with Chain Conditions*, Pitman 1980, Ex. 1.36). They left open the case Baccella's
+  later papers use, "a prime right V-ring is right nonsingular" ("we do not have a proof or a counterexample"). B. Davvaz,
+  Z. Nazemian, A. K. Srivastava, J. Algebra Appl. 18 (2019) 1950032, §3, also note that Lemma 4.3 is wrong, with the same
+  example, and pose that case as Question 3. That case is also false (ring A below). Bergman's ring is neither fully right nor fully left idempotent: for a basis element t ≠ 1 of
+  its ideal U, every product g·t·h (g, h basis elements) is > 1 in the order used there, so t ∉ tRtR and t ∉ RtRt. So it
+  does not refute Thm 4.5. **Thm 4.5 (a) ⟹ (b) and (a) ⟹ (c), right version, are false** (ring B below). The left
+  versions are true (see Repair).
+- **Counterexamples.** Both rings are opposites of skew monoid rings R = F ∗ M = ⊕_{m∈M} F·m, with m·f = m(f)·m:
+  - M = S₀ ∪ {1}, where S₀ is a countable semigroup of injective, non-surjective maps X → X of a countable set X, composed
+    right to left. S₀ is left simple (for m, m′ ∈ S₀ some n ∈ S₀ has nm = m′), and every finite E ⊆ S₀ has a common left
+    identity in S₀. Then U = ⊕_{m∈S₀} F·m is an ideal with R/U ≅ F, and U = Rm for every m ∈ S₀.
+  - F is a field on which M acts faithfully by injective ring endomorphisms. Start from k(X) (m acts by x ↦ m(x)) and take the
+    union F_∞ of an ω₁-chain of M-field extensions. Each step adjoins solutions of all countable consistent linear systems
+    D_i·g = c_i over F ∗ M. This makes the left module F_∞ injective (Baer's criterion, since left ideals are countably
+    generated) and the annihilator of every left ideal L ⊉ U nonzero.
+  - Then **R is prime and left primitive**: F_∞ is a faithful simple left module. **R is a left V-ring**: its simple left
+    modules are F_∞ and R/U. F_∞ is injective by construction. R/U is injective because every x ∈ U has a left unit w ∈ U
+    (wx = x). **Its ideals are exactly 0, U, R**, and every ideal is idempotent.
+  - **Z(_R R) = U ≠ 0**: l(m) is an essential left ideal for each m ∈ S₀. Given a ≠ 0, a counting argument with
+    "colouring" maps b_c ∈ S₀ finds b with ba ≠ 0 and bam = 0. For this S₀ must contain enough colouring maps.
+  - Hence Rᵒᵖ is prime, right V (so fully right idempotent and right GV), and not right nonsingular.
+  - **A** (X = ℕ × ℕ, S₀ a countable closure, under the demands above, of a seed of injections with image in some
+    {x : x₁ < n}): **Aᵒᵖ is prime, right V and not right nonsingular**. It refutes Lemma 4.3 in both readings (fully right
+    idempotent, and Courter's fully idempotent).
+  - **B** (X a rigid countable linear order, S₀ a countable semigroup of "tame" order-embeddings X → X, closed under the
+    demands above and under further transport maps; images determine elements): **B is left uniform** (Ra ∩ Rb ≠ 0 for all
+    nonzero a, b). So **Bᵒᵖ is prime, right V, right uniform (finite right dimension) and not right Goldie**: a semiprime right
+    Goldie ring is right nonsingular, and Z((Bᵒᵖ)_{Bᵒᵖ}) = Uᵒᵖ ≠ 0. Bᵒᵖ is prime and not simple, so it is not a finite
+    product of simple rings.
+- **Repair:** the left versions hold without Lemma 4.3. A fully right idempotent ring is left nonsingular: if x ∈ Z_l(R),
+  write x = xz with z ∈ RxR ⊆ Z_l(R); then Rx ∩ l(z) = 0 and l(z) is essential, so x = 0. (For right V-rings this is
+  G. O. Michler, O. E. Villamayor, *On rings whose simple modules are injective*, J. Algebra 25 (1973) 185–201, Cor. 2.2 and
+  Lemma 2.3(b).) Left nonsingular with finite left dimension gives ACC on left annihilators, so the ring is left Goldie.
+  Lean proves this for right V-rings: `DartLean.P_86_left_of_P_75_right_of_P_85_left` (`DartLean/Slop/Socle/VRingLeftNonsingular.lean`) and
+  `DartLean.T_100314` (a semiprime right V-ring has finite left uniform dimension iff it is left Goldie). There is no repair
+  for the right versions.
+- **Lean (sorry-free):** `Slop/Counterexamples/Baccella1980Lemma43.lean`: `DartLean.not_baccella1980_lemma43` (prime ∧ fully
+  right idempotent ⟹ right nonsingular is false) and `DartLean.not_baccella1980_lemma43_P_16` (the same for Courter's fully
+  idempotent), witness Aᵒᵖ = `(R_101576 p ℚ)ᵐᵒᵖ`. `Slop/Counterexamples/Baccella1980Thm45.lean`:
+  `not_baccella1980_thm45_a_imp_b`, `not_baccella1980_thm45_a_imp_c`, `not_baccella1984_thm25_1_imp_2`,
+  `not_baccella1984_thm25_1_imp_3`, `not_tuganbaev2003_3_2_2`, witness Bᵒᵖ =
+  `(R_101578 ℚ)ᵐᵒᵖ`. The constructions are in `Slop/Rings/R_101576/`, `Slop/Rings/R_101578/` and `Slop/SkewMonoidField/`. The
+  Lean "Goldie" conclusion (finite dimension ∧ ACC on annihilators) is weaker than Baccella's (a right order in a semisimple
+  ring), so the refutations are at least as strong as the stated results.
+
+### Downstream citations
+
+- **G. Baccella, *Generalized V-rings and von Neumann regular rings*, Rend. Sem. Mat. Univ. Padova 72 (1984) 117–133,
+  Thm 2.5:** (1) R is a semiprime right GV-ring with finite right (resp. left) Goldie dimension ⟺ (2) R is a semiprime right
+  GV-ring and a right (resp. left) Goldie ring ⟺ (3) R is a finite direct product of simple right V-rings that are right
+  (resp. left) Goldie. The proof uses Thm 4.5. **(1) ⟹ (2) and (1) ⟹ (3), right version, are false**: Bᵒᵖ is a semiprime
+  right GV-ring of finite right dimension that is not right Goldie. Lean: `not_baccella1984_thm25_1_imp_2`,
+  `not_baccella1984_thm25_1_imp_3`.
+- **A. A. Tuganbaev, "Max rings and V-rings", *Handbook of Algebra* 3 (2003) 565–584, 3.2(2):** restates Baccella 1984
+  Thm 2.5: a semiprime right GV-ring is right (resp. left) finite-dimensional ⟺ right (resp. left) Goldie ⟺ a finite direct
+  product of simple right V-rings that are right (resp. left) Goldie. **The right half is false** (Bᵒᵖ). Lean:
+  `not_tuganbaev2003_3_2_2`, and `not_baccella1984_thm25_1_imp_3` for the product condition.
+- Davvaz–Nazemian–Srivastava, arXiv:1605.05009v1, Thm 3.1 also uses Lemma 4.3. The published version drops it (Srivastava
+  2011 entry, downstream citations).
+
+## F.-V. Kuhlmann, *Elimination of ramification I: The generalized stability theorem*, Trans. Amer. Math. Soc. 362 (2010) 5697–5727, proof of Prop. 4.13 (p. 5721; mixed-characteristic residue-transcendental case)
+
+- **Result:** Prop. 4.13 is the normal form used for the Kummer degree-`p` step of the generalized stability theorem
+  (Thm 1.1) when `char K = 0`. Here `F` is a henselized inertially generated function field over `K`, with valuation
+  `v` and residue characteristic `p`. The set `B` is the lifted Frobenius-closed basis of Lemma 4.11: its elements
+  have value 0, it contains `1`, it is closed under `p`-th powers, and its residues form a Frobenius-closed basis of
+  `F̄|K̄`. The proposition says that `E = F(ϑ)` with `ϑ^p = r·u`, where `u = 1 + Σ_{i∈I} c_i u_i` with `1 ≠ u_i ∈ B`,
+  `0 < v c_i ≤ p/(p−1)·vp`, and `u_i ∈ B^p ⇒ v c_i > vp`. If every `v c_i ≥ vp/(p−1)`, it also allows every `u_i` to
+  be a non-`p`-th power in `B`. It concludes that `[E : F] = p`.
+- **Status:** **true, proof repaired.** The repair is informal. A weaker normal form, which suffices for Thm 1.1, is
+  formalized in Lean, sorry-free (see **Lean**). The gap is small. The proof justifies the coefficient conditions in
+  one sentence: "All further properties stated for the summands `c_i u_i` in the proposition are now obtained by a
+  replacement procedure as in the proof of Proposition 4.6" (p. 5721). The termination argument of Prop. 4.6 is a
+  descent on an exponent `ν`. It relies on products of monomials being monomials, and it does not transfer to a
+  general basis `B`. A short descent on values, using only tools from the paper, replaces it.
+- **Defect:** the proof of Prop. 4.6 takes the largest `ν` such that some summand is a `p^ν`-th power, and divides `u`
+  by `(1 + Σ z_j)^{p^ν}`. It argues (p. 5714): "Since the summands ≠ c₀ in y aren't p^ν-th powers, the products
+  aren't either." It then concludes by "Iterating this process until we finish with ν = 1". For a general
+  Frobenius-closed basis `B`, a product of basis elements is not a basis element and must be re-expanded in `B`.
+  Already at the residue level, that expansion can contain basis elements that are `p^ν`-th powers. For example, take
+  the field `k(t)` with the partial-fraction basis `{t^i} ∪ {(t−a)^{−n}}`. The expansion of `1/(t−a) · 1/(t−b)^p`
+  contains the term `(b−a)^{−1}(t−b)^{−p}`. So the maximal `ν` need not drop, and the descent on `ν` is not justified
+  as written.
+- **Repair:** a descent on values.
+  - Call a summand `c·b` *bad* if `b ∈ B^p \ {1}` and `v c ≤ vp`. Let `δ` be the least value of a summand, and let
+    `β` be the least value of a bad summand.
+  - Let `z_j^p` run over the bad summands, and divide `u` by `(1 + Σ z_j)^p`. As in Prop. 4.6,
+    `u' ≡ 1 + y·Σ_k (−Z)^k` with `Z = Σ z_j^p`, up to coefficients of value `> vp`.
+  - Re-expand the products of basis elements in `B`. The expansion is approximate; it uses the density of the `K`-span
+    of `B`. Its coefficients have value `≥ 0`, because `B` is valuation independent and the products have value 0. So
+    every new summand has value `≥ δ + β`.
+  - Thus `δ` does not decrease, and `β` grows by at least `δ` in each round. Since `F` has rank 1, the process stops
+    after at most `vp/δ` rounds.
+  - Then divide by `1 + c`, where `c` is the coefficient of the basis element `1` (a `p`-th power in `K`), and drop
+    the summands of value `> p/(p−1)·vp` (Cor. 2.11 a)).
+  - The optional clause is applied after this main normal form, so each remaining summand `c·w^p` has
+    `v(c·w^p) > vp`. Replace `c·w^p` by `−p·c^{1/p}·w` (Cor. 2.11 d)). This replacement is exact, since `w ∈ B`. It
+    terminates because basis elements have finite height.
+  - The argument needs neither a discrete valuation nor `K` algebraically closed.
+- **Lean:** sorry-free, for a weaker normal form. The full normal form of Prop. 4.13 is not formalized.
+  - `DartLean.exists_good` (`DartLean/Slop/RingTheorems/T_100336/KuhlmannStability/MixedChar/Normalize.lean`) proves
+    a leading-coefficient version of the normal form, with a two-phase termination argument (`phase1`, `phase2`).
+  - Its hypotheses: `K` is algebraically closed; the valuation subring `O` of the field `N` (the paper's `F`)
+    satisfies `IsRankOneComplete O`; `B` satisfies `MixedData K O p B`. The predicate `IsRankOneComplete O`
+    (`DartLean/Slop/Valuation/RankOneComplete.lean`) says that `O` has Krull dimension `≤ 1` and is `ϖ`-adically
+    complete for some nonzero `ϖ` in its maximal ideal. The formalization works with complete rank-one fields where
+    the paper works with henselizations of rank 1.
+  - This suffices for `DartLean.isDefectless_of_isGalois_of_charZero`
+    (`DartLean/Slop/RingTheorems/T_100336/KuhlmannStability/MixedChar.lean`), and hence for Thm 1.1 and `T_100336`.
+    There the hypothesis `IsRankOneComplete O` is part of `IsInertiallyGenerated K N O`.
+- **Published errata / prior reports:** none known.
+
+## S. Lyu, *The Japanese and universally Japanese properties for valuation rings and Prüfer domains*, J. Algebra 688 (2026) 718–734, Remark 9 (p. 721)
+
+- **Claim:** Remark 9: "The ring `O(ℂ)` of complex entire functions is not universally Japanese." The argument given is
+  as follows. For a maximal ideal `𝔪` not of the form `(z − a)`, the value group of `O(ℂ)_𝔪` is a non-principal
+  ultraproduct of `ℤ`. "Therefore `O(ℂ)_𝔪` is not N-2 by Lemma 18, same for `O(ℂ)` by [Stacks, Tag 032G]." Here N-2
+  (Japanese) means that the integral closure in every finite extension of the fraction field is finite (Def. 1). This
+  bears on `RING_000037 × PROP_000138/139`.
+- **Status:** **false.** `O(ℂ)` is N-2. It is a Bézout, hence Prüfer, domain, so by Lyu's own Thm 4 (a Prüfer domain is
+  N-2 iff it is universally Japanese) it is universally Japanese.
+- **Defect.** The remark misapplies Lemma 18: a valuation ring with value group `Γ` is N-2 ⟺ it is defectless and either
+  `Γ` is divisible, or `Γ` has a least positive element `ε` with `Γ/ℤε` divisible. Take `Γ = *ℤ = ℤ^ℕ/𝒰`, Lyu's value
+  group. It has least positive element `1`. Also `*ℤ/ℤ` is divisible: for `n ≥ 1` and `γ ∈ *ℤ`, write
+  `γ = n⌊γ/n⌋ + (γ mod n)` coordinatewise. The remainder takes only the values `0,…,n−1`, so it is `𝒰`-almost constant,
+  that is, a standard integer. Finally, the residue field of `O(ℂ)_𝔪` contains `ℂ`, so it has characteristic 0, and a
+  valuation ring with residue characteristic 0 is defectless. So Lemma 18, applied to Lyu's own value-group description,
+  says that `O(ℂ)_𝔪` **is** N-2. The conclusion `O(ℂ)` N-2 is proved below without that description.
+- **Repair:** delete Remark 9. The main theorems of the paper do not depend on it.
+- **Lean (sorry-free):** `DartLean.P_138_R_37` in `DartLean/Slop/Rings/R_37/Properties.lean` states that the ring of
+  entire functions is N-2. Its proof uses only the point localizations `O(ℂ)_{(z−s)}`, which are PIDs (DVRs), and none
+  of the non-point maximal ideals. Let `A` be a domain with fraction field `K`, and let `O_s` (`s ∈ S`) be PID overrings
+  with `⋂ O_s = A`. Assume that `A` interpolates modulo every `d ≠ 0`: for any `x_s ∈ O_s` there is `a ∈ A` with
+  `a − x_s ∈ d·O_s` for all `s`. The abstract theorem `DartLean.finite_integralClosure_of_local`
+  (`DartLean/Slop/CommutativeAlgebra/FiniteIntegralClosureOfLocal.lean`) shows that then the integral closure of `A` in every finite
+  separable `L/K` is a finite `A`-module. Its proof bounds the closure by a trace-dual lattice, takes local bases over
+  each PID `O_s`, and glues them by interpolation. For `O(ℂ)` the interpolation hypothesis is the Mittag-Leffler
+  theorem, and the intersection hypothesis is divisibility by orders of zeros (`DartLean/Slop/Rings/R_37/EntireLocal.lean`).
+  Characteristic 0 makes every finite extension separable. Universal Japaneseness then follows from the formalized rule
+  `T_100336` (Lyu, Thm 4) together with Bézout ⟹ Prüfer.
+- **Published errata:** none found.
+
+## A. N. Alahmadi, S. K. Jain, A. Leroy, A. Sathaye, *Decompositions into products of idempotents*, Electron. J. Linear Algebra 29 (2015), 74–88, Lemma 3.7
+
+- **Result:** Lemma 3.7 (p. 82): "A simple right (or left) self-injective ring is unit regular and hence right
+  (or left) QE and Dedekind finite." In DaRT terms: simple (`PROP_000003`) ∧ right self-injective
+  (`PROP_000080`) ⟹ unit regular (`PROP_000013`) ∧ Dedekind finite (`PROP_000041`), and the mirror statement.
+- **Status:** **false**, informal. The counterexample is a published textbook example (Goodearl, Example 10.11,
+  cited below). The analysis of the defect is informal. What survives: a simple right self-injective ring is von
+  Neumann regular.
+- **Definitions:** as in the paper (§1). An element `a` of a ring `R` is *unit regular* if `aua = a` for some unit
+  `u`, and `R` is unit regular if every element is. `R` is *Dedekind finite* (directly finite) if `ab = 1` implies
+  `ba = 1`. QE abbreviates quasi-Euclidean. In the proof of the lemma, "singular element" is used as a synonym of
+  "non-unit". For `a ∈ R`, `r(a)` and `l(a)` denote the right and left annihilators of `a`.
+- **Defect:** the proof reads: "Such a ring, by Utumi's theorem, is regular (cf [21]). By invoking a result due to
+  O'Meara (cf. Theorem 2.8, [8]), every singular element, equivalently, non-unit is a product of idempotents. Thus
+  each non-unit is unit regular." Here [8] is J. Hannah, K. C. O'Meara, *Products of idempotents in regular rings,
+  II*, J. Algebra 123 (1989) 223–239. The cited theorem is correct but misapplied.
+  - Hannah–O'Meara Theorem 2.8 (p. 235): for `R` right self-injective and regular, an element `a` is a product of
+    idempotents if and only if `Rr(a) = l(a)R = R(1 − a)R`.
+  - In a simple ring, `R(1 − a)R = R` for `a ≠ 1`. So a non-unit `a` is a product of idempotents if and only if
+    `r(a) ≠ 0` and `l(a) ≠ 0`.
+  - This holds for every non-unit only when `R` is directly finite. Suppose `yx = 1 ≠ xy`. Then `x` is a non-unit
+    with `r(x) = 0 ≠ l(x)`, so `x` is not a product of idempotents.
+  - The same conclusion follows directly. If a product of idempotents `e₁⋯eₙ` has zero right annihilator, then
+    `eₙ = 1`, then `eₙ₋₁ = 1`, and so on, so the product equals `1`.
+  - So the argument silently assumes direct finiteness, which is part of what the lemma claims.
+- **Counterexample:** K. R. Goodearl, *Von Neumann Regular Rings*, Pitman 1979, Example 10.11 (pp. 114–115).
+  - Let `V` be an infinite-dimensional vector space over a field `F`. Put `Q = End_F(V)` and
+    `M = {x ∈ Q : dim xV < dim V}`. Let `R` be the maximal right quotient ring of `Q/M`.
+  - `Q/M` is a simple regular ring, and `R` is simple, regular and right self-injective (of Type III).
+  - `R` is not Dedekind finite. Since `V ≅ V ⊕ V`, there are `x, y ∈ Q` with `yx = 1` and `xy` a projection whose
+    kernel has dimension `dim V`. Then `1 − xy ∉ M`, so `yx = 1 ≠ xy` already in `Q/M ⊆ R`.
+  - Hence `R` is not unit regular either.
+  - The opposite ring `Rᵒᵖ` refutes the left version.
+- **Repair:** the true part is Utumi's theorem: a simple right self-injective ring is von Neumann regular
+  (`J(R) = Z(R_R)`, and `R/J(R)` is regular). Unit regularity and Dedekind finiteness hold when the ring is
+  self-injective on **both** sides: by Goodearl, *Von Neumann Regular Rings*, Theorem 9.29, a regular, right
+  self-injective, left ℵ₀-injective ring is directly finite, and hence it is unit regular by Theorem 9.17.
+- **Lean:** none.
+- **Published errata / prior reports:** none known.
+
+## S. Page, *Regular FPF rings*, Pacific J. Math. 79 (1978) 169–176, Proposition 3
+
+- **Result:** Prop. 3 (p. 171): "Let R be a ring with Z(R) = 0. If R is left FPF then every left ideal is an essential
+  submodule of a direct summand of R." In DaRT's terms the claim is: left nonsingular ∧ left FPF ⟹ left CS.
+- **Status:** **false**, formalized in Lean, sorry-free, for the mirror image of Prop. 3 (right nonsingular ∧ right
+  FPF ⟹ right CS): the ring `Λ` below is right nonsingular and right FPF but not right CS. What survives:
+  - Prop. 4 (regular left FPF ⟹ left self-injective) is proved from Prop. 3, and it is still true. For regular rings
+    the step "essential in a direct summand" holds by Faith–Page 1984, 3.13A–C, whose proof goes through the flat
+    epimorphism `R → Q` (3.12) instead.
+  - Thm 9 (a regular ring is left FPF if and only if it is left self-injective of bounded index) is unaffected.
+- **Definitions:** `Z(R)` is the left singular ideal. A ring is left FPF if every finitely generated faithful left
+  module generates `R`-Mod (p. 169). A ring is left CS if every left ideal is essential in a direct summand of `_R R`.
+  For a left ideal `L`, `L^⊥ = {x : Lx = 0}` is its right annihilator. "Faith–Page 1984" is C. Faith and S. Page, *FPF Ring Theory*,
+  LMS Lecture Note Series 88, CUP 1984.
+- **Defect:** let `L` be a left ideal and `B` a complement of `L`. The proof tests the FPF property on
+  `M = R/L ⊕ R/B` and concludes `L^⊥ + B^⊥ = R`. The test gives only `1 ∈ R·L^⊥ + R·B^⊥`, which is the trace ideal.
+  The stronger claim `L^⊥ + B^⊥ = R` already fails in the ring `M₂(ℤ)`, which is nonsingular and FPF, although the
+  conclusion of Prop. 3 holds there:
+  - let `e = [[1, 1/2], [0, 0]] ∈ M₂(ℚ)`, `L = M₂(ℚ)e ∩ M₂(ℤ)` and `B = M₂(ℚ)(1 − e) ∩ M₂(ℤ)`, a complement of `L`;
+  - then `L^⊥ = (1 − e)M₂(ℚ) ∩ M₂(ℤ)` and `B^⊥ = eM₂(ℚ) ∩ M₂(ℤ)`;
+  - if `1 = x + y` with `x ∈ L^⊥` and `y ∈ B^⊥`, then `y = e`, and `e ∉ M₂(ℤ)`.
+- **Counterexample** (mirror image). Let `T = K[t; α, δ]` be Cohn's simple left PID (`RING_000118`; P. M. Cohn,
+  *Skew Fields*, CUP 1995, Ch. 2, Ex. 8), with `ta = α(a)t + δ(a)` and `α` not onto, and let `D` be its left quotient
+  division ring. Let `R = {x ∈ ∏_ℕ D : xₙ ∈ T for all but finitely many n}` and `Λ = M₂(R)`.
+  - *`R` is reduced, hence right nonsingular, and right FPF.* The FPF argument is that of D. Herbera and P. Menal, *On
+    rings whose finitely generated faithful modules are generators*, J. Algebra 122 (1989) 425–438, Prop. 1.5(ii),
+    using that `T` is uniformly simple. Both properties pass to `Λ`.
+  - *`Λ` is not right CS.* Take `c ∉ α(K)`, and let `a = (t)` and `b = (ct)` be constant sequences. Then
+    `aT ∩ bT = 0`. Let `L` be the right annihilator of `C = [[a, b], [0, 0]]` in `Λ`. The matrix with first column
+    `(−a⁻¹b, 1)` at a single coordinate `N`, and zero elsewhere, is a nonzero element `w` of `L`. `L` is a right
+    annihilator in a right nonsingular ring, hence closed, so if `Λ` were right CS then `L = eΛ` for an idempotent
+    `e`. Choose `N` such that the entries of `e` lie in `T` at `N`. Each column `(p, q)` of `e(N)` satisfies
+    `ap + bq = 0` with `p, q ∈ T`, so `e(N) = 0`. Then `w = ew` vanishes at `N`, a contradiction.
+  - `R` itself is CS, so passing to the matrix ring is needed.
+- **Repair:** add the hypothesis "left semihereditary"; left nonsingularity then follows. The corrected statement is:
+  left semihereditary ∧ left FPF ⟹ left CS. The proof uses Faith–Page 1984, 3.12, and the argument of 3.13A–C.
+- **Lean:** the repair is `T_100522` (`DartLean/Slop/RingTheorems/T_100522.lean`), sorry-free: left semihereditary ∧
+  left FPF ⟹ left CS. Its docstring records the failed attempt at the original statement. The counterexample `Λ` is
+  `R_101665` (`DartLean/Slop/Rings/R_101665/`): `P_73_right_R_101665`, `P_79_right_R_101665` and
+  `not_P_110_right_R_101665`, all sorry-free, the last from `R_100919.not_P_110_right_matrix`
+  (`DartLean/Slop/Rings/R_100919/AlmostAllProduct/MatrixNotCS.lean`).
+- **Published errata / prior reports:** none known. Herbera–Menal's Example 1.6 answers Faith–Page's Open Question 11
+  ("Is a nonsingular FPF ring R necessarily semihereditary?") negatively. It does not mention Prop. 3.
+
+## P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, Lemma 2.4.7 (p. 131)
+
+- **Result:** "Let R be a filtered ring such that R₍₀₎ is a field. Then R satisfies (left and
+  right) pan-ACC." A filtration (p. 125) is `v : R → ℕ ∪ {−∞}` with:
+  - V.1: `v(x) ≥ 0` for `x ≠ 0`, and `v(0) = −∞`;
+  - V.2: `v(x − y) ≤ max{v(x), v(y)}`;
+  - V.3: `v(xy) ≤ v(x) + v(y)`;
+  - V.4: `v(1) = 0`.
+
+  `R₍ₕ₎ = {x : v(x) ≤ h}`. Pan-ACC means ACCₙ (ACC on `n`-generated one-sided ideals) for every `n`
+  (pp. xvii, 112). The lemma assumes no weak algorithm.
+- **Status:** **false.**
+- **Counterexample:** let `E = k[x] + y·k[x, x⁻¹, y] ⊂ k[x, x⁻¹, y]`, a commutative domain with
+  `k`-basis the monomials `xᵃyᵇ` with `b ≥ 1` (any `a ∈ ℤ`) or `b = 0`, `a ≥ 0`. Set
+  `v(xᵃyᵇ) = max(a, 0) + b`, and let `v(f)` be the maximum over the support of `f`.
+  - V.1, V.2 and V.4 are clear. V.3 holds because `supp(fg) ⊆ supp f + supp g` and
+    `max(a + a′, 0) ≤ max(a, 0) + max(a′, 0)`.
+  - `v(xᵃyᵇ) = 0` forces `b = 0` and `a ≤ 0`, and in `E` this forces `a = 0`. So `E₍₀₎ = k`.
+  - `yx⁻ⁿ = yx⁻⁽ⁿ⁺¹⁾·x`, so `yE ⊆ yx⁻¹E ⊆ yx⁻²E ⊆ ⋯`. Each inclusion is strict, because the only
+    candidate quotient `x⁻¹` is not in `E`. So ACC₁ fails, on both sides.
+- **Defect.** The proof says that a right ideal generated by at most `n` elements "has a weak
+  `v`-basis `a₁, …, aₘ` (`m ≤ n`)". This is false. For the principal ideal `a = yx⁻ⁿE` we have
+  `a₍₀₎ = 0` and `a₍₁₎ = span_k{y, yx⁻¹, …, yx⁻ⁿ}`. So the number of `v`-generators in degree 1 is
+  `r₁(a) = n + 1` (p. 130), and every weak `v`-basis has at least `n + 1` elements. A second
+  counterexample is the semifir of Cohn's own Exercise 3.2.3, which fails right ACCₙ, filtered by
+  giving every generator degree 1.
+- **Repair:**
+  - If `R₍₀₎` is a field and `R` has the `n`-term weak algorithm, then `R` has left and right
+    ACCₘ for `m ≤ n`. By Lemma 2.4.3, an `m`-generated right ideal has a generating `m`-tuple that
+    is not strongly `v`-dependent. By the `m`-term weak algorithm this tuple is `v`-independent,
+    hence a weak `v`-basis with at most `m` elements, and Cohn's indicator argument then works. The
+    left side follows by Prop. 2.4.1.
+  - If `v` is a degree function and `R₍₀₎` is a field, then ACC₁ holds.
+  - So Proposition 2.4.8 ("n-term weak algorithm ⟹ n-fir with left and right pan-ACC") is proved
+    only for ACCₘ with `m ≤ n`. Its `n`-fir part is unaffected. The hint to Exercise 2.4.2 also
+    cites Lemma 2.4.7, but uses it only in the ACC₁ form, which survives.
+- **Verification:** informal. The counterexample and the repair have been checked by an
+  independent LLM referee, not by a human.
+- **Lean:** none.
+
+## S. S. Page, *Semiperfect FPF rings*, Proc. Amer. Math. Soc. 89 (1983) 395–401, Corollary 2.4 (= C. Faith, S. Page, *FPF Ring Theory*, LMS Lecture Note Series 88 (1984), Cor. 2.14)
+
+- **Result:** "If R is right FPF semiperfect and Q = Q^r_max(R), then J(R) ⊇ J(Q) = Z_r(R) = Z_r(Q)."
+- **Status:** **false** as stated. The counterexample is the ring `T` below (Dubrovin's chain ring). It is local, right FPF and
+  right Kasch, so `Q^r_max(T) = T`, and the corollary would give `J(T) = Z_r(T)`. But `x̄ = ē₋₁ ∈ J(T)` has `r(x̄) = 0`, so
+  `x̄ ∉ Z_r(T)`.
+- **Defect.** The whole proof is "for a right self-injective ring we have Z_r(Q) = J(Q) by Utumi". So it assumes that
+  `Q^r_max(R)` is right self-injective, which the paper does not prove. In `T` it fails: `Q = T`, and `T` is not right
+  self-injective. Combined with M. F. Yousif, *On semiperfect FPF-rings*, Canad. Math. Bull. 37 (1994), Thm 1 (a semiperfect
+  right FPF ring is right self-injective iff `J = Z_r`), the corollary would make every semiperfect right FPF right Kasch ring
+  right PF, i.e. answer Faith–Page Open Question 7 ("Is every right FPF Kasch ring right PF?") yes in the semiperfect case. `T`
+  shows that this is false.
+- **Repair:** add the hypothesis that `Q^r_max(R)` is right self-injective. Then Utumi's lemma gives `J(Q) = Z_r(Q)`.
+- **Counterexample `T`** (N. I. Dubrovin, *On chain rings*, Uspekhi Mat. Nauk 37:4 (1982) 139–140, closing example; also
+  cited in R. Mazurek, *Remarks on zero-divisors in chain rings*, Arch. Math. 52 (1989) 428–432, after Cor. 9). Below is an
+  explicit version.
+  - *Group.* `N = ⊕_{i∈ℤ} ℤe_i`, ordered lexicographically with the smallest index dominant. The shift `t·e_i = e_{i−1}`
+    preserves this order. `G = N ⋊ ⟨t⟩`, where the `t`-exponent is dominant and ties are broken in `N`. This is a bi-order.
+    `H = {x ∈ N : x_i = 0 for i < 0}` is a convex subgroup with `t⁻¹Ht = {x_i = 0 for i < 1} ⊊ H`.
+  - *Ring.* `D = K((G))` is the Malcev–Neumann division ring of well-ordered series over a field `K`, with `v = min supp`.
+    `S = {0} ∪ {d : v(d) ≥ h for some h ∈ H}` is a two-sided chain domain (a total valuation ring of `D`) with maximal ideal
+    `J = {d : v(d) > H}`. For the monomial `a = t`, `t⁻¹Ht ⊆ H` gives `Sa ⊆ aS`, so `aJ` is an ideal of `S`. Put
+    `T = S/aJ`.
+  - *Local, uniserial, right Kasch.* `T` is a local two-sided chain ring. `ā ≠ 0` and `āJ(T) = 0`, so `āT` is simple. Since
+    `T_T` is uniserial, `āT` is the unique minimal right ideal. It is two-sided because `Tā ⊆ āT`. Hence `T` is right Kasch,
+    and `Q^r_max(T) = T`, since a right Kasch ring has no proper dense right ideals.
+  - *The element `x̄`.* `x = e₋₁ ∈ J`. Also `xa = t·(t⁻¹e₋₁t) = t·e₀`, and `e₀ ∈ H`, so `xa ∉ aJ` and `x̄ā ≠ 0`. Every nonzero
+    right ideal contains `ā`, so `r(x̄) = 0`. Hence `x̄ ∉ Z_r(T)`, and `T` is not right self-injective (in a local right
+    self-injective ring, `r(x) = 0` forces `x` to be a unit). On the other hand `āx̄ = 0`, since `ax ∈ aJ`.
+  - *Right FPF.* Let `V′ = aSa⁻¹ ⊇ S`. This is exactly `{d ∈ D : d·aJ ⊆ aJ}`, because `{d : dJ ⊆ J} = S`. Put `W = V′/aJ`.
+    - `W` is a uniserial essential extension of `T_T`. It is injective by Baer's criterion.
+      - For a principal right ideal `x̄T`, we have `r(x̄) = x⁻¹aJ/aJ`, and a map `x̄ ↦ ȳ` is left multiplication by `yx⁻¹ ∈ V′`.
+      - A non-finitely generated right ideal is an increasing union of principal ones. The solution sets are cosets of
+        `{d : supp d ⊆ Σ_α}` for decreasing upper sets `Σ_α ⊆ G`, and the coefficientwise limit has well-ordered support.
+        This is spherical completeness of Malcev–Neumann series.
+    - So `E(T_T) = W`.
+    - A finitely generated `U` with `T ⊆ U ⊆ W` is `ȳT` with `y⁻¹ ∈ S` and `a⁻¹ya` a unit of `S`, so `U ≅ T`.
+    - For a finitely generated faithful module `X`, some `x ∈ X` has `r(x) = 0`, because the two-sided ideal `āT` lies in
+      every nonzero right ideal. Extend `T ≅ xT` to `X → W`. The image is finitely generated and contains `T`, so it is
+      `≅ T`, and `X` maps onto `T_T`.
+    - An independent check: `T` satisfies V. P. Camillo's characterization of basic semiperfect right FPF rings (*How injective is a
+      semiperfect F.P.F. ring?*, Comm. Algebra 17 (1989), doi:10.1080/00927878908823828).
+- **Verification:** formalized in Lean, sorry-free: `not_page1983_cor24` and `not_page1983_cor24_kasch`
+  (`DartLean/Slop/Counterexamples/Page1983Cor24.lean`), with witness `T` over `ℚ` (`R_100365`, `DartLean/Slop/Rings/R_100365/`):
+  local, right FPF, right Kasch, `Q^r_max(T) = T`, and `x̄ ∈ J(T)` with `r(x̄) = 0`, so `x̄ ∉ Z_r(T)`. **Deviation:** the
+  Lean ring is not built from Malcev–Neumann series. Splitting each series by its `t`-exponent gives
+  `K((G)) = F((t; σ))` with `F = K((N))` a commutative Hahn field, and then `T = S/tJ(S)` is the trivial extension
+  `S₀ ⋉ F/J₀` with left action twisted by `τ(s) = t⁻¹st`. Lean defines `T` as that twisted trivial extension. The
+  identification with Dubrovin's description is argued in the module docstring, not proved in Lean.
+- **Note.** Faith–Page Cor. 2.2D ("a local right FPF ring is right selfinjective iff rad R consists of zero divisors"; also
+  C. Faith, *Rings and Things and a Fine Array of Twentieth Century Associative Algebra*, Cor. 5.44A(2)) is correct only if
+  "zero divisor" means "has nonzero right annihilator", which is what its proof uses. Under the two-sided reading `T` is a
+  counterexample: every element of `J(T)` is killed on the left by `ā`.
+
+## T. G. Faticoni, *Semi-perfect FPF rings and applications*, J. Algebra 107 (1987) 297–315, Lemma 3.2(d), Thm 3.3(a)/(c), Lemma 5.2, Thm 5.1 (b), (c) ⟹ (a) and (c′) ⟹ (a)
+
+- **Result:** five statements and the paper's own correction.
+  - Lemma 3.2(d) (p. 307), for a semi-perfect, self-basic right FPF ring `S`: "𝒞_r(0) = 𝒞(0) = 𝒞(Z_r(S)) is a left and
+    right Ore set in S."
+  - Thm 3.3 (pp. 307–308), for a semi-perfect right FPF ring `R`: "(a) R possesses a semi-perfect, right
+    self-injective, classical (left and right) ring of quotients, Q, formed by localizing at the classically
+    localizable ideal Z_r(R)" and "(c) 𝒞_l(0) = 𝒞_r(0) = 𝒞(Z_r(R))". The abstract restates (c): "the set of left
+    regular elements of R is the set of right regular elements of R is the set of elements regular modulo Z_r(R)".
+  - Lemma 5.2 (p. 311): "Let R be a semi-perfect, right FPF ring. If Soc(R_R) is right essential in R, then R is right PF."
+  - Thm 5.1 (p. 311), for a semi-perfect ring `R`, says that the following are equivalent: (a) `R` is right PF; (b) `R` is right
+    FPF and `Soc(R_R)` is right essential; (c) `R` is right FPF and right Kasch; (c′) `R` is right FPF and left Kasch.
+    (Condition (b′) is not discussed here.)
+  - Note added in proof (p. 314): "Lemma 3.2d and Theorem 3.3c are flawed. Assume 𝒞_r(0) = 𝒞(0) in 3.2d, 3.3, 3.4,
+    4.2, and 5.1–5.5."
+- **Status:** formalized in Lean, sorry-free, except where marked informal below.
+  - *As printed, without the note's hypothesis `𝒞_r(0) = 𝒞(0)`:* Lemma 3.2(d), Thm 3.3(c), the "right self-injective"
+    and "formed by localizing at Z_r(R)" parts of Thm 3.3(a), Lemma 5.2, and Thm 5.1 (b) ⟹ (a) and (c) ⟹ (a) are
+    **false**. One ring `T` refutes all of them. So the note's hypothesis is needed for each of these items. The note
+    names only 3.2d and 3.3c as flawed, which understates the damage.
+  - *Thm 3.3(a), "classical (left and right)":* **true, proof repaired.** The printed proof uses 3.2(d). The statement
+    holds without the note's hypothesis: every semi-perfect right FPF ring is right Ore and left Ore.
+  - *Thm 5.1 (c′) ⟹ (a):* **false, even with the note's hypothesis.** What survives is "(c′) ⟹ `R` is right
+    self-injective".
+- **Definitions:** `r(c)` and `l(c)` are the right and left annihilators of `c`. Following Faticoni (1.2):
+  - `𝒞_r(0) = {c : r(c) = 0}` is the set of right regular elements, and `𝒞_l(0) = {c : l(c) = 0}` is the set of left
+    regular elements;
+  - `𝒞(0) = 𝒞_r(0) ∩ 𝒞_l(0)` is the set of regular elements, and `𝒞(I)` is the set of elements that are regular
+    modulo the ideal `I`;
+  - `Z_r(R)` is the right singular ideal.
+
+  The hypothesis `𝒞_r(0) = 𝒞(0)` says that every right regular element is left regular. A ring is right Kasch if
+  every simple right module embeds in it. `Q^r_max(R)` is the maximal right quotient ring and `Q^ℓ_cℓ(R)` is the
+  classical left quotient ring.
+- **Defect:**
+  - *Lemma 3.2(d) and Thm 3.3(c).* The note added in proof concedes both. The two results state different formulas:
+    3.2(d) asserts `𝒞_r(0) = 𝒞(0)` for self-basic `S`, and 3.3(c) asserts `𝒞_l(0) = 𝒞_r(0)` for `R`. Each fails as soon
+    as some right regular element is not left regular.
+  - *Thm 3.3(a), two-sided part.* The proof that the classical right quotient ring is also the classical left quotient
+    ring cites 3.2(d). So, as printed, it is unproved without the note's hypothesis.
+  - *Thm 5.1 (c′) ⟹ (a).* The proof (p. 312) is "(c′) ⟹ (a) follows as in (c) ⟹ (a)". That argument shows only that
+    `R` is its own classical quotient ring: a regular `c` has `Rc = R`, since otherwise `r(Rc) = r(c) ≠ 0` by left
+    Kasch. Then 3.3(a) makes `R` right self-injective. In (c) ⟹ (a) right Kasch is a hypothesis. In (c′) it is not.
+    So the step from right self-injective to right PF (equivalently, to right Kasch) is missing.
+- **Counterexample:** two rings.
+  - *Without the note's hypothesis: Dubrovin's chain ring `T`* (constructed in the Page 1983 entry above). `T` is
+    local, hence semi-perfect and self-basic. It is right FPF and right Kasch, and its right socle `āT` is essential.
+    It is not right self-injective, hence not right PF. Its element `x̄ = ē₋₁` is right regular and not left regular:
+    `āx̄ = 0`. So `T` violates `𝒞_r(0) = 𝒞(0)`.
+    - `T` refutes Lemma 3.2(d): `x̄ ∈ 𝒞_r(0)` and `x̄ ∉ 𝒞(0)`.
+    - `T` refutes Thm 3.3(c) and the abstract's sentence: `x̄ ∈ 𝒞_r(0)` and `x̄ ∉ 𝒞_l(0)`.
+    - `T` refutes Lemma 5.2 and Thm 5.1 (b) ⟹ (a): it is semi-perfect and right FPF with essential right socle, and
+      not right PF.
+    - `T` refutes Thm 5.1 (c) ⟹ (a): it is semi-perfect, right FPF and right Kasch, and not right PF.
+    - `T` refutes the "semi-perfect, right self-injective" part of Thm 3.3(a). The regular elements of `T` are units:
+      a nonunit `c` gives a proper right ideal `cT`, and the left annihilator of `cT` is nonzero because `T` is right
+      Kasch. So `T` is its own classical ring of quotients, and `T` is not right self-injective.
+    - `T` refutes "formed by localizing at Z_r(R)" in Thm 3.3(a) (informal): `x̄ ∈ 𝒞(Z_r(T))`, and `x̄` is not invertible in any
+      overring.
+  - *With the note's hypothesis: `R = A∞ᵒᵖ`*, against Thm 5.1 (c′) ⟹ (a). Let `K` be a field.
+    - *Construction.* Put `B₀ = K` and `B_{n+1} = B_n ⋉ Hom_K(B_n, K)`. This is the trivial extension of `B_n` by the
+      injective cogenerator of the finite-dimensional right `B_n`-modules, with left action through the augmentation
+      `B_n → K`. Let `A∞ = lim← B_n`, the ring of compatible sequences. It is a local algebra `A∞ = K ⊕ J`. Let
+      `R = A∞ᵒᵖ`. This is a one-slot simplification of the profinite algebra dual to a coalgebra of M. C. Iovanov, *The
+      generating condition for coalgebras*, arXiv:1110.1537 (2011), §4, which glues one piece per indecomposable
+      finite-dimensional comodule.
+    - *(i) Slots.* Each `Hom_K(B_n, K)` sits in `A∞` as a right ideal, and every finite-dimensional right `B_n`-module
+      embeds in a power of it.
+    - *(ii) `A∞` is left self-injective.* Use Baer's criterion. For a left ideal `L` and `φ : L → A∞`, the solution
+      sets `{c : ac = φ(a)}`, restricted to level `n`, are decreasing cosets with finite-dimensional layers. Testing
+      with slot elements shows that each is nonempty. A decreasing sequence of such cosets in the complete module `A∞`
+      has a common point.
+    - *(iii) Annihilators of `J`.* `r_{A∞}(J) = 0`, since an element of `r_{A∞}(J)` kills every slot. And
+      `l_{A∞}(J) ≠ 0`: it contains the level-0 slot element.
+    - *(iv) `R` is local and right self-injective*, by (ii), and `r_R(J) ≠ 0 = l_R(J)`, by (iii).
+    - *(v) `R` is right FPF.* For `0 ≠ x ∈ r_R(J)` we have `Rx = Kx ⊆ xR`, so `xR` is an ideal. To conclude that `R`
+      is strongly right bounded, one also needs every nonzero right ideal of `R` to contain such an `x`. That
+      step is not written out here; the Lean proof supplies it (`R_101639.P_79_left_Ainf`). Then `R` is right FPF by Faith–Page
+      1984, Cor. 1.4: a right self-injective, strongly right bounded ring is right FPF.
+    - *(vi) `R` is left Kasch:* `Kx ≅ R/J` is a minimal left ideal.
+    - *(vii) `R` is not right Kasch,* so not right PF: `l_R(J) = 0` means that `R` has no minimal right ideal.
+    - *(viii) `R` satisfies `𝒞_r(0) = 𝒞(0)`,* and both sets are the group of units. In a local right self-injective
+      ring, `r(c) = 0` makes `cR ≅ R_R` a direct summand, so `c` is a unit.
+    - Iovanov's original ring, with `K` algebraically closed, has the same properties by the same argument. This is
+      informal.
+- **Repair:**
+  - *Lemma 3.2(d), Thm 3.3(c), Lemma 5.2, Thm 5.1 (b) ⟹ (a) and (c) ⟹ (a):* assume `𝒞_r(0) = 𝒞(0)`, as the note added
+    in proof says.
+  - *Thm 3.3(a), two-sided part:* every semi-perfect right FPF ring is right Ore and left Ore.
+    - Right Ore is our own proof. Right multiplication by a regular `s` extends to an automorphism of `E(R)`. Page's
+      Thm 2.1 writes `Rs + Rb = Rd`, and stable range one supplies the Ore multiplier. No published proof without the
+      regularity hypothesis is known to us.
+    - Left Ore, with `Q^ℓ_cℓ(R) = Q^r_max(R)`, is T. G. Faticoni, *Localization in finite-dimensional FPF rings*,
+      Pacific J. Math. 134 (1988) 79–99, Prop. 4.9.
+  - *Thm 5.1 (c′):* keep "(c′) ⟹ `R` is right self-injective". This holds unconditionally, even without
+    semi-perfectness: right FPF ∧ left Kasch ⟹ semilocal, and semilocal ∧ right FPF ∧ left Kasch ⟹ right
+    self-injective. The equivalence of (c′) with right PF has to be dropped.
+  - *Consequences.* Faith–Page 1984, Open Question 7, has a negative answer under both one-sided readings of "Kasch":
+    `T` for right Kasch and `A∞ᵒᵖ` for left Kasch. The claim on p. 312 that 5.1(c), (c′) and (4.1) "combine to prove"
+    that a semi-perfect ring is PF iff it is right PF and left upper-FPF loses its (c′) ingredient.
+- **Lean:** all sorry-free.
+  - `DartLean/Slop/Counterexamples/Faticoni1987.lean`, with witness `T = R_100365 ℚ` (same deviation as in the Page
+    1983 entry):
+    - `not_faticoni1987_lemma32d` and `not_faticoni1987_thm33c`: a right regular element need not be left regular;
+    - `not_faticoni1987_lemma52`: Lemma 5.2 and Thm 5.1 (b) ⟹ (a);
+    - `not_faticoni1987_thm51_c_imp_a`: Thm 5.1 (c) ⟹ (a);
+    - `not_faticoni1987_thm33a`: a weaker form of 3.3(a), "there is a right self-injective classical right quotient
+      ring".
+  - `DartLean/Slop/Counterexamples/Faticoni1987Thm51.lean`, with witness `R` over `ℚ` (`R_101639`,
+    `DartLean/Slop/Rings/R_101639/`): `not_faticoni1987_thm51_c'_imp_a`. The same file also refutes the version
+    without the note's hypothesis and the left-Kasch reading of Faith–Page Open Question 7.
+  - `T_101173`: semi-perfect ∧ right FPF ⟹ right Ore. `T_100528`: the Ore part of Faticoni 1988, Prop. 4.9.
+  - `T_100980_right`: right FPF ∧ left Kasch ⟹ semilocal. `T_100643_right`: semilocal ∧ right FPF ∧ left Kasch ⟹
+    right self-injective.
+- **Published errata / prior reports:** the paper's own note added in proof (p. 314), quoted above. It names only
+  Lemma 3.2d and Thm 3.3c as flawed and does not address Thm 5.1 (c′) ⟹ (a). H. Yoshimura, *Finitely pseudo-Frobenius
+  rings*, in *International Symposium on Ring Theory*, Trends in Mathematics, Birkhäuser 2001, 401–420, Thm 1.1(2),
+  states Faticoni's Cor. 4.2 under the condition "that every right regular element of R is left regular". No other
+  report is known.
+
+## C. Faith and S. Page, *FPF Ring Theory: Faithful Modules and Generators of Mod-R*, LMS Lecture Note Series 88, CUP 1984, Open Question 6 (p. 0.1) and footnote on p. 1.8
+
+- **Claim:** two assertions of fact.
+  - Open Question 6 (p. 0.1): "If R is right FPF is Q_cℓ = Q^r_max(R)? Answer is yes if R is right nonsingular
+    (semiprime) by Chapter 3, or if R is commutative by a theorem of Faith [82a]." The question itself is not under
+    audit. The assertion under audit is "Answer is yes if R is right nonsingular (semiprime) by Chapter 3".
+  - Footnote on p. 1.8: "any right nonsingular FPF ring R has a right quotient ring Q_cℓ(R) that is Morita equivalent
+    to a strongly regular ring."
+- **Status:** both assertions are **false**, the footnote under the reading "right FPF" fixed in Definitions. A
+  reduced right FPF ring need not be right Ore, so `Q_cℓ(R)` need not exist. Formalized in Lean, sorry-free; the
+  identification `Q^r_max(R) = ∏D` for the counterexample is informal. What survives:
+  - Chapter 3 proves that for a nonsingular right FPF ring `R`, the ring `Q^r_max(R)` is also the maximal left
+    quotient ring (Thm 3.16A, Page) and `R → Q^r_max(R)` is a flat epimorphism (3.12). It says nothing about classical
+    quotient rings.
+  - With the classical left quotient ring `Q^ℓ_cℓ(R)` in place of `Q_cℓ`, the answer in Open Question 6 is true for
+    semiprime `R`. W. D. Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984) 1729–1750, Thm 1.3, proves
+    that `Q^ℓ_cℓ(R)` exists and equals `Q^r_max(R)`.
+  - If "FPF" in the footnote is read as FPF on both sides, the footnote is not refuted: the counterexample is not left
+    FPF. Burgess's theorem and its mirror image make a semiprime ring that is FPF on both sides left Ore and right
+    Ore, so `Q_cℓ(R)` exists. The Morita-equivalence clause is not examined under this reading.
+- **Definitions:**
+  - *`Q_cℓ`.* The book defines `Q_cℓ(R)`, with no superscript, as the classical right quotient ring (p. 1.17): "A
+    ring R has a classical or full right quotient ring, denoted Q_cℓ(R), or just Q_cℓ ... A necessary and sufficient
+    condition for the existance of Q_cℓ is the right Ore condition". On p. 5.4 the book also reads Faith's conjecture
+    as "the right maximal quotient ring is the classical right quotient ring". `Q^r_max(R)` is the maximal right
+    quotient ring, and `Q^ℓ_cℓ(R)` is the classical left quotient ring.
+  - *"FPF" in the footnote.* The book defines only the one-sided notion: "A ring is said to be right FPF (FP2F) if
+    every finitely generated (presented) faithful right module is a generator" (Def. 1.1B). It states no convention
+    for the unqualified word "FPF". Where it means both sides it says so: "2-sided FPF rings" in Open Question 6
+    itself, and "FPF (both sides) if R is FPF (one side)" in the introduction to Chapter 3 (p. 3.1). This entry
+    therefore reads "right nonsingular FPF" in the footnote as "right nonsingular right FPF". This matches the
+    footnote's context, Cor. 1.4, which concerns right FPF rings, and it matches the hypothesis of Open Question 6.
+  - *"(semiprime)".* The book's introduction says that "right nonsingular right FPF rings are semiprime (and
+    conversely)". The counterexample is both right nonsingular and semiprime, so it refutes the assertion under
+    either word.
+- **Counterexample:** let `T = K[t; α, δ]` be Cohn's simple left principal ideal domain (P. M. Cohn, *Skew Fields*,
+  CUP 1995, Ch. 2, Ex. 8; DaRT `RING_000118`). Here `K` is the free field on `x_ij` (`i, j ∈ ℕ`) over a field of
+  characteristic 0, `α(x_ij) = x_{i+1,j}`, `δ(x_ij) = x_{i,j+1}` and `ta = α(a)t + δ(a)`. Let `D` be the classical
+  left quotient division ring of `T`, and let `R = {x ∈ ∏_ℕ D : xₙ ∈ T for all but finitely many n}`.
+  - *Facts about `T`.* `T` is simple and a left PID. For `c ∉ im α` we have `tT ∩ ctT = 0`, so `T` is not right Ore.
+  - *`R` is reduced.* Hence `R` is right nonsingular and semiprime.
+  - *`R` is right FPF.* This uses Kobayashi's criterion for semiprime rings (D. Herbera and P. Menal, *On rings whose
+    finitely generated faithful modules are generators*, J. Algebra 122 (1989) 425–438, Thm 1.1).
+    - `∏D` is regular, and it is the classical left quotient ring of `R`, because each `q ∈ ∏D` has the form
+      `q = s⁻¹r` with `s, r ∈ ∏T` in each coordinate. So `R → ∏D` is a flat epimorphism.
+    - Every essential right ideal of `R` contains the ideal `⊕ eₙD`, which is essential as a right ideal. Here `eₙ` is
+      the `n`-th coordinate idempotent.
+    - Let `I = Σ rᵢR` be a faithful finitely generated right ideal. At each coordinate `n`, pick a nonzero entry
+      `cₙ`. Use the following lemma, proved by Jacobson density: in a simple ring `T` that is not left
+      Artinian, if `T/Tc` has finite length then `1 = uc + wct` for some `u, w, t`. Off a finite set of coordinates,
+      it gives `q₁, q₂ ∈ ∏D` with `q_jI ⊆ R` and `1 ∈ q₁I + q₂I`.
+  - *`R` is not right Ore.* Let `s = (t, t, …)`, which is regular, and `r = (ct, ct, …)` with `c ∉ im α`. Suppose
+    `rs′ = sr′` with `s′` regular. Then `t r′ₙ = c t s′ₙ` with `0 ≠ s′ₙ ∈ T` for almost all `n`. This contradicts
+    `tT ∩ ctT = 0`. So `Q_cℓ(R)` does not exist.
+  - *Agreement with Burgess.* `Q^r_max(R) = ∏D = Q^ℓ_cℓ(R)`.
+  - *`R` is not left FPF.* Otherwise `R` would be right Ore, by the mirror image of Burgess's theorem.
+- **Repair:** replace `Q_cℓ` by the classical left quotient ring. For a semiprime right FPF ring `R`, `Q^ℓ_cℓ(R)`
+  exists and equals `Q^r_max(R)` (Burgess 1984, Thm 1.3).
+- **Lean:** all sorry-free.
+  - `FaithPage1984OQ6_false` (`DartLean/Slop/Counterexamples/FaithPage1984OQ6.lean`): a right nonsingular right FPF
+    ring need not be right Ore. `FaithPage1984OQ6_semiprime_false`, in the same file, is the same statement with
+    "semiprime" in place of "right nonsingular". The witness is the ring `R` above, built from Cohn's `T` (`R_100919`,
+    `DartLean/Slop/Rings/R_100919/`); it is reduced, hence right nonsingular and semiprime.
+  - Cohn's `T` and its failure of the right Ore condition: `DartLean/Slop/Rings/R_118/`, with
+    `R_118.X_mul_ne_C_mul_X_mul` in `DartLean/Slop/Rings/R_118/RightOreFailure.lean`.
+  - Burgess's theorem: `T_100737` (`DartLean/Slop/RingTheorems/T_100737.lean`), right FPF ∧ semiprime ⟹ left Ore.
+  - `Q^r_max(R) = ∏D` is not formalized.
+- **Published errata / prior reports:** none known.
+
+## C. Faith, *Injective Modules and Injective Quotient Rings*, Lecture Notes in Pure and Applied Math. 72, Dekker 1982, Part II ("Injective quotient rings of commutative rings II"), Problems, Problem 4 (pp. 97–98)
+
+- **Claim:** "Is every right FPF ring right slim in the sense that no infinite direct sum of copies of the same nonzero
+  module can embed in R? All presently known right FPF rings are slim; and a right self-injective ring R is right FPF iff
+  R is right slim. (This will appear in Ref. 22.)" Ref. 22 is Faith–Page's forthcoming book, published as *FPF Ring
+  Theory*, LMS LN 88 (1984).
+- **Status:** the sentence "a right self-injective ring R is right FPF iff R is right slim" is **false**: a right
+  self-injective right slim ring need not be right FPF. (The "only if" direction is asserted without proof and is not
+  addressed here.)
+- **Counterexample.** `R = ∏_{n≥1} Mₙ(F)` with `F` a field, and `eₙ` the central idempotent of the `n`-th factor.
+  - *Right self-injective:* a product of right self-injective rings.
+  - *Right slim.*
+    - Suppose `M ≠ 0` and `M^(ℕ)` embeds in `R_R`. Since `M ⊆ R` (up to isomorphism) and `eₙ` is central, `Meₙ ≠ 0`
+      for some `n`.
+    - `Meₙ` is a nonzero module over `Mₙ(F)`, so it contains a simple submodule `Sₙ`.
+    - Then `M^(ℕ)eₙ ⊇ Sₙ^(ℕ)` embeds in `Reₙ = Mₙ(F)`, which has length `n` as a right module. That is impossible.
+  - *Not right FPF:* `R` is von Neumann regular and has unbounded index of nilpotence (`Mₙ(F)` contains elements of
+    nilpotency index exactly `n`). S. Page, *Regular FPF rings*, Pacific J. Math. 79 (1978) 169–176, Thm 9 (p. 175),
+    says "A regular ring is left FPF iff it is left selfinjective of bounded index". The right-hand version is
+    Faith–Page 1984, Thm 3.14A ("A regular ring is right FPF iff R is self-injective and of bounded index"). Directly:
+    `∏ₙ Fⁿ` (row vectors) is a cyclic faithful right `R`-module that is not a generator.
+- **Repair:** Faith–Page 1984, Thm 5.11A gives the corrected statement. For a ring that is self-injective on both sides:
+  `R` is right FPF ⟺ `R` is right thin (finite width `D(R)`) and Morita equivalent to a right strongly bounded ring `S`
+  with `D(S) = 1`. Thin is strictly stronger than slim: the ring above has `D(R) = ∞`.
+- **Lean:** "not FPF" is formalized for `F = 𝔽₂` in the left-handed form: `not_P_79_left_R_100082` (`DartLean/Slop/Rings/R_100082/`, the ring `∏ₙ Mₙ(𝔽₂)`), used in
+  `not_MP_6_P_79` (`DartLean/Slop/RingProperties/P_79/MetaRefutations.lean`). Products of self-injective rings are
+  self-injective by `MP_6_P_80` (`DartLean/Slop/RingProperties/P_80/Meta.lean`). Both are sorry-free. The ring is
+  isomorphic to its opposite via transpose. Slimness is not formalized.
+- **Published errata:** none known.
+
+## N. Ya. Komarnytskyi, "Kozzens–Faith problem on the countable ultrapowers of the Koifman–Cozzens V-domain" (Russian), Mat. Stud. 7 (1997) 3–26, Thm 24 (and Thm 22, last sentence)
+
+- **Result:** Thm 24 (p. 21). Let `T = K[y; δ]` be the Koifman–Cozzens domain, where `K` is a universal differential
+  field of characteristic 0 (DaRT `RING_000108`), and let `U` be a non-principal ultrafilter on `ℕ`. The theorem says
+  that the ultrapower `T^U` is "a V-Bezout domain, not Noetherian on either side". The paper presents this as a positive
+  answer to the V half of Problem (9) in J. Cozzens, C. Faith, *Simple Noetherian Rings*, Cambridge Tracts in Math. 69
+  (1975), p. 114.
+- **Status:** **false** in ZFC, formalized in Lean, sorry-free. For every non-principal ultrafilter `U` on `ℕ`, the
+  ring `T^U` is a V-ring on neither side. The paper assumes CH (§3 preamble, p. 19). CH plays no role: the
+  counterexample works in every model of ZFC. Case 1 of the proof of Thm 24 (countably generated left ideals) is
+  correct.
+- **Definitions:** in the paper, a V-ring is two-sided: every simple left module and every simple right module is
+  injective.
+- **Defect:** the last sentence of Thm 22 (p. 20) reads "every left ideal given by formula (*) is a maximal left ideal
+  of A". Here (*) is the limit `{x : {β : x ∈ M_β} ∈ F}` of a family `(M_β)` of maximal left ideals along an
+  ultrafilter `F`. The proof of Thm 22 shows only the converse: the relevant maximal left ideals have the form (*).
+  The quoted sentence is unproved, and it fails for the limits used in Cases 2 and 3 of Thm 24 (pp. 22–23), which cite
+  it to conclude that such a limit is maximal. With `I`, `f_E` and `b` as in the counterexample below, there is a
+  family `(M_β)`, indexed by the finite sets `β ⊆ C*`, of principal maximal left ideals with `f_E ∈ M_β` for every `E
+  ⊆ β` and `b ∉ M_β`: take `M_β = Ah_β` with `V(h_β) = C*(u + x_β)` and `x_β ∈ S_β`. Along any ultrafilter containing
+  every cone `{β : β ⊇ E}`, the limit contains every `f_E`, hence `I`, and misses `b`. This limit is not maximal,
+  because every maximal left ideal containing `I` contains `b`. A second step also fails: before the case split, the
+  inference "b ∈ N ⟹ b = x·c_β for some β" is a non sequitur.
+- **Counterexample** (ours). Let `C` be the field of constants of `K`. Put `A = T^U`, `K* = K^U` and `C* = C^U`. The
+  ring `T` acts on `K` by `y·f = f′`, and `A` acts on `K*` coordinatewise. For an element `x` of `T` or `A`, let
+  `V(x) = {f : x·f = 0}`.
+  - *Dictionary in `T`.* Only Cozzens' two conditions on `K` are used: every nonconstant differential polynomial
+    equation has a root in `K`, and every homogeneous linear differential equation of order ≥ 1 has a nonzero root in
+    `K`.
+    - (D1) `dim_C V(x) = deg x`. Proof: split off a right factor `y − f′/f`, which maps `K` onto `K` with kernel `Cf`.
+    - (D2) `z` right-divides `x` if and only if `V(z) ⊆ V(x)`.
+    - (D3) `Ta + Tb = T` if and only if `V(a) ∩ V(b) = 0`.
+    - (D4) Every finite-dimensional `C`-subspace of `K` equals `V(x)` for some `x ∈ T` (Wronskian).
+    - (D5) There is `τ ∈ K` with `τ′ = 1`, and `V(yⁿ) = span_C(1, τ, …, τⁿ⁻¹)`.
+    - By Łoś's theorem, (D2), (D3) and the left Bezout property hold for `A` acting on `K*`. By (D4) applied in each
+      coordinate, every internal subspace `∏_U V_n` with each `V_n` finite-dimensional equals `V(x)` for some `x ∈ A`.
+  - *A family with the finite intersection property and empty intersection.*
+    - Let `N = [n]_U`, `W = V(y^N) = ∏_U span(1, …, τ^{n−1})` and `u = [τⁿ]_U`. Then `u ∉ W`.
+    - For `t ∈ C*`, define `ψ_t : W → C*` coordinatewise by `ψ_t(Σ_{j<N} λ_j τ^j) = Σ_{j<N} λ_j t^j`.
+    - Any finite system `ψ_{t_i}(w) = c_i` with distinct `t_i` has a solution `w ∈ W`. This follows from the
+      Vandermonde determinant in each coordinate and Łoś's theorem.
+    - Since `|W| ≤ |C*| < 2^{|C*|}`, there is a function `c : C* → {0, 1}` such that no `w ∈ W` satisfies
+      `ψ_t(w) = c(t)` for all `t ∈ C*`.
+    - For finite `E ⊆ C*`, let `S_E = {w ∈ W : ψ_t(w) = c(t) for all t ∈ E}`. Each `S_E` is an internal coset
+      `a_E + W_E`, where `W_E = {w ∈ W : ψ_t(w) = 0 for all t ∈ E}`. The sets `S_E` have the finite intersection
+      property, and their intersection is empty.
+  - *The left ideal.* For finite `E ⊆ C*`, let `F_E = C*(u + a_E) ⊕ W_E`, and choose `f_E ∈ A` with `V(f_E) = F_E`.
+    Let `I = Σ_E A f_E` and `b = y^N`.
+    - `b ∉ I`. Otherwise `b ∈ Ag` for some `g` with `V(g) = ⋂_i F_{E_i}` for finitely many `E_i`, so
+      `⋂_i F_{E_i} ⊆ V(b) = W`. But `u + x ∈ ⋂_i F_{E_i}` for every `x ∈ S_{∪E_i}`, and `u + x ∉ W`.
+    - Every maximal left ideal `M ⊇ I` contains `b`. Suppose not. Then `1 = m + rb` for some `m ∈ M` and `r ∈ A`. Put
+      `X = V(m)`.
+      - By (D3) in `A`, `X ∩ W = 0` and `X ∩ F_E ≠ 0` for every `E`.
+      - Hence `X ∩ (u + W)` is a single point `u + x₀`, which does not depend on `E`.
+      - Then `x₀ ∈ S_E` for every `E`, which contradicts the empty intersection.
+    - Hence `0 ≠ b + I ∈ Rad(A/I)`, so `A` is not a left V-ring.
+  - *Right side.* `T ≅ Tᵒᵖ` via `y ↦ −y`, and `(T^U)ᵒᵖ = (Tᵒᵖ)^U`. So `A` is not a right V-ring either.
+  - *Consequences.* The class of left V-rings is not closed under ultrapowers, so it is not an elementary class.
+    The V half of Cozzens–Faith Problem (9) has a negative answer. The PCI half was already answered negatively by
+    R. F. Damiano, Proc. Amer. Math. Soc. 77 (1979) 11–14.
+- **Repair:** none; the statement is false. Cor. 25, 26 and 28 rest on Thm 24 and lose their proofs.
+- **Lean:** `not_komarnytskyi1997Thm24` (`DartLean/Slop/Counterexamples/Komarnytskyi1997Thm24.lean`), sorry-free. For
+  every `R_108` parameter and every non-principal `𝒰`, the ring `T^𝒰` (`R_101119`, `DartLean/Slop/Rings/R_101119/`)
+  is a V-ring on neither side (`not_P_75_left_R_101119`, `not_P_75_right_R_101119`). The `R_108` parameter assumes
+  Cozzens' two conditions, which the paper's universal differential field satisfies. The formal proof is simpler than
+  the argument above in three ways:
+  - (D1), (D2) and the forward half of (D3) are not used. The proof needs only (D4) and the implication
+    `V(a) ∩ V(b) = 0 ⟹ Ta + Tb = T`, which follows from Cozzens' second condition and the left PID property.
+  - (D4) is proved by induction, with `x_{k+1} = (y − g′/g)·x_k` and `g = x_k·v_{k+1}`. No Wronskian or dimension
+    count is needed.
+  - The counting step `|W| ≤ |C*| < 2^{|C*|}` is replaced by a diagonal argument. Since `C` is infinite, there is an
+    injection `ι : C[X] ↪ C`, and it induces an injection on germs. The function `c(ι q) = q(ι q) + 1`, defined
+    coordinatewise, is realised by no `w = q ∈ W`.
+- **Published errata / prior reports:** none known.
+
+## A. K. Srivastava, *On Σ-V rings*, Comm. Algebra 39 (2011) 2430–2436, Lemma 2(b), Thm 5, Cor 6, Prop. 12
+
+- **Result:** four statements.
+  - Lemma 2(b): if `R` is right nonsingular and right q.f.d. relative to every simple module, then the maximal right
+    ring of quotients `Q_max^r(R)` is a *finite* direct product of matrix rings over abelian regular self-injective
+    rings.
+  - Thm 5 restates Lemma 2(b) for right nonsingular right Σ-V rings.
+  - Cor 6: a right nonsingular right Σ-V ring has bounded index of nilpotence.
+  - Prop. 12 (p. 2435): "Let R be a right non-singular prime right Σ-V ring. Then R is a simple right Goldie ring."
+    Its proof uses Cor 6. Together with Partial results (i)–(ii) below, Prop. 12 would answer Fisher's question for
+    Σ-V rings: J. W. Fisher, "Von Neumann regular rings versus V-rings", *Ring Theory* (Proc. Oklahoma Conf. 1973),
+    Lecture Notes Pure Appl. Math. 7, Dekker 1974, 101–119, Problem 3: "Are prime left V-rings primitive?".
+- **Status:** Lemma 2(b), Thm 5 and Cor 6 are **false**. Prop. 12 has a **gap**: its proof rests on Cor 6, and the
+  statement is neither proved nor refuted (see **The prime case**). All of this is informal, independently checked.
+  The counterexample was derived by one LLM agent and re-checked by a second. The prime case was checked by an
+  independent LLM referee and re-checked by two further agents. Nothing was checked by a human.
+  - The counterexample also answers Srivastava's Problem 15 (p. 2435: "Does every exchange right Σ-V ring have bounded
+    index of nilpotence?") **negatively** for unital rings.
+  - The proof of the paper's own Thm 9 (a) ⟹ (b) (a regular right Σ-V ring has all prime factors artinian) goes
+    through Cor 6, so that proof is invalid. The paper attributes the statement itself to Goursaud–Valette and to
+    Baccella (1988).
+- **Definitions:** as in the source (pp. 2430–2431). A ring is right Σ-V if every simple right module is Σ-injective,
+  that is, every direct sum of copies of it is injective. A ring `R` is right q.f.d. relative to a module `M` if no
+  cyclic right `R`-module contains an infinite direct sum of modules isomorphic to submodules of `M`. These match the
+  standard definitions.
+- **Defect:** the step in the proof of Lemma 2(b) that shows the type I_f product is finite (p. 2432). The cyclic
+  pieces `C_{k,i}` (`1 ≤ i ≤ k`) have a simple quotient `S_k` that depends on `k`. Then `R/M ⊇ ⊕_k S_k^{(k)}`
+  contradicts no q.f.d. condition: such a condition forbids only infinitely many copies of one simple module. In the
+  counterexample, `S_k` is the simple `M_k(k)`-module. The same proof also says (p. 2432) "By part (a), the ring R is
+  directly finite and hence so is the ring Q", and it excludes type II_f by the same argument with varying simple
+  modules.
+- **Counterexample:** let `k` be a field, and let
+  `R = {(a_n) ∈ ∏_{n≥1} M_n(k) : a_n = λ·I_n for all large n, for some λ ∈ k}`. This ring is G. F. Birkenmeier,
+  J. K. Park, S. T. Rizvi, *Extensions of Rings and Modules*, Birkhäuser 2013, Example 8.3.57 (from
+  Armendariz–Birkenmeier–Park). It is used there as a semiprime non-PI ring all of whose prime factors are PI. Its use
+  against Σ-V results is new here.
+  - *`R` is von Neumann regular.* Take a quasi-inverse in each coordinate, using `λ⁻¹` or `0` on the tail. So `R` is
+    an exchange ring and is right nonsingular.
+  - *Every prime factor of `R` is simple artinian.* The set `I = ⊕_n M_n(k)` is an ideal with `R/I ≅ k`. Let `e_n` be
+    the identity of `M_n(k)`, a central idempotent of `R`, and let `P` be a prime ideal. If `e_n ∉ P` for some `n`,
+    then `1 − e_n ∈ P` and `R/P ≅ M_n(k)`. Otherwise `P ⊇ I` and `R/P ≅ k`.
+  - *`R` is right Σ-V.* Let `S` be a simple right module and `P = ann S`. In a regular ring, `J ∩ P = JP` for every
+    right ideal `J`. So every homomorphism `J → S^(ℕ)` kills `J ∩ P` and factors through `(J + P)/P ⊆ R/P`. The module
+    `S^(ℕ)` is injective over the semisimple ring `R/P`. By Baer's criterion it is injective over `R`.
+  - This is the argument that the paper itself gives for Thm 9 (b) ⟹ (c): a regular ring all of whose prime factors
+    are artinian is right Σ-V (Goursaud–Valette, Baccella). So the paper is internally inconsistent: Thm 9 (b) ⟹ (c)
+    applies to `R`, and Cor 6 then fails.
+  - *`R` has unbounded index of nilpotence.* The finitely supported element whose `n`-th coordinate is a nilpotent
+    Jordan block of size `n` has index `n`.
+  - *`Q_max^r(R) = ∏_n M_n(k)`, an infinite product.* The ideal `I` is an essential right ideal. The ring
+    `∏_n M_n(k)` is right self-injective and contains `R` as an essential submodule. This submodule is rational,
+    because `R` is nonsingular. The ring `∏_n M_n(k)` is not a finite product of matrix rings over abelian regular
+    rings, because such a product has bounded index.
+- **Repair:** none known for Lemma 2(b), Thm 5 and Cor 6; they are false. For Prop. 12, see **The prime case**.
+- **Lean:** none.
+- **Published errata / prior reports:** none known for Lemma 2(b), Thm 5, Cor 6 or Prop. 12. For rings with local
+  units, Problem 15 was first answered negatively by K. M. Rangaswamy, A. K. Srivastava, *Leavitt path algebras with
+  bounded index of nilpotence*, J. Algebra Appl. 18 (2019) 1950185, Remark 2.9 (`M_∞(K)`). The arXiv preprint of
+  Davvaz–Nazemian–Srivastava (see **Downstream citations**) claims a positive answer to Problem 15; the published
+  version drops that claim.
+
+### The prime case (Prop. 12)
+
+Let `R` be a prime ring and `Q = Q_max^r(R)`. For such `R`, Prop. 12 says that `Q` is simple artinian. The proof of
+Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Neither is justified for prime `R`.
+
+**Defect:**
+
+- **(P1)** "By part (a), the ring R is directly finite and hence so is the ring Q" (p. 2432). The inference is
+  unjustified. It fails for right nonsingular rings in general. Let `R = k⟨x, y⟩`. This ring is a domain, so it is
+  directly finite. The right ideal `xR ⊕ yR` is essential and isomorphic to `R²`. So `Q_Q ≅ Q²`, and `Q` is not
+  directly finite. This `R` is not a right Σ-V ring. So the example shows only that the step needs an argument that
+  uses the Σ-V hypothesis; the paper gives none. Direct finiteness of `R` itself is correct (S. K. Jain,
+  A. K. Srivastava, A. A. Tuganbaev, *Cyclic Modules and the Structure of Rings*, OUP 2012, Thm 6.22).
+- **(P2)** The proof excludes type II_f by building independent cyclic right ideals `C_{ij} ⊆ R` (`1 ≤ j ≤ i`) with
+  `C_{ij} ≅ C_{ik}`. It then asserts that there are maximal submodules `M_{ij}` with "C_{ij}/M_{ij} ≅ C_{ik}/M_{ik} for
+  all i, j, k", puts `S_i = C_{i1}/M_{i1}`, and calls `R/⊕M_{ij} ⊇ ⊕_i S_i^{(i)}` "a contradiction". But `S_i` varies
+  with `i`, and the q.f.d. condition relative to each simple module forbids only infinitely many copies of one fixed
+  simple module. The same argument, applied to the type I_f product, yields a false conclusion (see **Defect**
+  above).
+- (P1) and (P2) are the same gap. In a prime right nonsingular ring, any two nonzero right ideals contain isomorphic
+  nonzero cyclic right ideals. So a family `C_{ij}` as above exists whenever the right uniform dimension is infinite,
+  and the faulty last step is exactly the open case. Choosing `S` first does not help. For a right ideal `N` and a
+  simple module `S` with `P = ann S`, `Hom(N, S) ≠ 0 ⟺ N ⊄ P` (using Partial result (ii)), and nothing forces
+  infinitely many of the `C_{i1}` to lie outside one `P`.
+
+**Partial results:** let `R` be a right V-ring, and let `Z = Z(R_R)` be its right singular ideal.
+
+- (i) **`Z` is contained in every maximal ideal.** Suppose `1 = a + z` with `a` in a proper ideal `I` and `z ∈ Z`.
+  Then `r(a) ∩ r(z) = 0` and `r(z)` is essential, so `r(a) = 0`. Take a simple module `S` with `SI = 0`. For `s ∈ S`,
+  the map `ar ↦ sr` extends to `R`, so `s = ta = 0` for some `t ∈ S`. So `S = 0`, a contradiction.
+- (ii) **If `S` is a Σ-injective simple module and `P = ann S`, then `R/P` is a simple right Goldie ring.** The module
+  `S` is a faithful Σ-injective `R/P`-module, so `R/P` has ACC on right annihilators (Faith's criterion). Suppose
+  `R/P` had infinitely many independent right ideals `C_i`. Map each onto `S`. Then `S^{(ℕ)}` would be a direct
+  summand of a cyclic module, which is impossible. So `R/P` is prime right Goldie. A nonzero ideal of `R/P` then
+  contains a regular element `c`, and `RcR = R` in a right V-ring.
+- **Every right Σ-V ring is right nonsingular.** In a right Σ-V ring, `SZ ≠ 0` would make `ann S` a maximal ideal not
+  containing `Z`, contradicting (i). Hence `Z ⊆ J(R) = 0`.
+- **For a prime right Σ-V ring: simple ⟺ right primitive ⟺ right Goldie ⟺ finite right uniform dimension.** The open
+  case is a prime, right nonsingular, right Σ-V ring of infinite right uniform dimension.
+- Every countable right V-ring is right Σ-V, because an injective module of cardinality `< 2^ℵ₀` is Σ-injective. The
+  countable case is C. Megibben, "Countable injective modules are sigma injective", Proc. Amer. Math. Soc. 84 (1982)
+  8–10, and the same proof gives `< 2^ℵ₀`. So the open case contains Fisher's question for countable rings.
+
+### Downstream citations
+
+- **S. K. Jain, A. K. Srivastava, A. A. Tuganbaev, *Cyclic Modules and the Structure of Rings*, OUP 2012.**
+  Lemma 6.23, Thm 6.24 and Cor 6.25 repeat Lemma 2(b), Thm 5 and Cor 6 with the same proofs. They are **false** by the
+  same ring. The proof of Thm 6.28 (1) ⟹ (2) goes through Cor 6.25 and is invalid. Prop. 6.30 repeats Prop. 12 with
+  the same proof (gap). Thm 6.22 (a right Σ-V ring is directly finite) is unaffected: it has a short direct proof.
+- **B. Davvaz, Z. Nazemian, A. K. Srivastava, "V-rings versus Σ-V rings", J. Algebra Appl. 18 (2019) 1950032**
+  (checked against the 2nd-reading proof).
+  - It restates Prop. 12 as Prop. 3.3 and uses it in the proof of Prop. 3.4 (1) ⟹ (2).
+  - It says (p. 1950032-7) that right nonsingularity of prime right Σ-V rings would settle its Question 2 ("Is a
+    prime right Σ-V ring right primitive?") "in view of [29, Theorem 5]". Thm 5 is false. Right nonsingularity does
+    hold (Partial results (i)–(ii) above), but that does not settle the question.
+  - The arXiv preprint (arXiv:1605.05009v1, the only arXiv version) instead claimed the prime case without the
+    nonsingularity hypothesis (Thm 3.1, Cor 3.2), via Baccella's false Lemma 4.3 and steps (P1)–(P2). It also claimed
+    Thm 3.4(2) ("an exchange right Σ-V ring has bounded index of nilpotence"), which the ring above refutes. The
+    published version drops these claims.
+
+## P. Sahandi, *Universally catenarian integral domains, strong S-domains and semistar operations*, Comm. Algebra 38 (2010) 673–683, Theorem 4.3 (6) ⟹ (1) (p. 682)
+
+- **Result:** Thm 4.3 assumes `⋆̃-dim(D) < ∞`. Its implication (6) ⟹ (1) reads: if `D` is `⋆̃`-quasi-Prüfer, then
+  every `(⋆, ⋆′)`-linked overring of `D` is `⋆̃′`-universally catenarian. Take `⋆ = ⋆′ = d`. Then `⋆̃-dim` is Krull
+  dimension, `d`-quasi-Prüfer is quasi-Prüfer (the integral closure `D′` is Prüfer), and `d`-universally catenarian is
+  universally catenarian (Sahandi, remark after Def. 3.1). Every overring is `(d, d)`-linked, including `T = D`. So the
+  implication contains the statement "a finite-dimensional quasi-Prüfer domain is universally catenarian". This bears
+  on `PROP_000132`.
+- **Status:** **false** for `⋆ = d`.
+- **Counterexample.** Let `k` be a field and `K = k(s,t)`.
+  - Let `V₁` be a valuation ring of `K` with value group of rank 1, containing `k` and with residue field `k`. One choice:
+    the DVR `K ∩ k⟦z⟧` for the embedding `s ↦ z`, `t ↦ z·g(z)` with `g ∈ k⟦z⟧` transcendental over `k(z)`.
+  - Let `V₂` be the rank-2 `(ord_s, ord_t)` valuation ring, with residue field `k`. Its only proper overrings are
+    `W = k[s,t]_{(s)}` and `K`.
+  - Independence: `V₁V₂` is an overring of both rings, so it lies in `{V₁, K} ∩ {V₂, W, K}`. It is not `V₂` (different
+    rank) and not `W` (residue field `k(t) ≠ k`), so `V₁V₂ = K`. Thus `V₁` and `V₂` are independent.
+  - Let `T = V₁ ∩ V₂`. Then `T` is a Bézout domain with exactly two maximal ideals `M_i = 𝔪_{V_i} ∩ T`, and
+    `T_{M_i} = V_i` (Gilmer, *Multiplicative Ideal Theory*, Thm 22.8). Hence `Spec T = {0, M₁, p₂, M₂}` with
+    `p₂ = 𝔪_W ∩ T ⊂ M₂`, `ht M₁ = 1` and `ht M₂ = 2`. Also `p₂ ⊄ M₁`, because `T_{p₂} = W ⊉ V₁`.
+  - Let `J = M₁ ∩ M₂`. Then `T/J ≅ k × k`. Let `R = k + J` be the preimage of the diagonal.
+  - `R` is quasi-Prüfer. Take `u ∈ T` with `u ≡ (1, 0) mod J`. Then `u² − u ∈ J ⊆ R`, and `T = R + Ru`: if `t ≡ (a, b)`,
+    then `t − b − (a − b)u ∈ J`. So `T` is finite over `R`, integrally closed and has the same fraction field, so
+    `R′ = T` is Prüfer.
+  - `R` is local of dimension 2 and catenary. By lying over and incomparability for `R ⊆ T`,
+    `Spec R = {0, n₂ = p₂ ∩ R, J}`, and `M₁ ∩ R = M₂ ∩ R = J`. Here `n₂ ≠ 0` and `n₂ ≠ J`: if `J ⊆ p₂`, then
+    `M₁ ⊆ p₂` or `M₂ ⊆ p₂`, which is impossible. So `Spec R` is a chain.
+  - `R[x]` is not catenary. Let `P = ker(R[x] → T, x ↦ u)`, so `R[x]/P ≅ T`. `P` is an upper to zero, so `ht P = 1`.
+    Let `Q₁` be the preimage of `M₁`, a maximal ideal. There is no prime strictly between `P` and `Q₁`, since `ht M₁ = 1`
+    in `T`. So `0 ⊂ P ⊂ Q₁` is saturated of length 2. On the other hand, `0 ⊂ n₂[x] ⊂ J[x] ⊂ Q₁` is strict of length 3
+    (`Q₁ ∩ R = J`, and `J[x]` is not maximal). Since `dim R[x] < ∞`, it refines to a saturated chain of length `≥ 3`.
+- **Defect.** The proof of (6) ⟹ (1) says that `D_P` is quasi-Prüfer and `D_P ⊆ T_{Q₀}`, "we find that `T_{Q₀}` is a
+  universally catenarian domain by [2]". Here [2] is A. Ayache, P.-J. Cahen, *Anneaux vérifiant absolument l'inégalité
+  ou la formule de la dimension*, Boll. Un. Mat. Ital. B (7) 6 (1992) 39–65 (not seen by us). With `T = D` this is the
+  false statement above. A. Ayache, M. Ben Nasr, O. Echi, N. Jarboui, *Universally catenarian and going-down pairs of
+  rings*, Math. Z. 238 (2001) 695–731, quote the Ayache–Cahen result with an extra hypothesis. Their introduction,
+  example (2), citing [6, Théorème 3.3], says that `(R, qf R)` is a universally catenarian pair when `R′` is Prüfer
+  **and `R ⊆ R′` satisfies the altitude formula**. (The prime on `R′` is lost in the text extraction.) Their Thm 3.5 (iii)
+  likewise requires "`R ⊆ R̄` satisfies the altitude formula" in addition to the pair being residually algebraic. Sahandi
+  drops this hypothesis. For an integral extension the altitude formula amounts to `ht Q = ht(Q ∩ R)`, which fails for
+  `M₁` above (`1 ≠ 2`). The same mechanism appears in print in A. Ayache, D. E. Dobbs, *Characterizations of the integral
+  domains whose overrings are going-down domains*, Int. Electron. J. Algebra 16 (2014) 99–114, proof of Cor. 2.11(1):
+  if `R[X]` is catenarian, then `ht_{R[u]} M′ = ht_R(M′ ∩ R)` for every `u ∈ R′` and maximal `M′` of `R[u]`.
+- **Affected:** only (6) ⟹ (1). So (1) is no longer known to be equivalent to (2)–(6); (1) ⟹ (2) is trivial and still
+  holds. (3) ⟹ (6) and (4) ⟺ (5) ⟺ (6) have independent proofs. (6) ⟹ (2), (3) still holds via (6) ⟹ (5) (each linked
+  overring is `⋆̃′`-quasi-Prüfer) and Sahandi's Cor. 2.6 (`⋆̃`-quasi-Prüfer ⟹ `⋆̃`-stably strong S-domain).
+- **Repair:** remove (1) from the list of equivalent conditions. For `D` itself, correct substitutes are:
+  - Sahandi's own Thm 4.1, (7) ⟹ (1), which adds going-down and cites D. F. Anderson, A. Bouvier, D. E. Dobbs,
+    M. Fontana, S. Kabbaj, *On Jaffard domains*, Expo. Math. 6 (1988) 145–175, Thm 1.13;
+  - A. Bouvier, D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math. 72 (1988) 211–238,
+    Thm 6.2: a going-down domain is universally catenarian ⟺ `R′` is an LFD Prüfer domain;
+  - the same paper's Thm 6.1: if `R ⊆ T` is integral, `T` is universally catenarian, and `ht q₁ = ht q₂` whenever
+    `q₁ ∩ R = q₂ ∩ R`, then `R` is universally catenarian.
+
+  So a finite-dimensional quasi-Prüfer `D` is universally catenarian if `D_P ⊆ (D_P)′` satisfies the altitude formula
+  for every `P`. We have not checked a repaired form of (1) for proper overrings.
+- **Verification:** informal. Checked by an independent LLM referee and re-derived by a second agent; not by a human.
+- **Lean:** not formalized. The counterexample is described in the module docstring of
+  `DartLean/Slop/RingTheorems/T_101197/QuasiPruferUC.lean`. The false statement had been used as a lemma there and has been removed.
+- **Published errata:** none found.
+
+
+## C. Faith, *Algebra: Rings, Modules and Categories I*, Grundlehren 190, Springer 1973, Exercises for Chapter 7, Exercise 3A (p. 363)
+
+- **Result:** "3 A. (Boyle [71]) A ring R is said to be right PCI if every cyclic module C ≇ R is injective. A ring
+  R is right QI if every quasinjective module is injective. Prove that every right Noetherian right PCI ring is
+  right hereditary. Moreover, for a left Noetherian, left hereditary ring, the following are equivalent: (1) right
+  Noetherian right PCI; (2) right hereditary right QI; (3) right hereditary right V-ring. In this case, the ring is
+  either semisimple, or a right Ore domain." Faith's [71] is A. K. Boyle's Ph.D. thesis (Rutgers, 1971).
+- **Status:** **false**: (2) ⟹ (1) and (3) ⟹ (1) fail. The last sentence is false read as a consequence of (2)
+  or (3), and true read as a consequence of (1). The first sentence and (1) ⟹ (2), (3) are not affected.
+  (3) ⟹ (1) is formalized in Lean; (2) ⟹ (1) is informal.
+- **Definitions:** Faith's, as quoted. A right V-ring is a ring over which every simple right module is injective.
+- **Defect.** Boyle's published version (A. K. Boyle, *Hereditary QI-rings*, Trans. Amer. Math. Soc. 192 (1974)
+  115–120, Corollary 10, p. 119) assumes that `R` is not semisimple, and (2) and (3) there require `R` to be a
+  right Ore domain: "Suppose R is not semisimple. Then the following conditions on a left noetherian, left
+  hereditary ring R are equivalent: (1) R is a right noetherian, right PCI-ring. (2) R is a right hereditary,
+  right QI-ring, right Ore domain. (3) R is a right hereditary, right noetherian V-ring which is a right Ore
+  domain." The exercise drops these hypotheses. Without them, matrix rings over a non-Artinian PCI domain satisfy
+  (2) and (3) but not (1).
+- **Counterexample:** `S = M₂(D)`, with `D = 𝔽̄₂[t, t⁻¹; φ]` the twisted Laurent polynomial ring over the
+  algebraic closure of `𝔽₂` with `φ` the Frobenius (Cozzens' PCI domain, DaRT `RING_000109`).
+  - `D` is left PCI (J. H. Cozzens, C. Faith, *Simple Noetherian Rings*, Cambridge Tracts in Math. 69, CUP 1975,
+    Example 5.22, p. 95), and right PCI since `t ↦ t⁻¹` gives `D ≅ Dᵒᵖ`. By R. F. Damiano, *A right PCI ring is
+    right Noetherian*, Proc. Amer. Math. Soc. 77 (1979) 11–14, Theorem 1, `D` is then Noetherian and hereditary
+    on both sides. It is a V-ring on both sides. It is a domain and not Artinian.
+  - Being Noetherian, hereditary, a V-ring and a QI-ring are Morita invariant, so `S` is left and right
+    Noetherian, left and right hereditary, and a right V-ring: `S` satisfies the hypotheses and (3). `D` is right
+    QI (Boyle 1974, Theorem 7), so `S` also satisfies (2).
+  - `S` is not right PCI. By Damiano's Theorem 1 (p. 11), a right PCI ring is semisimple or a domain. `S` is
+    not a domain (`e₁₁ e₂₂ = 0`) and not semisimple (`D` is not Artinian). A direct check: `e₁₁S` is a cyclic
+    right module, not `≅ S` (else `S ≅ S ⊕ S`, impossible for a Noetherian ring). If it were injective, then
+    `S = e₁₁S ⊕ e₂₂S` with `e₁₁S ≅ e₂₂S` would be right self-injective and right Noetherian, hence QF and Artinian.
+  - So `S` satisfies (2) and (3) but not (1), and is neither semisimple nor a domain.
+- **Repair:** Boyle's Corollary 10, quoted above. Its printed proof of (1) ⟹ (2) reads "follows from Theorem 7
+  and Corollary 10", a self-reference that presumably means Corollary 9.
+- **Lean:** formalized sorry-free in `dart-lean`: `DartLean.R_100266.not_faith_algebraI_ex_7_3A` (the equivalence
+  (1) ⟺ (3) fails under the exercise's hypotheses) and `DartLean.R_100266.not_P_147_right_matrix_R_109`, in
+  `DartLean/Slop/Rings/R_100266/Def.lean`. A related corrected statement, for Noetherian domains (right PCI ⟺ right hereditary and right V), is `T_100198`.
+- **Published errata / prior reports:** none known.

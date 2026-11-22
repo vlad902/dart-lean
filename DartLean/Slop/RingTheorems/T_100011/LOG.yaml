@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+- CITE_2
+concs: ring_deduced("has",0,3) AND ring_deduced("has",0,8) AND ring_deduced("has",3,69)
+hyps: ring_deduced("has",3,147) AND ring_deduced("lacks",0,5)
+readable: ring is PCI ring on the right AND ring is not semisimple ===> ring is simple
+  AND ring is domain AND ring is Ore domain on the right
+symmetric: false
+variety: 0

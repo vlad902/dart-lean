@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced(X,2,4)
+hyps: ring_deduced("has",2,64) AND ring_dim_deduced(X,0,5)
+readable: ring is Noetherian on the left AND has weak global dimension X ===> has global
+  dimension X on the left
+symmetric: false
+variety: 0

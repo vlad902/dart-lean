@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_subset_deduced(X,10)
+hyps: ring_deduced("has",0,23) AND ring_subset_deduced(X,1)
+readable: ring is local AND has Jacobson radical X ===> has Unique maximal ideal X
+symmetric: true
+variety: 0

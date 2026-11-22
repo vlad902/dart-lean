@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,4)
+hyps: ring_deduced("has",0,38) AND ring_deduced("has",0,14) AND ring_deduced("has",0,7) AND ring_deduced("has",0,41)
+  AND ring_deduced("has",3,100)
+readable: ring is directly irreducible AND ring is von Neumann regular AND ring is Baer AND ring is Dedekind
+  finite AND ring is nonzero socle on the right <==> ring is simple Artinian
+symmetric: false
+variety: 1

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,92)
+hyps: ring_deduced("has",0,14) AND ring_deduced("has",2,110) AND ring_deduced("has",0,45)
+readable: ring is von Neumann regular AND ring is CS on the left AND ring is strongly $\pi$-regular
+  ===> ring is continuous on the right
+symmetric: false
+variety: 0

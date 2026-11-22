@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,111)
+hyps: ring_deduced("has",0,153) AND ring_deduced("has",0,166)
+readable: ring is almost Dedekind domain AND ring is $h$-local domain <==> ring is Dedekind domain
+symmetric: true
+variety: 1

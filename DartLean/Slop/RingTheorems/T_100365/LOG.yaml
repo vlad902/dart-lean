@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,6)
+hyps: ring_deduced("has",0,16) AND ring_deduced("has",3,176)
+readable: ring is fully semiprime AND ring is semi-Noetherian on the right ===> ring is semiprimitive
+symmetric: false
+variety: 0

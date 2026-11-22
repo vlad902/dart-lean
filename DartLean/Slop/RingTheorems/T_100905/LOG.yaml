@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,106)
+hyps: ring_deduced("has",2,104) AND ring_deduced("has",2,110)
+readable: ring is distributive on the left AND ring is CS on the left ===> ring is Ikeda-Nakayama
+  on the left
+symmetric: false
+variety: 0

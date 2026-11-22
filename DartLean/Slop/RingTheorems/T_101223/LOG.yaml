@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,110)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",2,86) AND ring_deduced("has",3,86) AND
+  ring_deduced("has",3,72)
+readable: ring is semiprime AND ring is Goldie on the left AND ring is Goldie on the right AND
+  ring is Rickart on the right ===> ring is CS on the left
+symmetric: false
+variety: 0

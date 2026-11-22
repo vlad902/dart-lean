@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_subset_deduced("$R$",4)
+hyps: ring_deduced("has",0,152)
+readable: ring is Boolean <==> has Idempotents $R$
+symmetric: true
+variety: 1

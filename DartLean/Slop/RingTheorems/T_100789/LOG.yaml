@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,81)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",2,81) AND ring_deduced("has",3,96)
+readable: ring is reversible AND ring is Kasch on the left AND ring is quasi-duo on the right
+  ===> ring is Kasch on the right
+symmetric: false
+variety: 0

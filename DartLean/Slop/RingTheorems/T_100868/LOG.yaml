@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,106)
+hyps: ring_deduced("has",2,73) AND ring_deduced("has",2,109)
+readable: ring is nonsingular on the left AND ring is quasi-continuous on the left ===>
+  ring is Ikeda-Nakayama on the left
+symmetric: false
+variety: 0

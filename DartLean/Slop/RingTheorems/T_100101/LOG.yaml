@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,46) AND ring_deduced("has",0,51) AND ring_deduced("has",0,11)
+hyps: ring_deduced("has",3,148) AND ring_deduced("has",0,51) AND ring_deduced("has",0,11)
+readable: ring is max ring on the right AND ring is polynomial identity AND ring is semiprime <==> ring
+  is $\pi$-regular AND ring is polynomial identity AND ring is semiprime
+symmetric: false
+variety: 1

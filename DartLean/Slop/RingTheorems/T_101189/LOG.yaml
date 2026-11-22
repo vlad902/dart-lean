@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,104)
+hyps: ring_deduced("has",0,8) AND ring_deduced("has",2,94) AND ring_deduced("has",3,104) AND
+  ring_deduced("has",3,71)
+readable: ring is domain AND ring is Ore ring on the left AND ring is distributive on the right
+  AND ring is semihereditary on the right ===> ring is distributive on the left
+symmetric: false
+variety: 0

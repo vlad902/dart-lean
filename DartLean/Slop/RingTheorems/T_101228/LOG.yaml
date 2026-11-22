@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,100)
+hyps: ring_deduced("has",0,178) AND ring_deduced("has",3,177)
+readable: ring is subdirectly irreducible AND ring is semi-Artinian on the right ===> ring is nonzero
+  socle on the left
+symmetric: false
+variety: 0

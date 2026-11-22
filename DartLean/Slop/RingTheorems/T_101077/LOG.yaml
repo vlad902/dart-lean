@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,84) AND ring_deduced("has",3,64)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",2,64)
+readable: ring is distributive on the right AND ring is Noetherian on the left ===> ring is duo
+  on the right AND ring is Noetherian on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,128)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,22)
+readable: ring is commutative AND ring is nil radical ===> ring is rad-nil
+symmetric: true
+variety: 0

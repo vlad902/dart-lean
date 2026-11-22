@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,18)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,92)
+readable: ring is principal ideal ring on the left AND ring is continuous on the right ===> ring is Frobenius
+symmetric: false
+variety: 0

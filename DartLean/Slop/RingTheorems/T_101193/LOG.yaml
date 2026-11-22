@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,168)
+hyps: ring_deduced("has",0,169) AND ring_deduced("has",0,127) AND ring_deduced("has",0,145)
+readable: ring is almost maximal domain AND ring is normal domain AND ring is Goldman domain ===> ring
+  is FGC
+symmetric: true
+variety: 0

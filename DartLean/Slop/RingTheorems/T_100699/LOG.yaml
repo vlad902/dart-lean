@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,34)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",4,156)
+readable: ring is principal ideal ring on the left AND ring is McCoy on the left or right ===> ring is 2-primal
+symmetric: false
+variety: 0

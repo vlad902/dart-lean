@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,99) AND ring_deduced("has",3,101)
+hyps: ring_deduced("has",3,110) AND ring_deduced("has",3,81)
+readable: ring is CS on the right AND ring is Kasch on the right ===> ring is finitely generated socle
+  on the right AND ring is essential socle on the right
+symmetric: false
+variety: 0

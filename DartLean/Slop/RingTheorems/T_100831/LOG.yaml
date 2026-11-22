@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,4)
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",2,73) AND ring_deduced("has",2,100)
+readable: ring is top simple AND ring is nonsingular on the left AND ring is nonzero socle on
+  the left <==> ring is simple Artinian
+symmetric: false
+variety: 1

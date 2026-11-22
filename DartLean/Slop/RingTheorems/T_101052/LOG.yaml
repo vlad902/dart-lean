@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,77)
+hyps: ring_deduced("has",0,155) AND ring_deduced("has",2,91) AND ring_deduced("has",3,81)
+readable: ring is Armendariz AND ring is dual on the left AND ring is Kasch on the right ===> ring
+  is serial on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,144)
+hyps: ring_deduced("has",0,29)
+readable: ring is top simple ===> ring is compressible
+symmetric: true
+variety: 0

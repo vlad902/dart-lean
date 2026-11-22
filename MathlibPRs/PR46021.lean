@@ -1,0 +1,3 @@
+module
+
+public import MathlibPRs.PR46021.RingTheory.RegularLocalRing.AuslanderBuchsbaumSerre

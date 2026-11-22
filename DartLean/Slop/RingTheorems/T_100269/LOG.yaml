@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,54) AND ring_dim_deduced("2",0,3)
+hyps: ring_deduced("has",0,152) AND ring_deduced("has",0,38)
+readable: ring is Boolean AND ring is directly irreducible ===> ring is field AND has cardinality 2
+symmetric: true
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,39)
+hyps: ring_deduced("has",0,7) AND ring_deduced("has",2,177)
+readable: ring is Baer AND ring is semi-Artinian on the left ===> ring is orthogonally finite
+symmetric: false
+variety: 0

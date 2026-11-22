@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,132)
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",2,170)
+readable: ring is J-2 AND ring is linearly compact on the left ===> ring is universally
+  catenary
+symmetric: false
+variety: 0

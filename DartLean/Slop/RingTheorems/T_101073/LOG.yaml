@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,80)
+hyps: ring_deduced("has",3,92) AND ring_deduced("has",3,96) AND ring_deduced("has",3,79)
+readable: ring is continuous on the right AND ring is quasi-duo on the right AND ring is finitely
+  pseudo-Frobenius on the right ===> ring is self-injective on the right
+symmetric: false
+variety: 0

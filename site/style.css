@@ -1,0 +1,87 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #222; }
+/* One link colour (the browser default blue), clicked or not. */
+a { color: #0000ee; }
+nav { background: #2c3e50; position: sticky; top: 0; z-index: 1; }
+nav .bar { display: flex; flex-wrap: wrap; gap: 1.5em; align-items: center;
+           max-width: 960px; margin: 0 auto; padding: .7em 1.5em; }
+nav a { color: #ecf0f1; text-decoration: none; font-weight: 500; }
+nav a.active { border-bottom: 2px solid #ecf0f1; }
+nav .brand { color: #fff; font-weight: 700; text-decoration: none; }
+nav .filter { margin-left: auto; color: #bdc3c7; font-size: .85em; white-space: nowrap; }
+nav .filter[hidden] { display: none; }
+nav .filter a { margin-left: .3em; padding: .15em .5em; border: 1px solid #7f8c8d; border-radius: 3px; }
+nav .filter a.on { background: #ecf0f1; color: #2c3e50; }
+h2 .count { font-size: .7em; font-weight: normal; color: #777; margin-left: .6em; }
+main { max-width: 960px; margin: 0 auto; padding: 1em 1.5em 3em; }
+h1 { font-size: 1.5em; margin-bottom: .2em; }
+h2 { font-size: 1.2em; margin-top: 1.6em; }
+.links { margin-bottom: 1em; }
+.links a { margin-right: 1.2em; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid #ddd; padding: .3em .8em; text-align: left; vertical-align: top; }
+th { background: #f4f4f4; position: sticky; top: 2.6em; }
+th.c, td.c { text-align: center; white-space: nowrap; }
+/* Shrink the ID column (first in every table) and the icon columns to their content, so the
+   name/statement columns get the remaining width. */
+th:first-child, td:first-child, th.c, td.c { width: 1%; white-space: nowrap; }
+tr:hover td { background: #fafafa; }
+.yes { color: #2e8b57; }
+.no { color: #c0392b; }
+.unk { color: #999; }
+.new { font-weight: 700; }
+.new td { font-weight: 700; }
+a.src { text-decoration: none; }
+.legend { font-size: .85em; color: #555; margin: .5em 0 1em; }
+.note { color: #666; font-size: .9em; }
+code { font-size: .95em; }
+footer { max-width: 960px; margin: 0 auto; padding: 1em 1.5em 2em; color: #777; font-size: .85em;
+         border-top: 1px solid #ddd; }
+footer a { color: #777; }
+/* Horizontal scrolling only on narrow screens: an overflow container would otherwise
+   become the sticky headers' scroll context and shift them over the first row. */
+@media (max-width: 700px) {
+  main, footer, nav .bar { padding-left: .8em; padding-right: .8em; }
+  th, td { padding: .3em .4em; }
+  .scroll { overflow-x: auto; }
+  th { position: static; }
+}
+a.hl { font-weight: 700; background: #fff3c4; }
+h1 a.clear { text-decoration: none; color: #999; font-size: .8em; margin-left: .4em; }
+h1 a.clear:hover { color: #c0392b; }
+main p { line-height: 1.5; }
+/* Citation popover on the theorems page. */
+.cite { position: relative; cursor: help; outline: none; }
+.cite .pop { display: none; position: absolute; left: 0; top: 100%; z-index: 2; width: 26em; max-width: 80vw;
+             background: #fff; border: 1px solid #ccc; border-radius: 4px; padding: .4em .8em;
+             box-shadow: 0 2px 8px rgba(0,0,0,.15); text-align: left; white-space: normal;
+             font-size: .85em; font-weight: normal; }
+.cite:hover .pop, .cite:focus .pop, .cite:focus-within .pop { display: block; }
+.cite .pop ul { margin: 0; padding-left: 1.1em; }
+.cite .pop li { margin: .3em 0; }
+.cite .pop .loc { color: #666; margin-top: .15em; }
+td.und { font-size: .85em; white-space: nowrap; }
+td.und a { color: #777; }
+/* "Why?" pages: how the closure decided a fact. */
+p.fact { font-size: 1.1em; }
+.whytree ul { margin: .2em 0; padding-left: 1.2em; }
+.whytree li { margin: .3em 0; }
+.whytree .sub { border-left: 2px solid #eee; padding-left: .7em; margin: .2em 0 .5em; }
+.whytree p { margin: .3em 0; }
+a.implication, a.expand { text-decoration: none; }
+/* Values that are Lean terms (see valueHtml). */
+code.lean { background: #f2f2f2; padding: 0 .3em; border-radius: 3px; }
+/* Label and term side by side, so a wrapped term stays indented past the label. */
+.leanval { display: inline-flex; align-items: baseline; gap: .35em; max-width: 100%; vertical-align: top; }
+.leanval code.lean { overflow-wrap: anywhere; padding-left: 1.6em; text-indent: -1.3em; }
+/* (the term's wrapped lines are indented further than its first line) */
+.tag { font-size: .75em; color: #777; font-weight: normal; flex: none; }
+/* Lean logo marking a fact proved directly in Lean (symbol defined in index.html). */
+svg.lean-logo { height: .8em; width: 2.5em; vertical-align: -.05em; margin-left: .15em; color: #070000; }
+/* In the nav bar the logo takes the button's text colour (light, or dark when selected). */
+nav svg.lean-logo { color: inherit; }
+/* "⟹" marking a fact derived by the closure, sized to match the Lean logo. */
+.derived { font-size: 1.4em; line-height: 1; vertical-align: -.1em; }
+
+/* A column header explained on hover, with the citation popover. */
+.hint { text-decoration: underline dashed; text-underline-offset: .2em; }
+.cite .pop.right { left: auto; right: 0; }

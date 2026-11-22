@@ -1,0 +1,7 @@
+location: 'Theorem 5.4, (5) => (4), by Propositions 5.2 and 5.3 (R_R and _RR linearly compact
+  with the double annihilator property implies _RR and R_R injective); the row generalizes its
+  left self-injectivity half, since that proof (Proposition 5.1 (<=) then Proposition 5.2) only
+  uses Ran(I1 cap I2) = Ran(I1) + Ran(I2) for finitely generated left ideals I1, I2 (left IN; the
+  only use of LanRan(I) = I, via Proposition 5.3), Ran(Lan(a)) = aR for a in R (right dual) and
+  linear compactness of R_R (right linearly compact)'
+publication: PUB

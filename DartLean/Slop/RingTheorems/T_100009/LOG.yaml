@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,169)
+hyps: ring_deduced("has",0,174) AND ring_deduced("has",0,8)
+readable: ring is almost maximal ring AND ring is domain <==> ring is almost maximal domain
+symmetric: true
+variety: 1

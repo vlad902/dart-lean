@@ -1,0 +1,11 @@
+active: true
+citation:
+- CITE
+- CITE_2
+- CITE_3
+concs: ring_subset_deduced(X,5) AND ring_subset_deduced(X,6)
+hyps: ring_deduced("has",0,1) AND ring_dim_deduced("0",0,1) AND ring_subset_deduced(X,1)
+readable: ring is commutative AND has Krull dimension (classical) 0 AND has Jacobson radical X
+  ===> has Right singular ideal X AND has Left singular ideal X
+symmetric: true
+variety: 0

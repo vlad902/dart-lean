@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,158)
+hyps: ring_deduced("has",2,156) AND ring_deduced("has",0,48)
+readable: ring is McCoy on the left AND ring is $I_0$ ===> ring is IC ring
+symmetric: false
+variety: 0

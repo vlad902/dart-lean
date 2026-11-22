@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,6)
+hyps: ring_deduced("has",2,101) AND ring_deduced("has",2,73) AND ring_deduced("has",3,81)
+readable: ring is essential socle on the left AND ring is nonsingular on the left AND ring is
+  Kasch on the right ===> ring is semiprimitive
+symmetric: false
+variety: 0

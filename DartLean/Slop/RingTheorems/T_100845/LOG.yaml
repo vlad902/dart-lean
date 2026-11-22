@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,103)
+hyps: ring_deduced("has",0,178) AND ring_deduced("has",2,79)
+readable: ring is subdirectly irreducible AND ring is finitely pseudo-Frobenius on the left ===>
+  ring is finitely cogenerated on the left
+symmetric: false
+variety: 0

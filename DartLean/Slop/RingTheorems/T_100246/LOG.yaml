@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,113)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",1,65) AND ring_deduced("has",0,27)
+readable: ring is commutative AND ring is principal ideal domain on the left and right AND ring
+  is stable range 1 ===> ring is Euclidean domain
+symmetric: true
+variety: 0

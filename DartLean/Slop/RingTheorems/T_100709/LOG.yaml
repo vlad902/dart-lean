@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,105) AND ring_deduced("has",3,103)
+hyps: ring_deduced("has",2,95) AND ring_deduced("has",0,23) AND ring_deduced("has",2,100)
+readable: ring is principally injective on the left AND ring is local AND ring is nonzero socle on the
+  left ===> ring is uniform on the right AND ring is finitely cogenerated on the right
+symmetric: false
+variety: 0

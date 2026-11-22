@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,65) AND ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,130) AND ring_deduced("has",0,145)
+readable: ring is Krull domain AND ring is Goldman domain ===> ring is principal ideal domain on the left
+  and right AND ring is semilocal
+symmetric: true
+variety: 0

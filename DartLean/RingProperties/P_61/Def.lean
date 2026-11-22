@@ -1,0 +1,49 @@
+module
+
+public import DartLean.RingProperty
+public import Mathlib.FieldTheory.Perfect
+
+@[expose] public section
+
+namespace DartLean
+
+@[dart_property]
+def P_61 : SymmetricRingProperty := .ofFieldProperty
+  PerfectField
+  (fun φ h ↦ by
+    -- TODO: Should be upstream
+    refine ⟨fun {g} hg => ?_⟩
+    have hg' : Irreducible (Polynomial.mapEquiv φ.symm g) :=
+      (MulEquiv.irreducible_iff (Polynomial.mapEquiv φ.symm).toMulEquiv).mpr hg
+    have hsep : (Polynomial.mapEquiv φ.symm g).Separable := h.separable_of_irreducible hg'
+    exact (Polynomial.separable_map φ.symm.toRingHom).mp hsep)
+
+section
+
+universe v w
+
+private theorem P61.transfer {R : Type*} {S : Type*} [Field R] [Field S] (φ : R ≃+* S)
+    (h : PerfectField R) : PerfectField S := by
+  refine ⟨fun {g} hg => ?_⟩
+  have hg' : Irreducible (Polynomial.mapEquiv φ.symm g) :=
+    (MulEquiv.irreducible_iff (Polynomial.mapEquiv φ.symm).toMulEquiv).mpr hg
+  have hsep : (Polynomial.mapEquiv φ.symm g).Separable := h.separable_of_irreducible hg'
+  exact (Polynomial.separable_map φ.symm.toRingHom).mp hsep
+
+/-- `P_61` (perfect field) is invariant under `ULift`. -/
+theorem P_61.ulift_iff : RingPropertyULifts.{v, w} P_61 P_61 := fun {R : Type v} [Ring R] => by
+  constructor
+  · rintro ⟨hf, halg⟩
+    let := hf.toField
+    have hfR : IsField R := MulEquiv.isField hf ULift.ringEquiv.symm.toMulEquiv
+    let := hfR.toField
+    exact ⟨hfR, P61.transfer ULift.ringEquiv halg⟩
+  · rintro ⟨hf, halg⟩
+    let := hf.toField
+    have hfU : IsField (ULift.{w} R) := MulEquiv.isField hf ULift.ringEquiv.toMulEquiv
+    let := hfU.toField
+    exact ⟨hfU, P61.transfer ULift.ringEquiv.symm halg⟩
+
+end
+
+end DartLean

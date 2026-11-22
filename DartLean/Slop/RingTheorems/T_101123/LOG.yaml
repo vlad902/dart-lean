@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,87)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",4,72)
+readable: ring is distributive on the right AND ring is Rickart on the left or right ===> ring is coherent on the right
+symmetric: false
+variety: 0

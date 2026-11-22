@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,48)
+hyps: ring_deduced("has",3,108) AND ring_deduced("has",2,89)
+readable: ring is FI-injective on the right AND ring is ACC annihilator on the left ===> ring is $I_0$
+symmetric: false
+variety: 0

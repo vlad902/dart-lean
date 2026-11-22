@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,29)
+hyps: ring_deduced("has",2,81) AND ring_deduced("has",2,98)
+readable: ring is Kasch on the left AND ring is simple socle on the left ===> ring is top simple
+symmetric: false
+variety: 0

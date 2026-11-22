@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,116) AND ring_deduced("has",0,118)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,66) AND ring_deduced("lacks",2,100)
+readable: ring is commutative AND ring is principal ideal ring on the left AND ring is not nonzero socle on the left ===> ring is regular AND ring is normal
+symmetric: true
+variety: 0

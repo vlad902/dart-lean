@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,77)
+hyps: ring_deduced("has",0,20) AND ring_deduced("has",2,77) AND ring_deduced("has",3,110)
+readable: ring is semiprimary AND ring is serial on the left AND ring is CS on the right ===>
+  ring is serial on the right
+symmetric: false
+variety: 0

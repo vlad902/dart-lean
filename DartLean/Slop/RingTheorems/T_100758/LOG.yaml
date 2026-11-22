@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,125)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,167) AND ring_deduced("has",0,128) AND ring_dim_deduced("1",0,1)
+readable: ring is commutative AND ring is torch AND ring is rad-nil AND has Krull dimension (classical) 1 ===> ring is Jacobson
+symmetric: true
+variety: 0

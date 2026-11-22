@@ -1,0 +1,3 @@
+[submodule "dart_data"]
+	path = dart_data
+	url = https://github.com/rschwiebert/dart_data.git

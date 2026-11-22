@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,107)
+hyps: ring_deduced("has",2,73) AND ring_deduced("has",2,156)
+readable: ring is nonsingular on the left AND ring is McCoy on the left ===> ring is simple-injective
+  on the left
+symmetric: false
+variety: 0

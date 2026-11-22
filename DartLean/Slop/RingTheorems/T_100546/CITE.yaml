@@ -1,0 +1,4 @@
+location: Lemma 5.2, first half of the proof (up to "Hence R is right Kasch"); the step that a
+  nonsingular element of E(e2R) generates a copy of e2R is replaced in the formalization by
+  Camillo's condition 1 (Comm. Algebra 17 (1989) 1951-1954)
+publication: PUB

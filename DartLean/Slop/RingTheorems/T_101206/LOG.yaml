@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,32)
+hyps: ring_deduced("has",2,104) AND ring_deduced("has",2,90)
+readable: ring is distributive on the left AND ring is DCC annihilator on the left ===> ring is
+  semicommutative
+symmetric: false
+variety: 0

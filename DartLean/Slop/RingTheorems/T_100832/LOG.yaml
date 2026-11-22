@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81) AND ring_deduced("has",2,96)
+hyps: ring_deduced("has",2,81) AND ring_deduced("has",3,156)
+readable: ring is Kasch on the left AND ring is McCoy on the right <==> ring is Kasch on the
+  left AND ring is quasi-duo on the left
+symmetric: false
+variety: 1

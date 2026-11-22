@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,17)
+hyps: ring_deduced("has",0,38) AND ring_deduced("has",0,14) AND ring_deduced("has",2,110)
+readable: ring is directly irreducible AND ring is von Neumann regular AND ring is CS on the left
+  ===> ring is fully prime
+symmetric: false
+variety: 0

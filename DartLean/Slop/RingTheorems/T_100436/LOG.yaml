@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,51)
+hyps: ring_deduced("has",0,43)
+readable: ring is finite ===> ring is polynomial identity
+symmetric: true
+variety: 0

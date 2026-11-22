@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,92)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",3,84) AND ring_deduced("has",3,95)
+readable: ring is semiperfect AND ring is duo on the right AND ring is principally injective on the right ===> ring is continuous on the right
+symmetric: false
+variety: 0

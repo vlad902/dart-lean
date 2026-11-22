@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,63)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",2,83)
+readable: ring is principal ideal ring on the left AND ring is co-Hopfian on the left ===> ring is Artinian
+  on the left
+symmetric: false
+variety: 0

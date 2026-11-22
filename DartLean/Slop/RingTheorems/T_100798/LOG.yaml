@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,70)
+hyps: ring_deduced("has",3,147) AND ring_deduced("has",2,148) AND ring_deduced("has",0,149)
+readable: ring is PCI ring on the right AND ring is max ring on the left AND ring is countable ===>
+  ring is hereditary on the left
+symmetric: false
+variety: 0

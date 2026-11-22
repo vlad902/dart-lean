@@ -1,0 +1,13 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,104) AND ring_deduced("has",2,70) AND ring_deduced("has",3,70) AND
+  ring_deduced("has",2,64) AND ring_deduced("has",3,64)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",3,104) AND ring_deduced("has",3,64) AND
+  ring_deduced("has",2,85)
+readable: ring is semiprime AND ring is distributive on the right AND ring is Noetherian on the right
+  AND ring is finite uniform dimension on the left <==> ring is distributive on the left AND ring is hereditary
+  on the left AND ring is hereditary on the right AND ring is Noetherian on the left AND ring is Noetherian
+  on the right
+symmetric: false
+variety: 1

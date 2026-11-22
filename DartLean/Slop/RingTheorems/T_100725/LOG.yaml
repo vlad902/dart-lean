@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,103)
+hyps: ring_deduced("has",2,105) AND ring_deduced("has",2,100)
+readable: ring is uniform on the left AND ring is nonzero socle on the left ===> ring is finitely cogenerated
+  on the left
+symmetric: false
+variety: 0

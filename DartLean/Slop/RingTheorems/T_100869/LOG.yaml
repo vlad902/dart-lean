@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,178)
+hyps: ring_deduced("has",3,105) AND ring_deduced("has",2,100) AND ring_deduced("has",2,99)
+readable: ring is uniform on the right AND ring is nonzero socle on the left AND ring is finitely generated
+  socle on the left ===> ring is subdirectly irreducible
+symmetric: false
+variety: 0

@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE_2
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",0,39) AND ring_deduced("has",4,72) AND ring_deduced("has",4,97)
+readable: ring is orthogonally finite AND ring is Rickart on the left or right AND
+  ring is T-nilpotent radical on the left or right ===> ring is nilpotent radical
+symmetric: false
+variety: 0

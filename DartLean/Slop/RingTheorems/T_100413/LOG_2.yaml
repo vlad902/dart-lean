@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,87)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,89) AND ring_dim_deduced("2",2,4)
+readable: ring is commutative AND ring is ACC annihilator on the left AND has global dimension 2 on
+  the left ===> ring is coherent on the left and right
+symmetric: false
+variety: 0

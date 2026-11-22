@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,14) AND ring_deduced("has",0,51)
+hyps: ring_deduced("has",0,16) AND ring_deduced("has",0,51)
+readable: ring is fully semiprime AND ring is polynomial identity <==> ring is von Neumann regular
+  AND ring is polynomial identity
+symmetric: true
+variety: 1

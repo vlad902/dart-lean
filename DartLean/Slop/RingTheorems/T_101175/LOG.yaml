@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,94)
+hyps: ring_deduced("has",0,31) AND ring_deduced("has",2,96) AND ring_deduced("has",3,79)
+readable: ring is top regular AND ring is quasi-duo on the left AND ring is finitely pseudo-Frobenius on the right ===> ring is Ore ring on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,42)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",2,101)
+readable: ring is reversible AND ring is essential socle on the left ===> ring is stably finite
+symmetric: false
+variety: 0

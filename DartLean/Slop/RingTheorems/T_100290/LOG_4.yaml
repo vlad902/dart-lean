@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,155)
+hyps: ring_deduced("has",0,1) AND ring_dim_deduced("2",2,7)
+readable: ring is commutative AND has Loewy length 2 on the left ===> ring is Armendariz
+symmetric: false
+variety: 0

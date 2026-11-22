@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,134)
+hyps: ring_deduced("has",0,140) AND ring_deduced("has",0,24) AND ring_dim_deduced("2",0,1)
+readable: ring is Nagata AND ring is semilocal AND has Krull dimension (classical) 2 ===> ring is J-2
+symmetric: true
+variety: 0

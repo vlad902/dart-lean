@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("1",1,6) AND ring_deduced("has",0,168)
+hyps: ring_deduced("has",0,38) AND ring_deduced("has",0,168)
+readable: ring is directly irreducible AND ring is FGC <==> has uniform dimension 1 on the left and right AND ring is FGC
+symmetric: true
+variety: 1

@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,132)
+hyps: ring_deduced("has",0,171) AND ring_deduced("has",0,137) AND ring_deduced("has",0,145) AND
+  ring_deduced("has",0,131)
+readable: ring is maximal ring AND ring is N-1 AND ring is Goldman domain AND ring is catenary ===> ring
+  is universally catenary
+symmetric: true
+variety: 0

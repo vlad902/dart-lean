@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,156)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",2,110)
+readable: ring is Abelian AND ring is CS on the left ===> ring is McCoy on the left
+symmetric: false
+variety: 0

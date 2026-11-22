@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,83)
+hyps: ring_deduced("has",3,177) AND ring_deduced("has",0,27)
+readable: ring is semi-Artinian on the right AND ring is stable range 1 ===> ring is co-Hopfian
+  on the left
+symmetric: false
+variety: 0

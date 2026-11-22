@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,101)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",3,81)
+readable: ring is principally injective on the right AND ring is Kasch on the right ===> ring is essential
+  socle on the left
+symmetric: false
+variety: 0

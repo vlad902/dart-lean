@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,119)
+hyps: ring_deduced("has",0,120) AND ring_deduced("has",0,22)
+readable: ring is analytically unramified AND ring is nil radical ===> ring is analytically normal
+symmetric: true
+variety: 0

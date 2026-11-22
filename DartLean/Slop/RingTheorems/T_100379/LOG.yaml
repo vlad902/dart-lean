@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,157)
+hyps: ring_deduced("has",0,174)
+readable: ring is almost maximal ring ===> ring is UGP ring on the left and right
+symmetric: true
+variety: 0

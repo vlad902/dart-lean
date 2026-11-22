@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,72)
+hyps: ring_deduced("has",3,108) AND ring_deduced("has",3,73)
+readable: ring is FI-injective on the right AND ring is nonsingular on the right ===> ring is
+  Rickart on the left
+symmetric: false
+variety: 0

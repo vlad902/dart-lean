@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,18)
+hyps: ring_deduced("has",0,43) AND ring_deduced("has",0,23) AND ring_deduced("has",3,98)
+readable: ring is finite AND ring is local AND ring is simple socle on the right ===> ring is Frobenius
+symmetric: false
+variety: 0

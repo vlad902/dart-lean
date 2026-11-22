@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_dim_deduced("$\infty$",2,6)
+hyps: ring_deduced("lacks",2,85)
+readable: ring is not finite uniform dimension on the left <==> has uniform dimension
+  $\infty$ on the left
+symmetric: false
+variety: 1

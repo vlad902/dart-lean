@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,118)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,87) AND ring_dim_deduced("2",0,5)
+readable: ring is commutative AND ring is coherent on the left AND has weak global dimension 2 ===>
+  ring is normal
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,161)
+hyps: ring_deduced("has",0,143) AND ring_deduced("has",2,79) AND ring_deduced("lacks",2,80)
+readable: ring is complete local AND ring is finitely pseudo-Frobenius on the left AND ring is not self-injective on the left ===> ring is complete discrete valuation ring
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,23) AND ring_deduced("has",2,81)
+hyps: ring_deduced("has",3,81) AND ring_deduced("has",3,98) AND ring_deduced("has",2,88)
+readable: ring is Kasch on the right AND ring is simple socle on the right AND ring is ACC principal on
+  the left ===> ring is local AND ring is Kasch on the left
+symmetric: false
+variety: 0

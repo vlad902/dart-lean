@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,30)
+hyps: ring_deduced("has",0,17) AND ring_deduced("has",0,24)
+readable: ring is fully prime AND ring is semilocal ===> ring is top simple Artinian
+symmetric: true
+variety: 0

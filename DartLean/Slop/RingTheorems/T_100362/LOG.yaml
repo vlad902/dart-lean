@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,176)
+hyps: ring_deduced("has",0,153)
+readable: ring is almost Dedekind domain ===> ring is semi-Noetherian on the left and right
+symmetric: true
+variety: 0

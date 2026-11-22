@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,166)
+hyps: ring_deduced("has",0,145) AND ring_deduced("has",0,122)
+readable: ring is Goldman domain AND ring is Mori domain ===> ring is $h$-local domain
+symmetric: true
+variety: 0

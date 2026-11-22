@@ -1,0 +1,5 @@
+location: Example 6.5 p 133 (right universally mininjective with all idempotents central implies
+  right simple injective), mirrored to the left; left nonsingular implies left universally
+  mininjective (Theorem 2.36 (3)) because a minimal left ideal L with 0 != y in L has l(y) not
+  essential, which makes L = Re with e idempotent
+publication: PUB_000034

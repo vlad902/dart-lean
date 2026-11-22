@@ -1,0 +1,10 @@
+location: 'Nagata conclusion: (31.H) Theorem 72 (Nagata) p 242-244, with the definition of Nagata
+  ring in (31.A) p 235 (Noetherian, every B/p N-2; the footnote identifies it with EGA''s Noetherian
+  universally Japanese rings). A one-dimensional Noetherian N-2 domain A is a Nagata ring by (31.A)
+  directly (A/0 = A, every other A/p is a field), and Theorem 72 applied to finite-type A-algebras
+  gives universally Japanese. G-ring conclusion: (31.D) Theorem 70 p 238 and (31.F) Theorem 71 p 240
+  in dimension 1, with the definition of G-ring in (33.A) p 249. For A_m (m maximal) a
+  one-dimensional local Nagata domain with fraction field K, Theorem 70 makes the completion
+  reduced, so K (x) completion = product of the fields L_i of Theorem 71, each separable over K,
+  hence geometrically regular; the closed fibre is the residue field, and A_0 = K.'
+publication: PUB

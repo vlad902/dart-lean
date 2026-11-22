@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,176)
+hyps: ring_deduced("has",3,70)
+readable: ring is hereditary on the right ===> ring is semi-Noetherian on the right
+symmetric: false
+variety: 0

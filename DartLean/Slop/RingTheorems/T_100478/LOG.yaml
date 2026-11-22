@@ -1,0 +1,8 @@
+active: true
+citation: [CITE]
+concs: ring_deduced("has",1,148)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",0,31) AND ring_deduced("has",4,97)
+readable: ring is polynomial identity AND ring is top regular AND ring is T-nilpotent radical on the left
+  or right ===> ring is max ring on the left and right
+symmetric: false
+variety: 0

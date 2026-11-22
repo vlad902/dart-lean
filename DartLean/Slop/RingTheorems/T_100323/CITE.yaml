@@ -1,0 +1,5 @@
+location: 'Section VII.4, p 177 (recalled properties of Goldman ideals; cf. Exercise VII.21(ii)): a
+  Noetherian domain that is not a field is a G-domain iff it is semilocal of dimension one. The
+  backward direction holds without Noetherian, since a semilocal one-dimensional domain has finitely
+  many nonzero primes, and their nonzero product lies in each of them'
+publication: PUB_000351

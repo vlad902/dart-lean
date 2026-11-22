@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,156)
+hyps: ring_deduced("has",4,84)
+readable: ring is duo on the left or right ===> ring is McCoy on the left and right
+symmetric: false
+variety: 0

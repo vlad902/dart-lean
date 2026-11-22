@@ -1,0 +1,70 @@
+name: Lean Action CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Disk space clean-up
+        run: |
+          df -h
+          sudo rm -rf /usr/lib/jvm /usr/share/dotnet /usr/share/swift /usr/local/.ghcup /usr/local/julia* /usr/local/lib/android /usr/local/share/chromium /opt/microsoft /opt/google /opt/az /usr/local/share/powershell /opt/hostedtoolcache
+          df -h
+
+      - uses: actions/checkout@v5
+        with:
+          submodules: true  # dart_data: DaRT's data, pinned, for the site
+
+      - uses: leanprover/lean-action@v1
+
+      # The verified closure; fails on kernel-rejected declarations and
+      # meta-property contradictions.
+      - name: Compute closure
+        run: |
+          lake build export_results
+          lake exe export_results --closure > closure.json
+
+      # Runs on PRs too, as a check; the site is only deployed from main.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build site data
+        run: |
+          pip install pyyaml
+          python3 scripts/build_site_data.py --closure closure.json --out site/data.json
+          # publish the raw verified closure alongside the derived site data
+          cp closure.json site/closure.json
+          # new script/stylesheet URLs per commit, so browsers don't pair a cached app.js with new data
+          sed -i -E "s/(app\.js|style\.css)\"/\1?v=${GITHUB_SHA::8}\"/" site/index.html
+
+      - name: Upload site
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

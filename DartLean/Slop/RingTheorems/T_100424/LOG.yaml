@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,107)
+hyps: ring_deduced("has",3,76) AND ring_deduced("has",2,84)
+readable: ring is uniserial ring on the right AND ring is duo on the left ===> ring is simple-injective on the right
+symmetric: false
+variety: 0

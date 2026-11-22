@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,178)
+hyps: ring_deduced("has",0,9) AND ring_deduced("has",3,73) AND ring_deduced("has",3,108)
+readable: ring is prime AND ring is nonsingular on the right AND ring is FI-injective on the right
+  ===> ring is subdirectly irreducible
+symmetric: false
+variety: 0

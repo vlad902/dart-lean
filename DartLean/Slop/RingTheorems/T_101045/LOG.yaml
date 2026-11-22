@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,145) AND ring_deduced("has",0,122)
+readable: ring is Goldman domain AND ring is Mori domain ===> ring is semilocal
+symmetric: false
+variety: 0

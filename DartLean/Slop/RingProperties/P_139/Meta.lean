@@ -1,0 +1,250 @@
+module
+
+public import DartLean.RingMetaProperty
+public import DartLean.Slop.RingProperties.P_139.Def
+public import DartLean.Slop.Products.PiFiniteTypeDomainAlgebra
+public import DartLean.Slop.RingProperties.P_135.Meta
+public import DartLean.Slop.RingTheorems.T_358
+
+@[expose] public section
+
+namespace DartLean
+
+universe u
+
+/-! # Metaproperties of `P_139` (universally Japanese ring)
+
+DART records `MP_4` (quotients), `MP_9` (localizations) and `MP_12` (polynomial rings) for
+`PROP_000139`. All three are classical (Nagata, *Local Rings*, or EGA IV; see e.g. Matsumura,
+*Commutative Ring Theory*, remarks following Theorem 32.1, or [Stacks
+034F](https://stacks.math.columbia.edu/tag/034F) for the closure properties of the "universally
+Japanese"/Nagata class).
+
+`MP_4` and `MP_12` need no localization theory at all: `P138.IsJapanese` is a condition purely on
+*finite-type domain algebras of `R`*, so a finite-type `S`-algebra `A`, for `S` itself finite type
+over `R` (a quotient, or `R[X]`), is automatically a finite-type `R`-algebra
+(`Algebra.FiniteType.trans`) and `R`'s own hypothesis applies to it directly — exactly the
+"restrict scalars along a finite-type map" trick `P_139/Def.lean`'s own `well_defined` proof
+already uses for a ring *isomorphism*.
+
+`MP_9` needs the actual mathematical content: every finite-type domain algebra `A` over a
+localization `Rm = S⁻¹R` is *literally* (not just up to isomorphism) a localization, at the image
+of `S`, of a finite-type domain `R`-subalgebra `B₀ ⊆ A`.  Concretely, if `A = Rm[a₁,…,a_n]` then
+`B₀ := Algebra.adjoin R {a₁,…,a_n}` works: Mathlib's
+`multiple_mem_adjoin_of_mem_localization_adjoin` says every `z ∈ Algebra.adjoin Rm s` has
+`t • z ∈ Algebra.adjoin R s` for some `t ∈ S`, which is exactly the surjectivity axiom of
+`IsLocalization (algebraMapSubmonoid B₀ S) A`; the other two axioms are that elements of `S`
+are units in `A` (they already are in `Rm`) and that `B₀ ↪ A` is injective.  `R`'s hypothesis then
+gives `P138.IsJapanese B₀`, and `P138.IsJapanese.of_isLocalization` below transports N-2 across
+`B₀ → A`.
+
+This routing through a *subalgebra* avoids presenting `A` as a quotient of `Rm[x₁,…,x_n]`
+altogether, and with it the `MvPolynomial.algebraMvPolynomial` diamond and the final transport of
+`IsJapanese` along a `RingEquiv` that the quotient route would have needed. -/
+
+@[dart_metaproperty]
+theorem MP_4_P_139 : MP_4 P_139 := by
+  intro R _ I _ ⟨hcomm, hJ⟩
+  let _ : CommRing R := IsMulCommutative.instCommRing
+  have := (P_139_iff R).mp ⟨hcomm, hJ⟩
+  refine P_139.well_defined (TwoSidedIdeal.ringConQuotientRingEquiv I).symm ?_
+  exact (P_139_iff (R ⧸ I.asIdeal)).mpr (.of_finiteType R _)
+
+@[dart_metaproperty]
+theorem MP_12_P_139 : MP_12 P_139 := by
+  dsimp [MP_12, P_139, RingProperty.left]
+  intro R _ h
+  obtain ⟨hcomm, hJ⟩ := h
+  let _ : CommRing R := IsMulCommutative.instCommRing
+  have hft : Algebra.FiniteType R (Polynomial R) := inferInstance
+  refine ⟨inferInstance, ?_⟩
+  intro A _ _ hftA hdom
+  let _ : Algebra R A :=
+    ((algebraMap (Polynomial R) A).comp (algebraMap R (Polynomial R))).toAlgebra
+  have hcomp : ((algebraMap (Polynomial R) A).comp (algebraMap R (Polynomial R))).FiniteType :=
+    RingHom.FiniteType.comp (RingHom.finiteType_algebraMap.mpr hftA)
+      (RingHom.finiteType_algebraMap.mpr hft)
+  exact hJ A hcomp hdom
+
+/-- **N-2 passes to localizations at nonzerodivisors** (Stacks 032G, TauCeti's
+`isJapanese_of_isLocalization`, read through `P139.isJapanese_iff`). -/
+theorem P138.IsJapanese.of_isLocalization {B : Type u} [CommRing B] [IsDomain B]
+    {C : Type u} [CommRing C] [Algebra B C] (T : Submonoid B) [IsLocalization T C]
+    (hT : T ≤ nonZeroDivisors B) (hB : P138.IsJapanese B) : P138.IsJapanese C :=
+  have : IsDomain C := IsLocalization.isDomain_of_le_nonZeroDivisors (M := T) C hT
+  have := (P139.isJapanese_iff B).mp hB
+  (P139.isJapanese_iff C).mpr (TauCeti.Ring.isJapanese_of_isLocalization T C)
+
+/-- **`MP_9` (localizations).**  Given a finite-type domain `Localization Sm`-algebra `A`, pick
+generators `s` of `A` over `Rm := Localization Sm` and set `B₀ := Algebra.adjoin R ↑s ⊆ A`.  Then
+`B₀` is a finite-type domain `R`-algebra, so `P138.IsJapanese B₀` by hypothesis, and `A` *is* the
+localization of `B₀` at `T := algebraMapSubmonoid B₀ Sm` — the only nontrivial axiom being
+surjectivity, which is `multiple_mem_adjoin_of_mem_localization_adjoin`.  Conclude with
+`P138.IsJapanese.of_isLocalization`. -/
+@[dart_metaproperty]
+theorem MP_9_P_139 : MP_9 P_139 := by
+  dsimp [MP_9, P_139, RingProperty.left]
+  intro R _ Sm _ h
+  obtain ⟨hcomm, hJ⟩ := h
+  let _ : CommRing R := IsMulCommutative.instCommRing
+  refine ⟨inferInstance, ?_⟩
+  intro A _ _ hftA hdom
+  set Rm := Localization Sm with hRmdef
+  -- `R`-algebra structure on `A` via `R → Rm → A`.
+  let _ : Algebra R A := ((algebraMap Rm A).comp (algebraMap R Rm)).toAlgebra
+  have _ : IsScalarTower R Rm A := IsScalarTower.of_algebraMap_eq' rfl
+  -- `B₀`: the `R`-subalgebra of `A` generated by a set of `Rm`-algebra generators of `A`.
+  obtain ⟨s, hs⟩ := hftA.out
+  set B₀ : Subalgebra R A := Algebra.adjoin R (s : Set A) with hB₀def
+  have hftB : Algebra.FiniteType R B₀ := (Subalgebra.fg_iff_finiteType _).mp ⟨s, rfl⟩
+  have hJB : P138.IsJapanese B₀ := hJ B₀ hftB inferInstance
+  set T : Submonoid B₀ := Algebra.algebraMapSubmonoid (B₀ : Type _) Sm with hTdef
+  have hmapR : ∀ r : R, (algebraMap R B₀ r : A) = algebraMap R A r := fun r =>
+    (IsScalarTower.algebraMap_apply R B₀ A r).symm
+  have hunitA : ∀ y ∈ Sm, IsUnit (algebraMap R A y) := by
+    intro y hy
+    rw [IsScalarTower.algebraMap_apply R Rm A]
+    exact (IsLocalization.map_units Rm (⟨y, hy⟩ : Sm)).map (algebraMap Rm A)
+  -- `T` avoids the zero divisors of the domain `B₀`, since it lands in the units of `A`.
+  have hTnzd : T ≤ nonZeroDivisors B₀ := by
+    rintro _ ⟨y, hy, rfl⟩
+    refine mem_nonZeroDivisors_iff_ne_zero.mpr fun hz => ?_
+    have : (algebraMap R A y) = 0 := by rw [← hmapR y, hz]; rfl
+    exact (hunitA y hy).ne_zero this
+  -- `A` is the localization of `B₀` at `T`.
+  have hIsLoc : IsLocalization T A := by
+    refine ⟨?_, ?_, ?_⟩
+    · rintro ⟨_, y, hy, rfl⟩
+      change IsUnit (algebraMap B₀ A (algebraMap R B₀ y))
+      rw [← IsScalarTower.algebraMap_apply R B₀ A]
+      exact hunitA y hy
+    · intro z
+      have hz : z ∈ Algebra.adjoin Rm (s : Set A) := hs ▸ Algebra.mem_top
+      obtain ⟨t, ht⟩ := multiple_mem_adjoin_of_mem_localization_adjoin Sm Rm (s : Set A) z hz
+      refine ⟨⟨⟨(t : R) • z, ht⟩, ⟨algebraMap R B₀ (t : R), ⟨t, t.property, rfl⟩⟩⟩, ?_⟩
+      change z * (algebraMap R B₀ (t : R) : A) = ((t : R) • z : A)
+      rw [hmapR, Algebra.smul_def, mul_comm]
+    · intro x y hxy
+      exact ⟨1, by simpa using Subtype.ext hxy⟩
+  exact hJB.of_isLocalization T hTnzd
+
+/-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000139`).
+
+`PROP_000139` ("universally Japanese") is `commutative_only: true` in DART, and this repo formalizes it
+via `SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
+`toPred`, so `P_139.left R` already forces `R` commutative.
+For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`), so
+`well_defined` transports the property straight back onto the center. -/
+@[dart_metaproperty]
+theorem MP_10_P_139 : MP_10 P_139 := MP_10_of_isMulCommutative P_139 fun ⟨h, _⟩ ↦ h
+
+/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000139`).
+
+`PROP_000139` ("universally Japanese") is `commutative_only: true` in DART, and this repo formalizes it via
+`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
+`toPred`, so `P_139.left R` already forces `R`
+commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
+is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
+`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
+@[dart_metaproperty]
+theorem MP_8_P_139 : MP_8 P_139 := MP_8_of_isMulCommutative P_139 fun ⟨h, _⟩ ↦ h
+
+/-! ### Arbitrary corners -/
+
+/-- **Universal Japanese-ness passes to finite-type algebras.**  Purely formal: a finite-type
+algebra over a finite-type `R`-algebra `S` is a finite-type `R`-algebra
+(`RingHom.FiniteType.comp`), so every finite-type domain `S`-algebra is already covered by the
+hypothesis on `R`.  Stacks [032F](https://stacks.math.columbia.edu/tag/032F); Nagata, *Local
+Rings*, (36.5).
+
+Stated on the bare predicate rather than on `P_139` so that both `MP_7_P_139` and `MP_7_P_140`
+can use it.  The `I = ⊤` / `S` trivial case is allowed (there are then no domain algebras at all,
+so the conclusion is vacuous). -/
+theorem P139.universallyJapanese_of_finiteType {R S : Type u} [CommRing R] [CommRing S]
+    [Algebra R S] (hft : Algebra.FiniteType R S)
+    (h : ∀ (A : Type u) [CommRing A] [Algebra R A], Algebra.FiniteType R A → IsDomain A →
+      P138.IsJapanese A) :
+    ∀ (A : Type u) [CommRing A] [Algebra S A], Algebra.FiniteType S A → IsDomain A →
+      P138.IsJapanese A := by
+  intro A _ _ hftA hdom
+  let _ : Algebra R A := ((algebraMap S A).comp (algebraMap R S)).toAlgebra
+  have hcomp : ((algebraMap S A).comp (algebraMap R S)).FiniteType :=
+    RingHom.FiniteType.comp (RingHom.finiteType_algebraMap.mpr hftA)
+      (RingHom.finiteType_algebraMap.mpr hft)
+  exact h A hcomp hdom
+
+/-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000139`).
+
+`MP_8_P_139` above is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0`
+is legal and the corner may be the zero ring.  `PROP_000139` holds vacuously there (a finite-type
+algebra over the zero ring is the zero ring, which is not a domain), so the `CornerZero.lean`
+refutation does not apply and there is genuine content.
+
+`PROP_000139` is `commutative_only`, so `P_139.left R` forces `R` commutative and the corner `eRe`
+is the quotient `R ⧸ (1 - e)` (`Corner.commQuotientEquiv`,
+`DartLean/Slop/Matrix/CornerCommQuotient.lean`), a finite-type `R`-algebra; then
+`P139.universallyJapanese_of_finiteType` finishes.  This is the same argument as `MP_4_P_139`
+above, whose properness hypothesis is unused — which is what lets the degenerate `e = 0` case
+through. -/
+@[dart_metaproperty]
+theorem MP_7_P_139 : MP_7 P_139 :=
+  MP_7_of_quotient_of_isMulCommutative P_139 (fun ⟨h, _⟩ ↦ h) (by
+    intro R _ I h
+    obtain ⟨hcomm, hJ⟩ := h
+    exact ⟨inferInstance,
+      P139.universallyJapanese_of_finiteType (inferInstance : Algebra.FiniteType R (R ⧸ I)) hJ⟩)
+
+/-! ### Finitely generated algebras -/
+
+/-- **Finitely generated algebras.**  DART-unrecorded (`METAPROP_000015` has no record for
+`PROP_000139`).
+
+This is the *raison d'être* of `PROP_000139`: "universally Japanese" *means* "every finite-type
+domain algebra is Japanese (N-2)", and a finite-type algebra over a finite-type algebra is a
+finite-type algebra (`RingHom.FiniteType.comp` / `Algebra.FiniteType.trans`), so the condition is
+tautologically inherited.  Stacks [032F](https://stacks.math.columbia.edu/tag/032F); Nagata,
+*Local Rings*, (36.5).  See `P139.universallyJapanese_of_finiteType` above — the same lemma that
+gives `MP_4_P_139` and `MP_7_P_139`. -/
+@[dart_metaproperty]
+theorem MP_15_P_139 : MP_15 P_139 := by
+  dsimp [MP_15, P_139, RingProperty.left]
+  intro R _ A _ _ _ _ h
+  obtain ⟨hcomm, hJ⟩ := h
+  let _ : CommRing R := IsMulCommutative.instCommRing
+  exact ⟨inferInstance, P139.universallyJapanese_of_finiteType ‹_› hJ⟩
+
+/-! ## Products (`MP_5`/`MP_6`) -/
+
+/-- **Finite products — TRUE.**  DART-unrecorded (`METAPROP_000005` has no record for
+`PROP_000139`).
+
+Universal Japanese-ness quantifies over finite-type `∏ᵢRᵢ`-algebras `A` which are **domains**, and
+the domain hypothesis makes the whole idempotent bookkeeping of `MP_5_P_134` collapse: the images
+`fᵢ = algebraMap (∏ᵢRᵢ) A (PiSpec.idem R i)` are idempotents of the domain `A`, hence each is `0`
+or `1`, and they sum to `1 ≠ 0`, so exactly one index survives.  Localizing away from that
+coordinate idempotent (`PiSpec.isLocalizationAway_eval` + `IsLocalization.lift`) factors the
+structure map through the single factor `R j`, and
+`Algebra.FiniteType.of_restrictScalars_finiteType` makes `A` a finite-type domain `R j`-algebra —
+so `R j`'s own hypothesis applies verbatim.  See
+`forall_finiteType_domain_of_forall_factor` (`DartLean/Slop/Products/PiFiniteTypeDomainAlgebra.lean`), where
+the argument is isolated.
+
+Classically this is the (easy) statement that a finite product of Nagata/universally Japanese rings
+is universally Japanese; cf. Stacks [032F](https://stacks.math.columbia.edu/tag/032F) and the
+remark that `Spec` of a finite product is the disjoint union of the `Spec`s. -/
+@[dart_metaproperty]
+theorem MP_5_P_139 : MP_5.{u} P_139 := by
+  dsimp [MP_5, P_139, RingProperty.left]
+  intro ι _ _ R _ h
+  choose hcomm h using h
+  let _ : ∀ i, CommRing (R i) := fun i => @IsMulCommutative.instCommRing (R i) _ (hcomm i)
+  refine ⟨PiSpec.isMulCommutative_pi hcomm, ?_⟩
+  exact forall_finiteType_domain_of_forall_factor R (fun A _ => P138.IsJapanese A) h
+
+/-- **A field is universally Japanese.**  Free from what the repo already has: a field is
+quasi-excellent (`P_135_of_field`, itself `P_133_of_field` + `P_134_of_field`), and
+quasi-excellent implies Nagata — DART's `LOG_000358`, formalized as `T_358` (Stacks
+[07QV](https://stacks.math.columbia.edu/tag/07QV) / EGA IV 7.8.6).  Used by `not_MP_6_P_140`. -/
+theorem P_139_of_field (K : Type u) [Field K] : P_139.left K := (T_358 (P_135_of_field K)).2.1
+
+end DartLean

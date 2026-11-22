@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,78)
+hyps: ring_deduced("has",0,39) AND ring_deduced("has",2,102)
+readable: ring is orthogonally finite AND ring is cogenerator ring on the left <==> ring is pseudo-Frobenius
+  on the left
+symmetric: false
+variety: 1

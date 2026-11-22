@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,86) AND ring_deduced("has",1,94)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",0,11) AND ring_deduced("has",4,89)
+readable: ring is polynomial identity AND ring is semiprime AND ring is ACC annihilator on the left or right ===> ring is Goldie on the left and right AND ring is Ore ring on the left and right
+symmetric: false
+variety: 0

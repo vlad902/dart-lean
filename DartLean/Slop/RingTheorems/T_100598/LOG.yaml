@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,80)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,83) AND ring_deduced("has",3,79)
+readable: ring is commutative AND ring is co-Hopfian on the left AND ring is finitely pseudo-Frobenius
+  on the right ===> ring is self-injective on the left
+symmetric: false
+variety: 0

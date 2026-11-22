@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,8)
+hyps: ring_deduced("has",0,3) AND ring_deduced("has",4,156) AND ring_deduced("has",4,67)
+readable: ring is simple AND ring is McCoy on the left or right AND ring is Bezout on the left or right ===>
+  ring is domain
+symmetric: false
+variety: 0

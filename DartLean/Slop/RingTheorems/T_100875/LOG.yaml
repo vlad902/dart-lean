@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,97)
+hyps: ring_deduced("has",0,36) AND ring_deduced("has",2,97)
+readable: ring is symmetric AND ring is T-nilpotent radical on the left ===> ring is T-nilpotent
+  radical on the right
+symmetric: false
+variety: 0

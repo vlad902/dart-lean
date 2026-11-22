@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,88)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",3,90)
+readable: ring is principally injective on the right AND ring is DCC annihilator on the right ===> ring is ACC principal on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,5)
+hyps: ring_deduced("has",2,81) AND ring_deduced("has",3,72)
+readable: ring is Kasch on the left AND ring is Rickart on the right ===> ring is semisimple
+symmetric: false
+variety: 0

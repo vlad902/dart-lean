@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,29)
+hyps: ring_deduced("has",0,178) AND ring_deduced("has",2,81)
+readable: ring is subdirectly irreducible AND ring is Kasch on the left ===> ring is top simple
+symmetric: false
+variety: 0

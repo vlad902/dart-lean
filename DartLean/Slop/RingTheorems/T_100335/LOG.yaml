@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,46)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",0,24) AND ring_deduced("has",0,22)
+readable: ring is polynomial identity AND ring is semilocal AND ring is nil radical ===> ring is $\pi$-regular
+symmetric: true
+variety: 0

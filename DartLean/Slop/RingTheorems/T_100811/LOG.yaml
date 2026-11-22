@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,132)
+hyps: ring_deduced("has",0,114) AND ring_deduced("has",0,174) AND ring_deduced("has",2,64)
+readable: ring is unique factorization domain AND ring is almost maximal ring AND ring is Noetherian on
+  the left ===> ring is universally catenary
+symmetric: false
+variety: 0

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,67) AND ring_deduced("has",0,40)
+hyps: ring_deduced("has",0,47) AND ring_deduced("has",3,104)
+readable: ring is exchange AND ring is distributive on the right ===> ring is Bezout on the right AND ring is Abelian
+symmetric: false
+variety: 0

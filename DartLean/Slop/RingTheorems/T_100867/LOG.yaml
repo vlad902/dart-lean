@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,48)
+hyps: ring_deduced("has",2,72) AND ring_deduced("has",3,83)
+readable: ring is Rickart on the left AND ring is co-Hopfian on the right ===> ring is $I_0$
+symmetric: false
+variety: 0

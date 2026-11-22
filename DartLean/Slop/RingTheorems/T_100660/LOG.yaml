@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,121)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,64) AND ring_deduced("has",0,159)
+readable: ring is commutative AND ring is Noetherian on the left AND ring is arithmetical ===> ring is
+  Gorenstein
+symmetric: false
+variety: 0

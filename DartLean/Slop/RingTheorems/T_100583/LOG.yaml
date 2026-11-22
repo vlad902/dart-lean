@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,20)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,89) AND ring_deduced("has",2,101)
+readable: ring is commutative AND ring is ACC annihilator on the left AND ring is essential socle on the
+  left ===> ring is semiprimary
+symmetric: false
+variety: 0

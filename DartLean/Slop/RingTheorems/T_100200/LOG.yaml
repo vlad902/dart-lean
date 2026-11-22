@@ -1,0 +1,10 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,19) AND ring_deduced("has",3,66)
+hyps: ring_deduced("has",1,77) AND ring_deduced("has",1,63) AND ring_deduced("has",3,66)
+readable: ring is serial on the left and right AND ring is Artinian on the left and right AND ring is
+  principal ideal ring on the right <==> ring is quasi-Frobenius AND ring is principal ideal ring on the
+  right
+symmetric: false
+variety: 1

@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,77)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",2,67)
+readable: ring is semiperfect AND ring is Bezout on the left ===> ring is serial on the left
+symmetric: false
+variety: 0

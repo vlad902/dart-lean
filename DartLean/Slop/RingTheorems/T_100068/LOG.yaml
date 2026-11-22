@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,133) AND ring_deduced("has",0,140)
+hyps: ring_deduced("has",4,64) AND ring_deduced("has",0,138) AND ring_dim_deduced("1",0,1)
+readable: ring is Noetherian on the left or right AND ring is N-2 AND has Krull dimension (classical)
+  1 ===> ring is Grothendieck AND ring is Nagata
+symmetric: false
+variety: 0

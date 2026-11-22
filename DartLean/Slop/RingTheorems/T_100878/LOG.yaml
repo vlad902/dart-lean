@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,34)
+hyps: ring_deduced("has",0,33) AND ring_deduced("has",2,77)
+readable: ring is NI ring AND ring is serial on the left ===> ring is 2-primal
+symmetric: false
+variety: 0

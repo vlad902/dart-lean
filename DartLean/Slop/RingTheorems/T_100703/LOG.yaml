@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,178)
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",2,91) AND ring_deduced("has",0,21)
+readable: ring is top simple AND ring is dual on the left AND ring is nilpotent radical ===> ring is subdirectly
+  irreducible
+symmetric: false
+variety: 0

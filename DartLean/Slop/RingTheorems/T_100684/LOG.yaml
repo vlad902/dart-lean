@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",3,88)
+hyps: ring_deduced("lacks",0,44) AND ring_deduced("has",3,100)
+readable: ring is not IBN AND ring is nonzero socle on the right ===> ring is not ACC
+  principal on the right
+symmetric: false
+variety: 0

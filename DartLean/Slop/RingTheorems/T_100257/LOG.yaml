@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,71)
+hyps: ring_deduced("has",3,84) AND ring_deduced("has",2,104) AND ring_deduced("has",3,72)
+readable: ring is duo on the right AND ring is distributive on the left AND ring is Rickart on the
+  right ===> ring is semihereditary on the right
+symmetric: false
+variety: 0

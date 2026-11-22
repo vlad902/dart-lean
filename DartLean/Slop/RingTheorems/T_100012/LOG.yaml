@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,75)
+hyps: ring_deduced("has",1,65) AND ring_deduced("has",2,75)
+readable: ring is principal ideal domain on the left and right AND ring is V ring on
+  the left ===> ring is V ring on the right
+symmetric: false
+variety: 0

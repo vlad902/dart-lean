@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",2,95) AND ring_deduced("has",2,103)
+readable: ring is principally injective on the left AND ring is finitely cogenerated on the left
+  ===> ring is Kasch on the left
+symmetric: false
+variety: 0

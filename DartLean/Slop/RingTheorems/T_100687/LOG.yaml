@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,100)
+hyps: ring_deduced("has",2,95) AND ring_deduced("has",2,90)
+readable: ring is principally injective on the left AND ring is DCC annihilator on the left ===>
+  ring is nonzero socle on the right
+symmetric: false
+variety: 0

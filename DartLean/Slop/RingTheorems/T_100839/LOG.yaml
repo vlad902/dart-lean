@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",2,89) AND ring_deduced("lacks",2,90)
+hyps: ring_deduced("has",2,107) AND ring_deduced("lacks",2,99)
+readable: ring is simple-injective on the left AND ring is not finitely generated socle on the left ===>
+  ring is not ACC annihilator on the left AND ring is not DCC annihilator on the left
+symmetric: false
+variety: 0

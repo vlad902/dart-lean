@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,64)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",2,70) AND ring_deduced("has",3,79)
+readable: ring is semiprime AND ring is hereditary on the left AND ring is finitely pseudo-Frobenius
+  on the right ===> ring is Noetherian on the left
+symmetric: false
+variety: 0

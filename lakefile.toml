@@ -1,0 +1,35 @@
+name = "dart-lean"
+version = "0.1.0"
+defaultTargets = ["DartLean"]
+testDriver = "Tests"
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+weak.linter.style.longLine = false
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti.git"
+rev = "main"
+
+[[lean_lib]]
+name = "DartLean"
+
+[[lean_lib]]
+name = "MathlibPRs"
+
+[[lean_lib]]
+name = "Tests"
+
+[[lean_lib]]
+name = "ComputeClosure"
+srcDir = "scripts"
+globs = ["compute_closure.+"]
+
+[[lean_exe]]
+name = "export_results"
+root = "scripts.export_results"
+supportInterpreter = true

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("lacks",2,176) AND ring_deduced("lacks",3,176)
+hyps: ring_deduced("has",0,175)
+readable: ring is ?-ring ===> ring is not semi-Noetherian on the left AND ring is not semi-Noetherian
+  on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,167) AND ring_deduced("has",0,142)
+readable: ring is commutative AND ring is torch AND ring is J-0 ===> ring is semilocal
+symmetric: true
+variety: 0

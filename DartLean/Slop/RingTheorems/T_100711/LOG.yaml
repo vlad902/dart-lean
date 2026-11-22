@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,120)
+hyps: ring_deduced("has",0,143) AND ring_deduced("has",0,10)
+readable: ring is complete local AND ring is reduced ===> ring is analytically unramified
+symmetric: true
+variety: 0

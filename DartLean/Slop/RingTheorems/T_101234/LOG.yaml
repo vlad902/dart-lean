@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,77)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",2,79)
+readable: ring is serial on the left AND ring is finitely pseudo-Frobenius on the left ===> ring
+  is serial on the right
+symmetric: false
+variety: 0

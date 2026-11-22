@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("1",0,5)
+hyps: ring_deduced("has",2,71) AND ring_deduced("lacks",0,14)
+readable: ring is semihereditary on the left AND ring is not von Neumann regular ===>
+  has weak global dimension 1
+symmetric: false
+variety: 0

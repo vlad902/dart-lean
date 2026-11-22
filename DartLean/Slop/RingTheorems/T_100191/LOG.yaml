@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,73)
+hyps: ring_deduced("has",0,6) AND ring_deduced("has",0,48)
+readable: ring is semiprimitive AND ring is $I_0$ ===> ring is nonsingular on the left and right
+symmetric: true
+variety: 0

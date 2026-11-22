@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",1,105) AND ring_deduced("has",1,106) AND ring_deduced("lacks",2,95) AND ring_deduced("lacks",3,95)
+hyps: ring_deduced("has",0,175)
+readable: ring is ?-ring ===> ring is uniform on the left and right AND ring is Ikeda-Nakayama on the left and right AND ring is not principally injective on the left AND ring is not principally injective on the right
+symmetric: false
+variety: 0

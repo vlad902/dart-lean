@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,111)
+hyps: ring_deduced("has",0,112) AND ring_deduced("has",0,122)
+readable: ring is Prufer domain AND ring is Mori domain <==> ring is Dedekind domain
+symmetric: true
+variety: 1

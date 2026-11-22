@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_dim_deduced("$\infty$",2,2)
+hyps: ring_deduced("lacks",2,63)
+readable: ring is not Artinian on the left <==> has composition length $\infty$ on
+  the left
+symmetric: false
+variety: 1

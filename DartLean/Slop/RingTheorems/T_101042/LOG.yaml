@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,82)
+hyps: ring_deduced("has",3,170) AND ring_deduced("has",3,103) AND ring_deduced("has",2,88)
+readable: ring is linearly compact on the right AND ring is finitely cogenerated on the right AND ring
+  is ACC principal on the left ===> ring is perfect on the left
+symmetric: false
+variety: 0

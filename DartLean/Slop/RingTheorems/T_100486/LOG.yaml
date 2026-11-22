@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,116) AND ring_deduced("has",1,63)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,5)
+readable: ring is commutative AND ring is semisimple <==> ring is regular AND ring is Artinian on the
+  left and right
+symmetric: true
+variety: 1
