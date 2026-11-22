@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,10)
+hyps: ring_deduced("has",0,33) AND ring_deduced("has",0,11) AND ring_deduced("has",2,79)
+readable: ring is NI ring AND ring is semiprime AND ring is finitely pseudo-Frobenius on the left ===>
+  ring is reduced
+symmetric: false
+variety: 0

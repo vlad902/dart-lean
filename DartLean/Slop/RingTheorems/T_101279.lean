@@ -1,0 +1,33 @@
+module
+
+public import DartLean.Slop.Socle.DuoSocleMirror
+
+@[expose] public section
+
+universe u
+
+namespace DartLean
+
+/-! # `T_101279` — duo on both sides ∧ essential socle (right) ⟹ essential socle (left)
+
+**Proof** (`DuoSocle.opIdealOrderIso`).  If `R` is duo on both sides, every left ideal
+and every right ideal is two-sided, so the left ideals and the right ideals of `R` are the same
+subsets, and `I ↦ op '' I` is an order isomorphism `Ideal R ≃o Ideal Rᵐᵒᵖ`.  An order isomorphism
+of ideal lattices carries the socle (the supremum of the atoms) onto the socle
+(`DuoSocle.orderIso_socle`), so the left and right socles coincide as sets.  Then essentiality (`S ⊓
+K ≠ ⊥` for every `K ≠ ⊥`) is lattice-theoretic.
+
+The mirror (left ⟹ right) holds by the same argument.  Duo on one side only does not suffice.
+Elementary; no published source is known.
+-/
+
+variable {R : Type u} [Ring R]
+
+/-- **T_101279** (matching `T_101279/LOG.yaml`, side codes `2:84 ∧ 3:84 ∧ 3:101 ⟹ 2:101`):
+*duo on the left ∧ duo on the right ∧ essential socle on the right ⟹ essential socle on the left.* -/
+@[dart_ring_theorem]
+theorem T_101279 : P_84.left R ∧ P_84.right R ∧ P_101.right R → P_101.left R := by
+  rintro ⟨hl, hr, h⟩
+  exact DuoSocle.isEssential_socle_of_orderIso (DuoSocle.opIdealOrderIso hl hr).symm h
+
+end DartLean

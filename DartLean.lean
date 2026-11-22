@@ -599,6 +599,7 @@ public import DartLean.Slop.Excellence.GenericFibrePolynomial
 public import DartLean.Slop.Excellence.GeomRegularFibre
 public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Excellence.J2ChainObstruction
+public import DartLean.Slop.Excellence.J2LCAnnihilator
 public import DartLean.Slop.Excellence.J2LinearlyCompactConsequences
 public import DartLean.Slop.Excellence.J2LinearlyCompactDomain
 public import DartLean.Slop.Excellence.J2LinearlyCompactHelpers
@@ -651,6 +652,7 @@ public import DartLean.Slop.FPF.CommFPFHensel
 public import DartLean.Slop.FPF.CommFPFQuotientInjective
 public import DartLean.Slop.FPF.DuoBezoutFPF
 public import DartLean.Slop.FPF.DuoFPFIkedaNakayama
+public import DartLean.Slop.FPF.FPFBoundedIndex
 public import DartLean.Slop.FPF.FPFCharacterObstruction
 public import DartLean.Slop.FPF.FPFCuntzSocle
 public import DartLean.Slop.FPF.FPFDeltaStar
@@ -799,6 +801,7 @@ public import DartLean.Slop.Idealization.TrivialExtension
 public import DartLean.Slop.Idealization.TrivialExtensionBezout
 public import DartLean.Slop.Idealization.TrivialExtensionOverInt
 public import DartLean.Slop.Injectivity.AB5Star
+public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.Injectivity.BabaOshiro
 public import DartLean.Slop.Injectivity.ChainRingInjectivity
 public import DartLean.Slop.Injectivity.ChattersKhuri
@@ -3200,6 +3203,19 @@ public import DartLean.Slop.RingTheorems.T_101267
 public import DartLean.Slop.RingTheorems.T_101268
 public import DartLean.Slop.RingTheorems.T_101269
 public import DartLean.Slop.RingTheorems.T_101270
+public import DartLean.Slop.RingTheorems.T_101271
+public import DartLean.Slop.RingTheorems.T_101272
+public import DartLean.Slop.RingTheorems.T_101274
+public import DartLean.Slop.RingTheorems.T_101275
+public import DartLean.Slop.RingTheorems.T_101276
+public import DartLean.Slop.RingTheorems.T_101277
+public import DartLean.Slop.RingTheorems.T_101278
+public import DartLean.Slop.RingTheorems.T_101279
+public import DartLean.Slop.RingTheorems.T_101280
+public import DartLean.Slop.RingTheorems.T_101281
+public import DartLean.Slop.RingTheorems.T_101282
+public import DartLean.Slop.RingTheorems.T_101283
+public import DartLean.Slop.RingTheorems.T_101284
 public import DartLean.Slop.RingTheorems.T_102
 public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_104
@@ -5858,6 +5874,7 @@ public import DartLean.Slop.Socle.BooleanCentralIdempotents
 public import DartLean.Slop.Socle.Brauer
 public import DartLean.Slop.Socle.CornerChainMax
 public import DartLean.Slop.Socle.CornerMaxRing
+public import DartLean.Slop.Socle.DuoSocleMirror
 public import DartLean.Slop.Socle.GoodearlBergmanSocle
 public import DartLean.Slop.Socle.HomogeneousCentralCover
 public import DartLean.Slop.Socle.IdempotentSplitting

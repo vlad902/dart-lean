@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,99)
+hyps: ring_deduced("has",2,99) AND ring_deduced("has",3,107) AND ring_deduced("has",3,73)
+readable: ring is finitely generated socle on the left AND ring is simple-injective on the right AND ring is nonsingular on the right ===> ring is finitely generated socle on the right
+symmetric: false
+variety: 0

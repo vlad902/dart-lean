@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,155)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",3,156)
+readable: ring is Bezout on the left AND ring is McCoy on the right ===> ring is Armendariz
+symmetric: false
+variety: 0
