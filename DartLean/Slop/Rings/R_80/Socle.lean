@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_80.RankOne
 public import DartLean.Slop.Socle.SocleSingularConstructions
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 

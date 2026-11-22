@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_16.Def
 public import Mathlib.Algebra.DualNumber
 public import DartLean.Slop.Rings.R_59.P_27
+public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

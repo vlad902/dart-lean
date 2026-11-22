@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.RingTheory.Finiteness.Prod
 public import DartLean.Slop.Rings.R_57.ULift
 
 @[expose] public section

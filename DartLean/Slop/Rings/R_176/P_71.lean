@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Rings.R_176.Flag
-public import Mathlib.LinearAlgebra.StdBasis
 
 @[expose] public section
 

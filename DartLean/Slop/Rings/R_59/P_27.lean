@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Regular.StableRangeRefutations
 public import DartLean.Slop.Rings.R_59.Def
-public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.MonoidAlgebra.Basic
 
 @[expose] public section
 

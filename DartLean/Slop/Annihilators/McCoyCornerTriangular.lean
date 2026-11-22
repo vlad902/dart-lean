@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_156.Def
 public import Mathlib.RingTheory.Polynomial.Opposites
 public import Mathlib.CategoryTheory.Category.Init
-public import Mathlib.Logic.Equiv.PartialEquiv
 
 @[expose] public section
 

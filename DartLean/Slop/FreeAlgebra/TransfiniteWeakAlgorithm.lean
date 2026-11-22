@@ -7,7 +7,6 @@ public import DartLean.Slop.FreeAlgebra.WeakAlgorithm
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Support
 public import Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors
-public import Mathlib.Algebra.Group.UniqueProds.Basic
 
 @[expose] public section
 

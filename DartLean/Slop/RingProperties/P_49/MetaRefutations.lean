@@ -1,15 +1,16 @@
 module
 
-public import DartLean.Slop.Rings.R_96.Properties
 public import DartLean.Slop.RingProperties.P_49.Def
-public import DartLean.Slop.Rings.R_1.Properties
 public import DartLean.Slop.Endomorphism.KaplanskyCenter
-public import DartLean.Slop.Products.EvConstCompletion
-public import DartLean.Slop.Localization.LocalizationSurjective
 public import DartLean.Slop.Matrix.CornerZero
 public import DartLean.Slop.Rings.R_100110.Koethe
 public import DartLean.Slop.Products.PiNilpotencyIndex
 public import DartLean.Slop.Framework.ZeroRingWitness
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

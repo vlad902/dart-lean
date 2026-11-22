@@ -8,7 +8,6 @@ public import DartLean.Slop.TauCetiBridge.Excellence
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import TauCeti.RingTheory.Localization.Defs
-public import TauCeti.RingTheory.Localization.FractionRing
 
 @[expose] public section
 

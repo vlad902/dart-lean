@@ -3,12 +3,13 @@ module
 public import DartLean.Slop.RingProperties.P_26.Def
 public import DartLean.Slop.Polynomial.MvPolynomialIntImage
 public import DartLean.Slop.Rings.R_55.P_generated
-public import DartLean.Slop.Rings.R_1.Properties
 public import DartLean.Slop.Triangular.CenterTwoLocal
 public import DartLean.Slop.Framework.FiniteTypeRefutation
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Completion.AdicCompletionEngines
 public import DartLean.Slop.Rings.R_198.Def
+public import DartLean.Slop.Radicals.JacobsonBotProperties
+public import DartLean.Slop.RingTheorems.T_96
 
 @[expose] public section
 

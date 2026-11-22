@@ -2,6 +2,7 @@ module
 
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.Rings.R_83.Fred
+public import DartLean.Slop.Rings.R_83.TopRow
 
 @[expose] public section
 

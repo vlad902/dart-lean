@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_121.Def
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Products.PiBooleanProducts
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.RingTheory.Henselian
 public import MathlibPRs.PR32035.RingTheory.Gorenstein.Localization
 public import MathlibPRs.PR46236.RingTheory.CompleteIntersection.Gorenstein

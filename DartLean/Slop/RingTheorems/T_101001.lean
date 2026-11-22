@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.SemiperfectSemiprimeFPF
-public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.Annihilators.ReducedAnnihilator
 public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.RingProperties.P_10.Def

@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.FreeAlgebra
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.RingQuot
 public import Mathlib.Data.Matrix.Basic
 public import Mathlib.Data.ZMod.Basic
@@ -9,6 +8,7 @@ public import DartLean.Attributes
 public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Algebra.Polynomial.Monomial
 
 @[expose] public section
 

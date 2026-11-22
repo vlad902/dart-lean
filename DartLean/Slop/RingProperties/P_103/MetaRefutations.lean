@@ -3,13 +3,12 @@ module
 public import DartLean.Slop.RingProperties.P_103.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_63.LocalizationAway2
-public import DartLean.Slop.Rings.R_122.Properties
-public import DartLean.Slop.Triangular.TriangularCorner
 public import DartLean.Slop.PI.JensenJondrupCenter
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_1.P_101
-public import DartLean.Slop.Rings.R_19.P_generated
+public import DartLean.Slop.Framework.LocalMetaProperty
+public import DartLean.Slop.Products.PiBooleanProducts
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

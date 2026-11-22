@@ -2,10 +2,7 @@ module
 
 public import Mathlib.RingTheory.MvPowerSeries.Basic
 public import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
-public import Mathlib.SetTheory.Cardinal.Basic
-public import DartLean.Attributes
 public import DartLean.Slop.Framework.CountabilityTools
-public import Mathlib.RingTheory.Nilpotent.Defs
 
 @[expose] public section
 

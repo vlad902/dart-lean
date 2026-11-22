@@ -1,8 +1,16 @@
 module
 
 public import DartLean.Slop.RingProperties.P_157.Def
-public import DartLean.Slop.Framework.RingRelationMeta
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Order.Archimedean.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Order.Filter.AtTopBot.Basic
+public import Mathlib.RingTheory.PowerSeries.Basic
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

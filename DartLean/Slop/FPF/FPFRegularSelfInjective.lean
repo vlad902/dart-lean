@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Regular.CleanContinuous
-public import Mathlib.RingTheory.Finiteness.Prod
 public import DartLean.Slop.Injectivity.RegularSelfInjectiveTypes
 
 @[expose] public section

@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.CSContinuous.QuasiContinuousTypes
 public import DartLean.Slop.RingProperties.P_46.Def
+public import DartLean.Slop.CSContinuous.Continuous
 
 
 @[expose] public section

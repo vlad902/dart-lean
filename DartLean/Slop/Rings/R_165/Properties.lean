@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_165.Def
 public import DartLean.Slop.RingProperties.P_163.Def
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.Rings.R_112.Properties
 public import DartLean.Slop.RingProperties.P_93.Def

@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Regular.StableRange
+public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 
 /-!

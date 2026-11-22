@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_142.LocalizationProdR49
 public import DartLean.Slop.Excellence.DimensionLEOneLocalJ0
@@ -8,8 +7,6 @@ public import DartLean.Slop.Rings.R_131.Dimension
 public import DartLean.Slop.Rings.R_100217.Def
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.Rings.R_49.Properties
-public import DartLean.Slop.Matrix.CornerZero
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 @[expose] public section
 
 /-! # Hand-written refutations for `P_142` -/

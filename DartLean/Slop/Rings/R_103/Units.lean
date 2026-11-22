@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_103.P_10
+public import Mathlib.Algebra.Polynomial.Degree.Units
 
 @[expose] public section
 

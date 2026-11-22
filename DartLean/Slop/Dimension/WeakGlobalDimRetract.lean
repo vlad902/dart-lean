@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Dimension.WeakGlobalDimLocalization
-public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 
 @[expose] public section
 

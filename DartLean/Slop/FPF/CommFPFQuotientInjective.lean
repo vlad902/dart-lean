@@ -1,7 +1,11 @@
 module
 
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.Injectivity.Essential
+public import DartLean.Slop.Injectivity.InjectiveHull
+public import DartLean.Slop.RingProperties.P_79.Def
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

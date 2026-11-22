@@ -3,7 +3,6 @@ module
 public import Mathlib.Algebra.MvPolynomial.PDeriv
 public import DartLean.Slop.Rings.R_138.Noetherian
 public import DartLean.Slop.Rings.R_138.PrimeChain
-public import Mathlib.Algebra.MvPolynomial.Monad
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Field.Lemmas
 public import Mathlib.CategoryTheory.Category.Init

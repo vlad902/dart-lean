@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_100919.AlmostAllProduct.Basic
 public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.Data.Matrix.Basis
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 @[expose] public section

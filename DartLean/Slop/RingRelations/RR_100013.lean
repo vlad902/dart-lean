@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Products.EvConstTail
-public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Rings.R_1.Def
 public import DartLean.Slop.Rings.R_96.Def
 

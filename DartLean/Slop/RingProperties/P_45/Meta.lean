@@ -3,8 +3,9 @@ module
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.Matrix.CornerMetaProperty
-public import DartLean.Slop.RingProperties.P_24.Center
 public import DartLean.Slop.Framework.LocalizationMetaProperty
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

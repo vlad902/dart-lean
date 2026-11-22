@@ -10,7 +10,6 @@ public import DartLean.Slop.Excellence.PolynomialN1
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Tactic.Continuity.Init
 public import TauCeti.RingTheory.Localization.Defs
-public import TauCeti.RingTheory.Localization.FractionRing
 
 @[expose] public section
 

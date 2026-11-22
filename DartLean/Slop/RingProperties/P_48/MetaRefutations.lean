@@ -1,13 +1,10 @@
 module
 
-public import DartLean.Slop.Rings.R_96.Properties
 public import DartLean.Slop.Rings.R_100103.CenterIntExchange
 public import DartLean.Slop.Rings.R_1.Properties
-public import DartLean.Slop.Rings.R_61.LocalizationAwayX
 public import DartLean.Slop.Framework.LocalStalkEngines
-public import DartLean.Slop.Products.EvConstCompletion
-public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_48.ULift
+public import DartLean.Slop.RingTheorems.T_100002
 
 @[expose] public section
 

@@ -6,7 +6,6 @@ public import DartLean.Slop.Rings.R_10.ArtinianChainWitness
 public import DartLean.Slop.Valuation.FGCDecomposition
 public import DartLean.Slop.Products.PiBooleanProducts
 public import DartLean.Slop.PowerSeries.PowerSeriesUniserial
-public import TauCeti.RingTheory.CohenMacaulay.Ring
 public import DartLean.Slop.Framework.LocalMetaProperty
 
 @[expose] public section

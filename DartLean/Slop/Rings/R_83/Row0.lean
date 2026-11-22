@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_83.FreeRank
-public import DartLean.Slop.Rings.R_83.TopRow
 public import DartLean.Slop.Rings.R_83.Corner
 public import DartLean.Slop.EventuallyToeplitz.SterSZeroDivisors
 

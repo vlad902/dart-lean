@@ -4,9 +4,6 @@ public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_109.Def
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
-public import DartLean.Slop.Annihilators.CentralCover
-public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingTheorems.T_100243 -- shake: keep
 
 @[expose] public section

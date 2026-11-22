@@ -3,7 +3,8 @@ module
 public import DartLean.RingProperties.P_10.Def
 public import DartLean.Slop.Rings.R_103.Def
 public import Mathlib.Algebra.Group.WithOne.Basic
-public import Mathlib.Algebra.Polynomial.AlgebraMap
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
 
 @[expose] public section
 

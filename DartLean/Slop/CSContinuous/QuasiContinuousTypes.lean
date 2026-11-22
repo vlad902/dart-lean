@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.CSContinuous.QuasiContinuousC2
+public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 
 @[expose] public section
 

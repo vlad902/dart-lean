@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_103.Def
 public import Mathlib.Algebra.Group.WithOne.Basic
 public import DartLean.Slop.RingProperties.P_38.Def
 public import Mathlib.Algebra.GroupWithZero.Idempotent
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
@@ -15,6 +14,8 @@ public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.Linter.Style
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Algebra.MonoidAlgebra.Basic
+public import Mathlib.Algebra.Polynomial.Coeff
 
 @[expose] public section
 

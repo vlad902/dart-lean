@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Framework.RingRelation
-public import DartLean.Slop.Rings.R_175.Def
-public import DartLean.Slop.Rings.R_119.Def
 public import DartLean.Slop.NCAdicCompletion.Primitive
 public import DartLean.Slop.NCAdicCompletion.Engines
 

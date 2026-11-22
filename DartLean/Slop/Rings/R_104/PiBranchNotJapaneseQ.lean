@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Products.PiConductorNotJapanese
 public import DartLean.Slop.Rings.R_104.PowerSeriesBranch
-public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

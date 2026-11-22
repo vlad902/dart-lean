@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_117.Def
 public import DartLean.Slop.RingProperties.P_141.Def
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.CommutativeAlgebra.CohenMacaulayLowDim
 public import MathlibPRs.PR46236.RingTheory.CompleteIntersection.Gorenstein
 public import DartLean.Slop.Excellence.ExcellenceRulesBasic

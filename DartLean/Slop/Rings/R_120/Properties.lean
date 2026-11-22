@@ -10,7 +10,6 @@ public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.Rings.R_120.P_93
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Rings.R_120.Def
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

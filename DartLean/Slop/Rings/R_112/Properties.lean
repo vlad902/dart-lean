@@ -16,6 +16,7 @@ public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_94.Def
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 @[expose] public section
 

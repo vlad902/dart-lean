@@ -10,7 +10,6 @@ public import DartLean.Slop.RingTheorems.T_267
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_168.Def
 public import DartLean.Slop.Valuation.AlmostMaximal
-public import Mathlib.RingTheory.DedekindDomain.PID
 
 @[expose] public section
 

@@ -14,7 +14,6 @@ public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.RingTheory.Henselian
-public import TauCeti.RingTheory.CohenMacaulay.Ring
 public import DartLean.Slop.Rings.R_100161.Def
 
 @[expose] public section

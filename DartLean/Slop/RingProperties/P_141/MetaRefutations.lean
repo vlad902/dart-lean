@@ -7,7 +7,6 @@ public import DartLean.RingTheorems.T_65
 public import DartLean.Slop.RingTheorems.T_355
 public import DartLean.Slop.Framework.FiniteTypeRefutation
 public import DartLean.Slop.RingProperties.P_141.PiPowerSeriesNotJ1
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Products.PiPowerSeries
 public import DartLean.Slop.Rings.R_100204.Def
 public import DartLean.Slop.Rings.R_100064.Def

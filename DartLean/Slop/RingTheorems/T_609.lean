@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_79.Def
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

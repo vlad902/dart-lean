@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_115.Def
-public import MathlibPRs.PR29534.RingTheory.RegularLocalRing.GlobalDimension
 public import MathlibPRs.PR29802.RingTheory.RegularLocalRing.Localization
 
 @[expose] public section

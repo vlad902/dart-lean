@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Fields.ArtinSchreierRealClosed
-public import Mathlib.Algebra.Polynomial.FieldDivision
 
 @[expose] public section
 

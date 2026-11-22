@@ -4,11 +4,7 @@ public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_109.Def
-public import DartLean.Slop.RingProperties.P_110.Def
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
-public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingTheorems.T_100243 -- shake: keep
-public import DartLean.Slop.RingTheorems.T_460
 
 @[expose] public section
 

@@ -1,9 +1,11 @@
 module
 
 public import DartLean.Slop.Socle.MaxRingPrincipal
-public import DartLean.Slop.RingProperties.P_24.Center
 public import DartLean.Slop.RingTheorems.T_388
 public import DartLean.Slop.Radicals.TNilpotent
+public import DartLean.Slop.Annihilators.Singular
+public import DartLean.Slop.Regular.VonNeumannRegular
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

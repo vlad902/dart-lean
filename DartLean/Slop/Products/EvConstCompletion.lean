@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Products.EvConstTail
 public import DartLean.Slop.Products.EvConstExchange
-public import DartLean.Slop.Completion.AdicCompletionEngines
 public import DartLean.Slop.Socle.Socle
+public import Mathlib.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

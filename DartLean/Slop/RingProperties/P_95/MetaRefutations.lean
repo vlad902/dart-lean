@@ -2,14 +2,11 @@ module
 
 public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_122.Properties
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Rings.R_40.Properties
 public import DartLean.Slop.Idealization.LocalizationMatlisIdealization
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
 
 @[expose] public section
 

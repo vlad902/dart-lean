@@ -1,12 +1,9 @@
 module
 
-public import DartLean.Slop.Rings.R_96.Properties
 public import DartLean.Slop.RingProperties.P_146.Def
 public import DartLean.Slop.Rings.R_100078.Def
-public import DartLean.Slop.Products.EvConstCompletion
 public import DartLean.Slop.Rings.R_100103.CenterIntExchange
 public import DartLean.Slop.Rings.R_1.Properties
-public import DartLean.Slop.Rings.R_61.LocalizationAwayX
 public import DartLean.Slop.RingRelations.MatrixPatterns
 public import DartLean.Slop.Framework.RingRelationMeta
 

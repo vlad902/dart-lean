@@ -17,6 +17,7 @@ public import DartLean.RingProperties.P_67.Def
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Modules.PrincipalProjective
+public import DartLean.Slop.Socle.SocleZeroCells
 
 @[expose] public section
 

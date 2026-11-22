@@ -5,7 +5,6 @@ public import DartLean.Slop.Socle.SocleDivisionQuotient
 public import DartLean.Slop.Triangular.TriangularSocle
 public import DartLean.Slop.Socle.SemiArtinianStep
 public import DartLean.Slop.RingProperties.P_177.Def
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 

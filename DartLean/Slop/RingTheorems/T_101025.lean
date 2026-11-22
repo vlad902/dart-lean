@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.Slop.Distributive.ArithmeticalCriterion
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

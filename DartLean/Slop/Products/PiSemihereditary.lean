@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Algebra.Module.Projective
 public import Mathlib.RingTheory.Finiteness.Basic
-public import Mathlib.LinearAlgebra.StdBasis
 public import Mathlib.RingTheory.Ideal.Maps
 
 @[expose] public section

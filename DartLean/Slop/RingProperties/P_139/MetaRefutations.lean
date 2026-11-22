@@ -5,9 +5,7 @@ public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_194.P_133
 public import DartLean.Slop.Rings.R_194.P_140
 public import DartLean.Slop.Rings.R_100252.Def
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Rings.R_100104.Def
-public import DartLean.Slop.Framework.ZeroRingWitness
 @[expose] public section
 
 /-! # Hand-written refutations for `P_139` -/

@@ -1,16 +1,18 @@
 module
 
-public import DartLean.Slop.Rings.R_175.Properties
-public import DartLean.Slop.Rings.R_119.Properties
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingProperties.P_74.Meta
 public import DartLean.Slop.Products.PiCentralIdempotent
 public import DartLean.Slop.Endomorphism.KaplanskyCenter
-public import DartLean.Slop.NCAdicCompletion.Primitive
 public import DartLean.Slop.Matrix.CornerZero
-public import DartLean.Slop.NCAdicCompletion.Triangular
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
+public import DartLean.Slop.Framework.LocalMetaProperty
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.RingTheory.PicardGroup
 
 @[expose] public section
 

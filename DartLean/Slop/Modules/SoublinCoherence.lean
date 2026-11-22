@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_87.Def
 public import Mathlib.RingTheory.MvPowerSeries.Substitution
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.RingTheory.MvPowerSeries.Basic
 
 @[expose] public section

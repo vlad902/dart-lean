@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Localization.LocalizationBooleanFin
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingTheorems.T_344
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

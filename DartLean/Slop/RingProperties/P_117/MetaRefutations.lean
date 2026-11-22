@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_117.Def
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Products.PiBooleanProducts
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Operations

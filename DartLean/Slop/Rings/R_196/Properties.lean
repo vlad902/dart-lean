@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_196.FreeProductCoords
 public import DartLean.Slop.Socle.SocleSimpleCells
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.RingProperties.P_79.Def
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

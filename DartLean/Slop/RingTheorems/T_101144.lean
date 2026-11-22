@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Annihilators.McCoyCornerTriangular
 public import DartLean.Slop.Annihilators.LocalQuasiDuoMcCoy
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.RingProperties.P_79.Def

@@ -6,13 +6,11 @@ public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Localization.LocalizationBooleanFin
 public import DartLean.Slop.Rings.R_52.EvConstBooleanWitness
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_84.P_generated
-public import DartLean.Slop.Rings.R_122.P_78
 public import DartLean.RingProperties.P_80.Def
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

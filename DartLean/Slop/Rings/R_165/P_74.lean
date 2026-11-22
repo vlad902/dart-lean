@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.Rings.R_165.Properties
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import DartLean.Slop.Rings.R_192.P_93
 
 @[expose] public section

@@ -5,10 +5,10 @@ public import DartLean.Slop.Rings.R_61.Properties
 public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.RingTheorems.T_100
-public import DartLean.Slop.RingTheorems.T_100002
 public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_132
-public import DartLean.Slop.RingTheorems.T_377
+public import DartLean.Slop.RingProperties.P_48.Def
+public import DartLean.Slop.RingTheorems.T_102
 
 @[expose] public section
 

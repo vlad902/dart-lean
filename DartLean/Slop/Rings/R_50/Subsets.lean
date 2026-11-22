@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_50.P_63
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Radicals.JacobsonKerNil
-public import DartLean.Slop.Rings.R_50.P_23
 public import DartLean.Slop.Rings.R_50.P_19
 public import DartLean.Slop.QuasiFrobenius.Frobenius
 public import Mathlib.Algebra.Order.Field.Power

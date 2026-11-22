@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Localization.OreStructureTheorems
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingTheorems.T_256

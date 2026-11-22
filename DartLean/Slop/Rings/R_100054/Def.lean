@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.Products.PiIntegerRegularLocus
+public import DartLean.Slop.Products.UltrafilterPiPrime
+public import Mathlib.Data.Nat.Prime.Int
 
 @[expose] public section
 

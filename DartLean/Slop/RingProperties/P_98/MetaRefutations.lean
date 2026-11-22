@@ -1,15 +1,19 @@
 module
 
 public import DartLean.Slop.RingProperties.P_98.Def
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_63.LocalizationAway2
 public import DartLean.Slop.Rings.R_100015.Def
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_122.Properties
 public import DartLean.Slop.Products.PiCentralIdempotent
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Products.PiBooleanProducts
+public import DartLean.Slop.Products.PiSocle
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

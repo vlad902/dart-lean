@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.ChainConditions.LocalIdempotents
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.Injectivity.NYTheorem422
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_98.Def

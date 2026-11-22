@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_113.Def
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Polynomial.Inductions
-public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Data.Nat.Totient
@@ -13,6 +12,7 @@ public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
 public import DartLean.Slop.Framework.ZMod
+public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

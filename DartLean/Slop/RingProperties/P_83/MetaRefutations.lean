@@ -2,9 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_100030.Def
 public import DartLean.Slop.Rings.R_100021.Def
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_122.Properties
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.PowerSeries.PowerSeriesInjective
@@ -12,6 +9,8 @@ public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 

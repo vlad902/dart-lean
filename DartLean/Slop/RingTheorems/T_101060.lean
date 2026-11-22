@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_84.Def
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.Socle.SemiArtinianComparability
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_100.Def

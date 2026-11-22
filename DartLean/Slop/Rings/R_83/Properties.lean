@@ -20,6 +20,7 @@ public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.Localization.OreOfRegularUnits
 public import DartLean.Slop.EventuallyToeplitz.Assembly
+public import DartLean.Slop.Rings.R_83.TopRow
 
 @[expose] public section
 

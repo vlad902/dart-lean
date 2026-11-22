@@ -5,7 +5,6 @@ public import Mathlib.Algebra.FreeAlgebra
 public import Mathlib.Algebra.RingQuot
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import DartLean.Attributes
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

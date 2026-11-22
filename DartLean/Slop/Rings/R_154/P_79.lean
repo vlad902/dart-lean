@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFCharacterObstruction
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Rings.R_154.Dimension
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

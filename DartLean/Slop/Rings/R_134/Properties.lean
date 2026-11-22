@@ -13,7 +13,6 @@ public import DartLean.Slop.ChainConditions.NoetherianFiniteKernel
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Rings.R_134.Subsets
 public import DartLean.Slop.FPF.FPFCharacterObstruction
-public import Mathlib.RingTheory.Finiteness.Prod
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Triangular.TriangularCommCorners
 

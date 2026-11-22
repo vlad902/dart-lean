@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_22.NormalForm
+public import Mathlib.Algebra.Polynomial.Eval.Coeff
+public import Mathlib.Algebra.Polynomial.Monomial
 
 @[expose] public section
 

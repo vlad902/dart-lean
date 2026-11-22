@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.Products.UltrafilterPiPrime
 public import DartLean.Slop.RingProperties.P_141.Def
-public import Mathlib.Data.Nat.Prime.Int
 
 @[expose] public section
 

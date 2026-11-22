@@ -2,9 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_353
 public import DartLean.Slop.Rings.R_100080.Def
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
-public import DartLean.Slop.Products.PiPowerSeries
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.Data.EReal.Inv
 
 @[expose] public section

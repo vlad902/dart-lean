@@ -7,7 +7,6 @@ public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.QuasiFrobenius.DualHeartHelpers
 public import DartLean.Slop.Radicals.LocalRingBasic
 
-import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section
 

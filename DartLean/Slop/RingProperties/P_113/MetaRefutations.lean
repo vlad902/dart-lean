@@ -6,7 +6,6 @@ public import DartLean.RingProperties.P_113.Def
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Divisibility.FieldDomainProperties
 public import DartLean.Slop.Matrix.CornerZero
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import DartLean.Slop.Rings.R_1.ULift
 public import Mathlib.Data.EReal.Inv

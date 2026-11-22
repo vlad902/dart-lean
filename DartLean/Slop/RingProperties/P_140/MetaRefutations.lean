@@ -2,11 +2,9 @@ module
 
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.RingTheorems.T_348
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Products.PiBooleanProducts
 public import DartLean.Slop.RingProperties.P_135.Meta
 public import DartLean.Slop.RingTheorems.T_358
-public import DartLean.Slop.Framework.ZeroRingWitness
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_131.Monomial
-public import Mathlib.Algebra.MvPolynomial.CommRing
 public import Mathlib.Algebra.MvPolynomial.Variables
 public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.RingTheory.Noetherian.OfPrime

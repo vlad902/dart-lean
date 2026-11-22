@@ -3,15 +3,14 @@ module
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.Rings.R_100102.Properties
-public import DartLean.Slop.Rings.R_122.Properties
 public import DartLean.Slop.Rings.R_100030.Def
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Products.PiBooleanProducts
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import DartLean.Slop.Polynomial.PolynomialPowerSeriesSocle
+public import Mathlib.RingTheory.PicardGroup
 
 @[expose] public section
 

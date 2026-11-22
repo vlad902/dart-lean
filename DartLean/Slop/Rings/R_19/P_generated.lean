@@ -2,12 +2,7 @@ module
 
 public import DartLean.RingProperties.P_162.Def
 public import DartLean.Slop.RingProperties.P_163.Def
-public import DartLean.Slop.RingProperties.P_86.Def
-public import DartLean.Slop.RingProperties.P_99.Def
-public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_100094
-public import DartLean.Slop.RingTheorems.T_115
-public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_496
 public import DartLean.Slop.Rings.R_19.Def
 public import DartLean.Slop.Rings.R_19.Properties

@@ -6,6 +6,7 @@ public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_51.Def
 public import DartLean.Slop.RingTheorems.T_18
 public import DartLean.Slop.RingTheorems.T_100180
+public import Mathlib.RingTheory.SimpleRing.Field
 
 @[expose] public section
 

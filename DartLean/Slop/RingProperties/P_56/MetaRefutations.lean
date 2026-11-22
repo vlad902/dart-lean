@@ -6,7 +6,6 @@ public import DartLean.Slop.Framework.MP15RuleI_A
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.RingProperties.P_56.Def
 public import DartLean.Slop.Rings.R_3.Properties
-public import DartLean.Slop.Framework.FieldPolynomialPowerSeries
 public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 
 @[expose] public section

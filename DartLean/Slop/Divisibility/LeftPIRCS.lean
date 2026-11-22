@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.PIRPrimaryOre.Deep
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.CSContinuous.GoldieCSSymmetry
 public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
 public import DartLean.Slop.ChainConditions.OrthogonalIdempotentsNotNoetherian

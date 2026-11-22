@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperty
-public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.RingTheory.LocalRing.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 

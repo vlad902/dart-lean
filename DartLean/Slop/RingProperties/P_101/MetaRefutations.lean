@@ -1,9 +1,14 @@
 module
 
 public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.Rings.R_19.Properties
-public import DartLean.Slop.Triangular.TriangularCorner
-public import DartLean.Slop.RingProperties.P_100.MetaRefutations
+public import DartLean.Slop.Endomorphism.KaplanskyCenter
+public import DartLean.Slop.Framework.LocalStalkEngines
+public import DartLean.Slop.Rings.R_182.Subsets
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

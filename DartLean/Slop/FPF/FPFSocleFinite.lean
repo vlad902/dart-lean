@@ -4,7 +4,6 @@ public import DartLean.Slop.Modules.CoreFreeFunctional
 public import DartLean.Slop.Socle.SocleAtom
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_177.Def
-public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.Data.Nat.Nth
 
 @[expose] public section

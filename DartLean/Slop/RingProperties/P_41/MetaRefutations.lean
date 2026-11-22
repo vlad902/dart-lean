@@ -8,6 +8,7 @@ public import DartLean.Slop.RingRelations.RR_16
 public import DartLean.Slop.Rings.R_119.Properties
 public import DartLean.Slop.Rings.R_165.P_generated
 public import DartLean.RingProperties.P_41.Def
+public import Mathlib.Algebra.Order.Ring.Star
 
 @[expose] public section
 

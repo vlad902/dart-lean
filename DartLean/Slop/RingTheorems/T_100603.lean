@@ -5,7 +5,11 @@ public import DartLean.RingProperties.P_10.Def
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Logic.Equiv.PartialEquiv
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

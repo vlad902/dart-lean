@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import Mathlib.Data.Nat.Nth
-public import Mathlib.RingTheory.Finiteness.Prod
 public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section

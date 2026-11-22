@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_192.Def
 public import DartLean.Slop.Rings.R_165.Krull
 public import Mathlib.Algebra.Polynomial.Div
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

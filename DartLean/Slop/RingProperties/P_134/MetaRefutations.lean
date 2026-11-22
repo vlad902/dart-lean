@@ -1,14 +1,11 @@
 module
 
-public import DartLean.Slop.RingProperties.P_134.Meta
 public import DartLean.Slop.RingProperties.P_134.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_134.DualNumberSeqJ2Stalks
 public import DartLean.Slop.Rings.R_100054.Def
 public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Rings.R_100247.PowerSeriesNotJ2
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
-public import DartLean.Slop.Framework.ZeroRingWitness
 @[expose] public section
 
 /-! # Hand-written refutations for `P_134` -/

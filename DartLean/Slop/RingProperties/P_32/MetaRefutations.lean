@@ -9,6 +9,7 @@ public import DartLean.Slop.Rings.R_165.P_generated
 public import DartLean.RingProperties.P_32.Def
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
+public import DartLean.Slop.RingTheorems.T_195
 
 @[expose] public section
 

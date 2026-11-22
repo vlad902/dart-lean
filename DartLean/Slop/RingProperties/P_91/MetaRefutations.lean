@@ -7,10 +7,6 @@ public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Idealization.LocalizationMatlisIdealization
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_122.Properties
-public import DartLean.Slop.RingTheorems.T_230
 
 @[expose] public section
 

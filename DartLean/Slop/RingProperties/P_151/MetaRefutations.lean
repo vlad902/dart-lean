@@ -1,11 +1,9 @@
 module
 
 public import DartLean.RingProperties.P_151.Def
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingRelations.MatrixPatterns
-public import DartLean.Slop.Rings.R_11.Properties
 public import DartLean.Slop.Framework.FiniteTypeMetaProperty
 public import DartLean.Slop.Rings.R_101640.PiPeriodicWitness
+public import Mathlib.Tactic.Continuity.Init
 
 @[expose] public section
 

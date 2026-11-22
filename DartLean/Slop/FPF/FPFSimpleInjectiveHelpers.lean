@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.Slop.FPF.FPFDeltaStar

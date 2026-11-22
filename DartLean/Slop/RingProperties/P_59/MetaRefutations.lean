@@ -5,8 +5,6 @@ public import DartLean.Slop.Products.PiDomainFamilyProducts
 public import DartLean.Slop.Framework.MP15RuleI_A
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Matrix.CornerZero
-public import DartLean.Slop.Framework.FieldPolynomialPowerSeries
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 
 @[expose] public section
 

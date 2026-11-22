@@ -2,8 +2,9 @@ module
 
 public import DartLean.Slop.Rings.R_166.Def
 public import DartLean.RingProperty
-public import Mathlib.Algebra.Polynomial.AlgebraMap
 public import Mathlib.Algebra.Star.Free
+public import Mathlib.Algebra.Polynomial.Degree.Domain
+public import Mathlib.Algebra.Polynomial.Eval.Defs
 
 @[expose] public section
 

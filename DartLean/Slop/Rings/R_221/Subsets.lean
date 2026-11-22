@@ -4,6 +4,7 @@ public import DartLean.Slop.Rings.R_221.Properties
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Ring
+public import DartLean.Slop.Socle.SocleZeroCells
 
 @[expose] public section
 

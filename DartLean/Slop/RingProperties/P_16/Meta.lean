@@ -2,12 +2,12 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_16.Def
-public import DartLean.Slop.RingProperties.P_75.Meta
 public import DartLean.Slop.RingProperties.P_14.Meta
 public import DartLean.Slop.Products.PiTwoSidedIdeal
 public import DartLean.Slop.Radicals.MatrixPrimeIdeal
 public import DartLean.Slop.RingTheorems.T_100058
 public import DartLean.Slop.RingProperties.P_16.VonNeumannRegular
+public import DartLean.Slop.Matrix.CornerMorita
 
 @[expose] public section
 

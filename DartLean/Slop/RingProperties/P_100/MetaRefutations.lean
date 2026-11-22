@@ -1,17 +1,19 @@
 module
 
-public import DartLean.Slop.Rings.R_63.LocalizationAway2
 public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.Endomorphism.KaplanskyCenter
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Rings.R_182.Subsets
-public import DartLean.Slop.Products.EvConstCompletion
-public import DartLean.Slop.Rings.R_1.P_101
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import TauCeti.RingTheory.Henselian.Basic
-public import DartLean.Slop.Framework.RingRelationMeta
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

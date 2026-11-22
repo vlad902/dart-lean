@@ -6,7 +6,6 @@ public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_85.Def
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

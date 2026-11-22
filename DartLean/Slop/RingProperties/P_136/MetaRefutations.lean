@@ -3,11 +3,9 @@ module
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.RingTheorems.T_465
 public import DartLean.Slop.RingTheorems.T_356
-public import DartLean.Slop.Framework.NoncommutativeMatrixMorita
 public import DartLean.Slop.Products.PiBooleanProducts
 public import DartLean.Slop.RingProperties.P_133.Meta
 public import DartLean.Slop.RingProperties.P_134.Meta
-public import DartLean.Slop.Framework.ZeroRingWitness
 public import DartLean.Slop.RingProperties.P_136.Def
 
 @[expose] public section

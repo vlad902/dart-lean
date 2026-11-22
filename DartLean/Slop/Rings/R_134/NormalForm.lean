@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_134.Def
+public import Mathlib.Algebra.Polynomial.AlgebraMap
 
 @[expose] public section
 

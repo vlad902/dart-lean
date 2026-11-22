@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.BiToeplitz.Rings
 public import DartLean.Slop.Products.PiRegularDiagonal
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 @[expose] public section
 

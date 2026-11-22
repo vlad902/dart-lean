@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Distributive.UniserialNoetherian
-public import Mathlib.RingTheory.Finiteness.Prod
 
 @[expose] public section
 

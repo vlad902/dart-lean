@@ -6,11 +6,6 @@ public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Idealization.LocalizationMatlisIdealization
-public import DartLean.Slop.Completion.AdicCompletionEngines
-public import DartLean.Slop.Rings.R_122.Completion
-public import DartLean.Slop.Rings.R_84.P_generated
-public import DartLean.Slop.Rings.R_122.P_78
-public import DartLean.Slop.RingTheorems.T_202
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 

@@ -4,7 +4,7 @@ public import DartLean.Slop.Products.PiCentralIdempotent
 public import DartLean.Slop.Annihilators.Singular
 public import Mathlib.RingTheory.Jacobson.Ring
 public import Mathlib.RingTheory.MvPolynomial.Ideal
-import DartLean.Slop.Rings.R_104.Def
+import DartLean.Slop.Framework.CountabilityTools
 
 @[expose] public section
 
