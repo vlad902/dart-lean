@@ -17,8 +17,11 @@ namespace DartLean
 /-! # `T_101247` — directly irreducible, right nonsingular, right quasi-continuous, not abelian ⟹
 right self-injective and von Neumann regular
 
-**Citation:** none.  The proof is this project's own.  Background on quasi-continuous rings:
-Birkenmeier–Park–Rizvi 2013, Camillo–Nicholson–Yousif 2000, Jain–Srivastava–Tuganbaev 2012.
+**Citation** (`T_101247/CITE.yaml`): V. K. Goel and S. K. Jain, *π-injective modules and rings
+whose cyclics are π-injective*, Comm. Algebra **6** (1978) 59–73, **Theorem 1.15**, p. 65: a right
+nonsingular self π-injective (= right quasi-continuous) ring is `A ⊕ B` with `A` regular and right
+self-injective and `B` strongly regular.  Direct irreducibility leaves one summand, and `B` strongly
+regular would make `R` abelian, so `R = A`.  The Lean proof below takes a different route.
 
 **Proof** (formalized as the mirror `T_101247_left`).  The splitting theorem
 (`QCNonsingular.exists_isQCSplit`, Goodearl *VNRR* 13.14–13.17 + Goel–Jain via

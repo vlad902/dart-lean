@@ -1,2 +1,3 @@
-location: Section 6.1 p 337 (a Noetherian integrally closed domain is a Krull domain)
-publication: PUB_000011
+location: Theorem 12.4 (i), p 88 ("A Noetherian normal domain is a Krull ring"); Theorem 12.3 identifies
+  the defining family with the localizations at height 1 primes
+publication: PUB_000062

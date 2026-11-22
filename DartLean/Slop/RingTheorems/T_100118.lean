@@ -15,9 +15,11 @@ namespace DartLean
 
 **Source of the entry** (`T_100118_noetherian`, not a row): W. Brandal, *Commutative Rings whose
 Finitely Generated Modules Decompose*, LNM 723 (1979), remark at the end of Section 2, pp. 21–22
-(citing [2], for Noetherian rings).  **Citation** (`T_100118/CITE_2.yaml`): the generalization rests
-on D. Zelinsky, *Linearly compact modules and rings*, Amer. J. Math. 75 (1953) 79–90 (extensions of
-linearly compact modules), DaRT `PUB_000299`.
+(citing [2], for Noetherian rings); the valuation-ring case is D. T. Gill, *Almost maximal valuation
+rings*, J. London Math. Soc. (2) 4 (1971) 140–146, Proposition 1.  **Citation.**  None states the general rule.  Its one
+non-trivial input is the extension lemma for linearly compact modules: D. Zelinsky, *Linearly
+compact modules and rings*, Amer. J. Math. 75 (1953) 79–90, Proposition 9, p. 83 (DaRT
+`PUB_000299`); also Brandal, op. cit., Proposition 1.2(3).
 
 **Generalization.**  The tagged `T_100118` (`T_100118/LOG.yaml`) drops the Noetherian hypothesis:
 *almost maximal ∧ not a domain ⟹ maximal*.  If `R ≠ 0` is not a domain, pick `x ≠ 0` with `ann x ≠ 0`.  Then `R ⧸ xR` and

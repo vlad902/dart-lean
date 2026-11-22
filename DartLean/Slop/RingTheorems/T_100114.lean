@@ -13,8 +13,8 @@ namespace DartLean
 /-! # `T_100114` — a regular ring is normal
 
 **Citation** (`T_100114/CITE.yaml`): H. Matsumura, *Commutative Ring Theory*, Cambridge (1986),
-Theorem 19.4, p. 157: *a regular local ring is a UFD* (Auslander–Buchsbaum), hence integrally
-closed; applied at every prime this gives *regular ⟹ normal*.
+Theorem 19.4, p. 157: "A regular ring is normal."  (Matsumura proves it via the normality
+criterion of Theorem 11.5; the Lean proof below goes through Auslander–Buchsbaum instead.)
 
 Proof: for every prime `p`, `R_p` is a regular local ring, hence a domain and a UFD
 (`uniqueFactorizationMonoid_of_isRegularLocalRing`, `DartLean/Slop/CommutativeAlgebra/RegularLocalUFD.lean`), hence

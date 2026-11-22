@@ -17,7 +17,10 @@ So a non-uniform almost maximal ring is not a domain, and `T_100118` (almost max
 domain ⟹ maximal; Zelinsky's extension lemma) applies.  (Directly: nonzero `A, B` with
 `A ⊓ B = 0` embed `R` into `R ⧸ A × R ⧸ B`, both linearly compact.)
 
-**Citation.**  None: a two-line consequence of `T_100118`. -/
+**Citation.**  None: a two-line consequence of `T_100118`.  The direct argument uses only that
+products and submodules of linearly compact modules are linearly compact: D. Zelinsky, *Linearly
+compact modules and rings*, Amer. J. Math. 75 (1953) 79–90, Propositions 1 and 3, p. 81 (DaRT
+`PUB_000299`). -/
 
 variable {R : Type u} [Ring R]
 

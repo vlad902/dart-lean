@@ -1,6 +1,5 @@
 active: true
-citation:
-- CITE_2
+citation: []
 concs: ring_deduced("has",0,171)
 hyps: ring_deduced("has",0,174) AND ring_deduced("lacks",0,8)
 readable: ring is almost maximal ring AND ring is not domain ===> ring is maximal ring

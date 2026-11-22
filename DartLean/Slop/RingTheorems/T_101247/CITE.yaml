@@ -1,0 +1,5 @@
+location: Theorem 1.15, p 65 ("If R is self π-injective with Z(R) = (0) then R = A ⊕ B where A and B are
+  ideals. The ring A is regular self-injective [...] The ring B is such that B is a strongly regular
+  ring"; all modules are right modules, and π-injective = quasi-continuous); directly irreducible forces
+  R = A or R = B, and B strongly regular is abelian
+publication: PUB

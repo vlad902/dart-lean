@@ -41,12 +41,13 @@ records that one-directional version separately as `length_self_eq_top_of_not_P_
 **Citation.** Hopkins–Levitzki being "already in Mathlib" is not a reason to skip a citation — it
 is a genuinely named 1939 theorem (C. Hopkins and J. Levitzki, independently), not a definitional
 unfolding, and deserves one on the same footing as any other real result formalized in this repo.
-[LamFC] Theorem (4.15), pp 55–56 (T. Y. Lam, *A First Course in Noncommutative Rings, 2nd ed.*, GTM 131 (2001)) states it exactly in the form consumed here:
-for `R` semiprimary, `M` noetherian ⟺ `M` artinian ⟺ `M` has a composition series; applied to
-`M = RR` this is precisely `IsFiniteLength R R ↔ IsArtinianRing R` (Mathlib's
-`isArtinianRing_iff_isFiniteLength`, via (A) of the theorem, which is left-Artinian ⟺ left
-Noetherian + semiprimary — a left Artinian ring is automatically semiprimary by Lam (4.12)+(4.14)).
-See `CITE.yaml` (`PUB_000002`, DaRT's own upstream record for this book).
+F. W. Anderson and K. R. Fuller, *Rings and Categories of Modules*, 2nd ed., GTM 13 (1992),
+pp. 136–137 define composition length with "If a module M is not of finite length, we say it is of
+infinite length and write c(M) = ∞" (DaRT's `$\infty$`); Proposition 11.1 (p. 134) gives that `M`
+has a composition series iff it is artinian and noetherian, and Theorem 15.20 [Hopkins] (p. 172)
+that a left artinian ring is left noetherian. Applied to `M = RR` this is
+`IsFiniteLength R R ↔ IsArtinianRing R` (Mathlib's `isArtinianRing_iff_isFiniteLength`).
+See `CITE.yaml` (`PUB_000022`, DaRT's own upstream record for this book).
 
 *Checked against the ring table:* no counterexample and no clash — no ring recorded left Artinian
 carries left length `$\infty$`, and no ring recorded non-left-Artinian carries a finite left

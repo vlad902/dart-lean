@@ -13,10 +13,9 @@ namespace DartLean
 
 /-! # `T_100102` — a Noetherian normal domain is a Krull domain
 
-**Citation** (`T_100102/CITE.yaml`): P. M. Cohn, *Free Ideal Rings and Localization in General
-Rings*, Cambridge (2006), §6.1, p. 337 (a Noetherian integrally closed domain is a Krull domain;
-classically Bourbaki, *Commutative Algebra* VII §1.3, Cor. of Prop. 9; Matsumura, *Commutative Ring
-Theory*, Theorem 12.4).
+**Citation** (`T_100102/CITE.yaml`): H. Matsumura, *Commutative Ring Theory*, Cambridge (1986),
+Theorem 12.4 (i), p. 88: "A Noetherian normal domain is a Krull ring" (Theorem 12.3 identifies the
+defining family with the localizations at height 1 primes, as in DaRT's definition).
 
 **Proof.**  This is the special case `B' = B` of the Mori–Nagata theorem
 `isKrullDomainPred_integralClosure` (`DartLean/Slop/Excellence/MoriNagataKrull.lean`): the integral closure of

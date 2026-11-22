@@ -1,2 +1,4 @@
-location: Theorem (4.15), pp 55-56
-publication: PUB_000002
+location: pp 136-137 (composition length c(M), with "If a module M is not of finite length, we say it
+  is of infinite length and write c(M) = ∞"), Proposition 11.1 p 134 (M has a composition series iff
+  M is artinian and noetherian) and Theorem 15.20 [Hopkins] p 172 (a left artinian ring is left noetherian)
+publication: PUB_000022
