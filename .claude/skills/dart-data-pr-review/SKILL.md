@@ -11,6 +11,10 @@ Review only: report findings, edit nothing (no Lean, no `docs/`, no `dart_data` 
 
 - `lake exe export_results --closure > closure.json` if `DartLean/` changed since the last run
   (`pr_review.py` notes newer `.lean` files). A stale closure adds the same noise to base and head.
+  Note that building the project to export closure may take over an hour and requires over 30GB of
+  disk space. The latest `closure.json` is [mirrored online](https://vlad902.github.io/dart-lean/closure.json),
+  you can check the git revision [here](https://vlad902.github.io/dart-lean/data.json). That
+  includes the commit that closure.json was built from to avoid needless re-builds.
 - PR metadata and diff, no `gh auth` needed:
   ```
   curl -sL https://api.github.com/repos/rschwiebert/dart_data/pulls/<N>

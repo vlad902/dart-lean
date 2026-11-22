@@ -2,11 +2,13 @@
 
 This is an AI-generated formalization of the
 [Database of Ring Theory](https://github.com/rschwiebert/dart_data) (DaRT).
+This formalization comes with a [website](https://vlad902.github.io/dart-lean) showing
+the contents of the formalization.
+
 This project formalizes the [ring properties](https://ringtheory.herokuapp.com/properties/),
 [metaproperties](https://github.com/rschwiebert/dart_data/tree/master/db/ringapp/metaproperty),
 [theorems](https://ringtheory.herokuapp.com/rings/logics),
 [rings](https://ringtheory.herokuapp.com/rings/), and [ring relations](https://github.com/rschwiebert/dart_data/blob/master/db/ringapp/relation/data.yaml) recorded in DaRT.
-
 This project also goes further, and fills in most metaproperties and ring
 properties/subsets/dimensions that are currently unknown in DaRT.
 
@@ -15,7 +17,7 @@ We do not currently aim to formalize the sibling DoME module database.
 ## Status
 
 The formalization is essentially complete and covers almost all of the entries in the upstream database.
-There are a few remaining divergences between the formalization and DaRT (see open issues in the Findings section.)
+There are a few remaining divergences between the formalization and DaRT (see the Findings section.)
 
 Since almost all definitions in this repository have been auto-formalized, they should undergo increased scrutiny
 to ensure they match their DaRT definitions. The definitions of all metaproperties have been reviewed, but only
@@ -45,7 +47,7 @@ ring actually exists.
 - Rings in DaRT are considered to be nontrivial ($`0 \ne 1`$). We state ring theorems for
 arbitrary rings, except when it does not hold for the trivial ring--in that case we allow
 an additional `Nontrivial R` assumption.
-- AI autoformalizations and work live under `Slop/` directories, i.e. the top-level `DartLean/` directory
+- AI autoformalizations primarily live under `DartLean/Slop/`. The top-level `DartLean/` directory
 is exclusively for statements written or audited by a human and `DartLean/Slop` is for the rest. In
 contrast, `scripts/` is entirely AI-written.
 - This formalization adds some theorems, rings, ring relations, and metaproperties not in DaRT as
@@ -53,6 +55,9 @@ part of completing the metaproperties table and proving some errata. These are a
 e.g. [`T_100002`](DartLean/Slop/RingTheorems/T_100002.lean).
 
 ## Verification
+
+This formalization follows a similar approach to one used by the
+[Equational Theories Project](https://github.com/teorth/equational_theories).
 
 The formalization tags formalized entries from the database with specific attributes, for example the following
 statement tagged with the `dart_metaproperty` attribute proves that property 1 (commutativity) has metaproperty 3 (passes to subrings.)
@@ -63,27 +68,25 @@ theorem MP_3_P_1 : MP_3 P_1 := by
 ```
 
 The attributes check that every tagged theorem/definition is sorry-free and matches the expected shape of the
-given statement. They then add the exported theorem statement to an environment extension that can be exported
-using `lake exe export_results`.
-
-By default `export_results` only exports the directly proven properties/subsets/dimensions, but most of these fields in DaRT
-are actually derived by applying "logic rules" (ring theorems). `lake exe export_results --closure` will compute this closure
-and print out the result. The closure's soundness theorem is kernel-checked (and axiom-checked), as
-is the link between each ring/property index it talks about and the name printed for it; running the
-algorithm requires trusting the compiler. All closure facts are about the universe-0 instances of the
-rings and properties. See the docstring of `scripts/export_results.lean` for exactly what is and isn't
-checked. `scripts/compare_dart.py` will then consume that JSON file and compare it against the
-pinned `dart_data` submodule and report inconsistencies. Because subsets/dimensions in DaRT are free text
-it cannot compare everything, but the script normalizes the most common values (numbers, $\infty$, $\{0\}$, $R$, etc.)
-and compares those. The remaining values (~120) have only had an LLM review them for fidelity against DaRT's stated values.
+given statement. The attributes then register the exported theorem statement in an environment extension that can be exported
+using `lake exe export_results`. The following invocation can be used to compare the formalization against the pinned DaRT
+submodule:
 
 ```sh
 lake exe export_results --closure > /tmp/closure.json
 python3 scripts/compare_dart.py /tmp/closure.json
 ```
 
-The closure computation above is verified but trusts the Lean compiler. Note that the entire verification pipeline
-is written by an LLM, so while I've inspected pieces of it, this is a weakness.
+By default `export_results` only exports the directly proven properties/subsets/dimensions, but most of these fields in DaRT
+are actually derived by applying "logic rules" (ring theorems). `lake exe export_results --closure` will compute this closure
+and print out the result. The closure's soundness theorem is kernel-checked, but running the
+algorithm requires trusting the Lean compiler. `scripts/compare_dart.py` then consumes that JSON file and compares it DaRT to
+reports errors and less serious improvements/inconsistencies. Because subsets/dimensions in DaRT are free text
+it cannot compare everything, but the script normalizes the most common values (numbers, $\infty$, $\{0\}$, $R$, etc.)
+and compares those. The remaining (~120) values have only had an LLM review them for fidelity against DaRT's stated values.
+
+Note that the entire verification pipeline is written by an LLM.
+While it's been partly human-inspected pieces of it, this is a weakness.
 
 A comparator challenge/solution file is not included. It would be possible to have a script generate
 entries for every ring property/metaproperty/etc. included in DaRT in a massive `Challenge.lean`, but this
