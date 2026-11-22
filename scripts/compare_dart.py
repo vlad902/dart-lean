@@ -280,10 +280,11 @@ def compare(lean, dart: Dart, rep: Report):
         if a == b:
             return True
         (ma, sa, pa), (mb, sb, pb) = a, b
-        # a finite dimension value rules out `∞`: `f R = 1` entails `f R ≠ ⊤`
+        # a finite dimension value rules out `∞` (or, for the Loewy length, `undefined`):
+        # `f R = 1` entails `f R ≠ ⊤`
         if (ma, mb) == ("has", "lacks") and sa == sb and isinstance(pa, tuple) and \
                 isinstance(pb, tuple) and pa[0] == pb[0] == "dimension" and pa[1] == pb[1] and \
-                pb[2] == "INF" and pa[2].isdigit():
+                pb[2] in ("INF", "UNDEF") and pa[2].isdigit():
             return True
         weaker = {"has": {1: {2, 3, 4}, 2: {4}, 3: {4}}, "lacks": {4: {1, 2, 3}, 2: {1}, 3: {1}}}
         return pa == pb and ma == mb and sb in weaker[ma].get(sa, set())
@@ -559,7 +560,7 @@ def compare(lean, dart: Dart, rep: Report):
     values = collections.defaultdict(list)  # (ring, kind, id, side) -> [(normal value, entry)]
     for e in lean["ring_facts"]:
         side = "right" if e["kind"] == "dimension" and e["op"] else "left"
-        values[(num(e["ring"]), e["kind"], e["id"], side)].append((fact_value(e["kind"], e["value"]), e))
+        values[(num(e["ring"]), e["kind"], e["id"], side)].append((fact_value(e["kind"], e["value"], dim_id=e["id"]), e))
     uncomparable = 0
     dart_has = {(n, "subset", k, "left") for (n, k), (v, _) in dart.subsets.items() if v}
     dart_has |= {(n, "dimension", k, side) for (n, k, side), (v, _) in dart.dims.items() if v}
@@ -576,7 +577,7 @@ def compare(lean, dart: Dart, rep: Report):
             continue
         label = f"R_{n} {'SUBSET' if kind == 'subset' else 'DIM'}_{k}" + \
             ("" if kind == "subset" else f" {side}")
-        dv = fact_value(kind, v, dart=True)
+        dv = fact_value(kind, v, dart=True, dim_id=k)
         lvs = values.get((n, kind, k, side), [])
         if not lvs and kind == "dimension" and dart.dim_symmetric.get(k):
             lvs = values.get((n, kind, k, "right" if side == "left" else "left"), [])

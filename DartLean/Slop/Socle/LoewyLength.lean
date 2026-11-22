@@ -14,8 +14,9 @@ public import DartLean.RingProperties.P_24.Def
 
 DaRT defines the *(right) Loewy series* of `R` transfinitely: `M₀ = 0`,
 `M_{α+1} / M_α = Soc(M / M_α)`, and `M_α = ⋃_{β<α} M_β` at limit ordinals `α`; the Loewy length is
-the least `α` with `M_α = R`, and DaRT records the value `$\infty$` when the series never reaches
-`R` (the convention of `DIM_000002`/`DIM_000006`).
+the least `α` with `M_α = R`. DaRT gives no value when the series never reaches `R` (`R` not
+semi-Artinian); there the Loewy length is undefined, and this file uses `⊤`, exported to DaRT as
+`undefined`. It is not `$\infty$`: semi-Artinian rings can have infinite (ordinal) Loewy length.
 
 ## Definitions
 
@@ -26,7 +27,7 @@ the least `α` with `M_α = R`, and DaRT records the value `$\infty$` when the s
   `loewySeries_zero` (`= ⊥`), `loewySeries_succ` (`= socleSucc (loewySeries α)`), and
   `loewySeries_limit` (`= ⨆ β < α, loewySeries β` at a limit).
 * `DartLean.loewyLength R M : WithTop Ordinal`: the least `α` with `loewySeries α = ⊤`, or `⊤`
-  (DaRT's `$\infty$`) if there is none. Characterised by `loewyLength_le_iff` and
+  (undefined, exported as `undefined`) if there is none. Characterised by `loewyLength_le_iff` and
   `loewyLength_eq_top_iff`.
 * `DartLean.loewyLengthLeft R := loewyLength R R` and `loewyLengthRight R := loewyLengthLeft Rᵐᵒᵖ`,
   mirroring `RingProperty.left`/`.right`: a `.left` theorem transports to `.right` by applying it to
@@ -281,7 +282,7 @@ end Transport
 variable (R M)
 
 /-- The **Loewy length** of `M`: the least ordinal `α` with `loewySeries R M α = ⊤`, or `⊤`
-(DaRT's `$\infty$`) if the series never reaches `M`. -/
+(undefined, exported as `undefined`) if the series never reaches `M`. -/
 noncomputable def loewyLength : WithTop Ordinal.{v} :=
   open Classical in
   if ∃ α, loewySeries R M α = ⊤ then ((sInf {α | loewySeries R M α = ⊤} : Ordinal.{v}) :

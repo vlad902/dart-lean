@@ -99,11 +99,11 @@ const LEGEND = `<div class="legend">✓ holds · ✗ fails · ? undecided ·
   ${LEAN} proved in Lean · ${DERIVED} derived by the closure ·
   <b>bold</b>: formalized but not recorded in DaRT</div>`;
 
-// A subset/dimension value. Plain math (`2`, `∞`, `ℵ₀`, `(0)`, `R \\ {0}`, `{0, 1}`) is shown as
-// text; anything else is a Lean term, marked "Lean:".
+// A subset/dimension value. Plain math (`2`, `∞`, `ℵ₀`, `(0)`, `R \\ {0}`, `{0, 1}`) and the Loewy
+// length's `undefined` are shown as text; anything else is a Lean term, marked "Lean:".
 const MATH_VALUE = /^[-0-9∞ℵ₀𝔠R(){}\\,^+*/ ]+$/;
 function valueHtml(v) {
-  if (MATH_VALUE.test(v)) return `<span class="val">${esc(v)}</span>`;
+  if (v === "undefined" || MATH_VALUE.test(v)) return `<span class="val">${esc(v)}</span>`;
   return `<span class="leanval"><span class="tag" title="A Lean term; names in it refer to the ring's Lean file">Lean:</span> ` +
     `<code class="lean">${esc(v.replace(/\s+/g, " "))}</code></span>`;
 }

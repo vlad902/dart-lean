@@ -83,17 +83,20 @@ class Files:
         return [self.idx[f], e["line"]]
 
 
-def show_value(v: str, kind: str) -> str:
+def show_value(v: str, kind: str, dim_id=None) -> str:
     """A subset (`kind` "s") or dimension ("d") value as the site shows it. The closure's own value
     statements are printed without the `Cardinal` notation (`Cardinal.aleph0`, `Cardinal.mk X`)
     while stated facts use it (`ℵ₀`, `#X`); one form makes the page consistent and lets a fact be
     matched to its cell. Lattice values read as ring theory does: a subset `⊤`/`Set.univ` is R, an
-    ideal `⊥` is (0), a dimension `⊤` is ∞."""
+    ideal `⊥` is (0), a dimension `⊤` is ∞, except the Loewy length (`DIM_000007`), whose `⊤` is
+    "undefined" (the Loewy series never reaches R)."""
     v = re.sub(r"\bCardinal\.aleph0\b", "ℵ₀", v)
     v = re.sub(r"\bCardinal\.continuum\b", "𝔠", v)
     v = re.sub(r"\bCardinal\.mk ", "#", v)
     if kind == "d":
-        return "∞" if v == "⊤" else v
+        if v == "⊤":
+            return "undefined" if str(dim_id) == "7" else "∞"
+        return v
     v = re.sub(r"\bSet\.univ\b", "R", v)
     return {"⊤": "R", "⊥": "(0)"}.get(v, v)
 
@@ -107,7 +110,7 @@ def provenance(P: dict) -> dict:
         # id about Rᵐᵒᵖ]; a statement about Rᵐᵒᵖ has only the first
         k = a["dart"][0]["kind"][0]
         ids = [rd and rd["id"] for rd in a["dart"]]
-        v = show_value(a["value"], k)
+        v = show_value(a["value"], k, ids[0] or ids[-1])
         if a["eq"]:  # the other side of an equation between two heads, by its DaRT id
             rhs = a["dart_rhs"][0]
             v = {"head": rhs["kind"][0] + str(rhs["id"])} if rhs else v
@@ -243,7 +246,7 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
                 continue
             u = ring["_up_dims"].get(f"DIM_{int(i):06d}") or {}
             uv = u.get("right_dimension" if k else "left_dimension")
-            slot[k] = [show_value(e["value"], "d"), origin, 1 if known(uv) else 0]
+            slot[k] = [show_value(e["value"], "d", i), origin, 1 if known(uv) else 0]
 
     for ring in rings.values():
         for k in ("_up_props", "_up_subsets", "_up_dims"):
@@ -257,7 +260,8 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
         out = [a["kind"][0], int(num(a["prop"])) if a["kind"] == "property" else a["id"],
                SIDE[a["side"]], 1 if a["mode"] == "lacks" else 0]
         if a["kind"] != "property":
-            out.append(show_value(a["value"], a["kind"][0]) if "value" in a else a["equals_id"])
+            out.append(show_value(a["value"], a["kind"][0], a.get("id")) if "value" in a
+                       else a["equals_id"])
         return out
 
     def tid(name):

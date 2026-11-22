@@ -51,7 +51,8 @@ def parse_clause(s: str):
                 atoms.append(("has", side, ("var", ("dimension", k), m.group(2))))
             else:
                 atoms.append(("has", side, ("dimension", k,
-                                            fact_value("dimension", unescape(m.group(1)), dart=True))))
+                                            fact_value("dimension", unescape(m.group(1)), dart=True,
+                                                       dim_id=k))))
         else:
             return None
     return atoms
@@ -96,16 +97,26 @@ def norm_lean_subset(s: str):
             "Set.univ\\{0}": "NONZERO", "{0}ᶜ": "NONZERO"}.get(s)
 
 
-def norm_dart_dim(s: str):
+# Dimensions whose `⊤` means "undefined" rather than "infinite": the Loewy length (`DIM_000007`) is
+# an ordinal when the Loewy series reaches R and is undefined otherwise; `⊤` is that case, written
+# `undefined` on the DaRT side so it is not read as an infinite ordinal length.
+UNDEFINED_TOP_DIMS = {7}
+
+
+def norm_dart_dim(s: str, dim_id=None):
     s = s.strip("$ ").replace(",", "").replace(" ", "")
+    if dim_id in UNDEFINED_TOP_DIMS and s == "undefined":
+        return "UNDEF"
     if re.fullmatch(r"\d+", s):
         return int(s)
     return {r"\infty": "INF", r"\aleph_0": "ALEPH0", r"\mathfrakc": "CONT",
             r"\mathfrak{c}": "CONT", r"2^{\aleph_0}": "CONT"}.get(s)
 
 
-def norm_lean_dim(s: str):
+def norm_lean_dim(s: str, dim_id=None):
     s = s.replace(" ", "")
+    if dim_id in UNDEFINED_TOP_DIMS and s == "⊤":
+        return "UNDEF"
     while s.startswith("↑"):
         s = s[1:]
     if re.fullmatch(r"\(\d+\)|\d+", s):
@@ -114,12 +125,12 @@ def norm_lean_dim(s: str):
             "Cardinal.continuum": "CONT", "𝔠": "CONT", "2^ℵ₀": "CONT"}.get(s)
 
 
-def fact_value(kind: str, v: str, dart: bool = False) -> str:
+def fact_value(kind: str, v: str, dart: bool = False, dim_id=None) -> str:
     """A subset/dimension value in normal form when recognized, else tagged with its source, so
     that two raw values compare equal only when they're the same string from the same side."""
     norm = {("subset", True): norm_dart_subset, ("subset", False): norm_lean_subset,
             ("dimension", True): norm_dart_dim, ("dimension", False): norm_lean_dim}[kind, dart]
-    n = norm(v)
+    n = norm(v, dim_id) if kind == "dimension" else norm(v)
     if n is not None:
         return str(n)
     return f"{'dart' if dart else 'lean'}:{v}"
@@ -138,7 +149,7 @@ def lean_atom(a):
     if "equals_id" in a:
         return (a["mode"], 0 if kind == "subset" else side,
                 ("subeq" if kind == "subset" else "dimeq", frozenset({a["id"], a["equals_id"]})))
-    return (a["mode"], 0 if kind == "subset" else side, (kind, a["id"], fact_value(kind, a["value"])))
+    return (a["mode"], 0 if kind == "subset" else side, (kind, a["id"], fact_value(kind, a["value"], dim_id=a["id"])))
 
 
 def mirror_atom(a):

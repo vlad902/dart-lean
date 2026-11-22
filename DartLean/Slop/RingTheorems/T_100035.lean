@@ -20,7 +20,7 @@ variable {R : Type u} [Ring R]
 
 `DIM_000007` (Loewy length) is formalized as `loewyLengthLeft` (`DartLean/Slop/Socle/LoewyLength.lean`):
 the left Loewy series `M₀ = 0`, `M_{α+1}/M_α = Soc(R/M_α)`, unions at limits, and the length is
-the least `α` with `M_α = R` (`⊤`, DaRT's `$\infty$`, if none). Length `1` says `Soc(R) = R`.
+the least `α` with `M_α = R` (`⊤`, exported as `undefined`, if none). Length `1` says `Soc(R) = R`.
 
 **Citation** (`T_100035/CITE.yaml`): F. W. Anderson and K. R. Fuller, *Rings and Categories of
 Modules*, 2nd ed., GTM 13, Springer (1992) (DaRT `PUB_000022`): §9, p. 118, "Clearly, M is
@@ -43,15 +43,15 @@ theorem T_100035_op [Nontrivial R] : P_5 R ↔ loewyLengthRight R = 1 := by
   rw [loewyLengthRight_eq_one_iff]
   exact ⟨fun h => ⟨h, ‹_›⟩, And.left⟩
 
-/-- *"ring is not semi-Artinian on the left `<==>` has Loewy length `$\infty$` on the left"* —
+/-- *"ring is not semi-Artinian on the left `<==>` has Loewy length undefined on the left"* —
 row 2 of **T_100035** (`T_100035/LOG_2.yaml`):
 
 ```
-concs: ring_dim_deduced("$\\infty$",2,7)
+concs: ring_dim_deduced("undefined",2,7)
 hyps:  ring_deduced("lacks",2,177)
 ```
 
-The length is `⊤` (DaRT's `$\infty$`) exactly when the Loewy series never reaches `R`. If some
+The length is `⊤` (undefined) exactly when the Loewy series never reaches `R`. If some
 nonzero quotient `R ⧸ N` has zero socle, the series stays inside `N` forever; conversely if every
 nonzero quotient has a minimal submodule (`P_177.left`), the series strictly increases until it
 reaches `R`, and it must stop because `Ordinal.{u}` does not inject into the ideals of `R`
@@ -69,7 +69,7 @@ theorem T_100035_2 : ¬ P_177.left R ↔ loewyLengthLeft R = ⊤ :=
   loewyLengthLeft_eq_top_iff.symm
 
 /-- The right-handed mirror of `T_100035_2`: *"ring is not semi-Artinian on the right `<==>` has
-Loewy length `$\infty$` on the right"* — `T_100035_2` applied to `Rᵐᵒᵖ`. -/
+Loewy length undefined on the right"* — `T_100035_2` applied to `Rᵐᵒᵖ`. -/
 theorem T_100035_2_op : ¬ P_177.right R ↔ loewyLengthRight R = ⊤ :=
   T_100035_2 (R := Rᵐᵒᵖ)
 

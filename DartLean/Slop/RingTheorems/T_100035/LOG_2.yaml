@@ -1,8 +1,8 @@
 active: true
 citation:
 - CITE_2
-concs: ring_dim_deduced("$\infty$",2,7)
+concs: ring_dim_deduced("undefined",2,7)
 hyps: ring_deduced("lacks",2,177)
-readable: ring is not semi-Artinian on the left <==> has Loewy length $\infty$ on the left
+readable: ring is not semi-Artinian on the left <==> has Loewy length undefined on the left
 symmetric: false
 variety: 1

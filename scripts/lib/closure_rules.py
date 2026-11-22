@@ -27,7 +27,7 @@ class RuleBase:
                 continue
             for right, rd in enumerate(a["dart"]):
                 if rd:
-                    key = (rd["kind"], rd["id"], fact_value(rd["kind"], a["value"]))
+                    key = (rd["kind"], rd["id"], fact_value(rd["kind"], a["value"], dim_id=rd["id"]))
                     self.vals.setdefault(key, []).append((i, bool(right), rd.get("side")))
         self.rules = [r["name"].removeprefix("DartClosure.") for r in p["rules"]]
         self.clauses = []  # (rule index, [(var, positive)]), var = (atom, right)
