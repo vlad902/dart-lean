@@ -10,18 +10,6 @@ open scoped nonZeroDivisors
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_91_zeroDivisors_eq : zeroDivisors R_91 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_91_idempotents_eq : idempotents R_91 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_91_nilpotents_eq : nilpotents R_91 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
 theorem R_91_equivS_C (k : ℝ) :
     R_91_equivS (Ideal.Quotient.mk I_91 (MvPolynomial.C k)) = ι_91 (Polynomial.C k) := by
   erw [Ideal.quotientEquiv_mk]

@@ -47,22 +47,6 @@ section
 open Cardinal MvPolynomial
 open MvPolynomial
 
-/-- Krull dimension `0`: every prime contains the nil maximal ideal `ker ev_23`. -/
-@[dart_ring_fact]
-theorem R_23_krullDim_eq : ringClassicalKrullDim R_23 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  have h0 : Ring.KrullDimLE 0 R_23 := by
-    refine Ring.KrullDimLE.mk₀ fun P hP ↦ ?_
-    have hle : RingHom.ker ev_23 ≤ P := by
-      intro x hx
-      refine hP.mem_of_pow_mem 2 ?_
-      rw [pow_two, mul_eq_zero_of_ev_eq_zero (RingHom.mem_ker.mp hx) (RingHom.mem_ker.mp hx)]
-      exact P.zero_mem
-    exact (R_23_ker_ev_isMaximal.eq_of_le hP.ne_top hle) ▸ R_23_ker_ev_isMaximal
-  refine le_antisymm ?_ ?_
-  · rw [← Nat.cast_zero, ← Ring.krullDimLE_iff]; exact h0
-  · exact Order.krullDim_nonneg
-
 @[dart_ring_fact]
 theorem R_23_card_eq : Cardinal.mk R_23 = 8 := by
   rw [← Cardinal.mk_congr coordEquiv_23, Cardinal.mk_fintype]

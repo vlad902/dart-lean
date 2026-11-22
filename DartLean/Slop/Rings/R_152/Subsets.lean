@@ -9,32 +9,6 @@ public import DartLean.Slop.Rings.R_152.Properties
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000001` for `RING_000152`**: the Jacobson radical is `{0}` — `R_152` is
-semisimple, hence semiprimitive. -/
-@[dart_ring_fact]
-theorem R_152_jacobson_eq : Ring.jacobson R_152 = ⊥ :=
-  IsSemisimpleModule.jacobson_eq_bot R_152 R_152
-
-/-- **DART's `SUBSET_000008` for `RING_000152`**: the left socle is all of `R`. -/
-@[dart_ring_fact]
-theorem R_152_socle_eq : Ring.socle R_152 = ⊤ :=
-  (socle_eq_top_iff_isSemisimpleRing R_152).mpr inferInstance
-
-/-- **DART's `SUBSET_000007` for `RING_000152`**: the right socle is all of `R`. -/
-@[dart_ring_fact]
-theorem R_152_socle_op_eq : Ring.socle R_152ᵐᵒᵖ = ⊤ :=
-  (socle_eq_top_iff_isSemisimpleRing R_152ᵐᵒᵖ).mpr inferInstance
-
-/-- **DART's `SUBSET_000006` for `RING_000152`**: the left singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_152_singularIdeal_eq : singularIdeal R_152 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_152_isLeftNonsingular
-
-/-- **DART's `SUBSET_000005` for `RING_000152`**: the right singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_152_singularIdeal_op_eq : singularIdeal R_152ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_152_isLeftNonsingular_mop
-
 /-- `R_152` is left Artinian, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_152_zeroDivisors_eq : zeroDivisors R_152 = (units R_152)ᶜ := by

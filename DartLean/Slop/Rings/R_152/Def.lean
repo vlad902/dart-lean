@@ -33,9 +33,8 @@ splitting `Cℓ_{2,1} ≅ M_2(ℝ) ⊕ M_2(ℝ)`, a case of the general `p - q �
 DART records `is_commutative = false` (`R_152_not_forall_mul_comm`), Krull dimension `0` (not
 statable: `ringKrullDim` needs a `CommSemiring`), composition length `4`, global and weak global
 dimension `0`, uniform dimension `4` (no Mathlib API for any of these), and five subsets — the
-Jacobson radical `{0}` (`R_152_jacobson_eq`), both singular ideals `{0}`
-(`R_152_singularIdeal_eq`, `R_152_singularIdeal_op_eq`) and both socles `R`
-(`R_152_socle_eq`, `R_152_socle_op_eq`).
+Jacobson radical `{0}`, both singular ideals `{0}` and both socles `R` (all derived by the closure;
+the right socle from `P_5_R_152`).
 -/
 
 /-- The quadratic form `x₀² + x₁² - x₂²` of signature `(+1, +1, -1)` on `ℝ³`. -/

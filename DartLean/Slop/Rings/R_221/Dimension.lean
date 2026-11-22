@@ -33,11 +33,6 @@ instance : FaithfulSMul ℤ R_221 :=
 
 end R_221
 
-/-- **`#R_221 = ℵ₀`** (DART `DIM_000003`; not recorded in DaRT): countable and infinite. -/
-@[dart_ring_fact]
-theorem R_221_card_eq : Cardinal.mk R_221 = Cardinal.aleph0 :=
-  Cardinal.mk_eq_aleph0 R_221
-
 /-- **`dim R_221 = 1`** (DART `DIM_000001`, recorded unknown in DaRT): `R_221` is an integral
 extension of `ℤ`. -/
 @[dart_ring_fact]

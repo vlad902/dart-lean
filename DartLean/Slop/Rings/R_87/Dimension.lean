@@ -32,21 +32,6 @@ theorem R_87_not_countable : ¬ Countable R_87 := fun h => by
   rw [R_87_card_eq] at hle
   exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000087 = [[ℂ, ℍ], [0, ℍ]]`:
-**`0`** on both sides, deduced by *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring
-is Artinian on the left or right"* — `T_544` fed by `P_63_left_R_87`.
-
-Mathlib's `ringKrullDim` is commutative-only and `R_87` is not commutative, so this uses
-`ringClassicalKrullDim`, the `Order.krullDim` of the poset of prime *two-sided* ideals. -/
-@[dart_ring_fact]
-theorem R_87_krullDim_eq : ringClassicalKrullDim R_87 = 0 :=
-  T_544 (Or.inl P_63_left_R_87)
-
-/-- The same on the right (`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_87_krullDim_op_eq : ringClassicalKrullDim R_87ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_87_krullDim_eq
-
 /-! # `DIM_000002` (composition length) for `RING_000087`: `4` on the left, **`3` on the right**
 
 Berberian's incompressible Baer ring is the triangular ring `R_87 = [[ℂ, ℍ], [0, ℍ]]`, and this

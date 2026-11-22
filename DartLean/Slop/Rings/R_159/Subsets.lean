@@ -10,9 +10,6 @@ public import DartLean.Slop.Radicals.JacobsonKerNil
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_159_idempotents_eq : idempotents R_159 = {0, 1} := exteriorAlgebra_idempotents_eq
-
 /-- **Nilpotents** of the Grassmann algebra `⋀(V)`, `dim V = ℵ₀`: the augmentation ideal, i.e. the
 elements with zero constant term. -/
 @[dart_ring_fact]

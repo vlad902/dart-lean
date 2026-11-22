@@ -5,6 +5,7 @@ public import DartLean.Slop.Rings.R_59.Def
 public import DartLean.Slop.MonoidAlgebra.MonoidAlgebraDegreeIdeal
 public import DartLean.RingProperties.P_69.Def
 public import DartLean.Slop.Rings.R_59.Letters
+public import DartLean.RingProperties.P_10.Def
 
 @[expose] public section
 
@@ -112,5 +113,10 @@ theorem not_P_178_R_59 : ¬ P_178 R_59 :=
       simp [nf59_mk, R_59.nf, R_59.length_mulN]⟩)
 
 end
+
+/-- **`PROP_000010` (reduced) for `RING_000059`**. -/
+@[dart_ring_property]
+theorem P_10_R_59 : P_10 R_59 :=
+  (inferInstance : IsReduced R_59)
 
 end DartLean

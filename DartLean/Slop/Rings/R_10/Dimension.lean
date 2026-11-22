@@ -30,19 +30,6 @@ theorem R_10_length_op_eq (prm : R_10.Param) :
     Module.length (R_10 prm)ᵐᵒᵖ (R_10 prm)ᵐᵒᵖ = prm.k := by
   rw [length_op_eq_length, R_10_length_eq]
 
-/-- DART's `DIM_000001` (Krull dimension) for `RING_000010`: `0`. `R_10` is finite, hence
-Artinian, and an Artinian commutative ring has every prime ideal maximal
-(`IsArtinianRing.isMaximal_of_isPrime`). -/
-@[dart_ring_fact]
-theorem R_10_krullDim_eq (prm : R_10.Param) : ringClassicalKrullDim (R_10 prm) = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  have : NeZero (prm.p ^ prm.k) := ⟨pow_ne_zero prm.k prm.prime.pos.ne'⟩
-  have hfin : Finite (R_10 prm) := inferInstanceAs (Finite (ZMod (prm.p ^ prm.k)))
-  have hart : IsArtinianRing (R_10 prm) := isArtinian_of_finite
-  have hdim : Ring.KrullDimLE 0 (R_10 prm) :=
-    Ring.krullDimLE_zero_iff.mpr fun I _ => IsArtinianRing.isMaximal_of_isPrime I
-  exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp hdim
-
 /-- **DART's `DIM_000007` for `RING_000010`**: Loewy length `k`. `R_10` is finite with
 `J = (p)`, so `J ^ j = (p ^ j)`, which vanishes exactly when `k ≤ j`. -/
 @[dart_ring_fact]

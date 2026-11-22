@@ -57,8 +57,7 @@ Hopkins–Levitzki (`IsNoetherianRing.isArtinianRing_of_krullDimLE_zero`) reduce
   is the step that was blocked while the ring was (wrongly) formalized over the imperfect field
   `F₂((t))`, where the maximal ideal is genuinely non-finitely-generated as stated — it would have
   required `[F₂((t)) : F₂((t))²] < ∞`.
-* Krull dimension `0`: `𝔪 ² = 0` and `R_178` is local, proved in `Def.lean` as
-  `R_178_krullDim_eq`; this half never used perfectness.
+* Krull dimension `0`: `𝔪 ² = 0` and `R_178` is local; this half never used perfectness.
 
 DART records both `has_on_left`/`has_on_right = true`; `R_178` is commutative, so the right side
 follows from the left via `P_63.well_defined (RingEquiv.toOpposite R_178)`. -/

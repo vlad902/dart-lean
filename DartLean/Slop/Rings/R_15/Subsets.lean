@@ -11,9 +11,6 @@ open Cardinal
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_15_jacobson_eq : Ring.jacobson R_15 = ⊥ := End_jacobson_eq
-
-@[dart_ring_fact]
 theorem R_15_units_eq : units R_15 = {f | Function.Bijective (show Module.End ℚ (ℕ →₀ ℚ) from f)} := by
   ext f
   exact Module.End.isUnit_iff (show Module.End ℚ (ℕ →₀ ℚ) from f)

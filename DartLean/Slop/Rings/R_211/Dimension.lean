@@ -37,17 +37,4 @@ theorem R_211_weakGlobalDim_eq (prm : R_211.Param.{u}) : weakGlobalDim (R_211 pr
   Roitman.weakGlobalDim_polynomial_atomicClosure_eq_top (R_210.T prm) (R_210.Zelt_ne_zero prm)
     (R_210.Zelt_not_isUnit prm)
 
-/-- **`DIM_000004` (left) for `RING_000211`: global dimension `∞`** (`wgd ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_211_globalDimension_eq (prm : R_211.Param.{u}) :
-    globalDimension.{u} (R_211 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_211_weakGlobalDim_eq prm)
-
-/-- **`DIM_000004` (right) for `RING_000211`**: `R_211` is commutative. -/
-@[dart_ring_fact]
-theorem R_211_globalDimension_op_eq (prm : R_211.Param.{u}) :
-    globalDimension.{u} (R_211 prm)ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite (R_211 prm))]
-  exact R_211_globalDimension_eq prm
-
 end DartLean

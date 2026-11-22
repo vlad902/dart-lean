@@ -9,15 +9,6 @@ public import DartLean.Slop.Triangular.UpperTriUniform
 
 namespace DartLean
 
-/-- **`RING_000013` has classical Krull dimension `0`** (`DIM_000001`).  `T_n(F)` is Artinian
-(`UpperTri.isArtinianRing_UT`, from the finite-dimensionality `UpperTri.entryEquiv` supplies), and
-every nontrivial Artinian ring has classical Krull dimension `0`. -/
-@[dart_ring_fact]
-theorem R_13_krullDim_eq (prm : R_13.Param.{u}) :
-    ringClassicalKrullDim (R_13 prm) = 0 := by
-  have h : IsArtinianRing (R_13 prm) := UpperTri.isArtinianRing_UT prm.n prm.F
-  exact @ringClassicalKrullDim_eq_zero_of_isArtinianRing (R_13 prm) _ _ h
-
 /-- **DART's recorded cardinality `q^{n(n+1)/2}` for `RING_000013`** (`DIM_000003`), where
 `q = #F`. -/
 @[dart_ring_fact]

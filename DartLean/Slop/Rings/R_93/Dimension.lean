@@ -16,17 +16,6 @@ section
 
 open MatrixUnits
 
-/-- DART's `DIM_000002` (composition length) for `RING_000093`, **left** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_93_length_eq : Module.length R_93 R_93 = ⊤ :=
-  length_self_eq_top_of_not_P_39 not_P_39_R_93
-
-/-- DART's `DIM_000002` (composition length) for `RING_000093`, **right** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_93_length_op_eq : Module.length R_93ᵐᵒᵖ R_93ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top_of_not_P_39 (R := R_93ᵐᵒᵖ) fun h =>
-    not_P_39_R_93 ((SymmetricRingProperty.symmetric_iff R_93 P_39).mpr h)
-
 /-- **`#R_93 = 𝔠`** (DART `DIM_000003`): `R_93 ⊆ End_ℚ(ℕ →₀ ℚ)` (of cardinality `𝔠`) contains
 the rank-one maps `v ↦ (∑ vⱼ gⱼ) e₀` for every `g : ℕ → ℚ`. -/
 @[dart_ring_fact]

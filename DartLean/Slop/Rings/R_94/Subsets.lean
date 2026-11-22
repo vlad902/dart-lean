@@ -44,16 +44,6 @@ theorem R_94_maximalIdeal_eq : IsLocalRing.maximalIdeal R_94 = Ideal.map π_94 (
       simp at this
     exact (isNilpotent_of_φ_94_eq_zero (by simpa using hc)).not_isUnit
 
-/-- DART's recorded idempotents `{0, 1}` — `R_94` is local. -/
-@[dart_ring_fact]
-theorem R_94_idempotents_eq : idempotents R_94 = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  refine ⟨fun h => IsIdempotentElem.eq_zero_or_one_of_isLocalRing h, ?_⟩
-  rintro (rfl | rfl)
-  · exact IsIdempotentElem.zero
-  · exact IsIdempotentElem.one
-
 /-- `J(R_94)` is the kernel of the augmentation `φ_94 : R_94 → ℚ` (the maximal ideal of the local
 ring `R_94`, which is nil). -/
 @[dart_ring_fact]

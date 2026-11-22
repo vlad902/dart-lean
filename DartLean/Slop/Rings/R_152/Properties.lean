@@ -6,6 +6,7 @@ public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.PI.PIModuleFinite
 public import DartLean.RingProperties.P_63.Def
+public import DartLean.RingProperties.P_5.Def
 
 @[expose] public section
 
@@ -90,5 +91,10 @@ theorem not_P_149_R_152 : ¬ P_149 R_152 := by
   exact not_countable
 
 end
+
+/-- **`PROP_000005` (semisimple) for `RING_000152`**. -/
+@[dart_ring_property]
+theorem P_5_R_152 : P_5 R_152 :=
+  (inferInstance : IsSemisimpleRing R_152)
 
 end DartLean

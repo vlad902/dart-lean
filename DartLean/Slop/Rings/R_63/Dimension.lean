@@ -15,28 +15,6 @@ namespace DartLean
 
 universe u
 
-/-- DART's `DIM_000003` (cardinality) for `RING_000063`: **`ℵ₀`**.  `R_63 = ℤ ⋉ Pru₂` is
-countable (`P_149_R_63`) and contains a copy of `ℤ` via `TrivSqZeroExt.inl`. -/
-@[dart_ring_fact]
-theorem R_63_card_eq : Cardinal.mk R_63.{u} = Cardinal.aleph0 := by
-  have hc : Countable R_63.{u} := P_149_R_63
-  have hi : Infinite R_63.{u} :=
-    Infinite.of_injective (TrivSqZeroExt.inl (R := ℤ) (M := Pru2.PruferTwo.{u}))
-      (fun a b h => by simpa using congrArg TrivSqZeroExt.fst h)
-  exact Cardinal.mk_eq_aleph0 R_63.{u}
-
-/-- DART's `DIM_000002` (composition length) for `RING_000063`: `∞`.  `R_63` is not semilocal
-(`not_P_24_R_63`), and an Artinian ring is semilocal. -/
-@[dart_ring_fact]
-theorem R_63_length_eq : Module.length R_63.{u} R_63.{u} = ⊤ :=
-  length_self_eq_top_of_not_P_24 not_P_24_R_63.{u}
-
-/-- DART's `DIM_000002` (composition length) for `RING_000063`, **right** value: `∞`.
-`R_63` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_63_length_op_eq : Module.length R_63.{u}ᵐᵒᵖ R_63.{u}ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_63.{u}]; exact R_63_length_eq.{u}
-
 /-- The square-zero ideal `0 ⋉ ℤ(2^∞)` of `R_63` consists of nilpotents. -/
 theorem R_63_kerIdeal_le_nilradical :
     (TrivSqZeroExt.kerIdeal ℤ Pru2.PruferTwo.{u} : Ideal (TrivSqZeroExt ℤ Pru2.PruferTwo.{u})) ≤
@@ -152,21 +130,5 @@ theorem span_sup_ne_top :
   exact one_ne_zero this
 
 end R_63
-
-open R_63 in
-/-- **`DIM_000005` for `RING_000063`: weak global dimension `∞`.**  `a = (2, 0)` and `b = (0, ½)`
-annihilate each other exactly: `ann a = b R`, `ann b = a R` (`ℤ(2^∞)` is divisible with `2`-torsion
-`{0, ½}`), and `aR + bR ⊆ ker (R_63 ↠ 𝔽₂)`; so `R ⧸ aR` and `R ⧸ bR` are each other's syzygies and
-neither is flat (Osofsky's "Case A", `GlobalDimNonReduced.weakGlobalDim_eq_top_of_ann_pair`). -/
-@[dart_ring_fact]
-theorem R_63_weakGlobalDim_eq : weakGlobalDim R_63.{u} = ⊤ :=
-  GlobalDimNonReduced.weakGlobalDim_eq_top_of_ann_pair (R := T.{u}) ann_inl_two ann_inr_half
-    span_sup_ne_top
-
-/-- **`DIM_000004` for `RING_000063`: global dimension `∞`** (both sides, `R_63` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_63_globalDimension_eq : globalDimension.{u} R_63.{u} = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_63_weakGlobalDim_eq
 
 end DartLean

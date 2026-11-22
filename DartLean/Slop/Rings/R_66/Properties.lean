@@ -10,6 +10,8 @@ public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.Rings.R_66.MatrixPrincipal
 public import DartLean.RingProperties.P_67.Def
+public import DartLean.RingProperties.P_37.Def
+public import Mathlib.Algebra.GroupWithZero.Idempotent
 
 @[expose] public section
 
@@ -133,5 +135,11 @@ theorem P_163_R_66 : P_163 R_66 := ⟨{
     rfl }⟩
 
 end
+
+/-- **`PROP_000037` (strongly connected) for `RING_000066`**. -/
+@[dart_ring_property]
+theorem P_37_R_66 : P_37 R_66 := by
+  have := R_66_isDomain
+  exact fun _ he => IsIdempotentElem.iff_eq_zero_or_one.mp he
 
 end DartLean

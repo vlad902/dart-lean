@@ -38,7 +38,6 @@ to `R_145 prm.symm`.
 
 * `Mod145_nontrivial` — `Q/S_ℳ ≠ 0`, because `ℳ ≠ 0` (`x ∈ ℳ`): `x⁻¹ ∈ Q` is not of the form
   `a/s` with `s ∉ ℳ`.
-* `R_145_idempotents_eq` — DART's recorded subset `Idempotents = {0,1}`.
 * `R_145_not_isReduced` — `R_145` has a nonzero square-zero element.
 
 `R_145` is a torch ring (`PROP_000167`), Bézout, with all localizations maximal valuation rings

@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Idealization.NilKernelTransfer
 public import DartLean.Slop.Rings.R_145.Def
+public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.Rings.R_144.Properties
 public import DartLean.Slop.RingTheorems.T_294
 public import DartLean.Slop.RingTheorems.T_100336
@@ -18,6 +19,15 @@ namespace DartLean
 section
 
 variable {prm : R_145.Param}
+
+/-- **`RING_000145` is strongly connected** (`PROP_000037`): the idempotents of the trivial
+extension `R_144 ⋉ Q/S_ℳ` are exactly `0` and `1`. -/
+@[dart_ring_property]
+theorem P_37_R_145 (prm : R_145.Param) : P_37 (R_145 prm) := by
+  intro e he
+  have h : e ∈ idempotents (TrivSqZeroExt (R_144 prm) (Mod145 prm)) := he
+  rw [idempotents_trivSqZeroExt (R := R_144 prm) (M := Mod145 prm)] at h
+  simpa using h
 
 /-- **`RING_000145` is universally Japanese** (`PROP_000139`).  "UJmin": a finite-type
 `R_145`-domain kills the nil ideal `0 ⋉ Q/S_ℳ`, so it is a finite-type `R_144`-domain

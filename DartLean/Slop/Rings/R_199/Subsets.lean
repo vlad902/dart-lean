@@ -11,14 +11,6 @@ namespace DartLean
 
 open Polynomial
 
--- DART lists the Jacobson radical of `M_2(ℍ[X])` as `{0}`. This follows from `R_198_jacobson_eq`
--- (`J(ℍ[X]) = ⊥`, proved by a degree argument, no Amitsur needed) transported across the
--- matrix-ring functor by `jacobson_matrix_eq_bot`, which repackages Mathlib's
--- `TwoSidedIdeal.matrix_jacobson_bot` (`J(Mₙ(R)) = Mₙ(J(R))`, valid for any `[Ring R]`).
-@[dart_ring_fact]
-theorem R_199_jacobson_eq : Ring.jacobson R_199 = ⊥ :=
-  jacobson_matrix_eq_bot R_198_jacobson_eq
-
 open QuatMatSub in
 /-- **Nilpotents** of `M₂(ℍ[X])`: the matrices of square zero (a nilpotent `2 × 2` matrix over the
 Ore domain `ℍ[X]` squares to zero over its division ring of fractions). -/

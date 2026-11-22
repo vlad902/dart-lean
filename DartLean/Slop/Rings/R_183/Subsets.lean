@@ -13,35 +13,6 @@ namespace DartLean
 
 open BlockDoubling
 
-/-- DART's `SUBSET_000001` for `RING_000183`: the Jacobson radical is `{0}`.
-
-Von Neumann regular rings are semiprimitive: `x = x * y * x` gives `x * (1 - y * x) = 0`, and
-`1 - y * x` is a unit when `x ∈ J`. -/
-@[dart_ring_fact]
-theorem R_183_jacobson_eq : Ring.jacobson R_183 = ⊥ := by
-  refine le_antisymm (fun x hx ↦ ?_) bot_le
-  rw [Submodule.mem_bot]
-  obtain ⟨y, hy⟩ := R_183_isVonNeumannRegular x
-  have hu : IsUnit (1 + (-y) * x) :=
-    (TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hx) (-y)
-  rw [neg_mul, ← sub_eq_add_neg] at hu
-  have hz : x * (1 - y * x) = 0 := by
-    rw [mul_sub, mul_one, ← mul_assoc, ← hy, sub_self]
-  exact (hu.mul_left_eq_zero).mp hz
-
-/-- DART's `SUBSET_000005`/`SUBSET_000006` for `RING_000183`: both singular ideals are `{0}`.
-Von Neumann regular rings are (left and right) nonsingular. -/
-@[dart_ring_fact]
-theorem R_183_singularIdeal_eq : singularIdeal R_183 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular R_183_isVonNeumannRegular)
-
-@[dart_ring_fact]
-theorem R_183_singularIdeal_op_eq : singularIdeal R_183ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular
-      (P_14.symmetric R_183_isVonNeumannRegular))
-
 open Matrix in
 /-- **No nonzero idempotent of `R_183` is primitive.**
 
@@ -94,14 +65,6 @@ theorem R_183_idempotent_splits (e : R_183) (he : e * e = e) (he0 : e ≠ 0) :
     have hFD' : bd F = bd D := R_183.ι_injective (n + 1) hc
     have := congrFun (congrFun hFD' ((i, 1) : I n × Fin 2)) ((j, 1) : I n × Fin 2)
     simpa [hbd, hF, hD] using this.symm
-
-/-- DART's `SUBSET_000007`/`SUBSET_000008` for `RING_000183`: both socles are `{0}`.
-
-`R_183` is von Neumann regular, so a minimal left ideal would be `R ∙ e` for a *primitive*
-idempotent `e`; `R_183_idempotent_splits` says there are none. -/
-@[dart_ring_fact]
-theorem R_183_socle_eq : Ring.socle R_183 = ⊥ :=
-  socle_eq_bot_of_isVonNeumannRegular_of_splits R_183_isVonNeumannRegular R_183_idempotent_splits
 
 @[dart_ring_fact]
 theorem R_183_socle_op_eq : Ring.socle R_183ᵐᵒᵖ = ⊥ :=

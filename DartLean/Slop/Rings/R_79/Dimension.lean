@@ -11,23 +11,6 @@ namespace DartLean
 
 open R_15.Split
 
-@[dart_ring_fact]
-theorem R_79_card_eq : Cardinal.mk R_79 = Cardinal.aleph0 :=
-  Cardinal.mk_eq_aleph0 R_79
-
-/-- DART's `DIM_000002` (composition length) for `RING_000079` (Cohn's non-IBN domain): `∞`.
-`R_79` fails invariant basis number (`not_P_44_R_79`), whereas an Artinian ring is semilocal, hence
-of stable range 1, hence stably finite, hence has IBN. -/
-@[dart_ring_fact]
-theorem R_79_length_eq : Module.length R_79 R_79 = ⊤ :=
-  length_self_eq_top_of_not_P_44 not_P_44_R_79
-
-/-- DART's `DIM_000002` (composition length) for `RING_000079`, **right** value: `∞`.
-`P_44` (invariant basis number) is symmetric, so the same refutation covers `R_79ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_79_length_op_eq : Module.length R_79ᵐᵒᵖ R_79ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_not_P_44 not_P_44_R_79
-
 /-- **DART's `DIM_000004` (left) for `RING_000079`: `2`.**  Upper bound: the Bergman–Dicks
 sequence `0 → R ⊗_ℤ M⁶ → R ⊗_ℤ M → M → 0` (`R_79.GlDim.globalDimension_le_two`); lower bound:
 `R_79` is left coherent but not left semihereditary, so already `w.gl.dim ≥ 2`. -/

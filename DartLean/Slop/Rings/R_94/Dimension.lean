@@ -18,24 +18,6 @@ namespace DartLean
 @[dart_ring_fact]
 theorem R_94_card_eq : Cardinal.mk R_94 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 R_94
 
-/-- DART's recorded classical Krull dimension `0`. -/
-@[dart_ring_fact]
-theorem R_94_krullDim_eq : ringClassicalKrullDim R_94 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  have : Ring.KrullDimLE 0 R_94 := Ring.KrullDimLE.mk₀ R_94_isMaximal_of_isPrime
-  exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
-
-/-- DART's `DIM_000002` (composition length) for `RING_000094`: `∞`.  The Jacobson radical of `R_94` is not nilpotent (`not_P_21_R_94`), while an Artinian ring is semiprimary (`T_8`) and so has nilpotent radical. -/
-@[dart_ring_fact]
-theorem R_94_length_eq : Module.length R_94 R_94 = ⊤ :=
-  length_self_eq_top_of_not_P_21 not_P_21_R_94
-
-/-- DART's `DIM_000002` (composition length) for `RING_000094`, **right** value: `∞`.
-`R_94` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_94_length_op_eq : Module.length R_94ᵐᵒᵖ R_94ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_94]; exact R_94_length_eq
-
 /-- No element of `I_94` has an `x₁`-term: every generator has degree `2`. -/
 theorem I_94_coeff_X_zero {f : S_94} (hf : f ∈ I_94) : f.coeff (Finsupp.single 0 1) = 0 := by
   by_contra h
@@ -59,12 +41,6 @@ theorem R_94_weakGlobalDim_eq : weakGlobalDim R_94 = ⊤ := by
   rcases Nat.eq_zero_or_pos j with rfl | hj
   · rw [← pow_two]; exact X_sq_mem_I_94 0
   · exact X_mul_X_mem_I_94 (by omega)
-
-/-- **`DIM_000004` for `RING_000094`: global dimension `∞`** (both sides, `R_94` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_94_globalDimension_eq : globalDimension.{0} R_94 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_94_weakGlobalDim_eq
 
 namespace R_94
 

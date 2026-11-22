@@ -11,19 +11,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
-/-- **`#R_159 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_159`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_159_card_eq : Cardinal.mk R_159 = Cardinal.aleph0 := by
-  have : Countable R_159 := P_149_R_159
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ (ExteriorAlgebra ℚ V_159))
-
-/-- **DART's `DIM_000001` for `RING_000159`: `0`.**  The Grassmann algebra is 2-primal
-(`P_34_R_159`) and strongly π-regular (local with nil Jacobson radical, `T_567`), so every prime
-is minimal (`ringClassicalKrullDim_eq_zero_of_P_34_of_P_45`). -/
-@[dart_ring_fact]
-theorem R_159_krullDim_eq : ringClassicalKrullDim R_159 = 0 :=
-  ringClassicalKrullDim_eq_zero_of_P_34_of_P_45 P_34_R_159 (T_567 ⟨P_23_R_159, P_22_R_159⟩)
-
 /-- **`l.ann(e₀) = ⋀(V)·e₀`**: if `x e₀ = 0` then every monomial of `x` contains `e₀`. -/
 theorem R_159_eq_mul_g0_of_mul_g0_eq_zero {x : R_159} (h : x * g159 0 = 0) :
     ∃ u, x = u * g159 0 := by
@@ -90,17 +77,5 @@ theorem R_159_weakGlobalDim_eq : weakGlobalDim R_159 = ⊤ :=
   GlobalDimNonReduced.weakGlobalDim_eq_top_of_mul_self_eq_zero
     (by rw [g159]; exact ExteriorAlgebra.ι_sq_zero _)
     (fun _ hz => R_159_eq_mul_g0_of_mul_g0_eq_zero hz) R_159_g0_mul_mul_g0_ne
-
-/-- **`DIM_000004` (left) for `RING_000159`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_159_globalDimension_eq : globalDimension.{0} R_159 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_159_weakGlobalDim_eq
-
-/-- **`DIM_000004` (right) for `RING_000159`: global dimension `∞`**, by the reversal
-anti-automorphism (`R_159_antiAutomorphic`). -/
-@[dart_ring_fact]
-theorem R_159_globalDimension_op_eq : globalDimension.{0} R_159ᵐᵒᵖ = ⊤ := by
-  obtain ⟨e⟩ := R_159_antiAutomorphic
-  rw [← globalDimension_eq_of_ringEquiv e, R_159_globalDimension_eq]
 
 end DartLean

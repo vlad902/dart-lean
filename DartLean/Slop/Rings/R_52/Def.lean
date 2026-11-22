@@ -24,14 +24,14 @@ identity — so this is literally DART's first description too.
 ### DART's recorded data
 
 * `is_commutative` — `R_52_isCommutative`.
-* Krull dimension `0` (`DIM_000001`) — `R_52_krullDim_eq`.
+* Krull dimension `0` (`DIM_000001`) — derived by the closure.
 * Cardinality `ℵ₀` (`DIM_000003`) — `R_52_card_eq`.
 * Weak global dimension `0` (`DIM_000005`, derived from von Neumann regularity) —
   `R_52_isVonNeumannRegular`.
-* Jacobson radical `{0}` (`SUBSET_000001`) — `R_52_jacobson_eq`.
-* Nilpotents `{0}` (`SUBSET_000003`) — `R_52_nilpotents_eq`.
+* Jacobson radical `{0}` (`SUBSET_000001`) — derived by the closure.
+* Nilpotents `{0}` (`SUBSET_000003`) — derived by the closure.
 * Left/right singular ideal `{0}` (`SUBSET_000006` / `SUBSET_000005`) —
-  `R_52_singularIdeal_eq` / `R_52_singularIdeal_op_eq`.
+  derived by the closure.
 -/
 
 /-- A sequence `ℕ → 𝔽₂` is *eventually constant* when it agrees with a single value `c` from some

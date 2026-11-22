@@ -31,8 +31,8 @@ and is what gives nontriviality (`1 ∉ I`) and the zero-divisor witness
 `x₀ · (x₁x₂) = 0` with both factors nonzero.
 
 DART records no `krull_dim`.  Of DART's five recorded subsets, three are proved below —
-`Jacobson radical = {0}` (`R_158_jacobson_eq`), `Nilpotents = {0}` (`R_158_nilpotents_eq`, i.e.
-reducedness) and `Idempotents = {0,1}` (`R_158_idempotents_eq`).  The remaining two, the left and
+`Jacobson radical = {0}` (`R_158_jacobson_eq`), `Nilpotents = {0}` (derived by the closure from
+reducedness) and `Idempotents = {0,1}` (`P_37_R_158`).  The remaining two, the left and
 right singular ideals `= {0}`, are not stated: `DartLean/Slop/Annihilators/Singular.lean`'s `singularIdeal` is
 available, but no other ring's `Def.lean` records singular-ideal subsets and nonsingularity of
 `R_158` needs an essential-ideal analysis that is out of scope here. -/

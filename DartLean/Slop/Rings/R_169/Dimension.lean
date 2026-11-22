@@ -125,13 +125,6 @@ theorem R_169_exists_isUniformSum :
 
 end
 
-/-- **`#R_169 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since it is not Noetherian. -/
-@[dart_ring_fact]
-theorem R_169_card_eq : Cardinal.mk R_169 = Cardinal.aleph0 := by
-  have : Countable R_169 := P_149_R_169
-  have : Infinite R_169 := infinite_of_not_isNoetherianRing not_P_64_left_R_169
-  exact Cardinal.mk_eq_aleph0 R_169
-
 /-- `ρ : D → ℚ[x₀, x₁, …]`, `xᵢ ↦ xᵢ`, `yᵢ ↦ 0`, `u ↦ 1`. -/
 noncomputable def rho169 : D_169 →ₐ[ℚ] MvPolynomial ℕ ℚ :=
   MvPolynomial.aeval fun v => match v with
@@ -176,16 +169,6 @@ theorem R_169_weakGlobalDim_eq : weakGlobalDim R_169 = ⊤ :=
       rw [F_b0]
       exact R_169.exists_localization_mvPolynomial_fin ℚ n (splitY n) (.x 0) (.x 0)
         rfl
-
-/-- **DART's `DIM_000004` for `RING_000169`: `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_169_globalDimension_eq : globalDimension.{0} R_169 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_169_weakGlobalDim_eq
-
-/-- **DART's `DIM_000004` (right) for `RING_000169`: `∞`** (`R_169` is commutative). -/
-@[dart_ring_fact]
-theorem R_169_globalDimension_op_eq : globalDimension.{0} R_169ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite R_169), R_169_globalDimension_eq]
 
 section
 open MvPolynomial

@@ -9,18 +9,6 @@ open MvPolynomial Matrix
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_86_nilpotents_eq : nilpotents R_86 = {0} := by
-  have := R_86_isDomain; ext x; simp [nilpotents]
-
-@[dart_ring_fact]
-theorem R_86_idempotents_eq : idempotents R_86 = {0, 1} := by
-  have := R_86_isDomain; ext x; simp [idempotents]
-
-@[dart_ring_fact]
-theorem R_86_zeroDivisors_eq : zeroDivisors R_86 = {0} := by
-  have := R_86_isDomain; ext x; simp [zeroDivisors]
-
 /-- **`SUB_2` for `RING_000086`**: the units are the nonzero rationals (the determinant-degree
 `deg86` is additive on nonzero elements and vanishes only on `ℚ`). -/
 theorem R_86_mem_units_iff (x : R_86) : x ∈ units R_86 ↔ ∃ c : ℚ, c ≠ 0 ∧ x = R_86.ratR c := by

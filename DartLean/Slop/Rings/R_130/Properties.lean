@@ -116,7 +116,7 @@ ideal of functions supported there.  These form an infinite direct sum."*
 The ideal-theoretic half of that is `not_P_85_of_isReduced_of_orthogonal`
 (`DartLean/Slop/Rings/R_130/ReducedIndependence.lean`): in a **reduced** commutative ring an infinite family of
 pairwise orthogonal nonzero elements already forces the principal ideals `(aₙ)` to be independent.
-`C([0,1], ℝ)` is reduced (`R_130_nilpotents_eq`), so all that is left is a family of tent functions
+`C([0,1], ℝ)` is reduced, so all that is left is a family of tent functions
 
   `bumpₙ(x) = max 0 (min (x − 1/(n+2)) (1/(n+1) − x))`,
 

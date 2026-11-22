@@ -8,15 +8,6 @@ public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000001`** (Jacobson radical) for `RING_000082`: `{0}`.
-
-A von Neumann regular ring is semiprimitive (`jacobson_eq_bot_of_isVonNeumannRegular`), and
-`RING_000082` is von Neumann regular (`P_14_R_82`, Goodearl, *Von Neumann Regular Rings*,
-Example 5.12) — which is exactly how DaRT's own rule base derives this cell. -/
-@[dart_ring_fact]
-theorem R_82_jacobson_eq (prm : R_82.Param.{u}) : Ring.jacobson (R_82 prm) = ⊥ :=
-  jacobson_eq_bot_of_isVonNeumannRegular (P_14_R_82 prm)
-
 /-- `R_82` is von Neumann regular, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_82_zeroDivisors_eq (prm : R_82.Param) :

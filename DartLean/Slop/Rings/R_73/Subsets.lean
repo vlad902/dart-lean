@@ -21,11 +21,6 @@ either side is semiprimitive: a faithful simple right module is annihilated by `
 `J(Rᵐᵒᵖ) = 0`, and the Jacobson radical is left-right symmetric.  See
 `PrimitiveRing.jacobson_eq_bot_of_right`. -/
 
-/-- **DART's `SUBSET_000001` for `RING_000073`**: `J(R_73) = 0`. -/
-@[dart_ring_fact]
-theorem R_73_jacobson_eq (prm : R_73.Param) : Ring.jacobson (R_73 prm) = ⊥ :=
-  PrimitiveRing.jacobson_eq_bot_of_right (R_73.P_74_right_R_73 prm)
-
 /-! # `RING_000073` has finitely generated socle (`PROP_000099`)
 
 DART records `PROP_000099` as `has_on_left = has_on_right = true` for Bergman's ring `B`, with
@@ -98,21 +93,9 @@ theorem R_73_not_isDivisionRing : ¬ IsDivisionRing (R_73 prm) := by
   rw [hveq, SkewPolynomial.coeff_C_zero] at h0
   exact inv_cyclotomic_notMem_bergmanO prm.n₀_mem h0
 
-/-- **`B` has zero left socle**: a domain with nonzero socle would be a division ring. -/
-@[dart_ring_fact]
-theorem R_73_socle_eq : Ring.socle (R_73 prm) = ⊥ := by
-  by_contra h
-  exact R_73_not_isDivisionRing prm (T_279_isDivisionRing_of_socle (R := R_73 prm) h)
-
 /-- `Bᵐᵒᵖ` is not a division ring either: `P_2` is a `SymmetricRingProperty`. -/
 theorem R_73_op_not_isDivisionRing : ¬ IsDivisionRing (R_73 prm)ᵐᵒᵖ := fun h =>
   R_73_not_isDivisionRing prm ((P_2.symmetric_iff (R_73 prm)).mpr h)
-
-/-- **`B` has zero right socle**, by the same argument applied to `Bᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_73_socle_op_eq : Ring.socle (R_73 prm)ᵐᵒᵖ = ⊥ := by
-  by_contra h
-  exact R_73_op_not_isDivisionRing prm (T_279_isDivisionRing_of_socle (R := (R_73 prm)ᵐᵒᵖ) h)
 
 omit prm in
 /-- A unit of a subring `S` of `A = ℚ(X)[Y; α]` is a constant `C r` with `C r⁻¹ ∈ S`. -/

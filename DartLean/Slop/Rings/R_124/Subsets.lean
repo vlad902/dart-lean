@@ -7,27 +7,6 @@ public import DartLean.Slop.Framework.UnitsConstructions
 
 namespace DartLean
 
-/-- DART's recorded subset `Zero divisors = {0}` — `R_124` is a domain. -/
-@[dart_ring_fact]
-theorem R_124_zeroDivisors_eq : zeroDivisors R_124 = {0} := by
-  dsimp [zeroDivisors]
-  simp
-
-/-- DART's recorded subset `Idempotents = {0,1}` (`PROP_000037`, strongly connected) — `R_124`
-is a domain. -/
-@[dart_ring_fact]
-theorem R_124_idempotents_eq : idempotents R_124 = {0, 1} := by
-  dsimp [idempotents]
-  ext x
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-/-- DART's recorded subset `Nilpotents = {0}` — `R_124` is a domain, hence reduced. -/
-@[dart_ring_fact]
-theorem R_124_nilpotents_eq : nilpotents R_124 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
 instance : TwoUniqueSums CohnMonoid :=
   TwoUniqueSums.of_injective_addHom
     (AddMonoidHom.toAddHom CohnMonoid.subtype) (fun _ _ h => Subtype.ext h) inferInstance

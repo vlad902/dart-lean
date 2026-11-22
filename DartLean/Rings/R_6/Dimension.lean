@@ -13,12 +13,6 @@ open Cardinal Polynomial
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_6_card_eq : Cardinal.mk R_6 = ℵ₀ := by
-  unfold R_6
-  rw [Polynomial.cardinalMk_eq_max]
-  simp
-
-@[dart_ring_fact]
 theorem R_6_krullDim_eq : ringClassicalKrullDim R_6 = 2 := by
   rw [ringClassicalKrullDim_eq_ringKrullDim]
   dsimp [R_6]

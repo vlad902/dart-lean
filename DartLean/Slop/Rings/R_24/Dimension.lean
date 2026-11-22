@@ -24,25 +24,6 @@ theorem R_24_card_eq : Cardinal.mk R_24 = 8192 := by
   rw [← Nat.cast_card, R_24_natCard_eq]
   norm_cast
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000024`, Marks' reversible
-non-symmetric ring: **`0`** on both sides, recorded by DART as raw input.
-
-`R_24` is finite, hence Artinian on both sides (`P_63_left_R_24`, `P_63_right_R_24`), so `T_544` applies directly — much
-cheaper than going through the local structure (`P_23_R_24`) and the nilpotence of the maximal
-ideal.
-
-`R_24` is noncommutative, so the statement uses `ringClassicalKrullDim` (`Order.krullDim` of the
-poset of prime two-sided ideals) rather than Mathlib's commutative-only `ringKrullDim`. -/
-@[dart_ring_fact]
-theorem R_24_krullDim_eq : ringClassicalKrullDim R_24 = 0 :=
-  T_544 (Or.inl P_63_left_R_24)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_24_krullDim_op_eq : ringClassicalKrullDim R_24ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_24_krullDim_eq
-
 theorem R_24_natCard_eq_pow : Nat.card R_24 = 2 ^ 13 := R_24_natCard_eq.trans (by norm_num)
 
 theorem R_24_boolean : ∀ r : R_24, r * r - r ∈ Ring.jacobson R_24 := by
@@ -51,11 +32,6 @@ theorem R_24_boolean : ∀ r : R_24, r * r - r ∈ Ring.jacobson R_24 := by
   refine R_24.mem_W_one_of_aug_eq_zero ?_
   rw [map_sub, map_mul]
   exact (by decide : ∀ t : ZMod 2, t * t - t = 0) _
-
-/-- **DART's `DIM_000002` for `RING_000024`**, left: `13` (`|R| = 2^13`, residue field `𝔽₂`). -/
-@[dart_ring_fact]
-theorem R_24_length_eq : Module.length R_24 R_24 = 13 :=
-  length_self_eq_of_boolean R_24_boolean R_24_natCard_eq_pow
 
 /-- **DART's `DIM_000002` for `RING_000024`**, right: `13`. -/
 @[dart_ring_fact]
@@ -94,13 +70,6 @@ theorem R_24_jacobson_pow_three_ne_bot : Ring.jacobson R_24 ^ 3 ≠ ⊥ := by
   rw [h, Submodule.mem_bot] at hmem
   exact DartLean.R_24.gen_xzy_ne_zero hmem
 
-/-- **DART's `DIM_000007` for `RING_000024`**, left: Loewy length `4`. -/
-@[dart_ring_fact]
-theorem R_24_loewyLength_eq : loewyLengthLeft R_24 = 4 := by
-  have := loewyLengthLeft_eq_succ_of_finite (R := R_24) (n := 3)
-    (by simpa using R_24_jacobson_pow_four) R_24_jacobson_pow_three_ne_bot
-  simpa using this
-
 /-- **DART's `DIM_000007` for `RING_000024`**, right: Loewy length `4`. -/
 @[dart_ring_fact]
 theorem R_24_loewyLength_op_eq : loewyLengthLeft R_24ᵐᵒᵖ = 4 := by
@@ -129,13 +98,6 @@ theorem R_24_globalDimension_eq : globalDimension.{0} R_24 = ⊤ := by
   have : IsArtinianRing R_24 := P_63_left_R_24
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing R_24 R_24_exists_ne_zero_not_isUnit
 
-/-- **`DIM_000004` right for `RING_000024`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_24_globalDimension_op_eq : globalDimension.{0} R_24ᵐᵒᵖ = ⊤ := by
-  have : IsArtinianRing R_24ᵐᵒᵖ := P_63_right_R_24
-  exact globalDimension_op_eq_top_of_isArtinianRing_op_of_isLocalRing R_24
-    R_24_exists_ne_zero_not_isUnit
-
 /-- **`DIM_000005` for `RING_000024`: weak global dimension `∞`** (left Noetherian, so weak and
 left global dimension agree). -/
 @[dart_ring_fact]
@@ -159,13 +121,6 @@ theorem R_24.card_socP : Nat.card {x : R_24 // R_24.SocP x} = 2 ^ 6 := by
         simp only [R_24.SocP, R_24.co_apply, hv]),
     Nat.card_eq_fintype_card]
   decide +kernel
-
-/-- **`DIM_000006` (left) for `RING_000024`: uniform dimension `6`.** -/
-@[dart_ring_fact]
-theorem R_24_udim_eq : udim R_24 R_24 = 6 := by
-  refine udim_self_eq_of_card_socle R_24_boolean ?_
-  rw [← R_24.card_socP]
-  exact Nat.card_congr (Equiv.subtypeEquivRight R_24_mem_socle_iff_co)
 
 /-- **`DIM_000006` (right) for `RING_000024`: uniform dimension `6`.** -/
 @[dart_ring_fact]

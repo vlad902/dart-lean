@@ -194,10 +194,4 @@ is new work (see the module docstring for the argument). -/
 theorem R_186_krullDim_eq : ringClassicalKrullDim R_186 = 3 :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (le_antisymm (R_186.Core.ringKrullDim_base ▸ R_186.Core.ringKrullDim_le_base) R_186.Core.three_le_ringKrullDim)
 
-/-- **`#R_186 = ℵ₀`** (DART `DIM_000003`): countable and of characteristic zero (it contains `ℚ[a, b, c]`). -/
-@[dart_ring_fact]
-theorem R_186_card_eq : Cardinal.mk R_186 = Cardinal.aleph0 := by
-  have : Countable R_186 := P_149_R_186
-  exact mk_eq_aleph0_of_ratHom ((algebraMap R_186.Core.Base R_186).comp (algebraMap ℚ R_186.Core.Base))
-
 end DartLean

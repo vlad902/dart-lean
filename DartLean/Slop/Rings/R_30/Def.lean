@@ -19,7 +19,7 @@ reduction mod `2` and a right `ℤ/(2)`-module by multiplication.  The off-diago
 is wrapped in the type synonym `R_30N` so that those actions are not put on `ZMod 2` itself.
 
 DART records `is_commutative = false` (`R_30_not_forall_mul_comm`), cardinality `ℵ₀`
-(`R_30_card_eq`), no `krull_dim` (and `R_30` is noncommutative, so `ringKrullDim`, which needs a
+(derived by the closure), no `krull_dim` (and `R_30` is noncommutative, so `ringKrullDim`, which needs a
 `CommSemiring`, is not statable anyway), and four subsets.  One of the four — the right singular
 ideal — DART itself records as *derived* ("`Logic (rings) 488: has Right singular ideal {0} <===
 ring is nonsingular on the right`"), so it is not restated here.  The Jacobson radical

@@ -20,7 +20,7 @@ open CategoryTheory
 DART records `DIM_000004 left = 3` for `R_143 = [[A, A/L], [0, ℚ]]` (`A = R_142`, `pd_A L = 1`),
 with citation `CITE_000545` (L. W. Small, *Hereditary rings*, Proc. Nat. Acad. Sci. U.S.A. **55**
 (1966) 25–27, Theorem 1 p. 26), and `DIM_000004 right = 1` by its rule 479
-(`DartLean.R_143_globalDimension_op_eq`).
+(derived by the closure).
 
 * **Left, lower bound** (`three_le_globalDimension_R_143`): Small's own route, *"`N = {(0 b; 0 0)}`
   … has `hd_T N = 2` from Theorem 2.1 of reference 1"*, reference 1 being S. U. Chase, *A
@@ -221,7 +221,6 @@ theorem mul_eq_of_mem_qIdeal (u : R_143 prm) {t : R_143 prm} (ht : t ∈ qIdeal 
         = (toBase prm u, (0 : ℚ)) • t.snd + MulOpposite.op t.fst • (0 : R_143N prm)
     rw [smul_zero, add_zero]
     simp [R_143.smul_def prm, R_143.op_smul_def prm, ht']
-
 
 /-- A `T`-module on which left multiplication factors through `π` is an `A`-module. -/
 @[instance_reducible] noncomputable def baseModule {M : Type} [AddCommGroup M]
@@ -554,18 +553,6 @@ theorem R_143_krullDim_eq : ringClassicalKrullDim (R_143 prm) = 2 := by
 theorem R_143_globalDimension_eq : globalDimension.{0} (R_143 prm) = 3 :=
   le_antisymm (R_143.globalDimension_le_three_of_globalDimension_R_142 prm R_142_globalDimension_eq)
     (three_le_globalDimension_R_143 prm)
-
-/-- `DIM_000004` (global dimension) of `RING_000143` on the right. -/
-@[dart_ring_fact]
-theorem R_143_globalDimension_op_eq : globalDimension.{0} (R_143 prm)ᵐᵒᵖ = 1 := by
-  refine le_antisymm ((globalDimension_le_one_iff (R_143 prm)ᵐᵒᵖ).mpr (P_70_right_R_143 prm)) ?_
-  refine one_le_of_not_le_zero fun hle => ?_
-  have hss : IsSemisimpleRing (R_143 prm) :=
-    isSemisimpleRing_mulOpposite_iff.mp
-      ((globalDimension_eq_zero_iff (R_143 prm)ᵐᵒᵖ).mp
-        (le_antisymm hle (zero_le_globalDimension (R_143 prm)ᵐᵒᵖ)))
-  exact R_143.not_projective_offIdeal prm
-    (Module.projective_of_isSemisimpleRing (R_143 prm) (R_143.offIdeal prm : Type))
 
 section
 open MulOpposite LoewyOps

@@ -15,14 +15,6 @@ DART's `SUBSET_000008`.  DART records the same two-element set for the **right**
 is commutative, so this is the `op`-image of the left socle
 (`socle_op_eq_span_op`, `DartLean/Slop/Socle/SubsetsOpposite.lean`). -/
 
-@[dart_ring_fact]
-theorem R_139_idempotents_eq : idempotents R_139 = {0, 1} := by
-  ext a
-  simp only [idempotents, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
-    IsIdempotentElem]
-  revert a
-  decide
-
 /-- **The socle of `ℤ[X]/(X², 8)` is `(4X) = {0, 4X}`**, matching DART's
 `SUBSET_000007`/`SUBSET_000008` for `RING_000139`. -/
 @[dart_ring_fact]

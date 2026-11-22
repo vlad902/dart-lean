@@ -12,23 +12,6 @@ import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
 
 namespace DartLean
 
-/-- **`#R_73 = ℵ₀`** (DART `DIM_000003`): for every parameter, `R_73 prm` is countable, and infinite (it contains `ℚ[X]`). -/
-@[dart_ring_fact]
-theorem R_73_card_eq (prm : R_73.Param) : Cardinal.mk (R_73 prm) = Cardinal.aleph0 := by
-  have : Countable (R_73 prm) := P_149_R_73 prm
-  have : Infinite (R_73 prm) := by
-    refine Infinite.of_injective (fun p : Polynomial ℚ =>
-      (⟨SkewPolynomial.C (algebraMap (Polynomial ℚ) (RatFunc ℚ) p), ?_⟩ : R_73 prm)) fun p q h => ?_
-    · intro i
-      rw [SkewPolynomial.coeff_C]
-      split_ifs
-      · exact polynomial_mem_bergmanO _
-      · exact (bergmanO prm).zero_mem
-    · have := congrArg (fun x : ↥(R_73Sub prm) => (x : BergmanA)) h
-      simp only at this
-      exact (IsFractionRing.injective (Polynomial ℚ) (RatFunc ℚ)) (SkewPolynomial.C_injective this)
-  exact Cardinal.mk_eq_aleph0 _
-
 /-! ### `DIM_000001`: classical Krull dimension `2`
 
 `R_73 ≅ 𝒪[Y; α]` (`bergIso`), with `𝒪 = ⋂_{n ∈ S} ℚ[X]_{(Φₙ)}` a principal ideal domain (a
@@ -142,11 +125,5 @@ theorem R_73_globalDimension_op_eq (prm : R_73.Param) :
   refine le_antisymm (R_73_globalDimension_op_le_two prm) ?_
   rw [← R_73_globalDimension_eq prm]
   exact globalDimension_le_globalDimension_op _
-
-/-- **DART's `DIM_000005` for `RING_000073`: weak global dimension `2`.** -/
-@[dart_ring_fact]
-theorem R_73_weakGlobalDim_eq (prm : R_73.Param) : weakGlobalDim (R_73 prm) = 2 := by
-  have : IsNoetherianRing (R_73 prm) := P_64_left_R_73 prm
-  rw [← globalDimension_eq_weakGlobalDim, R_73_globalDimension_eq]
 
 end DartLean

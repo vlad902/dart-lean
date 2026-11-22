@@ -47,29 +47,6 @@ theorem R_50_mul_mul_eq_zero {x y z : R_50} (hx : ev_50 x = 0) (hy : ev_50 y = 0
   rw [← map_mul, ← map_mul]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
 
-@[dart_ring_fact]
-theorem R_50_idempotents_eq : idempotents R_50 = {0, 1} := by
-  ext x
-  simp only [idempotents, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro hx'
-    have hx : IsIdempotentElem x := hx'
-    have hev : ev_50 x * ev_50 x = ev_50 x := by rw [← map_mul, hx]
-    rcases IsIdempotentElem.iff_eq_zero_or_one.mp (show IsIdempotentElem (ev_50 x) from hev)
-      with h | h
-    · left
-      obtain ⟨n, hn⟩ := R_50_isNilpotent_of_ev_eq_zero h
-      exact IsIdempotentElem.eq_zero_of_isNilpotent hx ⟨n, hn⟩
-    · right
-      have h1 : ev_50 (1 - x) = 0 := by simp [h]
-      obtain ⟨n, hn⟩ := R_50_isNilpotent_of_ev_eq_zero h1
-      have h1s : IsIdempotentElem (1 - x) := IsIdempotentElem.one_sub hx
-      have h2 := IsIdempotentElem.eq_zero_of_isNilpotent h1s ⟨n, hn⟩
-      exact (sub_eq_zero.mp h2).symm
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- **Nilpotents** of `ℝ[x,y,z]/(x²,y²,xz,yz,z²-xy)`: the kernel of the evaluation at `0`. -/
 @[dart_ring_fact]
 theorem R_50_nilpotents_eq : nilpotents R_50 = (RingHom.ker ev_50 : Set R_50) := by

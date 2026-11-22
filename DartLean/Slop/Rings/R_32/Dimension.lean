@@ -16,35 +16,6 @@ open Cardinal Polynomial
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_32_card_eq : Cardinal.mk R_32 = ℵ₀ := by
-  dsimp [R_32]
-  apply le_antisymm
-  · calc Cardinal.mk (Polynomial ℤ ⧸ R_32_ideal) ≤ Cardinal.mk (Polynomial ℤ) :=
-          Cardinal.mk_le_of_surjective Ideal.Quotient.mk_surjective
-      _ = ℵ₀ := by rw [Polynomial.cardinalMk_eq_max, max_eq_right Cardinal.mk_le_aleph0]
-  · calc ℵ₀ = Cardinal.mk ℤ := Cardinal.mk_int.symm
-      _ ≤ Cardinal.mk R_32 :=
-          Cardinal.mk_le_of_injective (f := fun n : ℤ => Ideal.Quotient.mk R_32_ideal (C n))
-            (fun a b hab => by
-              have := congrArg R_32_toPairQuot hab
-              rw [R_32_toPairQuot_mk, R_32_toPairQuot_mk] at this
-              simpa using congrArg Prod.fst this)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000032` (`ℤ[x]/(x²-1)`): `∞`.
-Evaluation at `x = 1` is a surjection `R_32 ↠ ℤ` (`R_32_evalAt_surjective`), and `ℤ` has infinite
-composition length, so neither ring is Artinian. -/
-@[dart_ring_fact]
-theorem R_32_length_eq : Module.length R_32 R_32 = ⊤ :=
-  length_self_eq_top_of_surjective (R_32_evalAt 1 (by norm_num))
-    (R_32_evalAt_surjective 1 (by norm_num)) length_int_eq_top
-
-/-- DART's `DIM_000002` (composition length) for `RING_000032`, **right** value: `∞`.
-`R_32` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_32_length_op_eq : Module.length R_32ᵐᵒᵖ R_32ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_32]; exact R_32_length_eq
-
 /-- `x ∈ R_32` is integral over `ℤ`: it is a root of the monic `X² - 1`. -/
 theorem R_32_isIntegral_X : IsIntegral ℤ (Ideal.Quotient.mk R_32_ideal (X : Polynomial ℤ)) := by
   refine ⟨X ^ 2 - 1, monic_X_pow_sub_C 1 two_ne_zero, ?_⟩
@@ -104,13 +75,6 @@ theorem R_32_udim_eq : udim R_32 R_32 = 2 := by
 /-- `R_32` is not regular: regular ⟹ normal (`T_100114`), and `R_32` is not normal. -/
 @[dart_ring_property]
 theorem not_P_116_R_32 : ¬ P_116 R_32 := fun h => not_P_118_R_32 (T_100114 h)
-
-/-- DART `DIM_000004` (left) for `RING_000032`: **`∞`**.  A commutative Noetherian ring that is
-not regular has infinite global dimension (Serre). -/
-@[dart_ring_fact]
-theorem R_32_globalDimension_eq : globalDimension.{0} R_32 = ⊤ := by
-  have : IsNoetherianRing R_32 := P_64_left_R_32
-  exact globalDimension_eq_top_of_not_P_116 not_P_116_R_32
 
 /-- DART `DIM_000005` for `RING_000032`: **`∞`** (Noetherian, so `w.gl.dim = gl.dim`). -/
 @[dart_ring_fact]

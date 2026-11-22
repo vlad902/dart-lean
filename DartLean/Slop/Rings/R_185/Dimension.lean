@@ -15,14 +15,6 @@ namespace DartLean
 @[dart_ring_fact]
 theorem R_185_card_eq : Cardinal.mk R_185 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 R_185
 
-/-- **DART's `DIM_000001 = 0` for `RING_000185`** (classical Krull dimension `0`), obtained from
-`T_544` (`LOG_000544`: Artinian on the left or right ⟹ classical Krull dimension `0`) and
-`P_63_left_R_185`.  `ringKrullDim` is unavailable here — `R_185` is noncommutative — so the statement
-uses `ringClassicalKrullDim`, which agrees with `ringKrullDim` on commutative rings. -/
-@[dart_ring_fact]
-theorem R_185_krullDim_eq : ringClassicalKrullDim R_185 = 0 :=
-  T_544 (Or.inl P_63_left_R_185)
-
 /-! ### Composition length, Loewy length, global and uniform dimension -/
 
 namespace R_185
@@ -176,13 +168,6 @@ theorem R_185_globalDimension_eq : globalDimension.{0} R_185 = ⊤ := by
     have hs' : alphaHom s = 0 := hs
     change czHom (r * s) = alphaHom r * czHom s
     rw [czHom_mul, hs', mul_zero, add_zero]
-
-/-- **`DIM_000004` (right) for `RING_000185`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_185_globalDimension_op_eq : globalDimension.{0} R_185ᵐᵒᵖ = ⊤ := by
-  have : IsArtinianRing R_185 := P_63_left_R_185
-  have : IsArtinianRing R_185ᵐᵒᵖ := P_63_right_R_185
-  rw [← globalDimension_eq_globalDimension_op, R_185_globalDimension_eq]
 
 /-- **`DIM_000005` for `RING_000185`: weak global dimension `∞`.** -/
 @[dart_ring_fact]

@@ -170,9 +170,4 @@ theorem R_208_weakGlobalDim_eq : weakGlobalDim R_208 = ⊤ :=
   GlobalDimNonReduced.weakGlobalDim_eq_top_of_ann_pair R_208.ann_aa R_208.ann_bb
     R_208.span_sup_ne_top
 
-/-- **`DIM_000004` for `RING_000208`: global dimension `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_208_globalDimension_eq : globalDimension.{0} R_208 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_208_weakGlobalDim_eq
-
 end DartLean

@@ -37,18 +37,4 @@ theorem R_54_card_eq : #R_54 = ℵ₀ := by
   have : Infinite R_54 := Infinite.of_injective (fun a : R_69 ↦ (inl a : R_54)) inl_injective
   exact Cardinal.mk_eq_aleph0 R_54
 
-/-- DART's `DIM_000002` (composition length) for `RING_000054`: `∞`.  `R_54` is a
-commutative ring of nonzero Krull dimension (`R_54_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_54_length_eq : Module.length R_54 R_54 = ⊤ :=
-  length_self_eq_top_of_ringKrullDim_ne_zero (by
-    rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_54_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000054`, **right** value: `∞`.
-`R_54` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_54_length_op_eq : Module.length R_54ᵐᵒᵖ R_54ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_54]; exact R_54_length_eq
-
 end DartLean

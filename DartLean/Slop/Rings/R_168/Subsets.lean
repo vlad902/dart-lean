@@ -10,42 +10,6 @@ public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_168_nilpotents_eq : nilpotents R_168 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_168_singularIdeal_eq : singularIdeal R_168 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_168_isLeftNonsingular
-
-@[dart_ring_fact]
-theorem R_168_singularIdeal_op_eq : singularIdeal R_168ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (isLeftNonsingular_of_isReduced inferInstance)
-
-/-- DART's `SUBSET_000001` (Jacobson radical) for `RING_000168`: `{0}`.  If `x ∈ J`, then
-`1 + 3x` is a unit, so each coordinate `1 + 3xₙ` is `±1`, forcing `xₙ = 0`. -/
-@[dart_ring_fact]
-theorem R_168_jacobson_eq : Ring.jacobson R_168 = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Submodule.mem_bot]
-  refine R_168.eq_zero_of_ev fun n => ?_
-  have h := R_168.isUnit_ev ((TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hx) 3) n
-  simp only [map_add, map_one, map_mul, map_ofNat] at h
-  omega
-
-/-- DART's `SUBSET_000008` (left socle) for `RING_000168`: `{0}` (`not_P_100_left_R_168`). -/
-@[dart_ring_fact]
-theorem R_168_socle_eq : Ring.socle R_168 = ⊥ := not_not.mp not_P_100_left_R_168
-
-/-- DART's `SUBSET_000007` (right socle) for `RING_000168`: `{0}`; `R_168` is commutative. -/
-@[dart_ring_fact]
-theorem R_168_socle_op_eq : Ring.socle R_168ᵐᵒᵖ = ⊥ := by
-  rw [socle_op_eq_map_toOpposite, R_168_socle_eq, Ideal.map_bot]
-
 /-- The idempotents of the eventually-constant integer sequences are the `0/1` sequences. -/
 theorem R_168_mem_idempotents_iff (x : R_168) :
     x ∈ idempotents R_168 ↔ ∀ i, x.val i = 0 ∨ x.val i = 1 :=

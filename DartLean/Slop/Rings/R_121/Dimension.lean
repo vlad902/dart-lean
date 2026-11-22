@@ -58,28 +58,6 @@ theorem R_121_weakGlobalDim_eq (prm : R_121.Param.{u}) : weakGlobalDim (R_121 pr
   GlobalDimNonReduced.weakGlobalDim_eq_top_of_mul_self_eq_zero (R := R_121.SA prm)
     (R_121.eps_mul_eps prm) (R_121.ann_eps prm) (R_121.eps_not_mem prm)
 
-/-- **`l.gl.dim R_121 = ∞`** (`DIM_000004`, left). -/
-@[dart_ring_fact]
-theorem R_121_globalDimension_eq (prm : R_121.Param.{u}) :
-    globalDimension.{u} (R_121 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_121_weakGlobalDim_eq prm)
-
-/-- **`r.gl.dim R_121 = ∞`** (`DIM_000004`, right): Auslander's `l.gl.dim = r.gl.dim` for the
-two-sided Noetherian ring `R_121`. -/
-@[dart_ring_fact]
-theorem R_121_globalDimension_op_eq (prm : R_121.Param.{u}) :
-    globalDimension.{u} (R_121 prm)ᵐᵒᵖ = ⊤ := by
-  have : IsNoetherianRing (R_121 prm) := P_64_left_R_121 prm
-  have : IsNoetherianRing (R_121 prm)ᵐᵒᵖ := P_64_right_R_121 prm
-  rw [← globalDimension_eq_globalDimension_op, R_121_globalDimension_eq]
-
-/-- **`udim R_121 = 2` on the left** (`DIM_000006`).  `R = S ⊕ S h` is free of rank `2` over the
-Ore domain `S`, so `udim ≤ 2`; `R ε ∩ R ε y = 0` with `ε = 1 + h` gives `udim ≥ 2`
-(`R_121.udim_eq_two`). -/
-@[dart_ring_fact]
-theorem R_121_udim_eq (prm : R_121.Param.{u}) : udim (R_121 prm) (R_121 prm) = 2 :=
-  R_121.udim_eq_two prm
-
 /-- **`udim R_121 = 2` on the right** (`DIM_000006`), via the involution `R_121 ≃ R_121ᵒᵖ`. -/
 @[dart_ring_fact]
 theorem R_121_udim_op_eq (prm : R_121.Param.{u}) :

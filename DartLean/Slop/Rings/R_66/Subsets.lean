@@ -12,24 +12,6 @@ open Polynomial
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_66_zeroDivisors_eq : zeroDivisors R_66 = {0} := by
-  have := R_66_isDomain
-  ext a
-  exact (not_congr (mem_nonZeroDivisors_iff_ne_zero (M₀ := R_66))).trans not_not
-
-@[dart_ring_fact]
-theorem R_66_nilpotents_eq : nilpotents R_66 = {0} := by
-  have := R_66_isDomain
-  ext a
-  exact isNilpotent_iff_eq_zero
-
-@[dart_ring_fact]
-theorem R_66_idempotents_eq : idempotents R_66 = {0, 1} := by
-  have := R_66_isDomain
-  ext a
-  exact IsIdempotentElem.iff_eq_zero_or_one (G₀ := R_66)
-
-@[dart_ring_fact]
 theorem R_66_jacobson_eq : Ring.jacobson R_66 = ⊥ := by
   have := R_66_isSimpleRing
   by_contra hne
@@ -44,11 +26,6 @@ theorem R_66_jacobson_eq : Ring.jacobson R_66 = ⊥ := by
 `A₁(ℚ)` is a domain in which `x` is neither left- nor right-invertible (`R_66.not_mul_x_eq_one`,
 `R_66.not_x_mul_eq_one` — both consequences of the additivity of the `ad y`-order), so it has no
 minimal one-sided ideals.  DART records this as "socles of domains are zero" / "Trivial socle". -/
-
-@[dart_ring_fact]
-theorem R_66_socle_eq : Ring.socle R_66 = ⊥ := by
-  have := R_66_isDomain
-  exact socle_eq_bot_of_not_mul_eq_one R_66.x_ne_zero R_66.not_mul_x_eq_one
 
 @[dart_ring_fact]
 theorem R_66_socle_op_eq : Ring.socle R_66ᵐᵒᵖ = ⊥ := by

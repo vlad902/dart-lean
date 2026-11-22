@@ -8,14 +8,6 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_164_idempotents_eq : idempotents R_164 = {0, 1} := by
-  ext a
-  simp only [idempotents, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff,
-    IsIdempotentElem]
-  revert a
-  decide
-
 /-- **DART's `SUBSET_000008` for `RING_000164`**: the left socle of `ℤ[X]/(X², 4X, 8)` is
 `(4, 2X)`, the four-element ideal `{a + bX : a ∈ {0,4}, b ∈ {0,2}}`. -/
 @[dart_ring_fact]

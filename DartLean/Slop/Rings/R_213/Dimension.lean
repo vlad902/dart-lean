@@ -101,16 +101,4 @@ theorem R_213_weakGlobalDim_eq (prm : R_213.Param.{u}) : weakGlobalDim (R_213 pr
   obtain ⟨V, hV⟩ := R_213.exists_localization prm (k + 1)
   exact FlatChangeOfRings.exists_module_of_localization V k hV
 
-/-- **`gl.dim R_213 = ∞`** (`DIM_000004`): `w.gl.dim ≤ gl.dim`. -/
-@[dart_ring_fact]
-theorem R_213_globalDimension_eq (prm : R_213.Param.{u}) : globalDimension.{u} (R_213 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_213_weakGlobalDim_eq prm)
-
-/-- **`r.gl.dim R_213 = ∞`** (`R_213` is commutative). -/
-@[dart_ring_fact]
-theorem R_213_globalDimension_op_eq (prm : R_213.Param.{u}) :
-    globalDimension.{u} (R_213 prm)ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite (R_213 prm)),
-    R_213_globalDimension_eq]
-
 end DartLean

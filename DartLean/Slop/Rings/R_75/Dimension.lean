@@ -142,41 +142,6 @@ section
 
 open Cardinal Quaternion
 
-@[dart_ring_fact]
-theorem R_75_card_eq : Cardinal.mk R_75 = ℵ₀ := by
-  dsimp [R_75]
-  have e : Quaternion ℤ ≃ ℤ × ℤ × ℤ × ℤ := ⟨fun x => (x.re, x.imI, x.imJ, x.imK),
-    fun p => ⟨p.1, p.2.1, p.2.2.1, p.2.2.2⟩, fun _ => rfl, fun _ => rfl⟩
-  rw [Cardinal.mk_congr e]
-  simp
-
-/-- DART's `DIM_000002` (composition length) for `RING_000075` (the Lipschitz quaternions
-`ℍ[ℤ]`): `∞`.  `R_75` is a domain and `2` is a nonzero non-unit (its reduced norm is `4`, not
-`1` — `R_75_isUnit_iff_normSq`), so `R_75` is not Artinian. -/
-@[dart_ring_fact]
-theorem R_75_length_eq : Module.length R_75 R_75 = ⊤ := by
-  refine length_self_eq_top_of_isDomain (R := R_75)
-    (x := (⟨2, 0, 0, 0⟩ : Quaternion ℤ)) ?_ ?_
-  · intro h
-    have : (2 : ℤ) = 0 := congrArg QuaternionAlgebra.re h
-    omega
-  · intro h
-    have h' := (R_75_isUnit_iff_normSq ⟨2, 0, 0, 0⟩).mp h
-    exact absurd h' (by decide)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000075`, **right** value: `∞`.
-The opposite of a domain is a domain, and `2` stays a nonzero non-unit. -/
-@[dart_ring_fact]
-theorem R_75_length_op_eq : Module.length R_75ᵐᵒᵖ R_75ᵐᵒᵖ = ⊤ := by
-  refine length_op_eq_top_of_isDomain (R := R_75)
-    (x := (⟨2, 0, 0, 0⟩ : Quaternion ℤ)) ?_ ?_
-  · intro h
-    have : (2 : ℤ) = 0 := congrArg QuaternionAlgebra.re h
-    omega
-  · intro h
-    have h' := (R_75_isUnit_iff_normSq ⟨2, 0, 0, 0⟩).mp h
-    exact absurd h' (by decide)
-
 /-- Every nonzero two-sided ideal `P` of `ℍ[ℤ]` contains the nonzero integer `N(q) = q q̄` for any
 nonzero `q ∈ P`, so `ℍ[ℤ] ⧸ P` is a quotient of the finite ring `ℍ[ℤ] ⧸ N(q)`, hence finite and
 Artinian. -/
@@ -259,14 +224,6 @@ weak and global dimensions agree). -/
 theorem R_75_weakGlobalDim_eq : weakGlobalDim R_75 = ⊤ := by
   have : IsNoetherianRing R_75 := P_64_left_R_75
   rw [← globalDimension_eq_weakGlobalDim]
-  exact R_75_globalDimension_eq
-
-/-- **`DIM_000004` (right) for `RING_000075`: global dimension `∞`** (quaternion conjugation is
-an anti-automorphism). -/
-@[dart_ring_fact]
-theorem R_75_globalDimension_op_eq : globalDimension.{0} R_75ᵐᵒᵖ = ⊤ := by
-  change globalDimension.{0} (Quaternion ℤ)ᵐᵒᵖ = ⊤
-  rw [← globalDimension_eq_of_ringEquiv (starRingEquiv : Quaternion ℤ ≃+* (Quaternion ℤ)ᵐᵒᵖ)]
   exact R_75_globalDimension_eq
 
 end

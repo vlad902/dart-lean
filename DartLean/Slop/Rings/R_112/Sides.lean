@@ -256,8 +256,7 @@ theorem mul_b_ne_one (c : R_112) : c * R_112.b ≠ 1 := by
 
 If every word of `u` ends in `b`, then concatenating a word of `u` with a word of anything else
 never creates an `aa`, so the coefficient of `w₀ ++ w₁` in `u·d` — for `w₀`, `w₁` words of maximal
-length in `u`, `d` — is the product of the two leading coefficients.  In particular `u·d ≠ 0`.
-This is the degree argument already used for `R_112_jacobson_eq`, isolated for reuse. -/
+length in `u`, `d` — is the product of the two leading coefficients.  In particular `u·d ≠ 0`. -/
 
 theorem ev_mul_top_coeff {u d : R_112} (hu : ev u ∈ endSupp 1) {w₀ w₁ : Word}
     (hw₀ : w₀ ∈ (ev u).support) (hw₁ : w₁ ∈ (ev d).support)

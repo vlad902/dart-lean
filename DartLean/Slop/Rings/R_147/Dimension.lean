@@ -36,26 +36,4 @@ theorem R_147_card_eq : Cardinal.mk (R_147 prm) = Cardinal.continuum := by
   rw [Cardinal.mk_prod, Cardinal.lift_id, R_145_card_eq,
     Cardinal.mul_eq_self Cardinal.aleph0_le_continuum]
 
-/-- **`DIM_000005` for `RING_000147`: weak global dimension `∞`.**  `D₁ ⋉ (F/D₁)`, the chain ring
-with zero divisors that localizes `R_145` (`R_145_weakGlobalDim_eq`), is also a localization of
-`R_145 × R_145` through the first factor; Osofsky–Jensen and "localization does not raise weak
-global dimension" finish as for `R_145`. -/
-@[dart_ring_fact]
-theorem R_147_weakGlobalDim_eq : weakGlobalDim (R_147 prm) = ⊤ := by
-  let : Algebra (R_145 prm × (R_145 prm)) TT145 :=
-    ((algebraMap (R_145 prm) TT145).comp (RingHom.fst (R_145 prm) (R_145 prm))).toAlgebra
-  have := GlobalDimNonReduced.isLocalization_prod_fst (R₂ := R_145 prm) (A := TT145)
-    (Mprime145 prm).primeCompl
-  exact GlobalDimNonReduced.weakGlobalDim_eq_top_of_isLocalization_uniserial (R := R_145 prm ×
-      (R_145 prm))
-    ((Mprime145 prm).primeCompl.comap (RingHom.fst (R_145 prm) (R_145 prm)))
-        TT145_isMaximalValuationRing.1
-    TT145_not_isDomain
-
-/-- **`DIM_000004` for `RING_000147`: global dimension `∞`** (both sides, `R_147` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_147_globalDimension_eq : globalDimension.{0} (R_147 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_147_weakGlobalDim_eq
-
 end DartLean

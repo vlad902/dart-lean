@@ -10,27 +10,6 @@ public import DartLean.Slop.Radicals.FiniteRingData
 
 namespace DartLean
 
-/-- `R_178`'s idempotents are exactly `{0, 1}`: general fact about nontrivial local rings — an
-idempotent `e` satisfies `e * (1 - e) = 0`, and locality (`IsUnit e ∨ IsUnit (1 - e)`) plus
-cancelling the unit factor forces `e = 1` or `e = 0`. Unlike the Krull-dimension/Artinian facts,
-this doesn't need to know anything about the ideal structure beyond `IsLocalRing`. -/
-@[dart_ring_fact]
-theorem R_178_idempotents_eq : idempotents R_178 = {0, 1} := by
-  have hL := R_178_isLocalRing
-  dsimp [idempotents]
-  ext x
-  simp only [IsIdempotentElem, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro h
-    rcases IsLocalRing.isUnit_or_isUnit_one_sub_self x with hu | hu
-    · right
-      have h2 : x * (x - 1) = 0 := by rw [mul_sub, mul_one, h, sub_self]
-      exact sub_eq_zero.mp ((IsUnit.mul_right_eq_zero hu).mp h2)
-    · left
-      have h3 : (1 - x) * x = 0 := by rw [mul_comm]; rw [mul_sub, mul_one, h, sub_self]
-      exact (IsUnit.mul_right_eq_zero hu).mp h3
-  · rintro (rfl | rfl) <;> simp
-
 /-- **Nilpotents** of the 2-truncated Witt vectors `W₂(𝔽₂((t))^alg)`: the Witt vectors with
 vanishing `0`th coefficient (the maximal ideal, which squares to zero). -/
 theorem R_178_mem_nilpotents_iff (x : R_178) :

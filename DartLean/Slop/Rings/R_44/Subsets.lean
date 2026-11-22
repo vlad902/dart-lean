@@ -270,36 +270,6 @@ theorem R_44_zeroDivisors_eq : zeroDivisors R_44 = R_44.J := by
       rwa [hm] at hp
     exact one_ne_zero ((mem_nonZeroDivisors_iff.mp hzero).2 1 (mul_zero 1))
 
-/-- **DART's `SUBSET_000004`**: `Idempotents = {0, 1}`. -/
-@[dart_ring_fact]
-theorem R_44_idempotents_eq : idempotents R_44 = {0, 1} := by
-  ext e
-  constructor
-  · intro hemem
-    have he : IsIdempotentElem e := hemem
-    by_cases hu : IsUnit e
-    · right
-      obtain ⟨v, rfl⟩ := hu
-      have h1 : (↑v⁻¹ : R_44) * ((v : R_44) * (v : R_44)) = (↑v⁻¹ : R_44) * (v : R_44) :=
-        congrArg (fun z : R_44 => (↑v⁻¹ : R_44) * z) he.eq
-      rw [← mul_assoc, v.inv_mul, one_mul] at h1
-      exact h1
-    · left
-      have hJ : e ∈ R_44.J := by
-        by_contra h
-        exact hu (R_44.isUnit_iff.mpr h)
-      obtain ⟨n, hn⟩ := R_44.isNilpotent_of_mem_J hJ
-      cases n with
-      | zero =>
-        rw [pow_zero] at hn
-        exact absurd hn one_ne_zero
-      | succ m =>
-        rw [← he.pow_succ_eq m]
-        exact hn
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- **DART's `SUBSET_000008` (left socle) for `RING_000044`**: the left socle is exactly the set of
 elements of `S` that are nonzero only on the top row. -/
 @[dart_ring_fact]

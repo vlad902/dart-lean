@@ -10,27 +10,6 @@ open Cardinal
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000003`**: the nilpotents of `RING_000035` are `{0}`. -/
-@[dart_ring_fact]
-theorem R_35_nilpotents_eq : nilpotents R_35 = {0} := by
-  have := DartLean.R_35.Norm.isDomain
-  ext r
-  simp [nilpotents, isNilpotent_iff_eq_zero]
-
-/-- **DART's `SUBSET_000004`**: the idempotents of `RING_000035` are `{0, 1}`. -/
-@[dart_ring_fact]
-theorem R_35_idempotents_eq : idempotents R_35 = {0, 1} := by
-  have := DartLean.R_35.Norm.isDomain
-  ext r
-  simp [idempotents, IsIdempotentElem.iff_eq_zero_or_one]
-
-/-- **DART's `SUBSET_000009`**: the zero divisors of `RING_000035` are `{0}`. -/
-@[dart_ring_fact]
-theorem R_35_zeroDivisors_eq : zeroDivisors R_35 = {0} := by
-  have := DartLean.R_35.Norm.isDomain
-  ext r
-  simp [zeroDivisors, mem_nonZeroDivisors_iff_ne_zero]
-
 /-- **`SUB_2` for `RING_000035`**: the units are the nonzero rationals.  The normal-form degree is
 additive on nonzero elements (`R_35.Norm.deg_mul`), so a unit has degree `0`, and the elements of
 degree `0` are the rationals. -/

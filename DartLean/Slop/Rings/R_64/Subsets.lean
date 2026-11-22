@@ -11,18 +11,6 @@ open Cardinal PowerSeries
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_64_zeroDivisors_eq : zeroDivisors R_64 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_64_idempotents_eq : idempotents R_64 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_64_nilpotents_eq : nilpotents R_64 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
-@[dart_ring_fact]
 theorem R_64_units_eq : units R_64 = {x | PowerSeries.constantCoeff x.val ≠ 0} := by
   ext x
   constructor

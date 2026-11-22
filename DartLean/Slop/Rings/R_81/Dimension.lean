@@ -127,16 +127,6 @@ open GoodearlBergman
 theorem R_81_not_isSemisimpleRing (prm : R_81.Param.{u}) : ¬ IsSemisimpleRing (R_81 prm) :=
   fun _ => not_P_64_left_R_81 prm (inferInstanceAs (IsNoetherianRing (R_81 prm)))
 
-/-- **Loewy length** of Bergman's unit-regular ring `R_81 = Q` (left): `2`.  `ker ψ` (the
-finite-rank elements) lies in the socle (`Q.mem_soc_of_psi_eq_zero`) and `Q / ker ψ = F((t))` is a
-field (`Q.hinv`). -/
-@[dart_ring_fact]
-theorem R_81_loewyLength_eq (prm : R_81.Param.{u}) : loewyLengthLeft (R_81 prm) = 2 :=
-  loewyLengthLeft_eq_two_of_exists_mul_sub_one (A := Qsub (F_81 prm))
-    (P := fun x => psi (x : E (F_81 prm)) = 0)
-    (fun _ hy => (socle_eq_sSup_atoms (Qsub (F_81 prm))).symm ▸ Q.mem_soc_of_psi_eq_zero hy)
-    Q.hinv (R_81_not_isSemisimpleRing prm)
-
 /-- **Loewy length** of `R_81` (right): `2`. -/
 @[dart_ring_fact]
 theorem R_81_loewyLength_op_eq (prm : R_81.Param.{u}) : loewyLengthLeft (R_81 prm)ᵐᵒᵖ = 2 :=

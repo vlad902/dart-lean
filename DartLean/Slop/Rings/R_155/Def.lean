@@ -38,14 +38,14 @@ agree, since `SmoothNear0` is invariant under `=ᶠ[𝓝 0]` (`SmoothNear0.congr
 
 ### DART's recorded data
 
-* Nilpotents `{0}` (`SUBSET_000003`) — `R_155_nilpotents_eq`, from `R_155_isReduced`: a germ
+* Nilpotents `{0}` (`SUBSET_000003`) — derived by the closure from `R_155_isReduced`: a germ
   whose `n`-th power vanishes near `0` vanishes near `0`, because `ℝ` is reduced.
-* Idempotents `{0,1}` (`SUBSET_000004`) — `R_155_idempotents_eq`.  An idempotent germ takes
+* Idempotents `{0,1}` (`SUBSET_000004`) — derived by the closure.  An idempotent germ takes
   only the values `0` and `1` near `0`; being continuous at `0` it must agree with its value at
   `0` on a whole neighbourhood.
 * Left/right singular ideal `{0}` (`SUBSET_000006` / `SUBSET_000005`) —
-  `R_155_singularIdeal_eq` / `R_155_singularIdeal_op_eq`, from reducedness.
-* Left/right socle `{0}` (`SUBSET_000008` / `SUBSET_000007`) — `R_155_socle_eq`, via
+  derived by the closure from reducedness.
+* Left/right socle `{0}` (`SUBSET_000008` / `SUBSET_000007`) — derived by the closure; the property behind it is proved via
   `germSmooth_not_isSimpleModule`: there is no minimal ideal at all.  The germ `germX` of the
   identity function is a nonunit nonzerodivisor (`germX_mul_eq_zero`), so for an atom `I ∋ a ≠ 0`
   we get `I = span {germX · a} ∋ a`, i.e. `(1 - g·germX)·a = 0` with `1 - g·germX` a unit

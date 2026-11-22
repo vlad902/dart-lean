@@ -145,13 +145,6 @@ theorem R_116_krullDim_eq : ringClassicalKrullDim R_116 = 2 := by
 @[dart_ring_property]
 theorem not_P_116_R_116 : ¬ P_116 R_116 := fun h => not_P_117_R_116 (T_308 (T_328 h))
 
-/-- DART `DIM_000004` (left) for `RING_000116`: **`∞`**.  A commutative Noetherian ring that is
-not regular has infinite global dimension (Serre). -/
-@[dart_ring_fact]
-theorem R_116_globalDimension_eq : globalDimension.{0} R_116 = ⊤ := by
-  have : IsNoetherianRing R_116 := P_64_left_R_116
-  exact globalDimension_eq_top_of_not_P_116 not_P_116_R_116
-
 /-- DART `DIM_000005` for `RING_000116`: **`∞`** (Noetherian, so `w.gl.dim = gl.dim`). -/
 @[dart_ring_fact]
 theorem R_116_weakGlobalDim_eq : weakGlobalDim R_116 = ⊤ := by

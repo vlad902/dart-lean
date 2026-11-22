@@ -26,7 +26,7 @@ instance : IsNoetherianRing R_23 :=
   isNoetherianRing_of_surjective _ _ π_23 π_23_surjective
 
 /-- Every prime of `R_23` contains the nil maximal ideal `ker ev_23`, so it *is* `ker ev_23`.
-Restated here (rather than derived from `R_23_krullDim_eq` in `Dimension.lean`) because
+Proved here (rather than in `Dimension.lean`) because
 `Dimension.lean` needs `Subsets.lean` (for `R_23_ker_ev_isMaximal`), which needs this file for
 its own local ring / Noetherian instances — importing `Dimension.lean` here would create a
 cycle. -/

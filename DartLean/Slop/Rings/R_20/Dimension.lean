@@ -152,33 +152,6 @@ theorem R_20_bimod_length : Module.length ℚ (TriBimod ℚ R_17 R_17) = ⊤ :=
 
 end
 
-/-- DART's `cardinality = ℵ₀` for `RING_000020`.  This is `4 · ℵ₀ = ℵ₀` on top of
-`R_17_card_eq` (`Rings/R_17/Dimension.lean`). -/
-@[dart_ring_fact]
-theorem R_20_card_eq : Cardinal.mk R_20 = Cardinal.aleph0 :=
-  have _hk : Countable R_17 := Cardinal.mk_le_aleph0_iff.mp (le_of_eq R_17_card_eq)
-  have : Countable R_20 := inferInstanceAs (Countable ((ℚ × R_17) × R_17))
-  Cardinal.mk_eq_aleph0 _
-
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000020 = [[ℚ, k], [0, k]]`
-(`k` = the constructible numbers), the right-not-left Artinian triangular ring: **`0`** on both
-sides, recorded by DART as raw input.
-
-`R_20` is Artinian on the **right** only (`P_63_right_R_20`), which is exactly the disjunctive
-hypothesis of `T_544` (`LOG_000544`, side code `4`).
-
-`R_20` is noncommutative, so the statement uses `ringClassicalKrullDim` (`Order.krullDim` of the
-poset of prime two-sided ideals) rather than Mathlib's commutative-only `ringKrullDim`. -/
-@[dart_ring_fact]
-theorem R_20_krullDim_eq : ringClassicalKrullDim R_20 = 0 :=
-  T_544 (Or.inr P_63_right_R_20)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_20_krullDim_op_eq : ringClassicalKrullDim R_20ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_20_krullDim_eq
-
 /-- **DART's `DIM_000002` (composition length) for `RING_000020`, right value: `3`.** -/
 @[dart_ring_fact]
 theorem R_20_length_op_eq : Module.length R_20ᵐᵒᵖ R_20ᵐᵒᵖ = 3 := by

@@ -189,9 +189,4 @@ theorem R_123_weakGlobalDim_eq : weakGlobalDim R_123 = ⊤ := by
   rw [← neg_mem_iff, neg_sub] at this
   exact this
 
-/-- **`gl.dim R_123 = ∞`** (DART `DIM_000004`, left). -/
-@[dart_ring_fact]
-theorem R_123_globalDimension_eq : globalDimension.{0} R_123 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_123_weakGlobalDim_eq
-
 end DartLean

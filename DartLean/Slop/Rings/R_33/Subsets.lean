@@ -10,23 +10,6 @@ open Cardinal
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_33_zeroDivisors_eq : zeroDivisors R_33 = {0} := by
-  dsimp [zeroDivisors]
-  simp
-
-@[dart_ring_fact]
-theorem R_33_idempotents_eq : idempotents R_33 = {0, 1} := by
-  dsimp [idempotents]
-  ext x
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-@[dart_ring_fact]
-theorem R_33_nilpotents_eq : nilpotents R_33 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
 /-- DART records the Jacobson radical of `RING_000033` (the algebraic integers) as `{0}`
 (`SUBSET_000001`, a *directly input* fact). This is exactly `P_6_R_33`. -/
 @[dart_ring_fact]

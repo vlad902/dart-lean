@@ -43,18 +43,6 @@ theorem R_9_length_op_eq (prm : R_9.Param) :
     Module.length (R_9 prm)ᵐᵒᵖ (R_9 prm)ᵐᵒᵖ = ArithmeticFunction.cardFactors prm.n := by
   rw [length_op_eq_length, R_9_length_eq]
 
-/-- DART's `DIM_000001` (Krull dimension) for `RING_000009`: `0`. `R_9` is finite, hence
-Artinian, and an Artinian commutative ring has every prime ideal maximal
-(`IsArtinianRing.isMaximal_of_isPrime`). -/
-@[dart_ring_fact]
-theorem R_9_krullDim_eq (prm : R_9.Param) : ringClassicalKrullDim (R_9 prm) = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  have hfin : Finite (R_9 prm) := inferInstanceAs (Finite (ZMod prm.n))
-  have hart : IsArtinianRing (R_9 prm) := isArtinian_of_finite
-  have hdim : Ring.KrullDimLE 0 (R_9 prm) :=
-    Ring.krullDimLE_zero_iff.mpr fun I _ => IsArtinianRing.isMaximal_of_isPrime I
-  exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp hdim
-
 /-! # `DIM_000006` (uniform dimension) for `RING_000009`
 
 `R_9` (ℤ/(n), n squarefree with at least two prime factors) is semisimple, so its uniform dimension on each side is its composition length

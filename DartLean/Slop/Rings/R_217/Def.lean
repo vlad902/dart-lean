@@ -23,8 +23,8 @@ literally the `2 × 2` upper triangular product.
 DART records `is_commutative = false` (`R_217_not_forall_mul_comm`), cardinality `8`
 (`R_217_fintypeCard_eq`: `2 · 2 · 2`), Krull dimension `0` and global dimension `1` (neither statable
 here — `ringKrullDim` needs a `CommSemiring`, and no ring global dimension is used here), and two
-subsets: the left and right singular ideals are `{0}` (`R_217_singularIdeal_eq`,
-`R_217_singularIdeal_op_eq`), both instances of `Triangular.isLeftNonsingular` /
+subsets: the left and right singular ideals are `{0}` (derived by the closure from
+`P_73_right_R_217`), both instances of `Triangular.isLeftNonsingular` /
 `Triangular.isLeftNonsingular_op` for a triangular ring over two division rings.
 
 Also here, for the property files: the Jacobson radical is the square-zero ideal of off-diagonal

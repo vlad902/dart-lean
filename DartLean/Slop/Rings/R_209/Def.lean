@@ -26,14 +26,14 @@ This is formalized as the `Subring` `evConstSubring` of `ℕ → ℚ` cut out by
 
 ### DART's recorded data
 
-* Krull dimension `0` — `R_209_krullDim_eq`.
+* Krull dimension `0` — derived by the closure.
 * Weak global dimension `0` — this is *equivalent* to von Neumann regularity for any ring
   (Glaz, *Commutative Coherent Rings*, Thm. 1.3.9); the
   content is recorded as `R_209_isVonNeumannRegular` (`P_14`).
-* Jacobson radical `{0}` (`SUBSET_000001`) — `R_209_jacobson_eq`.
-* Nilpotents `{0}` (`SUBSET_000003`) — `R_209_nilpotents_eq`.
-* Left/right singular ideal `{0}` (`SUBSET_000006` / `SUBSET_000005`) —
-  `R_209_singularIdeal_eq` / `R_209_singularIdeal_op_eq`.
+* Jacobson radical `{0}` (`SUBSET_000001`) — derived by the closure.
+* Nilpotents `{0}` (`SUBSET_000003`) — derived by the closure.
+* Left/right singular ideal `{0}` (`SUBSET_000006` / `SUBSET_000005`) — derived by the
+  closure (the right one from `P_73_right_R_209`).
 * `PROP_000001` (commutative) and `PROP_000014` (von Neumann regular) are DART's two
   directly-input facts; see `P_1.lean` and `P_14.lean`.
 -/

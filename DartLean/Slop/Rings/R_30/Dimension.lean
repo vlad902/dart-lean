@@ -66,10 +66,6 @@ end R_30
 
 open CategoryTheory
 
-/-- DART's `cardinality = ℵ₀` for `RING_000030`. -/
-@[dart_ring_fact]
-theorem R_30_card_eq : Cardinal.mk R_30 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 _
-
 /-- **DART's `DIM_000004` for `RING_000030`, left cell: `gl.dim R_30 = 2`.** -/
 @[dart_ring_fact]
 theorem R_30_globalDimension_eq : globalDimension.{0} R_30 = 2 :=
@@ -79,22 +75,6 @@ theorem R_30_globalDimension_eq : globalDimension.{0} R_30 = 2 :=
 @[dart_ring_fact]
 theorem R_30_globalDimension_op_eq : globalDimension.{0} R_30ᵐᵒᵖ = 2 :=
   globalDimension_eq_two R_30ᵐᵒᵖ R_30.rIdeal_hasProjectiveDimensionLE_one R_30.rK_not_projective
-
-/-- DART's `DIM_000002` (composition length) for `RING_000030`: `∞`.  The `(1,1)`-entry
-is a surjection onto `ℤ` (`Triangular.not_P_63_of_corner`), and `ℤ` is not Artinian. -/
-@[dart_ring_fact]
-theorem R_30_length_eq : Module.length R_30 R_30 = ⊤ :=
-  length_self_eq_top
-    (Triangular.not_P_63_of_corner (A := ℤ) (B := ZMod 2) (N := R_30N) DartLean.SemilocalRefute.not_isArtinianRing_int)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000030`, **right** value: `∞`.
-`length_triangular_op` gives `ℓ(R_30ᵐᵒᵖ) = ℓ_{(ZMod 2)ᵐᵒᵖ}(N) + (ℓ(ℤᵐᵒᵖ) + ℓ((ZMod 2)ᵐᵒᵖ))`, and
-the `(1,1)`-summand `ℓ(ℤᵐᵒᵖ) = ℓ(ℤ)` is already `∞`. -/
-@[dart_ring_fact]
-theorem R_30_length_op_eq : Module.length R_30ᵐᵒᵖ R_30ᵐᵒᵖ = ⊤ := by
-  change Module.length (Triangular ℤ (ZMod 2) R_30N)ᵐᵒᵖ (Triangular ℤ (ZMod 2) R_30N)ᵐᵒᵖ = ⊤
-  rw [length_triangular_op ℤ (ZMod 2) R_30N, length_op_eq_length ℤ, length_int_eq_top]
-  simp
 
 /-- `_RR = colOne ⊕ colTwo`, a direct sum of two uniform left ideals. -/
 theorem R_30_isUniformSum_two : IsUniformSum 2 (⊤ : Submodule R_30 R_30) := by

@@ -25,24 +25,6 @@ theorem R_217_card_eq : Cardinal.mk R_217 = 8 := by
   rw [Cardinal.mk_fintype, R_217_fintypeCard_eq]
   rfl
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000217`: **`0`** on both
-sides, which DART deduces by *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring is
-Artinian on the left or right"*.  That rule is `T_544`, and the Artinian input is
-`P_63_left_R_217` (the ring is finite).
-
-Mathlib's `ringKrullDim` is commutative-only, so this uses `ringClassicalKrullDim` — the
-`Order.krullDim` of the poset of prime *two-sided* ideals — which
-`ringClassicalKrullDim_eq_ringKrullDim` shows agrees with `ringKrullDim` on commutative rings. -/
-@[dart_ring_fact]
-theorem R_217_krullDim_eq : ringClassicalKrullDim R_217 = 0 :=
-  T_544 (Or.inl P_63_left_R_217)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_217_krullDim_op_eq : ringClassicalKrullDim R_217ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_217_krullDim_eq
-
 instance : Finite (TriBimod (ZMod 2) (ZMod 2) R_217N) := inferInstanceAs (Finite (ZMod 2))
 
 instance : Nontrivial (TriBimod (ZMod 2) (ZMod 2) R_217N) := inferInstanceAs (Nontrivial (ZMod 2))
@@ -50,16 +32,6 @@ instance : Nontrivial (TriBimod (ZMod 2) (ZMod 2) R_217N) := inferInstanceAs (No
 theorem R_217_bimod_card : Nat.card (TriBimod (ZMod 2) (ZMod 2) R_217N) = 2 := by
   change Nat.card (ZMod 2) = 2
   simp
-
-/-- **DART's `DIM_000002` for `RING_000217`**, left: `ℓ(T_2(𝔽₂)) = 1 + 1 + 1 = 3`. -/
-@[dart_ring_fact]
-theorem R_217_length_eq : Module.length R_217 R_217 = 3 := by
-  change Module.length (Triangular (ZMod 2) (ZMod 2) R_217N)
-    (Triangular (ZMod 2) (ZMod 2) R_217N) = 3
-  rw [length_triangular (ZMod 2) (ZMod 2) R_217N,
-    length_eq_one_of_card_lt_four (R := ZMod 2) (by rw [R_217_bimod_card]; norm_num),
-    length_self_eq_one_of_divisionRing (ZMod 2)]
-  rfl
 
 /-- **DART's `DIM_000002` for `RING_000217`**, right: `3`. -/
 @[dart_ring_fact]
@@ -82,11 +54,6 @@ theorem R_217_jacobson_sq_eq_bot : Ring.jacobson R_217 ^ 2 = ⊥ := by
   obtain ⟨rfl, rfl⟩ := hb
   rw [R_217.mk_mul_mk]
   simp
-
-/-- **DART's `DIM_000007` for `RING_000217`**, left: Loewy length `2` (`J² = 0 ≠ J`). -/
-@[dart_ring_fact]
-theorem R_217_loewyLength_eq : loewyLengthLeft R_217 = 2 :=
-  loewyLengthLeft_eq_two_of_finite R_217_jacobson_sq_eq_bot R_217_jacobson_ne_bot
 
 /-- **DART's `DIM_000007` for `RING_000217`**, right: Loewy length `2`. -/
 @[dart_ring_fact]

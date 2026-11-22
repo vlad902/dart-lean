@@ -26,24 +26,6 @@ theorem R_41_card_eq : Cardinal.mk R_41 = 32 := by
   rw [Cardinal.mk_fintype, R_41_fintypeCard_eq]
   norm_cast
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000041`, the right-not-left Kasch
-ring: **`0`** on both sides, recorded by DART as raw input.
-
-`R_41` is finite, hence Artinian on both sides (`P_63_left_R_41`, `P_63_right_R_41`), so `T_544`
-applies.
-
-`R_41` is noncommutative, so the statement uses `ringClassicalKrullDim` (`Order.krullDim` of the
-poset of prime two-sided ideals) rather than Mathlib's commutative-only `ringKrullDim`. -/
-@[dart_ring_fact]
-theorem R_41_krullDim_eq : ringClassicalKrullDim R_41 = 0 :=
-  T_544 (Or.inl P_63_left_R_41)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_41_krullDim_op_eq : ringClassicalKrullDim R_41ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_41_krullDim_eq
-
 /-- DART's `DIM_000002` (composition length) for `RING_000041`, **left** value: `5`. -/
 @[dart_ring_fact]
 theorem R_41_length_eq : Module.length R_41 R_41 = 5 := by
@@ -128,13 +110,6 @@ theorem R_41_globalDimension_eq : globalDimension.{0} R_41 = ⊤ := by
     obtain ⟨a', b', c', d', e', rfl⟩ := R_41.exists_mk r
     rw [R_41.α_mk] at hx; subst hx
     rw [R_41.mk_mul_mk, R_41.coord_mk_02, R_41.coord_mk_02, R_41.α_mk]; ring
-
-/-- **`DIM_000004` (right) for `RING_000041`: global dimension `∞`** (Auslander: `R_41` is
-Noetherian on both sides). -/
-@[dart_ring_fact]
-theorem R_41_globalDimension_op_eq : globalDimension.{0} R_41ᵐᵒᵖ = ⊤ := by
-  have : IsNoetherianRing R_41ᵐᵒᵖ := isNoetherian_of_finite _ _
-  rw [← globalDimension_eq_globalDimension_op, R_41_globalDimension_eq]
 
 /-- **`DIM_000005` for `RING_000041`: weak global dimension `∞`.** -/
 @[dart_ring_fact]

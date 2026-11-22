@@ -39,18 +39,6 @@ noncomputable def psi : R_70 →+* LaurentSeries ℚ := (SterS.symbol ℚ ℚ).c
 
 end R70
 
-/-- **DART's recorded Jacobson radical `{0}` for `RING_000070`.**
-
-`R_70` contains every rank-one map (`toeplitz_70_rankOne`), so
-`EndFinsupp.jacobson_eq_bot_of_rankOne` applies verbatim: if `x ∈ J(R)` were nonzero, pick `v`
-with `x v ≠ 0` and a rank-one `y ∈ R` carrying `x v` back to `v`; then `1 - y x` is a unit killing
-`v`, forcing `v = 0`.  (This is the standard "a left primitive ring is semiprimitive", and it is
-consistent with — but much cheaper than — DART's record that `R_70` is von Neumann regular.) -/
-@[dart_ring_fact]
-theorem R_70_jacobson_eq : Ring.jacobson R_70 = ⊥ :=
-  EndFinsupp.jacobson_eq_bot_of_rankOne (K := ℚ) (ι := ℕ) (R_70sub ℚ).subtype
-    Subtype.val_injective (fun i w => ⟨⟨EndFinsupp.rankOne i w, toeplitz_70_rankOne i w⟩, rfl⟩)
-
 /-- `R_70` is von Neumann regular, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_70_zeroDivisors_eq : zeroDivisors R_70 = (units R_70)ᶜ :=

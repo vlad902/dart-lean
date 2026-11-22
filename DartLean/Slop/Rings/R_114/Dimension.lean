@@ -32,13 +32,6 @@ theorem R_114_jacobson_pow_three_ne_bot : Ring.jacobson R_114 ^ 3 ≠ ⊥ := by
   rw [h, Ideal.mem_bot] at this
   exact DartLean.R_114.W.ccc_ne_zero this
 
-/-- **`DIM_000007` (left) for `RING_000114`: Loewy length `4`.** -/
-@[dart_ring_fact]
-theorem R_114_loewyLength_eq : loewyLengthLeft R_114 = 4 := by
-  have := loewyLengthLeft_eq_succ_of_finite (R := R_114) (n := 3) R_114_jacobson_pow_four
-    R_114_jacobson_pow_three_ne_bot
-  simpa using this
-
 /-- **`DIM_000007` (right) for `RING_000114`: Loewy length `4`.** -/
 @[dart_ring_fact]
 theorem R_114_loewyLength_op_eq : loewyLengthLeft R_114ᵐᵒᵖ = 4 := by
@@ -60,15 +53,6 @@ theorem R_114_globalDimension_eq : globalDimension.{0} R_114 = ⊤ := by
   have : IsLocalRing R_114 := P_23_R_114
   have : IsArtinianRing R_114 := isArtinian_of_finite
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing _ R_114_exists_ne_zero_not_isUnit
-
-/-- **`DIM_000004` (right) for `RING_000114`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_114_globalDimension_op_eq : globalDimension.{0} R_114ᵐᵒᵖ = ⊤ := by
-  have : IsLocalRing R_114 := P_23_R_114
-  have : Finite R_114ᵐᵒᵖ := Finite.of_equiv _ MulOpposite.opEquiv
-  have : IsArtinianRing R_114ᵐᵒᵖ := isArtinian_of_finite
-  exact globalDimension_op_eq_top_of_isArtinianRing_op_of_isLocalRing _
-    R_114_exists_ne_zero_not_isUnit
 
 /-- **`DIM_000005` for `RING_000114`: weak global dimension `∞`.** -/
 @[dart_ring_fact]
@@ -137,12 +121,6 @@ theorem R_114_card_eq : Cardinal.mk R_114 = 2 ^ 310 := by
   have : Finite R_114 := P_43_R_114
   rw [← Nat.cast_card, DartLean.R_114.N.card_eq, Nat.cast_pow, Nat.cast_ofNat]
 
-/-- **DART's `DIM_000002` (left) for `RING_000114`: composition length `310`.** -/
-@[dart_ring_fact]
-theorem R_114_length_eq : Module.length R_114 R_114 = 310 := by
-  have : Finite R_114 := P_43_R_114
-  exact length_self_eq_of_boolean (n := 310) R_114_boolean DartLean.R_114.N.card_eq
-
 /-- **DART's `DIM_000002` (right) for `RING_000114`: composition length `310`.** -/
 @[dart_ring_fact]
 theorem R_114_length_op_eq : Module.length R_114ᵐᵒᵖ R_114ᵐᵒᵖ = 310 := by
@@ -156,12 +134,9 @@ theorem R_114_udim_eq : udim R_114 R_114 = 258 := by
   exact udim_self_eq_of_card_socle (n := 258) R_114_boolean
     (by rw [R_114_socle_eq]; exact natCard_pow_three)
 
-
-
 /-- **DART's `DIM_000006` (right) for `RING_000114`: uniform dimension `258`.** -/
 @[dart_ring_fact]
 theorem R_114_udim_op_eq : udim R_114ᵐᵒᵖ R_114ᵐᵒᵖ = 258 := by
   rw [← udim_ringEquiv σ, R_114_udim_eq]
-
 
 end DartLean

@@ -9,6 +9,7 @@ public import DartLean.Slop.Rings.R_86.Spec
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Divisibility.ACCPDegree
 public import DartLean.Slop.Rings.R_187.Properties
+public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 
@@ -293,5 +294,10 @@ theorem not_P_96_left_R_86 : ¬ P_96.left R_86 := fun h =>
   R_187.Core.not_P_96_left_matrix ℚ (R_86.P_96_left_of_surjective _ R_86.sp_surjective h)
 
 end
+
+/-- **`PROP_000008` (domain) for `RING_000086`**. -/
+@[dart_ring_property]
+theorem P_8_R_86 : P_8 R_86 :=
+  R_86_isDomain
 
 end DartLean

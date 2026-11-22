@@ -10,14 +10,6 @@ public import DartLean.Slop.Rings.R_125.P_generated
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000007` (right socle) for `RING_000125`: `{0}`.**  `R_125 ≅ R_44`
-(`R_125RingEquiv`), and the right socle of `R_44` is zero
-(`R_44_socle_op_eq`); the socle is transported along the opposite ring isomorphism
-(`socle_comap`). -/
-@[dart_ring_fact]
-theorem R_125_socle_op_eq : Ring.socle R_125ᵐᵒᵖ = ⊥ := by
-  rw [← socle_comap (RingEquiv.op R_125RingEquiv), R_44_socle_op_eq, map_bot]
-
 /-- **The Jacobson radical of `RING_000125`**: `R_125 ≅ R_44` (`R_125RingEquiv`), and `J(R_44) = S`
 (`R_44_jacobson_eq`). -/
 theorem R_125_mem_jacobson_iff (x : R_125) : x ∈ Ring.jacobson R_125 ↔ R_125RingEquiv x ∈ R_44.J := by

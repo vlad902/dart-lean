@@ -5,6 +5,9 @@ public import DartLean.Slop.Rings.R_71.Def
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.Rings.R_71.Structure
+public import DartLean.RingProperties.P_37.Def
+public import TauCeti.RingTheory.LocalRing.Basic
+public import DartLean.Slop.Rings.R_71.Local
 
 @[expose] public section
 
@@ -134,5 +137,10 @@ countable and `R_71` is a quotient of it. -/
 theorem P_149_R_71 : P_149 R_71 := inferInstanceAs (Countable R_71)
 
 end
+
+/-- **`PROP_000037` (strongly connected) for `RING_000071`**. -/
+@[dart_ring_property]
+theorem P_37_R_71 : P_37 R_71 :=
+  fun _ he => IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing he
 
 end DartLean

@@ -13,18 +13,6 @@ open NNReal AddMonoidAlgebra IsLocalRing
 
 namespace DartLean
 
-/-- DART records the idempotents of `RING_000051` as `{0, 1}` (`SUBSET_000004`). Immediate from
-locality: in a local ring one of `e`, `1 - e` is a unit, and an idempotent unit is `1`. -/
-@[dart_ring_fact]
-theorem R_51_idempotents_eq : idempotents R_51 = {0, 1} := by
-  ext e
-  constructor
-  · intro he
-    rcases IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing he with h | h <;> simp [h]
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- The maximal ideal of `RING_000051`: the classes of the elements of `𝔽₂[ℝ≥0]` with vanishing
 constant coefficient (those whose exponents are all positive). -/
 theorem R_51_mem_maximalIdeal_iff (z : R_51) :

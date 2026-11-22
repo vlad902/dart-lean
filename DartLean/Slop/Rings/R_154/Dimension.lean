@@ -214,13 +214,6 @@ theorem R_154_krullDim_eq : ringClassicalKrullDim R_154 = 1 := by
 theorem R_154_krullDim_op_eq : ringClassicalKrullDim R_154ᵐᵒᵖ = 1 := by
   rw [ringClassicalKrullDim_op]; exact R_154_krullDim_eq
 
-/-- **`#R_154 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since it is not Noetherian. -/
-@[dart_ring_fact]
-theorem R_154_card_eq : Cardinal.mk R_154 = Cardinal.aleph0 := by
-  have : Countable R_154 := P_149_R_154
-  have : Infinite R_154 := infinite_of_not_isNoetherianRing not_P_64_left_R_154
-  exact Cardinal.mk_eq_aleph0 R_154
-
 /-- **`DIM_000004` (left) for `RING_000154`: global dimension `3`.**  Every left ideal has
 `pd ≤ 2` (the ideals inside `M = (0, ℚ(i)/V₁)` have `pd ≤ 1`, including `M` itself via an infinite
 free presentation; the others are principal with kernel inside `M`), and `w.gl.dim ≥ 3`

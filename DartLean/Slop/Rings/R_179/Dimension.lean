@@ -80,17 +80,6 @@ theorem exists_strictMono_prime_chain : ∃ q : ℕ → PrimeSpectrum R_179, Str
 
 end R_179
 
-/-- **`ringKrullDim R_179 = ⊤`** (`DIM_000001`): `∏_{n ≥ 1} ℤ/2ⁿ` has an infinite strictly
-increasing chain of primes (`R_179.exists_strictMono_prime_chain`), built from the
-ultrafilter growth-rate primes `P U g` of `Catenary.lean`. -/
-@[dart_ring_fact]
-theorem R_179_krullDim_eq : ringClassicalKrullDim R_179 = ⊤ := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  obtain ⟨q, hq⟩ := R_179.exists_strictMono_prime_chain
-  refine ENat.WithBot.eq_top_iff_forall_ge.mpr fun N => ?_
-  exact Order.le_krullDim_iff.mpr
-    ⟨LTSeries.mk N (fun i : Fin (N + 1) => q i) fun i j hij => hq (show (i : ℕ) < j from hij), rfl⟩
-
 namespace R_179
 
 /-- `R_179 ↠ ℤ/4 ↠ 𝔽₂`, through the coordinate `ℤ/(2²)`. -/
@@ -121,43 +110,5 @@ theorem mul_two_of_even : ∀ a : ZMod (2 ^ (1 + 1)),
 noncomputable def v : R_179 := Pi.single (M := fun i : ℕ => ZMod (2 ^ (i + 1))) 1 2
 
 end R_179
-
-open R_179 in
-/-- **`DIM_000005` for `RING_000179`: weak global dimension `∞`.**  In the factor `ℤ/4`, the
-element `2` is a loop at the maximal ideal `(2)`; placed in that coordinate it is a loop of
-`R_179` at the kernel of `R_179 ↠ ℤ/4 ↠ 𝔽₂`. -/
-@[dart_ring_fact]
-theorem R_179_weakGlobalDim_eq : weakGlobalDim R_179 = ⊤ := by
-  have hIv : ∀ a : R_179, chi a = 0 → a * v = 0 := by
-    intro a ha
-    funext i
-    change a i * Pi.single (M := fun i : ℕ => ZMod (2 ^ (i + 1))) 1 2 i = 0
-    rcases eq_or_ne i 1 with rfl | hi
-    · rw [Pi.single_eq_same]; exact mul_two_of_even _ ha
-    · rw [Pi.single_eq_of_ne hi, mul_zero]
-  refine GlobalDimNonReduced.weakGlobalDim_eq_top_of_loop_char chi (fun k => ?_) (v := v) ?_ ?_
-    hIv (fun a ha => by rw [mul_comm]; exact hIv a ha)
-    { toFun := fun x => half (x.val 1)
-      map_zero' := by decide
-      map_add' := fun x y => half_add _ _ x.property y.property } ?_ ?_
-  · refine ⟨fun i => (k.val : ZMod (2 ^ (i + 1))), ?_⟩
-    rw [chi_apply]; revert k; decide
-  · change ZMod.castHom (show 2 ∣ 2 ^ (1 + 1) by norm_num) (ZMod 2) (Pi.single (M := fun i : ℕ => ZMod (2 ^ (i + 1))) 1 2 1) = 0
-    rw [Pi.single_eq_same]; decide
-  · intro h
-    have := congrFun h 1
-    change Pi.single (M := fun i : ℕ => ZMod (2 ^ (i + 1))) 1 2 1 = 0 at this
-    rw [Pi.single_eq_same] at this
-    exact absurd this (by decide)
-  · rintro r ⟨x, hx⟩
-    exact half_mul (r 1) (x 1) hx
-  · change half (Pi.single (M := fun i : ℕ => ZMod (2 ^ (i + 1))) 1 2 1) = 1
-    rw [Pi.single_eq_same]; decide
-
-/-- **`DIM_000004` for `RING_000179`: global dimension `∞`** (both sides, `R_179` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_179_globalDimension_eq : globalDimension.{0} R_179 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_179_weakGlobalDim_eq
 
 end DartLean

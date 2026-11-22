@@ -20,7 +20,7 @@ copy of `ℚ` is wrapped in the type synonym `R_19N` so that those actions are n
 itself.
 
 DART records `is_commutative = false` (`R_19_not_forall_mul_comm`), cardinality `ℵ₀`
-(`R_19_card_eq`), no `krull_dim` (and `R_19` is noncommutative, so `ringKrullDim`, which needs a
+(derived by the closure), no `krull_dim` (and `R_19` is noncommutative, so `ringKrullDim`, which needs a
 `CommSemiring`, is not statable anyway), and five subsets.  Two of the five — the left and right
 singular ideals — DART itself records as *derived* ("`Logic (rings) 487/488: has Left/Right
 singular ideal {0} <=== ring is nonsingular on the left/right`"), so, as for `RING_000206`, they

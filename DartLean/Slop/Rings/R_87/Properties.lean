@@ -8,6 +8,8 @@ public import DartLean.Slop.Triangular.TriangularCornerReflect
 public import DartLean.Slop.PI.PIModuleFinite
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.PI.KaplanskyFull
+public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 
@@ -347,5 +349,10 @@ theorem not_P_149_R_87 : ¬ P_149 R_87 := by
   exact R_87_not_countable
 
 end
+
+/-- **`PROP_000073` (nonsingular) for `RING_000087`**, on the right. -/
+@[dart_ring_property]
+theorem P_73_right_R_87 : P_73.right R_87 :=
+  R_87_isLeftNonsingular_mop
 
 end DartLean

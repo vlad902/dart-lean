@@ -91,32 +91,6 @@ theorem R_29_card_eq : Cardinal.mk R_29 = 32 := by
   rw [Cardinal.mk_fintype, R_29_fintypeCard_eq]
   rfl
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000029`: **`0`** on both
-sides, which DART deduces by *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring is
-Artinian on the left or right"*.  That rule is `T_544`, and the Artinian input is
-`P_63_left_R_29` (the ring is finite).
-
-Mathlib's `ringKrullDim` is commutative-only, so this uses `ringClassicalKrullDim` — the
-`Order.krullDim` of the poset of prime *two-sided* ideals — which
-`ringClassicalKrullDim_eq_ringKrullDim` shows agrees with `ringKrullDim` on commutative rings. -/
-@[dart_ring_fact]
-theorem R_29_krullDim_eq : ringClassicalKrullDim R_29 = 0 :=
-  T_544 (Or.inl P_63_left_R_29)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_29_krullDim_op_eq : ringClassicalKrullDim R_29ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_29_krullDim_eq
-
-/-- DART's `DIM_000002` (composition length) for `RING_000029`, **left** value: `5`. -/
-@[dart_ring_fact]
-theorem R_29_length_eq : Module.length R_29 R_29 = 5 := by
-  change Module.length (Triangular (ZMod 4) (ZMod 4) R_29N)
-    (Triangular (ZMod 4) (ZMod 4) R_29N) = 5
-  rw [length_triangular (ZMod 4) (ZMod 4) R_29N, R_29_bimod_length, length_zmod_four]
-  rfl
-
 /-- DART's `DIM_000002` (composition length) for `RING_000029`, **right** value: `5`. -/
 @[dart_ring_fact]
 theorem R_29_length_op_eq : Module.length R_29ᵐᵒᵖ R_29ᵐᵒᵖ = 5 := by
@@ -142,11 +116,6 @@ theorem R_29_jacobson_ne_bot : Ring.jacobson R_29 ≠ ⊥ := by
     rw [R_29_mem_jacobson_iff]; simp
   rw [h, Ideal.mem_bot, ← R_29.mk_zero, R_29.mk_eq_mk_iff] at this
   exact absurd this.2.2 (by decide)
-
-/-- **DART's `DIM_000007` for `RING_000029`**, left: Loewy length `2` (`J² = 0 ≠ J`). -/
-@[dart_ring_fact]
-theorem R_29_loewyLength_eq : loewyLengthLeft R_29 = 2 :=
-  loewyLengthLeft_eq_two_of_finite R_29_jacobson_sq_eq_bot R_29_jacobson_ne_bot
 
 /-- **DART's `DIM_000007` for `RING_000029`**, right: Loewy length `2`. -/
 @[dart_ring_fact]
@@ -233,13 +202,6 @@ theorem R_29_globalDimension_eq : globalDimension.{0} R_29 = ⊤ := by
   · change (((R_29.mk 2 0 0).fst.1.val / 2 : ℕ) : ZMod 2) = 1
     rw [R_29.fst_mk]; rfl
 
-/-- **`DIM_000004` (right) for `RING_000029`: global dimension `∞`** (Auslander). -/
-@[dart_ring_fact]
-theorem R_29_globalDimension_op_eq : globalDimension.{0} R_29ᵐᵒᵖ = ⊤ := by
-  have : IsNoetherianRing R_29 := isNoetherian_of_finite _ _
-  have : IsNoetherianRing R_29ᵐᵒᵖ := isNoetherian_of_finite _ _
-  rw [← globalDimension_eq_globalDimension_op, R_29_globalDimension_eq]
-
 /-- **`DIM_000005` for `RING_000029`: weak global dimension `∞`.** -/
 @[dart_ring_fact]
 theorem R_29_weakGlobalDim_eq : weakGlobalDim R_29 = ⊤ := by
@@ -257,14 +219,6 @@ theorem R_29_boolean (r : R_29) : r * r - r ∈ Ring.jacobson R_29 := by
   rw [this, R_29.mk_add_mk, R_29.fst_mk]
   have h : ∀ a : ZMod 4, (a * a + -a).val % 2 = 0 := by decide
   exact ⟨h a, h b⟩
-
-/-- **`DIM_000006` (left) for `RING_000029`: uniform dimension `3`** (left socle `J`, `2³`
-elements). -/
-@[dart_ring_fact]
-theorem R_29_udim_eq : udim R_29 R_29 = 3 := by
-  refine udim_self_eq_of_card_socle R_29_boolean ?_
-  rw [← SetLike.coe_sort_coe, R_29_socle_eq, Nat.card_eq_fintype_card]
-  rfl
 
 /-- **`DIM_000006` (right) for `RING_000029`: uniform dimension `3`** (right socle `J`). -/
 @[dart_ring_fact]

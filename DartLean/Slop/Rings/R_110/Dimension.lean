@@ -73,15 +73,4 @@ theorem R_110_length_eq (prm : R_110.Param.{u}) :
   rw [length_eq_of_ringEquiv (R_110EquivOpDual prm)]
   exact SkewSquareZero.length_op_dual_eq_two
 
-/-- **`DIM_000004` right for `RING_000110`: global dimension `∞`.**  `R_110ᵐᵒᵖ ≅ Dual k`, whose
-radical is a loop (`SkewSquareZero.globalDimension_dual_eq_top`); `R_110` is not right
-Noetherian, so Walker's theorem does not apply on this side. -/
-@[dart_ring_fact]
-theorem R_110_globalDimension_op_eq (prm : R_110.Param.{u}) :
-    globalDimension.{u} (R_110 prm)ᵐᵒᵖ = ⊤ := by
-  have e : (R_110 prm)ᵐᵒᵖ ≃+* SkewSquareZero.Dual prm.k :=
-    (RingEquiv.op (R_110EquivOpDual prm)).trans (RingEquiv.opOp _).symm
-  rw [globalDimension_eq_of_ringEquiv e]
-  exact SkewSquareZero.globalDimension_dual_eq_top
-
 end DartLean

@@ -9,24 +9,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_184_zeroDivisors_eq : zeroDivisors R_184 = {0} := by
-  dsimp [R_184, zeroDivisors]
-  ext x
-  exact (not_congr (mem_nonZeroDivisors_iff_ne_zero (M₀ := PowerSeries ℚ))).trans not_not
-
-@[dart_ring_fact]
-theorem R_184_idempotents_eq : idempotents R_184 = {0, 1} := by
-  dsimp [R_184, idempotents]
-  ext x
-  exact IsIdempotentElem.iff_eq_zero_or_one (G₀ := PowerSeries ℚ)
-
-@[dart_ring_fact]
-theorem R_184_nilpotents_eq : nilpotents R_184 = {0} := by
-  dsimp [R_184, nilpotents]
-  ext x
-  exact isNilpotent_iff_eq_zero
-
-@[dart_ring_fact]
 theorem R_184_units_eq : units R_184 = {f | PowerSeries.constantCoeff f ≠ 0} := by
   ext f
   change IsUnit (f : PowerSeries ℚ) ↔ ¬ PowerSeries.constantCoeff f = 0

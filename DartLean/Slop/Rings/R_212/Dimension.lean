@@ -145,16 +145,4 @@ theorem R_212_weakGlobalDim_eq (prm : R_212.Param.{u}) : weakGlobalDim (R_212 pr
   norm_cast at h
   omega
 
-/-- **DART's `DIM_000004` for `RING_000212`: `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_212_globalDimension_eq (prm : R_212.Param.{u}) : globalDimension.{u} (R_212 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_212_weakGlobalDim_eq prm)
-
-/-- **DART's `DIM_000004` (right) for `RING_000212`: `∞`** (`R_212` is commutative). -/
-@[dart_ring_fact]
-theorem R_212_globalDimension_op_eq (prm : R_212.Param.{u}) :
-    globalDimension.{u} (R_212 prm)ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite (R_212 prm)),
-    R_212_globalDimension_eq]
-
 end DartLean

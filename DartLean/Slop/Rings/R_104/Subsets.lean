@@ -10,13 +10,6 @@ public import Mathlib.RingTheory.MvPowerSeries.Inverse
 
 namespace DartLean
 
-/-- The nilradical of a product of domains is trivial. -/
-@[dart_ring_fact]
-theorem R_104_nilpotents_eq : nilpotents R_104 = {0} := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq, Set.mem_singleton_iff]
-  exact ⟨fun h ↦ h.eq_zero, fun h ↦ h ▸ IsNilpotent.zero⟩
-
 /-- **`soc(ℚ[[X,Y]]) = 0`**: `ℚ[[X,Y]]` is a domain (`MvPowerSeries` over a domain has no zero
 divisors) and `X` is a nonzero non-unit (it has zero constant term), so there are no minimal
 ideals. -/

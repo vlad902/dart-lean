@@ -37,16 +37,6 @@ theorem R_201_globalDimension_eq : globalDimension.{0} R_201 = 2 := by
     ((globalDimension_le_one_iff R_199).mpr P_70_left_R_199)
   exact h
 
-/-- **DART's `DIM_000004` (right) for `RING_000201`: `2`.**  `≤ 2`: `R_199` is right hereditary
-(`globalDimension_polynomial_op_le`); `≥ 2`: for the left Noetherian `R_201`, the left global
-dimension is at most the right one (`globalDimension_le_globalDimension_op`). -/
-@[dart_ring_fact]
-theorem R_201_globalDimension_op_eq : globalDimension.{0} R_201ᵐᵒᵖ = 2 := by
-  have : IsNoetherianRing R_201 := R_201_isNoetherianRing
-  refine le_antisymm ?_ (R_201_globalDimension_eq ▸ globalDimension_le_globalDimension_op R_201)
-  exact globalDimension_polynomial_op_le (S := R_199) 1
-    ((globalDimension_le_one_iff R_199ᵐᵒᵖ).mpr P_70_right_R_199)
-
 /-- **DART's `DIM_000005` for `RING_000201`: `2`.**  For the left Noetherian `R_201` the weak global
 dimension is the global dimension (`globalDimension_eq_weakGlobalDim`). -/
 @[dart_ring_fact]
@@ -71,10 +61,6 @@ theorem R_201_krullDim_op_eq : ringClassicalKrullDim R_201ᵐᵒᵖ = 2 := by
   exact R_201_krullDim_eq
 
 section
-/-- **DART's `DIM_000006` for `RING_000201`**, left: uniform dimension `2`. -/
-@[dart_ring_fact]
-theorem R_201_udim_eq : udim R_201 R_201 = 2 :=
-  UDC.udim_polynomial_matrix_of_isUniform (n := Fin 2) R_199.isUniform_left
 end
 
 section

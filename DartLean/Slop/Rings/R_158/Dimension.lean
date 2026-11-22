@@ -8,12 +8,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
-/-- **`#R_158 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_158`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_158_card_eq : Cardinal.mk R_158 = Cardinal.aleph0 := by
-  have : Countable R_158 := P_149_R_158
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ (MvPolynomial ℤ ℚ ⧸ R_158Ideal))
-
 /-- **`ringKrullDim R_158 = ⊤`** (`DIM_000001`): every countable commutative `ℚ`-algebra is a
 quotient of `R_158` (`R_158.exists_surjective`: send the variables `x_{3^k}`, indexed by the
 progression-free set of powers of `3`, anywhere and the rest to `0`); in particular so is the
@@ -34,10 +28,5 @@ increase under localization. -/
 @[dart_ring_fact]
 theorem R_158_weakGlobalDim_eq : weakGlobalDim R_158 = ⊤ :=
   GlobalDimNonReduced.weakGlobalDim_eq_top_of_localization R_158.AP.M R_158.AP.weakGlobalDim_L
-
-/-- **`globalDimension R_158 = ⊤`** (`DIM_000004`), from `R_158_weakGlobalDim_eq`. -/
-@[dart_ring_fact]
-theorem R_158_globalDimension_eq : globalDimension.{0} R_158 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_158_weakGlobalDim_eq
 
 end DartLean

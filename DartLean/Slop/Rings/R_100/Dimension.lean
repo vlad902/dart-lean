@@ -83,12 +83,6 @@ every finite length (`R_100.exists_ltSeries`). -/
 theorem R_100_krullDim_eq (prm : R_100.Param) : ringClassicalKrullDim (R_100 prm) = ⊤ :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (Order.krullDim_eq_top_iff.mpr ⟨R_100.exists_ltSeries prm⟩)
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_100_krullDim_op_eq (prm : R_100.Param) :
-    ringClassicalKrullDim (R_100 prm)ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]; exact R_100_krullDim_eq prm
-
 /-- **DART `DIM_000004` for `RING_000100` is `∞`**: for a regular ring the global dimension equals
 the Krull dimension (`IsRegularRing.globalDimension_eq_ringKrullDim`, Serre / Auslander–Buchsbaum,
 mathlib PR #29699), and `R_100 prm` is regular (`R_100.isRegularRing`) of Krull dimension `∞`. -/

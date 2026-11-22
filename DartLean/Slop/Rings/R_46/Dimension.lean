@@ -68,19 +68,6 @@ end R_46.Uniform
 @[dart_ring_fact]
 theorem R_46_card_eq : Cardinal.mk R_46 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 _
 
-/-- DART's `DIM_000002` (composition length) for `RING_000046` (Varadarajan's left-not-right
-co-Hopfian ring): `∞`.  The Jacobson radical of `R_46` is not nil (`not_P_22_R_46`), whereas an
-Artinian ring is semiprimary and so has a nilpotent — in particular nil — radical. -/
-@[dart_ring_fact]
-theorem R_46_length_eq : Module.length R_46 R_46 = ⊤ :=
-  length_self_eq_top_of_not_P_22 not_P_22_R_46
-
-/-- DART's `DIM_000002` (composition length) for `RING_000046`, **right** value: `∞`.
-`P_22` (nil Jacobson radical) is symmetric, so the same refutation covers `R_46ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_46_length_op_eq : Module.length R_46ᵐᵒᵖ R_46ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_not_P_22 not_P_22_R_46
-
 /-- **DART's `DIM_000001` for `RING_000046`: `1`.**  `[[F₂, F₂], [0, ℤ_(2)]]` has the classical
 Krull dimension of its diagonal `F₂ × ℤ_(2)`, i.e. `max 0 1`. -/
 @[dart_ring_fact]
@@ -110,14 +97,6 @@ non-projective left ideal. -/
 theorem R_46_globalDimension_eq : globalDimension.{0} R_46 = 2 :=
   le_antisymm R_46_globalDimension_le_two
     (GlobalDimNonReduced.two_le_globalDimension_of_not_P_72_left not_P_72_left_R_46)
-
-/-- **`DIM_000004` (right) for `RING_000046`: global dimension `2`** (Auslander: `R_46` is
-Noetherian on both sides). -/
-@[dart_ring_fact]
-theorem R_46_globalDimension_op_eq : globalDimension.{0} R_46ᵐᵒᵖ = 2 := by
-  have : IsNoetherianRing R_46 := P_64_left_R_46
-  have : IsNoetherianRing R_46ᵐᵒᵖ := P_64_right_R_46
-  rw [← globalDimension_eq_globalDimension_op, R_46_globalDimension_eq]
 
 /-- **`DIM_000005` for `RING_000046`: weak global dimension `2`** (left Noetherian). -/
 @[dart_ring_fact]

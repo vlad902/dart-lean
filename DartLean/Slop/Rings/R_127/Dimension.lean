@@ -31,12 +31,4 @@ theorem R_127_krullDim_eq (prm : R_127.Param.{u}) : ringClassicalKrullDim (R_127
   rw [TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul (R := S_127 prm) (S := R_127 prm)]
   exact R_127.two_le_ringKrullDim prm
 
-/-- **`#R_127 = ℵ₀`** (DART `DIM_000003`): for every parameter, countable, and infinite since `ringKrullDim = 2 ≠ 0`. -/
-@[dart_ring_fact]
-theorem R_127_card_eq (prm : R_127.Param.{u}) : Cardinal.mk (R_127 prm) = Cardinal.aleph0 := by
-  have : Countable (R_127 prm) := P_149_R_127 prm
-  have : Infinite (R_127 prm) := infinite_of_ringKrullDim_ne_zero (by
-    rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans (R_127_krullDim_eq _))]; norm_num)
-  exact Cardinal.mk_eq_aleph0 _
-
 end DartLean

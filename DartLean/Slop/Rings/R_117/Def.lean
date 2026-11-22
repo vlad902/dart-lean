@@ -27,7 +27,7 @@ It is a commutative domain (`UniqueSums ℚ` gives `NoZeroDivisors`), countably 
 records classical Krull dimension `1`, Jacobson radical `{0}`, and (all consequences of being a
 domain) nilpotents `{0}`, zero divisors `{0}`, idempotents `{0, 1}`.
 
-The Krull dimension is proved in `Dimension.lean` (`R_117_krullDim_eq`) and the Jacobson
+The Krull dimension is derived by the closure and the Jacobson
 radical in `Subsets.lean` (`R_117_jacobson_eq`); `P_153_R_117` (in `Properties.lean`) proves that `ℚ[ℚ]` is an almost
 Dedekind domain.  The shared level-tower presentation `ℚ[ℚ] = ⋃_N ℚ[(1/N)ℤ]` lives in
 `DartLean/Slop/Rings/R_117/RatGroupAlgebraLevels.lean`. -/

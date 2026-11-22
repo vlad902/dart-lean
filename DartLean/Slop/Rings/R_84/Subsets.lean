@@ -10,29 +10,6 @@ open Cardinal Filter Topology
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_84_zeroDivisors_eq : zeroDivisors R_84 = {0} := by
-  dsimp [R_84, zeroDivisors]
-  simp
-
-@[dart_ring_fact]
-theorem R_84_idempotents_eq : idempotents R_84 = {0, 1} := by
-  dsimp [R_84, idempotents]
-  ext x
-  simp only [IsIdempotentElem, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro h
-    have h2 : x * (x - 1) = 0 := by linear_combination h
-    rcases mul_eq_zero.mp h2 with h0 | h1
-    · exact Or.inl h0
-    · exact Or.inr (sub_eq_zero.mp h1)
-  · rintro (rfl | rfl) <;> simp
-
-@[dart_ring_fact]
-theorem R_84_nilpotents_eq : nilpotents R_84 = {0} := by
-  dsimp [R_84, nilpotents]
-  simp
-
-@[dart_ring_fact]
 theorem R_84_units_eq : units R_84 = {x : PadicInt 2 | ‖x‖ = 1} := by
   ext x
   exact PadicInt.isUnit_iff

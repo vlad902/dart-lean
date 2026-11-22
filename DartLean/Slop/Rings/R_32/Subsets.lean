@@ -10,21 +10,6 @@ open Cardinal Polynomial
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_32_jacobson_eq : Ring.jacobson R_32 = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Submodule.mem_bot]
-  by_contra hx0
-  obtain ⟨p, rfl⟩ := Ideal.Quotient.mk_surjective x
-  have hne : p.eval 1 ≠ 0 ∨ p.eval (-1) ≠ 0 := by
-    rw [← not_and_or]
-    rintro ⟨h1, h2⟩
-    exact hx0 (R_32_toPairQuot_injective (by rw [R_32_toPairQuot_mk, h1, h2]; exact (map_zero _).symm))
-  rcases hne with hn | hn
-  · exact R_32_not_mem_jacobson_of_ne_zero (by norm_num) hn hx
-  · exact R_32_not_mem_jacobson_of_ne_zero (by norm_num) hn hx
-
-@[dart_ring_fact]
 theorem R_32_nilpotents_eq : nilpotents R_32 = {0} := by
   dsimp [R_32, nilpotents]
   ext x

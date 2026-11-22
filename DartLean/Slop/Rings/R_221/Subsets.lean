@@ -15,24 +15,6 @@ namespace DartLean
 DART records the Jacobson radical, the nilpotents, both singular ideals and both socles as `{0}`.
 -/
 
-/-- DART's `SUBSET_000001` (Jacobson radical) for `RING_000221`: `{0}` (`P_6_R_221`). -/
-@[dart_ring_fact]
-theorem R_221_jacobson_eq : Ring.jacobson R_221 = ⊥ := P_6_R_221
-
-@[dart_ring_fact]
-theorem R_221_nilpotents_eq : nilpotents R_221 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_221_singularIdeal_eq : singularIdeal R_221 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
-@[dart_ring_fact]
-theorem R_221_singularIdeal_op_eq : singularIdeal R_221ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
 /-- DART's `SUBSET_000008` (left socle) for `RING_000221`: `{0}`.  The coordinate evaluations
 separate points into `ℤ`. -/
 @[dart_ring_fact]

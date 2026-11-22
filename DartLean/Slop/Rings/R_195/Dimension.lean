@@ -11,13 +11,6 @@ public import Mathlib.RingTheory.KrullDimension.PID
 
 namespace DartLean
 
-/-- **`#R_195 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since it surjects onto `ℤ`. -/
-@[dart_ring_fact]
-theorem R_195_card_eq : Cardinal.mk R_195 = Cardinal.aleph0 := by
-  have : Countable R_195 := P_149_R_195
-  have : Infinite R_195 := Infinite.of_surjective πa πa_surjective
-  exact Cardinal.mk_eq_aleph0 R_195
-
 /-- **DART's `DIM_000001` for `RING_000195`: `1`.**  The diagonal map
 `R_195 ↠ ℤ × ℤ/2 × ℤ × ℤ/2` has as kernel the strictly upper triangular part, whose cube is `0`,
 so the classical Krull dimension is that of the commutative ring `ℤ × ℤ/2 × ℤ × ℤ/2`, namely
@@ -102,13 +95,6 @@ theorem R_195_globalDimension_eq : globalDimension.{0} R_195 = 2 := by
     R_195.not_projective_span)
   rw [globalDimension_eq_of_ringEquiv R_195.equiv]
   exact R_195.globalDimension_R'_le
-
-/-- **DART's `DIM_000004` for `RING_000195`, right: `2`** (two-sided Noetherian, Auslander). -/
-@[dart_ring_fact]
-theorem R_195_globalDimension_op_eq : globalDimension.{0} R_195ᵐᵒᵖ = 2 := by
-  have : IsNoetherianRing R_195 := P_64_left_R_195
-  have : IsNoetherianRing R_195ᵐᵒᵖ := P_64_right_R_195
-  rw [← globalDimension_eq_globalDimension_op, R_195_globalDimension_eq]
 
 /-- **DART's `DIM_000005` for `RING_000195`: `2`** (left Noetherian). -/
 @[dart_ring_fact]

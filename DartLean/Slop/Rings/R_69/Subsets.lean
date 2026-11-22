@@ -10,24 +10,6 @@ namespace DartLean
 open KrullPoly
 
 @[dart_ring_fact]
-theorem R_69_zeroDivisors_eq : zeroDivisors R_69 = {0} := by
-  dsimp [zeroDivisors]
-  ext r
-  simp [mem_nonZeroDivisors_iff_ne_zero]
-
-@[dart_ring_fact]
-theorem R_69_nilpotents_eq : nilpotents R_69 = {0} := by
-  dsimp [nilpotents]
-  ext r
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_69_idempotents_eq : idempotents R_69 = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-@[dart_ring_fact]
 theorem R_69_units_eq : units R_69 = (IsLocalRing.maximalIdeal R_69 : Set R_69)ᶜ :=
   units_eq_compl_maximalIdeal R_69
 

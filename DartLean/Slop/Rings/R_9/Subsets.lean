@@ -9,27 +9,6 @@ public import DartLean.Slop.Radicals.NilpotentsLemmas
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000001`** (Jacobson radical) for `RING_000009`: `{0}`. `R_9` is finite,
-hence Artinian, hence Jacobson (`IsJacobsonRing`), and reduced (`n` squarefree), so its Jacobson
-radical is the radical of `⊥`, which is `⊥` by reducedness. -/
-@[dart_ring_fact]
-theorem R_9_jacobson_eq (prm : R_9.Param) : Ring.jacobson (R_9 prm) = ⊥ := by
-  have hfin : Finite (R_9 prm) := inferInstanceAs (Finite (ZMod prm.n))
-  have hart : IsArtinianRing (R_9 prm) := isArtinian_of_finite
-  have hj : IsJacobsonRing (R_9 prm) := inferInstance
-  have hred : IsReduced (R_9 prm) := isReduced_zmod.mpr (Or.inl prm.squarefree)
-  have hrad := Ideal.radical_eq_jacobson (R := R_9 prm) ⊥
-  rwa [Ideal.jacobson_bot, Ideal.radical_bot_of_isReduced, eq_comm] at hrad
-
-/-- **DART's `SUBSET_000003`** (nilpotents) for `RING_000009`: `{0}` — `R_9` is reduced,
-`n` being squarefree. -/
-@[dart_ring_fact]
-theorem R_9_nilpotents_eq (prm : R_9.Param) : nilpotents (R_9 prm) = {0} := by
-  have hred : IsReduced (R_9 prm) := isReduced_zmod.mpr (Or.inl prm.squarefree)
-  dsimp only [nilpotents]
-  ext x
-  rw [Set.mem_ofPred_eq, Set.mem_singleton_iff, isNilpotent_iff_eq_zero]
-
 /-- The unit/coprimality dictionary for `R_9`, stated for a general element (not just a `Nat`
 cast): `x` is a unit iff `x.val` is coprime to `n`. -/
 theorem R_9_isUnit_iff_coprime (prm : R_9.Param) (x : R_9 prm) :

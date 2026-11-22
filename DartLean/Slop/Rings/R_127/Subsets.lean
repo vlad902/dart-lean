@@ -20,13 +20,6 @@ universe u
 variable (prm : R_127.Param.{u})
 
 @[dart_ring_fact]
-theorem R_127_idempotents_eq : idempotents (R_127 prm) = {0, 1} := by
-  ext x
-  simp only [idempotents, Set.mem_insert_iff, Set.mem_singleton_iff]
-  exact ⟨IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing,
-    fun h => h.elim (fun h => h ▸ IsIdempotentElem.zero) (fun h => h ▸ IsIdempotentElem.one)⟩
-
-@[dart_ring_fact]
 theorem R_127_units_eq :
     units (R_127 prm) =
       { x | ∃ a b : S_127 prm, IsUnit b ∧

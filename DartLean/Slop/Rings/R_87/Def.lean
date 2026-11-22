@@ -34,7 +34,7 @@ actions are not installed on `ℍ` itself.
 DART records `is_commutative = false` (`R_87_not_forall_mul_comm`), `krull_dim = 0` (not statable
 here: `ringKrullDim` needs a `CommSemiring`), cardinality `𝔠` (`R_87_card_eq`), composition length
 `4` on the left and `3` on the right (no Mathlib API), and two subsets: both singular ideals are
-`{0}` (`R_87_singularIdeal_eq`, `R_87_singularIdeal_op_eq`), which is
+`{0}` (derived by the closure from `P_73_right_R_87`), which is
 `Triangular.isLeftNonsingular` / `..._op` for a triangular ring over two division rings.
 -/
 

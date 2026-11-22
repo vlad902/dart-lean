@@ -41,11 +41,6 @@ field means there are no minimal ideals"*.  All three hypotheses are on hand for
 
 theorem R_103_not_isField : ¬ IsField R_103 := fun h => R_103_not_isDomain h.isDomain
 
-@[dart_ring_fact]
-theorem R_103_socle_eq : Ring.socle R_103 = ⊥ :=
-  socle_eq_bot_of_isReduced (R := R_103)
-    (fun e he => R_103.isIdempotentElem_eq e he) R_103_not_isField
-
 /-! # `RING_000103` is semiprimitive: `J(ℚ[M]) = 0`
 
 DART's own reason for `PROP_000006` is "since the units are `ℚ`, one can use the characterization
@@ -160,53 +155,6 @@ theorem coeff_Phi (f : MonoidAlgebra ℚ M_103) (n : ℕ+) :
     rw [Finsupp.notMem_support_iff.mp hmem, zero_smul, Polynomial.coeff_zero]
 
 end R_103.Char
-
-/-- **`RING_000103` is semiprimitive**: `J(ℚ[M]) = 0`. -/
-@[dart_ring_fact]
-theorem R_103_jacobson_eq : Ring.jacobson R_103 = ⊥ := by
-  change Ring.jacobson (MonoidAlgebra ℚ M_103) = ⊥
-  rw [Submodule.eq_bot_iff]
-  intro f hf
-  have hJ : ∀ y, IsUnit (1 + y * f) := fun y =>
-    TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hf y
-  -- Step 1: every character kills `f`.
-  have hPhi : ∀ w : ℚ, R_103.Char.Phi w f = 0 := by
-    intro w
-    by_contra hg
-    have hu := (hJ (MonoidAlgebra.single ((⟨w, 1⟩ : L_103) : M_103) (1 : ℚ))).map (R_103.Char.Phi w)
-    have hX : R_103.Char.chiM w ((⟨w, 1⟩ : L_103) : M_103) = (X : ℚ[X]) := by
-      rw [R_103.Char.chiM_coe]; simp
-    rw [map_add, map_one, map_mul, R_103.Char.Phi_single, hX, one_smul] at hu
-    have hdeg : (1 + X * R_103.Char.Phi w f).natDegree = 1 + (R_103.Char.Phi w f).natDegree := by
-      rw [natDegree_add_eq_right_of_natDegree_lt, natDegree_mul X_ne_zero hg, natDegree_X]
-      rw [natDegree_one, natDegree_mul X_ne_zero hg, natDegree_X]
-      omega
-    rw [natDegree_eq_zero_of_isUnit hu] at hdeg
-    omega
-  -- Step 2: hence every coefficient of `f` away from the identity vanishes.
-  have hcoeff : ∀ (w : ℚ) (n : ℕ+), f.coeff ((⟨w, n⟩ : L_103) : M_103) = 0 := fun w n => by
-    rw [← R_103.Char.coeff_Phi w f n, hPhi w, Polynomial.coeff_zero]
-  -- Step 3: so `f` is a scalar.
-  have hsingle : f = MonoidAlgebra.single (1 : M_103) (f.coeff 1) := by
-    refine MonoidAlgebra.ext (Finsupp.ext fun p => ?_)
-    induction p using WithOne.recOneCoe with
-    | one => simp
-    | coe l =>
-      rw [show ((l : M_103)) = ((⟨l.val, l.len⟩ : L_103) : M_103) by cases l; rfl, hcoeff]
-      rw [MonoidAlgebra.coeff_single, Finsupp.single_eq_of_ne WithOne.coe_ne_one]
-  -- Step 4: a nonzero scalar is a unit, and `J` contains no unit.
-  have hc1 : f.coeff 1 = 0 := by
-    by_contra hc
-    obtain ⟨c, hcdef⟩ : ∃ c : ℚ, f.coeff 1 = c := ⟨_, rfl⟩
-    rw [hcdef] at hc hsingle
-    have key : (-(MonoidAlgebra.single (1 : M_103) c⁻¹)) * f = -1 := by
-      rw [hsingle, neg_mul, MonoidAlgebra.single_mul_single, one_mul, inv_mul_cancel₀ hc,
-        ← MonoidAlgebra.one_def]
-    have hu := hJ (-(MonoidAlgebra.single (1 : M_103) c⁻¹))
-    rw [key, add_neg_cancel] at hu
-    exact not_isUnit_zero hu
-  rw [hsingle, hc1]
-  simp
 
 namespace R_103
 

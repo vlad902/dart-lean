@@ -22,16 +22,6 @@ theorem R_80_not_isNoetherianRing_right (prm : R_80.Param.{u}) :
   not_isNoetherianRing_op_of_orthogonalIdempotents
     (R_80.eDiag_orthogonalIdempotents prm) (R_80.eDiag_ne_zero prm)
 
-@[dart_ring_fact]
-theorem R_80_length_eq (prm : R_80.Param.{u}) :
-    Module.length (R_80 prm) (R_80 prm) = ⊤ :=
-  length_self_eq_top_of_not_isNoetherianRing (R_80_not_isNoetherianRing_left prm)
-
-@[dart_ring_fact]
-theorem R_80_length_op_eq (prm : R_80.Param.{u}) :
-    Module.length (R_80 prm)ᵐᵒᵖ (R_80 prm)ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top_of_not_isNoetherianRing (R_80_not_isNoetherianRing_right prm)
-
 /-! ## `DIM_000003` (cardinality): `#R_80 = #F ^ ℵ₀` -/
 
 namespace R_80

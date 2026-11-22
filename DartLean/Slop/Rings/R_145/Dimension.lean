@@ -63,20 +63,4 @@ theorem TT145_not_isDomain : ¬ IsDomain TT145 := by
   rcases mul_eq_zero.mp hsq with h0 | h0 <;>
   exact hm (by simpa using congrArg TrivSqZeroExt.snd h0)
 
-/-- **`DIM_000005` for `RING_000145`: weak global dimension `∞`.**  The localization
-`(R_145)_{ℳ'} ≅ D₁ ⋉ (F/D₁)` is a (maximal) valuation ring with nonzero nilpotents, so it has
-infinite weak global dimension (Osofsky 1969 with Jensen's remark,
-`OsofskyChain.weakGlobalDim_eq_top`), and localization does not raise weak global dimension. -/
-@[dart_ring_fact]
-theorem R_145_weakGlobalDim_eq : weakGlobalDim (R_145 prm) = ⊤ :=
-  GlobalDimNonReduced.weakGlobalDim_eq_top_of_localization (Mprime145 prm).primeCompl
-    (GlobalDimNonReduced.weakGlobalDim_eq_top_of_ringEquiv_uniserial
-      localizationAtMprime145Equiv TT145_isMaximalValuationRing.1 TT145_not_isDomain)
-
-/-- **`DIM_000004` for `RING_000145`: global dimension `∞`** (both sides, `R_145` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_145_globalDimension_eq : globalDimension.{0} (R_145 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_145_weakGlobalDim_eq
-
 end DartLean

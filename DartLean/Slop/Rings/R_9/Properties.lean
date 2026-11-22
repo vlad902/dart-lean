@@ -7,6 +7,7 @@ public import DartLean.RingProperties.P_3.Def
 public import DartLean.RingProperties.P_43.Def
 public import DartLean.RingProperties.P_5.Def
 public import DartLean.Slop.Rings.R_9.CRT
+public import DartLean.RingProperties.P_10.Def
 
 @[expose] public section
 
@@ -98,5 +99,10 @@ theorem not_P_152_R_9 (prm : R_9.Param) : ¬ P_152 (R_9 prm) := by
   omega
 
 end
+
+/-- **`PROP_000010` (reduced) for `RING_000009`**. -/
+@[dart_ring_property]
+theorem P_10_R_9 (prm : R_9.Param) : P_10 (R_9 prm) :=
+  isReduced_zmod.mpr (Or.inl prm.squarefree)
 
 end DartLean

@@ -12,26 +12,6 @@ public import DartLean.Slop.Socle.SocleSingularConstructions
 
 namespace DartLean
 
-/-- `SUBSET_000001`: the Jacobson radical of `R_93` is `{0}`.
-
-`R_93` is left primitive — `V = ℕ →₀ ℚ` is a simple `R_93`-module (the socle already contains all
-rank-one maps, so `R_93` moves any nonzero vector to any vector) and the action is faithful
-(`R_93` *is* a ring of endomorphisms of `V`).  The radical annihilates every simple module, so it
-is `0`. -/
-@[dart_ring_fact]
-theorem R_93_jacobson_eq : Ring.jacobson R_93 = ⊥ := by
-  have hjac : Module.jacobson R_93 (ℕ →₀ ℚ) = ⊥ := IsSimpleModule.jacobson_eq_bot _ _
-  refine eq_bot_iff.mpr fun x hx => ?_
-  have hzero : ∀ m : ℕ →₀ ℚ, R_93.toEnd x m = 0 := by
-    intro m
-    have hmem : x • m ∈ Module.jacobson R_93 (ℕ →₀ ℚ) :=
-      Ring.jacobson_smul_top_le _ _ (Submodule.smul_mem_smul hx Submodule.mem_top)
-    rw [hjac] at hmem
-    exact (Submodule.mem_bot _).mp hmem
-  refine (Submodule.mem_bot _).mpr (R_93.toEnd_injective ?_)
-  rw [map_zero]
-  exact LinearMap.ext hzero
-
 /-- `R_93` is von Neumann regular, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_93_zeroDivisors_eq : zeroDivisors R_93 = (units R_93)ᶜ :=

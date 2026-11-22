@@ -36,15 +36,6 @@ theorem R_14_card_eq (prm : R_14.Param) : Cardinal.mk (R_14 prm) = Cardinal.alep
       simpa using congrFun (congrFun h2 i) i
   exact Cardinal.mk_eq_aleph0 _
 
-/-- **`RING_000014` has classical Krull dimension `0`** (`DIM_000001`).  `T_n(ℚ)` is Artinian
-(`UpperTri.isArtinianRing_UT`), and every nontrivial Artinian ring has classical Krull
-dimension `0`. -/
-@[dart_ring_fact]
-theorem R_14_krullDim_eq (prm : R_14.Param) :
-    ringClassicalKrullDim (R_14 prm) = 0 := by
-  have h : IsArtinianRing (R_14 prm) := UpperTri.isArtinianRing_UT prm.n ℚ
-  exact @ringClassicalKrullDim_eq_zero_of_isArtinianRing (R_14 prm) _ _ h
-
 /-! ## `DIM_000002` (composition length) `= n(n+1)/2`, both sides
 
 DaRT records `left_dimension = right_dimension = $n(n+1)/2$` for `RING_000014`.  Both come from

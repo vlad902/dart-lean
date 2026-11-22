@@ -20,49 +20,6 @@ instance : IsReduced R_220 :=
     rw [map_pow, map_zero] at this
     exact IsNilpotent.eq_zero ⟨k, this⟩⟩
 
-/-- DART's `SUBSET_000001` (Jacobson radical) for `RING_000220`: `{0}` (`P_6_R_220`). -/
-@[dart_ring_fact]
-theorem R_220_jacobson_eq : Ring.jacobson R_220 = ⊥ := P_6_R_220
-
-/-- DART's `SUBSET_000003` (nilpotents) for `RING_000220`: `{0}`. -/
-@[dart_ring_fact]
-theorem R_220_nilpotents_eq : nilpotents R_220 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-/-- DART's `SUBSET_000004` (idempotents) for `RING_000220`: `{0, 1}` (`P_37_R_220`). -/
-@[dart_ring_fact]
-theorem R_220_idempotents_eq : idempotents R_220 = {0, 1} := by
-  ext x
-  refine ⟨fun hx ↦ P_37_R_220 x hx, ?_⟩
-  rintro (rfl | rfl)
-  · exact IsIdempotentElem.zero
-  · exact IsIdempotentElem.one
-
-/-- DART's `SUBSET_000006` (left singular ideal) for `RING_000220`: `{0}`; `R_220` is reduced. -/
-@[dart_ring_fact]
-theorem R_220_singularIdeal_eq : singularIdeal R_220 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
-/-- DART's `SUBSET_000005` (right singular ideal) for `RING_000220`: `{0}`. -/
-@[dart_ring_fact]
-theorem R_220_singularIdeal_op_eq : singularIdeal R_220ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
-/-- DART's `SUBSET_000008` (left socle) for `RING_000220`: `{0}` (`DartLean.R_220_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_220_socle_eq : Ring.socle R_220 = ⊥ :=
-  socle_eq_bot_of_intHom_separating fun b hb ↦ by
-    by_contra hc
-    push Not at hc
-    exact hb (eq_zero_of_ψ fun n ↦ hc (ψ n).toAddMonoidHom)
-
-/-- DART's `SUBSET_000007` (right socle) for `RING_000220`: `{0}`; `R_220` is commutative. -/
-@[dart_ring_fact]
-theorem R_220_socle_op_eq : Ring.socle R_220ᵐᵒᵖ = ⊥ := by
-  rw [socle_op_eq_map_toOpposite, R_220_socle_eq, Ideal.map_bot]
-
 /-- DART's `SUBSET_000011` (prime radical) for `RING_000220`: `{0}`; its elements are nilpotent
 and `R_220` is reduced. -/
 @[dart_ring_fact]

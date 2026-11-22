@@ -11,13 +11,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_184_krullDim_eq : ringClassicalKrullDim R_184 = 1 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  dsimp [R_184]
-  exact IsPrincipalIdealRing.ringKrullDim_eq_one (PowerSeries ℚ)
-    (IsDiscreteValuationRing.not_isField (PowerSeries ℚ))
-
 /-- **`#R_184 = 𝔠`** (DART `DIM_000003`): `ℚ[[X]]` is `ℕ → ℚ` as a set. -/
 @[dart_ring_fact]
 theorem R_184_card_eq : Cardinal.mk R_184 = Cardinal.continuum :=

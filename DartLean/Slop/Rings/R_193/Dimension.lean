@@ -30,17 +30,4 @@ theorem R_193_card_eq : Cardinal.mk R_193 = Cardinal.aleph0 := by
   have : Infinite R_193 := Infinite.of_surjective (evalInt 0) (evalInt_surjective 0)
   exact Cardinal.mk_eq_aleph0 R_193
 
-/-- DART `DIM_000004` (left) for `RING_000193`: **`2`**.  `Int(ℤ)` is a countable Prüfer domain,
-hence semihereditary (`T_408`), so `gl.dim ≤ 2`; it is not Noetherian, hence not Dedekind, hence
-not hereditary (`gl.dim ≥ 2`). -/
-@[dart_ring_fact]
-theorem R_193_globalDimension_eq : globalDimension.{0} R_193 = 2 := by
-  have : Countable R_193 := Cardinal.mk_le_aleph0_iff.mp R_193_card_eq.le
-  have hc : IsMulCommutative R_193 := inferInstance
-  have h71 : P_71.left R_193 :=
-    (T_408.mp ⟨P_112_R_193, hc⟩).2.2.elim id
-      (RingProperty.left_iff_right_of_isMulCommutative hc).mpr
-  exact globalDimension_eq_two_of_countable_of_not_P_111 h71
-    (not_P_111_of_not_P_64_left not_P_64_left_R_193)
-
 end DartLean

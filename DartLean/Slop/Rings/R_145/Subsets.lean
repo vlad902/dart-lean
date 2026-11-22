@@ -16,12 +16,6 @@ namespace DartLean
 
 variable {prm : R_145.Param}
 
-/-- DART's recorded subset `Idempotents = {0,1}`: `R_144` is a domain, and the square-zero part
-kills every other candidate. -/
-@[dart_ring_fact]
-theorem R_145_idempotents_eq : idempotents (R_145 prm) = {0, 1} :=
-  idempotents_trivSqZeroExt (R := R_144 prm) (M := Mod145 prm)
-
 /-- **DART's `SUBSET_000001` for `RING_000145`**: `J(R_145)` is the preimage under
 `R_145 = T(R_144, Q/S_ℳ) → R_144` of `J(R_144) = M144₁ ∩ M144₂`; i.e. `x ∈ J(R_145)` iff
 `x.fst ∈ M144₁ ∩ M144₂`. -/

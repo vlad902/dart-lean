@@ -110,13 +110,6 @@ theorem R_164_card_eq : Cardinal.mk R_164 = 32 := by
   rw [← Nat.cast_card, R_164_natCard_eq]
   norm_cast
 
-@[dart_ring_fact]
-theorem R_164_krullDim_eq : ringClassicalKrullDim R_164 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  refine le_antisymm ?_ Order.krullDim_nonneg
-  rw [← Nat.cast_zero, ← Ring.krullDimLE_iff]
-  exact Ring.KrullDimLE.mk₀ fun P hP ↦ IsArtinianRing.isMaximal_of_isPrime P
-
 /-- **DART's `DIM_000002` for `RING_000164`** (composition length): `5`, since `|R| = 2^5` and the
 only simple module is the residue field `𝔽₂`. -/
 @[dart_ring_fact]

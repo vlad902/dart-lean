@@ -25,24 +25,6 @@ theorem R_25_card_eq : Cardinal.mk R_25 = 256 := by
   rw [Cardinal.mk_fintype, hcard]
   norm_num
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000025`: **`0`** on both
-sides, which DART deduces by *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring is
-Artinian on the left or right"*.  That rule is `T_544`, and the Artinian input is
-`P_63_left_R_25` (the ring is finite).
-
-Mathlib's `ringKrullDim` is commutative-only, so this uses `ringClassicalKrullDim` — the
-`Order.krullDim` of the poset of prime *two-sided* ideals — which
-`ringClassicalKrullDim_eq_ringKrullDim` shows agrees with `ringKrullDim` on commutative rings. -/
-@[dart_ring_fact]
-theorem R_25_krullDim_eq : ringClassicalKrullDim R_25 = 0 :=
-  T_544 (Or.inl P_63_left_R_25)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_25_krullDim_op_eq : ringClassicalKrullDim R_25ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_25_krullDim_eq
-
 theorem R_25_natCard_eq : Nat.card R_25 = 2 ^ 8 := by
   have h := R_25_card_eq
   rw [Cardinal.mk_fintype] at h
@@ -54,11 +36,6 @@ theorem R_25_boolean : ∀ r : R_25, r * r - r ∈ Ring.jacobson R_25 := by
   intro r
   rw [← SetLike.mem_coe, R_25_jacobson_eq, Set.mem_ofPred_eq, ← R_25.Aux.aug_apply, map_sub, map_mul]
   exact (by decide : ∀ t : ZMod 2, t * t - t = 0) _
-
-/-- **DART's `DIM_000002` for `RING_000025`**, left: `8` (`|R| = 2^8`, residue field `𝔽₂`). -/
-@[dart_ring_fact]
-theorem R_25_length_eq : Module.length R_25 R_25 = 8 :=
-  length_self_eq_of_boolean R_25_boolean R_25_natCard_eq
 
 /-- **DART's `DIM_000002` for `RING_000025`**, right: `8`. -/
 @[dart_ring_fact]
@@ -184,13 +161,6 @@ theorem R_25_jacobson_pow_five : Ring.jacobson R_25 ^ 5 = ⊥ := R_25.Aux.jacobs
 
 theorem R_25_jacobson_pow_four_ne_bot : Ring.jacobson R_25 ^ 4 ≠ ⊥ :=
   R_25.Aux.jacobson_pow_four_ne_bot
-
-/-- **`DIM_000007` (left) for `RING_000025`: Loewy length `5`** (`J⁵ = 0 ≠ J⁴`). -/
-@[dart_ring_fact]
-theorem R_25_loewyLength_eq : loewyLengthLeft R_25 = 5 := by
-  have := loewyLengthLeft_eq_succ_of_finite (R := R_25) (n := 4) R_25_jacobson_pow_five
-    R_25_jacobson_pow_four_ne_bot
-  simpa using this
 
 /-- **`DIM_000007` (right) for `RING_000025`: Loewy length `5`.** -/
 @[dart_ring_fact]

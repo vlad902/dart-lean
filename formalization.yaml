@@ -182,9 +182,9 @@ alignment:
       module: "DartLean.Rings.R_1.Properties"
       status: proved
       note: "Ring/property facts: `@[dart_ring_property]`; most are derived by the closure, not stated."
-    - source: "dart_data RING_000001 Krull dimension"
-      lean: "DartLean.R_1_krullDim_eq"
-      module: "DartLean.Rings.R_1.Dimension"
+    - source: "dart_data RING_000001 units"
+      lean: "DartLean.R_1_units_eq"
+      module: "DartLean.Rings.R_1.Subsets"
       status: proved
       note: "Subset and dimension facts: `@[dart_ring_fact]`."
     - source: "Closure of all tagged facts under all tagged rules"

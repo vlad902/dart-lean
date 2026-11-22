@@ -41,9 +41,9 @@ this presentation is chosen because it makes "set every `yᵢ` to `0`" literally
 ### DART's recorded data
 
 * Jacobson radical `{0}` (`SUBSET_000001`) — `R_208_jacobson_eq`.
-* Nilpotents `{0}` (`SUBSET_000003`) — `R_208_nilpotents_eq`.
+* Nilpotents `{0}` (`SUBSET_000003`) — derived by the closure.
 * Left/right singular ideal `{0}` (`SUBSET_000005` / `SUBSET_000006`) —
-  `R_208_singularIdeal_eq` / `R_208_singularIdeal_op_eq`.
+  derived by the closure.
 * Directly-input properties, three *true* — `PROP_000001` (commutative), `PROP_000006`
   (semiprimitive), `PROP_000010` (reduced) — and six *false* — `PROP_000024` (semilocal),
   `PROP_000039` (orthogonally finite), `PROP_000067` (Bezout), `PROP_000070` (hereditary),

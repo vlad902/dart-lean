@@ -9,16 +9,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
-/-- **`#R_125 = ℵ₀`** (DART `DIM_000003`): `R_125 ≃+* R_44`. -/
-@[dart_ring_fact]
-theorem R_125_card_eq : Cardinal.mk R_125 = Cardinal.aleph0 :=
-  (Cardinal.mk_congr R_125RingEquiv.toEquiv).trans R_44_card_eq
-
-/-- **DART's `DIM_000001` for `RING_000125`: `0`.**  `R_125 ≃+* R_44`, which has dimension `0`. -/
-@[dart_ring_fact]
-theorem R_125_krullDim_eq : ringClassicalKrullDim R_125 = 0 := by
-  rw [ringClassicalKrullDim_eq_of_ringEquiv R_125RingEquiv, R_44_krullDim_eq]
-
 open R_44.P156 in
 /-- **`DIM_000005` for `RING_000125`: weak global dimension `∞`**: the loop of `R_44`
 (`R_44.loop_data`) transported along `R_125 ≃+* R_44`. -/
@@ -50,21 +40,10 @@ theorem R_125_weakGlobalDim_eq : weakGlobalDim R_125 = ⊤ := by
     congr 1
     exact Subtype.ext (e.apply_symm_apply _)
 
-/-- **`DIM_000004` (left) for `RING_000125`: global dimension `∞`** (`R_125 ≃+* R_44`). -/
-@[dart_ring_fact]
-theorem R_125_globalDimension_eq : globalDimension.{0} R_125 = ⊤ := by
-  rw [globalDimension_eq_of_ringEquiv R_125RingEquiv, R_44_globalDimension_eq]
-
 /-- **Loewy length** of `R_125 ≅ R_44` (left): `ω + 1` (`R_44_loewyLength_eq`). -/
 @[dart_ring_fact]
 theorem R_125_loewyLength_eq :
     loewyLengthLeft R_125 = ((Ordinal.omega0 + 1 : Ordinal.{0}) : WithTop Ordinal.{0}) := by
   rw [loewyLengthLeft_ringEquiv R_125RingEquiv, R_44_loewyLength_eq]
-
-/-- **`DIM_000004` (right) for `RING_000125`: global dimension `∞`** (`R_125ᵐᵒᵖ ≃+* R_44ᵐᵒᵖ`,
-`R_44_globalDimension_op_eq`). -/
-@[dart_ring_fact]
-theorem R_125_globalDimension_op_eq : globalDimension.{0} R_125ᵐᵒᵖ = ⊤ := by
-  rw [globalDimension_eq_of_ringEquiv (RingEquiv.op R_125RingEquiv), R_44_globalDimension_op_eq]
 
 end DartLean

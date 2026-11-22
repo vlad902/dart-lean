@@ -7,31 +7,6 @@ public import DartLean.Slop.Framework.UnitsConstructions
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_120_zeroDivisors_eq : zeroDivisors R_120 = {0} := by
-  dsimp [zeroDivisors]
-  ext r
-  simp [mem_nonZeroDivisors_iff_ne_zero]
-
-@[dart_ring_fact]
-theorem R_120_nilpotents_eq : nilpotents R_120 = {0} := by
-  dsimp [nilpotents]
-  ext r
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_120_idempotents_eq : idempotents R_120 = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  simp only [IsIdempotentElem, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro h
-    have h2 : r * (r - 1) = 0 := by rw [mul_sub, mul_one, h, sub_self]
-    rcases mul_eq_zero.mp h2 with h0 | h1
-    · exact Or.inl h0
-    · exact Or.inr (sub_eq_zero.mp h1)
-  · rintro (rfl | rfl) <;> simp
-
 /-- Cohn's monoid has no nontrivial units: a product with nonempty `x`-part never collapses to
 `1`, and `yⁿ yᵐ = 1` forces `n = m = 0`. -/
 theorem M_120.isUnit_iff_eq_one (g : M_120) : IsUnit g ↔ g = 1 := by

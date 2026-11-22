@@ -35,8 +35,7 @@ of the inductive relation `R_35Rel`.
 instances of it carry the rest of this file:
 
 * evaluating at `s = v = w = z = 1`, `t = u = x = y = 0` (i.e. `A = B = I₂` scalar) gives a
-  surjection `R_35 → ℚ`, hence `Nontrivial R_35`, `Infinite R_35` and DART's cardinality `ℵ₀`
-  (`R_35_card_eq`);
+  surjection `R_35 → ℚ`, hence `Nontrivial R_35`, `Infinite R_35` and DART's cardinality `ℵ₀`;
 * evaluating in `M₂(ℚ)` at the *block-diagonal* `A = diag(M, N)`, `B = diag(M⁻¹, N⁻¹)` with two
   non-commuting unipotent matrices `M`, `N` shows `s` and `v` do not commute in `R_35`, which is
   DART's `is_commutative = false` (`R_35_not_forall_mul_comm`).

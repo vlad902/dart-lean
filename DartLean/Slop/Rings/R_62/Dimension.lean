@@ -41,22 +41,4 @@ theorem R_62_loewyLength_eq (prm : R_62.Param.{u}) : loewyLengthLeft (R_62 prm) 
     rw [h, Ideal.mem_bot] at hmem
     exact hw (by simpa using congrArg TrivSqZeroExt.snd hmem)
 
-/-- **`DIM_000005` for `RING_000062`: weak global dimension `∞`.**  `ℚ` is a direct summand of the
-`ℚ`-space `V`, so `(0, m)` is a loop at the square-zero ideal `0 ⊕ V`
-(`GlobalDimNonReduced.weakGlobalDim_tsze_eq_top`). -/
-@[dart_ring_fact]
-theorem R_62_weakGlobalDim_eq (prm : R_62.Param.{u}) : weakGlobalDim (R_62 prm) = ⊤ := by
-  have : Nontrivial prm.V := by
-    by_contra h
-    rw [not_nontrivial_iff_subsingleton] at h
-    exact prm.not_finiteDimensional inferInstance
-  obtain ⟨f, m, hm⟩ := GlobalDimNonReduced.exists_linearMap_eq_one ℚ (V := prm.V)
-  exact GlobalDimNonReduced.weakGlobalDim_tsze_eq_top f hm
-
-/-- **`DIM_000004` for `RING_000062`: global dimension `∞`** (`R_62` is commutative, so this is
-both sides). -/
-@[dart_ring_fact]
-theorem R_62_globalDimension_eq (prm : R_62.Param.{u}) : globalDimension.{u} (R_62 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_62_weakGlobalDim_eq prm)
-
 end DartLean

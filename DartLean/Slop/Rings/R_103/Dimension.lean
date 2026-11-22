@@ -125,20 +125,4 @@ theorem R_103_ringKrullDim_ne_top : ringKrullDim R_103 ≠ ⊤ := by
   rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_103_krullDim_eq)]
   decide
 
-/-- **`DIM_000005` for `RING_000103`: weak global dimension `1`.**  Every localization of
-Hochster's ring at a prime is a valuation domain (`R_103.isDomain_localization`,
-`R_103.ideal_total_localization`), so `w.gl.dim ≤ 1`
-(`weakGlobalDim_le_one_of_localization_valuation`); it is not `0` because a von Neumann regular
-ring has Krull dimension `0`, while `R_103` has Krull dimension `1`. -/
-@[dart_ring_fact]
-theorem R_103_weakGlobalDim_eq : weakGlobalDim R_103 = 1 := by
-  refine weakGlobalDim_eq_one R_103 ?_ fun h0 => ?_
-  · exact weakGlobalDim_le_one_of_localization_valuation
-      (fun P _ => R_103.isDomain_localization P)
-      (fun P _ => R_103.ideal_total_localization P)
-  · have h := ringKrullDim_eq_zero_of_isVonNeumannRegular
-      ((weakGlobalDim_eq_zero_iff R_103).mp h0)
-    rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_103_krullDim_eq)] at h
-    exact one_ne_zero h
-
 end DartLean

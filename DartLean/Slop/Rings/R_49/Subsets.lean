@@ -12,23 +12,6 @@ open Cardinal
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_49_idempotents_eq : idempotents R_49 = {0, 1} := by
-  dsimp [R_49, idempotents]
-  ext e
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro he
-    have he' : e * e = e := he
-    rcases IsLocalRing.isUnit_or_isUnit_one_sub_self e with hu | hu
-    · right
-      have h0 : e * (e - 1) = 0 := by linear_combination he'
-      exact sub_eq_zero.mp ((IsUnit.mul_right_eq_zero hu).mp h0)
-    · left
-      have h0 : e * (1 - e) = 0 := by linear_combination -he'
-      exact (IsUnit.mul_left_eq_zero hu).mp h0
-  · rintro (rfl | rfl) <;> simp [IsIdempotentElem]
-
 /-- **Nilpotents** of `ℝ[x]/(x²)`: the elements with zero constant term. -/
 @[dart_ring_fact]
 theorem R_49_nilpotents_eq : nilpotents R_49 = {x | TrivSqZeroExt.fst x = 0} :=

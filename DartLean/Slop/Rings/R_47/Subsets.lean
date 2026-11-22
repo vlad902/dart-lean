@@ -12,29 +12,6 @@ open Cardinal
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_47_idempotents_eq : idempotents R_47 = {0, 1} := by
-  ext x
-  simp only [idempotents, Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro hx'
-    have hx : IsIdempotentElem x := hx'
-    have hev : IsIdempotentElem (ε_47 x) := by
-      change ε_47 x * ε_47 x = ε_47 x
-      rw [← map_mul, hx]
-    rcases IsIdempotentElem.iff_eq_zero_or_one.mp hev with h | h
-    · exact Or.inl (IsIdempotentElem.eq_zero_of_isNilpotent hx
-        (R_47_isNilpotent_of_ε_eq_zero h))
-    · refine Or.inr ?_
-      have h1 : ε_47 (1 - x) = 0 := by simp [h]
-      have h1s : IsIdempotentElem (1 - x) := IsIdempotentElem.one_sub hx
-      have h2 := IsIdempotentElem.eq_zero_of_isNilpotent h1s
-        (R_47_isNilpotent_of_ε_eq_zero h1)
-      exact (sub_eq_zero.mp h2).symm
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- The Jacobson radical of `RING_000047` is the maximal ideal `ker ε_47`: the elements with
 vanishing residue at `x = 0`. -/
 theorem R_47_mem_jacobson_iff (z : R_47) : z ∈ Ring.jacobson R_47 ↔ ε_47 z = 0 := by

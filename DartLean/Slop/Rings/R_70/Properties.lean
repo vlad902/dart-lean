@@ -75,9 +75,7 @@ the *order* of the Laurent symbol, developed in `Order.lean` with no Laurent ser
    `d_W ≥ 1` — contradiction.
 
 Therefore `σ = shiftUp` is **not** a sum of an idempotent and a unit of `R_70`, and `R_70` is not
-clean.  (Note the same `σ` witnesses `¬ P_41` in `ShiftPair.lean`.)
-
-This proof does **not** use `R_70_jacobson_eq`. -/
+clean.  (Note the same `σ` witnesses `¬ P_41` in `ShiftPair.lean`.) -/
 
 /-- **Every idempotent of `R_70` has Laurent order `≥ 0`** — it is upper triangular from some row
 on. -/

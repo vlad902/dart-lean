@@ -36,21 +36,6 @@ theorem R_202_globalDimension_eq_two :
   rw [ringClassicalKrullDim_eq_ringKrullDim, ((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_202_krullDim_eq)] at h
   exact h
 
-/-- **DART's `DIM_000004` (left) for `RING_000203`: `2`.**  Global dimension is a Morita
-invariant (`globalDimension_matrix`), and `gl.dim R_202 = 2`. -/
-@[dart_ring_fact]
-theorem R_203_globalDimension_eq : globalDimension.{0} R_203 = 2 := by
-  change globalDimension.{0} (Matrix (Fin 3) (Fin 3) R_202) = 2
-  rw [globalDimension_matrix]
-  exact R_202_globalDimension_eq_two.1
-
-/-- **DART's `DIM_000004` (right) for `RING_000203`: `2`** (`globalDimension_matrix_op`). -/
-@[dart_ring_fact]
-theorem R_203_globalDimension_op_eq : globalDimension.{0} R_203ᵐᵒᵖ = 2 := by
-  change globalDimension.{0} (Matrix (Fin 3) (Fin 3) R_202)ᵐᵒᵖ = 2
-  rw [globalDimension_matrix_op]
-  exact R_202_globalDimension_eq_two.2
-
 /-- **DART's `DIM_000005` for `RING_000203`: `2`.**  `R_202` is Noetherian, so the weak global
 dimension of `M₃(R_202)` is `gl.dim R_202` (`weakGlobalDim_matrix_of_isNoetherianRing`). -/
 @[dart_ring_fact]
@@ -60,10 +45,6 @@ theorem R_203_weakGlobalDim_eq : weakGlobalDim R_203 = 2 := by
   exact R_202_globalDimension_eq_two.1
 
 section
-/-- **DART's `DIM_000006` for `RING_000203`**, left: uniform dimension `3`. -/
-@[dart_ring_fact]
-theorem R_203_udim_eq : udim R_203 R_203 = 3 :=
-  UDC.udim_matrix_of_isDomain (n := Fin 3) (R := R_202)
 end
 
 section

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_145.Def
-public import DartLean.Slop.Rings.R_145.Subsets
+public import DartLean.Slop.Rings.R_145.Properties
 
 @[expose] public section
 
@@ -83,14 +83,9 @@ theorem R_147_idempotents_subset :
         (R_147 prm)) := by
   intro z hz
   have hzz : (z : R_145 prm × (R_145 prm)) * z = z := hz
-  have h1 : z.1 ∈ idempotents (R_145 prm) := by
-    change z.1 * z.1 = z.1
-    exact congrArg Prod.fst hzz
-  have h2 : z.2 ∈ idempotents (R_145 prm) := by
-    change z.2 * z.2 = z.2
-    exact congrArg Prod.snd hzz
-  rw [R_145_idempotents_eq] at h1 h2
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at h1 h2 ⊢
+  have h1 : z.1 = 0 ∨ z.1 = 1 := P_37_R_145 prm z.1 (congrArg Prod.fst hzz)
+  have h2 : z.2 = 0 ∨ z.2 = 1 := P_37_R_145 prm z.2 (congrArg Prod.snd hzz)
+  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2
   · exact Or.inl (Prod.ext h1 h2)
   · exact Or.inr (Or.inl (Prod.ext h1 h2))

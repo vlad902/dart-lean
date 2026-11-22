@@ -26,9 +26,9 @@ so `EvConst (⊤ : Subring ℤ)` places no condition on the eventual value — p
 
 `is_commutative: true`, `krull_dim: (unknown)`, and three subsets:
 
-* Nilpotents `{0}` (`SUBSET_000003`) — `R_168_nilpotents_eq`, from reducedness.
-* Right singular ideal `{0}` (`SUBSET_000005`) — `R_168_singularIdeal_op_eq`.
-* Left singular ideal `{0}` (`SUBSET_000006`) — `R_168_singularIdeal_eq`.
+* Nilpotents `{0}` (`SUBSET_000003`) — derived by the closure.
+* Right singular ideal `{0}` (`SUBSET_000005`) — derived by the closure.
+* Left singular ideal `{0}` (`SUBSET_000006`) — derived by the closure.
 
 (Both singular ideals come from reducedness via `isLeftNonsingular_of_isReduced`, per this
 project's left-handed convention with the right-hand statement taken on `R_168ᵐᵒᵖ`.)

@@ -5,6 +5,8 @@ public import DartLean.Slop.Rings.R_209.Def
 public import DartLean.RingProperties.P_149.Def
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable
+public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 
@@ -46,5 +48,10 @@ theorem P_149_R_209 : P_149 R_209 := by
   exact (hr.mono hsub).to_subtype
 
 end
+
+/-- **`PROP_000073` (nonsingular) for `RING_000209`**, on the right. -/
+@[dart_ring_property]
+theorem P_73_right_R_209 : P_73.right R_209 :=
+  isLeftNonsingular_of_isReduced inferInstance
 
 end DartLean

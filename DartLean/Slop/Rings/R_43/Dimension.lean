@@ -28,20 +28,6 @@ theorem R_43_krullDim_eq : ringClassicalKrullDim R_43 = 1 := by
   exact IsPrincipalIdealRing.ringKrullDim_eq_one ℤ (by
     simpa using (Int.not_isField))
 
-/-- DART's `DIM_000002` (composition length) for `RING_000043`: `∞`.  `R_43` is a
-commutative ring of nonzero Krull dimension (`R_43_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_43_length_eq : Module.length R_43 R_43 = ⊤ := by
-  have hnt : Nontrivial R_43 := by unfold R_43; infer_instance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_43_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000043`, **right** value: `∞`.
-`R_43` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_43_length_op_eq : Module.length R_43ᵐᵒᵖ R_43ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_43]; exact R_43_length_eq
-
 /-- The `2`-component of `⨁_p ℤ/pℤ`. -/
 noncomputable def R_43M.coordTwo : R_43M →+ ZMod 2 :=
   DFinsupp.evalAddMonoidHom (β := fun p : Nat.Primes => ZMod (p : ℕ)) R_43M.primeTwo
@@ -75,11 +61,5 @@ theorem R_43_weakGlobalDim_eq : weakGlobalDim R_43 = ⊤ := by
       rw [R_43M.coordTwo_zsmul]; simp only [eq_intCast] at ha; rw [ha, zero_mul])
     R_43M.coordTwo_single (fun a ha => hsm a (by simpa using ha))
     (fun a ha => hsm a (by simpa using ha))
-
-/-- **`DIM_000004` for `RING_000043`: global dimension `∞`** (both sides, `R_43` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_43_globalDimension_eq : globalDimension.{0} R_43 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_43_weakGlobalDim_eq
 
 end DartLean

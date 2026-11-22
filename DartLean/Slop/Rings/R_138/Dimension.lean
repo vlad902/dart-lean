@@ -92,11 +92,4 @@ Both halves are obtained without the structure theorem `Â ≅ K[[ζ₁,ζ₂,ζ
 theorem R_138_krullDim_eq : ringClassicalKrullDim R_138 = 2 :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (le_antisymm R_138_ringKrullDim_le_two R_138_two_le_ringKrullDim)
 
-/-- **`#R_138 = ℵ₀`** (DART `DIM_000003`): countable, and infinite as a domain that is not a field. -/
-@[dart_ring_fact]
-theorem R_138_card_eq : Cardinal.mk R_138 = Cardinal.aleph0 := by
-  have : Countable R_138 := P_149_R_138
-  have : Infinite R_138 := infinite_of_not_isField R_138_not_isField
-  exact Cardinal.mk_eq_aleph0 R_138
-
 end DartLean

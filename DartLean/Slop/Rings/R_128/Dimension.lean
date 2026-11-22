@@ -420,12 +420,4 @@ theorem R_128_krullDim_op_eq (prm : R_128.Param) :
   rw [ringClassicalKrullDim_op]
   exact R_128_krullDim_eq prm
 
-/-- **`#R_128 = ℵ₀`** (DART `DIM_000003`): for every parameter, countable, and infinite since `ringKrullDim = 1 ≠ 0`. -/
-@[dart_ring_fact]
-theorem R_128_card_eq (prm : R_128.Param) : Cardinal.mk (R_128 prm) = Cardinal.aleph0 := by
-  have : Countable (R_128 prm) := P_149_R_128 prm
-  have : Infinite (R_128 prm) := infinite_of_ringKrullDim_ne_zero (by
-    rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans (R_128_krullDim_eq _))]; norm_num)
-  exact Cardinal.mk_eq_aleph0 _
-
 end DartLean

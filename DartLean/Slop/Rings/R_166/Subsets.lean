@@ -7,27 +7,6 @@ public import DartLean.Slop.Framework.UnitsConstructions
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_166_jacobson_eq : Ring.jacobson R_166 = ⊥ := R_166.jacobson_eq_bot
-
-@[dart_ring_fact]
-theorem R_166_zeroDivisors_eq : zeroDivisors R_166 = {0} := by
-  dsimp [R_166, zeroDivisors]
-  ext x
-  exact (not_congr (mem_nonZeroDivisors_iff_ne_zero (M₀ := FreeAlgebra ℤ ℕ))).trans not_not
-
-@[dart_ring_fact]
-theorem R_166_idempotents_eq : idempotents R_166 = {0, 1} := by
-  dsimp [R_166, idempotents]
-  ext x
-  exact IsIdempotentElem.iff_eq_zero_or_one (G₀ := FreeAlgebra ℤ ℕ)
-
-@[dart_ring_fact]
-theorem R_166_nilpotents_eq : nilpotents R_166 = {0} := by
-  dsimp [R_166, nilpotents]
-  ext x
-  exact isNilpotent_iff_eq_zero
-
 /-- The units of `ℤ⟨x_0, x_1, …⟩` are `±1`. -/
 @[dart_ring_fact]
 theorem R_166_units_eq : units R_166 = {1, -1} := by

@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_65.Def
 public import DartLean.Slop.Excellence.LocalizationExcellent
+public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 
@@ -49,5 +50,10 @@ theorem P_149_R_65 : P_149 R_65 := by
   exact R_65_countable
 
 end
+
+/-- **`PROP_000008` (domain) for `RING_000065`**. -/
+@[dart_ring_property]
+theorem P_8_R_65 : P_8 R_65 :=
+  (inferInstance : IsDomain R_65)
 
 end DartLean

@@ -10,26 +10,6 @@ public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 
 namespace DartLean
 
-/-- `SUBSET_000001`: the Jacobson radical of `R_58` is `{0}`.
-
-A nonzero `j ∈ J(R_58)` lifts to an infinite-rank `f ∈ T`, so `a * j * b = 1` for suitable `a, b`
-(`exists_mul_mul_eq_one_of_not_fg_range`).  Then `a * j` is again in the radical (a left ideal) and
-has a right inverse, which `not_mul_eq_one_of_mem_jacobson` rules out. -/
-@[dart_ring_fact]
-theorem R_58_jacobson_eq : Ring.jacobson R_58 = ⊥ := by
-  refine eq_bot_iff.mpr fun j hj => ?_
-  by_contra hj0
-  rw [Submodule.mem_bot] at hj0
-  obtain ⟨f, rfl⟩ := R_58.mk_surjective j
-  have hfS : f ∉ R_58S := fun h => hj0 (R_58.mk_eq_zero_iff.mpr h)
-  have hfg : ¬ (LinearMap.range (f : Module.End ℚ (ℕ →₀ ℚ))).FG := fun h => hfS (mem_R_58S.mpr h)
-  obtain ⟨g, h, hgh⟩ :=
-    exists_mul_mul_eq_one_of_not_fg_range rank_R_15_module (f : Module.End ℚ (ℕ →₀ ℚ)) hfg
-  have hmap : R_58.mk g * R_58.mk f * R_58.mk h = (1 : R_58) := by
-    rw [← map_mul, ← map_mul]
-    exact (congrArg R_58.mk hgh).trans (map_one _)
-  exact not_mul_eq_one_of_mem_jacobson (Submodule.smul_mem _ (R_58.mk g) hj) hmap
-
 /-- **A simple ring that is not semisimple has zero socle**: by `IsSimpleRing.tfae`, for a simple
 ring "semisimple" is equivalent to "there exists a minimal left ideal", and the socle is the
 supremum of the atoms. -/
@@ -38,16 +18,6 @@ theorem socle_eq_bot_of_isSimpleRing {S : Type*} [Ring S] [IsSimpleRing S]
   have hna : ¬ ∃ I : Ideal S, IsAtom I := fun ha => h ((IsSimpleRing.tfae.out 3 1).mp ha)
   rw [socle_eq_sSup_atoms]
   exact sSup_eq_bot.mpr fun I hI => absurd ⟨I, hI⟩ hna
-
-@[dart_ring_fact]
-theorem R_58_socle_eq : Ring.socle R_58 = ⊥ :=
-  have : IsSimpleRing R_58 := P_3_R_58
-  socle_eq_bot_of_isSimpleRing not_P_5_R_58
-
-@[dart_ring_fact]
-theorem R_58_socle_op_eq : Ring.socle R_58ᵐᵒᵖ = ⊥ :=
-  have : IsSimpleRing R_58ᵐᵒᵖ := P_3.symmetric P_3_R_58
-  socle_eq_bot_of_isSimpleRing (fun h => not_P_5_R_58 ((P_5.symmetric_iff R_58).mpr h))
 
 /-- `R_58` is von Neumann regular, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]

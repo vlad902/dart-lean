@@ -209,30 +209,6 @@ theorem ringKrullDim_finiteAdeleRing : ringKrullDim (FiniteAdeleRing ℤ ℚ) = 
 
 end R_151
 
-/-- **DART records `RING_000151`'s Krull dimension as `∞`, and it is.**
-
-`𝔸_ℚ = InfiniteAdeleRing ℚ × 𝔸ᶠ_ℚ` and the second projection is surjective, so it is enough to
-find arbitrarily long chains of primes in the finite adeles `𝔸ᶠ_ℚ = ∏'_p ℚ_p` (the infinite factor
-is a finite product of fields and contributes nothing).  Each coordinate `ℚ_p` is a *field*, so no
-chain is visible at any single place; but through a nonprincipal ultrafilter `𝒰` on the places the
-valuations `ord_p` combine into a nonstandard `ℤ`, and
-
-  `P_k = {x | ∀ m, ord_p (x p) ≥ m · p^k for 𝒰-almost all p}`,   `P_0 ⊋ P_1 ⊋ P_2 ⊋ ⋯`
-
-is an infinite chain of primes (strict because the adele with `p`-th coordinate `π_p^(p^(k+1))`
-lies in `P_k` but not in `P_{k+1}`).  Note the ultrafilter must refine the cofinite filter: that is
-what makes `P_k` closed under multiplication by an arbitrary adele, which is integral only at
-cofinitely many places.  See `DartLean/Slop/Dimension/UltrafilterOrdChain.lean`. -/
-@[dart_ring_fact]
-theorem R_151_krullDim_eq : ringClassicalKrullDim R_151 = ⊤ := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  refine le_antisymm le_top ?_
-  have hsurj : Function.Surjective
-      (RingHom.snd (InfiniteAdeleRing ℚ) (FiniteAdeleRing ℤ ℚ)) := fun b => ⟨(0, b), rfl⟩
-  have hle := ringKrullDim_le_of_surjective _ hsurj
-  rw [R_151.ringKrullDim_finiteAdeleRing] at hle
-  rwa [ringKrullDim_eq_of_ringEquiv R_151.equiv]
-
 /-- Every completion `ℚ_v` of `ℚ` at a finite place has cardinality `𝔠` (`ℚ_v ≅ ℚ_p`). -/
 theorem R_151.mk_adicCompletion (v : IsDedekindDomain.HeightOneSpectrum ℤ) :
     Cardinal.mk (v.adicCompletion ℚ) = Cardinal.continuum := by

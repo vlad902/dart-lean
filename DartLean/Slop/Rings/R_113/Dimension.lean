@@ -10,17 +10,6 @@ public import DartLean.Slop.Rings.R_113.Uniform
 
 namespace DartLean
 
-/-- **`#R_113 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since the normal-form coordinates contain `𝔽₂[X]`. -/
-@[dart_ring_fact]
-theorem R_113_card_eq : Cardinal.mk R_113 = Cardinal.aleph0 := by
-  have : Countable R_113 := P_149_R_113
-  have : Infinite R_113 := by
-    refine Infinite.of_injective (fun p : Polynomial (ZMod 2) =>
-      R_113.coordEquiv.symm ⟨0, 0, p, 0, 0, 0, 0, 0, 0⟩) fun p q h => ?_
-    have := congrArg R_113.coordEquiv h
-    simpa using congrArg R_113.Coord.g this
-  exact Cardinal.mk_eq_aleph0 R_113
-
 namespace R_113
 
 open Polynomial Coord
@@ -82,12 +71,6 @@ theorem R_113_weakGlobalDim_eq : weakGlobalDim R_113 = ⊤ := by
   · change (coordEquiv v).g = 1
     rw [hcv]; simp [gen]
 
-open R_113 GlobalDimNonReduced in
-/-- **`DIM_000004` (left) for `RING_000113`: global dimension `∞`** (`gl.dim ≥ w.gl.dim`). -/
-@[dart_ring_fact]
-theorem R_113_globalDimension_eq : globalDimension.{0} R_113 = ⊤ :=
-  globalDimension_eq_top_of_weakGlobalDim_eq_top R_113_weakGlobalDim_eq
-
 namespace R_113
 
 open Coord MulOpposite
@@ -103,47 +86,6 @@ noncomputable def chiOp : R_113ᵐᵒᵖ →+* ZMod 2 where
 theorem chiOp_apply (x : R_113ᵐᵒᵖ) : chiOp x = (coordEquiv x.unop).f0 := rfl
 
 end R_113
-
-open R_113 Coord MulOpposite GlobalDimNonReduced in
-/-- **`DIM_000004` (right) for `RING_000113`: global dimension `∞`.**  A loop for right
-modules: with `χ = f₀` and `v = b₀`, `b₀ n = f₀(n) b₀ = 0` for `n ∈ ker f₀` (`gen4_mul_eq`),
-`n b₀ ≠ b₀` (its `r₀`-coordinate is `f₀(n) = 0`), and `r₀` (the constant `b₀`-coefficient) is a
-right `R`-linear map `ker f₀ → 𝔽₂` with `r₀(b₀) = 1`. -/
-@[dart_ring_fact]
-theorem R_113_globalDimension_op_eq : globalDimension.{0} R_113ᵐᵒᵖ = ⊤ := by
-  refine globalDimension_eq_top_of_weakGlobalDim_eq_top ?_
-  have hsurj : Function.Surjective chiOp := fun c =>
-    ⟨op (algebraMap (ZMod 2) R_113 c), by simp [chiOp_apply, Algebra.algebraMap_eq_smul_one]⟩
-  set v : R_113ᵐᵒᵖ := op (coordEquiv.symm (gen 4)) with hv
-  have hcv : coordEquiv v.unop = gen 4 := by simp [hv]
-  have hvχ : chiOp v = 0 := by rw [chiOp_apply, hcv]; rfl
-  let β : RingHom.ker chiOp →+ ZMod 2 :=
-    { toFun := fun x => r0 (coordEquiv x.val.unop)
-      map_zero' := by simp [r0]
-      map_add' := fun x y => by simp [r0] }
-  refine weakGlobalDim_eq_top_of_loop_char' chiOp hsurj hvχ ?_ ?_ β ?_ ?_
-  · intro a ha
-    have h0 : (coordEquiv a.unop).f0 = 0 := ha
-    apply MulOpposite.unop_injective
-    apply coordEquiv.injective
-    rw [unop_mul, map_mul, hcv, gen4_mul_eq, h0]
-    simp
-  · intro a ha h
-    have h0 : (coordEquiv a.unop).f0 = 0 := ha
-    have := congrArg (fun y : R_113ᵐᵒᵖ => r0 (coordEquiv y.unop)) h
-    have hq : (qq (coordEquiv a.unop)).coeff 0 = 0 := by rw [qq_coeff_zero, h0]
-    simp only [unop_mul, map_mul, hcv, r0, mul_n0, Polynomial.coeff_add,
-      Polynomial.mul_coeff_zero, hq, zero_mul, Polynomial.coeff_X_zero] at this
-    simp [gen] at this
-  · intro r x
-    have h0 : (coordEquiv x.val.unop).f0 = 0 := x.property
-    change r0 (coordEquiv (x.val.unop * r.unop)) = chiOp r * r0 (coordEquiv x.val.unop)
-    have hq : (qq (coordEquiv x.val.unop)).coeff 0 = 0 := by rw [qq_coeff_zero, h0]
-    rw [map_mul, chiOp_apply]
-    simp only [r0, mul_n0, Polynomial.coeff_add, Polynomial.mul_coeff_zero, hq, zero_mul,
-      zero_add, Polynomial.coeff_X_zero, Polynomial.coeff_C_zero]
-  · change r0 (coordEquiv v.unop) = 1
-    rw [hcv]; simp [gen, r0]
 
 section
 /-- **DART's `DIM_000006` for `RING_000113`**, left: uniform dimension `7`.  (The right uniform

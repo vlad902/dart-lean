@@ -24,6 +24,8 @@ public import DartLean.Slop.RingTheorems.T_91
 public import DartLean.Slop.RingTheorems.T_475
 public import DartLean.Slop.RingTheorems.T_138
 public import DartLean.Slop.RingProperties.P_95.Meta
+public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 
@@ -527,5 +529,10 @@ theorem P_178_R_217 : P_178 R_217 :=
   P_178.well_defined R_217.equivUT.symm (P_178_UT (K := ZMod 2) (m := 2) (by norm_num))
 
 end
+
+/-- **`PROP_000073` (nonsingular) for `RING_000217`**, on the right. -/
+@[dart_ring_property]
+theorem P_73_right_R_217 : P_73.right R_217 :=
+  R_217_isLeftNonsingular_mop
 
 end DartLean

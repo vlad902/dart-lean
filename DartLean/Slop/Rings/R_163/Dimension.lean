@@ -97,13 +97,6 @@ theorem toFree_surjective : Function.Surjective toFree := by
 
 end R_163
 
-/-- **`#R_163 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since it surjects onto `𝔽₂[X]`. -/
-@[dart_ring_fact]
-theorem R_163_card_eq : Cardinal.mk R_163 = Cardinal.aleph0 := by
-  have : Countable R_163 := P_149_R_163
-  have : Infinite R_163 := Infinite.of_surjective _ toPoly163_surjective
-  exact Cardinal.mk_eq_aleph0 R_163
-
 section
 open R_163 in
 /-- **`DIM_000005` for `RING_000163`: weak global dimension `∞`.**  The right annihilator of each
@@ -117,18 +110,9 @@ theorem R_163_weakGlobalDim_eq : weakGlobalDim R_163 = ⊤ := by
 end
 
 section
-/-- **`DIM_000004` (left) for `RING_000163`: global dimension `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_163_globalDimension_eq : globalDimension.{0} R_163 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_163_weakGlobalDim_eq
 end
 
 section
-/-- **`DIM_000004` (right) for `RING_000163`: global dimension `∞`** (`w.gl.dim ≤ r.gl.dim`). -/
-@[dart_ring_fact]
-theorem R_163_globalDimension_op_eq : globalDimension.{0} R_163ᵐᵒᵖ = ⊤ :=
-  top_le_iff.mp (R_163_weakGlobalDim_eq.symm.le.trans
-    (weakGlobalDim_le_globalDimension_op R_163))
 end
 
 section

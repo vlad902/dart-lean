@@ -152,23 +152,4 @@ theorem R_74_units_eq : units R_74 = R_74UnitSet := by
       rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rcases h3 with h3 | h3 <;>
         rcases h4 with h4 | h4 <;> rw [h1, h2, h3, h4] <;> norm_num
 
-@[dart_ring_fact]
-theorem R_74_nilpotents_eq : nilpotents R_74 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  rw [Set.mem_ofPred_eq, isNilpotent_iff_eq_zero, Set.mem_singleton_iff]
-
-@[dart_ring_fact]
-theorem R_74_zeroDivisors_eq : zeroDivisors R_74 = {0} := by
-  dsimp [zeroDivisors]
-  ext x
-  rw [Set.mem_ofPred_eq, mem_nonZeroDivisors_iff_ne_zero, ne_eq, not_not, Set.mem_singleton_iff]
-
-@[dart_ring_fact]
-theorem R_74_idempotents_eq : idempotents R_74 = {0, 1} := by
-  dsimp [idempotents]
-  ext x
-  rw [Set.mem_ofPred_eq, IsIdempotentElem.iff_eq_zero_or_one, Set.mem_insert_iff,
-    Set.mem_singleton_iff]
-
 end DartLean

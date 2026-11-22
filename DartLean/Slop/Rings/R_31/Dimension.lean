@@ -165,19 +165,9 @@ theorem R_31_weakGlobalDim_eq (prm : R_31.Param.{u}) : weakGlobalDim (R_31 prm) 
 end
 
 section
-/-- **`DIM_000004` (left) for `RING_000031`: global dimension `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_31_globalDimension_eq (prm : R_31.Param.{u}) : globalDimension.{u} (R_31 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_31_weakGlobalDim_eq prm)
 end
 
 section
-/-- **`DIM_000004` (right) for `RING_000031`: global dimension `∞`** (`w.gl.dim ≤ r.gl.dim`). -/
-@[dart_ring_fact]
-theorem R_31_globalDimension_op_eq (prm : R_31.Param.{u}) :
-    globalDimension.{u} (R_31 prm)ᵐᵒᵖ = ⊤ :=
-  top_le_iff.mp ((R_31_weakGlobalDim_eq prm).symm.le.trans
-    (weakGlobalDim_le_globalDimension_op (R_31 prm)))
 end
 
 end DartLean

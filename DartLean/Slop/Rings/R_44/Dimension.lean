@@ -40,40 +40,6 @@ end R_44
 
 end
 
-/-- **DART's recorded cardinality `ℵ₀` for `RING_000044`.** -/
-@[dart_ring_fact]
-theorem R_44_card_eq : Cardinal.mk R_44 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 _
-
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000044`, Bass's right-perfect ring:
-**`0`**, with DART's own reason *"The unique maximal ideal is a union of nilpotent ideals, and so
-is clearly the only prime ideal."*
-
-⚠ **This is *not* an instance of `T_544`** (`LOG_000544`, "Artinian on one side ⟹ Krull dimension
-0"), even though it resembles `R_72`/`R_170`: DART itself records
-`PROP_000063` (Artinian) as **false on both sides** for `RING_000044` — `S` is nil but not
-nilpotent, which is exactly what makes Bass's ring right but not left perfect.  What replaces the
-Artinian hypothesis is `R_44_primeRadical_eq` (DART's `SUBSET_000011`), the genuinely harder
-statement that `S` consists of *strongly* nilpotent elements.
-
-Since the prime two-sided ideals of `R_44` are exactly `{S}` (`eq_Jideal_of_isPrimeIdeal`), the
-poset of primes is a nonempty subsingleton and `Order.krullDim_eq_zero` applies.  `R_44` is
-noncommutative (`R_44_not_forall_mul_comm`), so `ringClassicalKrullDim` is the only available
-formulation. -/
-@[dart_ring_fact]
-theorem R_44_krullDim_eq : ringClassicalKrullDim R_44 = 0 := by
-  have hne : Nonempty {P : TwoSidedIdeal R_44 // IsPrimeIdeal P} :=
-    ⟨⟨R_44.Jideal, R_44.isPrimeIdeal_Jideal⟩⟩
-  have hss : Subsingleton {P : TwoSidedIdeal R_44 // IsPrimeIdeal P} :=
-    ⟨fun P Q => Subtype.ext ((R_44.eq_Jideal_of_isPrimeIdeal P.property).trans
-      (R_44.eq_Jideal_of_isPrimeIdeal Q.property).symm)⟩
-  exact Order.krullDim_eq_zero
-
-/-- The same on the right (DART records `DIM_000001` as `0` on both sides);
-`ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_44_krullDim_op_eq : ringClassicalKrullDim R_44ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_44_krullDim_eq
-
 /-! ## `DIM_000002` (composition length) for `RING_000044`: `∞` on both sides
 
 DART records `PROP_000063` (Artinian) **false on both sides** for `RING_000044`, and the two sides
@@ -87,16 +53,6 @@ are refuted by genuinely different facts:
 
 Note the Krull-dimension route is unavailable here: `R_44` has `ringClassicalKrullDim = 0`.
 -/
-
-/-- DART's `DIM_000002` (composition length) for `RING_000044`, **left** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_44_length_eq : Module.length R_44 R_44 = ⊤ :=
-  length_self_eq_top_of_not_P_82_left R_44.not_P_82_left_R_44
-
-/-- DART's `DIM_000002` (composition length) for `RING_000044`, **right** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_44_length_op_eq : Module.length R_44ᵐᵒᵖ R_44ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top (not_isArtinianRing_of_socle_eq_bot R_44_socle_op_eq)
 
 namespace R_44
 
@@ -220,11 +176,6 @@ theorem R_44_weakGlobalDim_eq : weakGlobalDim R_44 = ⊤ := by
   exact GlobalDimNonReduced.weakGlobalDim_eq_top_of_loop_char' scHom
     (fun q => ⟨algebraMap ℚ R_44 q, sc_algebraMap q⟩) hv hIv hbase β hβ hβv
 
-/-- **`DIM_000004` (left) for `RING_000044`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_44_globalDimension_eq : globalDimension.{0} R_44 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_44_weakGlobalDim_eq
-
 section
 
 open Module (End)
@@ -278,16 +229,5 @@ theorem R_44_loewyLength_eq :
     (fun _ hx => R_44.exists_jacobson_pow_mul_eq_zero hx)
 
 end
-
-open R_44.P156 in
-/-- **`DIM_000004` (right) for `RING_000044`: global dimension `∞`.**  The left loop of
-`R_44.loop_data` makes the character module `(R ⧸ J)⁺` a right module of infinite injective
-dimension (`GlobalDimNonReduced.globalDimension_op_eq_top_of_loop_char'`); this is
-`wgd R ≤ r.gl.dim R` in the loop case.  (There is no loop on the right: the right socle is `0`.) -/
-@[dart_ring_fact]
-theorem R_44_globalDimension_op_eq : globalDimension.{0} R_44ᵐᵒᵖ = ⊤ := by
-  obtain ⟨hv, hIv, hbase, β, hβ, hβv⟩ := R_44.loop_data
-  exact GlobalDimNonReduced.globalDimension_op_eq_top_of_loop_char' scHom
-    (fun q => ⟨algebraMap ℚ R_44 q, sc_algebraMap q⟩) hv hIv hbase β hβ hβv
 
 end DartLean

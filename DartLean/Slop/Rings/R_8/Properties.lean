@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_43.Def
 public import DartLean.Slop.Rings.R_8.Def
 public import DartLean.Slop.Fields.OrderedFieldProperties
 public import Mathlib.FieldTheory.Finite.Basic
+public import DartLean.RingProperties.P_2.Def
 
 @[expose] public section
 
@@ -42,5 +43,10 @@ theorem not_P_57_R_8 (prm : R_8.Param) : ¬ P_57 (R_8 prm) := by
   exact not_P_57_of_ne_mul_self a fun y hy => ha ⟨y, hy⟩
 
 end
+
+/-- **`PROP_000002` (division ring) for `RING_000008`**. -/
+@[dart_ring_property]
+theorem P_2_R_8 (prm : R_8.Param) : P_2 (R_8 prm) :=
+  ⟨inferInstance, fun _ h => isUnit_iff_ne_zero.mpr h⟩
 
 end DartLean

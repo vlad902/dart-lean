@@ -15,37 +15,6 @@ open MvPolynomial
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_202_zeroDivisors_eq : zeroDivisors R_202 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_202_nilpotents_eq : nilpotents R_202 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_202_idempotents_eq : idempotents R_202 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-/-- The Jacobson radical of the sphere ring is zero: it is a Jacobson ring (a finitely generated
-`ℝ`-algebra) and a domain. -/
-@[dart_ring_fact]
-theorem R_202_jacobson_eq : Ring.jacobson R_202 = ⊥ := by
-  rw [← Ideal.jacobson_bot]
-  exact IsJacobsonRing.out' _ Ideal.isRadical_bot
-
-/-- Both singular ideals of the sphere ring are zero: it is reduced. -/
-@[dart_ring_fact]
-theorem R_202_singularIdeal_eq : singularIdeal R_202 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
-/-- The socle of the sphere ring is zero: a domain which is not a field has no minimal ideals. -/
-@[dart_ring_fact]
-theorem R_202_socle_eq : Ring.socle R_202 = ⊥ :=
-  socle_eq_bot_of_isReduced
-    (fun e he ↦ by simpa using (Set.ext_iff.mp R_202_idempotents_eq e).mp he)
-    R_202_not_isField
-
 namespace R_202
 
 /-! ### Units of the sphere ring

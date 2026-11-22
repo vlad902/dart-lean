@@ -12,12 +12,6 @@ public import DartLean.Slop.Rings.R_134.Uniform
 
 namespace DartLean
 
-/-- **`#R_134 = ℵ₀`** (DART `DIM_000003`): countable and infinite (`R_134` surjects onto a polynomial ring). -/
-@[dart_ring_fact]
-theorem R_134_card_eq : Cardinal.mk R_134 = Cardinal.aleph0 := by
-  have : Countable R_134 := P_149_R_134
-  exact Cardinal.mk_eq_aleph0 R_134
-
 /-- **DART's `DIM_000001` for `RING_000134`: `1`.**  `R_134 ↠ F₂[c]` kills `a, b` and has
 square-zero kernel `F₂a + F₂b` (`R_134.mul_eq_zero_of_toPoly_eq_zero`), so the classical Krull
 dimension is that of `F₂[c]`, namely `1`. -/

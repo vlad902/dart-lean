@@ -14,16 +14,6 @@ open Quaternion
 
 namespace DartLean
 
-/-- **DART's `SUBSET_000006` for `RING_000087`**: the left singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_87_singularIdeal_eq : singularIdeal R_87 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_87_isLeftNonsingular
-
-/-- **DART's `SUBSET_000005` for `RING_000087`**: the right singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_87_singularIdeal_op_eq : singularIdeal R_87ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_87_isLeftNonsingular_mop
-
 /-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
 triangular), since the diagonal is reduced. -/
 @[dart_ring_fact]

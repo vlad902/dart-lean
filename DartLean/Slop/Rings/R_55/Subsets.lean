@@ -7,24 +7,6 @@ public import DartLean.Ring
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_55_zeroDivisors_eq : zeroDivisors R_55 = {0} := by
-  dsimp [zeroDivisors]
-  ext r
-  simp [mem_nonZeroDivisors_iff_ne_zero]
-
-@[dart_ring_fact]
-theorem R_55_nilpotents_eq : nilpotents R_55 = {0} := by
-  dsimp [nilpotents]
-  ext r
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_55_idempotents_eq : idempotents R_55 = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
 theorem R_55_zmod6_eq_zero_of_forall_isUnit (t : ZMod 6) (h : ∀ v : ZMod 6, IsUnit (1 + v * t)) :
     t = 0 := by
   revert t

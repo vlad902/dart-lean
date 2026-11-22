@@ -12,10 +12,6 @@ open Cardinal MvPolynomial
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_61_card_eq : Cardinal.mk R_61 = ℵ₀ :=
-  Cardinal.mk_eq_aleph0 R_61
-
 /-- `ringKrullDim R_61 = 2`, DART's recorded classical Krull dimension for `RING_000061`.
 
 `ringKrullDim` of a localization at a prime is that prime's height
@@ -65,19 +61,5 @@ theorem R_61_krullDim_eq : ringClassicalKrullDim R_61 = 2 := by
     simpa using this
   rw [hloc]
   exact le_antisymm hup hge
-
-/-- DART's `DIM_000002` (composition length) for `RING_000061`: `∞`.  `R_61` is a
-commutative ring of nonzero Krull dimension (`R_61_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_61_length_eq : Module.length R_61 R_61 = ⊤ := by
-  have hnt : Nontrivial R_61 := by unfold R_61; infer_instance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_61_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000061`, **right** value: `∞`.
-`R_61` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_61_length_op_eq : Module.length R_61ᵐᵒᵖ R_61ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_61]; exact R_61_length_eq
 
 end DartLean

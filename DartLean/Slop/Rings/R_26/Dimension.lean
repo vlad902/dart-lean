@@ -17,17 +17,6 @@ namespace DartLean
 @[dart_ring_fact]
 theorem R_26_card_eq : Cardinal.mk R_26 = ℵ₀ := Cardinal.mk_eq_aleph0 _
 
-/-- DART's `DIM_000002` (composition length) for `RING_000026`: `∞`.  `R_26` is not semilocal (`not_P_24_R_26`), and an Artinian ring is semilocal. -/
-@[dart_ring_fact]
-theorem R_26_length_eq : Module.length R_26 R_26 = ⊤ :=
-  length_self_eq_top_of_not_P_24 not_P_24_R_26
-
-/-- DART's `DIM_000002` (composition length) for `RING_000026`, **right** value: `∞`.
-`P_24` (semilocal) is symmetric, so the same refutation covers `R_26ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_26_length_op_eq : Module.length R_26ᵐᵒᵖ R_26ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_not_P_24 not_P_24_R_26
-
 /-- **DART's `DIM_000001` for `RING_000026`: `1`.**  `R_26 ≃+* R_30` (`R_26_ringEquiv_R_30`),
 which has classical Krull dimension `1` (`R_30_krullDim_eq`). -/
 @[dart_ring_fact]
@@ -39,13 +28,6 @@ theorem R_26_krullDim_eq : ringClassicalKrullDim R_26 = 1 := by
 @[dart_ring_fact]
 theorem R_26_globalDimension_eq : globalDimension.{0} R_26 = 2 := by
   rw [globalDimension_eq_of_ringEquiv R_26_ringEquiv_R_30, R_30_globalDimension_eq]
-
-/-- **`DIM_000004` (right) for `RING_000026`: global dimension `2`** (`R_30_globalDimension_op_eq`
-along the opposite of `R_26_ringEquiv_R_30`). -/
-@[dart_ring_fact]
-theorem R_26_globalDimension_op_eq : globalDimension.{0} R_26ᵐᵒᵖ = 2 := by
-  rw [globalDimension_eq_of_ringEquiv (RingEquiv.op R_26_ringEquiv_R_30),
-    R_30_globalDimension_op_eq]
 
 /-- **`DIM_000005` for `RING_000026`: weak global dimension `2`** (`R_26` is left Noetherian, so
 weak and global dimension agree). -/

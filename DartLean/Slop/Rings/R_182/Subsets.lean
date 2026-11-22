@@ -11,45 +11,6 @@ public import DartLean.Slop.Regular.CleanContinuous
 
 namespace DartLean
 
-/-- DART's `SUBSET_000003` for `RING_000182`: the nilpotents are `{0}`. -/
-@[dart_ring_fact]
-theorem R_182_nilpotents_eq : nilpotents R_182 = {0} := by
-  have := R_182_isReduced
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq, Set.mem_singleton_iff]
-  exact ⟨fun h ↦ h.eq_zero, fun h ↦ h ▸ IsNilpotent.zero⟩
-
-/-- DART's `SUBSET_000001` for `RING_000182`: the Jacobson radical is `{0}`.
-
-In a von Neumann regular ring `x = x * y * x`, so `x * (1 - y * x) = 0`; if `x ∈ J` then
-`y * x ∈ J`, so `1 - y * x` is a unit and `x = 0`. -/
-@[dart_ring_fact]
-theorem R_182_jacobson_eq : Ring.jacobson R_182 = ⊥ := by
-  refine le_antisymm (fun x hx ↦ ?_) bot_le
-  rw [Submodule.mem_bot]
-  obtain ⟨y, hy⟩ := R_182_isVonNeumannRegular x
-  have hu : IsUnit (1 + (-y) * x) :=
-    (TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hx) (-y)
-  rw [neg_mul, ← sub_eq_add_neg] at hu
-  have hz : x * (1 - y * x) = 0 := by
-    rw [mul_sub, mul_one, ← mul_assoc, ← hy, sub_self]
-  exact (hu.mul_left_eq_zero).mp hz
-
-/-- DART's `SUBSET_000005`/`SUBSET_000006` for `RING_000182`: both singular ideals are `{0}`.
-Von Neumann regular rings are (left and right) nonsingular
-(`CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular`), and von Neumann regularity is
-side-symmetric (`P_14.symmetric`). -/
-@[dart_ring_fact]
-theorem R_182_singularIdeal_eq : singularIdeal R_182 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular R_182_isVonNeumannRegular)
-
-@[dart_ring_fact]
-theorem R_182_singularIdeal_op_eq : singularIdeal R_182ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular
-      (P_14.symmetric R_182_isVonNeumannRegular))
-
 open R_182 in
 /-- **No nonzero idempotent of `R_182` is primitive.**
 

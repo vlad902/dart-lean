@@ -6,6 +6,7 @@ public import DartLean.RingProperties.P_149.Def
 public import Mathlib.Data.Rat.Encodable
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.RingProperties.P_63.Def
+public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 
@@ -68,5 +69,10 @@ conjugation is Mathlib's `StarRing` instance. -/
 theorem P_163_R_180 : P_163 R_180 := ⟨(inferInstance : StarRing (Quaternion ℚ))⟩
 
 end
+
+/-- **`PROP_000008` (domain) for `RING_000180`**. -/
+@[dart_ring_property]
+theorem P_8_R_180 : P_8 R_180 :=
+  (inferInstance : IsDomain R_180)
 
 end DartLean

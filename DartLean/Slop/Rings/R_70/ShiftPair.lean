@@ -15,9 +15,7 @@ Bergman/Šter's ring is the subring of `CF_ℕ(ℚ)` of eventually-Toeplitz matr
 constant subdiagonal), and `shiftDown : e_{j+1} ↦ eⱼ`, `e₀ ↦ e₀` is Toeplitz from row `1` on
 (the `(0,0)` entry is the only place the superdiagonal pattern is broken).  Since
 `shiftDown * shiftUp = 1` (`shiftDown_mul_shiftUp`, proved in `Def.lean`) while
-`shiftUp * shiftDown` kills nothing and sends `e₀ ↦ e₁`, the ring is not Dedekind finite.
-
-This proof does **not** use `R_70_jacobson_eq`. -/
+`shiftUp * shiftDown` kills nothing and sends `e₀ ↦ e₁`, the ring is not Dedekind finite. -/
 
 open Finsupp
 

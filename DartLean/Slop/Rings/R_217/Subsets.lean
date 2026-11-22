@@ -14,16 +14,6 @@ theorem R_217_jacobson_eq :
     (Ring.jacobson R_217 : Set R_217) = {x | ∃ q : ZMod 2, x = R_217.mk 0 0 q} :=
   Set.ext fun _ => R_217_mem_jacobson_iff_mk
 
-/-- **DART's `SUBSET_000006` for `RING_000217`**: the left singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_217_singularIdeal_eq : singularIdeal R_217 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_217_isLeftNonsingular
-
-/-- **DART's `SUBSET_000005` for `RING_000217`**: the right singular ideal is `{0}`. -/
-@[dart_ring_fact]
-theorem R_217_singularIdeal_op_eq : singularIdeal R_217ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_217_isLeftNonsingular_mop
-
 /-! ### Elementwise subsets of `T_2(𝔽₂)`
 
 An element is `[[a, n], [0, b]] = R_217.mk a b n`; the diagonal `x.fst = (a, b)` controls

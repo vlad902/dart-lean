@@ -13,24 +13,6 @@ namespace DartLean
 
 open EndFinsupp
 
-/-- `SUBSET_000001`: the Jacobson radical of `R_173` is `{0}`.
-
-`R_173` contains every rank-one endomorphism of `V`, so it acts transitively on `V ∖ {0}`; the
-usual primitivity argument (`EndFinsupp.jacobson_eq_bot_of_rankOne`) then kills the radical. -/
-@[dart_ring_fact]
-theorem R_173_jacobson_eq : Ring.jacobson R_173 = ⊥ :=
-  jacobson_eq_bot_of_rankOne R_173.toEnd R_173.toEnd_injective R_173.rankOne_mem_range
-
-/-- `SUBSET_000006`: the left singular ideal of `R_173` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_173_singularIdeal_eq : singularIdeal R_173 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_173_isLeftNonsingular
-
-/-- `SUBSET_000005`: the right singular ideal of `R_173` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_173_singularIdeal_op_eq : singularIdeal R_173ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_173_isLeftNonsingular_mop
-
 /-- The units of `ℚ·1 + FM_ω(ℚ) ⊆ End(ℚ^(ℕ))` are exactly its bijective elements: the inverse
 of `q + F` is `q⁻¹ - q⁻¹ x⁻¹ F`, again of this form (`FM` is a left ideal). -/
 theorem R_173_mem_units_iff (x : R_173) :

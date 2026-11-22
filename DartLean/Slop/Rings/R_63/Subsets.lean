@@ -14,11 +14,6 @@ open TrivSqZeroExt
 
 namespace DartLean
 
-/-- **The idempotents of `RING_000063` are `0` and `1`** (DART's `Idempotents` subset row). -/
-@[dart_ring_fact]
-theorem R_63_idempotents_eq : idempotents R_63.{u} = {0, 1} :=
-  TrivInt.idempotents_trivSqZeroExt
-
 /-- **Nilpotents** of the trivial extension `ℤ ⋉ ℤ(2^∞)`: the elements with zero
 `ℤ`-coordinate. -/
 @[dart_ring_fact]

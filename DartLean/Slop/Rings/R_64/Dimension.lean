@@ -37,18 +37,4 @@ theorem R_64_card_eq : Cardinal.mk R_64 = 𝔠 := by
       fun f g h ↦ ?_
     exact mul_left_cancel₀ (pow_ne_zero 2 PowerSeries.X_ne_zero) (congrArg Subtype.val h)
 
-/-- DART's `DIM_000002` (composition length) for `RING_000064`: `∞`.  `R_64` is a
-commutative ring of nonzero Krull dimension (`R_64_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_64_length_eq : Module.length R_64 R_64 = ⊤ := by
-  have hnt : Nontrivial R_64 := by unfold R_64; infer_instance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_64_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000064`, **right** value: `∞`.
-`R_64` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_64_length_op_eq : Module.length R_64ᵐᵒᵖ R_64ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_64]; exact R_64_length_eq
-
 end DartLean

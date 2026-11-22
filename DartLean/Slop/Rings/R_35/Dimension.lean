@@ -1,7 +1,13 @@
 module
 
 public import DartLean.Slop.Rings.R_35.Def
-public import DartLean.Slop.Rings.R_7.Dimension
+public import DartLean.Slop.Rings.R_7.Def
+public import DartLean.Slop.Dimension.GlobalDimension
+public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
+public import DartLean.Slop.ChainConditions.CompositionLength
+public import Mathlib.Algebra.Polynomial.Cardinal
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.RingTheory.KrullDimension.PID
 public import DartLean.Slop.Rings.R_165.Dimension
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
@@ -33,25 +39,6 @@ theorem R_35_toPoly_surjective : Function.Surjective R_35_toPoly := by
   exact htop (by trivial)
 
 open Cardinal
-
-/-- **DART's recorded cardinality `ℵ₀` for `RING_000035`.** -/
-@[dart_ring_fact]
-theorem R_35_card_eq : Cardinal.mk R_35 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 _
-
-/-- DART's `DIM_000002` (composition length) for `RING_000035` (Shepherdson's domain that is not
-stably finite): `∞`.  `R_35` surjects onto `ℚ[X]` (send the two matrices to the unitriangular
-pair `[[1, X], [0, 1]]`, `[[1, -X], [0, 1]]`), and `ℚ[X]` has infinite composition length. -/
-@[dart_ring_fact]
-theorem R_35_length_eq : Module.length R_35 R_35 = ⊤ :=
-  length_self_eq_top_of_surjective (R := R_35) (S := Polynomial ℚ)
-    (R_35_toPoly : R_35 →+* Polynomial ℚ) R_35_toPoly_surjective R_7_length_eq
-
-/-- DART's `DIM_000002` (composition length) for `RING_000035`, **right** value: `∞`.
-The opposite of the surjection `R_35 ↠ ℚ[X]` is a surjection `R_35ᵐᵒᵖ ↠ ℚ[X]ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_35_length_op_eq : Module.length R_35ᵐᵒᵖ R_35ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_surjective (R := R_35) (S := Polynomial ℚ)
-    (R_35_toPoly : R_35 →+* Polynomial ℚ) R_35_toPoly_surjective R_7_length_op_eq
 
 namespace R_35
 

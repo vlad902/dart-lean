@@ -24,18 +24,6 @@ pair satisfies `v·u = 1`, `u·v ≠ 1`).  An Artinian ring is semilocal, hence 
 (`T_99`), hence Dedekind finite (`T_135`).  `P_41` is a `SymmetricRingProperty`, so the same refutation covers
 `R_70ᵐᵒᵖ` and therefore DART's right-hand cell. -/
 
-/-- DART's `DIM_000002` (composition length) for `RING_000070`, **left** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_70_length_eq : Module.length R_70 R_70 = ⊤ :=
-  length_self_eq_top_of_not_P_41 fun h => not_isDedekindFiniteMonoid_R_70sub (F := ℚ) h
-
-/-- DART's `DIM_000002` (composition length) for `RING_000070`, **right** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_70_length_op_eq : Module.length R_70ᵐᵒᵖ R_70ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top_of_not_P_41 (R := R_70ᵐᵒᵖ) fun h =>
-    not_isDedekindFiniteMonoid_R_70sub (F := ℚ)
-      ((SymmetricRingProperty.symmetric_iff R_70 P_41).mpr h)
-
 /-- **`#R_70 = 𝔠`** (DART `DIM_000003`): `R_70 ⊆ End_ℚ(ℕ →₀ ℚ)` (of cardinality `𝔠`) contains the
 maps `v ↦ (∑ vⱼ gⱼ) e₀` (whose matrices have only the zero row `0` nonzero, so are eventually
 Toeplitz). -/

@@ -158,39 +158,6 @@ theorem M144_inf_le_jacobson : M144₁ prm ⊓ (M144₂ prm) ≤ Ring.jacobson (
     rw [AddValuation.map_add_eq_of_lt_left _ (by rwa [AddValuation.map_one])]
     exact AddValuation.map_one _
 
-/-- DART's recorded subset `Zero divisors = {0}` — `R_144` is a domain. -/
-@[dart_ring_fact]
-theorem R_144_zeroDivisors_eq : zeroDivisors (R_144 prm) = {0} := by
-  dsimp [zeroDivisors]
-  simp
-
-/-- DART's recorded subset `Idempotents = {0,1}` — `R_144` is a domain. -/
-@[dart_ring_fact]
-theorem R_144_idempotents_eq : idempotents (R_144 prm) = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-/-- DART's recorded subset `Nilpotents = {0}` — `R_144` is a domain, hence reduced. -/
-@[dart_ring_fact]
-theorem R_144_nilpotents_eq : nilpotents (R_144 prm) = {0} := by
-  dsimp [nilpotents]
-  ext r
-  simp [isNilpotent_iff_eq_zero]
-
-/-- DART's recorded subsets `Left socle = Right socle = {0}`: `R_144` is a commutative domain
-carrying a nonzero nonunit (`x`), so it has no minimal ideals at all. -/
-@[dart_ring_fact]
-theorem R_144_socle_eq : Ring.socle (R_144 prm) = ⊥ :=
-  socle_eq_bot_of_not_mul_eq_one x_R144_ne_zero
-    (fun r hr => R_144_x_not_isUnit (isUnit_iff_exists_inv'.mpr ⟨r, hr⟩))
-
-/-- DART's recorded subsets `Left singular ideal = Right singular ideal = {0}`: `R_144` is a
-domain, hence reduced, hence nonsingular. -/
-@[dart_ring_fact]
-theorem R_144_singularIdeal_eq : singularIdeal (R_144 prm) = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
 /-- **DART's `SUBSET_000001` for `RING_000144`**: `R_144` is semilocal with exactly the two
 maximal ideals `M144₁`, `M144₂` (`vᵢ f > 0`), so its Jacobson radical is their intersection. -/
 @[dart_ring_fact]

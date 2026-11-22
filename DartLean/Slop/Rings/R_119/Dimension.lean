@@ -34,10 +34,4 @@ theorem R_119_krullDim_eq : ringClassicalKrullDim R_119 = 2 :=
 theorem R_119_krullDim_op_eq : ringClassicalKrullDim R_119ᵐᵒᵖ = 2 := by
   rw [ringClassicalKrullDim_op]; exact R_119_krullDim_eq
 
-/-- **`#R_119 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_119`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_119_card_eq : Cardinal.mk R_119 = Cardinal.aleph0 := by
-  have : Countable R_119 := P_149_R_119
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ R_119)
-
 end DartLean

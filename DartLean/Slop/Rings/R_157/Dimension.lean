@@ -20,24 +20,6 @@ theorem R_157_card_eq : Cardinal.mk R_157 = 16777216 := by
     Cardinal.mk_fintype, Fintype.card_fun, Fintype.card_perm]
   norm_num [ZMod.card, Nat.factorial]
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000157`: **`0`** on both
-sides, which DART deduces by *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring is
-Artinian on the left or right"*.  That rule is `T_544`, and the Artinian input is
-`P_63_left_R_157` (the ring is finite).
-
-Mathlib's `ringKrullDim` is commutative-only, so this uses `ringClassicalKrullDim` — the
-`Order.krullDim` of the poset of prime *two-sided* ideals — which
-`ringClassicalKrullDim_eq_ringKrullDim` shows agrees with `ringKrullDim` on commutative rings. -/
-@[dart_ring_fact]
-theorem R_157_krullDim_eq : ringClassicalKrullDim R_157 = 0 :=
-  T_544 (Or.inl P_63_left_R_157)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_157_krullDim_op_eq : ringClassicalKrullDim R_157ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_157_krullDim_eq
-
 namespace R_157.Rad
 
 /-- `J(𝔽₂[S₄]) = ker ρ`, as ideals. -/
@@ -61,12 +43,6 @@ theorem jacobson_pow_three_ne_bot : Ring.jacobson R_157 ^ 3 ≠ ⊥ := by
   exact vecN_three_ne this.symm
 
 end R_157.Rad
-
-open R_157.Rad in
-/-- **Loewy length** of `𝔽₂[S₄]` (left): `4`, the nilpotency index of `J` (`J⁴ = 0 ≠ J³`). -/
-@[dart_ring_fact]
-theorem R_157_loewyLength_eq : loewyLengthLeft R_157 = 4 :=
-  loewyLengthLeft_eq_succ_of_finite (n := 3) jacobson_pow_four jacobson_pow_three_ne_bot
 
 open R_157.Rad in
 /-- **Loewy length** of `𝔽₂[S₄]` (right): also `4`. -/

@@ -3,6 +3,8 @@ module
 public import DartLean.Slop.Rings.R_151.Def
 public import DartLean.Slop.Rings.R_151.Ultra
 public import DartLean.Slop.Dimension.NoCoverQuotient
+public import DartLean.RingProperties.P_10.Def
+public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 
 @[expose] public section
 
@@ -41,5 +43,30 @@ theorem not_P_131_R_151 : ¬ P_131 R_151 := by
   exact not_isCatenaryOrder_of_noCover hpq' h' hcat
 
 end
+
+open NumberField _root_.IsDedekindDomain in
+/-- **`PROP_000010` (reduced) for `RING_000151`**. -/
+@[dart_ring_property]
+theorem P_10_R_151 : P_10 R_151 := by
+  change IsReduced (InfiniteAdeleRing ℚ × FiniteAdeleRing ℤ ℚ)
+  have : IsReduced (InfiniteAdeleRing ℚ) := by
+    constructor
+    intro x hx
+    funext v
+    obtain ⟨n, hn⟩ := hx
+    have h : (x ^ n) v = (0 : InfiniteAdeleRing ℚ) v := congrFun hn v
+    rw [Pi.pow_apply, Pi.zero_apply] at h
+    exact isNilpotent_iff_eq_zero.mp ⟨n, h⟩
+  have : IsReduced (FiniteAdeleRing ℤ ℚ) := by
+    constructor
+    intro x hx
+    apply DFunLike.coe_injective
+    funext v
+    have hnil :=
+      hx.map (RestrictedProduct.evalRingHom (fun v : HeightOneSpectrum ℤ => v.adicCompletion ℚ) v)
+    change IsNilpotent (x v) at hnil
+    rw [isNilpotent_iff_eq_zero.mp hnil]
+    rfl
+  infer_instance
 
 end DartLean

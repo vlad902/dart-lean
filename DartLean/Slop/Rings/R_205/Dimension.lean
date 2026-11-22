@@ -19,32 +19,6 @@ namespace DartLean
 
 universe u
 
-/-- `DIM_000001`: a division ring is simple, so `⊥` is its only prime ideal. -/
-@[dart_ring_fact]
-theorem R_205_krullDim_eq (prm : R_205.Param) :
-    ringClassicalKrullDim (R_205 prm) = 0 :=
-  ringClassicalKrullDim_eq_zero_of_isSimpleRing (R_205 prm)
-
-/-- `DIM_000004`, left: a division ring is semisimple. -/
-@[dart_ring_fact]
-theorem R_205_globalDimension_eq (prm : R_205.Param.{u}) :
-    globalDimension.{u} (R_205 prm) = 0 :=
-  (globalDimension_eq_zero_iff (R_205 prm)).mpr inferInstance
-
-/-- `DIM_000004`, right: `(R_205 prm)ᵐᵒᵖ` is again a division ring. -/
-@[dart_ring_fact]
-theorem R_205_globalDimension_op_eq (prm : R_205.Param.{u}) :
-    globalDimension.{u} (R_205 prm)ᵐᵒᵖ = 0 :=
-  (globalDimension_eq_zero_iff (R_205 prm)ᵐᵒᵖ).mpr inferInstance
-
-/-- `DIM_000005`: a division ring is von Neumann regular (`x = x·x⁻¹·x`). -/
-@[dart_ring_fact]
-theorem R_205_weakGlobalDim_eq (prm : R_205.Param) : weakGlobalDim (R_205 prm) = 0 :=
-  weakGlobalDim_eq_zero_of_vonNeumannRegular fun x => ⟨x⁻¹, by
-    rcases eq_or_ne x 0 with rfl | hx
-    · simp
-    · rw [mul_inv_cancel₀ hx, one_mul]⟩
-
 section Cardinality
 
 open Cardinal

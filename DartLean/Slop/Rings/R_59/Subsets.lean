@@ -7,27 +7,6 @@ public import DartLean.Slop.Framework.UnitsConstructions
 
 namespace DartLean
 
-/-- DART's `SUBSET_000009`: the zero divisors are `{0}`. -/
-@[dart_ring_fact]
-theorem R_59_zeroDivisors_eq : zeroDivisors R_59 = {0} := by
-  dsimp [zeroDivisors]
-  ext r
-  simp [mem_nonZeroDivisors_iff_ne_zero]
-
-/-- DART's `SUBSET_000003`: the nilpotents are `{0}`. -/
-@[dart_ring_fact]
-theorem R_59_nilpotents_eq : nilpotents R_59 = {0} := by
-  dsimp [nilpotents]
-  ext r
-  simp [isNilpotent_iff_eq_zero]
-
-/-- DART's `SUBSET_000004`: the idempotents are `{0, 1}`. -/
-@[dart_ring_fact]
-theorem R_59_idempotents_eq : idempotents R_59 = {0, 1} := by
-  dsimp [idempotents]
-  ext r
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
 /-- The units of Malcev's domain `ℚ[M]` are the nonzero scalars: `M` has unique products and is
 graded by normal-form length, with only `1` of length `0`. -/
 theorem R_59_mem_units_iff (x : R_59) :

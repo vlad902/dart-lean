@@ -40,9 +40,4 @@ theorem R_60_weakGlobalDim_eq (prm : R_60.Param) : weakGlobalDim (R_60 prm) = �
     (mem_nonZeroDivisors_of_ne_zero R_60.aR_ne_zero) R_60.colon
     (ColonLoop.not_flat_span_pair_of_not_dvd R_60.not_a_dvd_b R_60.not_b_dvd_a)
 
-/-- **`gl.dim R_60 = ∞`** (`DIM_000004`, left). -/
-@[dart_ring_fact]
-theorem R_60_globalDimension_eq (prm : R_60.Param) : globalDimension.{0} (R_60 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_60_weakGlobalDim_eq prm)
-
 end DartLean

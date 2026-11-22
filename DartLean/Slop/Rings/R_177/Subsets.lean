@@ -13,25 +13,6 @@ open Cardinal
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_177_jacobson_eq : Ring.jacobson R_177 = ⊥ := by
-  apply le_antisymm _ bot_le
-  intro f hf
-  by_contra hf0
-  have hex : ∃ i, f i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hf0 (funext h)
-  obtain ⟨i, hi⟩ := hex
-  have hsurj : Function.Surjective (Pi.evalRingHom (fun _ : ℕ => ℚ) i) :=
-    fun x => ⟨fun _ => x, rfl⟩
-  have hmax : (RingHom.ker (Pi.evalRingHom (fun _ : ℕ => ℚ) i)).IsMaximal :=
-    RingHom.ker_isMaximal_of_surjective _ hsurj
-  have hle := Ring.jacobson_le_of_isMaximal
-    (RingHom.ker (Pi.evalRingHom (fun _ : ℕ => ℚ) i)) hf
-  rw [RingHom.mem_ker] at hle
-  exact hi hle
-
-@[dart_ring_fact]
 theorem R_177_nilpotents_eq : nilpotents R_177 = {0} := by
   dsimp [nilpotents]
   ext f
@@ -41,7 +22,6 @@ theorem R_177_nilpotents_eq : nilpotents R_177 = {0} := by
   rcases eq_or_ne n 0 with hn0 | hn0
   · subst hn0; simp at hi
   · exact (pow_eq_zero_iff (M₀ := ℚ) hn0).mp hi
-
 
 /-- DART's `SUBSET_000008` (left socle) for `RING_000177 = ∏ ℚ`: `⊕ ℚ`, the finitely supported
 sequences (`PiSocle.socle_eq_finsupp_inf_pi`, with `soc(ℚ) = ℚ`). -/

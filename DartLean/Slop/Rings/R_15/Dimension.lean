@@ -165,22 +165,6 @@ theorem R_15_krullDim_eq : ringClassicalKrullDim R_15 = 1 := by
 theorem R_15_krullDim_op_eq : ringClassicalKrullDim R_15ᵐᵒᵖ = 1 := by
   rw [ringClassicalKrullDim_op]; exact R_15_krullDim_eq
 
-/-- DART's `DIM_000002` (composition length) for `RING_000015` (the full linear ring of a
-countable-dimensional vector space): `∞`.  `R_15` fails invariant basis number (`not_P_44_R_15`),
-whereas an Artinian ring is semilocal, hence of stable range 1, hence stably finite, hence has
-IBN. -/
-@[dart_ring_fact]
-theorem R_15_length_eq : Module.length R_15 R_15 = ⊤ := by
-  have : Nontrivial R_15 := by unfold R_15; infer_instance
-  exact length_self_eq_top_of_not_P_44 not_P_44_R_15
-
-/-- DART's `DIM_000002` (composition length) for `RING_000015`, **right** value: `∞`.
-`P_44` (invariant basis number) is symmetric, so the same refutation covers `R_15ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_15_length_op_eq : Module.length R_15ᵐᵒᵖ R_15ᵐᵒᵖ = ⊤ := by
-  have : Nontrivial R_15 := by unfold R_15; infer_instance
-  exact length_op_eq_top_of_not_P_44 not_P_44_R_15
-
 end
 
 section

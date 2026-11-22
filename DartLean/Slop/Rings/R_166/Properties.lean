@@ -9,6 +9,7 @@ public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.Rings.R_166.Grading
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraNoetherianCoherent
 public import DartLean.Slop.RingProperties.P_88.Def
+public import DartLean.RingProperties.P_10.Def
 
 @[expose] public section
 
@@ -549,5 +550,10 @@ theorem P_163_R_166 : P_163 R_166 :=
   ⟨inferInstanceAs (StarRing (FreeAlgebra ℤ ℕ))⟩
 
 end
+
+/-- **`PROP_000010` (reduced) for `RING_000166`**. -/
+@[dart_ring_property]
+theorem P_10_R_166 : P_10 R_166 :=
+  (inferInstance : IsReduced R_166)
 
 end DartLean

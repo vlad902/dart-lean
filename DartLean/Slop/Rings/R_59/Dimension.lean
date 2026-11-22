@@ -67,25 +67,6 @@ theorem proj_surjective : Function.Surjective proj := by
 
 end R_59
 
-/-- DART's `DIM_000002` (composition length) for `RING_000059` (Malcev's non-embeddable domain):
-`∞`.  `R_59` does not have stable range 1 (`not_P_27_R_59`), whereas an Artinian ring is semilocal
-(`p₂₄_of_p₆₃`) and every semilocal ring has stable range 1 (`T_99`). -/
-@[dart_ring_fact]
-theorem R_59_length_eq : Module.length R_59 R_59 = ⊤ :=
-  length_self_eq_top_of_not_P_27 not_P_27_R_59
-
-/-- DART's `DIM_000002` (composition length) for `RING_000059`, **right** value: `∞`.
-`P_27` (stable range 1) is symmetric, so the same refutation covers `R_59ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_59_length_op_eq : Module.length R_59ᵐᵒᵖ R_59ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_not_P_27 not_P_27_R_59
-
-/-- **`#R_59 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_59`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_59_card_eq : Cardinal.mk R_59 = Cardinal.aleph0 := by
-  have : Countable R_59 := P_149_R_59
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ (MonoidAlgebra ℚ M_59))
-
 section
 /-- **DART's `DIM_000004` (left) for `RING_000059`: `2`.**  Upper bound: the Bergman–Dicks
 resolution `0 → R ⊗ M³ → R ⊗ M⁸ → R ⊗ M → M → 0` (`R_59.globalDimension_le_two`); lower

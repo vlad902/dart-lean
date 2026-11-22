@@ -14,6 +14,8 @@ public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.Rings.R_100222.Def
 public import DartLean.Slop.Rings.R_155.P_131
+public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 
@@ -515,5 +517,10 @@ theorem not_P_149_R_155 : ¬ P_149 R_155 := by
   exact not_countable (α := ℝ) hg.countable
 
 end
+
+/-- **`PROP_000073` (nonsingular) for `RING_000155`**, on the right. -/
+@[dart_ring_property]
+theorem P_73_right_R_155 : P_73.right R_155 :=
+  isLeftNonsingular_of_isReduced inferInstance
 
 end DartLean

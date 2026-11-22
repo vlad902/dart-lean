@@ -54,24 +54,6 @@ theorem R_92_card_eq : #R_92 = Cardinal.continuum := by
     have := Cardinal.mk_le_of_injective hinj
     rwa [Cardinal.mk_real] at this
 
-/-- DART's `DIM_000002` (composition length) for `RING_000092` (`ℝ[x,y]` completed `I`-adically at
-`I = (x²+y²−1)`): `∞`.  The first-stage projection `AdicCompletion.evalOneₐ` is a surjection
-`R_92 ↠ R_91 = ℝ[x,y]/(x²+y²−1)`, which has infinite composition length (`R_91_length_eq`), so
-neither ring is Artinian.
-
-This does not use `R_92_krullDim_eq` (below) or the power-series isomorphism. -/
-@[dart_ring_fact]
-theorem R_92_length_eq : Module.length R_92 R_92 = ⊤ :=
-  length_self_eq_top_of_surjective
-    (R := R_92) (S := R_91) (AdicCompletion.evalOneₐ I_91).toRingHom
-    (AdicCompletion.evalOneₐ_surjective I_91) R_91_length_eq
-
-/-- DART's `DIM_000002` (composition length) for `RING_000092`, **right** value: `∞`.
-`R_92` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_92_length_op_eq : Module.length R_92ᵐᵒᵖ R_92ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_92]; exact R_92_length_eq
-
 /-- **`ringKrullDim R_92 = 2`** (DART `DIM_000001` for `RING_000092`): `dim R_91⟦T⟧ =
 dim R_91 + 1 = 2`. -/
 @[dart_ring_fact]

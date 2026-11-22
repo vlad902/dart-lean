@@ -10,18 +10,6 @@ namespace DartLean
 
 open R_15.Split
 
-@[dart_ring_fact]
-theorem R_79_nilpotents_eq : nilpotents R_79 = {0} := by
-  have := R_79_isDomain; ext x; simp [nilpotents]
-
-@[dart_ring_fact]
-theorem R_79_idempotents_eq : idempotents R_79 = {0, 1} := by
-  have := R_79_isDomain; ext x; simp [idempotents]
-
-@[dart_ring_fact]
-theorem R_79_zeroDivisors_eq : zeroDivisors R_79 = {0} := by
-  have := R_79_isDomain; ext x; simp [zeroDivisors]
-
 /-- **`SUB_2` for `RING_000079`**: the units are `±1`.  Cohn's degree is additive on nonzero
 elements, so a unit and its inverse have degree `0`, i.e. are integers `κ, μ` with `κμ = 1` in
 `R_79`, hence in `ℤ` (`ℤ → R_79` is injective). -/

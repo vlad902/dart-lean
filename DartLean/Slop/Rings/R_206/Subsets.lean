@@ -51,10 +51,6 @@ theorem exists_intHom_ne_zero (b : R_206) (hb : b ≠ 0) : ∃ φ : R_206 →+ �
 end R_206
 
 @[dart_ring_fact]
-theorem R_206_socle_eq : Ring.socle R_206 = ⊥ :=
-  socle_eq_bot_of_intHom_separating R_206.exists_intHom_ne_zero
-
-@[dart_ring_fact]
 theorem R_206_socle_op_eq : Ring.socle R_206ᵐᵒᵖ = ⊥ := by
   refine socle_eq_bot_of_intHom_separating fun b hb => ?_
   obtain ⟨φ, hφ⟩ := R_206.exists_intHom_ne_zero b.unop fun h => hb (MulOpposite.unop_injective h)

@@ -13,12 +13,6 @@ open scoped Pointwise
 
 namespace DartLean
 
-/-- Krull dimension `0` (`R_50_ringKrullDim_eq`). -/
-@[dart_ring_fact]
-theorem R_50_krullDim_eq : ringClassicalKrullDim R_50 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  exact R_50_ringKrullDim_eq
-
 @[dart_ring_fact]
 theorem R_50_card_eq : Cardinal.mk R_50 = 𝔠 := by
   have hmv : Cardinal.mk (MvPolynomial (Fin 3) ℝ) = 𝔠 := by

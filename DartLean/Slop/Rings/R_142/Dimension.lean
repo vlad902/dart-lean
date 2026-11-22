@@ -32,14 +32,13 @@ Kaplansky, *On the dimension of modules and algebras X*, Nagoya Math. J. **13** 
     (`RegularSocleHereditary.forall_projective_of_semisimple_socle`).
   * `globalDimension_le_two_of_ideal_of_surjective` (`DartLean/Slop/Dimension/GlobalDimIdealQuotient.lean`) then gives
     `l.gl.dim A ≤ 2`.
-* **Right** (`DartLean.R_142_globalDimension_op_eq`): `R_142` is right hereditary
+* **Right** (derived by the closure): `R_142` is right hereditary
   (`DartLean.P_70_right_R_142`, `RightHereditary.lean`) and not semisimple. -/
 
 /-- **`2 ≤ l.gl.dim R_142`**: Kaplansky's left ideal is not projective. -/
 theorem two_le_globalDimension_R_142 : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_142 := by
   obtain ⟨I, hI⟩ := R_142.exists_not_projective_ideal
   exact two_le_globalDimension_of_not_projective_ideal R_142 hI
-
 
 namespace R_93
 
@@ -481,17 +480,5 @@ theorem R_142_loewyLength_op_eq : loewyLengthLeft R_142ᵐᵒᵖ = 3 :=
 @[dart_ring_fact]
 theorem R_142_globalDimension_eq : globalDimension.{0} R_142 = 2 :=
   le_antisymm R_142.globalDimension_R_142_le_two two_le_globalDimension_R_142
-
-/-- `DIM_000004` (global dimension) of `RING_000142` on the right. -/
-@[dart_ring_fact]
-theorem R_142_globalDimension_op_eq : globalDimension.{0} R_142ᵐᵒᵖ = 1 := by
-  refine le_antisymm ((globalDimension_le_one_iff R_142ᵐᵒᵖ).mpr DartLean.P_70_right_R_142) ?_
-  have hns : ¬ IsSemisimpleRing R_142ᵐᵒᵖ := by
-    rw [isSemisimpleRing_mulOpposite_iff]
-    obtain ⟨I, hI⟩ := R_142.exists_not_projective_ideal
-    exact fun h => hI (Module.projective_of_isSemisimpleRing R_142 I)
-  refine one_le_of_not_le_zero fun hle => hns ?_
-  exact (globalDimension_eq_zero_iff R_142ᵐᵒᵖ).mp
-    (le_antisymm hle (zero_le_globalDimension R_142ᵐᵒᵖ))
 
 end DartLean

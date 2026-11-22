@@ -10,12 +10,6 @@ public import DartLean.Slop.Socle.SocleReduced
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_116_nilpotents_eq : nilpotents R_116 = {0} := by
-  ext a
-  simp only [nilpotents, Set.mem_ofPred_eq, Set.mem_singleton_iff]
-  exact ⟨fun h ↦ h.eq_zero, fun h ↦ h ▸ IsNilpotent.zero⟩
-
 /-- The only idempotents of `R_116` are `0` and `1`: the plane and the line are glued at the
 origin, so an idempotent cannot be `0` on one and `1` on the other. -/
 @[dart_ring_fact]
@@ -55,18 +49,6 @@ theorem R_116_idempotents_eq : idempotents R_116 = {0, 1} := by
     · exact IsIdempotentElem.zero
     · exact IsIdempotentElem.one
 
-/-- The Jacobson radical of `ℚ[x, y, z]/(xz, yz)` is zero: it is a Jacobson ring (a finitely
-generated `ℚ`-algebra) and reduced. -/
-@[dart_ring_fact]
-theorem R_116_jacobson_eq : Ring.jacobson R_116 = ⊥ := by
-  rw [← Ideal.jacobson_bot]
-  exact IsJacobsonRing.out' _ Ideal.isRadical_bot
-
-/-- Both singular ideals of `ℚ[x, y, z]/(xz, yz)` are zero: it is reduced. -/
-@[dart_ring_fact]
-theorem R_116_singularIdeal_eq : singularIdeal R_116 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp (isLeftNonsingular_of_isReduced inferInstance)
-
 theorem R_116_forall_idempotent (e : R_116) (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
   simpa using (Set.ext_iff.mp R_116_idempotents_eq e).mp he
 
@@ -74,11 +56,6 @@ theorem R_116_forall_idempotent (e : R_116) (he : IsIdempotentElem e) : e = 0 �
 `PROP_000107` (simple-injectivity), which holds vacuously. -/
 theorem R_116_not_isAtom (p : Ideal R_116) : ¬ IsAtom p :=
   not_isAtom_of_isReduced R_116_forall_idempotent R_116_not_isField p
-
-/-- The socle of `ℚ[x, y, z]/(xz, yz)` is zero. -/
-@[dart_ring_fact]
-theorem R_116_socle_eq : Ring.socle R_116 = ⊥ :=
-  socle_eq_bot_of_isReduced R_116_forall_idempotent R_116_not_isField
 
 theorem y_116_mul_z_116 : y_116 * z_116 = 0 := by
   rw [y_116, z_116, ← map_mul, π_116_eq_zero_iff, I_116]

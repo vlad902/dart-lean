@@ -11,7 +11,6 @@ open NumberField IsDedekindDomain
 
 namespace DartLean
 
-
 namespace R_151
 
 /-! # DART's socle rows for `RING_000151`, the adele ring `𝔸_ℚ`
@@ -195,78 +194,6 @@ theorem R_151_socle_op_eq :
     Ring.socle R_151ᵐᵒᵖ = FS.map (RingEquiv.toOpposite AB : AB →+* ABᵐᵒᵖ) := socle_op_eq_map_FS
 
 end R_151
-
--- `𝔸_ℚ = InfiniteAdeleRing ℚ × FiniteAdeleRing ℤ ℚ` is reduced because both factors are: each
--- element of the (Pi-type) `InfiniteAdeleRing ℚ` or the (restricted-product) `FiniteAdeleRing ℤ
--- ℚ` embeds injectively, pointwise, into a product of *fields* (`v.Completion` /
--- `v.adicCompletion ℚ`), and fields have no nonzero nilpotents.
-@[dart_ring_fact]
-theorem R_151_nilpotents_eq : nilpotents R_151 = {0} := by
-  dsimp [R_151, nilpotents]
-  have h1 : IsReduced (InfiniteAdeleRing ℚ) := by
-    constructor
-    intro x hx
-    funext v
-    obtain ⟨n, hn⟩ := hx
-    have h : (x ^ n) v = (0 : InfiniteAdeleRing ℚ) v := congrFun hn v
-    rw [Pi.pow_apply, Pi.zero_apply] at h
-    exact isNilpotent_iff_eq_zero.mp ⟨n, h⟩
-  have h2 : IsReduced (FiniteAdeleRing ℤ ℚ) := by
-    constructor
-    intro x hx
-    apply DFunLike.coe_injective
-    funext v
-    have hnil :=
-      hx.map (RestrictedProduct.evalRingHom (fun v : HeightOneSpectrum ℤ => v.adicCompletion ℚ) v)
-    change IsNilpotent (x v) at hnil
-    rw [isNilpotent_iff_eq_zero.mp hnil]
-    rfl
-  have hred : IsReduced (InfiniteAdeleRing ℚ × FiniteAdeleRing ℤ ℚ) := inferInstance
-  ext x
-  exact isNilpotent_iff_eq_zero (R := InfiniteAdeleRing ℚ × FiniteAdeleRing ℤ ℚ)
-
--- DART lists the Jacobson radical of `𝔸_ℚ` as `{0}`. Via `Ring.mem_jacobson_iff` it suffices,
--- for `x = (x∞, x_f) ≠ 0`, to produce `y` with `x * y + 1` a non-unit. If some infinite
--- coordinate `x∞ v ≠ 0`, take `y = (Pi.single v (-(x∞ v)⁻¹), 0)`; if some finite coordinate
--- `x_f v ≠ 0`, take `y = (0, RestrictedProduct.single _ v (-(x_f v)⁻¹))`. In either case the
--- `v`-coordinate of `x * y + 1` is `0`, which is not a unit in the (field) completion, and
--- unit-ness is inherited coordinatewise (`Prod.isUnit_iff`, `Pi.isUnit_iff`, and
--- `RestrictedProduct.evalRingHom` for the restricted-product factor).
-@[dart_ring_fact]
-theorem R_151_jacobson_eq : Ring.jacobson R_151 = ⊥ := by
-  classical
-  change Ring.jacobson (InfiniteAdeleRing ℚ × FiniteAdeleRing ℤ ℚ) = ⊥
-  rw [← Ideal.jacobson_bot]
-  refine le_antisymm (fun x hx => ?_) bot_le
-  rw [Ideal.jacobson_bot, Ring.mem_jacobson_iff] at hx
-  rw [Submodule.mem_bot]
-  refine Prod.ext_iff.mpr ⟨?_, ?_⟩
-  · by_contra h1
-    obtain ⟨v, hv⟩ : ∃ v, x.1 v ≠ 0 := by
-      by_contra h
-      simp only [not_exists, not_not] at h
-      exact h1 (funext h)
-    set t : InfiniteAdeleRing ℚ := Pi.single v (-(x.1 v)⁻¹) with ht
-    have hu := hx (t, 0)
-    have h2 : IsUnit ((x.1 * t + 1) v) := Pi.isUnit_iff.mp (Prod.isUnit_iff.mp hu).1 v
-    rw [show (x.1 * t + 1) v = 0 by
-      change x.1 v * Pi.single v (-(x.1 v)⁻¹) v + 1 = 0
-      rw [Pi.single_eq_same, mul_neg, mul_inv_cancel₀ hv, neg_add_cancel]] at h2
-    exact not_isUnit_zero h2
-  · by_contra h2
-    obtain ⟨v, hv⟩ : ∃ v, x.2 v ≠ 0 := by
-      by_contra h
-      simp only [not_exists, not_not] at h
-      exact h2 (DFunLike.coe_injective (funext fun w => h w))
-    let s : FiniteAdeleRing ℤ ℚ := R_151.fsingle v (-(x.2 v)⁻¹)
-    have hu := hx (0, s)
-    have h3 : IsUnit ((x.2 * s + 1) v) :=
-      ((Prod.isUnit_iff.mp hu).2).map
-        (RestrictedProduct.evalRingHom (fun w : HeightOneSpectrum ℤ => w.adicCompletion ℚ) v)
-    rw [show (x.2 * s + 1) v = 0 by
-      change x.2 v * s v + 1 = 0
-      rw [R_151.fsingle_same, mul_neg, mul_inv_cancel₀ hv, neg_add_cancel]] at h3
-    exact not_isUnit_zero h3
 
 /-- **Zero divisors** of the adele ring `𝔸_ℚ`: the adeles with a vanishing coordinate (at the
 infinite place or at some prime).  Such an adele is killed by the corresponding coordinate

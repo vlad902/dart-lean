@@ -9,29 +9,6 @@ open Cardinal
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_76_jacobson_eq : Ring.jacobson R_76 = ⊥ := by
-  dsimp [R_76]
-  rw [← Ideal.jacobson_bot, ← Ideal.radical_eq_jacobson]
-  exact nilradical_eq_zero GaussianInt
-
-@[dart_ring_fact]
-theorem R_76_zeroDivisors_eq : zeroDivisors R_76 = {0} := by
-  dsimp [R_76, zeroDivisors]
-  simp
-
-@[dart_ring_fact]
-theorem R_76_idempotents_eq : idempotents R_76 = {0, 1} := by
-  dsimp [R_76, idempotents]
-  ext x
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-@[dart_ring_fact]
-theorem R_76_nilpotents_eq : nilpotents R_76 = {0} := by
-  dsimp [R_76, nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
 theorem R_76_units_eq : units R_76 = {1, -1, ⟨0, 1⟩, ⟨0, -1⟩} := by
   ext z
   change IsUnit (z : Zsqrtd (-1)) ↔ _

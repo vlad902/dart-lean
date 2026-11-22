@@ -12,34 +12,11 @@ namespace DartLean
 
 open Cardinal
 
-
 @[dart_ring_fact]
 theorem R_177_card_eq : Cardinal.mk R_177 = 𝔠 := by
   dsimp [R_177]
   rw [Cardinal.mk_arrow]
   simp [Cardinal.aleph0_power_aleph0]
-
-@[dart_ring_fact]
-theorem R_177_krullDim_eq : ringClassicalKrullDim R_177 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  have hmax : ∀ P : Ideal R_177, P.IsPrime → P.IsMaximal := by
-    intro P hP
-    apply Ideal.Quotient.maximal_of_isField
-    have hdom : IsDomain (R_177 ⧸ P) := Ideal.Quotient.isDomain P
-    refine ⟨⟨0, 1, zero_ne_one⟩, mul_comm, ?_⟩
-    intro a ha
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
-    obtain ⟨y, hy⟩ := R_177_vnreg x
-    set a := Ideal.Quotient.mk P x with ha_def
-    set b := Ideal.Quotient.mk P y with hb_def
-    have hq : a * b * a = a := by
-      rw [ha_def, hb_def, ← map_mul, ← map_mul, hy]
-    have hq' : a * (b * a) = a * 1 := by rw [← mul_assoc, hq, mul_one]
-    have hne : a ≠ 0 := ha
-    have hba : b * a = 1 := mul_left_cancel₀ hne hq'
-    exact ⟨b, by rw [mul_comm]; exact hba⟩
-  have : Ring.KrullDimLE 0 R_177 := Ring.KrullDimLE.mk₀ hmax
-  exact ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance
 
 section
 

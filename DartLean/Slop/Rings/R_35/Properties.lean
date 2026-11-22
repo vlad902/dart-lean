@@ -14,6 +14,8 @@ public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.Regular.OreIBN
 public import DartLean.Slop.RingProperties.P_70.Meta
 public import DartLean.Slop.Rings.R_35.Coproduct
+public import DartLean.RingProperties.P_37.Def
+public import Mathlib.Algebra.GroupWithZero.Idempotent
 
 @[expose] public section
 
@@ -391,5 +393,11 @@ theorem not_P_178_R_35 : ¬ P_178 R_35 := by
   omega
 
 end
+
+/-- **`PROP_000037` (strongly connected) for `RING_000035`**. -/
+@[dart_ring_property]
+theorem P_37_R_35 : P_37 R_35 := by
+  have := DartLean.R_35.Norm.isDomain
+  exact fun _ he => IsIdempotentElem.iff_eq_zero_or_one.mp he
 
 end DartLean

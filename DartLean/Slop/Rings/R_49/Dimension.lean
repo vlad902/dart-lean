@@ -19,10 +19,6 @@ theorem R_49_card_eq : Cardinal.mk R_49 = 𝔠 := by
   rw [this, Cardinal.mk_prod, Cardinal.mk_real]
   simp [Cardinal.continuum_mul_self]
 
-@[dart_ring_fact]
-theorem R_49_krullDim_eq : ringClassicalKrullDim R_49 = 0 :=
-  (ringClassicalKrullDim_eq_ringKrullDim _).trans (ringKrullDimZero_iff_ringKrullDim_eq_zero.mp inferInstance)
-
 /-! # `DIM_000002` (composition length) for `RING_000049`: `2` on both sides
 
 `R_49 = ℝ[x]/(x²)` is the ring of dual numbers `DualNumber ℝ = TrivSqZeroExt ℝ ℝ`, i.e. the

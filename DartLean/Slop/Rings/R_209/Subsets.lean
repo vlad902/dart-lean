@@ -11,36 +11,6 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_209_nilpotents_eq : nilpotents R_209 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_209_jacobson_eq : Ring.jacobson R_209 = ⊥ := by
-  rw [Submodule.eq_bot_iff]
-  intro x hx
-  obtain ⟨y, hy⟩ := R_209_isVonNeumannRegular x
-  have he : IsIdempotentElem (y * x) := by
-    have : (y * x) * (y * x) = y * (x * y * x) := by ring
-    rw [IsIdempotentElem, this, ← hy]
-  have hzero : y * x = 0 := eq_zero_of_isIdempotentElem_of_mem_jacobson he
-    (Ideal.mul_mem_left _ _ hx)
-  calc x = x * y * x := hy
-    _ = x * (y * x) := by ring
-    _ = 0 := by rw [hzero, mul_zero]
-
-@[dart_ring_fact]
-theorem R_209_singularIdeal_eq : singularIdeal R_209 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_209_isLeftNonsingular
-
-@[dart_ring_fact]
-theorem R_209_singularIdeal_op_eq : singularIdeal R_209ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (isLeftNonsingular_of_isReduced inferInstance)
-
-
 /-- DART's `SUBSET_000008` (left socle) for `RING_000209`: `⊕ ℚ`, the finitely supported
 sequences (`SubringPiSocle.socle_eq`; every `Pi.single i c` is eventually `0`). -/
 @[dart_ring_fact]

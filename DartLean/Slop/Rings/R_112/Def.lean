@@ -35,8 +35,8 @@ chain `R bⁿ` never stabilizes.
 
 DART records `krull_dim = (unknown)` for this ring, and it is noncommutative, so no
 `ringKrullDim` lemma is stated.  Of DART's two recorded subsets, the idempotents `{0,1}` are
-proved below; the Jacobson radical `{0}` is `R_112_jacobson_eq` in
-`DartLean/Slop/Rings/R_112/NormalForm.lean`, which builds the monomial normal form of this ring. -/
+proved below; the Jacobson radical `{0}` is derived by the closure
+(`DartLean/Slop/Rings/R_112/NormalForm.lean` builds the monomial normal form of this ring). -/
 
 /-- The free `ℚ`-algebra on two generators; `a := ι ℚ 0`, `b := ι ℚ 1`. -/
 abbrev R_112Free : Type := FreeAlgebra ℚ (Fin 2)
@@ -270,8 +270,7 @@ theorem G_112_isHomog_b_pow (n : ℕ) : G_112.IsHomog n (R_112.b ^ n) := by
 /-! ### DART's recorded subsets
 
 DART records `Jacobson radical = {0}` and `Idempotents = {0,1}` for `RING_000112`.  The
-idempotents are the grading argument above; the Jacobson radical needs the monomial normal form
-and lives in `DartLean/Slop/Rings/R_112/NormalForm.lean` (`R_112_jacobson_eq`). -/
+idempotents are the grading argument above; the Jacobson radical is derived by the closure. -/
 
 instance : Nontrivial R_112 := by
   refine ⟨1, 0, fun h => ?_⟩

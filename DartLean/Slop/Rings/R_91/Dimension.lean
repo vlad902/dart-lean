@@ -71,22 +71,4 @@ theorem R_91_card_op_eq : #(R_91ᵐᵒᵖ) = Cardinal.continuum := by
 `R_91` is a Dedekind domain that is not a field, so every ideal is projective
 (`P_70_left_R_91`) and it is not semisimple; hence its weak global dimension is `1`. -/
 
-@[dart_ring_fact]
-theorem R_91_weakGlobalDim_eq : weakGlobalDim R_91 = 1 :=
-  weakGlobalDim_eq_one_of_hereditary_of_not_isField R_91 P_70_left_R_91 R_91_not_isField
-
-/-- DART's `DIM_000002` (composition length) for `RING_000091`: `∞`.  `R_91` is a
-commutative ring of nonzero Krull dimension (`R_91_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_91_length_eq : Module.length R_91 R_91 = ⊤ := by
-  have hnt : Nontrivial R_91 := by unfold R_91; infer_instance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_91_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000091`, **right** value: `∞`.
-`R_91` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_91_length_op_eq : Module.length R_91ᵐᵒᵖ R_91ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_91]; exact R_91_length_eq
-
 end DartLean

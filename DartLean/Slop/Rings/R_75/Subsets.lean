@@ -53,21 +53,4 @@ theorem R_75_jacobson_eq : Ring.jacobson R_75 = ⊥ := by
   have hK : x.imK = 0 := by nlinarith [sq_nonneg x.imI, sq_nonneg x.imJ, sq_nonneg x.imK]
   simp [Quaternion.ext_iff, hre, hI, hJ, hK]
 
-@[dart_ring_fact]
-theorem R_75_zeroDivisors_eq : zeroDivisors R_75 = {0} := by
-  dsimp [R_75, zeroDivisors]
-  simp
-
-@[dart_ring_fact]
-theorem R_75_idempotents_eq : idempotents R_75 = {0, 1} := by
-  dsimp [R_75, idempotents]
-  ext x
-  simp [IsIdempotentElem.iff_eq_zero_or_one]
-
-@[dart_ring_fact]
-theorem R_75_nilpotents_eq : nilpotents R_75 = {0} := by
-  dsimp [R_75, nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
 end DartLean

@@ -9,12 +9,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
-/-- **`#R_165 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_165`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_165_card_eq : Cardinal.mk R_165 = Cardinal.aleph0 := by
-  have : Countable R_165 := P_149_R_165
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ (FreeAlgebra ℚ (Fin 2)))
-
 open R_165 in
 /-- **`DIM_000001` for `RING_000165`: `ℚ⟨x, y⟩` has infinite classical Krull dimension**, via the
 strictly descending chain of completely prime ideals `K₁ ⊋ K₂ ⊋ K₄ ⊋ ⋯`. -/

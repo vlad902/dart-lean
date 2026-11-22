@@ -69,26 +69,4 @@ theorem R_84_krullDim_eq : ringClassicalKrullDim R_84 = 1 := by
 dimension is `1`.
 -/
 
-@[dart_ring_fact]
-theorem R_84_weakGlobalDim_eq : weakGlobalDim R_84 = 1 := by
-  let : IsDomain R_84 := inferInstanceAs (IsDomain (PadicInt 2))
-  let : IsPrincipalIdealRing R_84 := inferInstanceAs (IsPrincipalIdealRing (PadicInt 2))
-  exact weakGlobalDim_eq_one_of_hereditary_of_not_isField R_84
-    (fun I ↦ projective_ideal_of_isPrincipalIdealRing I)
-    (not_isField_of_ringKrullDim_eq_one ((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_84_krullDim_eq))
-
-/-- DART's `DIM_000002` (composition length) for `RING_000084`: `∞`.  `R_84` is a
-commutative ring of nonzero Krull dimension (`R_84_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_84_length_eq : Module.length R_84 R_84 = ⊤ := by
-  have hnt : Nontrivial R_84 := by unfold R_84; infer_instance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_84_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000084`, **right** value: `∞`.
-`R_84` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_84_length_op_eq : Module.length R_84ᵐᵒᵖ R_84ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_84]; exact R_84_length_eq
-
 end DartLean

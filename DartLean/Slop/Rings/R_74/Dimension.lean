@@ -71,19 +71,6 @@ def conj74 (s : R_74) : R_74 := ⟨star (s : Quaternion ℚ), isHurwitz_star s.p
 theorem coe_conj74 (s : R_74) : ((conj74 s : R_74) : Quaternion ℚ) = star (s : Quaternion ℚ) :=
   rfl
 
-/-- DART's `DIM_000002` (composition length) for `RING_000074` (the Hurwitz quaternions): `∞`.
-`R_74` is a domain and `2` is a nonzero non-unit, hence `R_74` is not Artinian
-(an Artinian domain is a division ring). -/
-@[dart_ring_fact]
-theorem R_74_length_eq : Module.length R_74 R_74 = ⊤ :=
-  length_self_eq_top_of_isDomain (R := R_74) R_74_subring_two_ne_zero R_74_two_not_isUnit
-
-/-- DART's `DIM_000002` (composition length) for `RING_000074`, **right** value: `∞`.
-The opposite of a domain is a domain, and `2` stays a nonzero non-unit. -/
-@[dart_ring_fact]
-theorem R_74_length_op_eq : Module.length R_74ᵐᵒᵖ R_74ᵐᵒᵖ = ⊤ :=
-  length_op_eq_top_of_isDomain (R := R_74) R_74_subring_two_ne_zero R_74_two_not_isUnit
-
 /-- The Hurwitz quaternion with coordinates `e + aᵢ` (`e ∈ {0, 1/2}` according to `ε`). -/
 def R_74ofCoords (ε : Bool) (a b c d : ℤ) : R_74 :=
   ⟨⟨(if ε then 1 / 2 else 0) + a, (if ε then 1 / 2 else 0) + b, (if ε then 1 / 2 else 0) + c,

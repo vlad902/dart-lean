@@ -24,29 +24,6 @@ theorem R_90_krullDim_eq : ringClassicalKrullDim R_90 = 1 := by
   rw [← hpoly]
   exact ringKrullDim_le_of_surjective toPoly_90 toPoly_90_surjective
 
-/-- DART's `DIM_000003` (cardinality) for `RING_000090` (`ℚ[x,y]/(x², xy)`): **`ℵ₀`**.
-Countable by `P_149_R_90`; infinite because it is a nontrivial `ℚ`-algebra. -/
-@[dart_ring_fact]
-theorem R_90_card_eq : Cardinal.mk R_90 = Cardinal.aleph0 := by
-  have hc : Countable R_90 := P_149_R_90
-  have hi : Infinite R_90 :=
-    Infinite.of_injective (algebraMap ℚ R_90) (algebraMap ℚ R_90).injective
-  exact Cardinal.mk_eq_aleph0 R_90
-
-/-- DART's `DIM_000002` (composition length) for `RING_000090`: `∞`.  `R_90` is a
-commutative ring of nonzero Krull dimension (`R_90_krullDim_eq`), hence not Artinian
-(Hopkins–Levitzki). -/
-@[dart_ring_fact]
-theorem R_90_length_eq : Module.length R_90 R_90 = ⊤ := by
-  have hnt : Nontrivial R_90 := inferInstance
-  exact length_self_eq_top_of_ringKrullDim_ne_zero (by rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_90_krullDim_eq)]; norm_num)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000090`, **right** value: `∞`.
-`R_90` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_90_length_op_eq : Module.length R_90ᵐᵒᵖ R_90ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_90]; exact R_90_length_eq
-
 /-- The constant term of the dual-number image is evaluation at the origin. -/
 theorem R_90_toDual_fst (z : R_90) : (toDual_90 z).fst = ev0_90 z := by
   obtain ⟨f, rfl⟩ := π_90_surjective z
@@ -80,12 +57,6 @@ theorem R_90_weakGlobalDim_eq : weakGlobalDim R_90 = ⊤ := by
     simp
   · change (toDual_90 x_90).snd = 1
     rw [toDual_90_x]; rfl
-
-/-- **`DIM_000004` for `RING_000090`: global dimension `∞`** (both sides, `R_90` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_90_globalDimension_eq : globalDimension.{0} R_90 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_90_weakGlobalDim_eq
 
 section
 /-- **DART's `DIM_000006` for `RING_000090`**: uniform dimension `2` (the ring is commutative, so

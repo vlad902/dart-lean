@@ -20,8 +20,7 @@ What is proved here:
   `AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero` on the preconnected set `Set.univ`;
 * DART's four directly-recorded subsets: the Jacobson radical is `{0}` (`R_37_jacobson_eq` —
   every point gives a maximal ideal, namely the kernel of evaluation there), and the nilpotents,
-  the zero divisors and the idempotents are what a domain forces (`R_37_nilpotents_eq`,
-  `R_37_zeroDivisors_eq`, `R_37_idempotents_eq`);
+  the zero divisors and the idempotents are what a domain forces (derived by the closure);
 * DART's recorded cardinality `𝔠` (`R_37_card_eq`): an entire function is continuous, hence
   determined by its restriction to a countable dense subset of `ℂ`, so there are at most
   `𝔠 ^ ℵ₀ = 𝔠` of them, and at least `𝔠` (the constants).

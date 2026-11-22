@@ -58,34 +58,22 @@ theorem R_130_idempotents_eq : idempotents R_130 = {0, 1} := by
       rw [ContinuousMap.one_apply, hy, h1]
   · rintro (rfl | rfl) <;> [exact IsIdempotentElem.zero; exact IsIdempotentElem.one]
 
-@[dart_ring_fact]
-theorem R_130_nilpotents_eq : nilpotents R_130 = {0} := by
-  dsimp [R_130, nilpotents]
-  ext f
-  constructor
-  · intro hf
-    rw [Set.mem_singleton_iff]
-    ext x
-    have hx : IsNilpotent (f x) := by
-      obtain ⟨n, hn⟩ := hf
-      exact ⟨n, by have := congrFun (congrArg (DFunLike.coe) hn) x; simpa using this⟩
-    simpa using isNilpotent_iff_eq_zero.mp hx
-  · rintro rfl; exact IsNilpotent.zero
-
 /-! # The socle of `RING_000130`, `C([0,1], ℝ)`
 
 DART: *"you can show `(x)² ⊊ (x)`, so there are no minimal ideals"*.  The mechanism is exactly
 `socle_eq_bot_of_isReduced` (`DartLean/Slop/Socle/SocleReduced.lean`): `C([0,1], ℝ)` is a **reduced**
-commutative ring (a continuous function with `fⁿ = 0` is pointwise nilpotent in `ℝ`, hence `0` —
-`R_130_nilpotents_eq`), it is **connected** (`R_130_idempotents_eq : idempotents = {0, 1}`, because
+commutative ring (a continuous function with `fⁿ = 0` is pointwise nilpotent in `ℝ`, hence `0`),
+it is **connected** (`R_130_idempotents_eq : idempotents = {0, 1}`, because
 `[0,1]` is connected), and it is **not a field** (the coordinate function vanishes at `0`).  Under
 those three hypotheses the ideal lattice has no atoms at all. -/
 
 instance : IsReduced R_130 := by
-  refine ⟨fun x hx => ?_⟩
-  have hmem : x ∈ nilpotents R_130 := hx
-  rw [R_130_nilpotents_eq] at hmem
-  simpa using hmem
+  have key : ∀ (g : C(unitInterval, ℝ)) (n : ℕ), g ^ n = 0 → g = 0 := fun g n hn =>
+    ContinuousMap.ext fun x => by
+      have hx : IsNilpotent (g x) :=
+        ⟨n, by have := congrFun (congrArg DFunLike.coe hn) x; simpa using this⟩
+      simpa using isNilpotent_iff_eq_zero.mp hx
+  exact ⟨fun f ⟨n, hn⟩ => key f n hn⟩
 
 /-- The coordinate function `t ↦ t` on `[0,1]`, a nonzero non-unit of `C([0,1], ℝ)`. -/
 def R_130_coord : C(unitInterval, ℝ) := ⟨Subtype.val, continuous_subtypeVal⟩
@@ -101,14 +89,6 @@ theorem R_130_not_isField : ¬ IsField R_130 := by
   have hg' : R_130_coord * (show C(unitInterval, ℝ) from g) = 1 := hg
   have := congrArg (fun f : C(unitInterval, ℝ) => f ⟨0, unitInterval.zero_mem⟩) hg'
   simp [R_130_coord] at this
-
-/-- **`soc(C([0,1], ℝ)) = 0`.** -/
-@[dart_ring_fact]
-theorem R_130_socle_eq : Ring.socle R_130 = ⊥ := by
-  refine socle_eq_bot_of_isReduced (R := R_130) (fun e he => ?_) R_130_not_isField
-  have hmem : e ∈ idempotents R_130 := he
-  rw [R_130_idempotents_eq] at hmem
-  simpa using hmem
 
 @[dart_ring_fact]
 theorem R_130_units_eq : units R_130 = {f : R_130 | ∀ x, (show C(unitInterval, ℝ) from f) x ≠ 0} := by

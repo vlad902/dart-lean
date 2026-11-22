@@ -10,18 +10,6 @@ open Polynomial
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_65_zeroDivisors_eq : zeroDivisors R_65 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_65_idempotents_eq : idempotents R_65 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_65_nilpotents_eq : nilpotents R_65 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
-@[dart_ring_fact]
 theorem R_65_units_eq : units R_65 = (IsLocalRing.maximalIdeal R_65 : Set R_65)ᶜ :=
   units_eq_compl_maximalIdeal R_65
 

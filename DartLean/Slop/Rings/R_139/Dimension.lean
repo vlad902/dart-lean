@@ -20,13 +20,6 @@ theorem R_139_card_eq : Cardinal.mk R_139 = 64 := by
   rw [← Nat.cast_card, R_139_natCard_eq]
   norm_cast
 
-@[dart_ring_fact]
-theorem R_139_krullDim_eq : ringClassicalKrullDim R_139 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  refine le_antisymm ?_ Order.krullDim_nonneg
-  rw [← Nat.cast_zero, ← Ring.krullDimLE_iff]
-  exact Ring.KrullDimLE.mk₀ fun P hP ↦ IsArtinianRing.isMaximal_of_isPrime P
-
 theorem R_139_mem_jacobson_iff (x : R_139) :
     x ∈ Ring.jacobson R_139 ↔ (TrivSqZeroExt.fst x).val % 2 = 0 := by
   simpa using Set.ext_iff.mp R_139_jacobson_eq x

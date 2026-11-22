@@ -10,18 +10,6 @@ open PowerSeries
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_123_zeroDivisors_eq : zeroDivisors R_123 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_123_idempotents_eq : idempotents R_123 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_123_nilpotents_eq : nilpotents R_123 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
-@[dart_ring_fact]
 theorem R_123_units_eq : units R_123 = (IsLocalRing.maximalIdeal R_123 : Set R_123)ᶜ :=
   units_eq_compl_maximalIdeal R_123
 

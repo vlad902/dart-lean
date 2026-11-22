@@ -30,7 +30,8 @@ theorem R_20_mem_idempotents_iff (x : R_20) :
         ((TrivSqZeroExt.fst x).1 = 0 ∧ (TrivSqZeroExt.fst x).2 = 1) := by
   have : NoZeroDivisors ℚ := inferInstance
   exact Triangular.isIdempotentElem_iff_of_trivial_idempotents (A := ℚ) (B := R_17) (N := R_17)
-    (fun _ => isIdempotentElem_iff_of_noZeroDivisors.mp) (fun b hb => by simpa using (Set.ext_iff.mp R_17_idempotents_eq b).mp hb) x
+    (fun _ => isIdempotentElem_iff_of_noZeroDivisors.mp)
+    (fun b hb => IsIdempotentElem.iff_eq_zero_or_one.mp hb) x
 
 /-- `idempotents (R_20)` as a set (`R_20_mem_idempotents_iff`). -/
 @[dart_ring_fact]
@@ -71,7 +72,8 @@ theorem R_20_zeroDivisors_eq :
 theorem R_20_mem_primeRadical_iff (x : R_20) :
     x ∈ primeRadical R_20 ↔ TrivSqZeroExt.fst x = 0 :=
   Triangular.mem_primeRadical_iff_of_jacobson_eq_bot (A := ℚ) (B := R_17) (N := R_17)
-    (le_antisymm (Ring.jacobson_le_of_isMaximal ⊥) bot_le) R_17_jacobson_eq (p := x)
+    (le_antisymm (Ring.jacobson_le_of_isMaximal ⊥) bot_le)
+    (le_antisymm (Ring.jacobson_le_of_isMaximal ⊥) bot_le) (p := x)
 
 /-- `primeRadical R_20` as a set (`R_20_mem_primeRadical_iff`). -/
 @[dart_ring_fact]

@@ -247,15 +247,4 @@ end R_115
 theorem R_115_weakGlobalDim_eq (prm : R_115.Param.{u}) : weakGlobalDim (R_115 prm) = ⊤ :=
   R_115.DMWeak.weakGlobalDim_eq_top (R_115.alpha_injective prm) (R_115.basis' prm)
 
-/-- **DART's `DIM_000004` (left) for `RING_000115`: `∞`**, since `w.gl.dim ≤ l.gl.dim`. -/
-@[dart_ring_fact]
-theorem R_115_globalDimension_eq (prm : R_115.Param.{u}) : globalDimension.{u} (R_115 prm) = ⊤ :=
-  top_le_iff.mp (R_115_weakGlobalDim_eq prm ▸ weakGlobalDim_le_globalDimension _)
-
-/-- **DART's `DIM_000004` (right) for `RING_000115`: `∞`**, since `w.gl.dim ≤ r.gl.dim`. -/
-@[dart_ring_fact]
-theorem R_115_globalDimension_op_eq (prm : R_115.Param.{u}) :
-    globalDimension.{u} (R_115 prm)ᵐᵒᵖ = ⊤ :=
-  top_le_iff.mp (R_115_weakGlobalDim_eq prm ▸ weakGlobalDim_le_globalDimension_op _)
-
 end DartLean

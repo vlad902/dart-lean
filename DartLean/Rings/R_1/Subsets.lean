@@ -35,20 +35,4 @@ theorem R_1_units_eq : units R_1 = {1, -1} := by
   ext x
   exact Int.isUnit_iff
 
-@[dart_ring_fact]
-theorem R_1_zeroDivisors_eq : zeroDivisors R_1 = {0} := by
-  dsimp [R_1, zeroDivisors]
-  simp
-
-@[dart_ring_fact]
-theorem R_1_idempotents_eq : idempotents R_1 = {0, 1} := by
-  dsimp [R_1, idempotents]
-  ext x
-  simp
-
-@[dart_ring_fact]
-theorem R_1_nilpotents_eq : nilpotents R_1 = {0} := by
-  dsimp [R_1, nilpotents]
-  simp
-
 end DartLean

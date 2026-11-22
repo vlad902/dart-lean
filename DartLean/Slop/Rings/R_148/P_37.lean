@@ -1,7 +1,7 @@
 module
 
 public import DartLean.RingProperties.P_37.Def
-public import DartLean.Slop.Rings.R_158.Subsets
+public import DartLean.Slop.Rings.R_158.Properties
 
 @[expose] public section
 
@@ -46,7 +46,7 @@ citing the discussion at `rschwiebert/dart_data` issue 16.
 
 Proof: the constant-coefficient map `R_148 ↠ T` is a ring homomorphism, so the constant
 coefficient of an idempotent `e` is an idempotent of `T = R_158`, hence `0` or `1`
-(`R_158_idempotents_eq`, which is DART's own recorded subset for `RING_000158`).  If it is `0`
+(`P_37_R_158`).  If it is `0`
 then `e = 0` by `eq_zero_of_mul_self_eq_of_coeff_zero`; if it is `1` then the same lemma applied
 to the idempotent `1 - e` gives `e = 1`.  Note the argument is purely about the *lowest*
 coefficient and needs nothing about the twist `σ`. -/
@@ -58,9 +58,7 @@ theorem P_37_R_148 : P_37 R_148 := by
     have h := congrArg (DartLean.SkewPolynomial.constantCoeffHom (R := R_158)) he
     rw [map_mul] at h
     exact h
-  have hmem : SkewPolynomial.coeff e 0 ∈ idempotents R_158 := hcc
-  rw [R_158_idempotents_eq] at hmem
-  rcases hmem with h | h
+  rcases P_37_R_158 _ hcc with h | h
   · exact Or.inl (R_148.eq_zero_of_mul_self_eq_of_coeff_zero he h)
   · refine Or.inr ?_
     have he' : (1 - e) * (1 - e) = 1 - e := he.one_sub

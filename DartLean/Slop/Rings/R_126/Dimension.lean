@@ -14,16 +14,6 @@ public import Mathlib.RingTheory.KrullDimension.PID
 
 namespace DartLean
 
-/-- DART's `DIM_000003` (cardinality) for `RING_000126`: **`ℵ₀`**.  Countable by `P_149_R_126`;
-infinite because `TrivSqZeroExt.inl` embeds the infinite ring `ℤ × R_66`. -/
-@[dart_ring_fact]
-theorem R_126_card_eq (prm : R_126.Param) : Cardinal.mk (R_126 prm) = Cardinal.aleph0 := by
-  have hc : Countable (R_126 prm) := P_149_R_126 prm
-  have hi : Infinite (R_126 prm) :=
-    Infinite.of_injective (TrivSqZeroExt.inl (R := ℤ × R_66) (M := R_126N prm))
-      (fun a b h => by simpa using congrArg TrivSqZeroExt.fst h)
-  exact Cardinal.mk_eq_aleph0 (R_126 prm)
-
 /-- **DART's `DIM_000001` for `RING_000126`: `1`.**  `R = (ℤ × A₁(ℚ)) ⋉ N` has the classical Krull
 dimension of `ℤ × A₁(ℚ)` (`ringClassicalKrullDim_trivSqZeroExt`), which is
 `max (dim ℤ) (dim A₁(ℚ)) = max 1 0` (`ringClassicalKrullDim_prod`; the Weyl algebra is simple). -/

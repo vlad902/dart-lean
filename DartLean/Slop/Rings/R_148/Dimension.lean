@@ -121,12 +121,6 @@ theorem weakGlobalDim_op_eq_top : weakGlobalDim R_148ᵐᵒᵖ = ⊤ := by
 
 end R_148
 
-/-- **`#R_148 = ℵ₀`** (DART `DIM_000003`): countable and not finite. -/
-@[dart_ring_fact]
-theorem R_148_card_eq : Cardinal.mk R_148 = Cardinal.aleph0 := by
-  have : Countable R_148 := P_149_R_148
-  exact mk_eq_aleph0_of_not_finite not_P_43_R_148
-
 /-- **`DIM_000001` for `RING_000148`: classical Krull dimension `∞`.**  The constant-coefficient
 map `T[x; σ] ↠ T = R_158` (killing the two-sided ideal `xR = Rx`) is a surjective ring
 homomorphism, so primes of `R_158` pull back to a chain of primes of `R_148` of the same length,
@@ -147,16 +141,5 @@ theorem R_148_weakGlobalDim_eq : weakGlobalDim R_148 = ⊤ := by
     R_148.retr_incl R_148.isFlat_left
   rw [R_158_weakGlobalDim_eq] at h
   exact top_le_iff.mp h
-
-/-- **`DIM_000004` (left) for `RING_000148`: global dimension `∞`** (`≥` the weak one). -/
-@[dart_ring_fact]
-theorem R_148_globalDimension_eq : globalDimension.{0} R_148 = ⊤ :=
-  top_le_iff.mp (R_148_weakGlobalDim_eq ▸ weakGlobalDim_le_globalDimension R_148)
-
-/-- **`DIM_000004` (right) for `RING_000148`: right global dimension `∞`**: `R` is also a free
-right `T`-module, so the right weak global dimension is `∞` too. -/
-@[dart_ring_fact]
-theorem R_148_globalDimension_op_eq : globalDimension.{0} R_148ᵐᵒᵖ = ⊤ :=
-  top_le_iff.mp (R_148.weakGlobalDim_op_eq_top ▸ weakGlobalDim_le_globalDimension R_148ᵐᵒᵖ)
 
 end DartLean

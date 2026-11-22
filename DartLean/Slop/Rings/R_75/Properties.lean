@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Rings.R_75.Def
 public import DartLean.RingProperties.P_64.Def
 public import Mathlib.Algebra.EuclideanDomain.Int
+public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 
@@ -44,5 +45,10 @@ theorem P_163_R_75 : P_163 R_75 := by
   exact ⟨inferInstance⟩
 
 end
+
+/-- **`PROP_000008` (domain) for `RING_000075`**. -/
+@[dart_ring_property]
+theorem P_8_R_75 : P_8 R_75 :=
+  (inferInstance : IsDomain R_75)
 
 end DartLean

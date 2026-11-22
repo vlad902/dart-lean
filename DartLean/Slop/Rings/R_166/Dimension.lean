@@ -78,13 +78,6 @@ theorem not_P_71_left : ¬ P_71.left R_166 := by
 
 end R_166
 
-/-- **`#R_166 = ℵ₀`** (DART `DIM_000003`): countable, and infinite since it is not Noetherian. -/
-@[dart_ring_fact]
-theorem R_166_card_eq : Cardinal.mk R_166 = Cardinal.aleph0 := by
-  have : Countable R_166 := P_149_R_166
-  have : Infinite R_166 := infinite_of_not_isNoetherianRing not_P_64_left_R_166
-  exact Cardinal.mk_eq_aleph0 R_166
-
 /-- **DART's `DIM_000001` for `RING_000166`: `∞`.**  The free algebra `ℤ⟨x₀, x₁, …⟩` maps onto
 the commutative polynomial ring `ℤ[x₀, x₁, …]`, which has infinite Krull dimension
 (`ringKrullDim_mvPolynomial_of_infinite`), and a surjection can only lower the dimension

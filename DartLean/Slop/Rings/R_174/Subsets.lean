@@ -10,21 +10,6 @@ namespace DartLean
 
 open EndFinsupp
 
-/-- `SUBSET_000001`: the Jacobson radical of `R_174` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_174_jacobson_eq : Ring.jacobson R_174 = ⊥ :=
-  jacobson_eq_bot_of_rankOne R_174.toEnd R_174.toEnd_injective R_174.rankOne_mem_range
-
-/-- `SUBSET_000006`: the left singular ideal of `R_174` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_174_singularIdeal_eq : singularIdeal R_174 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_174_isLeftNonsingular
-
-/-- `SUBSET_000005`: the right singular ideal of `R_174` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_174_singularIdeal_op_eq : singularIdeal R_174ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_174_isLeftNonsingular_mop
-
 /-- **Idempotents**: the elements acting on `ℚ^(ℕ)` as the projection onto a subspace along a
 complement. -/
 theorem R_174_mem_idempotents_iff (x : R_174) :

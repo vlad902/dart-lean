@@ -45,16 +45,4 @@ theorem R_193_jacobson_eq : Ring.jacobson R_193 = ⊥ := by
   have hle : p ≤ n.natAbs := Nat.le_of_dvd (Int.natAbs_pos.mpr hz) hdvd'
   omega
 
-@[dart_ring_fact]
-theorem R_193_zeroDivisors_eq : zeroDivisors R_193 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_193_idempotents_eq : idempotents R_193 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_193_nilpotents_eq : nilpotents R_193 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
 end DartLean

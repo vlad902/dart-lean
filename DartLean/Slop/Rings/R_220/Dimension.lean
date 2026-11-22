@@ -37,14 +37,4 @@ killed by `Kev`. A least `f` with `fd Jev < f + 1` would give `fd Jev < f`
 @[dart_ring_fact]
 theorem R_220_weakGlobalDim_eq : weakGlobalDim R_220 = ⊤ := R_220.weakGlobalDim_eq_top
 
-/-- **`DIM_000004` (left) for `RING_000220`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_220_globalDimension_eq : globalDimension.{0} R_220 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_220_weakGlobalDim_eq
-
-/-- **`DIM_000004` (right) for `RING_000220`: global dimension `∞`**; `R_220` is commutative. -/
-@[dart_ring_fact]
-theorem R_220_globalDimension_op_eq : globalDimension.{0} R_220ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite R_220), R_220_globalDimension_eq]
-
 end DartLean

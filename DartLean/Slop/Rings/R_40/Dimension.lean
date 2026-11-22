@@ -37,30 +37,12 @@ theorem R_40_exists_ne_zero_not_isUnit (prm : R_40.Param.{u}) :
     exact this
   exact exists_ne_zero_not_isUnit_of_isNilpotent hnil hne
 
-/-- **`DIM_000004` right for `RING_000040`: global dimension `∞`.** `R_40ᵐᵒᵖ` is a left Artinian
-local ring with `J ≠ 0` (Walker; Chatters–Hajarnavis 10.6). -/
-@[dart_ring_fact]
-theorem R_40_globalDimension_op_eq (prm : R_40.Param.{u}) :
-    globalDimension.{u} (R_40 prm)ᵐᵒᵖ = ⊤ := by
-  have : IsArtinianRing (R_40 prm)ᵐᵒᵖ := P_63_right_R_40 prm
-  have : IsLocalRing (R_40 prm) := P_23_R_40 prm
-  exact globalDimension_op_eq_top_of_isArtinianRing_op_of_isLocalRing _
-    (R_40_exists_ne_zero_not_isUnit prm)
-
 /-- **`DIM_000002` right for `RING_000040`: composition length `2`.**  `R_40ᵐᵒᵖ` is
 `(Dual k)ᵐᵒᵖ = k[x; s]/(x²)`, whose left composition series is `0 ⊂ (x) ⊂ R`. -/
 @[dart_ring_fact]
 theorem R_40_length_op_eq (prm : R_40.Param.{u}) :
     Module.length (R_40 prm)ᵐᵒᵖ (R_40 prm)ᵐᵒᵖ = 2 :=
   SkewSquareZero.length_op_dual_eq_two (k := R_40A prm)
-
-/-- **`DIM_000004` left for `RING_000040`: global dimension `∞`.**  `R_40` is not left
-Noetherian, so Walker's theorem does not apply; instead the radical `0 ⊕ k` is a loop: the simple
-module `k = R ⧸ J` is a direct summand of `J` (`SkewSquareZero.globalDimension_dual_eq_top`). -/
-@[dart_ring_fact]
-theorem R_40_globalDimension_eq (prm : R_40.Param.{u}) :
-    globalDimension.{u} (R_40 prm) = ⊤ :=
-  SkewSquareZero.globalDimension_dual_eq_top (k := R_40A prm)
 
 /-- **`DIM_000005` for `RING_000040`: weak global dimension `∞`.**  The same loop as for the
 left global dimension, run through the flat version

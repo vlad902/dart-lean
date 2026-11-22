@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_147.Def
 public import DartLean.Slop.Socle.SocleSingularConstructions
+public import DartLean.Slop.Rings.R_145.Subsets
 
 @[expose] public section
 

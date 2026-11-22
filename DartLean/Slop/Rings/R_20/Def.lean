@@ -22,7 +22,7 @@ insulates the diagonal actions from `k`'s own module structures.
 
 DART records `is_commutative = false` (`R_20_not_forall_mul_comm`), `krull_dim = 0` — not statable
 here, since `ringKrullDim` needs a `CommSemiring` — composition length `∞` on the left and `3` on
-the right, cardinality `ℵ₀` (`R_20_card_eq`, which uses `Cardinal.mk R_17 = ℵ₀`), and only two subsets, both of which DART itself records as *derived*
+the right, cardinality `ℵ₀` (derived by the closure), and only two subsets, both of which DART itself records as *derived*
 ("`Logic (rings) 487/488: has Left/Right singular ideal {0} <=== ring is nonsingular on the
 left/right`"), so — as for `RING_000206` — neither is restated here.
 -/

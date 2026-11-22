@@ -12,34 +12,6 @@ open Cardinal
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_57_jacobson_eq : Ring.jacobson R_57 = ⊥ := by
-  have : Fact (Nat.Prime 2) := ⟨by decide⟩
-  apply le_antisymm _ bot_le
-  intro f hf
-  by_contra hf0
-  have hex : ∃ i, f i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hf0 (funext h)
-  obtain ⟨i, hi⟩ := hex
-  have hsurj : Function.Surjective (Pi.evalRingHom (fun _ : ℕ => ZMod 2) i) :=
-    fun x => ⟨fun _ => x, rfl⟩
-  have hmax : (RingHom.ker (Pi.evalRingHom (fun _ : ℕ => ZMod 2) i)).IsMaximal :=
-    RingHom.ker_isMaximal_of_surjective _ hsurj
-  have hle := Ring.jacobson_le_of_isMaximal
-    (RingHom.ker (Pi.evalRingHom (fun _ : ℕ => ZMod 2) i)) hf
-  rw [RingHom.mem_ker] at hle
-  exact hi hle
-
-@[dart_ring_fact]
-theorem R_57_nilpotents_eq : nilpotents R_57 = {0} := by
-  dsimp [nilpotents]
-  ext f
-  refine ⟨fun hf => IsIdempotentElem.eq_zero_of_isNilpotent (R_57_sq f) hf, ?_⟩
-  rintro rfl
-  exact IsNilpotent.zero
-
-@[dart_ring_fact]
 theorem R_57_units_eq : units R_57 = {x | ∀ i, x i = 1} := by
   ext x
   have := mem_units_pi_iff (A := fun _ : ℕ => ZMod 2) (x := x)

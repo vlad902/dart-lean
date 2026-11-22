@@ -102,15 +102,6 @@ theorem R_38_globalDimension_eq (prm : R_38.Param.{u}) :
   have : IsLocalRing (R_38 prm) := P_23_R_38 prm
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing _ (R_38_exists_ne_zero_not_isUnit prm)
 
-/-- **`DIM_000004` right for `RING_000038`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_38_globalDimension_op_eq (prm : R_38.Param.{u}) :
-    globalDimension.{u} (R_38 prm)ᵐᵒᵖ = ⊤ := by
-  have : IsArtinianRing (R_38 prm)ᵐᵒᵖ := P_63_right_R_38 prm
-  have : IsLocalRing (R_38 prm) := P_23_R_38 prm
-  exact globalDimension_op_eq_top_of_isArtinianRing_op_of_isLocalRing _
-    (R_38_exists_ne_zero_not_isUnit prm)
-
 /-- **`DIM_000005` for `RING_000038`: weak global dimension `∞`** (left Noetherian). -/
 @[dart_ring_fact]
 theorem R_38_weakGlobalDim_eq (prm : R_38.Param.{u}) : weakGlobalDim (R_38 prm) = ⊤ := by

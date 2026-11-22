@@ -1,6 +1,7 @@
 module
 
 public import DartLean.RingProperties.P_125.Def
+public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.Rings.R_158.KillMaps
 public import DartLean.Slop.Rings.R_167.Properties
 public import DartLean.Slop.Dimension.CatenaryChainBound
@@ -23,6 +24,32 @@ their own `P_m.lean` in this directory. -/
 namespace DartLean
 
 section
+
+/-- `PROP_000037` (strongly connected): `RING_000158` has only the trivial idempotents. -/
+@[dart_ring_property]
+theorem P_37_R_158 : P_37 R_158 := by
+  have key : ∀ e : R_158, IsIdempotentElem e → constantCoeffQuot e = 0 → e = 0 := by
+    intro e he hc
+    obtain ⟨f, rfl⟩ := R_158.mk_surjective e
+    rw [R_158.mk, Ideal.Quotient.eq_zero_iff_mem]
+    refine mem_R_158Ideal_of_constantCoeff_zero ?_ ?_
+    · rwa [constantCoeffQuot_mk] at hc
+    · rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow]
+      have : (Ideal.Quotient.mk R_158Ideal f) ^ (f.totalDegree + 1)
+          = Ideal.Quotient.mk R_158Ideal f := he.pow_succ_eq _
+      rw [this, sub_self]
+  intro e he
+  have hc : constantCoeffQuot e * constantCoeffQuot e = constantCoeffQuot e := by
+    rw [← map_mul, he]
+  have hc' : constantCoeffQuot e * (constantCoeffQuot e - 1) = 0 := by
+    rw [mul_sub, mul_one, hc, sub_self]
+  rcases mul_eq_zero.mp hc' with h | h
+  · exact Or.inl (key e he h)
+  · refine Or.inr ?_
+    have he' : IsIdempotentElem (1 - e) := he.one_sub
+    have h1 : constantCoeffQuot e = 1 := sub_eq_zero.mp h
+    have hz : constantCoeffQuot (1 - e) = 0 := by rw [map_sub, map_one, h1, sub_self]
+    exact (sub_eq_zero.mp (key _ he' hz)).symm
 
 /-- DART records `PROP_000001` (commutative) as **true** for `RING_000158`: it is a quotient of
 the commutative ring `ℚ[xᵢ : i ∈ ℤ]`. -/

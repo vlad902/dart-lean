@@ -22,8 +22,8 @@ We take the first description: `V = ℕ →₀ ℚ` (the standard countably-infi
 * `is_commutative: false` — `R_159_not_isCommutative`.  Certified by an explicit `ℚ`-algebra map
   `ExteriorAlgebra ℚ V →ₐ[ℚ] M₄(ℚ)` (the left regular representation of the *two*-generator
   Grassmann algebra), under which `e₀ ∧ e₁ ↦ E₃₀` and `e₁ ∧ e₀ ↦ -E₃₀`.
-* Idempotents `{0,1}` (`SUBSET_000004`, the ring's only recorded subset) —
-  `R_159_idempotents_eq`.  The engine is the general graded fact
+* Idempotents `{0,1}` (`SUBSET_000004`, the ring's only recorded subset) — derived by
+  the closure.  The engine is the general graded fact
   `eq_zero_of_isIdempotentElem_of_projZero` below: in an `ℕ`-graded ring an idempotent with
   vanishing degree-`0` part is `0` (look at the lowest nonvanishing degree `d` of `e`: every
   term of `(e·e)_d = ∑_{i+j=d} eᵢeⱼ` has `i < d` or `j = 0`, so `e_d = (e·e)_d = 0`).  Since

@@ -23,16 +23,6 @@ theorem R_82_card_eq (prm : R_82.Param.{u}) : Cardinal.mk (R_82 prm) = #prm.F ^ 
 
 open GoodearlBergman
 
-/-- **Loewy length** of `R_82` (left): `2`.  The socle is `ker ψ` (`R_82_mem_socle_iff`) and
-`R_82 / ker ψ ≅ F((t))` is a field. -/
-@[dart_ring_fact]
-theorem R_82_loewyLength_eq (prm : R_82.Param.{u}) : loewyLengthLeft (R_82 prm) = 2 :=
-  loewyLengthLeft_eq_two_of_exists_mul_sub_one (A := Rsub (F_82 prm))
-    (P := fun x => psiR (F_82 prm) x = 0)
-    (fun x hx => (R_82_mem_socle_iff prm x).2 hx)
-    (fun _ hy => let ⟨z, hz, _⟩ := exists_mul_psi_eq_one hy; ⟨z, R_82_psiR_mul_sub_one hz⟩)
-    (R_82_not_isSemisimpleRing prm)
-
 /-- **Loewy length** of `R_82` (right): `2`. -/
 @[dart_ring_fact]
 theorem R_82_loewyLength_op_eq (prm : R_82.Param.{u}) : loewyLengthLeft (R_82 prm)ᵐᵒᵖ = 2 :=

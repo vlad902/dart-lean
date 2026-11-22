@@ -7,6 +7,8 @@ public import DartLean.Slop.RingProperties.P_27.Meta
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_7.Properties
 public import DartLean.RingProperties.P_64.Def
+public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 
@@ -85,5 +87,10 @@ theorem P_136_R_116 : P_136 R_116 :=
   P_136_of_finiteType_field R_116 R_116_finiteType
 
 end
+
+/-- **`PROP_000073` (nonsingular) for `RING_000116`**, on the left. -/
+@[dart_ring_property]
+theorem P_73_left_R_116 : P_73.left R_116 :=
+  isLeftNonsingular_of_isReduced inferInstance
 
 end DartLean

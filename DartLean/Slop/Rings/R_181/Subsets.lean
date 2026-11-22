@@ -170,15 +170,6 @@ theorem R_181_exists_lt_right (x : R_181) (hx : x ≠ 0) :
     rw [hval, hRHS] at hLHS
     exact hXij hLHS.symm
 
-/-- DART's `SUBSET_000007`/`SUBSET_000008` for `RING_000181`: both socles are `{0}`. -/
-@[dart_ring_fact]
-theorem R_181_socle_eq : Ring.socle R_181 = ⊥ :=
-  socle_eq_bot_of_exists_lt R_181_exists_lt
-
-@[dart_ring_fact]
-theorem R_181_socle_op_eq : Ring.socle R_181ᵐᵒᵖ = ⊥ :=
-  socle_mop_eq_bot_of_exists_lt R_181_exists_lt_right
-
 open BlockDoubling R_181 in
 /-- An upper-triangular matrix of `T_{2^n}(ℚ)` is a unit iff its diagonal entries are nonzero:
 the diagonal map has nil kernel, hence kernel inside the Jacobson radical. -/

@@ -41,22 +41,6 @@ theorem R_10_jacobson_eq (prm : R_10.Param) :
   · rintro ⟨c, rfl⟩ hu'
     exact hpnu (isUnit_of_mul_isUnit_left hu')
 
-/-- **DART's `SUBSET_000004`** (idempotents) for `RING_000010`: `{0, 1}` — a local ring has no
-nontrivial idempotents. -/
-@[dart_ring_fact]
-theorem R_10_idempotents_eq (prm : R_10.Param) : idempotents (R_10 prm) = {0, 1} := by
-  have hpv : PreValuationRing (R_10 prm) := preValuationRing_zmod_pow prm.prime prm.k
-  have hloc : IsLocalRing (R_10 prm) := inferInstance
-  dsimp only [idempotents]
-  ext x
-  simp only [Set.mem_ofPred_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro hx
-    exact IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing hx
-  · rintro (rfl | rfl)
-    · simp [IsIdempotentElem]
-    · simp [IsIdempotentElem]
-
 /-- **Nilpotents** of `ℤ/(pᵏ)`: the ideal `(p)`. -/
 @[dart_ring_fact]
 theorem R_10_nilpotents_eq (prm : R_10.Param) :

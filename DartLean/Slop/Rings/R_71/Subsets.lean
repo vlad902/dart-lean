@@ -85,19 +85,6 @@ theorem maximalIdeal_R_71_le_map_M_71 :
 
 end
 
-/-- DART records the idempotents of `RING_000071` as `{0, 1}` (`SUBSET_000004`).  Immediate from
-locality (`PROP_000023`): in a local ring one of `e`, `1 - e` is a unit, and an idempotent unit
-is `1`. -/
-@[dart_ring_fact]
-theorem R_71_idempotents_eq : idempotents R_71 = {0, 1} := by
-  ext e
-  constructor
-  · intro he
-    rcases IsIdempotentElem.eq_zero_or_eq_one_of_isLocalRing he with h | h <;> simp [h]
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- **The maximal ideal of `RING_000071`** is the image of the augmentation ideal `M_71 = (Xᵢ)`.
 `⊆` is `maximalIdeal_R_71_le_map_M_71`; `⊇` because each `Xᵢ` is nilpotent, hence a nonunit. -/
 @[dart_ring_fact]

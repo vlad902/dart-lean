@@ -87,20 +87,6 @@ theorem R_25_units_eq :
   simp only [Set.mem_ofPred_eq, ← R_25.Aux.aug_apply]
   exact R_25.Aux.isUnit_iff_aug x
 
-@[dart_ring_fact]
-theorem R_25_idempotents_eq : idempotents R_25 = {0, 1} := by
-  ext x
-  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
-  change IsIdempotentElem x ↔ _
-  constructor
-  · intro he
-    by_cases h : R_25.Aux.aug x = 0
-    · exact Or.inl (by simpa [he.pow_succ_eq 3] using R_25.Aux.pow_four_eq_zero h)
-    · exact Or.inr (((R_25.Aux.isUnit_iff_aug x).2 h).mul_left_cancel (by rw [he, mul_one]))
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
 /-- **DART's `SUBSET_000007` / `SUBSET_000008` for `RING_000025`**: the (left) socle of
 `𝔽₂[Q₈]` is `{0, ∑_{g ∈ Q₈} g}`, the span of the norm element.
 

@@ -34,47 +34,6 @@ theorem R_158_jacobson_eq : Ring.jacobson R_158 = ⊥ := by
   rw [RingHom.mem_ker, hφ, R_158.mk, Ideal.Quotient.lift_mk] at hmem
   exact hne hmem
 
-/-- DART's recorded subset `Idempotents = {0,1}` (equivalently `PROP_000037`, strongly
-connected). -/
-@[dart_ring_fact]
-theorem R_158_idempotents_eq : idempotents R_158 = {0, 1} := by
-  have key : ∀ e : R_158, IsIdempotentElem e → constantCoeffQuot e = 0 → e = 0 := by
-    intro e he hc
-    obtain ⟨f, rfl⟩ := R_158.mk_surjective e
-    rw [R_158.mk, Ideal.Quotient.eq_zero_iff_mem]
-    refine mem_R_158Ideal_of_constantCoeff_zero ?_ ?_
-    · rwa [constantCoeffQuot_mk] at hc
-    · rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow]
-      have : (Ideal.Quotient.mk R_158Ideal f) ^ (f.totalDegree + 1)
-          = Ideal.Quotient.mk R_158Ideal f := he.pow_succ_eq _
-      rw [this, sub_self]
-  ext e
-  rw [Set.mem_insert_iff, Set.mem_singleton_iff]
-  change IsIdempotentElem e ↔ _
-  refine ⟨fun he => ?_, ?_⟩
-  · have hc : constantCoeffQuot e * constantCoeffQuot e = constantCoeffQuot e := by
-      rw [← map_mul, he]
-    have hc' : constantCoeffQuot e * (constantCoeffQuot e - 1) = 0 := by
-      rw [mul_sub, mul_one, hc, sub_self]
-    rcases mul_eq_zero.mp hc' with h | h
-    · exact Or.inl (key e he h)
-    · refine Or.inr ?_
-      have he' : IsIdempotentElem (1 - e) := he.one_sub
-      have h1 : constantCoeffQuot e = 1 := sub_eq_zero.mp h
-      have hz : constantCoeffQuot (1 - e) = 0 := by rw [map_sub, map_one, h1, sub_self]
-      exact (sub_eq_zero.mp (key _ he' hz)).symm
-  · rintro (rfl | rfl)
-    · exact IsIdempotentElem.zero
-    · exact IsIdempotentElem.one
-
-/-- DART's recorded subset `Nilpotents = {0}` — a restatement of reducedness. -/
-@[dart_ring_fact]
-theorem R_158_nilpotents_eq : nilpotents R_158 = {0} := by
-  ext r
-  simp only [Set.mem_singleton_iff]
-  change IsNilpotent r ↔ r = 0
-  exact ⟨fun h => h.eq_zero, fun h => h ▸ IsNilpotent.zero⟩
-
 /-- The units of the progression-free polynomial ring are the nonzero scalars: under every
 "kill outside `V`" map a unit becomes a unit of `ℚ[x_i]`, i.e. its constant term, and these maps
 are jointly injective. -/

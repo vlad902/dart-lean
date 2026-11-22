@@ -35,24 +35,6 @@ theorem R_37_jacobson_eq : (Ring.jacobson R_37 : Set R_37) = {0} := by
   · rintro rfl
     exact Submodule.zero_mem _
 
-/-- **DART's `SUBSET_000003`**: the nilpotents of `RING_000037` are `{0}`. -/
-@[dart_ring_fact]
-theorem R_37_nilpotents_eq : nilpotents R_37 = {0} := by
-  ext f
-  simp [nilpotents, isNilpotent_iff_eq_zero]
-
-/-- **DART's `SUBSET_000009`**: the zero divisors of `RING_000037` are `{0}`. -/
-@[dart_ring_fact]
-theorem R_37_zeroDivisors_eq : zeroDivisors R_37 = {0} := by
-  ext f
-  simp [zeroDivisors, mem_nonZeroDivisors_iff_ne_zero]
-
-/-- **DART's `SUBSET_000004`**: the idempotents of `RING_000037` are `{0, 1}`. -/
-@[dart_ring_fact]
-theorem R_37_idempotents_eq : idempotents R_37 = {0, 1} := by
-  ext f
-  simp [idempotents, IsIdempotentElem.iff_eq_zero_or_one]
-
 @[dart_ring_fact]
 theorem R_37_units_eq : units R_37 = {f | ∀ z, f.val z ≠ 0} := by
   ext f

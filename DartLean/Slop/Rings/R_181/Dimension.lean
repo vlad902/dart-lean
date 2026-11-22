@@ -110,29 +110,6 @@ theorem jacWitness_ne_zero : jacWitness ≠ 0 := by
 
 end R_181
 
-/-- **`#R_181 = ℵ₀`** (DART `DIM_000003`): countable and of characteristic zero (the canonical map from `T_1(ℚ)` is injective). -/
-@[dart_ring_fact]
-theorem R_181_card_eq : Cardinal.mk R_181 = Cardinal.aleph0 := by
-  have : Countable R_181 := R_181_countable
-  exact mk_eq_aleph0_of_ratHom ((R_181.ι 0).comp (algebraMap ℚ (BlockDoubling.Tri 0)))
-
-/-- **`DIM_000004` (left) for `RING_000181`: global dimension `2`.**  `R_181` is countable and
-left semihereditary (so `gl.dim ≤ 2` by Auslander's filtration argument) but not left hereditary. -/
-@[dart_ring_fact]
-theorem R_181_globalDimension_eq : globalDimension.{0} R_181 = 2 := by
-  have : Countable R_181 := P_149_R_181
-  exact DartLean.globalDimension_eq_two_of_countable_of_P_71_left P_71_left_R_181
-    not_P_70_left_R_181
-
-/-- **`DIM_000004` (right) for `RING_000181`: global dimension `2`** (the same argument on
-`R_181ᵐᵒᵖ`, which is countable, left semihereditary and not left hereditary). -/
-@[dart_ring_fact]
-theorem R_181_globalDimension_op_eq : globalDimension.{0} R_181ᵐᵒᵖ = 2 := by
-  have : Countable R_181 := P_149_R_181
-  have : Countable R_181ᵐᵒᵖ := Function.Injective.countable MulOpposite.unop_injective
-  exact DartLean.globalDimension_eq_two_of_countable_of_P_71_left P_71_right_R_181
-    not_P_70_right_R_181
-
 /-- **`DIM_000001` for `RING_000181`: classical Krull dimension `1`.**  `0` is prime
 (`P_9_R_181`), every nonzero prime contains the radical and is then maximal among proper ideals
 (`R_181.eq_of_le`), and the kernel of a diagonal character is a nonzero prime. -/

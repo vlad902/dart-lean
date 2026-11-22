@@ -28,12 +28,6 @@ theorem vgen_ne_zero : vgen ≠ 0 := by
 
 end R_178
 
-/-- `ringClassicalKrullDim R_178 = 0`, from `R_178_ringKrullDim_eq`. -/
-@[dart_ring_fact]
-theorem R_178_krullDim_eq : ringClassicalKrullDim R_178 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  exact R_178_ringKrullDim_eq
-
 /-- **Cardinality of `RING_000178`**: `𝔠`.  Lower bound `R_178_card_ge`; upper bound: a truncated
 Witt vector is determined by its two coefficients in `F₂((t))^alg`, which has cardinality `𝔠`. -/
 @[dart_ring_fact]

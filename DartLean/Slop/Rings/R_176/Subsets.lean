@@ -12,11 +12,6 @@ namespace DartLean
 
 open EndFinsupp
 
-/-- `SUBSET_000006`: the left singular ideal of `R_176` is `{0}`. -/
-@[dart_ring_fact]
-theorem R_176_singularIdeal_eq : singularIdeal R_176 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_176_isLeftNonsingular
-
 /-- `SUBSET_000007`: the right socle of `R_176` is `{0}`. -/
 @[dart_ring_fact]
 theorem R_176_socle_op_eq : Ring.socle R_176ᵐᵒᵖ = ⊥ := by

@@ -68,9 +68,4 @@ theorem R_215_weakGlobalDim_eq (prm : R_215.Param.{u}) : weakGlobalDim (R_215 pr
   R_214.weakGlobalDim_polynomial_eq_top (R_214.ann_a prm) (R_214.ann_b prm)
     (R_214.span_sup_ne_top prm)
 
-/-- **`DIM_000004` for `RING_000215`: global dimension `∞`** (`w.gl.dim ≤ gl.dim`). -/
-@[dart_ring_fact]
-theorem R_215_globalDimension_eq (prm : R_215.Param.{u}) : globalDimension.{u} (R_215 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_215_weakGlobalDim_eq prm)
-
 end DartLean

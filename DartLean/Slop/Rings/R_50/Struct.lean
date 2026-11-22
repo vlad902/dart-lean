@@ -17,7 +17,7 @@ Three structural facts that several `PROP` rows for this ring share.
 
 * **Local.** `ev_50 : R_50 → ℝ` (evaluation at the origin) is onto a field with nil kernel
   (`R_50_isNilpotent_of_ev_eq_zero`, already in `Def.lean`), so `x` is a unit iff `ev_50 x ≠ 0`.
-* **Artinian.** `R_50` is a Noetherian ring of Krull dimension `0` (`R_50_krullDim_eq`),
+* **Artinian.** `R_50` is a Noetherian ring of Krull dimension `0`,
   hence Artinian by Hopkins–Levitzki.
 * **Non-reduced, and `x ∉ (y)`, `y ∉ (x)`.**  Rather than computing `I_50` we exhibit two
   `ℝ`-algebra maps onto the **dual numbers** `ℝ[ε] = TrivSqZeroExt ℝ ℝ`:

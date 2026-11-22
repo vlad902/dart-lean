@@ -48,15 +48,6 @@ theorem R_51_card_eq : #R_51 = Cardinal.continuum := by
 theorem R_51_card_op_eq : #(R_51ᵐᵒᵖ) = Cardinal.continuum := by
   rw [Cardinal.mk_mulOpposite]; exact R_51_card_eq
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000051`, the interval monoid ring
-`𝔽₂[[0,1]]`: **`0`**.  Every element is a unit or nilpotent
-(`R_51_isUnit_or_isNilpotent`), so the nilradical is the unique prime ideal.
-
-`R_51` is commutative, so DART's left and right values (both `0`) are the same statement. -/
-@[dart_ring_fact]
-theorem R_51_krullDim_eq : ringClassicalKrullDim R_51 = 0 :=
-  (ringClassicalKrullDim_eq_ringKrullDim _).trans (ringKrullDim_eq_zero_of_isUnit_or_isNilpotent R_51_isUnit_or_isNilpotent)
-
 /-! # `DIM_000002` (composition length) for `RING_000051`: `∞` on both sides
 
 `R_51 = 𝔽₂[ℝ≥0]/(X^t : t > 1)` fails the descending chain condition on annihilators
@@ -68,16 +59,5 @@ satisfies DCC on them (`length_self_eq_top_of_not_P_90_left`).
 
 The Krull-dimension route is unavailable: `R_51` is a commutative local ring with
 `ringKrullDim R_51 = 0`. -/
-
-/-- DART's `DIM_000002` (composition length) for `RING_000051`, **left** value: `∞`. -/
-@[dart_ring_fact]
-theorem R_51_length_eq : Module.length R_51 R_51 = ⊤ :=
-  length_self_eq_top_of_not_P_90_left not_P_90_left_R_51
-
-/-- DART's `DIM_000002` (composition length) for `RING_000051`, **right** value: `∞`.
-`P_90.right R_51` is by definition `P_90.left R_51ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_51_length_op_eq : Module.length R_51ᵐᵒᵖ R_51ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top_of_not_P_90_left (R := R_51ᵐᵒᵖ) not_P_90_right_R_51
 
 end DartLean

@@ -10,6 +10,7 @@ public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.Rings.R_79.Coproduct
 public import DartLean.Slop.RingProperties.P_87.Meta
 public import DartLean.Slop.RingProperties.P_88.Def
+public import DartLean.RingProperties.P_10.Def
 
 @[expose] public section
 
@@ -317,5 +318,11 @@ theorem not_P_178_R_79 : ¬ P_178 R_79 := by
   exact R_79.intCast_ne_zero (pow_ne_zero k two_ne_zero) hmem
 
 end
+
+/-- **`PROP_000010` (reduced) for `RING_000079`**. -/
+@[dart_ring_property]
+theorem P_10_R_79 : P_10 R_79 := by
+  have := R_79_isDomain
+  exact (inferInstance : IsReduced R_79)
 
 end DartLean

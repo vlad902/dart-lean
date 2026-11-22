@@ -88,21 +88,6 @@ end R_42
 theorem R_42_weakGlobalDim_eq (prm : R_42.Param.{u}) : weakGlobalDim (R_42 prm) = ⊤ :=
   R_42.weakGlobalDim_lam_eq_top
 
-/-- **`DIM_000004` (left) for `RING_000042`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_42_globalDimension_eq (prm : R_42.Param.{u}) :
-    globalDimension.{u} (R_42 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_42_weakGlobalDim_eq prm)
-
-/-- **`DIM_000004` (right) for `RING_000042`: global dimension `∞`.**  On the right `y R = k y`
-is the simple module, split off `J` by the constant term of the `y`-coefficient, and it is not
-flat since `y ∉ J y` (`R_42.weakGlobalDim_lam_op_eq_top`). -/
-@[dart_ring_fact]
-theorem R_42_globalDimension_op_eq (prm : R_42.Param.{u}) :
-    globalDimension.{u} (R_42 prm)ᵐᵒᵖ = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top
-    (R_42.weakGlobalDim_lam_op_eq_top (k := prm.k))
-
 section
 /-- **DART's `DIM_000006` for `RING_000042`**, left: uniform dimension `2`, for every countably
 infinite field `k`. -/

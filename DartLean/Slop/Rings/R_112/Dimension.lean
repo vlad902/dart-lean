@@ -147,12 +147,6 @@ theorem toMat_surjective : Function.Surjective toMat := by
 
 end R_112
 
-/-- **`#R_112 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_112`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_112_card_eq : Cardinal.mk R_112 = Cardinal.aleph0 := by
-  have : Countable R_112 := P_149_R_112
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ R_112)
-
 /-- `a ∉ a R a`: the grading `psi` puts `a` in degree `1` and `a u a` in degrees `≥ 2`. -/
 theorem R_112_a_mul_mul_a_ne_a (u : R_112) : R_112.a * (u * R_112.a) ≠ R_112.a := by
   intro h
@@ -169,17 +163,6 @@ itself, and `R ⧸ R a` is not flat since `a ∉ a R a`. -/
 theorem R_112_weakGlobalDim_eq : weakGlobalDim R_112 = ⊤ :=
   GlobalDimNonReduced.weakGlobalDim_eq_top_of_mul_self_eq_zero R_112.a_mul_a
     (fun _ hz => R_112.eq_mul_a_of_mul_a_eq_zero hz) R_112_a_mul_mul_a_ne_a
-
-/-- **`DIM_000004` (left) for `RING_000112`: global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_112_globalDimension_eq : globalDimension.{0} R_112 = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top R_112_weakGlobalDim_eq
-
-/-- **`DIM_000004` (right) for `RING_000112`: global dimension `∞`**, by the word-reversal
-anti-automorphism `R_112 ≃+* R_112ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_112_globalDimension_op_eq : globalDimension.{0} R_112ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv R_112.revEquiv, R_112_globalDimension_eq]
 
 section
 /-- **`DIM_000001` for `RING_000112`: infinite classical Krull dimension.**  `R_112` maps onto

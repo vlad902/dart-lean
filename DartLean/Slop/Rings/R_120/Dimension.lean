@@ -13,23 +13,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
-/-- **`#R_120 = ℵ₀`** (DART `DIM_000003`): countable (`P_149_R_120`) and of characteristic zero (it receives a ring map from `ℚ`). -/
-@[dart_ring_fact]
-theorem R_120_card_eq : Cardinal.mk R_120 = Cardinal.aleph0 := by
-  have : Countable R_120 := P_149_R_120
-  exact mk_eq_aleph0_of_ratHom (algebraMap ℚ (MonoidAlgebra ℚ M_120))
-
-/-- DART `DIM_000004` (**left**) for `RING_000120`: **`2`**.  `R_120` is a right fir, hence a
-semifir (`T_139`), hence left semihereditary (`T_141`); being countable, it has left
-`gl.dim ≤ 2`.  It is not a left fir, so (being a semifir) not left hereditary (`T_100146`), and
-left `gl.dim ≥ 2`. -/
-@[dart_ring_fact]
-theorem R_120_globalDimension_eq : globalDimension.{0} R_120 = 2 := by
-  have : Countable R_120 := Cardinal.mk_le_aleph0_iff.mp R_120_card_eq.le
-  have h15 : P_15 R_120 := T_139 (Or.inr P_93_right_R_120)
-  exact globalDimension_eq_two_of_countable_of_P_71_left (T_141 h15).1
-    fun h70 => not_P_93_left_R_120 ((T_100146_left h15).mpr h70)
-
 open R_120.Krull in
 /-- **`DIM_000001` for `RING_000120`: infinite classical Krull dimension.**  The kernels of
 `ψₘ : ℚ[M] → ℚ[tᵢ : i ∈ ℤ/m] ∗ ℤ` (`y ↦ z`, `xᵢ ↦ t_{-i} z^{-i}`) form a strictly descending chain

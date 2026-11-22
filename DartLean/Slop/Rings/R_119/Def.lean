@@ -31,8 +31,8 @@ what makes `y·x ≠ 1`.
 
 DART records `krull_dim = 2` — that is the *classical* (noncommutative) Krull dimension, which
 has no `ringKrullDim` counterpart (`ringKrullDim` needs `CommSemiring`), so it is omitted.  Of
-DART's three recorded subsets, the Jacobson radical `{0}` is proved in
-`DartLean/Slop/Rings/R_119/NormalForm.lean` (`R_119_jacobson_eq`), which also builds the normal
+DART's three recorded subsets, the Jacobson radical `{0}` is derived by the closure;
+`DartLean/Slop/Rings/R_119/NormalForm.lean` builds the normal
 form `yⁱxʲ` and the faithfulness of `R_119.rep`; the left/right socle `FM_ω(ℚ)` — the ideal of
 "infinite matrices with finitely many nonzero entries" spanned by the `Eᵢⱼ = yⁱ(1 - yx)xʲ` — is
 not stated as an equation of sets, since that needs an explicit isomorphism onto a matrix-unit

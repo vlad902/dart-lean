@@ -34,7 +34,7 @@ whose exponents exceed `1`. Everything else follows from it.
 * Cardinality `𝔠` (`DIM_000003`) — `R_51_continuum_le_card` gives `𝔠 ≤ #R_51`, hence
   `R_51_uncountable`; DART's `PROP_000149` (countable) is recorded **false**.
 * Composition length `∞` (`DIM_000002`), Krull dimension `0` (`DIM_000001`) — not formalized.
-* Idempotents `{0, 1}` (`SUBSET_000004`) — `R_51_idempotents_eq`, in `Structure.lean`.
+* Idempotents `{0, 1}` (`SUBSET_000004`) — derived by the closure.
 * `PROP_000010` (reduced) is recorded **false** — `R_51_not_isReduced` exhibits the nonzero
   nilpotent `X^{1/2}`.
 -/

@@ -13,38 +13,6 @@ open _root_.DartLean.TrivSqZeroExt
 
 namespace DartLean
 
-/-- **DART's recorded subset `Idempotents = {0, 1}`.**  `(a, m)² = (a, m)` forces `a² = a`, hence
-`a ∈ {0, 1}` in `ℤ_[2]`; the second coordinate then reads `0 = m` resp. `2m = m`. -/
-@[dart_ring_fact]
-theorem R_122_idempotents_eq : idempotents R_122 = {0, 1} := by
-  ext x
-  simp only [idempotents, Set.mem_ofPred_eq, IsIdempotentElem, Set.mem_insert_iff,
-    Set.mem_singleton_iff]
-  constructor
-  · intro hx
-    have hfst : x.fst * x.fst = x.fst := congrArg TrivSqZeroExt.fst hx
-    have hsnd : x.fst • x.snd + x.fst • x.snd = x.snd := by
-      rw [← R_122.snd_mul' x x, hx]
-    have h01 : x.fst = 0 ∨ x.fst = 1 := by
-      have h2 : x.fst * (x.fst - 1) = 0 := by linear_combination hfst
-      rcases mul_eq_zero.mp h2 with h | h
-      · exact Or.inl h
-      · exact Or.inr (by linear_combination h)
-    rcases h01 with h | h
-    · left
-      refine TrivSqZeroExt.ext (by rw [h, TrivSqZeroExt.fst_zero]) ?_
-      rw [h, zero_smul, add_zero] at hsnd
-      rw [← hsnd, TrivSqZeroExt.snd_zero]
-    · right
-      refine TrivSqZeroExt.ext (by rw [h, TrivSqZeroExt.fst_one]) ?_
-      rw [h, one_smul] at hsnd
-      have hz : x.snd = 0 := by
-        refine add_right_cancel (b := x.snd) ?_
-        rw [zero_add]
-        exact hsnd
-      rw [hz, TrivSqZeroExt.snd_one]
-  · rintro (rfl | rfl) <;> simp
-
 /-- **Nilpotents** of the trivial extension `ℤ_2 ⋉ ℤ(2^∞)`: the elements with zero `ℤ_2`-coordinate. -/
 @[dart_ring_fact]
 theorem R_122_nilpotents_eq : nilpotents R_122 = {x | TrivSqZeroExt.fst x = 0} :=

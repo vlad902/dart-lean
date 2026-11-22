@@ -16,21 +16,6 @@ public import Mathlib.Topology.MetricSpace.Bounded
 
 namespace DartLean
 
-/-- DART's `DIM_000002` (composition length) for `RING_000058` (a simple, non-Artinian, von
-Neumann regular ring): `∞`.  `R_58` is simple (`P_3_R_58`) but not semisimple (`not_P_5_R_58`); were
-it Artinian it would be simple Artinian (`T_208`), hence semisimple (`T_161`). -/
-@[dart_ring_fact]
-theorem R_58_length_eq : Module.length R_58 R_58 = ⊤ :=
-  length_self_eq_top fun hA => not_P_5_R_58 (T_161 (T_208.mpr ⟨P_3_R_58, hA⟩))
-
-/-- DART's `DIM_000002` (composition length) for `RING_000058`, **right** value: `∞`.
-`P_3` (simple) and `P_5` (semisimple) are both symmetric, so the left-hand argument mirrors. -/
-@[dart_ring_fact]
-theorem R_58_length_op_eq : Module.length R_58ᵐᵒᵖ R_58ᵐᵒᵖ = ⊤ :=
-  length_self_eq_top (R := R_58ᵐᵒᵖ) fun hA =>
-    not_P_5_R_58 ((SymmetricRingProperty.symmetric_iff R_58 P_5).mpr
-      (T_161 (T_208.mpr ⟨(SymmetricRingProperty.symmetric_iff R_58 P_3).mp P_3_R_58, hA⟩)))
-
 /-- **Cardinality of `RING_000058`**: `𝔠`.  Upper bound: `R_58` is a quotient of `R_15`, of
 cardinality `𝔠`; lower bound: the `𝔠` many pairwise orthogonal nonzero idempotents `R_58.Max.e`
 (indexed by `ℕ → Bool`) are pairwise distinct. -/

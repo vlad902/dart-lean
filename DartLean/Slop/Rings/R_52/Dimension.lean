@@ -35,10 +35,6 @@ theorem R_52_mem_of_eventually_zero {N : Ideal R_52} (hN : ∀ n, R_52_e n ∈ N
 @[dart_ring_fact]
 theorem R_52_card_eq : Cardinal.mk R_52 = Cardinal.aleph0 := Cardinal.mk_eq_aleph0 R_52
 
-@[dart_ring_fact]
-theorem R_52_krullDim_eq : ringClassicalKrullDim R_52 = 0 :=
-  (ringClassicalKrullDim_eq_ringKrullDim _).trans (ringKrullDimZero_iff_ringKrullDim_eq_zero.mp R_52_krullDimLE_zero)
-
 /-- DART's `DIM_000002` (composition length) for `RING_000052` (the countably infinite Boolean
 ring of eventually constant `𝔽₂`-sequences): `∞`.  The coordinate idempotents `evConstE n` give a
 strictly increasing chain of ideals, so `R_52` is not Noetherian, hence not Artinian. -/
@@ -46,12 +42,6 @@ strictly increasing chain of ideals, so `R_52` is not Noetherian, hence not Arti
 theorem R_52_length_eq : Module.length R_52 R_52 = ⊤ :=
   length_self_eq_top_of_piSingle (R := R_52) (D := ZMod 2)
     (Subring.subtype evConstSubring₂) evConstE (fun _ => rfl)
-
-/-- DART's `DIM_000002` (composition length) for `RING_000052`, **right** value: `∞`.
-`R_52` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_52_length_op_eq : Module.length R_52ᵐᵒᵖ R_52ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_52]; exact R_52_length_eq
 
 /-- **DART's `DIM_000007` for `RING_000052`**, left: Loewy length `2`.  The socle (the finitely
 supported sequences) is a maximal ideal with quotient `𝔽₂`, and `R_52` is not semisimple (its

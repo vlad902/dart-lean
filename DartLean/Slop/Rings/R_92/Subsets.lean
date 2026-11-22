@@ -11,21 +11,6 @@ open MvPolynomial
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_92_zeroDivisors_eq : zeroDivisors R_92 = {0} := by
-  have : IsDomain R_92 := R_92_isDomain
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_92_idempotents_eq : idempotents R_92 = {0, 1} := by
-  have : IsDomain R_92 := R_92_isDomain
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_92_nilpotents_eq : nilpotents R_92 = {0} := by
-  have : IsDomain R_92 := R_92_isDomain
-  dsimp [nilpotents]; ext x; simp
-
 /-- Under `R_92 ≅ R_91⟦T⟧`, a unit is a series whose constant term is a unit of `R_91`, i.e. a
 nonzero real constant. -/
 theorem R_92_mem_units_iff (z : R_92) :

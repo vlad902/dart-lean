@@ -26,24 +26,6 @@ theorem R_72_card_eq : Cardinal.mk R_72 = 512 := by
   rw [← Nat.cast_card, R_72_natCard_eq]
   norm_cast
 
-/-- DART's `DIM_000001` (classical Krull dimension) for `RING_000072`: **`0`**, recorded by DART
-on both sides with reason *"Logic (rings) 544: has Krull dimension (classical) 0 <=== ring is
-Artinian on the left or right"*.  That rule is `T_544`, and the Artinian input is
-`P_63_left_R_72` (the ring is finite).
-
-Mathlib's `ringKrullDim` is commutative-only and `R_72` is noncommutative, so this uses
-`ringClassicalKrullDim`, which `ringClassicalKrullDim_eq_ringKrullDim` shows agrees with it on
-commutative rings. -/
-@[dart_ring_fact]
-theorem R_72_krullDim_eq : ringClassicalKrullDim R_72 = 0 :=
-  T_544 (Or.inl P_63_left_R_72)
-
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`), so this is the same statement read in `R_72ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_72_krullDim_op_eq : ringClassicalKrullDim R_72ᵐᵒᵖ = 0 := by
-  rw [ringClassicalKrullDim_op]; exact R_72_krullDim_eq
-
 theorem R_72_jacobson_sq_eq_bot : Ring.jacobson R_72 ^ 2 = ⊥ := by
   rw [jacobson_sq_eq_mul, eq_bot_iff, Ideal.mul_le]
   intro x hx y hy
@@ -59,11 +41,6 @@ theorem R_72_jacobson_ne_bot : Ring.jacobson R_72 ≠ ⊥ := by
   rw [h, Ideal.mem_bot, show (0 : R_72) = e72 0 0 0 0 0 0 0 0 0 from e72_zero, e72_eq_iff_params]
     at hmem
   exact absurd hmem.2.2.2.2.1 (by decide)
-
-/-- **DART's `DIM_000007` for `RING_000072`**, left: Loewy length `2`. -/
-@[dart_ring_fact]
-theorem R_72_loewyLength_eq : loewyLengthLeft R_72 = 2 :=
-  loewyLengthLeft_eq_two_of_finite R_72_jacobson_sq_eq_bot R_72_jacobson_ne_bot
 
 /-- **DART's `DIM_000007` for `RING_000072`**, right: Loewy length `2`. -/
 @[dart_ring_fact]
@@ -202,18 +179,6 @@ theorem jacobson_le_sup : Ring.jacobson R_72 ≤ colPQ ⊔ (entS ⊔ entT) := by
     (Submodule.add_mem_sup ⟨0, 0, s, 0, ⟨rfl, rfl, rfl⟩, rfl⟩ ⟨0, 0, 0, t, ⟨rfl, rfl, rfl⟩, rfl⟩)
 
 end R_72
-
-open R_72 in
-/-- **`DIM_000006` (left) for `RING_000072`: uniform dimension `3`.** -/
-@[dart_ring_fact]
-theorem R_72_udim_eq : udim R_72 R_72 = 3 := by
-  have : IsArtinianRing R_72 := isArtinian_of_finite
-  refine udim_eq_three_of_isSimpleModule (isSimpleModule_iff_isAtom.mpr isAtom_colPQ)
-    (isSimpleModule_iff_isAtom.mpr isAtom_entS) (isSimpleModule_iff_isAtom.mpr isAtom_entT)
-    disjoint_entS_entT (disjoint_colPQ_rowST.mono_right entS_sup_entT_le) ?_
-  refine IsEssential.mono jacobson_le_sup ?_
-  rw [← R_72.socle_eq_jacobson]
-  exact isEssential_socle_of_isArtinianRing R_72
 
 namespace R_72
 
@@ -396,14 +361,6 @@ theorem length_quotient_jacobson :
   rfl
 
 end R_72
-
-/-- **`DIM_000002` (left) for `RING_000072`: composition length `6`.** -/
-@[dart_ring_fact]
-theorem R_72_length_eq : Module.length R_72 R_72 = 6 := by
-  have : IsArtinianRing R_72 := isArtinian_of_finite
-  rw [length_eq_add_submodule (Ring.jacobson R_72), R_72.length_quotient_jacobson,
-    ← R_72.socle_eq_jacobson, length_socle_eq_of_udim R_72_udim_eq]
-  rfl
 
 namespace R_72
 

@@ -38,15 +38,4 @@ theorem R_47_card_eq : Cardinal.mk R_47 = ℵ₀ := by
     exact Cardinal.mk_le_aleph0
   exact le_trans (Cardinal.mk_le_of_surjective π_47_surjective) hS
 
-/-- DART's `DIM_000002` (composition length) for `RING_000047`: `∞`.  The Jacobson radical of `R_47` is not nilpotent (`not_P_21_R_47`), while an Artinian ring is semiprimary (`T_8`) and so has nilpotent radical. -/
-@[dart_ring_fact]
-theorem R_47_length_eq : Module.length R_47 R_47 = ⊤ :=
-  length_self_eq_top_of_not_P_21 not_P_21_R_47
-
-/-- DART's `DIM_000002` (composition length) for `RING_000047`, **right** value: `∞`.
-`R_47` is commutative, so DART's two cells agree (`length_op_eq_length`). -/
-@[dart_ring_fact]
-theorem R_47_length_op_eq : Module.length R_47ᵐᵒᵖ R_47ᵐᵒᵖ = ⊤ := by
-  rw [length_op_eq_length R_47]; exact R_47_length_eq
-
 end DartLean

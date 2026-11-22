@@ -153,23 +153,6 @@ theorem ringKrullDim_pi_padicInt_eq_top (q : ι → ℕ) [∀ i, Fact (q i).Prim
 
 end R_105
 
-/-- **DART records `RING_000105`'s Krull dimension as `∞`, and it is.**
-
-`Ẑ = ∏_p ℤ_p` is an *infinite* product of one-dimensional DVRs, and unlike a finite product it does
-**not** have dimension `1`: read through a nonprincipal ultrafilter `𝒰` on the set of primes, the
-coordinatewise valuations take values in the nonstandard model `∏_𝒰 ℕ`, whose infinite chain of
-convex subgroups pulls back to an infinite chain of prime ideals
-
-  `P_k = {x | ∀ m, ord_p (x p) ≥ m · p^k for 𝒰-almost all p}`,   `P_0 ⊋ P_1 ⊋ P_2 ⊋ ⋯`
-
-(strict because `x_p = p^(p^(k+1))` lies in `P_k` — as `m · p^k ≤ p^(k+1)` whenever `p ≥ m`, a
-cofinite condition — but not in `P_{k+1}`).  See `DartLean/Slop/Dimension/UltrafilterOrdChain.lean` for the
-general construction. -/
-@[dart_ring_fact]
-theorem R_105_krullDim_eq : ringClassicalKrullDim R_105 = ⊤ :=
-  (ringClassicalKrullDim_eq_ringKrullDim _).trans (R_105.ringKrullDim_pi_padicInt_eq_top (fun i : Nat.Primes => (i : ℕ))
-    Nat.Primes.coe_nat_injective)
-
 /-- **`#R_105 = 𝔠`** (DART `DIM_000003`): a countably infinite product of copies of rings of
 cardinality `𝔠`. -/
 @[dart_ring_fact]

@@ -397,36 +397,4 @@ end Star
 
 end R_119
 
-open R_119.NF in
-/-- DART's recorded subset `Jacobson radical = {0}` for `RING_000119` (equivalently
-`PROP_000006`, semiprimitive; DART derives it from `PROP_000074`, primitive).
-
-The Toeplitz representation on `V = ℕ →₀ ℚ` is faithful (`R_119.NF.rep_eq_zero`, via the normal
-form `yⁱxʲ`) and transitive on `V \ {0}` (`R_119.NF.exists_rep_eq`), i.e. `V` is a faithful simple
-module.  For `z ∈ J` nonzero, pick `v` with `rep z v ≠ 0` and `a` with `rep a (rep z v) = v`;
-then the unit `1 + (-a)·z` annihilates `v`, so `v = 0` — a contradiction. -/
-@[dart_ring_fact]
-theorem R_119_jacobson_eq : Ring.jacobson R_119 = ⊥ := by
-  rw [Submodule.eq_bot_iff]
-  intro z hz
-  by_contra hz0
-  have hrep : R_119.rep z ≠ 0 := fun h => hz0 (rep_eq_zero h)
-  obtain ⟨v, hv⟩ : ∃ v, R_119.rep z v ≠ 0 := by
-    by_contra hcon
-    exact hrep (LinearMap.ext fun v => not_not.mp fun h => hcon ⟨v, h⟩)
-  obtain ⟨a, ha⟩ := exists_rep_eq (R_119.rep z v) v hv
-  have hunit : IsUnit (1 + -a * z) :=
-    TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hz (-a)
-  obtain ⟨b, hb⟩ := hunit.exists_left_inv
-  have hker : R_119.rep (1 + -a * z) v = 0 := by
-    rw [map_add, map_one, map_mul, map_neg, LinearMap.add_apply, one_apply_eq_self,
-      mul_apply_eq_comp, LinearMap.neg_apply, ha, add_neg_cancel]
-  have hv0 : v = 0 := by
-    have := congrArg (fun r : R_119 => R_119.rep r v) hb
-    simp only [map_mul, map_one, mul_apply_eq_comp, one_apply_eq_self] at this
-    rw [hker, map_zero] at this
-    exact this.symm
-  rw [hv0, map_zero] at hv
-  exact hv rfl
-
 end DartLean

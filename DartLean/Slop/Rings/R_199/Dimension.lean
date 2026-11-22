@@ -48,10 +48,6 @@ theorem R_199_krullDim_eq : ringClassicalKrullDim R_199 = 1 := by
   exact ringClassicalKrullDim_polynomial_divisionRing ℝ (D := Quaternion ℝ)
 
 section
-/-- **DART's `DIM_000006` for `RING_000199`**, left: uniform dimension `2`. -/
-@[dart_ring_fact]
-theorem R_199_udim_eq : udim R_199 R_199 = 2 :=
-  UDC.udim_matrix_of_isUniform (n := Fin 2) R_199.isUniform_left
 end
 
 section

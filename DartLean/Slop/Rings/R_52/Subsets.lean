@@ -10,25 +10,6 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_52_nilpotents_eq : nilpotents R_52 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
-theorem R_52_jacobson_eq : Ring.jacobson R_52 = ⊥ :=
-  jacobson_eq_bot_of_boolean R_52_mul_self
-
-@[dart_ring_fact]
-theorem R_52_singularIdeal_eq : singularIdeal R_52 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_52_isLeftNonsingular
-
-@[dart_ring_fact]
-theorem R_52_singularIdeal_op_eq : singularIdeal R_52ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (isLeftNonsingular_of_isReduced inferInstance)
-
 /-- The ideal of finitely supported sequences (the direct sum `⊕ 𝔽₂`) in `R_52`. -/
 def R_52_finSupp : Ideal R_52 where
   carrier := {x | ∃ N, ∀ n, N ≤ n → x.val n = 0}

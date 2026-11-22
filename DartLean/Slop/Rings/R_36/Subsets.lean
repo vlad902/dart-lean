@@ -12,40 +12,6 @@ open Cardinal Polynomial
 
 namespace DartLean
 
-/-- Every maximal ideal of the form `ker (eval a)` avoids a given nonzero element for a suitable
-`a ≠ 0`, so the Jacobson radical of `ℤ + xℚ[x]` is zero. -/
-@[dart_ring_fact]
-theorem R_36_jacobson_eq : Ring.jacobson R_36 = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  have hfp : (f : Polynomial ℚ) ≠ 0 := fun h ↦ hf0 (Subtype.ext h)
-  obtain ⟨a, ha⟩ : ∃ a : ℚ, Polynomial.eval a ((f : Polynomial ℚ) * X) ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact mul_ne_zero hfp Polynomial.X_ne_zero
-      (Polynomial.zero_of_eval_zero ((f : Polynomial ℚ) * X) h)
-  rw [Polynomial.eval_mul, Polynomial.eval_X] at ha
-  have ha0 : a ≠ 0 := fun h ↦ ha (by simp [h])
-  have hfa : Polynomial.eval a (f : Polynomial ℚ) ≠ 0 := fun h ↦ ha (by simp [h])
-  have hmax : (RingHom.ker (evalHom_36 a)).IsMaximal :=
-    RingHom.ker_isMaximal_of_surjective _ (evalHom_36_surjective ha0)
-  have hle := Ring.jacobson_le_of_isMaximal (R := R_36) (RingHom.ker (evalHom_36 a)) hf
-  exact hfa (by simpa [evalHom_36, RingHom.mem_ker] using hle)
-
-@[dart_ring_fact]
-theorem R_36_zeroDivisors_eq : zeroDivisors R_36 = {0} := by
-  dsimp [zeroDivisors]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_36_idempotents_eq : idempotents R_36 = {0, 1} := by
-  dsimp [idempotents]; ext x; simp
-
-@[dart_ring_fact]
-theorem R_36_nilpotents_eq : nilpotents R_36 = {0} := by
-  dsimp [nilpotents]; ext x; simp
-
 @[dart_ring_fact]
 theorem R_36_units_eq : units R_36 = {1, -1} := by
   ext p

@@ -13,24 +13,6 @@ public import Mathlib.Topology.MetricSpace.Bounded
 
 namespace DartLean
 
-/-- DART's recorded subset `Zero divisors = {0}`. -/
-@[dart_ring_fact]
-theorem R_192_zeroDivisors_eq : zeroDivisors R_192 = {0} := by
-  ext r
-  exact (not_congr (mem_nonZeroDivisors_iff_ne_zero (M₀ := R_192))).trans not_not
-
-/-- DART's recorded subset `Idempotents = {0, 1}`. -/
-@[dart_ring_fact]
-theorem R_192_idempotents_eq : idempotents R_192 = {0, 1} := by
-  ext r
-  exact IsIdempotentElem.iff_eq_zero_or_one (G₀ := R_192)
-
-/-- DART's recorded subset `Nilpotents = {0}`. -/
-@[dart_ring_fact]
-theorem R_192_nilpotents_eq : nilpotents R_192 = {0} := by
-  ext r
-  exact isNilpotent_iff_eq_zero (R := R_192)
-
 /-- An element of the Magnus algebra is a unit iff its constant term is nonzero. -/
 theorem R_192_isUnit_iff (x : R_192) : IsUnit x ↔ R_192Aug x ≠ 0 := by
   constructor

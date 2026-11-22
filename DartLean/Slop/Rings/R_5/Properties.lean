@@ -6,6 +6,7 @@ public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_5.Dimension
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.PI.PIModuleFinite
+public import DartLean.RingProperties.P_2.Def
 
 @[expose] public section
 
@@ -62,5 +63,10 @@ theorem P_163_R_5 : P_163 R_5 := by
   exact ⟨inferInstance⟩
 
 end
+
+/-- **`PROP_000002` (division ring) for `RING_000005`**. -/
+@[dart_ring_property]
+theorem P_2_R_5 : P_2 R_5 :=
+  ⟨inferInstance, fun _ h => isUnit_iff_ne_zero.mpr h⟩
 
 end DartLean

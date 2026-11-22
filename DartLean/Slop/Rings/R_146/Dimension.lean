@@ -48,28 +48,6 @@ theorem TV_not_isDomain (prm : R_146.Param) : ¬ IsDomain (TV (p := 2) prm.V₁)
 
 end R_146
 
-open R_146 R_146.Torch in
-/-- **`DIM_000005` for `RING_000146`: weak global dimension `∞`.**  The localization at the maximal
-ideal `Q_V` is `T_{V₁}` (`R_146.isLocalization_QV`), a uniserial ring of characteristic `4`,
-hence a chain ring with zero divisors; Osofsky–Jensen gives it infinite weak global dimension, and
-localization does not raise weak global dimension. -/
-@[dart_ring_fact]
-theorem R_146_weakGlobalDim_eq (prm : R_146.Param) : weakGlobalDim (R_146 prm) = ⊤ := by
-  let := (toTV prm).toAlgebra
-  have := isLocalization_QV prm
-  exact GlobalDimNonReduced.weakGlobalDim_eq_top_of_localization (QV prm).primeCompl
-    (GlobalDimNonReduced.weakGlobalDim_eq_top_of_ringEquiv_uniserial
-      (IsLocalization.algEquiv (QV prm).primeCompl (Localization.AtPrime (QV prm))
-        (TV (p := 2) prm.V₁)).toRingEquiv
-      (isUniserial_TV hroot) (TV_not_isDomain prm))
-
-/-- **`DIM_000004` for `RING_000146`: global dimension `∞`** (both sides, `R_146` being
-commutative). -/
-@[dart_ring_fact]
-theorem R_146_globalDimension_eq (prm : R_146.Param) :
-    globalDimension.{0} (R_146 prm) = ⊤ :=
-  GlobalDimNonReduced.globalDimension_eq_top_of_weakGlobalDim_eq_top (R_146_weakGlobalDim_eq prm)
-
 namespace R_146
 
 open R_146 R_146.Torch R_146

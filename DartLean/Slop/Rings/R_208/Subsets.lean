@@ -12,26 +12,11 @@ open MvPolynomial
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_208_nilpotents_eq : nilpotents R_208 = {0} := by
-  dsimp [nilpotents]
-  ext x
-  simp [isNilpotent_iff_eq_zero]
-
-@[dart_ring_fact]
 theorem R_208_jacobson_eq : Ring.jacobson R_208 = ⊥ := by
   change Ring.jacobson (∀ n : ℕ, Factor208 (n + 1)) = ⊥
   rw [PiIdeal.jacobson_pi]
   simp only [factor208_jacobson_eq]
   exact PiIdeal.pi_bot
-
-@[dart_ring_fact]
-theorem R_208_singularIdeal_eq : singularIdeal R_208 = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp R_208_isLeftNonsingular
-
-@[dart_ring_fact]
-theorem R_208_singularIdeal_op_eq : singularIdeal R_208ᵐᵒᵖ = ⊥ :=
-  isLeftNonsingular_iff_singularIdeal_eq_bot.mp
-    (isLeftNonsingular_of_isReduced inferInstance)
 
 /-- The units of a factor `Rₙ = ℚ[x, y₁, …, yₙ]/(xyᵢ)` are the nonzero scalars: a unit is
 constant on both components (`𝔸ⁿ` and `𝔸¹`), with the common value at the origin. -/
