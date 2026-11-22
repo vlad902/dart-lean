@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_8.Def
-public import Mathlib.RingTheory.Jacobson.Radical
-public import DartLean.Ring
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor

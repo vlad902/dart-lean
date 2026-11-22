@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_116.Def
 public import DartLean.Slop.Rings.R_116.P_157
 public import DartLean.Ring
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Socle.SocleReduced
 
 @[expose] public section

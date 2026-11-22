@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_46.Properties
 public import DartLean.Slop.Rings.R_69.Properties
 public import DartLean.Slop.Rings.R_46.Def
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_69.Dimension
 public import DartLean.Slop.Dimension.GlobalDimNonReduced

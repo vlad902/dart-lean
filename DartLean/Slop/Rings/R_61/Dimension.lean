@@ -1,10 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_61.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.RingTheory.HopkinsLevitzki
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.Modules.NCColonCoherence
 public import DartLean.Slop.Rings.R_97.PuninskiTriangular
 public import DartLean.Slop.Rings.R_54.Def
+public import TauCeti.RingTheory.CohenMacaulay.Ring
 
 @[expose] public section
 

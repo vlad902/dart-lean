@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.Rings.R_169.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Rings.R_169.WeakGlobalDimKernelLocalization
 public import DartLean.Slop.Rings.R_169.Structure
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
@@ -12,6 +10,9 @@ public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKaschSocle
+public import Aesop.BuiltinRules
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

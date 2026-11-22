@@ -2,10 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_184.Def
 public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Data.Finsupp.Encodable
-public import Mathlib.RingTheory.KrullDimension.PID
-public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

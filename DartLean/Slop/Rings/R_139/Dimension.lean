@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_139.Def
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Rings.R_139.Subsets
 public import DartLean.Slop.ChainConditions.FiniteRingLength
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

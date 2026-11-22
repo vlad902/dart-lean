@@ -1,8 +1,16 @@
 module
 
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_207.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Rings.R_207.Def
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import TauCeti.RingTheory.Nagata
 
 @[expose] public section
 

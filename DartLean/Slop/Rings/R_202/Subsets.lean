@@ -4,8 +4,6 @@ public import DartLean.Slop.Rings.R_202.Dimension
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import Mathlib.Algebra.MvPolynomial.Funext
 public import DartLean.Ring
-public import DartLean.Slop.Annihilators.Singular
-public import DartLean.Slop.Socle.SocleReduced
 public import Mathlib.Analysis.Normed.Field.Basic
 public import Mathlib.Logic.Equiv.PartialEquiv
 

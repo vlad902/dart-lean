@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_181.Def
-public import DartLean.Slop.Socle.IdempotentSplitting
 public import DartLean.Slop.Localization.DirectLimitIdeal
 public import DartLean.Slop.Rings.R_181.BlockDoublingColumn
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets

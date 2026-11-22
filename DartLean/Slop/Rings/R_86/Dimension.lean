@@ -1,8 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_86.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Slop.Rings.R_86.P_generated
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

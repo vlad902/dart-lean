@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_210.Properties
 public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.Divisibility.AtomicClosureWeakGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 
 @[expose] public section
 

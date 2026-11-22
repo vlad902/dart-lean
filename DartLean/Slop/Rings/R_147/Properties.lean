@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_147.Def
 public import DartLean.Slop.Framework.ProdRingProperty
-public import DartLean.Slop.Rings.R_145.Properties
 public import DartLean.Slop.RingProperties.P_142.Meta
 public import DartLean.Slop.Valuation.FGCProd
 public import DartLean.Slop.Rings.R_145.P_generated

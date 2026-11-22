@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_76.Def
+public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 @[expose] public section
 

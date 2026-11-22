@@ -2,15 +2,16 @@ module
 
 public import DartLean.Slop.Rings.R_20.Def
 public import DartLean.Slop.Triangular.TriangularLoewy
-public import DartLean.Slop.RingTheorems.T_544
-public import DartLean.Slop.Rings.R_20.Properties
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 public import Mathlib.RingTheory.Length
+public import DartLean.Slop.Triangular.TriangularChain
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.RingTheory.Norm.Defs
 
 @[expose] public section
 

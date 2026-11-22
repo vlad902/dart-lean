@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_119.NormalForm
 public import Mathlib.GroupTheory.GroupAction.Ring
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.Positivity.Finset
-public import TauCeti.RingTheory.Jacobson.Basic
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraStar
 public import DartLean.Slop.Socle.Socle
 

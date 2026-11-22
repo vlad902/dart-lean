@@ -1,14 +1,12 @@
 module
 
-public import DartLean.Slop.Rings.R_72.Properties
 public import DartLean.Slop.Rings.R_72.Def
-public import DartLean.Slop.RingTheorems.T_544
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Matrix.MatrixColumnLength
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Framework.ZMod
+public import DartLean.Slop.Rings.R_72.Subsets
 
 @[expose] public section
 

@@ -2,12 +2,10 @@ module
 
 public import DartLean.Slop.Rings.R_87.Def
 public import DartLean.Slop.Triangular.TriangularLoewy
-public import DartLean.Slop.RingTheorems.T_544
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 public import DartLean.Slop.Rings.R_87.Subsets
 public import DartLean.Slop.Dimension.FiniteRingComputations
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

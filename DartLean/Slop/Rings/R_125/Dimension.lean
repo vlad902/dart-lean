@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_125.Def
 public import DartLean.Slop.Rings.R_44.Dimension
-public import DartLean.Slop.Dimension.ClassicalKrullConstructions
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_146.Inter
 public import DartLean.Slop.Rings.R_178.Dimension
 public import Mathlib.RingTheory.Localization.Cardinality
 public import DartLean.Slop.Rings.R_146.P_167
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.KrullDimNilKernel
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 

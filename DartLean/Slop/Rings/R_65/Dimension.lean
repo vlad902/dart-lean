@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_65.Def
-public import DartLean.Slop.Rings.R_65.Properties
 
 @[expose] public section
 

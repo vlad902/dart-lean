@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_65.Def
 public import DartLean.Slop.Divisibility.DedekindHasse
 public import DartLean.Slop.Rings.R_34.P_113
 public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
 

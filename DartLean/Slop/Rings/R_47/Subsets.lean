@@ -5,6 +5,8 @@ public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_47.Structure
 public import DartLean.Slop.Annihilators.CommAlgebraSubsets
 public import DartLean.Slop.Socle.SubsetsOpposite
+public import DartLean.Slop.Products.PiNilpotencyIndex
+public import DartLean.Slop.Radicals.RadicalShape
 
 @[expose] public section
 

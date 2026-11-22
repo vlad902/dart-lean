@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_167.Def
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import Mathlib.Algebra.MvPolynomial.Cardinal
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv

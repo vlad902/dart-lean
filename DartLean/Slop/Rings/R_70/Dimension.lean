@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Endomorphism.EndFinsuppCard
 public import DartLean.Slop.Rings.R_70.Subsets
 public import DartLean.Slop.Socle.LoewyLeftovers

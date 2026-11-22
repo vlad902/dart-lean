@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_15.Def
-public import DartLean.Slop.Rings.R_15.P_44
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable

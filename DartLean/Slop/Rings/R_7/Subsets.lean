@@ -1,14 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_7.Def
-public import DartLean.Rings.R_2.Def
 public import DartLean.Ring
-public import Mathlib.RingTheory.KrullDimension.Basic
-public import Mathlib.RingTheory.Jacobson.Polynomial
+public import Mathlib.Algebra.Polynomial.Degree.Units
 
 @[expose] public section
 
-open Cardinal Polynomial
+open Polynomial
 
 namespace DartLean
 

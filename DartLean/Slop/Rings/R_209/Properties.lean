@@ -6,7 +6,6 @@ public import DartLean.RingProperties.P_149.Def
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

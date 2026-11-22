@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_52.Def
 public import DartLean.Slop.Rings.R_52.Socle
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section

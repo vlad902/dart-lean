@@ -15,6 +15,9 @@ public import DartLean.Slop.Rings.R_37.EntireUnitLift
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.Rings.R_37.Subsets
+public import DartLean.Slop.Rings.R_37.EntireBezout
+public import DartLean.Slop.Rings.R_37.EntireKrullDim
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

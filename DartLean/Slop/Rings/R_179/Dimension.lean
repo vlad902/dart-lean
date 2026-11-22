@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Rings.R_179.Def
 public import DartLean.Slop.Rings.R_179.Catenary
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.CategoryTheory.Category.Init
 
 @[expose] public section
 

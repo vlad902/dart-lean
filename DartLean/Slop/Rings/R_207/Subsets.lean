@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Rings.R_207.Def
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import DartLean.Ring
-public import DartLean.Slop.Annihilators.Singular
-public import DartLean.Slop.Socle.SocleReduced
 
 @[expose] public section
 

@@ -1,12 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_33.Def
-public import DartLean.Slop.Dimension.GlobalDimension
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.Rings.R_33.P_generated
-public import DartLean.Slop.RingTheorems.T_141
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.KrullDimension.Zero
 
 @[expose] public section
 

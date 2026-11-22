@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_52.Def
 public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Socle.LoewyEvConst
 public import DartLean.Slop.Rings.R_52.Socle
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

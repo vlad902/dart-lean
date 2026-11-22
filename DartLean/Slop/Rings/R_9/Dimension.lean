@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_9.Def
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_9.Properties
 public import DartLean.Slop.RingTheorems.T_545
 

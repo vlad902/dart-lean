@@ -1,8 +1,9 @@
 module
 
 public import DartLean.Rings.R_6.Def
-public import DartLean.Rings.R_1.Subsets
-public import Mathlib.RingTheory.Jacobson.Polynomial
+public import DartLean.Ring
+public import Mathlib.Algebra.Polynomial.Degree.Units
+public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 @[expose] public section
 

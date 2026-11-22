@@ -2,11 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_152.Uniform
 public import DartLean.Slop.Rings.R_152.Def
-public import DartLean.Slop.Rings.R_152.Properties
 public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.OrthogonalIdempotentUniform
-public import DartLean.Slop.RingTheorems.T_544
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKaschSocle
 
 @[expose] public section

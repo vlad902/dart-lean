@@ -4,6 +4,7 @@ public import DartLean.Slop.Rings.R_84.Dimension
 public import DartLean.Slop.Rings.R_69.Subsets
 public import DartLean.Slop.Triangular.TriangularSerial
 public import DartLean.Slop.Modules.PruferPadicModule
+public import DartLean.Slop.Socle.Socle
 
 @[expose] public section
 

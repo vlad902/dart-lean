@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_69.Def
-public import DartLean.Slop.Dimension.GlobalDimension
-public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section

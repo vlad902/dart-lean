@@ -4,10 +4,10 @@ public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Rings.R_123.Elements
 public import DartLean.Slop.Dimension.WeakGlobalDimColonLoop
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import Mathlib.Analysis.Complex.Cardinality
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
 public import DartLean.Slop.Rings.R_123.P_118
+public import Mathlib.Data.Finsupp.Encodable
 
 @[expose] public section
 

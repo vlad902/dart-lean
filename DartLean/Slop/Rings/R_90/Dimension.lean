@@ -1,11 +1,15 @@
 module
 
 public import DartLean.Slop.Rings.R_90.Def
-public import DartLean.Slop.Rings.R_90.Properties
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKaschSocle
+public import DartLean.Slop.Rings.R_90.Elements
+public import Mathlib.Algebra.DualNumber
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
 @[expose] public section
 

@@ -1,12 +1,14 @@
 module
 
-public import DartLean.Slop.Rings.R_117.RatGroupAlgebraLevels
 public import DartLean.Slop.Rings.R_117.Def
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.Rings.R_117.P_111
-public import DartLean.Slop.RingTheorems.T_591
-public import DartLean.Slop.RingTheorems.T_462
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

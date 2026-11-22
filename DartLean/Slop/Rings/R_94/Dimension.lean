@@ -6,7 +6,6 @@ public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Rings.R_94.Subsets
 public import DartLean.Slop.Rings.R_94.Properties
 public import DartLean.Slop.Socle.LoewyLeftovers
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

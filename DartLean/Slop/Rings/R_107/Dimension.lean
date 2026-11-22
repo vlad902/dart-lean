@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_107.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Analysis.Real.Cardinality
-public import Mathlib.RingTheory.KrullDimension.Field
 
 @[expose] public section
 

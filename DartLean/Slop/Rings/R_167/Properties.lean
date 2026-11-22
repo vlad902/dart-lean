@@ -15,6 +15,8 @@ public import DartLean.Slop.Rings.R_168.Properties
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.RingProperties.P_87.Def
 public import TauCeti.RingTheory.Coherent.MvPolynomial
+public import DartLean.Slop.Rings.R_128.P_149
+public import Mathlib.Algebra.Ring.IsFormallyReal
 
 @[expose] public section
 

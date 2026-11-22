@@ -1,12 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_71.Def
-public import DartLean.Slop.Dimension.KrullDimZero
-public import DartLean.Slop.Rings.R_71.P_64
 public import DartLean.Slop.Rings.R_71.Subsets
-public import DartLean.Slop.Dimension.NilpotentLocalWeakGlobalDim
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Socle.LoewyLocal
 
 @[expose] public section
 

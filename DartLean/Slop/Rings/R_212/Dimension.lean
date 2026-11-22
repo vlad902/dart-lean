@@ -4,8 +4,9 @@ public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.Rings.R_212.Properties
 public import DartLean.Slop.Dimension.KrullDimTopOfOrderValuation
 public import DartLean.Slop.Rings.R_212.WeakGlobalDim
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Dimension.ArtinianLocalGlobalDim
+public import DartLean.Slop.Dimension.WeakGlobalDimLocalization
 
 @[expose] public section
 

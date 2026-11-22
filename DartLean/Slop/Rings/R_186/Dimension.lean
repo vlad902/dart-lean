@@ -1,9 +1,16 @@
 module
 
 public import DartLean.Slop.Rings.R_186.Def
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_186.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Logic.Equiv.PartialEquiv
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import TauCeti.RingTheory.Nagata
 
 @[expose] public section
 

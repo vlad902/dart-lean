@@ -2,14 +2,14 @@ module
 
 public import DartLean.Slop.Rings.R_30.Def
 public import DartLean.Slop.Rings.R_30.GlobalDim
-public import DartLean.Slop.Triangular.TriangularCornerReflect
-public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.Triangular.TriangularUniform
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.KrullDimension.PID
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
-public import DartLean.Slop.Radicals.SemilocalRefutations
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

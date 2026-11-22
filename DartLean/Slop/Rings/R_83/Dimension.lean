@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_83.Def
 public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.EventuallyToeplitz.SterSCardinality
 public import DartLean.Slop.EventuallyToeplitz.SterSElementary
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Rings.R_83.Krull
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_83.WeakGlobalDim

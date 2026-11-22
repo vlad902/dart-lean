@@ -17,6 +17,7 @@ public import DartLean.Slop.Rings.R_58.Lift
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Endomorphism.AlmostDisjointProjections
 public import DartLean.Slop.Annihilators.HereditaryBaerOrthFinite
+public import DartLean.Slop.Regular.OreIBN
 
 @[expose] public section
 

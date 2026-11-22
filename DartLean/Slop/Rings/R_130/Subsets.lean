@@ -1,10 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_130.Def
-public import DartLean.Slop.Socle.SocleReduced
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import Mathlib.Topology.ContinuousMap.Units
 public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

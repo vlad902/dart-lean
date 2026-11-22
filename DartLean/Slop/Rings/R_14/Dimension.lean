@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_14.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Triangular.UpperTriLoewy
 public import DartLean.Slop.Triangular.UpperTriUniform
 public import Mathlib.Data.Rat.Encodable

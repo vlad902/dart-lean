@@ -6,6 +6,7 @@ public import DartLean.Slop.Rings.R_91.Dimension
 public import DartLean.Slop.Rings.R_92.PowerSeries
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import TauCeti.RingTheory.KrullDimension.PowerSeries
+public import DartLean.Slop.Rings.R_91.P_111
 
 @[expose] public section
 

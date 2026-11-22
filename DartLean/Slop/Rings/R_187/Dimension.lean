@@ -1,12 +1,13 @@
 module
 
-public import DartLean.Slop.Rings.R_187.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_186.Dimension
 public import DartLean.Slop.RingTheorems.T_100053
 public import DartLean.Slop.Dimension.MatrixGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
+public import DartLean.Slop.Rings.R_186.Properties
+public import DartLean.Slop.Rings.R_187.Def
 
 @[expose] public section
 

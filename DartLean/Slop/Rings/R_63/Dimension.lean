@@ -1,11 +1,13 @@
 module
 
-public import DartLean.Slop.Rings.R_63.Properties
 public import DartLean.Slop.Rings.R_63.Def
 public import DartLean.Slop.Dimension.KrullDimNilKernel
 public import DartLean.Slop.Rings.R_63.RegularLocus
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Dimension.BadRelationFlatDimension
+public import DartLean.Slop.Idealization.TrivialExtensionOverInt
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 

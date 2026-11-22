@@ -1,11 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_29.Def
-public import DartLean.Slop.RingTheorems.T_544
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Rings.R_29.Subsets
 public import DartLean.Slop.Dimension.FiniteRingComputations
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 
 @[expose] public section

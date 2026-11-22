@@ -1,10 +1,10 @@
 module
 
-public import DartLean.Slop.Rings.R_148.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_158.Dimension
 public import DartLean.Slop.Dimension.WeakGlobalDimRetract
+public import DartLean.Slop.Rings.R_148.Base
 
 @[expose] public section
 

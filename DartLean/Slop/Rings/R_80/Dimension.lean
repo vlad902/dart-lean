@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_80.Corner
 public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.ChainConditions.OrthogonalIdempotentsNotNoetherian
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullPeirce
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 

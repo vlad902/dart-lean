@@ -22,6 +22,7 @@ public import DartLean.Slop.Divisibility.CuntzPairBezout
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingProperties.P_94.Def
+public import DartLean.Slop.Regular.OreIBN
 
 @[expose] public section
 

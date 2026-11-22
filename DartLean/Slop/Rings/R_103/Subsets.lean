@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.Rings.R_103.Units
 public import DartLean.Slop.Rings.R_103.Localizations
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Socle.SocleReduced
-public import DartLean.Slop.Rings.R_103.P_38
 
-public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

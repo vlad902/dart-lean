@@ -1,11 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_150.Def
-public import DartLean.Slop.Dimension.RingKrullDimProd
-public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.ChainConditions.ProdUniform
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

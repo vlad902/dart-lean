@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_190.WeakGlobalDim
 public import DartLean.Slop.Rings.R_190.Krull
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import Mathlib.Algebra.CharZero.Infinite
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
 
 @[expose] public section

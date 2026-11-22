@@ -9,6 +9,7 @@ public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
+public import DartLean.Slop.Rings.R_112.Regular
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 public import DartLean.Slop.Rings.R_220.Spectrum
 public import DartLean.Slop.Rings.R_220.GlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.Ideal.Height
 public import DartLean.Slop.Rings.R_128.Loc
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_128.P_149
 
 @[expose] public section
 

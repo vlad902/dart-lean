@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_88.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Analysis.Real.Cardinality

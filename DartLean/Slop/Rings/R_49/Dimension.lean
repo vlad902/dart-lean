@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_49.Def
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.Rings.R_49.Subsets
 public import DartLean.Slop.Socle.LoewyLocal
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section

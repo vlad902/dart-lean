@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.Rings.R_93.Dimension
 public import DartLean.Slop.Dimension.GlobalDimIdealQuotient
-public import DartLean.Slop.Rings.R_142.RightHereditary
 public import DartLean.Slop.Socle.R93Tensor
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 

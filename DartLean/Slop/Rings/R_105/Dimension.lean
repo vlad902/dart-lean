@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_105.Def
 public import DartLean.Slop.Dimension.UltrafilterOrdChain
 public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.AlephOneBooleanIdeal
 
 @[expose] public section

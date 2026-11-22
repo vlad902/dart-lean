@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.KrullDimFamilies
 public import DartLean.Slop.Rings.R_96.PrimeCases
 public import Mathlib.RingTheory.KrullDimension.Field

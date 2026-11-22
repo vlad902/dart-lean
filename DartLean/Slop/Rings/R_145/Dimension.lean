@@ -6,8 +6,8 @@ public import DartLean.Slop.Dimension.KrullDimNilKernel
 public import DartLean.Slop.Rings.R_145.P_generated
 public import DartLean.Slop.RingTheorems.T_100321
 public import DartLean.Slop.Rings.R_145.Localization
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
 
 @[expose] public section
 

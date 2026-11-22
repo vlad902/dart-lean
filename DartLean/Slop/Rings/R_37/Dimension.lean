@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_37.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Slop.Rings.R_37.EntireKrullDim
-public import DartLean.Slop.Dimension.GlobalDimension
-public import DartLean.Slop.Rings.R_37.P_68
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Analysis.Complex.Cardinality
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

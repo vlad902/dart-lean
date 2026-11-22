@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_65.Def
 public import DartLean.Slop.Excellence.LocalizationExcellent
-public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 

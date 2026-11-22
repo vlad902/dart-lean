@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.Rings.R_88.Def
 public import Mathlib.Algebra.MvPolynomial.Nilpotent
 public import DartLean.Ring
-public import Mathlib.Algebra.MvPolynomial.Funext
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.RingTheory.Jacobson.Radical
 
 @[expose] public section
 

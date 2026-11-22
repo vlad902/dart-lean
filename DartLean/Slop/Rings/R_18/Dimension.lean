@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_18.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Slop.ChainConditions.UniformDimensionSimple
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Algebra.AlgebraicCard
 public import Mathlib.Data.Rat.Encodable
-public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Tactic.Continuity.Init
 
 @[expose] public section
 

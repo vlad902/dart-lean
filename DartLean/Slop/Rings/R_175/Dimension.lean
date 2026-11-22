@@ -2,12 +2,10 @@ module
 
 public import DartLean.Slop.Rings.R_175.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import Mathlib.Algebra.MonoidAlgebra.Cardinal
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Rat.Encodable
 public import Mathlib.RingTheory.KrullDimension.PID
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded

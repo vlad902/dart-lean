@@ -1,14 +1,16 @@
 module
 
 public import DartLean.Slop.Rings.R_19.Def
-public import DartLean.Slop.Triangular.TriangularCornerReflect
-public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
-public import DartLean.Slop.Rings.R_19.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.Radicals.SemilocalRefutations
+public import DartLean.Slop.Rings.R_19.Uniform
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.RingTheory.KrullDimension.Field
+public import Mathlib.RingTheory.KrullDimension.PID
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

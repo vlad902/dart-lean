@@ -6,7 +6,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Rings.R_31.SingularIdeal
-public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
 public import DartLean.Slop.Rings.R_31.Basis
 
 @[expose] public section

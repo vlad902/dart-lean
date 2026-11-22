@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_58.Properties
 public import DartLean.Slop.Rings.R_58.Def
-public import DartLean.RingTheorems.T_161
-public import DartLean.RingTheorems.T_208
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv

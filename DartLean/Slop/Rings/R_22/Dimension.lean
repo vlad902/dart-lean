@@ -1,14 +1,14 @@
 module
 
-public import DartLean.Slop.Rings.R_22.Properties
-public import DartLean.Rings.R_6.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Rings.R_6.Dimension
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
+public import DartLean.Slop.Rings.R_22.Coords
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 @[expose] public section
 

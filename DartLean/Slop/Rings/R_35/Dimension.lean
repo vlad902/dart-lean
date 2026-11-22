@@ -1,17 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_35.Def
-public import DartLean.Slop.Rings.R_7.Def
-public import DartLean.Slop.Dimension.GlobalDimension
-public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import Mathlib.Algebra.Polynomial.Cardinal
-public import Mathlib.Data.Rat.Encodable
-public import Mathlib.RingTheory.KrullDimension.PID
 public import DartLean.Slop.Rings.R_165.Dimension
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Sym.Sym2.Init

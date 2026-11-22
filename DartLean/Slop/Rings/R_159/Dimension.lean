@@ -1,11 +1,11 @@
 module
 
-public import DartLean.Slop.Rings.R_159.Properties
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Dimension.ClassicalKrullConstructions
-public import DartLean.Slop.RingTheorems.T_567
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Rings.R_159.Coherent
+public import DartLean.Slop.Rings.R_159.Degree
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 

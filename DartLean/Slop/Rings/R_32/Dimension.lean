@@ -3,12 +3,10 @@ module
 public import DartLean.Slop.Rings.R_32.Properties
 public import DartLean.Slop.Rings.R_32.UdimEmbedProd
 public import DartLean.Slop.Rings.R_32.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Rings.R_32.P_118
 public import DartLean.Slop.RingTheorems.T_100114
-public import Mathlib.Algebra.Polynomial.Cardinal
 
 @[expose] public section
 

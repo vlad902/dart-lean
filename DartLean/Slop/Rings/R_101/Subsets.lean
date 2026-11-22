@@ -5,7 +5,6 @@ public import DartLean.Ring
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
-public import Mathlib.RingTheory.FiniteLength
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.Tactic.Continuity.Init
 

@@ -1,11 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_85.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
-public import DartLean.Slop.ChainConditions.UniformDimensionSimple
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

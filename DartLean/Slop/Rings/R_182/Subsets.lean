@@ -5,7 +5,6 @@ public import DartLean.Slop.Socle.IdempotentSplitting
 public import DartLean.Slop.Products.IdempotentsPi
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Rings.R_182.Properties
-public import DartLean.Slop.Regular.CleanContinuous
 
 @[expose] public section
 

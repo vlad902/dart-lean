@@ -3,6 +3,7 @@ module
 public import DartLean.RingProperties.P_115.Def
 public import DartLean.Slop.Rings.R_65.Def
 public import DartLean.Slop.Rings.R_65.Dimension
+public import DartLean.Slop.Rings.R_65.Properties
 
 @[expose] public section
 

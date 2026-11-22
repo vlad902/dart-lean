@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_186.P_26
-public import DartLean.Slop.Socle.SocleReduced
 
 @[expose] public section
 

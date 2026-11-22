@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_544
 public import DartLean.Slop.Rings.R_185.Subsets
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Socle.LoewyLocal
 public import DartLean.Slop.ChainConditions.UdimRingEquiv
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.Jacobson.Ring
 public import DartLean.Slop.CommutativeAlgebra.IntJacobson
+public import Mathlib.Analysis.Normed.Ring.Lemmas
 
 @[expose] public section
 

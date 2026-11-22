@@ -2,10 +2,11 @@ module
 
 public import DartLean.Slop.Rings.R_131.Properties
 public import DartLean.Slop.Rings.R_131.Def
-public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.RingTheorems.T_597
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 

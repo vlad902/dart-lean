@@ -1,10 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_39.Def
-public import DartLean.Slop.Rings.R_39.P_generated
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.KrullDimZeroNilpotent
+public import DartLean.Slop.Rings.R_39.Basic
 
 @[expose] public section
 

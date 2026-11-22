@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_59.Def
-public import DartLean.Slop.Rings.R_59.P_27
-public import DartLean.Slop.ChainConditions.CompositionLengthOp
-public import DartLean.Slop.Rings.R_59.Properties
 public import DartLean.Slop.Rings.R_59.GlobalDim
 public import DartLean.Slop.Rings.R_165.Dimension
 public import Mathlib.Algebra.Order.Field.Power
@@ -12,6 +9,9 @@ public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Tactic.ReduceModChar
 
 @[expose] public section
 

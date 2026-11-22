@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.Rings.R_44.P_82
 public import DartLean.Slop.Rings.R_44.P_156
-public import DartLean.Slop.Rings.R_44.LoopRightGlobalDim
 public import DartLean.Slop.Rings.R_44.P_generated
 public import DartLean.Slop.Socle.LoewyLeftovers
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Dimension.GlobalDimNonReduced
 
 @[expose] public section
 

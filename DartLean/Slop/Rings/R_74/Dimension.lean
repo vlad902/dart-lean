@@ -5,7 +5,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_74.Euclidean
 public import DartLean.Slop.Rings.R_74.P_163
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Sym.Sym2.Init

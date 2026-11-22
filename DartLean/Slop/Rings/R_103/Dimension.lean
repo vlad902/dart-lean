@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.WeakGlobalDimLocalValuation
-public import DartLean.Slop.Dimension.KrullDimZero
 public import DartLean.Slop.Rings.R_103.Localizations
 
 @[expose] public section

@@ -4,8 +4,6 @@ public import DartLean.Slop.Rings.R_25.Def
 public import DartLean.Slop.Rings.R_25.Subsets
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Socle.LoewyJacobsonPower
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.RingTheorems.T_544
 
 @[expose] public section
 

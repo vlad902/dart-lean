@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Socle.LoewyJacobsonPower
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.ChainConditions.UdimRingEquiv
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.Triangular.TriangularSocle

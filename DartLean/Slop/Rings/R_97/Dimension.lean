@@ -8,6 +8,7 @@ public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_97.PuninskiTriangular
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
+public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 
 @[expose] public section
 

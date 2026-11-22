@@ -1,11 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_205.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimension
 public import DartLean.Slop.Framework.CardinalityFamilies
 public import DartLean.Slop.Rings.R_205.Generators
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

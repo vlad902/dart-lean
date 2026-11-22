@@ -2,7 +2,6 @@ module
 
 public import DartLean.Ring
 public import DartLean.Slop.Rings.R_127.Properties
-public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

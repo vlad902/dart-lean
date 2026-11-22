@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.Rings.R_78.Def
 public import DartLean.Slop.Rings.R_78.Properties
 public import DartLean.Slop.Rings.R_39.Dimension
-public import DartLean.Slop.Dimension.ClassicalKrullConstructions
-public import DartLean.Slop.Rings.R_57.Dimension
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

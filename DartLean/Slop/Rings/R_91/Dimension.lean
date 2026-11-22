@@ -1,11 +1,16 @@
 module
 
-public import DartLean.Slop.Rings.R_91.Properties
 public import DartLean.Slop.Rings.R_91.Def
-public import DartLean.Slop.Dimension.GlobalDimension
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Algebra.MvPolynomial.Cardinal
+public import DartLean.Slop.Dimension.RingKrullDimAux
+public import Mathlib.Analysis.Normed.Field.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
+public import Mathlib.RingTheory.KrullDimension.Zero
 
 @[expose] public section
 

@@ -2,11 +2,12 @@ module
 
 public import DartLean.Slop.Rings.R_168.Def
 public import DartLean.Slop.Dimension.KrullDimFamilies
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.Rings.R_168.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Data.EReal.Inv
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.KrullDimension.PID
 
 @[expose] public section
 

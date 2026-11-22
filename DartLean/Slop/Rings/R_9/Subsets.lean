@@ -1,9 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_9.Def
-public import Mathlib.RingTheory.ZMod
-public import Mathlib.RingTheory.Jacobson.Ring
 public import DartLean.Slop.Radicals.NilpotentsLemmas
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

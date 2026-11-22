@@ -1,18 +1,17 @@
 module
 
-public import DartLean.Slop.Rings.R_118.Properties
-public import DartLean.Slop.Rings.R_118.Def
-public import DartLean.Slop.Socle.SocleNotDivisionRing
-public import DartLean.Slop.Radicals.PrimitiveJacobson
-public import DartLean.Slop.RingTheorems.T_18
-public import DartLean.Slop.Annihilators.Singular
-public import DartLean.Ring
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
+public import DartLean.Slop.Rings.R_118.Param
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

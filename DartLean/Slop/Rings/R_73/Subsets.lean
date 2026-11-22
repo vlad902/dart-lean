@@ -1,15 +1,14 @@
 module
 
-public import DartLean.Slop.Radicals.PrimitiveJacobson
-public import DartLean.Slop.Rings.R_73.P_74
-public import DartLean.Slop.RingTheorems.T_279
 public import DartLean.Slop.Framework.UnitsConstructions
+public import DartLean.RingProperties.P_2.Def
+public import DartLean.Slop.Rings.R_73.Def
 
 @[expose] public section
 
 namespace DartLean
 
-open _root_.Polynomial T_279Aux
+open _root_.Polynomial
 
 /-! # DART's recorded subset of `RING_000073` (Bergman's right-but-not-left primitive ring)
 

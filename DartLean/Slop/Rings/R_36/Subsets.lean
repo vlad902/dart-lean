@@ -2,13 +2,11 @@ module
 
 public import DartLean.Slop.Rings.R_36.Def
 public import DartLean.Ring
-public import Mathlib.Algebra.Polynomial.Roots
-public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.RingTheory.Jacobson.Radical
+public import Mathlib.Algebra.Polynomial.Degree.Units
 
 @[expose] public section
 
-open Cardinal Polynomial
+open Polynomial
 
 namespace DartLean
 

@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_151.Def
 public import DartLean.Slop.Rings.R_151.Ultra
 public import DartLean.Slop.Dimension.NoCoverQuotient
 public import DartLean.RingProperties.P_10.Def
-public import Mathlib.RingTheory.DedekindDomain.FiniteAdeleRing
 
 @[expose] public section
 

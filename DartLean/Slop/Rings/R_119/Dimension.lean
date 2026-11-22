@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_119.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_119.Properties
+public import DartLean.Slop.Rings.R_119.Krull
+public import Mathlib.CategoryTheory.Category.Init
 
 @[expose] public section
 

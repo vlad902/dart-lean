@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_56.LeftGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension

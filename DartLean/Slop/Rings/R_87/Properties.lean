@@ -9,7 +9,6 @@ public import DartLean.Slop.PI.PIModuleFinite
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.PI.KaplanskyFull
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

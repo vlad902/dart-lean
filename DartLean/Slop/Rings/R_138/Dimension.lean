@@ -2,9 +2,10 @@ module
 
 public import DartLean.Slop.Rings.R_138.NodeDimensionDrop
 public import DartLean.Slop.Rings.R_138.Zeta
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_138.P_149
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 

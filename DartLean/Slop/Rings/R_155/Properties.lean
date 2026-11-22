@@ -15,7 +15,6 @@ public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.Rings.R_100222.Def
 public import DartLean.Slop.Rings.R_155.P_131
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

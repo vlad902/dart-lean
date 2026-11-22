@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_89.Properties
 public import DartLean.Slop.Rings.R_89.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Rings.R_89.P_116
 public import DartLean.Slop.Dimension.ClassicalKrullDimension

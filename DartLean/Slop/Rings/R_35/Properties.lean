@@ -15,7 +15,6 @@ public import DartLean.Slop.Regular.OreIBN
 public import DartLean.Slop.RingProperties.P_70.Meta
 public import DartLean.Slop.Rings.R_35.Coproduct
 public import DartLean.RingProperties.P_37.Def
-public import Mathlib.Algebra.GroupWithZero.Idempotent
 
 @[expose] public section
 

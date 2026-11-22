@@ -6,7 +6,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_93.Subsets
 public import DartLean.Slop.Socle.LoewyLeftovers
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.ChainConditions.CompositionLength
 
 @[expose] public section
 

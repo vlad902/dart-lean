@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_126.Def
-public import DartLean.Slop.Rings.R_126.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Triangular.TriangularGlobalDimension
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
@@ -9,6 +8,12 @@ public import DartLean.Slop.Rings.R_126.Uniform
 public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.KrullDimension.PID
+public import DartLean.Slop.Rings.R_126.P_90
+public import DartLean.Slop.Rings.R_66.P_70
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

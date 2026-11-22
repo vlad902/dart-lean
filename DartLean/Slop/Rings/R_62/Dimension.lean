@@ -3,7 +3,12 @@ module
 public import DartLean.Slop.Rings.R_62.Def
 public import DartLean.Slop.Rings.R_62.Subsets
 public import DartLean.Slop.Rings.R_62.Properties
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
+public import DartLean.Slop.Socle.LoewyLocal
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

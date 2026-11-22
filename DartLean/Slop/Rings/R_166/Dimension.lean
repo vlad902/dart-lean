@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Rings.R_166.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraGlobalDim
@@ -10,6 +9,11 @@ public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Rings.R_166.Grading
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.GlobalDimensionBounds
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

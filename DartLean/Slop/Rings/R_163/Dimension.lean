@@ -1,7 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_163.Properties
-public import DartLean.Slop.Rings.R_163.P_27
 public import DartLean.Slop.Rings.R_163.GlobalDim
 public import DartLean.Slop.Dimension.AnnihilatorSumChain
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions

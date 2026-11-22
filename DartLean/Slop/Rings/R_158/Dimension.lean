@@ -1,8 +1,9 @@
 module
 
-public import DartLean.Slop.Rings.R_158.Properties
 public import DartLean.Slop.Rings.R_158.AnnPair
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

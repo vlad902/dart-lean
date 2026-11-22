@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Rings.R_196.Dimension
 public import DartLean.Slop.Rings.R_197.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Framework.CardinalityTools
 
 @[expose] public section
 

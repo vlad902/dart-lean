@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_199.Def
-public import DartLean.Slop.Rings.R_198.Subsets
 public import DartLean.Slop.Matrix.QuaternionMatrixSubsets
 public import DartLean.Slop.Rings.R_199.Units
 

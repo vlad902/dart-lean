@@ -2,8 +2,6 @@ module
 
 public import DartLean.Rings.R_1.Def
 public import DartLean.Ring
-public import Mathlib.Algebra.Ring.IsFormallyReal
-public import Mathlib.Analysis.Normed.Ring.Lemmas
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 
 @[expose] public section

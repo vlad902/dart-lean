@@ -1,10 +1,16 @@
 module
 
 public import DartLean.Slop.Rings.R_168.Def
-public import DartLean.Slop.Rings.R_168.Properties
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Products.IdempotentsPi
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_154.Structure
 public import Mathlib.RingTheory.KrullDimension.PID
-public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Rings.R_154.GlobalDim
 
 @[expose] public section

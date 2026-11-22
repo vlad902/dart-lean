@@ -1,10 +1,14 @@
 module
 
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.Rings.R_193.P_generated
-public import DartLean.Slop.RingTheorems.T_408
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Framework.CountabilityTools
+public import DartLean.Slop.Rings.R_193.DimensionAux
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 /-! # Krull dimension of `Int(ℤ)`
 

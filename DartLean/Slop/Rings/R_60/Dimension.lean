@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_60.Countable
 public import DartLean.Slop.Dimension.AlmostDedekindDimOne
 public import DartLean.Slop.Rings.R_60.WeakGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.WeakGlobalDimColonLoop
 
 @[expose] public section

@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_85.Def
 public import DartLean.Ring
-public import Mathlib.RingTheory.Jacobson.Radical
-public import Mathlib.Tactic.LinearCombination
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Sym.Sym2.Init

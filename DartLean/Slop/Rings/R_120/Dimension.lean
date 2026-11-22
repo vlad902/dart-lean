@@ -1,13 +1,17 @@
 module
 
-public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Rings.R_120.Properties
-public import DartLean.Slop.Dimension.GlobalDimReduced
-public import DartLean.Slop.RingTheorems.T_139
-public import DartLean.Slop.RingTheorems.T_141
-public import DartLean.Slop.RingTheorems.T_100146
 public import DartLean.Slop.Rings.R_120.Krull
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

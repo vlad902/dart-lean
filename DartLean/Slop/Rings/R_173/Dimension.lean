@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_173.Subsets
 public import DartLean.Slop.Socle.LoewyLeftovers

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Rings.R_6.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import Mathlib.Algebra.Polynomial.Cardinal
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
 public import Mathlib.RingTheory.KrullDimension.Polynomial
 

@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.Rings.R_209.Def
 public import DartLean.Slop.Rings.R_209.Properties
 public import DartLean.Slop.Rings.R_209.Subsets
-public import DartLean.Slop.RingTheorems.T_479
-public import DartLean.Slop.Regular.RegularCountablyGenerated
 public import DartLean.Slop.Socle.LoewyEvConst
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

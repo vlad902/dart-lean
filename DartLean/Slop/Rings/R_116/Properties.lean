@@ -8,7 +8,6 @@ public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_7.Properties
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

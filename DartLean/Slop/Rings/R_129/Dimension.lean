@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Framework.CardinalityFamilies
-public import DartLean.Slop.Rings.R_129.Basic
+public import DartLean.Slop.Rings.R_129.Def
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

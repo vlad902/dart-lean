@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_127.P_134
-public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section

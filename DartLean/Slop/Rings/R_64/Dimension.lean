@@ -1,8 +1,10 @@
 module
 
 public import DartLean.Slop.Rings.R_64.Def
-public import DartLean.Slop.ChainConditions.CompositionLength
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.RingTheory.KrullDimension.Zero
 
 @[expose] public section
 

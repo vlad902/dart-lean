@@ -1,10 +1,14 @@
 module
 
-public import DartLean.Slop.Rings.R_221.Properties
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Socle.SubsetsOpposite
-public import DartLean.Ring
 public import DartLean.Slop.Socle.SocleZeroCells
+public import DartLean.Slop.Rings.R_221.Coord
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

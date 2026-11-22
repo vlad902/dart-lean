@@ -5,7 +5,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_169.Dimension
 public import DartLean.Slop.Dimension.MatrixWeakGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.MatrixGlobalDim
 
 @[expose] public section
 

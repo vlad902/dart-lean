@@ -5,6 +5,7 @@ public import DartLean.Slop.Rings.R_95.PrimeCases
 public import DartLean.Slop.Rings.R_69.Dimension
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.RingRelations.RR_48
+public import Mathlib.RingTheory.KrullDimension.Field
 
 @[expose] public section
 
