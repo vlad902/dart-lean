@@ -72,8 +72,10 @@ a.implication, a.expand { text-decoration: none; }
 code.lean { background: #f2f2f2; padding: 0 .3em; border-radius: 3px; }
 /* Label and term side by side, so a wrapped term stays indented past the label. */
 .leanval { display: inline-flex; align-items: baseline; gap: .35em; max-width: 100%; vertical-align: top; }
-.leanval code.lean { overflow-wrap: anywhere; padding-left: 1.6em; text-indent: -1.3em; }
-/* (the term's wrapped lines are indented further than its first line) */
+.leanval code.lean { overflow-wrap: anywhere; padding-left: 1.6em; text-indent: -1.3em;
+                     min-width: min(16em, 70vw); }
+/* (the term's wrapped lines are indented further than its first line; the min-width stops
+   `anywhere` from letting a narrow table column squeeze it to one character per line) */
 .tag { font-size: .75em; color: #777; font-weight: normal; flex: none; }
 /* Lean logo marking a fact proved directly in Lean (symbol defined in index.html). */
 svg.lean-logo { height: .8em; width: 2.5em; vertical-align: -.05em; margin-left: .15em; color: #070000; }

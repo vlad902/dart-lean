@@ -39,6 +39,7 @@ properties.
   - For theorems specific to dart-lean, they are numbered 100000+n and contain a directory `T_10nnnn/` that contains one (or more) LOG*.yaml and maybe CITE/PUB*.yamls as well.
 - `DartLean/Slop/RingRelations/` has `RR_<n>.lean` files for ring relations, including some 100000+n relations local to this project.
 - `DartLean.lean` imports every file
+- `site/` has a single-page web app displaying the formalization.
 
 ## New AI-generated work goes in `DartLean/Slop/`
 
