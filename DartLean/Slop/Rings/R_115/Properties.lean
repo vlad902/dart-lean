@@ -239,18 +239,6 @@ open _root_.TrivSqZeroExt SkewInversePoly LeftSkewPowerSeries
 
 variable (prm : R_115.Param.{u})
 
-/-- `X · X⁻⁽ⁿ⁺¹⁾ = X⁻ⁿ`, Dischinger–Müller (4). -/
-theorem leftAct_X_single (n : ℕ) :
-    leftAct (X : R_115.Series prm) (single (n + 1) 1 : R_115.Cogen prm) = single n 1 := by
-  ext m
-  rw [coeff_leftAct_single, coeff_single]
-  by_cases hm : m ≤ n + 1
-  · rw [ite_eq_left_of_eq_true _ _ (eq_true hm), coeff_X, mul_one]
-    by_cases hmn : m = n
-    · subst hmn; simp
-    · rw [ite_eq_right_of_eq_false _ _ (eq_false (by omega)), ite_eq_right_of_eq_false _ _ (eq_false (Ne.symm hmn)), _root_.iterate_map_zero]
-  · rw [ite_eq_right_of_eq_false _ _ (eq_false hm), ite_eq_right_of_eq_false _ _ (eq_false (by omega))]
-
 /-- `X⁻⁽ⁿ⁺¹⁾ · X = X⁻ⁿ β(1) = X⁻ⁿ`, Dischinger–Müller (5). -/
 theorem rightAct_single_X (n : ℕ) :
     rightAct (single (n + 1) 1 : R_115.Cogen prm) (X : R_115.Series prm) = single n 1 := by
@@ -272,28 +260,6 @@ theorem coeff_single_succ_ne (n : ℕ) {e : R_115.Cogen prm}
   simp at this
 
 end R_115
-
-/-- **`RING_000115` is not left ACCP** (`PROP_000088`, left side).  By Dischinger–Müller (4),
-`X · X⁻⁽ᵐ⁺¹⁾ = X⁻ᵐ`, so `R(0, X⁻¹) ⊆ R(0, X⁻²) ⊆ ⋯`, and the chain is strict because
-`R(0, X⁻ᵐ) = 0 ⋉ S X⁻ᵐ` and the left action never raises the `X⁻¹`-degree. -/
-@[dart_ring_property]
-theorem not_P_88_left_R_115 (prm : R_115.Param.{u}) : ¬ P_88.left (R_115 prm) := by
-  change ¬ WellFoundedGT
-    {I : Ideal (TrivSqZeroExt (R_115.Series prm) (R_115.Cogen prm)) // I.IsPrincipal}
-  refine not_wellFoundedGT_isPrincipal_of_span_chain
-    (fun n => TrivSqZeroExt.inr (SkewInversePoly.single n 1)) (fun n => ?_) (fun n => ?_)
-  · refine Ideal.mem_span_singleton'.2 ⟨TrivSqZeroExt.inl LeftSkewPowerSeries.X, ?_⟩
-    rw [TrivSqZeroExt.inl_mul_inr]
-    exact congrArg TrivSqZeroExt.inr (R_115.leftAct_X_single prm n)
-  · rintro hmem
-    obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.1 hmem
-    have hs := congrArg TrivSqZeroExt.snd hr
-    rw [TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_inr, TrivSqZeroExt.snd_inr,
-      MulOpposite.op_zero, zero_smul, add_zero, TrivSqZeroExt.snd_inr,
-      SkewInversePoly.smul_def] at hs
-    refine R_115.coeff_single_succ_ne prm n (fun j hj => ?_) hs
-    exact SkewInversePoly.coeff_leftAct_eq_zero _
-      (fun i hi => by simp [SkewInversePoly.coeff_single, show n ≠ i by omega]) hj
 
 /-- **`RING_000115` is not right ACCP** (`PROP_000088`, right side).  By Dischinger–Müller (5),
 `X⁻⁽ᵐ⁺¹⁾ · X = X⁻ᵐ β(1) = X⁻ᵐ`, so `(0, X⁻¹)R ⊆ (0, X⁻²)R ⊆ ⋯`, strict because the right

@@ -20,13 +20,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000131`: it is a localization
-of a subalgebra of `ℚ[{xᵢ}]`. -/
-@[dart_ring_property]
-theorem P_1_R_131 : P_1 R_131 := by
-  dsimp [P_1, R_131]
-  infer_instance
-
 end
 
 section

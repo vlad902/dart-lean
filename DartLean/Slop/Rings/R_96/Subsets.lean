@@ -10,11 +10,6 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 
 namespace DartLean
 
-/-- DART's recorded Jacobson radical `{0}`: each coordinate evaluation `R → ℚ` is onto a field, so
-its kernel is maximal, and those kernels meet in `0`. -/
-@[dart_ring_fact]
-theorem R_96_jacobson_eq : Ring.jacobson R_96 = ⊥ := EvConst.jacobson_eq_bot S_96
-
 /-- DART's `SUBSET_000008` (left socle) for `RING_00096`: `⊕ ℚ`, the finitely supported
 sequences.  Each `ℚ · δᵢ` is a minimal ideal, and every minimal ideal is one of these
 (`SubringPiSocle.socle_evConst`). -/

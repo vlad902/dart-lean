@@ -144,12 +144,6 @@ theorem R_72_mem_idempotents_iff (a b c d p q r s t : ZMod 2) :
   change (e72 a b c d p q r s t * e72 a b c d p q r s t = e72 a b c d p q r s t) ↔ _
   rw [e72_mul_e72, e72_eq_iff_params]
 
-/-- **Left singular ideal** (`SUBSET_000006`): `J_72` (`R_72` is quasi-Frobenius, hence
-self-injective, so Utumi's theorem applies). -/
-@[dart_ring_fact]
-theorem R_72_singularIdeal_eq : (singularIdeal R_72 : Set R_72) = J_72 := by
-  rw [singularIdeal_eq_jacobson P_19_R_72.2, R_72_jacobson_eq]
-
 /-- **Right socle** (`SUBSET_000007`): `J_72` (the elements killed on the right by `J`). -/
 @[dart_ring_fact]
 theorem R_72_socle_op_eq : (Ring.socle R_72ᵐᵒᵖ : Set R_72ᵐᵒᵖ) = {x | x.unop ∈ J_72} := by

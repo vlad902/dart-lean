@@ -11,14 +11,6 @@ public import DartLean.Slop.ChainConditions.UdimRingEquiv
 
 namespace DartLean
 
-/-- Krull dimension `0`: the nil maximal ideal is the only prime. -/
-@[dart_ring_fact]
-theorem R_216_krullDim_eq : ringClassicalKrullDim R_216 = 0 := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  refine le_antisymm ?_ Order.krullDim_nonneg
-  rw [← Nat.cast_zero, ← Ring.krullDimLE_iff]
-  infer_instance
-
 /-- `R_216 ≅ 𝔽₂ ⋉ 𝔽₂⁴` has `2 · 2⁴ = 32` elements. -/
 @[dart_ring_fact]
 theorem R_216_card_eq : Cardinal.mk R_216 = 32 := by

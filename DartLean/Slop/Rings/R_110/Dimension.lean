@@ -58,13 +58,6 @@ theorem R_110_globalDimension_eq (prm : R_110.Param.{u}) :
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing _
     (R_110_exists_ne_zero_not_isUnit prm)
 
-/-- **`DIM_000005` for `RING_000110`: weak global dimension `∞`** (left Noetherian). -/
-@[dart_ring_fact]
-theorem R_110_weakGlobalDim_eq (prm : R_110.Param.{u}) : weakGlobalDim (R_110 prm) = ⊤ := by
-  have : IsArtinianRing (R_110 prm) := P_63_left_R_110 prm
-  rw [← globalDimension_eq_weakGlobalDim]
-  exact R_110_globalDimension_eq prm
-
 /-- **`DIM_000002` left for `RING_000110`: composition length `2`** (`0 ⊂ (x) ⊂ R`, for any
 field and twist). -/
 @[dart_ring_fact]

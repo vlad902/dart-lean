@@ -102,13 +102,6 @@ theorem R_38_globalDimension_eq (prm : R_38.Param.{u}) :
   have : IsLocalRing (R_38 prm) := P_23_R_38 prm
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing _ (R_38_exists_ne_zero_not_isUnit prm)
 
-/-- **`DIM_000005` for `RING_000038`: weak global dimension `∞`** (left Noetherian). -/
-@[dart_ring_fact]
-theorem R_38_weakGlobalDim_eq (prm : R_38.Param.{u}) : weakGlobalDim (R_38 prm) = ⊤ := by
-  have : IsArtinianRing (R_38 prm) := P_63_left_R_38 prm
-  rw [← globalDimension_eq_weakGlobalDim]
-  exact R_38_globalDimension_eq prm
-
 /-- **`DIM_000006` right for `RING_000038`: uniform dimension `n = [k : σ(k)]`.**  `R_38ᵐᵒᵖ ≅
 Dual k`, whose socle `0 ⊕ k` is a direct sum of `n` simple modules
 (`SkewSquareZero.udim_dual_eq`). -/

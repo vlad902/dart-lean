@@ -20,12 +20,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000043`. -/
-@[dart_ring_property]
-theorem P_1_R_43 : P_1 R_43 := by
-  dsimp [P_1]
-  infer_instance
-
 end
 
 section

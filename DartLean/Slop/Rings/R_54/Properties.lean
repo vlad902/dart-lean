@@ -26,12 +26,6 @@ namespace DartLean
 
 section
 
-/-- `T(D, V)` is commutative because `D` is and `V` is a central `D`-bimodule. -/
-@[dart_ring_property]
-theorem P_1_R_54 : P_1 R_54 := by
-  dsimp [P_1, R_54]
-  exact ⟨⟨mul_comm⟩⟩
-
 end
 
 section

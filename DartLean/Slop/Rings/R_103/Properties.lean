@@ -25,12 +25,6 @@ namespace DartLean
 
 section
 
-/-- `ℚ[M]` is commutative because `M` is a commutative monoid. -/
-@[dart_ring_property]
-theorem P_1_R_103 : P_1 R_103 := by
-  dsimp [P_1, R_103]
-  exact ⟨⟨mul_comm⟩⟩
-
 end
 
 section

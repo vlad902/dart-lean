@@ -54,12 +54,6 @@ theorem R_114_globalDimension_eq : globalDimension.{0} R_114 = ⊤ := by
   have : IsArtinianRing R_114 := isArtinian_of_finite
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing _ R_114_exists_ne_zero_not_isUnit
 
-/-- **`DIM_000005` for `RING_000114`: weak global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_114_weakGlobalDim_eq : weakGlobalDim R_114 = ⊤ := by
-  have : IsNoetherianRing R_114 := isNoetherian_of_finite _ _
-  rw [← globalDimension_eq_weakGlobalDim, R_114_globalDimension_eq]
-
 namespace R_114.N
 
 /-- Elements of `J³` have no short coordinates. -/

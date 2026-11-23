@@ -94,15 +94,6 @@ theorem R_114_units_eq :
     (units R_114 : Set R_114) = {x : R_114 | R_114.eps x ≠ 0} :=
   Set.ext fun y => R_114_mem_units_iff (x := y)
 
-/-- **`SUBSET_000009` for `RING_000114`**: `R_114` is finite, so its zero divisors are its
-non-units, the elements of augmentation `0`. -/
-@[dart_ring_fact]
-theorem R_114_zeroDivisors_eq : zeroDivisors R_114 = {x | R_114.eps x = 0} := by
-  have : Finite R_114 := P_43_R_114
-  rw [zeroDivisors_eq_compl_units_of_finite]
-  ext x
-  rw [Set.mem_compl_iff, R_114_mem_units_iff, Set.mem_ofPred_eq, not_not]
-
 
 section
 

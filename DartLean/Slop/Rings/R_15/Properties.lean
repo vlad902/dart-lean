@@ -56,17 +56,6 @@ Dedekind finite).  Instead:
 Step 4 contains the Nicholson–Varadarajan theorem (*Countable linear transformations are clean*,
 Proc. Amer. Math. Soc. **126** (1998) 61–64) as the special case at hand. -/
 
-/-- `R_15ᵐᵒᵖ` is left CS. -/
-theorem R_15_isCSRing_op : IsCSRing R_15ᵐᵒᵖ :=
-  isCSRing_of_injective R_15_module_injective_op
-
-/-- **`PROP_000052` (clean) for `RING_000015`.** -/
-@[dart_ring_property]
-theorem P_52_R_15 : P_52 R_15 := by
-  rw [SymmetricRingProperty.symmetric_iff' R_15 P_52]
-  exact CleanContinuous.isClean_of_isVonNeumannRegular_of_isCSRing
-    ((SymmetricRingProperty.symmetric_iff' R_15 P_14).mp P_14_R_15) R_15_isCSRing_op
-
 end
 
 section

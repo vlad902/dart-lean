@@ -241,14 +241,6 @@ theorem R_24_maximalIdeal_eq :
   simp only [units, Set.mem_ofPred_eq, ne_eq] at this ⊢
   rw [this, not_not]
 
-/-- **Prime radical** (`SUBSET_000011`): the Jacobson radical, the elements with augmentation
-`0`. -/
-@[dart_ring_fact]
-theorem R_24_primeRadical_eq : (primeRadical R_24 : Set R_24) = {x | R_24.aug x = 0} := by
-  rw [primeRadical_eq_jacobson_of_finite, R_24_jacobson_eq]
-  ext x
-  exact ⟨fun hx => R_24.aug_eq_zero_of_mem_W_one hx, fun hx => R_24.mem_W_one_of_aug_eq_zero hx⟩
-
 /-- **Right socle** (`SUBSET_000007`): the elements killed on the right by every non-unit,
 `soc(R_R) = {x | x · W₁ = 0}`. -/
 theorem R_24_mem_socle_op_iff (x : R_24ᵐᵒᵖ) :

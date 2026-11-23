@@ -141,12 +141,6 @@ theorem R_41_jacobson_eq :
   obtain ⟨a, b, c, d, e, rfl⟩ := R_41.exists_mk x
   simp only [SetLike.mem_coe, R_41_mem_jacobson_iff, Set.mem_ofPred_eq, R_41.α_mk, R_41.ε_mk]
 
-/-- The prime radical of the (Artinian) ring `R_41` is its Jacobson radical. -/
-@[dart_ring_fact]
-theorem R_41_primeRadical_eq :
-    (primeRadical R_41 : Set R_41) = {x | R_41.α x = 0 ∧ R_41.ε x = 0} := by
-  rw [primeRadical_eq_jacobson_of_finite, R_41_jacobson_eq]
-
 /-- The left socle of `R_41` is `J`. -/
 @[dart_ring_fact]
 theorem R_41_socle_eq :

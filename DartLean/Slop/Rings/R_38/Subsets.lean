@@ -43,20 +43,6 @@ theorem R_38_maximalIdeal_eq (prm : R_38.Param) :
     (IsLocalRing.nonunitsIdeal (R_38 prm) : Set (R_38 prm)) = {x | TrivSqZeroExt.fst (R_38EquivOpDual prm x).unop = 0} :=
   Set.ext (R_38_mem_maximalIdeal_iff prm)
 
-/-- **The prime radical** (`SUBSET_000011`): `R_38` is left Artinian, so it equals `J`. -/
-theorem R_38_mem_primeRadical_iff (prm : R_38.Param) (x : R_38 prm) :
-    x ∈ primeRadical (R_38 prm) ↔ TrivSqZeroExt.fst (R_38EquivOpDual prm x).unop = 0 := by
-  have : IsArtinianRing (R_38 prm) := P_63_left_R_38 prm
-  rw [mem_primeRadical_iff_mem_jacobson_of_isArtinianRing]
-  exact R_38_mem_jacobson_iff prm x
-
-/-- `primeRadical (R_38 prm)` as a set (`R_38_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_38_primeRadical_eq (prm : R_38.Param) :
-    (primeRadical (R_38 prm) : Set (R_38 prm)) =
-      {x : R_38 prm | TrivSqZeroExt.fst (R_38EquivOpDual prm x).unop = 0} :=
-  Set.ext fun y => R_38_mem_primeRadical_iff (x := y)
-
 theorem R_38_mem_units_iff (prm : R_38.Param.{u}) (x : R_38 prm) :
     x ∈ units (R_38 prm) ↔ TrivSqZeroExt.fst (R_38EquivOpDual prm x).unop ≠ 0 := by
   rw [mem_units_iff_notMem_jacobson_of_isLocalRing, R_38_mem_jacobson_iff]

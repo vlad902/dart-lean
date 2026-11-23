@@ -97,12 +97,6 @@ theorem R_46_globalDimension_eq : globalDimension.{0} R_46 = 2 :=
   le_antisymm R_46_globalDimension_le_two
     (GlobalDimNonReduced.two_le_globalDimension_of_not_P_72_left not_P_72_left_R_46)
 
-/-- **`DIM_000005` for `RING_000046`: weak global dimension `2`** (left Noetherian). -/
-@[dart_ring_fact]
-theorem R_46_weakGlobalDim_eq : weakGlobalDim R_46 = 2 := by
-  have : IsNoetherianRing R_46 := P_64_left_R_46
-  rw [← globalDimension_eq_weakGlobalDim, R_46_globalDimension_eq]
-
 section
 open R_46.Uniform in
 /-- **DART's `DIM_000006` for `RING_000046`**, left: uniform dimension `3`. -/

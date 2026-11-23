@@ -18,13 +18,6 @@ namespace DartLean
 
 section
 
-/-- `RING_000122` (`T(ℤ_[2], ℚ_[2]/ℤ_[2])`) is **commutative** (`PROP_000001`, recorded
-`true`). -/
-@[dart_ring_property]
-theorem P_1_R_122 : P_1 R_122 := by
-  dsimp [P_1, R_122]
-  infer_instance
-
 end
 
 section

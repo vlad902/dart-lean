@@ -17,12 +17,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000099`.** -/
-@[dart_ring_property]
-theorem P_1_R_99 (prm : R_99.Param) : P_1 (R_99 prm) := by
-  dsimp [P_1]
-  infer_instance
-
 end
 
 section

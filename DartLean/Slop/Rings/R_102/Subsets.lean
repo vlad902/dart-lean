@@ -17,12 +17,6 @@ open Cardinal
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_102_units_eq : units R_102 = {x : R_102 | x ≠ 0} := by
-  dsimp [R_102, units]
-  ext x
-  exact isUnit_iff_ne_zero
-
 /-- **`SUBSET_000010` for `RING_000102`**: a field's unique maximal ideal is `0` (`T_100031`, with
 `Ring.jacobson = ⊥`). -/
 @[dart_ring_fact]

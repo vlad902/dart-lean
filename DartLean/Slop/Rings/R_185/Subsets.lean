@@ -66,18 +66,6 @@ theorem R_185_mem_jacobson_iff {s : R_185} :
 
 
 open R_185 in
-/-- **`SUBSET_000003` for `RING_000185`: the nilpotents are `N`.** -/
-@[dart_ring_fact]
-theorem R_185_nilpotents_eq : nilpotents R_185 = {s | alphaHom s = 0 ∧ deltaHom s = 0} := by
-  ext s
-  simp only [nilpotents, Set.mem_ofPred_eq]
-  constructor
-  · intro h
-    exact ⟨(h.map alphaHom).eq_zero, (h.map deltaHom).eq_zero⟩
-  · intro hs
-    exact ⟨2, by rw [pow_two]; exact mul_eq_zero_of_N hs hs⟩
-
-open R_185 in
 /-- **`SUBSET_000002` for `RING_000185`: the units are the elements on which both diagonal
 characters are nonzero.** -/
 @[dart_ring_fact]

@@ -88,10 +88,6 @@ theorem not_P_63_left_R_40 (prm : R_40.Param.{u}) : ¬ P_63.left (R_40 prm) := b
   rw [iterateAction_phi_eq] at hfd
   exact prm.infinite_index hfd
 
-@[dart_ring_property]
-theorem P_63_right_R_40 (prm : R_40.Param.{u}) : P_63.right (R_40 prm) :=
-  SkewSquareZero.isArtinianRing_op_dual
-
 end
 
 section

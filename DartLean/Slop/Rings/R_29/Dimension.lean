@@ -201,12 +201,6 @@ theorem R_29_globalDimension_eq : globalDimension.{0} R_29 = ⊤ := by
   · change (((R_29.mk 2 0 0).fst.1.val / 2 : ℕ) : ZMod 2) = 1
     rw [R_29.fst_mk]; rfl
 
-/-- **`DIM_000005` for `RING_000029`: weak global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_29_weakGlobalDim_eq : weakGlobalDim R_29 = ⊤ := by
-  have : IsNoetherianRing R_29 := isNoetherian_of_finite _ _
-  rw [← globalDimension_eq_weakGlobalDim, R_29_globalDimension_eq]
-
 theorem R_29_boolean (r : R_29) : r * r - r ∈ Ring.jacobson R_29 := by
   obtain ⟨a, b, n, rfl⟩ := R_29.exists_mk r
   rw [R_29_mem_jacobson_iff, sub_eq_add_neg, R_29.mk_mul_mk]

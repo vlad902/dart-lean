@@ -79,33 +79,4 @@ theorem R_62_socle_eq (prm : R_62.Param) :
     rw [← SetLike.mem_coe, R_62_jacobson_eq] at hj
     exact R_62_mul_eq_zero_of_fst prm (a := j) (b := x) hj hx
 
-/-- **`SUB_6`**: the singular ideal of `T(ℚ, V)` is `V = {x | x.fst = 0}`. -/
-@[dart_ring_fact]
-theorem R_62_singularIdeal_eq (prm : R_62.Param) :
-    (singularIdeal (R_62 prm) : Set (R_62 prm)) = {x | TrivSqZeroExt.fst x = 0} := by
-  obtain ⟨w, hw⟩ := R_62_exists_ne_zero prm
-  ext z
-  rw [SetLike.mem_coe, mem_singularIdeal_iff_forall]
-  change _ ↔ TrivSqZeroExt.fst z = 0
-  constructor
-  · intro h
-    by_contra hz
-    obtain ⟨r, hr, hr0⟩ := h 1 one_ne_zero
-    have hu : IsUnit z := (TrivSqZeroExt.isUnit_iff_isUnit_fst).mpr (isUnit_iff_ne_zero.mpr hz)
-    apply hr
-    rw [mul_one] at hr0 ⊢
-    exact (hu.mul_left_eq_zero).mp (by simpa using hr0)
-  · intro hz y hy
-    by_cases hy0 : TrivSqZeroExt.fst y = 0
-    · refine ⟨1, by simpa using hy, ?_⟩
-      rw [one_mul]
-      exact R_62_mul_eq_zero_of_fst prm (a := y) (b := z) hy0 hz
-    · refine ⟨TrivSqZeroExt.inr w, ?_, ?_⟩
-      · intro h0
-        exact hy0 ((R_62_inr_mul_eq_zero_iff prm hw y).mp h0)
-      · have key : ∀ y' : TrivSqZeroExt ℚ prm.V,
-            TrivSqZeroExt.fst ((TrivSqZeroExt.inr w : TrivSqZeroExt ℚ prm.V) * y') = 0 := by
-          intro y'; simp
-        exact R_62_mul_eq_zero_of_fst prm (key y) hz
-
 end DartLean

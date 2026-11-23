@@ -27,13 +27,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000155`: `R_155` is a subring
-of the commutative germ ring `Filter.Germ (𝓝 0) ℝ`. -/
-@[dart_ring_property]
-theorem P_1_R_155 : P_1 R_155 := by
-  dsimp [P_1, R_155]
-  infer_instance
-
 end
 
 section

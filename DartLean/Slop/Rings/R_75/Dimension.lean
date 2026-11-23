@@ -217,14 +217,6 @@ theorem R_75_globalDimension_eq : globalDimension.{0} R_75 = ⊤ :=
   SelfSyzygy.globalDimension_eq_top (R := Quaternion ℤ) iL fL exact_iL_fL iL_injective
     fL_surjective R_75.not_projective
 
-/-- **`DIM_000005` for `RING_000075`: weak global dimension `∞`** (`ℍ[ℤ]` is Noetherian, so the
-weak and global dimensions agree). -/
-@[dart_ring_fact]
-theorem R_75_weakGlobalDim_eq : weakGlobalDim R_75 = ⊤ := by
-  have : IsNoetherianRing R_75 := P_64_left_R_75
-  rw [← globalDimension_eq_weakGlobalDim]
-  exact R_75_globalDimension_eq
-
 end
 
 end DartLean

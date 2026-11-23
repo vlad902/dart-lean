@@ -76,10 +76,6 @@ theorem P_76_left_R_10 (prm : R_10.Param) : P_76.left (R_10 prm) := by
   have : PreValuationRing (R_10 prm) := preValuationRing_zmod_pow prm.prime prm.k
   exact P_76_left_of_preValuationRing (R_10 prm)
 
-@[dart_ring_property]
-theorem P_76_right_R_10 (prm : R_10.Param) : P_76.right (R_10 prm) :=
-  RingProperty.right_of_isMulCommutative inferInstance (P_76_left_R_10 prm)
-
 end
 
 end DartLean

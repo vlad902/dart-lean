@@ -114,20 +114,6 @@ theorem R_78_mem_jacobson_iff (x : (R_78 prm)) : x ∈ Ring.jacobson (R_78 prm) 
   rw [R_78_jacobson_diag_eq_bot, Ideal.mem_bot]
 
 
-/-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
-diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/
-theorem R_78_mem_primeRadical_iff (x : (R_78 prm)) :
-    x ∈ primeRadical (R_78 prm) ↔ TrivSqZeroExt.fst x = 0 := by
-  have : (I_39 prm).IsMaximal := I_39_isMaximal
-  have : IsDomain (A_39 prm) := Ideal.Quotient.isDomain (I_39 prm)
-  exact TrivSqZeroExt.mem_primeRadical_iff_of_isReduced (R := Q_78 × (D_78 prm)) (M := TriBimod Q_78 (D_78 prm) (R_78N prm)) (x := x)
-
-/-- `primeRadical (R_78 prm)` as a set (`R_78_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_78_primeRadical_eq :
-    (primeRadical (R_78 prm) : Set ((R_78 prm))) = {x : (R_78 prm) | TrivSqZeroExt.fst x = 0} :=
-  Set.ext fun y => R_78_mem_primeRadical_iff (x := y)
-
 /-- The units of Page's ring are the matrices with diagonal `1` (both diagonal corners
 `Q = ∏ F₂` and `D ≅ Q/M ≅ F₂` are Boolean). -/
 theorem R_78_mem_units_iff (x : (R_78 prm)) : x ∈ units (R_78 prm) ↔ x.fst = 1 := by

@@ -61,12 +61,6 @@ section
 
 variable {prm : R_147.Param}
 
-/-- `RING_000147` is commutative (`PROP_000001`). -/
-@[dart_ring_property]
-theorem P_1_R_147 (prm : R_147.Param) : P_1 (R_147 prm) := by
-  dsimp [P_1, R_147]
-  infer_instance
-
 end
 
 section

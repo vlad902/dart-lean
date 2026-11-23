@@ -157,12 +157,6 @@ theorem R_185_globalDimension_eq : globalDimension.{0} R_185 = ⊤ := by
     change czHom (r * s) = alphaHom r * czHom s
     rw [czHom_mul, hs', mul_zero, add_zero]
 
-/-- **`DIM_000005` for `RING_000185`: weak global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_185_weakGlobalDim_eq : weakGlobalDim R_185 = ⊤ := by
-  have : IsArtinianRing R_185 := P_63_left_R_185
-  rw [← globalDimension_eq_weakGlobalDim, R_185_globalDimension_eq]
-
 open R_185 in
 /-- The left socle `N = ℚx ⊕ ℚy ⊕ ℚz` has length `3`. -/
 theorem R_185_length_socle : Module.length R_185 (Ring.socle R_185) = 3 := by

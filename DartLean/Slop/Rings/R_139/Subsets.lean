@@ -62,13 +62,4 @@ theorem R_139_maximalIdeal_eq :
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact R_139_jacobson_eq
 
-/-- **The singular ideal** (`SUBSET_000006`): the elements with even constant term, i.e. `J`. -/
-@[dart_ring_fact]
-theorem R_139_singularIdeal_eq :
-    (singularIdeal R_139 : Set R_139) = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
-  ext x
-  rw [SetLike.mem_coe, mem_singularIdeal_iff_forall, Set.mem_ofPred_eq]
-  revert x
-  decide +kernel
-
 end DartLean

@@ -42,11 +42,6 @@ section
 
 universe u
 
-/-- **`RING_000056` is not right Artinian** (N&Y Example 8.16, p. 212). -/
-@[dart_ring_property]
-theorem not_P_63_right_R_56 (prm : R_56.Param.{u}) : ¬ P_63.right (R_56 prm) :=
-  not_isArtinianRing_op_trivSqZeroExt (W := prm.D) (R_56.not_isSimpleModule_S prm)
-
 end
 
 section

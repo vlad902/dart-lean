@@ -60,15 +60,6 @@ Hopkins–Levitzki (`IsNoetherianRing.isArtinianRing_of_krullDimLE_zero`) reduce
 DART records both `has_on_left`/`has_on_right = true`; `R_178` is commutative, so the right side
 follows from the left via `P_63.well_defined (RingEquiv.toOpposite R_178)`. -/
 
-/-- **`RING_000178` is left Artinian** (`PROP_000063`). -/
-@[dart_ring_property]
-theorem P_63_left_R_178 : P_63.left R_178 := by
-  dsimp [P_63, RingProperty.left]
-  have hN : IsNoetherianRing R_178 := R_178_isNoetherianRing
-  have hK : Ring.KrullDimLE 0 R_178 :=
-    Ring.krullDimLE_iff.mpr R_178_ringKrullDim_eq.le
-  exact IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
-
 end
 
 section

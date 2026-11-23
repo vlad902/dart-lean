@@ -16,12 +16,6 @@ theorem R_63_units_eq : units R_63.{u} = {x | TrivSqZeroExt.fst x = 1 ∨ TrivSq
   ext x
   exact (TrivSqZeroExt.isUnit_iff_isUnit_fst (x := x)).trans Int.isUnit_iff
 
-/-- `J(ℤ ⋉ M) = {x | x.fst = 0}`. -/
-@[dart_ring_fact]
-theorem R_63_jacobson_eq : (Ring.jacobson R_63.{u} : Set R_63.{u}) = {x | TrivSqZeroExt.fst x = 0} :=
-  TrivSqZeroExt.coe_jacobson_eq_of_jacobson_eq_bot (R := ℤ) (M := Pru2.PruferTwo.{u})
-    jacobson_int_eq_bot
-
 theorem R_63_smul_e_one_eq_zero_iff (n : ℤ) : n • (Pru2.PruferTwo.e 1 : Pru2.PruferTwo.{u}) = 0 ↔ Even n := by
   rw [Pru2.PruferTwo.smul_e_eq_zero_iff, pow_one, even_iff_two_dvd]
 

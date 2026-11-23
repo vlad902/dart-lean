@@ -23,13 +23,6 @@ theorem R_218_card_eq : Cardinal.mk R_218 = 256 := by
   rw [Cardinal.mk_fintype, hcard]
   norm_num
 
-/-- DART's `DIM_000001` for `RING_000218`: a finite (hence Artinian) nontrivial ring has
-classical Krull dimension `0`. -/
-@[dart_ring_fact]
-theorem R_218_krullDim_eq : ringClassicalKrullDim R_218 = 0 := by
-  have : IsArtinianRing R_218 := inferInstance
-  exact ringClassicalKrullDim_eq_zero_of_isArtinianRing R_218
-
 /-! ### Length `8`
 
 `𝔽₂[D₄]` is local with radical the augmentation ideal, so `𝔽₂` is its only simple module and the

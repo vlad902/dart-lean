@@ -60,13 +60,6 @@ theorem R_50_maximalIdeal_eq : IsLocalRing.maximalIdeal R_50 = RingHom.ker ev_50
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact R_50_jacobson_eq
 
-/-- **`SUB_6`**: `R_50` is commutative Artinian local, so its singular ideal is its Jacobson
-radical `ker ev_50`. -/
-@[dart_ring_fact]
-theorem R_50_singularIdeal_eq :
-    (singularIdeal R_50 : Set R_50) = (RingHom.ker ev_50 : Set R_50) := by
-  rw [coe_singularIdeal_eq_jacobson_of_isArtinianRing_of_isLocalRing, R_50_jacobson_eq]
-
 theorem R_50_mem_units_iff (x : R_50) : x ∈ units R_50 ↔ ev_50 x ≠ 0 :=
   R_50.isUnit_iff_ev_ne_zero
 

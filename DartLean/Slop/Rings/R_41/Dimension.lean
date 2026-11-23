@@ -108,11 +108,6 @@ theorem R_41_globalDimension_eq : globalDimension.{0} R_41 = ⊤ := by
     rw [R_41.α_mk] at hx; subst hx
     rw [R_41.mk_mul_mk, R_41.coord_mk_02, R_41.coord_mk_02, R_41.α_mk]; ring
 
-/-- **`DIM_000005` for `RING_000041`: weak global dimension `∞`.** -/
-@[dart_ring_fact]
-theorem R_41_weakGlobalDim_eq : weakGlobalDim R_41 = ⊤ := by
-  rw [← globalDimension_eq_weakGlobalDim, R_41_globalDimension_eq]
-
 theorem R_41_boolean (r : R_41) : r * r - r ∈ Ring.jacobson R_41 := by
   rw [← SetLike.mem_coe, R_41_jacobson_eq]
   simp only [Set.mem_ofPred_eq, map_sub, map_mul]

@@ -17,13 +17,6 @@ namespace DartLean
 
 open MonoidAlgebra GroupAlgebraF2
 
-/-- DART's `SUBSET_000004` for `RING_000218`: the idempotents are `{0, 1}`. -/
-@[dart_ring_fact]
-theorem R_218_idempotents_eq : idempotents R_218 = {0, 1} := by
-  ext e
-  simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
-  exact isIdempotentElem_iff R_218.Aux.data (e : R_218.Aux.A)
-
 /-- The units of `𝔽₂[D₄]` are the elements of odd weight. -/
 @[dart_ring_fact]
 theorem R_218_units_eq :

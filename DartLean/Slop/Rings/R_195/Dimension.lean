@@ -96,12 +96,6 @@ theorem R_195_globalDimension_eq : globalDimension.{0} R_195 = 2 := by
   rw [globalDimension_eq_of_ringEquiv R_195.equiv]
   exact R_195.globalDimension_R'_le
 
-/-- **DART's `DIM_000005` for `RING_000195`: `2`** (left Noetherian). -/
-@[dart_ring_fact]
-theorem R_195_weakGlobalDim_eq : weakGlobalDim R_195 = 2 := by
-  have : IsNoetherianRing R_195 := P_64_left_R_195
-  rw [← globalDimension_eq_weakGlobalDim, R_195_globalDimension_eq]
-
 section
 open R_195 in
 /-- **DART's `DIM_000006` for `RING_000195`**, left: uniform dimension `4`. -/

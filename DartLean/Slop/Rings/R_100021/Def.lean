@@ -155,17 +155,6 @@ noncomputable def centerEquiv : ℤ ≃+* Subring.center R := by
     simp only [eq_intCast, Subring.coe_intCast]
     exact (eq_intCast_of_mem_center hz).symm
 
-/-- `ℤ` is not co-Hopfian: `2` has zero annihilator but is not a unit. -/
-@[dart_ring_property]
-theorem not_P_83_left_R_1 : ¬ P_83.left R_1 := by
-  intro h
-  have h2 := h (2 : ℤ) (fun y hy => by
-    have hy' : (show ℤ from y) * 2 = 0 := hy
-    have : (show ℤ from y) = 0 := by omega
-    exact this)
-  have := Int.isUnit_iff.mp h2
-  omega
-
 end R_100021
 
 end DartLean

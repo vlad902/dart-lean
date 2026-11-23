@@ -14,11 +14,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_65 : P_1 R_65 := by
-  dsimp [P_1, R_65]
-  infer_instance
-
 end
 
 section

@@ -139,74 +139,7 @@ theorem snd_mul' (a x : R_62 prm) : (a * x).snd = a.fst • x.snd + x.fst • a.
   refine (TrivSqZeroExt.snd_mul (R := ℚ) (M := prm.V) a x).trans ?_
   rw [op_smul_eq_smul]
 
-/-- Every annihilator in `T(ℚ, V)` is `R`, `0 ⊕ V`, or `0`. -/
-theorem ann_cases (X : Set (R_62 prm)) :
-    {a : R_62 prm | ∀ x ∈ X, a * x = 0} = Set.univ ∨
-      {a : R_62 prm | ∀ x ∈ X, a * x = 0} = {a | a.fst = 0} ∨
-      {a : R_62 prm | ∀ x ∈ X, a * x = 0} = {0} := by
-  by_cases h1 : ∃ x ∈ X, x.fst ≠ 0
-  · right; right
-    obtain ⟨x, hx, hxf⟩ := h1
-    ext a
-    simp only [Set.mem_ofPred_eq, Set.mem_singleton_iff]
-    constructor
-    · intro ha
-      have h := ha x hx
-      have hf : a.fst = 0 := by
-        have := congrArg TrivSqZeroExt.fst h
-        rw [fst_mul'] at this
-        simpa [hxf] using this
-      have hs : a.snd = 0 := by
-        have := congrArg TrivSqZeroExt.snd h
-        rw [snd_mul', hf] at this
-        simpa [hxf] using this
-      exact TrivSqZeroExt.ext hf hs
-    · rintro rfl x _; exact zero_mul x
-  · push Not at h1
-    by_cases h2 : ∃ x ∈ X, x ≠ 0
-    · right; left
-      obtain ⟨x, hx, hx0⟩ := h2
-      have hxs : x.snd ≠ 0 := fun hs => hx0 (TrivSqZeroExt.ext (h1 x hx) hs)
-      ext a
-      simp only [Set.mem_ofPred_eq]
-      constructor
-      · intro ha
-        have := congrArg TrivSqZeroExt.snd (ha x hx)
-        rw [snd_mul', h1 x hx] at this
-        simpa [hxs] using this
-      · intro ha x' hx'
-        refine TrivSqZeroExt.ext ?_ ?_
-        · rw [fst_mul', ha]; simp
-        · rw [snd_mul', ha, h1 x' hx']; simp
-    · left
-      push Not at h2
-      ext a
-      simp only [Set.mem_ofPred_eq, Set.mem_univ, iff_true]
-      intro x hx
-      rw [h2 x hx, mul_zero]
-
 end R_62
-
-/-- `RING_000062` has ACC on (left) annihilators (`PROP_000089`): it is commutative with only
-three annihilators `R ⊇ 0 ⊕ V ⊇ 0`, so no strictly ascending chain has length `> 3`. -/
-@[dart_ring_property]
-theorem P_89_left_R_62 (prm : R_62.Param) : P_89.left (R_62 prm) := by
-  intro f hann hmono
-  let S : Set (Set (R_62 prm)) :=
-    {Set.univ, {a | a.fst = 0}, {0}}
-  have hS : S.Finite := by simp [S]
-  have hmem : ∀ n, f n ∈ S := by
-    intro n
-    obtain ⟨X, hX⟩ := hann n
-    rw [hX]
-    rcases R_62.ann_cases prm X with h | h | h <;> simp [S, h]
-  have : Finite S := hS.to_subtype
-  obtain ⟨i, j, hij, heq⟩ := Finite.exists_ne_map_eq_of_infinite (fun n : ℕ => (⟨f n, hmem n⟩ : S))
-  have heq' : f i = f j := congrArg Subtype.val heq
-  have hmono' : Monotone f := monotone_nat_of_le_succ hmono
-  rcases lt_or_gt_of_ne hij with h | h
-  · exact ⟨i, (hmono' (Nat.succ_le_of_lt h)).trans heq'.symm.le⟩
-  · exact ⟨j, (hmono' (Nat.succ_le_of_lt h)).trans heq'.le⟩
 
 end
 

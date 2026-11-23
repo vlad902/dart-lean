@@ -16,13 +16,6 @@ namespace DartLean
 
 section
 
-/-- `PROP_000001` (commutative) holds for `RING_000105`: `Ẑ = ∏_p ℤ_p` is a product of the
-commutative rings `ℤ_p`, and products are commutative coordinatewise. -/
-@[dart_ring_property]
-theorem P_1_R_105 : P_1 R_105 := by
-  change IsMulCommutative R_105
-  infer_instance
-
 end
 
 section

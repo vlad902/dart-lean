@@ -91,34 +91,6 @@ theorem R_10_socle_eq (prm : R_10.Param) :
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hj
     rw [mul_assoc, h, mul_zero]
 
-/-- **`SUB_6`**: the left singular ideal of `ℤ/(pᵏ)` is `(p)`. -/
-@[dart_ring_fact]
-theorem R_10_singularIdeal_eq (prm : R_10.Param) :
-    (singularIdeal (R_10 prm) : Set (R_10 prm)) = (Ideal.span {(prm.p : R_10 prm)} : Set (R_10 prm)) := by
-  have := R_10_finite prm
-  have hk : prm.k - 1 + 1 = prm.k := Nat.sub_add_cancel (by have := prm.one_lt_k; omega)
-  have h0 : (prm.p : R_10 prm) ^ prm.k = 0 := by
-    change ((prm.p : ℕ) : ZMod (prm.p ^ prm.k)) ^ prm.k = 0
-    rw [← Nat.cast_pow, ZMod.natCast_self]
-  ext z
-  have hxval : ((z.val : ℕ) : R_10 prm) = z := ZMod.natCast_rightInverse z
-  rw [SetLike.mem_coe, mem_singularIdeal_iff_socle_mul, SetLike.mem_coe, Ideal.mem_span_singleton']
-  constructor
-  · intro h
-    have h1 := h _ (by rw [R_10_socle_eq]; exact Ideal.subset_span rfl)
-    rw [← hxval, ← Nat.cast_pow, ← Nat.cast_mul, ZMod.natCast_eq_zero_iff] at h1
-    have hd : prm.p ^ (prm.k - 1) * prm.p ∣ prm.p ^ (prm.k - 1) * z.val := by
-      rw [← pow_succ, hk]; exact h1
-    obtain ⟨m, hm⟩ := (Nat.mul_dvd_mul_iff_left (pow_pos prm.prime.pos _)).mp hd
-    refine ⟨(m : R_10 prm), ?_⟩
-    rw [← hxval, hm]; push_cast; ring
-  · rintro ⟨c, rfl⟩ s hs
-    rw [R_10_socle_eq] at hs
-    obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.mp hs
-    calc d * (prm.p : R_10 prm) ^ (prm.k - 1) * (c * prm.p)
-        = d * c * (prm.p : R_10 prm) ^ (prm.k - 1 + 1) := by ring
-      _ = 0 := by rw [hk, h0, mul_zero]
-
 /-- `R_10` is local: a valuation ring (`preValuationRing_zmod_pow`). -/
 instance R_10_isLocalRing (prm : R_10.Param) : IsLocalRing (R_10 prm) :=
   have : PreValuationRing (R_10 prm) := preValuationRing_zmod_pow prm.prime prm.k

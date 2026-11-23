@@ -406,11 +406,6 @@ theorem P_84_left_R_154 : P_84.left R_154 := by
     have h3 := L.add_mem (hle h2) h1
     rwa [sub_add_cancel] at h3
 
-/-- **`PROP_000084` (duo) for `RING_000154`**, on both sides (DART records
-`has_on_left = has_on_right = true`); the right half comes from the involution of `P_163`. -/
-@[dart_ring_property]
-theorem P_84_right_R_154 : P_84.right R_154 := R_154.left_iff_right.mp P_84_left_R_154
-
 end
 
 section

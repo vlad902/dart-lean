@@ -30,13 +30,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000037`: entire functions
-multiply pointwise. -/
-@[dart_ring_property]
-theorem P_1_R_37 : P_1 R_37 := by
-  dsimp [P_1]
-  infer_instance
-
 end
 
 section

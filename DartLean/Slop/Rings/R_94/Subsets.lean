@@ -57,17 +57,6 @@ theorem R_94_jacobson_eq : Ring.jacobson R_94 = RingHom.ker φ_94 := by
   · intro h
     exact PiNilIndex.mem_jacobson_of_isNilpotent (isNilpotent_of_φ_94_eq_zero h)
 
-/-- **Nilpotents** of `R_94`: the kernel of the augmentation `φ_94 : R_94 → ℚ`. -/
-@[dart_ring_fact]
-theorem R_94_nilpotents_eq : nilpotents R_94 = (RingHom.ker φ_94 : Set R_94) := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq, SetLike.mem_coe, RingHom.mem_ker]
-  constructor
-  · rintro ⟨n, hn⟩
-    have : φ_94 x ^ n = 0 := by rw [← map_pow, hn, map_zero]
-    exact pow_eq_zero_iff'.mp this |>.1
-  · exact isNilpotent_of_φ_94_eq_zero
-
 @[dart_ring_fact]
 theorem R_94_units_eq : units R_94 = (IsLocalRing.maximalIdeal R_94 : Set R_94)ᶜ :=
   units_eq_compl_maximalIdeal R_94

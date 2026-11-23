@@ -19,10 +19,4 @@ theorem P_1_R_216 : P_1 R_216 := by
   dsimp [P_1, R_216]
   infer_instance
 
-/-- **`R_216` is Armendariz** (`PROP_000155`): `R_216 ≅ 𝔽₂ ⋉ 𝔽₂⁴` (`R_216.ringEquiv`), a trivial
-extension of a field (`P_155_trivSqZeroExt`). -/
-@[dart_ring_property]
-theorem P_155_R_216 : P_155 R_216 :=
-  P_155.well_defined R_216.ringEquiv.symm P_155_trivSqZeroExt
-
 end DartLean

@@ -96,14 +96,6 @@ theorem R_24_globalDimension_eq : globalDimension.{0} R_24 = ⊤ := by
   have : IsArtinianRing R_24 := P_63_left_R_24
   exact globalDimension_eq_top_of_isArtinianRing_of_isLocalRing R_24 R_24_exists_ne_zero_not_isUnit
 
-/-- **`DIM_000005` for `RING_000024`: weak global dimension `∞`** (left Noetherian, so weak and
-left global dimension agree). -/
-@[dart_ring_fact]
-theorem R_24_weakGlobalDim_eq : weakGlobalDim R_24 = ⊤ := by
-  have : IsArtinianRing R_24 := P_63_left_R_24
-  rw [← globalDimension_eq_weakGlobalDim]
-  exact R_24_globalDimension_eq
-
 /-! ### Uniform dimension
 
 Both socles are `span{xy, yz, zx, xzy, yxz, zyx}` (`R_24_mem_socle_iff_co`,

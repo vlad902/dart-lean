@@ -56,20 +56,6 @@ theorem R_169_nilpotents_eq :
   ext r
   exact ⟨mem_span_γ_of_isNilpotent, isNilpotent_of_mem_span⟩
 
-/-- **Prime radical** (`SUB_11`) of `RING_000169`: the minimal ideal `ℚγ`. -/
-theorem R_169_mem_primeRadical_iff (r : R_169) :
-    r ∈ primeRadical R_169 ↔ r ∈ Ideal.span ({γ_R169} : Set R_169) := by
-  have h := congrArg (r ∈ ·) (primeRadical_eq_nilpotents_of_commRing (R := R_169))
-  simp only [SetLike.mem_coe] at h
-  rw [h]
-  exact ⟨mem_span_γ_of_isNilpotent, isNilpotent_of_mem_span⟩
-
-/-- `primeRadical R_169` as a set (`R_169_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_169_primeRadical_eq :
-    (primeRadical R_169 : Set R_169) = {r : R_169 | r ∈ Ideal.span ({γ_R169} : Set R_169)} :=
-  Set.ext fun y => R_169_mem_primeRadical_iff (r := y)
-
 /-- **Zero divisors** (`SUB_9`) of `RING_000169`: the elements with zero constant term,
 i.e. the annihilator `ker ε` of `γ`. -/
 theorem R_169_mem_zeroDivisors_iff (r : R_169) : r ∈ zeroDivisors R_169 ↔ ε r = 0 := by

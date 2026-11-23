@@ -63,13 +63,4 @@ theorem regularLocus_eq : regularLocus R_123 =
 
 end R_123
 
-/-- **`RING_000123` is J-1** (`PROP_000141`): `Spec R = {0, 𝔪}`, `R_0` is a field and
-`R_𝔪 = R` is not Noetherian, so the regular locus is `{0} = D(X)`, open. -/
-@[dart_ring_property]
-theorem P_141_R_123 : P_141 R_123 := by
-  refine ⟨inferInstance, ?_⟩
-  change IsOpen (regularLocus R_123)
-  rw [R_123.regularLocus_eq]
-  exact (PrimeSpectrum.basicOpen _).isOpen
-
 end DartLean

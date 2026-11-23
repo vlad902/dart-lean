@@ -79,11 +79,4 @@ theorem R_25_socle_op_eq :
         Set R_25ᵐᵒᵖ) :=
   GroupAlgebraNorm.socle_op_eq_span_normElt (ZMod 2) (QuaternionGroup 2) R_25_socle_eq
 
-/-- **DART's `SUBSET_000006` for `RING_000025`**: the left singular ideal of `𝔽₂[Q₈]` is its
-Jacobson radical, the elements of even weight (Utumi: `𝔽₂[Q₈]` is self-injective). -/
-@[dart_ring_fact]
-theorem R_25_singularIdeal_eq :
-    (singularIdeal R_25 : Set R_25) = { x : R_25 | x.coeff.sum (fun _ c => c) = 0 } := by
-  rw [singularIdeal_eq_jacobson P_80_left_R_25, R_25_jacobson_eq]
-
 end DartLean

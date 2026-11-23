@@ -28,13 +28,6 @@ theorem R_26_krullDim_eq : ringClassicalKrullDim R_26 = 1 := by
 theorem R_26_globalDimension_eq : globalDimension.{0} R_26 = 2 := by
   rw [globalDimension_eq_of_ringEquiv R_26_ringEquiv_R_30, R_30_globalDimension_eq]
 
-/-- **`DIM_000005` for `RING_000026`: weak global dimension `2`** (`R_26` is left Noetherian, so
-weak and global dimension agree). -/
-@[dart_ring_fact]
-theorem R_26_weakGlobalDim_eq : weakGlobalDim R_26 = 2 := by
-  have : IsNoetherianRing R_26 := P_64_left_R_26
-  rw [← globalDimension_eq_weakGlobalDim, R_26_globalDimension_eq]
-
 section
 /-- **DART's `DIM_000006` for `RING_000026`**, left: uniform dimension `2`. -/
 @[dart_ring_fact]
