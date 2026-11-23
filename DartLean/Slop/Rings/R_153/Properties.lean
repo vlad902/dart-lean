@@ -215,54 +215,11 @@ theorem piInv_notMem_V₁ : ((piInv : GaussRat) : ℂ) ∉ V₁ := by
 noncomputable def chainElt (k : ℕ) : ↥R_153Sub :=
   ⟨X * C (piInv ^ k), by simp⟩
 
-theorem chainElt_mul (k : ℕ) :
-    chainElt (k + 1) * (⟨C piQ, by simpa using piQ_mem_V₁⟩ : ↥R_153Sub) = chainElt k := by
-  apply Subtype.ext
-  change X * C (piInv ^ (k + 1)) * C piQ = X * C (piInv ^ k)
-  rw [mul_assoc, ← CHom_apply, ← CHom_apply, ← map_mul, CHom_apply, pow_succ, mul_assoc,
-    piInv, gaussRatInv_mul piQ_ne_zero, mul_one]
-
-theorem not_chainElt_succ (k : ℕ) (c : ↥R_153Sub) : chainElt k * c ≠ chainElt (k + 1) := by
-  intro h
-  have h1 := congrArg (fun f : ↥R_153Sub => ((f : R_153Series).coeff 1 : ℂ)) h
-  simp only [chainElt] at h1
-  change (((X * C (piInv ^ k) * (c : R_153Series)).coeff 1 : GaussRat) : ℂ) =
-    (((X * C (piInv ^ (k + 1))).coeff 1 : GaussRat) : ℂ) at h1
-  rw [mul_assoc, coeff_succ_X_mul, coeff_succ_X_mul, coeff_zero_mul] at h1
-  simp only [coeff_C, ite_true, Subring.coe_mul, SubmonoidClass.coe_pow, pow_succ] at h1
-  have hq : ((piInv : GaussRat) : ℂ) ^ k ≠ 0 := by
-    rw [coe_piInv]; exact pow_ne_zero _ (inv_ne_zero piQ_ne_zero)
-  have hc : ((((c : R_153Series).coeff 0 : GaussRat) : ℂ)) = ((piInv : GaussRat) : ℂ) :=
-    mul_left_cancel₀ hq h1
-  exact piInv_notMem_V₁ (hc ▸ c.property)
-
 /-- The strictly ascending chain `aₖR` of right ideals, as ideals of `Rᵐᵒᵖ`. -/
 noncomputable def chainIdeal (k : ℕ) : Ideal (↥R_153Sub)ᵐᵒᵖ :=
   Ideal.span {MulOpposite.op (chainElt k)}
 
-theorem chainIdeal_lt (k : ℕ) : chainIdeal k < chainIdeal (k + 1) := by
-  rw [lt_iff_le_and_ne]
-  constructor
-  · rw [chainIdeal, Ideal.span_le, Set.singleton_subset_iff]
-    refine Ideal.mem_span_singleton'.mpr ⟨MulOpposite.op ⟨C piQ, by simpa using piQ_mem_V₁⟩, ?_⟩
-    rw [← MulOpposite.op_mul, chainElt_mul]
-  · intro h
-    have hm : MulOpposite.op (chainElt (k + 1)) ∈ chainIdeal k :=
-      h ▸ Ideal.subset_span rfl
-    obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hm
-    exact not_chainElt_succ k c.unop (by
-      have := congrArg MulOpposite.unop hc
-      simpa using this)
-
 end R_153
-
-/-- `RING_000153` is **not right Noetherian** (`PROP_000064`, `has_on_right = false`). -/
-@[dart_ring_property]
-theorem not_P_64_right_R_153 : ¬ P_64.right R_153 := by
-  intro h
-  change IsNoetherianRing (↥R_153Sub)ᵐᵒᵖ at h
-  obtain ⟨n, hn⟩ := WellFounded.not_rel_apply_succ (r := (· > ·)) R_153.chainIdeal
-  exact hn (R_153.chainIdeal_lt n)
 
 end
 
@@ -448,12 +405,6 @@ theorem not_P_170_left_R_153 : ¬ P_170.left R_153 := by
   rw [← hdiff]
   simp only at hy
   linear_combination htd' - htd + hy
-
-/-- **`RING_000153` is not right linearly compact** (`PROP_000170`), by the anti-automorphism
-`τ`. -/
-@[dart_ring_property]
-theorem not_P_170_right_R_153 : ¬ P_170.right R_153 := fun h =>
-  not_P_170_left_R_153 (R_153.left_iff_right.mpr h)
 
 end
 

@@ -20,7 +20,7 @@ instance : DivisionRing R_180 := by unfold R_180; infer_instance
 
 -- No `cardinality` dimension is recorded by DART for `RING_000180`, so no `R_180_card_eq` is
 -- added. `ringKrullDim` needs `[CommSemiring R]`: `ℍ[ℚ]` is genuinely noncommutative
--- (`i * j = k ≠ -k = j * i`, see `not_P_1_R_180`), so it has no such instance and this dimension
+-- (`i * j = k ≠ -k = j * i`, see `¬ P_1 R_180`), so it has no such instance and this dimension
 -- fact (DART records `0`, as expected for a division ring) is not statable here.
 
 attribute [dart_ring] R_180

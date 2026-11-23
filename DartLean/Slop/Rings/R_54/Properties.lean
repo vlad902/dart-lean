@@ -74,11 +74,6 @@ theorem R_54.chain : ∀ I J : Ideal R_54, I ≤ J ∨ J ≤ I :=
 theorem P_76_left_R_54 : P_76.left R_54 :=
   P_76_left_of_preValuationRing R_54
 
-/-- `PROP_000076` (uniserial) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_76_right_R_54 : P_76.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_76_left_R_54
-
 end
 
 section
@@ -93,11 +88,6 @@ a fortiori meets — every nonzero ideal. -/
 theorem P_101_left_R_54 : P_101.left R_54 :=
   P_101_of_isAtom_of_chain P_76_left_R_54 R_54.isAtom_span_half
 
-/-- `PROP_000101` (essential socle) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_101_right_R_54 : P_101.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_101_left_R_54
-
 end
 
 section
@@ -107,11 +97,6 @@ section
 @[dart_ring_property]
 theorem P_100_left_R_54 : P_100.left R_54 := T_156 P_101_left_R_54
 
-/-- `PROP_000100` (nonzero socle) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_100_right_R_54 : P_100.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_100_left_R_54
-
 end
 
 section
@@ -120,11 +105,6 @@ section
 Kasch (`T_252_mirror`). -/
 @[dart_ring_property]
 theorem P_81_left_R_54 : P_81.left R_54 := T_252_mirror ⟨P_23_R_54, P_100_left_R_54⟩
-
-/-- `PROP_000081` (Kasch) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_81_right_R_54 : P_81.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_81_left_R_54
 
 end
 
@@ -163,10 +143,6 @@ Its `2 × 2` matrix ring is **not** continuous, not even CS (`R_54.not_P_92_M2`,
 @[dart_ring_property]
 theorem P_92_left_R_54 : P_92.left R_54 := (T_200 ⟨P_91_left_R_54, P_91_right_R_54⟩).1
 
-/-- **`PROP_000092` (continuous) holds on the right for `RING_000054`.** -/
-@[dart_ring_property]
-theorem P_92_right_R_54 : P_92.right R_54 := (T_200 ⟨P_91_left_R_54, P_91_right_R_54⟩).2
-
 end
 
 section
@@ -177,11 +153,6 @@ section
 theorem P_108_left_R_54 : P_108.left R_54 :=
   T_229.fiInjective_of_dual P_91_left_R_54 P_91_right_R_54
 
-/-- `PROP_000108` (F-injective) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_108_right_R_54 : P_108.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_108_left_R_54
-
 end
 
 section
@@ -190,11 +161,6 @@ section
 (`T_159`). -/
 @[dart_ring_property]
 theorem P_107_left_R_54 : P_107.left R_54 := T_159 P_108_left_R_54
-
-/-- `PROP_000107` (simple-injective) holds on the right for `RING_000054`. -/
-@[dart_ring_property]
-theorem P_107_right_R_54 : P_107.right R_54 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_107_left_R_54
 
 end
 

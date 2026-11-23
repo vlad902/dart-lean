@@ -10,9 +10,8 @@ public import DartLean.Slop.RingProperties.P_138.Def
 /-! # A countable `ℚ`-algebra domain that is not N-2 (not Japanese)
 
 Let `B = ℚ[s]` and `A = ℚ + X·B[X] ⊆ B[X]` (polynomials in `X` over `ℚ[s]` whose constant term
-lies in `ℚ`).  This is the `D + M` construction with `D = ℚ ⊊ B`, and the argument of
-`R_36` (`ℤ + xℚ[x]`, `DartLean/Slop/Rings/R_36/P_138.lean`) goes through verbatim with
-`ℤ ⊆ ℚ` replaced by `ℚ ⊆ ℚ[s]`:
+lies in `ℚ`).  This is the `D + M` construction with `D = ℚ ⊊ B`, and the argument that `R_36`
+(`ℤ + xℚ[x]`) is not N-2 goes through verbatim with `ℤ ⊆ ℚ` replaced by `ℚ ⊆ ℚ[s]`:
 
 * embed `A ↪ B[t]` by `X ↦ t²` (`σ`); `L = Frac B[t]` is generated over `Frac A` by `t`
   (`t² = X ∈ A`, and `b = (b X)/X`), so `[L : Frac A] ≤ 2`;

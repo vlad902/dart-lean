@@ -336,10 +336,4 @@ theorem not_P_74_left_R_188 (prm : R_188.Param.{u}) : ¬ P_74.left (R_188 prm) :
   rintro ⟨M, i1, i2, hs, hf⟩
   exact @R_188.P74.not_left_primitive prm M i1 i2 hs hf
 
-/-- **`RING_000188` is not right primitive** (Domanov; by the involution `g ↦ g⁻¹`). -/
-@[dart_ring_property]
-theorem not_P_74_right_R_188 (prm : R_188.Param.{u}) : ¬ P_74.right (R_188 prm) := fun h =>
-  not_P_74_left_R_188 prm
-    ((RingProperty.left_iff_right_of_antiAutomorphic (R_188.P74.antiAutomorphic prm)).mpr h)
-
 end DartLean

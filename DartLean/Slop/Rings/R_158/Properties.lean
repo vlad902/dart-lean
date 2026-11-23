@@ -208,13 +208,6 @@ end R_158
 theorem not_P_83_left_R_158 : ¬ P_83.left R_158 := fun h =>
   R_158.w83_not_isUnit (h R_158.w83 R_158.w83_regular)
 
-/-- **`PROP_000083` (co-Hopfian) fails for `RING_000158` on the right**, since `R_158` is
-commutative. -/
-@[dart_ring_property]
-theorem not_P_83_right_R_158 : ¬ P_83.right R_158 := fun h =>
-  not_P_83_left_R_158 ((RingProperty.left_iff_right_of_isMulCommutative
-    (R := R_158) ⟨⟨mul_comm⟩⟩).mpr h)
-
 end
 
 section
@@ -352,13 +345,6 @@ theorem not_P_89_left_R_158 : ¬ P_89.left R_158 := by
   intro h0
   obtain ⟨n, hn⟩ := h0 R_158_annChain (fun n => ⟨_, rfl⟩) R_158_annChain_mono
   exact R_158_qT_notMem n (hn (R_158_qT_mem n))
-
-/-- The same chain on the right: `R_158` is commutative, so the opposite ring is isomorphic to it
-and the left-hand refutation transports (`RingProperty.left_iff_right_of_isMulCommutative`). -/
-@[dart_ring_property]
-theorem not_P_89_right_R_158 : ¬ P_89.right R_158 := fun h =>
-  not_P_89_left_R_158 ((RingProperty.left_iff_right_of_isMulCommutative
-    (R := R_158) ⟨⟨mul_comm⟩⟩).mpr h)
 
 end
 

@@ -123,7 +123,6 @@ theorem exists_rho (u v : ZMod 3) (huv : ¬(u = 0 ∧ v = 0)) :
   revert u v
   decide
 
-
 /-- The quaternion with the given residues as coordinates. -/
 def y96 (p q r s : ZMod 3) : Quaternion ℤ :=
   ⟨(p.val : ℤ), (q.val : ℤ), (r.val : ℤ), (s.val : ℤ)⟩
@@ -193,11 +192,5 @@ end R_75
 theorem not_P_96_left_R_75 : ¬ P_96.left R_75 := fun h =>
   R_75.alpha_mul_i_notMem
     (h R_75.I96 R_75.I96_isMaximal _ R_75.alpha_mem DartLean.R_75_qI)
-
-/-- **`PROP_000096` fails on the right too**, by quaternion conjugation (`PROP_000163`). -/
-@[dart_ring_property]
-theorem not_P_96_right_R_75 : ¬ P_96.right R_75 :=
-  RingProperty.not_right_of_starRing (R := R_75)
-    (by change StarRing (Quaternion ℤ); infer_instance) not_P_96_left_R_75
 
 end DartLean

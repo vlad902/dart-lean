@@ -47,15 +47,6 @@ end
 
 section
 
-/-- DART records `PROP_000043` (finite) as **true** for `RING_000170`: it has `16` elements
-(`R_170_natCard_eq`). -/
-@[dart_ring_property]
-theorem P_43_R_170 : P_43 R_170 := inferInstanceAs (Finite R_170)
-
-end
-
-section
-
 namespace R_170
 
 /-- Commutators of `R_170` lie in its Jacobson radical: the two ring maps `α`, `ρ` onto `𝔽₂`
@@ -66,16 +57,6 @@ theorem commutator_mem_jacobson (x y : R_170) :
   constructor
   · rw [map_sub, map_mul, map_mul]; ring
   · rw [map_sub, map_mul, map_mul]; ring
-
-/-- **`PROP_000096` (quasi-duo) for `RING_000170`**, on the left. -/
-@[dart_ring_property]
-theorem P_96_left_R_170 : P_96.left R_170 :=
-  DartLean.P_96_of_commutator_mem_jacobson commutator_mem_jacobson
-
-/-- **`PROP_000096` (quasi-duo) for `RING_000170`**, on the right. -/
-@[dart_ring_property]
-theorem P_96_right_R_170 : P_96.right R_170 :=
-  P_96.well_defined revEquiv P_96_left_R_170
 
 end R_170
 
@@ -95,108 +76,6 @@ And the left-hand side is `{0, e}` too, for a simple reason: the ten idempotents
 `0`, `1`, and eight **primitive** ones (`a + r = 1`), and for a primitive `e` the corner `eR_170e`
 already has only the two elements `0` and `e`.  For `e = 1` the corner is `R_170` and its centre
 is `Z(R_170) = {0, 1}`; for `e = 0` both sides are `{0}`. -/
-
-theorem center_R_170 : Set.center R_170 = {0, 1} := by
-  ext x
-  obtain ⟨a, p, r, s, rfl⟩ := c170_surjective x
-  rw [Semigroup.mem_center_iff]
-  constructor
-  · intro hx
-    have h1 := hx (c170 0 1 0 0)
-    have h2 := hx (c170 1 0 0 0)
-    rw [c170_mul, c170_mul, c170_eq_iff] at h1 h2
-    have key : ∀ a p r s : ZMod 2,
-        (0 * a = a * 0 ∧ 0 * p + 1 * r = a * 1 + p * 0 ∧ 0 * r = r * 0 ∧
-          0 * s + 0 * a = r * 0 + s * 0) →
-        (1 * a = a * 1 ∧ 1 * p + 0 * r = a * 0 + p * 0 ∧ 0 * r = r * 0 ∧
-          0 * s + 0 * a = r * 0 + s * 1) →
-        (a = 0 ∧ p = 0 ∧ r = 0 ∧ s = 0) ∨ (a = 1 ∧ p = 0 ∧ r = 1 ∧ s = 0) := by decide
-    rcases key a p r s h1 h2 with ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩
-    · exact Or.inl c170_zero.symm
-    · exact Or.inr c170_one.symm
-  · rintro (h | h) <;> rw [h] <;> intro g <;> simp
-
-/-- For a **primitive** idempotent `e` (one with `a + r = 1`) the corner `eR_170e` is `{0, e}`. -/
-theorem corner_of_primitive {a p r s : ZMod 2} (h : a + r = 1) (y : R_170) :
-    c170 a p r s * y * c170 a p r s = 0 ∨
-      c170 a p r s * y * c170 a p r s = c170 a p r s := by
-  obtain ⟨a', p', r', s', rfl⟩ := c170_surjective y
-  rw [c170_mul, c170_mul, c170_zero, c170_eq_iff, c170_eq_iff]
-  have key : ∀ a p r s a' p' r' s' : ZMod 2, a + r = 1 →
-      ((a * a' * a = 0 ∧ a * a' * p + (a * p' + p * r') * r = 0 ∧ r * r' * r = 0 ∧
-        r * r' * s + (r * s' + s * a') * a = 0) ∨
-       (a * a' * a = a ∧ a * a' * p + (a * p' + p * r') * r = p ∧ r * r' * r = r ∧
-        r * r' * s + (r * s' + s * a') * a = s)) := by decide
-  exact key a p r s a' p' r' s' h
-
-theorem cornerCenter_eq {e : R_170} (he : IsIdempotentElem e) : cornerCenter e = {0, e} := by
-  have hmem : ∀ x : R_170, x ∈ cornerCenter e ↔
-      (x ∈ Set.range (fun r : R_170 => e * r * e) ∧
-        ∀ y ∈ Set.range (fun r : R_170 => e * r * e), x * y = y * x) := fun _ => Iff.rfl
-  refine Set.eq_of_subset_of_subset (fun x hx => ?_) (fun x hx => ?_)
-  · obtain ⟨⟨y, hy⟩, hcomm⟩ := hx
-    obtain ⟨a, p, r, s, rfl⟩ := c170_surjective e
-    have hy' : c170 a p r s * y * c170 a p r s = x := hy
-    rcases (zmod2_c170_idem_iff a p r s).mp (c170_isIdempotentElem_iff.mp he) with hprim | hps
-    · rcases corner_of_primitive hprim y with h0 | h1
-      · exact Or.inl (hy' ▸ h0)
-      · exact Or.inr (hy' ▸ h1)
-    · obtain ⟨rfl, rfl⟩ := hps
-      rcases DartLean.SemiArtinianCompletion.zmod2_cases a with rfl | rfl <;> rcases DartLean.SemiArtinianCompletion.zmod2_cases r with rfl | rfl
-      · -- `e = 0`
-        left
-        rw [← hy', show (c170 0 0 0 0 : R_170) = 0 from c170_zero.symm, zero_mul, mul_zero]
-      · -- `e = c170 0 0 1 0` is primitive
-        rcases corner_of_primitive (a := 0) (p := 0) (r := 1) (s := 0) (by decide) y with h0 | h1
-        · exact Or.inl (hy' ▸ h0)
-        · exact Or.inr (hy' ▸ h1)
-      · -- `e = c170 1 0 0 0` is primitive
-        rcases corner_of_primitive (a := 1) (p := 0) (r := 0) (s := 0) (by decide) y with h0 | h1
-        · exact Or.inl (hy' ▸ h0)
-        · exact Or.inr (hy' ▸ h1)
-      · -- `e = 1`: the corner is all of `R_170`, and its centre is `Z(R_170) = {0, 1}`
-        have he1 : (c170 1 0 1 0 : R_170) = 1 := c170_one.symm
-        have hxc : x ∈ Set.center R_170 := by
-          rw [Semigroup.mem_center_iff]
-          intro g
-          refine (hcomm g ⟨g, ?_⟩).symm
-          change c170 1 0 1 0 * g * c170 1 0 1 0 = g
-          rw [he1, one_mul, mul_one]
-        rw [center_R_170] at hxc
-        rcases hxc with h | h
-        · exact Or.inl h
-        · exact Or.inr (by rw [he1]; exact Set.mem_singleton_iff.mp h)
-  · have h0 : (0 : R_170) ∈ cornerCenter e := ⟨⟨0, by simp⟩, by simp⟩
-    have he' : e ∈ cornerCenter e := by
-      refine ⟨⟨e, ?_⟩, ?_⟩
-      · change e * e * e = e
-        rw [he.eq, he.eq]
-      · rintro _ ⟨z, rfl⟩
-        change e * (e * z * e) = (e * z * e) * e
-        calc e * (e * z * e) = (e * e) * z * e := by noncomm_ring
-          _ = e * z * e := by rw [he.eq]
-          _ = e * z * (e * e) := by rw [he.eq]
-          _ = (e * z * e) * e := by noncomm_ring
-    rcases hx with h | h
-    · rw [h]; exact h0
-    · rw [h]; exact he'
-
-theorem centerCorner_eq {e : R_170} (he : IsIdempotentElem e) : centerCorner e = {0, e} := by
-  rw [centerCorner, center_R_170]
-  ext x
-  simp only [Set.mem_image, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨z, (rfl | rfl), rfl⟩
-    · exact Or.inl (by rw [mul_zero, zero_mul])
-    · exact Or.inr (by rw [mul_one, he.eq])
-  · rintro (rfl | rfl)
-    · exact ⟨0, Or.inl rfl, by rw [mul_zero, zero_mul]⟩
-    · exact ⟨1, Or.inr rfl, by rw [mul_one, he.eq]⟩
-
-/-- **`PROP_000144` (compressible) for `RING_000170`.** -/
-@[dart_ring_property]
-theorem P_144_R_170 : P_144 R_170 := fun _e he =>
-  (cornerCenter_eq he).trans (centerCorner_eq he).symm
 
 end R_170
 

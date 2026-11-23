@@ -56,15 +56,6 @@ theorem isSimpleModule_op_D : IsSimpleModule (S prm)ᵐᵒᵖ prm.D where
 instance faithfulSMul_S : FaithfulSMul (S prm) prm.D :=
   TauCeti.faithfulSMul_of_isSimpleRing
 
-/-- `a` is not central in `D` (the center is `F` and `a` is transcendental over `F`). -/
-theorem exists_not_commute_a : ∃ d : prm.D, d * prm.a ≠ prm.a * d := by
-  by_contra! h
-  have hc : prm.a ∈ Subalgebra.center prm.F prm.D := by
-    rw [Subalgebra.mem_center_iff]
-    exact h
-  obtain ⟨k, hk⟩ := (Algebra.IsCentral.mem_center_iff prm.F).mp hc
-  exact prm.transcendental (hk ▸ isAlgebraic_algebraMap k)
-
 end R_56
 
 end DartLean

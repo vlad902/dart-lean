@@ -101,27 +101,6 @@ The constant-term map `B = 𝒪[Y; α] → 𝒪` is a surjective ring homomorphi
 nonzero non-unit (`ν_{n₀}(Φ_{n₀}⁻¹) = -1`).  A central regular non-unit rules out the max property
 (Camillo, `MaxRingCentralRegular`), and max rings pass to quotients. -/
 
-/-- `B ↠ 𝒪`, the constant term. -/
-noncomputable def R_73ToO (prm : R_73.Param) : R_73 prm →+* BergO prm :=
-  SkewPolynomial.constantCoeffHom.comp bergIso.symm.toRingHom
-
-theorem R_73ToO_surjective (prm : R_73.Param) : Function.Surjective (R_73ToO prm) := fun c =>
-  ⟨bergIso (SkewPolynomial.C c), by simp [R_73ToO]⟩
-
-/-- **`RING_000073` is not a left max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_left_R_73 (prm : R_73.Param) : ¬ P_148.left (R_73 prm) :=
-  MaxRingCentralRegular.not_P_148_left_of_surjective (R_73ToO prm) (R_73ToO_surjective prm)
-    (d := phiO prm) (fun _ => mul_comm _ _)
-    (fun _ hx => (mul_eq_zero.mp hx).resolve_right phiO_ne_zero) not_isUnit_phiO
-
-/-- **`RING_000073` is not a right max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_right_R_73 (prm : R_73.Param) : ¬ P_148.right (R_73 prm) :=
-  MaxRingCentralRegular.not_P_148_right_of_surjective (R_73ToO prm) (R_73ToO_surjective prm)
-    (d := phiO prm) (fun _ => mul_comm _ _)
-    (fun _ hx => (mul_eq_zero.mp hx).resolve_right phiO_ne_zero) not_isUnit_phiO
-
 end
 
 section

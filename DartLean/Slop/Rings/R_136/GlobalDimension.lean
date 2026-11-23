@@ -8,7 +8,7 @@ public import DartLean.Slop.RingTheorems.T_100462
 
 /-! # Global dimensions of `RING_000136`
 
-`R_136` is a regular Noetherian ring (`P_116_R_136`, `P_64_left_R_136`), so its global and weak
+`R_136` is a regular Noetherian ring (`P_116_R_136`, `R_136.isNoetherianRing`), so its global and weak
 global dimensions equal its Krull dimension `n` (`T_100053`, `T_100462`); it is commutative, so
 the right global dimension is the left one. -/
 

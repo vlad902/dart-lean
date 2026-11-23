@@ -149,31 +149,6 @@ end
 
 section
 
-/-- **`PROP_000042` ("stably finite") holds for `RING_000082`** — Goodearl, *Von Neumann Regular
-Rings*, Example 5.12, p. 54, closing sentence of the statement: *"In particular, all `Mₙ(R)` are
-directly finite."*
-
-This is exactly Goodearl's own derivation, with no extra content: `R = R₁ ∩ R₂` is a subring of
-the unit-regular `Q = R + J` (`R_82_le_R_81`), a unit-regular ring is stably finite
-(`P_42_of_P_13`), and stable finiteness passes to subrings
-(`IsStablyFiniteRing.of_injective`).
-
-The unit-regularity of `Q` is `P_13_R_81` (`Slop/Rings/R_81/P_13.lean`).  There is no route
-avoiding it:
-`M_n(R)`'s direct finiteness genuinely comes from `Q`, since the restriction `R → End_F(T)` lands
-in Goodearl's *directly infinite* ring `S` of Example 4.26 and so cannot see it. -/
-@[dart_ring_property]
-theorem P_42_R_82 (prm : R_82.Param.{u}) : P_42 (R_82 prm) := by
-  have h81 : IsStablyFiniteRing ↥(GoodearlBergman.Qsub (F_82 prm)) :=
-    P_42_of_P_13 (P_13_R_81 prm.toR_81)
-  have hinj : Function.Injective (Subring.inclusion (R_82_le_R_81 prm)) := fun a b hab =>
-    Subtype.ext (congrArg (fun z : ↥(GoodearlBergman.Qsub (F_82 prm)) => z.val) hab)
-  exact IsStablyFiniteRing.of_injective _ hinj
-
-end
-
-section
-
 open GoodearlBergman
 
 /-- **`RING_000082` is not clean** (`PROP_000052`).  `ψ : R → K = F((t))` is a ring map, so an

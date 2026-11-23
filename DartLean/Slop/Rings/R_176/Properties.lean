@@ -159,29 +159,6 @@ end
 
 section
 
-/-- `RING_000176` ($T_\omega(\mathbb Q)$) is **not** PI ring (`PROP_000051`,
-`has_on_left = has_on_right = false`).
-
-DART's recorded reason is `relationlogic.dl: ring=176 lacks property=51 because ring=44 lacks
-property=51 and is SUBRING_OF ring=176` — i.e. `MP_3_P_51` applied contrapositively.  `R_44` is
-*not* realised in this repo as a literal Lean-level subring of `R_176` (the two live in unrelated
-ambient endomorphism rings), so the fact is proved directly instead, from the matrix units that
-`R_176` — `T_ω(ℚ)`, the upper triangular `ω × ω` matrices over `ℚ` — carries.
-
-This is DART's own argument for the source ring: *substitute the first `n` terms of `e_{i,i+1}`
-into a multilinear identity*.  Since `P_51` is stated with the monic clause, the multilinearization
-step is unnecessary and the single-word separation of
-`AbstractMatrixUnits.not_P_51_of_matrixUnits` applies to the ring directly — no ring hom, no
-injectivity. -/
-@[dart_ring_property]
-theorem not_P_51_R_176 : ¬ P_51 R_176 :=
-  AbstractMatrixUnits.not_P_51_of_upperMatrixUnits R_176.matrixUnit
-    (fun _ _ _ _ hij hkl => R_176.matrixUnit_mul hij hkl) (fun _ _ h => R_176.matrixUnit_ne_zero h)
-
-end
-
-section
-
 open EndFinsupp
 
 /-! ### `RING_000176` is right but not left co-Hopfian
@@ -344,10 +321,6 @@ section
 upper triangular matrices) and `T ⧸ J ≅ ∏ ℚ` is commutative, so every commutator lies in `J`. -/
 theorem commutator_mem_jacobson_R_176 (x y : R_176) : x * y - y * x ∈ Ring.jacobson R_176 := by
   rw [R_176.jacobson_eq, RingHom.mem_ker, map_sub, map_mul, map_mul, mul_comm, sub_self]
-
-@[dart_ring_property]
-theorem P_96_left_R_176 : P_96.left R_176 :=
-  DartLean.P_96_of_commutator_mem_jacobson commutator_mem_jacobson_R_176
 
 /-- `RING_000176` is **right quasi-duo**: the same commutator criterion on `R_176ᵐᵒᵖ`. -/
 @[dart_ring_property]

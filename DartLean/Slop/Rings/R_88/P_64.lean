@@ -59,11 +59,4 @@ theorem not_P_64_left_R_88 : ¬ P_64.left R_88 := by
   dsimp [P_64, R_88, RingProperty.left]
   exact not_isNoetherianRing_mvPolynomial_nat ℝ
 
-/-- **`PROP_000064` (Noetherian) fails for `RING_000088`, on the right.** -/
-@[dart_ring_property]
-theorem not_P_64_right_R_88 : ¬ P_64.right R_88 := by
-  dsimp [P_64, R_88, RingProperty.right]
-  intro hright
-  exact not_P_64_left_R_88 (P_64.well_defined (RingEquiv.toOpposite R_88).symm hright)
-
 end DartLean

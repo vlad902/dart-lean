@@ -338,17 +338,6 @@ theorem not_P_144_R_87 : ¬ P_144 R_87 := by
 
 end
 
-section
-
-/-- `RING_000087` (`[[ℂ, ℍ], [0, ℍ]]`) is **not countable** (`PROP_000149`): it has cardinality
-`𝔠` (`R_87_card_eq`). -/
-@[dart_ring_property]
-theorem not_P_149_R_87 : ¬ P_149 R_87 := by
-  dsimp [P_149]
-  exact R_87_not_countable
-
-end
-
 /-- **`PROP_000073` (nonsingular) for `RING_000087`**, on the right. -/
 @[dart_ring_property]
 theorem P_73_right_R_87 : P_73.right R_87 :=

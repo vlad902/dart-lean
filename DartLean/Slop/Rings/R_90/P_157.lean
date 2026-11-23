@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_90.Elements
-public import DartLean.Slop.Rings.R_90.P_1
+public import DartLean.Slop.Rings.R_90.Def
+public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_157.Def
 
 @[expose] public section
@@ -85,10 +86,5 @@ end R_90
 /-- `R_90` is a (left) UGP ring. -/
 @[dart_ring_property]
 theorem P_157_left_R_90 : P_157.left R_90 := R_90.ugp
-
-/-- **`RING_000090` is a UGP ring** on the right, as DART records; `R_90` is commutative. -/
-@[dart_ring_property]
-theorem P_157_right_R_90 : P_157.right R_90 :=
-  RingProperty.right_of_isMulCommutative P_1_R_90 P_157_left_R_90
 
 end DartLean

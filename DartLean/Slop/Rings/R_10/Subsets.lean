@@ -4,7 +4,14 @@ public import DartLean.Slop.Rings.R_10.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Socle.SubsetsOpposite
-public import DartLean.Slop.Rings.R_10.P_generated
+public import DartLean.Slop.RingProperties.P_104.Def
+public import DartLean.Slop.RingProperties.P_155.Def
+public import DartLean.Slop.RingProperties.P_34.Def
+public import DartLean.Slop.RingProperties.P_51.Def
+public import DartLean.Slop.RingTheorems.T_100403
+public import DartLean.Slop.RingTheorems.T_100851
+public import DartLean.Slop.RingTheorems.T_209
+public import DartLean.Slop.Rings.R_10.Properties
 
 @[expose] public section
 

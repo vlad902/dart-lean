@@ -30,9 +30,4 @@ noncomputable instance (prm : R_99.Param.{u}) : PreValuationRing (R_99 prm) :=
 theorem P_154_left_R_99 (prm : R_99.Param.{u}) : P_154.left (R_99 prm) :=
   ⟨inferInstance, P_76_left_of_preValuationRing (R_99 prm)⟩
 
-/-- **`PROP_000154` ("uniserial domain") holds for `RING_000099` on the right.** -/
-@[dart_ring_property]
-theorem P_154_right_R_99 (prm : R_99.Param.{u}) : P_154.right (R_99 prm) :=
-  RingProperty.right_of_isMulCommutative inferInstance (P_154_left_R_99 prm)
-
 end DartLean

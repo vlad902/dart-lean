@@ -27,15 +27,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_33 : P_1 R_33 := by
-  dsimp [P_1, R_33]
-  exact ⟨⟨mul_comm⟩⟩
-
-end
-
-section
-
 /-! ### `RING_000033` (the algebraic integers) has stable range 1
 
 DART records `PROP_000027 = true` with the citation "T.Y. Lam, *Exercises in Classical Ring
@@ -163,7 +154,6 @@ section
 
 open NumberField
 
-
 /-!
 # `PROP_000068` (Bézout domain) for `RING_000033`, the ring of all algebraic integers
 
@@ -253,12 +243,6 @@ instance R_33_isBezout : IsBezout R_33 :=
 @[dart_ring_property]
 theorem P_68_left_R_33 : P_68.left R_33 := ⟨inferInstance, R_33_isBezout⟩
 
-/-- `PROP_000068` ("Bézout domain") holds for `RING_000033` on the right (`R_33` is
-commutative). -/
-@[dart_ring_property]
-theorem P_68_right_R_33 : P_68.right R_33 :=
-  RingProperty.right_of_isMulCommutative inferInstance P_68_left_R_33
-
 end
 
 section
@@ -347,19 +331,6 @@ theorem not_P_142_R_33 : ¬ P_142 R_33 := by
   have hmp : Ideal.IsPrime m := hm'.isPrime
   exact ⟨⟨m, hmp⟩, hfm, SqDomain.notMem_regularLocus ⟨m, hmp⟩ hm0
     (SqDomain.forall_mem_sq_of_forall_sq R_33_exists_sq m)⟩
-
-end
-
-section
-
-/-- DART records `PROP_000149` (countable) as **true** for `RING_000033` (the algebraic
-integers): `R_33 = integralClosure ℤ ℂ` is an algebraic extension of the countable ring `ℤ`, and
-an algebraic extension of a countable domain is countable
-(`countable_of_isAlgebraic`, from `Algebra.IsAlgebraic.cardinalMk_le_max`). -/
-@[dart_ring_property]
-theorem P_149_R_33 : P_149 R_33 := by
-  dsimp [P_149]
-  exact countable_of_isAlgebraic ℤ R_33
 
 end
 

@@ -139,12 +139,6 @@ theorem P_70_left_R_133 (prm : R_133.Param.{u}) : P_70.left (R_133 prm) := by
   have hT : P_70.left (Matrix (Fin 2) (Fin 2) (R_133 prm)) := fun I => R_133.projective_ideal prm I
   exact MP_1_P_70.{u} (IsMoritaEquivalent.matrix (ι := Fin 2) (R_133 prm) ℤ).symm hT
 
-/-- **`RING_000133` is right hereditary.** -/
-@[dart_ring_property]
-theorem P_70_right_R_133 (prm : R_133.Param.{u}) : P_70.right (R_133 prm) := by
-  obtain ⟨_⟩ := P_163_R_133 prm
-  exact P_70.well_defined (starRingEquiv (R := R_133 prm)) (P_70_left_R_133 prm)
-
 end
 
 section
@@ -219,12 +213,6 @@ theorem lt_rank_fun : Module.rank prm.K (R_133 prm) < Module.rank prm.K (prm.X �
   exact Cardinal.two_le_iff.mpr ⟨0, 1, zero_ne_one⟩
 
 end R_133
-
-/-- **`RING_000133` is not a left max ring** (every `X`, every `K`). -/
-@[dart_ring_property]
-theorem not_P_148_left_R_133 (prm : R_133.Param.{u}) : ¬ P_148.left (R_133 prm) := fun h =>
-  (R_133.lt_rank_fun prm).not_ge (MaxRingIND.rank_fun_le_of_P_148_left h
-    (R_133.orthogonalIdempotents_e prm) (R_133.full_e prm))
 
 /-- **`RING_000133` is not a right max ring** (every `X`, every `K`). -/
 @[dart_ring_property]

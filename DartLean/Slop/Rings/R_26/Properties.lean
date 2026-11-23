@@ -162,23 +162,6 @@ therefore surjects onto `ℤ`.  `ℤ` is not Artinian (`⊥` is prime but not ma
 (Indeed `R_26 ⧸ J(R_26) ≅ ℤ × F₂`.)
 -/
 
-/-- The Dorroh projection descends to `R_26 ⧸ J(R_26) ↠ ℤ`. -/
-noncomputable def R_26.quotJacobsonToInt : (R_26 ⧸ Ring.jacobson R_26) →+* ℤ :=
-  Ideal.Quotient.lift _ R_26.fstHom fun _ ha => R_26_jacobson_fst_eq_zero ha
-
-theorem R_26.quotJacobsonToInt_surjective : Function.Surjective R_26.quotJacobsonToInt :=
-  Ideal.Quotient.lift_surjective_of_surjective _ _ R_26.fstHom_surjective
-
-/-- `PROP_000024` (semilocal) fails for `RING_000026`. -/
-@[dart_ring_property]
-theorem not_P_24_R_26 : ¬ P_24 R_26 := by
-  dsimp [P_24]
-  intro h
-  have hz : IsArtinianRing ℤ := R_26.quotJacobsonToInt_surjective.isArtinianRing (H := h)
-  have hb : (⊥ : Ideal ℤ).IsMaximal :=
-    (IsArtinianRing.isPrime_iff_isMaximal (R := ℤ) ⊥).mp inferInstance
-  exact Ring.ne_bot_of_isMaximal_of_not_isField hb Int.not_isField rfl
-
 end
 
 section
@@ -243,12 +226,6 @@ end
 
 section
 
-/-- `RING_000026` does not have `PROP_000073` on the left: transported from `RING_000030` along
-`R_26_ringEquiv_R_30`. -/
-@[dart_ring_property]
-theorem not_P_73_left_R_26 : ¬ P_73.left R_26 :=
-  fun h => not_P_73_left_R_30 (P_73.well_defined R_26_ringEquiv_R_30 h)
-
 /-- `RING_000026` has `PROP_000073` on the right: transported from `RING_000030` along
 `R_26_ringEquiv_R_30`. -/
 @[dart_ring_property]
@@ -281,12 +258,6 @@ section
 theorem P_96_right_R_26 : P_96.right R_26 :=
   P_96.well_defined (RingEquiv.op R_26_ringEquiv_R_30.symm) P_96_right_R_30
 
-/-- `RING_000026` has `PROP_000096` on the left: transported from `RING_000030` along
-`R_26_ringEquiv_R_30`. -/
-@[dart_ring_property]
-theorem P_96_left_R_26 : P_96.left R_26 :=
-  P_96.well_defined R_26_ringEquiv_R_30.symm P_96_left_R_30
-
 end
 
 section
@@ -296,12 +267,6 @@ section
 @[dart_ring_property]
 theorem P_98_left_R_26 : P_98.left R_26 :=
   P_98.well_defined R_26_ringEquiv_R_30.symm P_98_left_R_30
-
-/-- `RING_000026` does not have `PROP_000098` on the right: transported from `RING_000030` along
-`R_26_ringEquiv_R_30`. -/
-@[dart_ring_property]
-theorem not_P_98_right_R_26 : ¬ P_98.right R_26 :=
-  fun h => not_P_98_right_R_30 (P_98.well_defined (RingEquiv.op R_26_ringEquiv_R_30) h)
 
 end
 
@@ -327,11 +292,6 @@ The right-hand failure is the existing `not_P_156_right_R_30`.  Both cells are t
 @[dart_ring_property]
 theorem P_156_left_R_26 : P_156.left R_26 :=
   P_156.well_defined R_26_ringEquiv_R_30.symm P_156_left_R_30
-
-/-- **`RING_000026` is not right McCoy** (`PROP_000156`), transported from `RING_000030`. -/
-@[dart_ring_property]
-theorem not_P_156_right_R_26 : ¬ P_156.right R_26 :=
-  fun h => not_P_156_right_R_30 (P_156.well_defined (RingEquiv.op R_26_ringEquiv_R_30) h)
 
 end
 

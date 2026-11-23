@@ -50,16 +50,4 @@ theorem P_149_R_12 (prm : R_12.Param) : P_149 (R_12 prm) := by
 
 end
 
-section
-
-/-- **`RING_000012` is involutive (`PROP_000163`)**: transposition.  `ℚ`'s trivial `StarRing`
-structure (`Rat.instStarRing`) makes `Matrix.conjTranspose` coincide with plain transpose, and
-`Matrix`'s own `StarRing` instance (built from `conjTranspose`) witnesses the anti-automorphism. -/
-@[dart_ring_property]
-theorem P_163_R_12 (prm : R_12.Param) : P_163 (R_12 prm) := by
-  change Nonempty (StarRing (Matrix (Fin prm.n) (Fin prm.n) ℚ))
-  exact ⟨inferInstance⟩
-
-end
-
 end DartLean

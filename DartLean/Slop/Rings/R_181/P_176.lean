@@ -196,9 +196,4 @@ theorem P_176_left_R_181 : P_176.left R_181 := by
   have := M'.add_mem (hM1 hdiff) hsc
   rwa [sub_add_cancel] at this
 
-/-- **`RING_000181` is right semi-Noetherian** (`PROP_000176`, DART side `3`), via the
-involution. -/
-@[dart_ring_property]
-theorem P_176_right_R_181 : P_176.right R_181 := R_181.right_of_left P_176_left_R_181
-
 end DartLean

@@ -61,10 +61,4 @@ instance R_37_isBezout : IsBezout R_37 := by
 @[dart_ring_property]
 theorem P_68_left_R_37 : P_68.left R_37 := ⟨instIsDomainR_37, R_37_isBezout⟩
 
-/-- `PROP_000068` ("Bézout domain") holds for `RING_000037` on the right — the cell DART
-actually records.  `R_37` is commutative. -/
-@[dart_ring_property]
-theorem P_68_right_R_37 : P_68.right R_37 :=
-  RingProperty.right_of_isMulCommutative inferInstance P_68_left_R_37
-
 end DartLean

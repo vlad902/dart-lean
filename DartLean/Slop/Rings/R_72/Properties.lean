@@ -184,31 +184,6 @@ end
 
 section
 
-/-- DART records `PROP_000043` (finite) as **true** for `RING_000072`: it is a subring of
-`M₆(𝔽₂)`, and has exactly `512` elements (`R_72_natCard_eq`). -/
-@[dart_ring_property]
-theorem P_43_R_72 : P_43 R_72 := inferInstanceAs (Finite R_72)
-
-end
-
-section
-
-/-- DART records `PROP_000063` (Artinian) as **true on the left** for `RING_000072`, deduced
-there from quasi-Frobenius.  Here it is immediate: the ring is finite (`P_43`), and a finite
-ring is left Artinian. -/
-@[dart_ring_property]
-theorem P_63_left_R_72 : P_63.left R_72 := inferInstanceAs (IsArtinianRing R_72)
-
-/-- The same **on the right** (`P_63.right R = IsArtinianRing Rᵐᵒᵖ`): `R_72ᵐᵒᵖ` is finite too. -/
-@[dart_ring_property]
-theorem P_63_right_R_72 : P_63.right R_72 := by
-  have : Finite R_72ᵐᵒᵖ := Finite.of_equiv _ MulOpposite.opEquiv
-  exact inferInstanceAs (IsArtinianRing R_72ᵐᵒᵖ)
-
-end
-
-section
-
 /-- The involution of `RING_000072`: `(A, r, u, v) ↦ (Aᵀ, r, vᵀ, uᵀ)`, i.e. in the coordinates of
 `e72` it transposes the `a b c d` block and swaps `(p, q)` with `(s, t)`. -/
 private def star72 (x : R_72) : R_72 :=

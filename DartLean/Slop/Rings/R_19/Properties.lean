@@ -43,30 +43,6 @@ def toInt : R_19 →+* ℤ :=
 
 end R_19
 
-/-- `PROP_000027` (stable range 1) fails for `RING_000019`. -/
-@[dart_ring_property]
-theorem not_P_27_R_19 : ¬ P_27 R_19 := by
-  have key : ∀ y : ℤ, ¬ IsUnit (R_19.toInt (5 : R_19) + y * R_19.toInt (26 : R_19)) := by
-    intro y hy
-    simp only [map_ofNat] at hy
-    rw [Int.isUnit_iff] at hy
-    omega
-  have hx : (-5 : R_19) * 5 + 26 = 1 := by norm_num
-  exact StableRangeRefute.not_isStableRange1_of_hom R_19.toInt (5 : R_19) 26 (-5) hx key
-
-end
-
-section
-
-/-- **`PROP_000051` for `RING_000019`** (`[[ℤ, ℚ], [0, ℚ]]`), DART's `has_on_left = true`.
-
-DART's reason is *"satisfies `(xy-yx)²`"*: both corners `ℤ` and `ℚ` are commutative, so a
-commutator of `R_19` is an off-diagonal matrix, and a product of two off-diagonal matrices is `0`.
-That is `Triangular.P_51`, the generic version in `DartLean/Slop/Triangular/TriangularCommCorners.lean`. -/
-@[dart_ring_property]
-theorem P_51_R_19 : P_51 R_19 :=
-  Triangular.P_51 (A := ℤ) (B := ℚ) (N := R_19N) Int.mul_comm (fun _ _ => mul_comm _ _)
-
 end
 
 section
@@ -315,115 +291,13 @@ right ideal `L`, either `d = 0` and `L` is a `ℚ`-subspace of `[[0,ℚ],[0,ℚ]
 `R ⊕ R`), or `d ≠ 0` and `L ≅ R` or `L ≅ eR` according to whether `[[0,0],[0,1]] ∈ L`.
 -/
 
-namespace R_19
-
-theorem two_pow_mul_off (n : ℕ) (y : R_19) :
-    mk ((2 : ℤ) ^ n) 0 0 * y = mk ((2 : ℤ) ^ n * y.fst.1) 0 (((2 : ℤ) ^ n : ℚ) * y.entry) := by
-  conv_lhs => rw [← mk_fst_entry y]
-  rw [mk_mul_mk]
-  exact mk_eq_mk_iff.mpr ⟨rfl, by ring, by push_cast; ring⟩
-
-end R_19
-
-/-- An integer divisible by every power of `2` is `0`. -/
-theorem int_eq_zero_of_forall_two_pow_dvd {z : ℤ} (h : ∀ n : ℕ, (2 : ℤ) ^ n ∣ z) : z = 0 := by
-  by_contra hz
-  have hk : (2 : ℤ) ^ z.natAbs ≤ |z| :=
-    Int.le_of_dvd (abs_pos.mpr hz) ((dvd_abs _ _).mpr (h z.natAbs))
-  have h1 : (z.natAbs : ℤ) < (2 : ℤ) ^ z.natAbs := by
-    have hh := Nat.lt_two_pow_self (n := z.natAbs)
-    exact_mod_cast hh
-  have h2 : |z| = (z.natAbs : ℤ) := Int.abs_eq_natAbs z
-  omega
-
-/-- **The left ideal `[[0, ℚ], [0, 0]]` of `R_19` is not projective.** -/
-theorem R_19_offIdeal_not_projective : ¬ Module.Projective R_19 R_19.offIdeal := by
-  intro hproj
-  obtain ⟨s, hs⟩ := Module.projective_def'.mp hproj
-  set p : R_19.offIdeal := ⟨R_19.mk 0 0 1, ⟨1, rfl⟩⟩ with hp
-  -- every coefficient of `s p` is off-diagonal
-  have hcoeff : ∀ i : R_19.offIdeal, ((s p) i).fst = 0 := by
-    intro i
-    have hstep : ∀ n : ℕ, (2 : ℤ) ^ n ∣ ((s p) i).fst.1 ∧ ((s p) i).fst.2 = 0 := by
-      intro n
-      have h2 : ((2 : ℚ)) ^ n ≠ 0 := by positivity
-      set q : R_19.offIdeal := ⟨R_19.mk 0 0 (((2 : ℚ) ^ n)⁻¹), ⟨_, rfl⟩⟩ with hq
-      have hpq : p = R_19.mk ((2 : ℤ) ^ n) 0 0 • q := by
-        refine Subtype.ext ?_
-        change R_19.mk 0 0 1 = R_19.mk ((2 : ℤ) ^ n) 0 0 * R_19.mk 0 0 (((2 : ℚ) ^ n)⁻¹)
-        rw [R_19.mk_mul_mk]
-        refine R_19.mk_eq_mk_iff.mpr ⟨by ring, by ring, ?_⟩
-        rw [zero_mul, add_zero]
-        push_cast
-        field_simp
-      have hsm : (s p) i = R_19.mk ((2 : ℤ) ^ n) 0 0 * ((s q) i) := by
-        conv_lhs => rw [hpq]
-        rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-      rw [hsm, R_19.two_pow_mul_off, R_19.fst_mk]
-      exact ⟨⟨((s q) i).fst.1, rfl⟩, rfl⟩
-    refine Prod.ext ?_ (hstep 0).2
-    exact int_eq_zero_of_forall_two_pow_dvd fun n => (hstep n).1
-  -- so the splitting sum vanishes
-  have hsum : (Finsupp.linearCombination R_19 (id : R_19.offIdeal → R_19.offIdeal)) (s p) = p :=
-    congrFun (congrArg DFunLike.coe hs) p
-  rw [Finsupp.linearCombination_apply] at hsum
-  have hzero : (s p).sum (fun i r => r • (id i)) = 0 := by
-    refine Finset.sum_eq_zero fun i _ => ?_
-    refine Subtype.ext ?_
-    change ((s p) i) * (i : R_19) = 0
-    obtain ⟨qq, hqq⟩ := i.property
-    have hoff : (s p) i = R_19.mk 0 0 ((s p) i).entry := by
-      conv_lhs => rw [← R_19.mk_fst_entry ((s p) i)]
-      rw [hcoeff i]
-      rfl
-    rw [hoff, hqq, R_19.mk_mul_mk, ← R_19.mk_zero]
-    exact R_19.mk_eq_mk_iff.mpr ⟨by ring, by ring, by push_cast; ring⟩
-  rw [hzero] at hsum
-  have hcontra : (0 : R_19) = R_19.mk 0 0 1 := congrArg Subtype.val hsum
-  rw [← R_19.mk_zero] at hcontra
-  exact absurd (R_19.mk_eq_mk_iff.mp hcontra).2.2 (by norm_num)
-
 /-! **`PROP_000070` (hereditary) for `RING_000019`**: false on the left, true on the right. -/
-
-/-- `PROP_000070` for `RING_000019`, **left** — see the note above. -/
-@[dart_ring_property]
-theorem not_P_70_left_R_19 : ¬ P_70.left R_19 := fun h => R_19_offIdeal_not_projective (h R_19.offIdeal)
 
 /-- `PROP_000070` for `RING_000019`, **right** (Lam, *Lectures on Modules and Rings*, GTM 189,
 p. 46).  `P_70.right R_19` is by definition `P_70.left R_19ᵐᵒᵖ`, i.e. every left ideal of
 `S = R_19ᵐᵒᵖ` is projective — `R_19.Op.projective_ideal` in `RightHereditary.lean`. -/
 @[dart_ring_property]
 theorem P_70_right_R_19 : P_70.right R_19 := fun I ↦ R_19.Op.projective_ideal I
-
-end
-
-section
-
-/-- **`PROP_000071` (semihereditary) for `RING_000019`, right-hand cell.**  Free from
-`P_70_right_R_19`: `R_19` is right *hereditary*, so a fortiori every finitely generated right
-ideal is projective. -/
-@[dart_ring_property]
-theorem P_71_right_R_19 : P_71.right R_19 := fun I _ ↦ P_70_right_R_19 I
-
-/-- **`PROP_000071` (semihereditary) for `RING_000019`** (`[[ℤ, ℚ], [0, ℚ]]`), DART's
-`has_on_left = true` (T. Y. Lam, *Lectures on Modules and Rings*, p. 46): every finitely
-generated left ideal is projective.
-
-Rather than classifying the finitely generated left ideals by hand, this goes through **Small's
-theorem** (Lam (7.64), `isLeftSemihereditaryRing_of_op_of_orthogonallyFinite`): for a ring all of
-whose matrix rings are orthogonally finite, right semihereditary implies left semihereditary.
-
-* right semihereditary is free: `R_19` is right *hereditary* (`P_71_right_R_19` above);
-* orthogonal finiteness of every `Mₙ(R_19)` follows from the left uniform dimension of `R_19`
-  being finite — it is `2`, the Peirce decomposition `[[ℤ,0],[0,0]] ⊕ [[0,ℚ],[0,ℚ]]` having two
-  uniform summands (`R_19_hasFiniteUniformDimension`, `Rings/R_19/Uniform.lean`).
-
-This is the positive companion of `not_P_70_left_R_19`: `R_19` is left semihereditary but not left
-hereditary, the failure being the non-finitely-generated left ideal `[[0, ℚ], [0, 0]]`. -/
-@[dart_ring_property]
-theorem P_71_left_R_19 : P_71.left R_19 :=
-  isLeftSemihereditaryRing_of_op_of_orthogonallyFinite (R := R_19) P_71_right_R_19
-    (orthogonallyFinite_matrix_of_hasFiniteUniformDimension R_19_hasFiniteUniformDimension)
 
 end
 
@@ -491,11 +365,6 @@ commutative, so every commutator lands in the off-diagonal ideal, which is insid
 every maximal one-sided ideal — which contains `J` — is two-sided.  The right-hand conjunct is the
 same statement for `R_19ᵐᵒᵖ = [[ℚ, ℚ], [0, ℤ]]`, again triangular with commutative corners. -/
 
-/-- **`PROP_000096` (quasi-duo) for `RING_000019`, left**, DART's `has_on_left = true`. -/
-@[dart_ring_property]
-theorem P_96_left_R_19 : P_96.left R_19 :=
-  Triangular.P_96 (A := ℤ) (B := ℚ) (N := R_19N) Int.mul_comm (fun _ _ => mul_comm _ _)
-
 /-- **`PROP_000096` (quasi-duo) for `RING_000019`, right**, DART's `has_on_right = true`. -/
 @[dart_ring_property]
 theorem P_96_right_R_19 : P_96.right R_19 := by
@@ -531,13 +400,6 @@ theorem R_19.mul_off_one (p : R_19) : p * mk 0 0 1 = mk 0 0 (p.fst.1 : ℚ) := b
   conv_lhs => rw [← mk_fst_entry p]
   rw [mk_mul_mk]
   exact mk_eq_mk_iff.mpr ⟨by ring, by ring, by ring⟩
-
-/-- **`RING_000019` has zero left socle** (`PROP_000101`, `has_on_left = false`). -/
-@[dart_ring_property]
-theorem not_P_101_left_R_19 : ¬ P_101.left R_19 := by
-  intro h
-  refine h ⊤ (by simp) ?_
-  rw [R_19_socle_eq, bot_inf_eq]
 
 /-- **`RING_000019` has essential right socle** (`PROP_000101`, `has_on_right = true`): the right
 socle is the subset with the integer entry zero. -/
@@ -611,16 +473,6 @@ theorem not_P_144_R_19 : ¬ P_144 R_19 := by
   have h4 : (2 : ℚ) * a = 1 := by rw [h3]; norm_num
   have h5 : (2 : ℤ) * a = 1 := by exact_mod_cast h4
   omega
-
-end
-
-section
-
-/-- `RING_000019` (`[[ℤ, ℚ], [0, ℚ]]`) is **countable** (`PROP_000149`). -/
-@[dart_ring_property]
-theorem P_149_R_19 : P_149 R_19 := by
-  dsimp [P_149]
-  infer_instance
 
 end
 

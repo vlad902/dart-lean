@@ -77,16 +77,6 @@ section
 Max rings pass to surjective images (`MarkovMaxPI.P_148_left_of_surjective`), and `R_15 ↠ R_58`,
 which is not max on either side (`not_P_148_left_R_58`). -/
 
-/-- **`R_15` is not a left max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_left_R_15 : ¬ P_148.left R_15 := fun h =>
-  not_P_148_left_R_58 (MarkovMaxPI.P_148_left_of_surjective R_58.mk R_58.mk_surjective h)
-
-/-- **`R_15` is not a right max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_right_R_15 : ¬ P_148.right R_15 := fun h =>
-  not_P_148_right_R_58 (MarkovMaxPI.P_148_right_of_surjective R_58.mk R_58.mk_surjective h)
-
 end
 
 end DartLean

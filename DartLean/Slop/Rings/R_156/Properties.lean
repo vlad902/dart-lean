@@ -196,17 +196,6 @@ namespace R_156
 noncomputable def basis : Fin 3 × Fin 3 → R_156 :=
   fun e => τ156 ^ (e.1 : ℕ) • (Cyclic3.xPow e.2 : Cyclic3 K156 σ156 2)
 
-/-- `ℚ` acts centrally on `R₁₅₆`, part 1: scalars pull out of the left factor. -/
-theorem smul_mul_assoc_rat (q : ℚ) (a b : R_156) : q • a * b = q • (a * b) := by
-  rw [← algebraMap_smul K156 q a, ← algebraMap_smul K156 q (a * b)]
-  exact Cyclic3.smul_mul_assoc' _ a b
-
-/-- `ℚ` acts centrally on `R₁₅₆`, part 2: scalars pull out of the right factor.  This is where
-centrality of `ℚ = K^σ` is used (via `Cyclic3.ι_comm` and `σ156_algebraMap`). -/
-theorem mul_smul_comm_rat (q : ℚ) (a b : R_156) : a * (q • b) = q • (a * b) := by
-  rw [← algebraMap_smul K156 q b, ← algebraMap_smul K156 q (a * b)]
-  exact Cyclic3.smul_mul_comm' (σ156_algebraMap q) a b
-
 /-- `R₁₅₆` is spanned over `ℚ` by the nine elements `τⁱ xʲ`. -/
 theorem span (a : R_156) : ∃ c : Fin 3 × Fin 3 → ℚ, a = ∑ e, c e • basis e := by
   obtain ⟨d, hd⟩ := Cyclic3.exists_repr_of_span (F := ℚ) (fun i : Fin 3 => τ156 ^ (i : ℕ))
@@ -218,14 +207,6 @@ theorem span (a : R_156) : ∃ c : Fin 3 × Fin 3 → ℚ, a = ∑ e, c e • ba
   exact Finset.sum_congr rfl fun e _ => algebraMap_smul K156 (d e) (basis e)
 
 end R_156
-
-/-- **`PROP_000051` holds for `RING_000156`**: it satisfies the standard identity `s₁₀`, being
-spanned over its central subfield `ℚ` by nine elements.  `P_51` is a `SymmetricRingProperty`, so
-this covers `has_on_left = has_on_right = true`. -/
-@[dart_ring_property]
-theorem P_51_R_156 : P_51 R_156 :=
-  P51.P_51_of_span_module ℚ R_156.smul_mul_assoc_rat R_156.mul_smul_comm_rat
-    R_156.basis R_156.span
 
 end
 
@@ -244,11 +225,6 @@ instance : Countable K156 :=
 
 instance : Countable R_156 :=
   inferInstanceAs (Countable (Fin 3 → K156))
-
-/-- **`PROP_000149` holds for `RING_000156`.**  `P_149` is a `SymmetricRingProperty`, so this
-covers `has_on_left = has_on_right = true`. -/
-@[dart_ring_property]
-theorem P_149_R_156 : P_149 R_156 := inferInstanceAs (Countable R_156)
 
 end
 

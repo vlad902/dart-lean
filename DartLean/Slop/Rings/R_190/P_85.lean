@@ -234,13 +234,6 @@ theorem not_P_85_left_R_190 (prm : R_190.Param) : ¬ P_85.left (R_190 prm) := by
   have hx0 : x = 0 := evL_190_injective prm (by rw [hz, map_zero])
   rw [hx0]
 
-/-- **`RING_000190` has infinite right uniform dimension**, by the self-anti-isomorphism
-`opEquiv_190` (DART's own right-hand reason, *"right ideals of the form `B x⁻ⁱ A R` form a direct
-sum"*, is the mirror image of the left-hand one). -/
-@[dart_ring_property]
-theorem not_P_85_right_R_190 (prm : R_190.Param) : ¬ P_85.right (R_190 prm) := fun h =>
-  not_P_85_left_R_190 prm (P_85.well_defined (opEquiv_190 prm).symm h)
-
 /-! **`PROP_000085` (finite uniform dimension) fails for `RING_000190` on both sides**, as DART
 records (`has_on_left = false`, `has_on_right = false`). -/
 

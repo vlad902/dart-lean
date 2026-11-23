@@ -20,33 +20,6 @@ section
 
 variable {prm : R_190.Param}
 
-/-- **`PROP_000045` (strongly π-regular) holds for `RING_000190`** (DART `has_on_left = true`).
-
-`R_190` is local with nil Jacobson radical: `augQ_190 : R ↠ ℚ(X)` has nil kernel
-(`isNilpotent_of_augQ_eq_zero_190`).  So each `x` is either a unit — take `n = 1`, `y = x⁻¹`,
-and `x = x²·x⁻¹` — or lies in the kernel and is nilpotent, in which case `xⁿ = 0 = xⁿ⁺¹·0`.
-
-This is the corrected Rowen/Cedó–Rowen statement (F. Cedó and L. H. Rowen, *Addendum to
-"Examples of semiperfect rings"*, Israel J. Math. **107** (1998) 343–348), which DART's data
-matches. -/
-@[dart_ring_property]
-theorem P_45_R_190 (prm : R_190.Param) : P_45 (R_190 prm) := by
-  intro x
-  by_cases hx : augQ_190 prm x = 0
-  · obtain ⟨m, hm⟩ := isNilpotent_of_augQ_eq_zero_190 hx
-    refine ⟨m + 1, 0, Nat.succ_pos m, ?_⟩
-    rw [pow_succ, hm, zero_mul, mul_zero]
-  · obtain ⟨u, hu⟩ := isUnit_of_augQ_ne_zero_190 hx
-    refine ⟨1, (↑u⁻¹ : (R_190 prm)), Nat.one_pos, ?_⟩
-    rw [pow_one, show (1 : ℕ) + 1 = 2 from rfl, pow_two, ← hu, mul_assoc,
-      Units.mul_inv, mul_one]
-
-end
-
-section
-
-variable {prm : R_190.Param}
-
 /-- The involution on `R_190` given by the reversal `rev_190` of `Opposite.lean` (`a ↔ b`,
 products reversed, `ℚ(X)` fixed). -/
 @[instance_reducible]

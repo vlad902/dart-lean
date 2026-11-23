@@ -373,49 +373,12 @@ theorem coord_leftNonsingular : IsLeftNonsingular Coord := by
   · exact right_eq_zero_of_qq_ne hxy rfl h hq
   · exact absurd (left_eq_zero_of_f0_right hxy h) hy0
 
-theorem e1_mul (v : Coord) : e1 * v = v.f0 • e1 := by
-  ext : 1 <;> simp [e1, qq, tau, r0, smul_eq_C_mul]
-
-/-- `Coord` is not right nonsingular: `a₁b₀ · v = f₀(v) a₁b₀`, so the right annihilator of
-`a₁b₀` is the augmentation ideal, which is essential as a right ideal. -/
-theorem not_coord_op_nonsingular : ¬ IsLeftNonsingular Coordᵐᵒᵖ := by
-  intro h
-  have hne : op e1 ≠ 0 := by
-    intro h'
-    have := congrArg (fun Y => (unop Y).n1) h'
-    simp [e1] at this
-  apply hne
-  apply h
-  have hmem : ∀ Z : Coordᵐᵒᵖ, (unop Z).f0 = 0 → Z ∈ leftAnnihilator {op e1} := by
-    intro Z hZ
-    refine mem_leftAnnihilator.mpr fun x hx => ?_
-    rw [Set.mem_singleton_iff.mp hx]
-    apply unop_injective
-    simp [e1_mul, hZ]
-  intro K hK
-  obtain ⟨Y, hYK, hY0⟩ := (Submodule.ne_bot_iff _).mp hK
-  rcases DartLean.SemiArtinianCompletion.zmod2_cases (unop Y).f0 with h0 | h0
-  · exact (Submodule.ne_bot_iff _).mpr ⟨Y, Submodule.mem_inf.mpr ⟨hmem Y h0, hYK⟩, hY0⟩
-  · refine (Submodule.ne_bot_iff _).mpr ⟨op (gen 2) * Y, Submodule.mem_inf.mpr
-      ⟨hmem _ ?_, K.smul_mem (op (gen 2)) hYK⟩, ?_⟩
-    · rw [unop_mul, unop_op, mul_gen2]
-    · intro h'
-      have := congrArg (fun Y => (unop Y).f2) h'
-      simp only [unop_mul, unop_op, mul_gen2, unop_zero, zero_f2] at this
-      exact qq_ne_zero_of_f0 h0 this
-
 end R_113
 
 /-- `RING_000113` is left nonsingular (`PROP_000073`). -/
 @[dart_ring_property]
 theorem P_73_left_R_113 : P_73.left R_113 :=
   R_113.toPred_of_coord P_73 R_113.coord_leftNonsingular
-
-/-- `RING_000113` is not right nonsingular (`PROP_000073`): `a₁b₀` has essential right
-annihilator. -/
-@[dart_ring_property]
-theorem not_P_73_right_R_113 : ¬ P_73.right R_113 := fun h =>
-  R_113.not_coord_op_nonsingular (R_113.coord_of_right P_73 h)
 
 end
 
@@ -649,13 +612,6 @@ end
 section
 
 open R_113 Coord MulOpposite
-
-/-- `RING_000113` is left quasi-duo (`PROP_000096`): commutators lie in `ker Q = J`, so `R/J` is
-commutative. -/
-@[dart_ring_property]
-theorem P_96_left_R_113 : P_96.left R_113 :=
-  toPred_of_coord P_96 (DartLean.P_96_of_commutator_mem_jacobson fun x y =>
-    mem_jacobson_of_qq (by rw [qq_sub, qq_mul, qq_mul, mul_comm, sub_self]))
 
 /-- `RING_000113` is right quasi-duo (`PROP_000096`): the same argument in `Coordᵐᵒᵖ`, using
 `J(Rᵐᵒᵖ) = J(R)ᵒᵖ`. -/

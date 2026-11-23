@@ -49,37 +49,11 @@ section
 
 variable {prm : R_191.Param}
 
-/-- **`PROP_000025` (semiperfect) holds for `RING_000191 = M₂(R_190)`.**
-
-`R_190` is local (`P_23_R_190`, from Rowen's nil augmentation kernel), a local ring is semiperfect
-(`T_96`), and semiperfectness passes to matrix rings (`MP_2_P_25`). -/
-@[dart_ring_property]
-theorem P_25_R_191 (prm : R_191.Param) : P_25 (R_191 prm) :=
-  MP_2_P_25 (R := (R_190 prm)) 2 (by norm_num) (T_96 (P_23_R_190 prm))
-
-end
-
-section
-
-variable {prm : R_191.Param}
-
-/-- **`RING_000191` is not NI** (`PROP_000033`): `E₀₁` and `E₁₀` are nilpotent while their sum is
-the swap involution. -/
-@[dart_ring_property]
-theorem not_P_33_R_191 (prm : R_191.Param) : ¬ P_33 (R_191 prm) :=
-  RadicalShape.not_P_33_matrix_two (S := (R_190 prm))
-
-end
-
-section
-
-variable {prm : R_191.Param}
-
 /-! ### `PROP_000046` (π-regular) is **false** for `RING_000191 = M₂(R_190)`
 
 DaRT records no value for this cell (only strong π-regularity, `PROP_000045`, is recorded false),
 yet its `METAPROP_000001/000002` refutations for `PROP_000046` cite this ring.  The fact is true
-anyway, by the same Cedó–Rowen witness `r = !![x, a; b, 0]` used for `not_P_45_R_191`:
+anyway (and implies `¬ P_45 R_191`), by the Cedó–Rowen witness `r = !![x, a; b, 0]` (`P_45.lean`):
 
 `r ^ (m+1) = !![X, A; B, 0]` with `X` a unit and `A`, `B` of trivial augmentation.  If
 `r ^ (m+1) · N · r ^ (m+1) = r ^ (m+1)`, the bottom row gives `B N₀₀ X + B N₀₁ B = B` and

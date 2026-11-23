@@ -17,21 +17,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_164 : P_1 R_164 := ⟨⟨mul_comm⟩⟩
-
-end
-
-section
-
-/-- `ℤ[X]/(X², 4X, 8)` has 32 elements. -/
-@[dart_ring_property]
-theorem P_43_R_164 : P_43 R_164 := Finite.of_fintype R_164
-
-end
-
-section
-
 /-! ### `RING_000164 = ℤ[X]/(X², 4X, 8)` is Armendariz (`PROP_000155`)
 
 `R_164 = ℤ/8 ⊕ (ℤ/4)·X` embeds in the chain ring `A = (ℤ/8)[s]/(s² − 2) = ℤ[√2]/(8)` by

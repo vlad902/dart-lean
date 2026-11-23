@@ -48,7 +48,7 @@ this presentation is chosen because it makes "set every `yᵢ` to `0`" literally
   (semiprimitive), `PROP_000010` (reduced) — and six *false* — `PROP_000024` (semilocal),
   `PROP_000039` (orthogonally finite), `PROP_000067` (Bezout), `PROP_000070` (hereditary),
   `PROP_000087` (coherent), `PROP_000149` (countable).  `P_1_R_208`, `not_P_39_R_208` and
-  `not_P_149_R_208` are in `Properties.lean`, `not_P_87_left_R_208`/`not_P_87_right_R_208` in
+  `not_P_149_R_208` are in `Properties.lean`, `not_P_87_left_R_208` in
   `P_87.lean`; semiprimitive and reduced are `R_208_jacobson_eq` and `R_208_isReduced`.
   `PROP_000024`, `PROP_000067` (DART's reason: *"has R_90 as a quotient (which is not
   Bezout)"*) and `PROP_000070` (DART's reason: Osofsky's theorem that no hereditary ring

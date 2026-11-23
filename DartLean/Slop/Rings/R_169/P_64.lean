@@ -75,12 +75,4 @@ theorem Φ_169_surjective : Function.Surjective Φ_169 := by
       simp only [spec_169]
       rw [show (aeval spec_169) (f_169 ((aeval fun i => X (VarT169.b i)) p)) = p from hp]
 
-/-- **`RING_000169` is not Noetherian** (`PROP_000064` LACKS). -/
-@[dart_ring_property]
-theorem not_P_64_left_R_169 : ¬ P_64.left R_169 := by
-  intro h
-  have : IsNoetherianRing R_169 := h
-  exact not_isNoetherianRing_mvPolynomial_nat
-    (isNoetherianRing_of_surjective R_169 (MvPolynomial ℕ ℚ) Φ_169 Φ_169_surjective)
-
 end DartLean

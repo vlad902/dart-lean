@@ -194,31 +194,6 @@ theorem not_P_83_right_R_42 (prm : R_42.Param.{u}) : ¬ P_83.right (R_42 prm) :=
     rw [← MulOpposite.op_unop y, hy0, MulOpposite.op_zero]
   exact R_42.not_isUnit_xElt (isUnit_op.mp hunit_op)
 
-namespace R_42
-
-/-- `y` left-annihilates every element `a + by` with `a(0) = 0`. -/
-theorem yElt_mul_eq_zero {k : Type u} [Field k] (z : Lam k)
-    (h : PowerSeries.constantCoeff (TrivSqZeroExt.fst z) = 0) : yElt k * z = 0 := by
-  rw [← pair_fst_snd z, yElt, pair_mul, pair_eq_zero_iff]
-  simp [h]
-
-end R_42
-
-/-- **`PROP_000083` ("co-Hopfian") holds for `RING_000042` on the left**: if `x` is a nonunit then
-`x ∈ J`, i.e. `x = a + by` with `a(0) = 0`, and `y x = 0` with `y ≠ 0`; so `l(x) = 0` forces `x`
-to be a unit. -/
-@[dart_ring_property]
-theorem P_83_left_R_42 (prm : R_42.Param.{u}) : P_83.left (R_42 prm) := by
-  intro x hx
-  by_contra hu
-  have hu' : PowerSeries.constantCoeff (TrivSqZeroExt.fst (x : R_42.Lam prm.k)) = 0 := by
-    by_contra h
-    exact hu ((R_42.isUnit_iff_constantCoeff_ne_zero (k := prm.k) x).mpr h)
-  have := hx (y_42 prm) (R_42.yElt_mul_eq_zero (k := prm.k) x hu')
-  change R_42.yElt prm.k = 0 at this
-  rw [R_42.yElt, ← R_42.pair_zero, R_42.pair_inj] at this
-  exact one_ne_zero this.2
-
 end
 
 section
@@ -281,8 +256,6 @@ in `R[t]`.
   two elements of `0 ⋉ M` vanish.
 
 Each step is `McCoy.coeff_vanish_twisted`. -/
-
-
 
 namespace R_42
 

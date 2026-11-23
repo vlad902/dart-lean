@@ -11,30 +11,20 @@ open Finset
 
 universe u
 
-/-! # Dischinger–Müller (9): `E_S` is **not** injective
+/-! # Dischinger–Müller's free right ideal in `S = K[[X;α]]`
 
 F. Dischinger and W. Müller, *Left PF is not right PF*, Comm. Algebra **14** (1986), 1223–1227.
 
-Their argument (p. 1224 items (1)–(2), p. 1226 item (9)) is: choose an `α(K)`-complement `U` of
-`α(K)` in `K` and `0 ≠ vᵢ ∈ αⁱ⁻¹(U)`; then `I = ⊕_{i≥1} vᵢXⁱS` is a **free** right ideal of
-countably infinite rank, `E_S = ⋃ X⁻ⁱS` is countably but not finitely generated, so the
-epimorphism `I_S ↠ E_S` does not lift through `S_S` and `E_S` is not injective.
+Their argument (p. 1224 items (1)–(2)) chooses an `α(K)`-complement `U` of `α(K)` in `K` and
+`0 ≠ vᵢ ∈ αⁱ⁻¹(U)`; then `I = ⊕_{i≥1} vᵢXⁱS` is a **free** right ideal of countably infinite rank.
+This file formalizes that freeness, with `U` replaced by `ker β`:
 
-The formalisation below is the same example with two simplifications, both of which shorten the
-proof considerably.
-
-* **`U` is `ker β`.**  `AlphaSection.ofInjective` builds `β = α⁻¹π`, so `β u = 0` iff `π u = 0`
-  iff `u ∈ U`; and `β ∘ α = id` (`AlphaSection.map_alpha`, given `β 1 = 1`).  The paper's
-  decomposition (1) is then replaced by `iterate_alpha_eq_zero_of_sum_eq_zero` below: if
-  `∑ᵢ αⁱ(zᵢ) = 0` with every `β zᵢ = 0`, then every `zᵢ = 0`.  One induction, applying `β` to
-  peel off the bottom term, and no vector-space language at all.
-* **No epimorphism and no "not finitely generated".**  Injectivity is used in Mathlib's own
-  extension form, so it is enough to exhibit an injective map `u` out of the free module
-  `ℕ →₀ Sᵐᵒᵖ` (freeness of the paper's `I`) together with a map `g` into `E` that no extension
-  along `u` can realise.  Taking `g` to send the `i`-th basis vector to `X⁻⁽ⁱ⁺¹⁾` and unwinding
-  `h(−) = (h 1)·(−)`, the obstruction is visible at one coefficient: `e₀ · vᵢXⁱ⁺¹` has vanishing
-  `X⁻⁽ⁱ⁺¹⁾`-coefficient as soon as `i` exceeds `e₀`'s finite support, while `X⁻⁽ⁱ⁺¹⁾` has
-  coefficient `1` there.  This is the paper's "`E_S` is not finitely generated", localised.
+* `AlphaSection.ofInjective` builds `β = α⁻¹π`, so `β u = 0` iff `π u = 0` iff `u ∈ U`; and
+  `β ∘ α = id` (`AlphaSection.map_alpha`, given `β 1 = 1`).  The paper's decomposition (1) is
+  replaced by `iterate_alpha_eq_zero_of_sum_eq_zero`: if `∑ᵢ αⁱ(zᵢ) = 0` with every `β zᵢ = 0`,
+  then every `zᵢ = 0`.  One induction, applying `β` to peel off the bottom term.
+* `SkewInversePoly.dmFam_linearCombination_injective`: the family `vᵢXⁱ⁺¹` (`vᵢ = αⁱ(u)`,
+  `0 ≠ u ∈ ker β`) induces an injective map out of the free module `ℕ →₀ Sᵐᵒᵖ`.
 
 `1 < n` (Dischinger–Müller's hypothesis on `[K : α(K)]`, `docs/definition_deviations.md` row
 `R_115`) enters exactly as `u ≠ 0`, i.e. `α` not surjective. -/
@@ -241,41 +231,6 @@ theorem dmFam_linearCombination_injective (hα : Function.Injective α) (h1 : β
   · refine MulOpposite.unop_injective ?_
     exact LeftSkewPowerSeries.ext fun m => by simpa using hzero i hi m
   · simpa using (Finsupp.notMem_support_iff.mp hi)
-
-/-- **Dischinger–Müller (9)**: with `α` injective but not surjective (`u ≠ 0` in `ker β`), the
-bimodule `E = [X⁻¹]K` is **not injective as a right `S`-module**, `S = K[[X; α]]`. -/
-theorem not_injective_op (hα : Function.Injective α) (h1 : β 1 = 1) {u : K} (hu : u ≠ 0)
-    (hβu : β u = 0) :
-    ¬ Module.Injective (LeftSkewPowerSeries K α)ᵐᵒᵖ (SkewInversePoly K α β) := by
-  intro hinj
-  obtain ⟨h, hh⟩ := hinj.out
-    (Finsupp.linearCombination (LeftSkewPowerSeries K α)ᵐᵒᵖ (dmFam (α := α) u))
-    (dmFam_linearCombination_injective hα h1 hu hβu)
-    (Finsupp.linearCombination (LeftSkewPowerSeries K α)ᵐᵒᵖ
-      (fun i : ℕ => (single (i + 1) 1 : SkewInversePoly K α β)))
-  -- `h` is right multiplication by `e₀ = h 1`, so it sends `vᵢXⁱ⁺¹` to `e₀ · vᵢXⁱ⁺¹`
-  have hval : ∀ i : ℕ, rightAct (h 1) (LeftSkewPowerSeries.monomial (i + 1) ((⇑α)^[i] u))
-      = (single (i + 1) 1 : SkewInversePoly K α β) := by
-    intro i
-    have h1i := hh (Finsupp.single i (1 : (LeftSkewPowerSeries K α)ᵐᵒᵖ))
-    rw [Finsupp.linearCombination_single, Finsupp.linearCombination_single, one_smul,
-      one_smul] at h1i
-    have hsm : h (dmFam (α := α) u i) = dmFam (α := α) u i • h 1 := by
-      rw [← map_smul, smul_eq_mul, mul_one]
-    rw [hsm] at h1i
-    rw [← h1i, dmFam, op_smul_def]
-  -- but past `e₀`'s finite support that coefficient is `0`
-  set N : ℕ := (h 1).bound with hN
-  have hbd : ∀ j, N < j → (h 1).coeff j = 0 := fun j hj => coeff_eq_zero_of_bound_lt hj
-  have hzero : (rightAct (h 1)
-      (LeftSkewPowerSeries.monomial (N + 2) ((⇑α)^[N + 1] u))).coeff (N + 2) = 0 := by
-    rw [coeff_rightAct _ hbd]
-    refine Finset.sum_eq_zero fun d hd => ?_
-    rw [Finset.mem_range] at hd
-    rw [coeff_monomial, ite_eq_right (by omega), mul_zero, β.iterate_map_zero]
-  rw [hval (N + 1)] at hzero
-  rw [coeff_single, ite_eq_left rfl] at hzero
-  exact one_ne_zero hzero
 
 end SkewInversePoly
 

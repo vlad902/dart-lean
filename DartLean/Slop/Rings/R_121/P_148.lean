@@ -325,12 +325,4 @@ theorem not_P_148_left_R_121 (prm : R_121.Param.{u}) : ¬ P_148.left (R_121 prm)
     (SkewGroupMax.P_148_left_of_skewMonoidAlgebra
       (G := Multiplicative (ZMod 2)) (S := R_121.S prm) h)
 
-/-- **`RING_000121` is not a right max ring**: it has an involution (`P_163_R_121`), so it is
-isomorphic to its opposite. -/
-@[dart_ring_property]
-theorem not_P_148_right_R_121 (prm : R_121.Param.{u}) : ¬ P_148.right (R_121 prm) := by
-  intro h
-  obtain ⟨_⟩ := P_163_R_121 prm
-  exact not_P_148_left_R_121 prm (P_148.well_defined (starRingEquiv (R := R_121 prm)).symm h)
-
 end DartLean

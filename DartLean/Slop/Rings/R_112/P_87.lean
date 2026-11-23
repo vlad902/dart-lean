@@ -216,9 +216,4 @@ over the fir `ℚ⟨x, y⟩`. -/
 theorem P_87_left_R_112 : P_87.left R_112 :=
   CoherentFiniteExtension.P_87_left_of_basis R_112.Coh.basisF R_112.Coh.P_87_left_F
 
-/-- **`RING_000112` is right coherent** (DaRT `has:3:87`), by word reversal. -/
-@[dart_ring_property]
-theorem P_87_right_R_112 : P_87.right R_112 :=
-  P_87.well_defined R_112.revEquiv P_87_left_R_112
-
 end DartLean

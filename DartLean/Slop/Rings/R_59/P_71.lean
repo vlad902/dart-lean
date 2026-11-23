@@ -114,10 +114,4 @@ theorem not_P_71_left_R_59 : ¬ P_71.left R_59 := by
   simp at f1 f3
   simp [f1] at f3
 
-/-- **`RING_000059` is not right semihereditary** (`PROP_000071`): the right ideal `aR + bR`,
-transported by the involution. -/
-@[dart_ring_property]
-theorem not_P_71_right_R_59 : ¬ P_71.right R_59 :=
-  RingProperty.not_right_of_starRing R_59.Inv.starRing DartLean.not_P_71_left_R_59
-
 end DartLean

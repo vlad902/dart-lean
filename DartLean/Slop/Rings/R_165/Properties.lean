@@ -29,34 +29,6 @@ sending the first to `X` gives a ring hom onto `ℚ[X]`, under which the element
 `1 - X + s X²`, whose degree-`1` coefficient is `-1 ≠ 0`, so it is not a constant and hence not a
 unit of `ℚ[X]`. -/
 
-/-- `ℚ⟨x, y⟩ →+* ℚ[X]`: send the first generator to `X` and kill the second. -/
-noncomputable def R_165ToPoly : R_165 →+* ℚ[X] :=
-  (FreeAlgebra.lift ℚ (fun i : Fin 2 => if i = 0 then (X : ℚ[X]) else 0)).toRingHom
-
-/-- The distinguished generator, as an element of `R_165`. -/
-def g_165 : R_165 := FreeAlgebra.ι ℚ (0 : Fin 2)
-
-theorem R_165ToPoly_g : R_165ToPoly g_165 = X := by
-  change (FreeAlgebra.lift ℚ _) (FreeAlgebra.ι ℚ (0 : Fin 2)) = X
-  rw [FreeAlgebra.lift_ι_apply]
-  simp
-
-/-- `PROP_000027` (stable range 1) fails for `RING_000165`. -/
-@[dart_ring_property]
-theorem not_P_27_R_165 : ¬ P_27 R_165 := by
-  have key : ∀ s : ℚ[X], ¬ IsUnit (1 - X + s * X ^ 2) := by
-    intro s hs
-    have hdeg : (1 - X + s * X ^ 2 : ℚ[X]).natDegree = 0 := natDegree_eq_zero_of_isUnit hs
-    have hzero : (1 - X + s * X ^ 2 : ℚ[X]).coeff 1 = 0 :=
-      coeff_eq_zero_of_natDegree_lt (by omega)
-    rw [coeff_add, coeff_sub, coeff_one, coeff_X_one, coeff_mul_X_pow'] at hzero
-    norm_num at hzero
-  refine StableRangeRefute.not_isStableRange1_of_hom R_165ToPoly
-    (1 - g_165) (g_165 ^ 2) (1 + g_165) (by noncomm_ring) ?_
-  intro s
-  rw [map_sub, map_one, map_pow, R_165ToPoly_g]
-  exact key s
-
 end
 
 section

@@ -468,11 +468,4 @@ theorem not_P_148_left_R_189 : ¬ P_148.left R_189 := fun h => by
   obtain ⟨K, hK⟩ := h M inferInstance
   exact no_coatom K hK
 
-/-- **`RING_000189` is not a right max ring** (`PROP_000148`, DART side 3), via the involution
-`R_189 ≅ R_189ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem not_P_148_right_R_189 : ¬ P_148.right R_189 := fun h => by
-  let _ : StarRing R_189 := R_189.starRing
-  exact not_P_148_left_R_189 (P_148.well_defined (starRingEquiv (R := R_189)).symm h)
-
 end DartLean

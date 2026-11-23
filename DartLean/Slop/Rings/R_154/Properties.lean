@@ -359,24 +359,6 @@ end
 
 section
 
-/-- `RING_000154` is **not left Noetherian**: the left ideal `Mideal = {(0, v)}` is not finitely
-generated (`R_154.Mideal_not_fg`). -/
-@[dart_ring_property]
-theorem not_P_64_left_R_154 : ¬ P_64.left R_154 := by
-  dsimp [P_64, RingProperty.left]
-  intro h
-  exact R_154.Mideal_not_fg (IsNoetherian.noetherian _)
-
-/-- `RING_000154` is **not right Noetherian**, via the anti-automorphism
-(`R_154.left_iff_right`). -/
-@[dart_ring_property]
-theorem not_P_64_right_R_154 : ¬ P_64.right R_154 :=
-  fun h ↦ not_P_64_left_R_154 (R_154.left_iff_right.mpr h)
-
-end
-
-section
-
 open Complex R_154
 
 /-! ### `RING_000154` is a duo ring
@@ -577,10 +559,6 @@ others contain `M ⊇ S`). -/
 theorem P_101_left_R_154 : P_101.left R_154 := fun K hK =>
   fun h => socleIdeal_inf_ne_bot hK (le_bot_iff.mp (h ▸ inf_le_inf_right K
     (le_socle_of_isAtom isAtom_socleIdeal)))
-
-/-- **`RING_000154` has essential right socle**, by the anti-automorphism of `Anti.lean`. -/
-@[dart_ring_property]
-theorem P_101_right_R_154 : P_101.right R_154 := R_154.left_iff_right.mp P_101_left_R_154
 
 end
 

@@ -191,23 +191,6 @@ theorem span_E03_ne_span_E01 :
     have := congrArg sd this
     simp at this
 
-theorem span_op_E03_ne_span_op_E13 :
-    (Ideal.span ({MulOpposite.op E03} : Set R_195ᵐᵒᵖ)) ≠
-      Ideal.span ({MulOpposite.op E13} : Set R_195ᵐᵒᵖ) := by
-  intro h
-  have hmem : MulOpposite.op E13 ∈ Ideal.span ({MulOpposite.op E03} : Set R_195ᵐᵒᵖ) := by
-    rw [h]; exact Ideal.mem_span_singleton_self _
-  obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.1 hmem
-  rw [smul_eq_mul] at hc
-  have hc' : E03 * c.unop = E13 := MulOpposite.op_injective (by
-    rw [← hc]; rfl)
-  rcases E03_mul c.unop with h0 | h1
-  · exact E13_ne_zero (by rw [← hc', h0])
-  · have : E03 = E13 := by rw [← hc', h1]
-    have := congrArg sd this
-    rw [E03, E13] at this
-    simp at this
-
 /-! ### The socle is `2`-torsion -/
 
 theorem two_nsmul_e195 (a c w : ℤ) (b d u v z : ZMod 2) :
@@ -243,7 +226,6 @@ theorem socle_op_le_torsion : Ring.socle R_195ᵐᵒᵖ ≤ nsmulTorsion R_195�
   refine MulOpposite.unop_injective ?_
   rw [show MulOpposite.unop ((2 : ℕ) • X) = (2 : ℕ) • MulOpposite.unop X from rfl, this]
   rfl
-
 
 /-! ### DART's two socle subsets
 

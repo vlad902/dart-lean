@@ -37,14 +37,6 @@ Hilbert basis theorem for `A₁(ℚ) = ℚ[y][x; d/dy]` (`R_66_isNoetherianRing`
 from the anti-automorphism `x ↔ y` (`R_66_ringEquivOp`).  DART's citation is McConnell & Robson,
 *Noncommutative Noetherian Rings*, p. 250. -/
 
-/-- `PROP_000064` for `RING_000066`, **left** — see the note above. -/
-@[dart_ring_property]
-theorem P_64_left_R_66 : P_64.left R_66 := R_66_isNoetherianRing
-
-/-- `PROP_000064` for `RING_000066`, **right** — see the note above. -/
-@[dart_ring_property]
-theorem P_64_right_R_66 : P_64.right R_66 := R_66_isNoetherianRing_op
-
 end
 
 section
@@ -55,14 +47,8 @@ section
 McConnell–Robson 7.11.8), but `M₂(A₁(ℚ))` is (McConnell–Robson 7.11.7), see
 `DartLean/Slop/Rings/R_66/MatrixPrincipal.lean`. -/
 
-
-
 @[dart_ring_property]
 theorem not_P_66_left_R_66 : ¬ P_66.left R_66 := R_66.not_isPrincipalIdealRing
-
-@[dart_ring_property]
-theorem not_P_66_right_R_66 : ¬ P_66.right R_66 := fun h =>
-  not_P_66_left_R_66 ((R_66_left_iff_right P_66).2 h)
 
 theorem P_66_left_matrix_R_66 : P_66.left (Matrix (Fin 2) (Fin 2) R_66) :=
   R_66.isPrincipalIdealRing_matrix
@@ -76,8 +62,6 @@ section
 `A₁(ℚ)` is not left Bézout (Stafford's non-principal f.g. left ideal, McConnell–Robson 7.11.8),
 but `M₂(A₁(ℚ))` is (McConnell–Robson 7.11.7), see
 `DartLean/Slop/Rings/R_66/MatrixPrincipal.lean`. -/
-
-
 
 @[dart_ring_property]
 theorem not_P_67_left_R_66 : ¬ P_67.left R_66 := R_66.not_isBezout

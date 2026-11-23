@@ -102,23 +102,6 @@ theorem off_of_off {I : Ideal R_87ᵐᵒᵖ} {p : ℍ[ℝ]} (hx : op (R_87.mk 0 
   rwa [mk_mul_mk, zero_mul, zero_mul, map_zero, zero_mul, zero_add, ← mul_assoc,
     mul_inv_cancel₀ hp, one_mul] at h
 
-/-- `jE₁₂` and the `ℂ`-line: `(emb a) = (emb c) j` forces `emb a = 0`. -/
-theorem emb_eq_emb_mul_qj {a c : ℂ} (h : R_87emb a = R_87emb c * qj) : R_87emb a = 0 := by
-  have h1 := congrArg QuaternionAlgebra.re h
-  have h2 := congrArg QuaternionAlgebra.imI h
-  rw [emb_eq, emb_eq, qj, QuaternionAlgebra.mk_mul_mk] at h1 h2
-  rw [emb_eq]
-  simp at h1 h2
-  ext <;> simp [h1, h2]
-
-theorem mem_span_off {x : R_87} {n : ℍ[ℝ]} (h : x ∈ Ideal.span {R_87.mk 0 0 n}) :
-    ∃ a : ℂ, x = R_87.mk 0 0 (R_87emb a * n) := by
-  obtain ⟨t, rfl⟩ := Ideal.mem_span_singleton'.mp h
-  obtain ⟨a, b, n', rfl⟩ := exists_mk t
-  refine ⟨a, ?_⟩
-  rw [mk_mul_mk, mk_eq_mk_iff]
-  exact ⟨mul_zero _, mul_zero _, by rw [mul_zero, add_zero]⟩
-
 end R_87
 
 open R_87 R_87 R_87 in
@@ -199,54 +182,5 @@ theorem P_110_right_R_87 : P_110.right R_87 := by
       have := Submodule.add_mem_sup h1 h2
       rwa [← op_add, mk_add_mk, zero_add, add_zero, add_neg_cancel, mk_one, op_one] at this
     · exact fun h => hK (le_bot_iff.mp (h ▸ le_inf hKle le_rfl))
-
-open R_87 R_87 R_87 in
-/-- **`RING_000087` is not left CS** (`PROP_000110`). -/
-@[dart_ring_property]
-theorem not_P_110_left_R_87 : ¬ P_110.left R_87 := by
-  intro h
-  have hne : Ideal.span {R_87.mk 0 0 1} ≠ ⊥ := by
-    intro h0
-    have : R_87.mk 0 0 1 ∈ Ideal.span {R_87.mk 0 0 1} := Ideal.subset_span rfl
-    rw [h0, Submodule.mem_bot, ← mk_zero, mk_eq_mk_iff] at this
-    exact one_ne_zero this.2.2
-  obtain ⟨D, ⟨D', hDD⟩, hle, hess⟩ := h _ hne
-  have hxD : R_87.mk 0 0 1 ∈ D := hle (Ideal.subset_span rfl)
-  have h1 : (1 : R_87) ∈ D ⊔ D' := by rw [hDD.sup_eq_top]; trivial
-  obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp h1
-  set x := R_87.mk 0 0 1
-  have hxz : x * z = 0 := by
-    have hzD : x * z ∈ D := by
-      have : x * z = x - x * y := by rw [eq_sub_iff_add_eq, ← mul_add, add_comm, hyz, mul_one]
-      rw [this]
-      exact D.sub_mem hxD (D.mul_mem_left x hy)
-    exact (Submodule.disjoint_def.mp hDD.disjoint) _ hzD (D'.mul_mem_left x hz)
-  have hxy : x * y = x := by
-    have := congrArg (x * ·) hyz
-    simp only [mul_add, hxz, add_zero, mul_one] at this
-    exact this
-  obtain ⟨a, b, n, rfl⟩ := exists_mk y
-  simp only [x, mk_mul_mk, mk_eq_mk_iff, map_zero, zero_mul, zero_add, one_mul] at hxy
-  obtain ⟨-, -, hb⟩ := hxy
-  subst hb
-  have hjD : R_87.mk 0 0 qj ∈ D := by
-    have : R_87.mk 0 0 qj * R_87.mk a 1 n = R_87.mk 0 0 qj := by
-      rw [mk_mul_mk, mk_eq_mk_iff]
-      exact ⟨zero_mul _, zero_mul _, by rw [map_zero, zero_mul, zero_add, mul_one]⟩
-    rw [← this]
-    exact D.mul_mem_left _ hy
-  have hK : Ideal.span {R_87.mk 0 0 qj} ≠ ⊥ := by
-    intro h0
-    have : R_87.mk 0 0 qj ∈ Ideal.span {R_87.mk 0 0 qj} := Ideal.subset_span rfl
-    rw [h0, Submodule.mem_bot, ← mk_zero, mk_eq_mk_iff] at this
-    have := congrArg QuaternionAlgebra.imJ this.2.2
-    simp [qj] at this
-  refine hess (Ideal.span {R_87.mk 0 0 qj})
-    (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hjD)) hK ?_
-  refine eq_bot_iff.mpr fun w ⟨hw1, hw2⟩ => ?_
-  obtain ⟨c1, rfl⟩ := mem_span_off hw1
-  obtain ⟨c2, hc2⟩ := mem_span_off hw2
-  rw [mk_eq_mk_iff, mul_one] at hc2
-  rw [Submodule.mem_bot, mul_one, emb_eq_emb_mul_qj hc2.2.2, mk_zero]
 
 end DartLean

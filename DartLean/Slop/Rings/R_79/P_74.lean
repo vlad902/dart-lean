@@ -674,13 +674,4 @@ theorem P_74_left_R_79 : P_74.left R_79 :=
       exact ⟨cohnPres_79.mon (R_79.Prim.a11 :: R_79.Prim.M k), cohnPres_79.mon (R_79.Prim.X k),
         R_79.Prim.ρ_e k hr⟩
 
-/-- **`RING_000079` is right primitive** (`PROP_000074`), by the transpose involution. -/
-@[dart_ring_property]
-theorem P_74_right_R_79 : P_74.right R_79 := by
-  obtain ⟨_⟩ := P_163_R_79
-  exact P_74.well_defined (starRingEquiv (R := R_79)) P_74_left_R_79
-
-
-
-
 end DartLean

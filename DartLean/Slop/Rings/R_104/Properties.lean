@@ -39,18 +39,6 @@ end
 
 section
 
-/-- The coordinate idempotents `Pi.single n 1` form an infinite family of nonzero orthogonal
-idempotents, so an infinite product of nonzero rings is never orthogonally finite. -/
-@[dart_ring_property]
-theorem not_P_39_R_104 : ¬ P_39 R_104 := by
-  dsimp [P_39]
-  intro h
-  exact h ⟨e_104, ⟨e_104_isIdempotentElem, fun _ _ hij ↦ e_104_orthogonal hij⟩, e_104_ne_zero⟩
-
-end
-
-section
-
 /-- `RING_000104` is semiregular: it is a product of the local rings `ℚ[[X, Y]]`; local rings
 are semiperfect (`T_96`), hence semiregular (`T_102`), and semiregularity is closed under
 products (`MP_6_P_50`). -/

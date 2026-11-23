@@ -111,11 +111,6 @@ Lemma CX (`R_68.sepZeroOne_of_coherent`): coherence of `C(X, ℝ)` separates the
 theorem not_P_87_left_R_68 (prm : R_68.Param.{u}) : ¬ P_87.left (R_68 prm) := fun h =>
   R_68.not_sepZeroOne prm (R_68.sepZeroOne_of_coherent h)
 
-/-- **`PROP_000087` ("coherent") fails on the right for `RING_000068`** (commutativity). -/
-@[dart_ring_property]
-theorem not_P_87_right_R_68 (prm : R_68.Param.{u}) : ¬ P_87.right (R_68 prm) := fun h =>
-  not_P_87_left_R_68 prm (P_87.well_defined (RingEquiv.toOpposite (R_68 prm)).symm h)
-
 end
 
 section
@@ -216,11 +211,6 @@ zero-dimensional, contrary to the choice of `X`. -/
 @[dart_ring_property]
 theorem not_P_157_left_R_68 (prm : R_68.Param.{u}) : ¬ P_157.left (R_68 prm) := fun h =>
   R_68.not_sepZeroOne prm (R_68.sepZeroOne_of_ugp h)
-
-/-- **`PROP_000157` ("UGP ring") fails on the right for `RING_000068`** (commutativity). -/
-@[dart_ring_property]
-theorem not_P_157_right_R_68 (prm : R_68.Param.{u}) : ¬ P_157.right (R_68 prm) := fun h =>
-  not_P_157_left_R_68 prm (P_157.well_defined (RingEquiv.toOpposite (R_68 prm)).symm h)
 
 end
 

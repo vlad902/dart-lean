@@ -20,44 +20,22 @@ section
 
 open OreLocalization MulOpposite
 
-/-! ### `RING_000059` (Malcev's domain) is not an Ore domain, on either side
+/-! ### `RING_000059` (Malcev's domain) is not a right Ore domain
 
 DART records `has_on_left = has_on_right = false`, citing Malcev's theorem that the ring is not a
 subring of a division ring (A. I. Malcev, *On the immersion of an algebraic ring into a field*,
 Math. Ann. **113** (1937) 686–691).
 
-**We do not need Malcev's theorem.**  The Ore condition itself fails outright, and by a finite
-computation: the defining relations `ax = by`, `cx = dy`, `au = bv` are all between words of
-length `2`, and
-
-* no relation word *ends* in `a` or `b`, so a word ending in `a` is never equal to a word ending
-  in `b`, whence `R a ∩ R b = 0` (`eq_zero_of_mul_gen_eq`, `Letters.lean`);
-* no relation word *starts* with `x` or `y`, so `x R ∩ y R = 0`
-  (`eq_zero_of_gen_mul_eq`).
+**We do not need Malcev's theorem.**  The right Ore condition itself fails outright, and by a
+finite computation: the defining relations `ax = by`, `cx = dy`, `au = bv` are all between words
+of length `2`, and no relation word *starts* with `x` or `y`, so `x R ∩ y R = 0`
+(`eq_zero_of_gen_mul_eq`, `Letters.lean`).
 
 Mathlib's `OreSet S` supplies `oreDenom r s * r = oreNum r s * s` with `oreDenom r s` a
-non-zero-divisor; taking `(r, s) = (a, b)` on the left and `(x, y)` on the right, that element is
-forced to be `0`.
+non-zero-divisor; taking `(r, s) = (x, y)` in `Rᵐᵒᵖ`, that element is forced to be `0`.
 
 Note this refutation is **independent of `R_59_isDomain`**: `P_69` has `IsDomain`
 as a *conjunct*, so the domain structure comes from the hypothesis being refuted. -/
-
-/-- `PROP_000069` on the left: `RING_000059` is not a left Ore domain. -/
-@[dart_ring_property]
-theorem not_P_69_left_R_59 : ¬ P_69.left R_59 := by
-  rintro ⟨hdom, ⟨hore⟩⟩
-  have : IsDomain R_59 := hdom
-  have : NoZeroDivisors R_59 := IsDomain.to_noZeroDivisors R_59
-  have hbne : gen59 1 ≠ 0 := gen59_ne_zero 1
-  have hbmem : gen59 1 ∈ nonZeroDivisors R_59 := mem_nonZeroDivisors_iff_ne_zero.mpr hbne
-  set s : nonZeroDivisors R_59 := ⟨gen59 1, hbmem⟩ with hs
-  have heq : (oreDenom (gen59 0) s : R_59) * gen59 0 = oreNum (gen59 0) s * (s : R_59) :=
-    ore_eq (gen59 0) s
-  have hz : (oreDenom (gen59 0) s : R_59) * gen59 0 = 0 :=
-    eq_zero_of_mul_gen_eq 0 1 (by decide) _ _ heq
-  rcases mul_eq_zero.mp hz with h | h
-  · exact (mem_nonZeroDivisors_iff_ne_zero.mp (oreDenom (gen59 0) s).property) h
-  · exact gen59_ne_zero 0 h
 
 /-- `PROP_000069` on the right: `RING_000059` is not a right Ore domain.  `P_69.right R` is
 `P_69.left Rᵐᵒᵖ`, so the same argument runs with the *first*-letter invariant. -/

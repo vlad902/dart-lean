@@ -71,13 +71,6 @@ theorem P_6_R_12 (prm : R_12.Param) : P_6 (R_12 prm) := by
   have t0 := T_206 (R := (R_12 prm))
   tauto
 
-/-- Derived (LOG_189). -/
-theorem P_5_R_12 (prm : R_12.Param) : P_5 (R_12 prm) := by
-  have h0 : P_24 (R_12 prm) := P_24_R_12 prm
-  have h1 : P_6 (R_12 prm) := P_6_R_12 prm
-  have t0 := T_189 (R := (R_12 prm))
-  tauto
-
 /-- Derived (LOG_207). -/
 theorem P_4_R_12 (prm : R_12.Param) : P_4 (R_12 prm) := by
   have h0 : P_6 (R_12 prm) := P_6_R_12 prm

@@ -37,7 +37,7 @@ namespace DartLean
 section
 
 /-- **`PROP_000019` (quasi-Frobenius) for `RING_000025`** — a group algebra of a finite group
-over a field.  DART's own reason for `PROP_000018` (see `P_18_R_25`) applies here too:
+over a field.  DART's own reason for `PROP_000018` (see `P_18 R_25`) applies here too:
 *"Every group ring of a finite group over a field is a Frobenius algebra."* -/
 @[dart_ring_property]
 theorem P_19_R_25 : P_19 R_25 :=
@@ -68,11 +68,6 @@ here replaces "left/right dual" by the (equivalent, and already available) self-
 
 instance : IsLocalRing R_25 := R_25.Aux.instIsLocalRing
 
-/-- **`PROP_000018` (Frobenius) for `RING_000025`**, `𝔽₂[Q₈]`. -/
-@[dart_ring_property]
-theorem P_18_R_25 : P_18 R_25 :=
-  P_18_of_isLocalRing_of_P_19 R_25 P_19_R_25
-
 end
 
 section
@@ -81,10 +76,6 @@ section
 augmentation ideal (kernel of `F_2[Q_8] → F_2`) is the unique maximal ideal, and is nil. This is
 proved in `DartLean/Slop/Rings/R_25/Def.lean` (`R_25.Aux.instIsLocalRing`), where the same underlying
 fact is also used for the Jacobson radical/nilpotents/zero-divisors/idempotents. -/
-@[dart_ring_property]
-theorem P_23_R_25 : P_23 R_25 := by
-  dsimp [P_23]
-  exact R_25.Aux.instIsLocalRing
 
 end
 
@@ -213,46 +204,13 @@ end
 
 section
 
-@[dart_ring_property]
-theorem P_43_R_25 : P_43 R_25 := by
-  dsimp [P_43]
-  exact Finite.of_fintype R_25
-
-end
-
-section
-
-/-- DART records `PROP_000063` (Artinian) as **true on the left** for `RING_000025`.  It is
-immediate from `PROP_000043`: the ring is finite, and a finite ring is left Artinian. -/
-@[dart_ring_property]
-theorem P_63_left_R_25 : P_63.left R_25 := inferInstanceAs (IsArtinianRing R_25)
-
-/-- The same **on the right** (`P_63.right R = IsArtinianRing Rᵐᵒᵖ`): `R_25ᵐᵒᵖ` is finite too. -/
-@[dart_ring_property]
-theorem P_63_right_R_25 : P_63.right R_25 := by
-  have : Finite R_25ᵐᵒᵖ := Finite.of_equiv _ MulOpposite.opEquiv
-  exact inferInstanceAs (IsArtinianRing R_25ᵐᵒᵖ)
-
-end
-
-section
-
 /-! `PROP_000078` for `RING_000025`, both sides, from quasi-Frobenius (`T_81`). -/
-
-@[dart_ring_property]
-theorem P_78_left_R_25 : P_78.left R_25 := (T_81 P_19_R_25).1
-
-@[dart_ring_property]
-theorem P_78_right_R_25 : P_78.right R_25 := (T_81 P_19_R_25).2
 
 end
 
 section
 
 /-! `PROP_000079` (left) for `RING_000025`, from quasi-Frobenius (`T_256`). -/
-
-@[dart_ring_property]
-theorem P_79_left_R_25 : P_79.left R_25 := (T_256.mp P_19_R_25).2
 
 end
 
@@ -269,20 +227,11 @@ section
 
 /-! `PROP_000091` (dual) for `RING_000025`, both sides, from quasi-Frobenius (`T_80`). -/
 
-@[dart_ring_property]
-theorem P_91_left_R_25 : P_91.left R_25 := (T_80.mp P_19_R_25).2.1
-
-@[dart_ring_property]
-theorem P_91_right_R_25 : P_91.right R_25 := (T_80.mp P_19_R_25).2.2
-
 end
 
 section
 
 /-! `PROP_000092` (left) for `RING_000025`, from left self-injectivity (`T_89`). -/
-
-@[dart_ring_property]
-theorem P_92_left_R_25 : P_92.left R_25 := T_89 P_80_left_R_25
 
 end
 
@@ -290,17 +239,11 @@ section
 
 /-! `PROP_000108` (left) for `RING_000025`, from left self-injectivity (`T_91`). -/
 
-@[dart_ring_property]
-theorem P_108_left_R_25 : P_108.left R_25 := T_91 P_80_left_R_25
-
 end
 
 section
 
 /-! `PROP_000095` (left) for `RING_000025` (`T_160`). -/
-
-@[dart_ring_property]
-theorem P_95_left_R_25 : P_95.left R_25 := T_160 P_108_left_R_25
 
 end
 
@@ -319,22 +262,11 @@ ring — locality by `isLocalRing_op`, quasi-Frobenius by Nakayama's theorem `P_
 @[dart_ring_property]
 theorem P_98_left_R_25 : P_98.left R_25 := P_98_of_isLocalRing_of_P_19 R_25 P_19_R_25
 
-/-- `PROP_000098` (simple socle) holds for `RING_000025` on the right. -/
-@[dart_ring_property]
-theorem P_98_right_R_25 : P_98.right R_25 := by
-  have : IsLocalRing R_25ᵐᵒᵖ := isLocalRing_op R_25
-  exact P_98_of_isLocalRing_of_P_19 R_25ᵐᵒᵖ (P_19.symmetric P_19_R_25)
-
 end
 
 section
 
 /-! `PROP_000101` (left; essential socle) for `RING_000025`: it is Artinian. -/
-
-@[dart_ring_property]
-theorem P_101_left_R_25 : P_101.left R_25 :=
-  haveI : IsArtinianRing R_25 := P_63_left_R_25
-  isEssential_socle_of_isArtinianRing R_25
 
 end
 
@@ -342,17 +274,11 @@ section
 
 /-! `PROP_000102` (left) for `RING_000025` (`T_87`). -/
 
-@[dart_ring_property]
-theorem P_102_left_R_25 : P_102.{0}.left R_25 := (T_87.mp P_78_left_R_25).2
-
 end
 
 section
 
 /-! `PROP_000105` (left; uniform) for `RING_000025`: essential simple socle (`T_270`). -/
-
-@[dart_ring_property]
-theorem P_105_left_R_25 : P_105.left R_25 := T_270 ⟨P_101_left_R_25, P_98_left_R_25⟩
 
 end
 
@@ -360,21 +286,11 @@ section
 
 /-! `PROP_000106` for `RING_000025`, both sides, from two-sided duality (`T_201`). -/
 
-@[dart_ring_property]
-theorem P_106_left_R_25 : P_106.left R_25 := (T_201 ⟨P_91_left_R_25, P_91_right_R_25⟩).1
-
-@[dart_ring_property]
-theorem P_106_right_R_25 : P_106.right R_25 :=
-  (T_201 ⟨P_91_left_R_25, P_91_right_R_25⟩).2
-
 end
 
 section
 
 /-! `PROP_000107` (left) for `RING_000025` (`T_159`). -/
-
-@[dart_ring_property]
-theorem P_107_left_R_25 : P_107.left R_25 := T_159 P_108_left_R_25
 
 end
 
@@ -382,17 +298,11 @@ section
 
 /-! `PROP_000109` (left) for `RING_000025` (`T_138`). -/
 
-@[dart_ring_property]
-theorem P_109_left_R_25 : P_109.left R_25 := T_138 P_92_left_R_25
-
 end
 
 section
 
 /-! `PROP_000110` (left) for `RING_000025` (`T_157`). -/
-
-@[dart_ring_property]
-theorem P_110_left_R_25 : P_110.left R_25 := T_157 P_109_left_R_25
 
 end
 
@@ -462,9 +372,6 @@ end
 section
 
 /-! `PROP_000178` for `RING_000025`: local quasi-Frobenius (`T_586`). -/
-
-@[dart_ring_property]
-theorem P_178_R_25 : P_178 R_25 := T_586 ⟨P_23_R_25, P_19_R_25⟩
 
 end
 

@@ -18,43 +18,9 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_69 : P_1 R_69 := by
-  dsimp [P_1, R_69]
-  infer_instance
-
-end
-
-section
-
 /-- **`PROP_000065` (domain + PID) on the left for `RING_000069`.** -/
 @[dart_ring_property]
 theorem P_65_left_R_69 : P_65.left R_69 := ⟨inferInstance, inferInstance⟩
-
-/-- **`PROP_000065` (domain + PID) on the right for `RING_000069`**, transported from
-`P_65_left_R_69` via `RingEquiv.toOpposite`. -/
-@[dart_ring_property]
-theorem P_65_right_R_69 : P_65.right R_69 :=
-  P_65.well_defined (RingEquiv.toOpposite R_69) P_65_left_R_69
-
-end
-
-section
-
-/-- `R_69` is a discrete valuation ring, i.e. `IsLocalRing` and `IsBezout` (the latter for free
-from `IsPrincipalIdealRing`), so `ValuationRing R_69` follows and its ideal lattice is totally
-ordered.  **`PROP_000076` on the left for `RING_000069`.** -/
-@[dart_ring_property]
-theorem P_76_left_R_69 : P_76.left R_69 := by
-  have hVR : ValuationRing R_69 := inferInstance
-  intro I J
-  exact (ValuationRing.iff_ideal_total.mp hVR).total I J
-
-/-- **`PROP_000076` on the right for `RING_000069`**, transported from `P_76_left_R_69` via
-`RingEquiv.toOpposite`. -/
-@[dart_ring_property]
-theorem P_76_right_R_69 : P_76.right R_69 :=
-  P_76.well_defined (RingEquiv.toOpposite R_69) P_76_left_R_69
 
 end
 

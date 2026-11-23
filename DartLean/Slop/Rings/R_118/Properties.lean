@@ -146,19 +146,9 @@ theorem P_64_left_R_118_of_param (prm : R_118.Param.{u}) :
     P_64.left (R_118.Gen prm) :=
   PrincipalIdealRing.isNoetherianRing (R := R_118.Gen prm)
 
-/-- **No `R_118.Gen prm` is right Noetherian**: the chain `J_N = Σ_{n ≤ N} tⁿ·(c·t)·R`,
-`c ∈ K ∖ α(K)`, of right ideals is strictly increasing (`R_118.not_isNoetherianRing_op`). -/
-theorem not_P_64_right_R_118_of_param (prm : R_118.Param.{u}) :
-    ¬ P_64.right (R_118.Gen prm) :=
-  R_118.not_isNoetherianRing_op prm
-
 /-- **`RING_000118` is left Noetherian** (`PROP_000064` on the left). -/
 @[dart_ring_property]
 theorem P_64_left_R_118 : P_64.left R_118 := P_64_left_R_118_of_param _
-
-/-- **`RING_000118` is not right Noetherian** (`PROP_000064` on the right). -/
-@[dart_ring_property]
-theorem not_P_64_right_R_118 : ¬ P_64.right R_118 := not_P_64_right_R_118_of_param _
 
 end
 

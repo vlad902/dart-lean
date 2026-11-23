@@ -226,14 +226,6 @@ theorem hsoc_op (x : (Qsub F)ᵐᵒᵖ) (hx : psi (x.unop : E F) = 0) :
     x ∈ SocleDiv.soc (Qsub F)ᵐᵒᵖ :=
   op_mem_soc_of_psi_eq_zero hx
 
-theorem hmulL_op (a x : (Qsub F)ᵐᵒᵖ) (hx : psi (x.unop : E F) = 0) :
-    psi (((a * x).unop : Qsub F) : E F) = 0 :=
-  hmulR x.unop a.unop hx
-
-theorem hmulR_op (x a : (Qsub F)ᵐᵒᵖ) (hx : psi (x.unop : E F) = 0) :
-    psi (((x * a).unop : Qsub F) : E F) = 0 :=
-  hmulL a.unop x.unop hx
-
 /-- **`Q` is a prime ring.** -/
 theorem prime (a b : Qsub F) (h : ∀ r : Qsub F, a * r * b = 0) : a = 0 ∨ b = 0 := by
   by_contra hc

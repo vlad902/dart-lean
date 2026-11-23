@@ -22,17 +22,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000213`.**  `R_213 = R_212[[X]]` is a power
-series ring over a commutative ring. -/
-@[dart_ring_property]
-theorem P_1_R_213 (prm : R_213.Param.{u}) : P_1 (R_213 prm) := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
 universe u
 
 /-! ### `RING_000213` (`R_212⟦X⟧`) is not co-Hopfian (`PROP_000083`)
@@ -172,12 +161,6 @@ theorem socle_eq_bot : Ring.socle (R_213 prm) = ⊥ := by
 
 end R_213
 
-/-- **`RING_000213` has zero (right) socle.** -/
-@[dart_ring_property]
-theorem not_P_100_right_R_213 (prm : R_213.Param.{u}) : ¬ P_100.right (R_213 prm) := fun h =>
-  ((RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mpr h)
-    (R_213.socle_eq_bot prm)
-
 end
 
 section
@@ -192,32 +175,6 @@ nonzerodivisor of `R_212` (`R_212.mem_nonZeroDivisors_of_evQ'_ne_zero`), so the 
 nonzerodivisor (`R_213.mem_nonZeroDivisors_of_constantCoeff`) and `R_213 → R_213_{Q'}` is
 injective.  The relation `x₀(y₀ − 1) = 0` with `x₀ ≠ 0 ≠ y₀ − 1` then shows `R_213_{Q'}` is not a
 domain. -/
-
-/-- **`RING_000213` is not normal.** -/
-@[dart_ring_property]
-theorem not_P_118_R_213 (prm : R_213.Param.{u}) : ¬ P_118 (R_213 prm) := by
-  rintro ⟨_, h⟩
-  set p : Ideal (R_213 prm) := (RingHom.ker (evQ_212' prm)).comap PowerSeries.constantCoeff
-    with hp
-  have : (RingHom.ker (evQ_212' prm)).IsPrime := (R_212.ker_evQ'_isMaximal prm).isPrime
-  have : p.IsPrime := Ideal.comap_isPrime _ _
-  obtain ⟨hdom, -⟩ := h p
-  have hinj : ∀ a : R_213 prm, algebraMap (R_213 prm) (Localization.AtPrime p) a = 0 → a = 0 := by
-    intro a ha
-    obtain ⟨⟨s, hs⟩, hsa⟩ := (IsLocalization.map_eq_zero_iff p.primeCompl _ a).mp ha
-    have hnzd := R_213.mem_nonZeroDivisors_of_constantCoeff
-      (R_212.mem_nonZeroDivisors_of_evQ'_ne_zero prm
-        (r := PowerSeries.constantCoeff s) (fun h0 => hs h0))
-    exact (mem_nonZeroDivisors_iff_left.mp hnzd) a hsa
-  have hrel : (PowerSeries.C (algebraMap (R_212Base prm) (R_212 prm) (x_212 prm 0)) : R_213 prm)
-      * PowerSeries.C (algebraMap (R_212Base prm) (R_212 prm) (y_212 prm 0 - 1)) = 0 := by
-    rw [← map_mul, ← map_mul, R_212.x_mul_y_sub_one prm le_rfl, map_zero, map_zero]
-  have h2 := congrArg (algebraMap (R_213 prm) (Localization.AtPrime p)) hrel
-  rw [map_mul, map_zero] at h2
-  rcases mul_eq_zero.mp h2 with h3 | h3
-  · exact R_212.x_zero_ne_zero prm (PowerSeries.C_injective ((hinj _ h3).trans (map_zero _).symm))
-  · exact R_212.y_zero_sub_one_ne_zero prm
-      (PowerSeries.C_injective ((hinj _ h3).trans (map_zero _).symm))
 
 end
 

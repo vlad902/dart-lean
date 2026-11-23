@@ -177,10 +177,4 @@ end R_145
 theorem P_87_left_R_145 (prm : R_145.Param) : P_87.left (R_145 prm) :=
   coherent_of_isBezout_of_fg_annihilator R_145.fg_leftAnnihilator
 
-/-- **`RING_000145` is right coherent** (`PROP_000087`, DART side `3`); commutative, so both sides
-agree. -/
-@[dart_ring_property]
-theorem P_87_right_R_145 (prm : R_145.Param) : P_87.right (R_145 prm) :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ (P_87_left_R_145 prm)
-
 end DartLean

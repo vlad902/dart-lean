@@ -124,12 +124,6 @@ theorem not_P_63_left_R_62 (prm : R_62.Param.{u}) : ¬ P_63.left (R_62 prm) := b
   change ¬ IsArtinianRing (TrivSqZeroExt ℚ prm.V)
   exact (length_self_eq_top_iff _).mp (R_62.length_eq prm)
 
-/-- `PROP_000063` (Artinian) fails on the right for `RING_000062`: `R_62` is commutative, so the
-right side is free from the left. -/
-@[dart_ring_property]
-theorem not_P_63_right_R_62 (prm : R_62.Param.{u}) : ¬ P_63.right (R_62 prm) := fun hright =>
-  not_P_63_left_R_62 prm (P_63.well_defined (RingEquiv.toOpposite (R_62 prm)).symm hright)
-
 end
 
 section

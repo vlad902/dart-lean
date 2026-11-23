@@ -30,29 +30,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000168`: it is a subring of
-the commutative ring `∏_{i∈ℕ} ℤ`. -/
-@[dart_ring_property]
-theorem P_1_R_168 : P_1 R_168 := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
-/-- `RING_000168` does **not** have stable range 1 (`PROP_000027`).
-
-`ℤ` is an image of `R_168` (`RR_213`), stable range 1 passes to quotients (`MP_4_P_27`), and `ℤ`
-lacks it (`not_P_27_R_1`). -/
-@[dart_ring_property]
-theorem not_P_27_R_168 : ¬ P_27 R_168 := fun h =>
-  not_P_27_R_1 (RR_213.left_of_MP_4 MP_4_P_27 h)
-
-end
-
-section
-
 /-- DART records `PROP_000039` (orthogonally finite) as **false** for `RING_000168`, with the
 explicit witnesses *"`(1,0,0,…), (0,1,0,0,…), (0,0,1,0,0,…), …`"*: the coordinate unit vectors
 are infinitely many nonzero pairwise orthogonal idempotents. -/
@@ -60,28 +37,6 @@ are infinitely many nonzero pairwise orthogonal idempotents. -/
 theorem not_P_39_R_168 : ¬ P_39 R_168 := by
   intro h
   exact h ⟨R_168_e, ⟨R_168_e_idem, fun _ _ hij => R_168_e_orthogonal hij⟩, R_168_e_ne_zero⟩
-
-end
-
-section
-
-/-- `RING_000168` lacks `I_0` (`PROP_000048`): the ideal `2R` is not contained in `J(R)`
-(`1 + 2` is not a unit) but contains no nonzero idempotent, since the coordinates of an
-idempotent are `0` or `1` and those of an element of `2R` are even. -/
-@[dart_ring_property]
-theorem not_P_48_R_168 : ¬ P_48 R_168 := by
-  intro h
-  obtain ⟨e, he, hidem, hne⟩ := h (Ideal.span {2}) fun hle =>
-    R_168.two_notMem_jacobson (hle (Ideal.mem_span_singleton_self 2))
-  obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp he
-  apply hne
-  refine R_168.eq_zero_of_ev fun n => ?_
-  have h1 := congrArg (R_168.ev n) hidem
-  simp only [map_mul, map_ofNat] at h1
-  have h2 : R_168.ev n c * (2 * R_168.ev n c - 1) = 0 := by linarith
-  rcases mul_eq_zero.mp h2 with h3 | h3
-  · rw [map_mul, h3, zero_mul]
-  · omega
 
 end
 

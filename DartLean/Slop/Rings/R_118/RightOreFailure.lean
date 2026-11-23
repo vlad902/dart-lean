@@ -103,12 +103,6 @@ theorem X_mul_ne_C_mul_X_mul {c : prm.K} (hc : c ∉ Set.range prm.α)
     {f g : R_118.Gen prm} (hg : g ≠ 0) : X prm * f ≠ C prm c * (X prm * g) :=
   OrePoly.X_mul_ne_C_mul_X_mul prm.δ hc hg
 
-/-- **`R_118` is not right Noetherian** (Theorem 5,
-Route B).  Specialization of `OrePoly.not_isNoetherianRing_op_of_not_surjective` to
-`Param.alpha_not_surjective`; `P_64.lean` turns this into `¬ P_64.right`. -/
-theorem not_isNoetherianRing_op : ¬ IsNoetherianRing (R_118.Gen prm)ᵐᵒᵖ :=
-  OrePoly.not_isNoetherianRing_op_of_not_surjective prm.δ prm.alpha_not_surjective
-
 end R_118
 
 end DartLean

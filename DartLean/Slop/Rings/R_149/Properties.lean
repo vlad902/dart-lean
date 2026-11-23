@@ -24,29 +24,12 @@ section
 
 universe u
 
-/-- `k[[x, y]]/(x², xy)` is **commutative**: a quotient of a commutative ring. -/
-@[dart_ring_property]
-theorem P_1_R_149 (prm : R_149.Param.{u}) : P_1 (R_149 prm) := by
-  dsimp [P_1, R_149]
-  infer_instance
-
-end
-
-section
-
-universe u
-
 /-- `k[[x, y]]/(x², xy)` is **Noetherian**: a quotient of `k[[x, y]]`, which is Noetherian since
 `k` is and there are finitely many variables.  **`PROP_000064` on the left.** -/
 @[dart_ring_property]
 theorem P_64_left_R_149 (prm : R_149.Param.{u}) : P_64.left (R_149 prm) := by
   dsimp [P_64, RingProperty.left]
   infer_instance
-
-/-- **`PROP_000064` on the right**, transported from the left by commutativity. -/
-@[dart_ring_property]
-theorem P_64_right_R_149 (prm : R_149.Param.{u}) : P_64.right (R_149 prm) :=
-  P_64.well_defined (RingEquiv.toOpposite (R_149 prm)) (P_64_left_R_149 prm)
 
 end
 
@@ -61,12 +44,6 @@ theorem P_98_left_R_149 (prm : R_149.Param.{u}) : P_98.left (R_149 prm) := by
   dsimp [P_98, RingProperty.left]
   rw [isSimpleModule_iff_isAtom, R_149_socle_eq]
   exact isAtom_span_x_149 prm
-
-/-- **`PROP_000098` on the right**, transported from the left by commutativity. -/
-@[dart_ring_property]
-theorem P_98_right_R_149 (prm : R_149.Param.{u}) : P_98.right (R_149 prm) :=
-  have hcomm : IsMulCommutative (R_149 prm) := P_1_R_149 prm
-  RingProperty.right_of_isMulCommutative hcomm (P_98_left_R_149 prm)
 
 end
 
@@ -170,8 +147,6 @@ section
 lies in `ker φ₀`, `fᵢ = cᵢ x`; then `fg = (Σ cᵢ tⁱ)(Σ ev(gⱼ) tʲ) · x`, so in the domain `k[t]`
 either all `cᵢ = 0` (`f = 0`) or all `ev(gⱼ) = 0`, and in both cases `fᵢ gⱼ = cᵢ ev(gⱼ) x = 0`.
 Otherwise every `gⱼ` lies in `ker φ₀` and the same argument with `f, g` swapped applies. -/
-
-
 
 universe u
 

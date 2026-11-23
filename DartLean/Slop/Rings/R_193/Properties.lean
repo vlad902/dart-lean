@@ -18,17 +18,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000193`: `Int(ℤ)` is a
-subring of the commutative ring `ℚ[X]`. -/
-@[dart_ring_property]
-theorem P_1_R_193 : P_1 R_193 := by
-  dsimp [P_1, R_193]
-  infer_instance
-
-end
-
-section
-
 open Polynomial
 
 /-! ### `RING_000193` (`Int(ℤ)`) does not have stable range 1

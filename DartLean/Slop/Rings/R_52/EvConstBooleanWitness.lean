@@ -321,36 +321,4 @@ end EvConstBW
 
 /-! ### The four failures for `R_52` -/
 
-@[dart_ring_property]
-theorem not_P_106_left_R_52 : ¬ P_106.left R_52 := fun h =>
-  EvConstBW.not_P_106 (P_106.well_defined EvConstBW.ringEquivR_52₀.symm h)
-
-@[dart_ring_property]
-theorem not_P_106_right_R_52 : ¬ P_106.right R_52 := fun h => not_P_106_left_R_52
-  ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
-@[dart_ring_property]
-theorem not_P_80_left_R_52 : ¬ P_80.left R_52 := fun h =>
-  EvConstBW.not_P_80 (P_80.well_defined EvConstBW.ringEquivR_52₀.symm h)
-
-@[dart_ring_property]
-theorem not_P_80_right_R_52 : ¬ P_80.right R_52 := fun h => not_P_80_left_R_52
-  ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
-@[dart_ring_property]
-theorem not_P_110_left_R_52 : ¬ P_110.left R_52 := fun h =>
-  EvConstBW.not_P_110 (P_110.well_defined EvConstBW.ringEquivR_52₀.symm h)
-
-@[dart_ring_property]
-theorem not_P_110_right_R_52 : ¬ P_110.right R_52 := fun h => not_P_110_left_R_52
-  ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
-@[dart_ring_property]
-theorem not_P_79_left_R_52 : ¬ P_79.left R_52 := fun h =>
-  EvConstBW.not_P_79 (P_79.well_defined EvConstBW.ringEquivR_52₀.symm h)
-
-@[dart_ring_property]
-theorem not_P_79_right_R_52 : ¬ P_79.right R_52 := fun h => not_P_79_left_R_52
-  ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
 end DartLean

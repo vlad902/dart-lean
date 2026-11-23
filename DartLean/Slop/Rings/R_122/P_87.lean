@@ -126,9 +126,4 @@ theorem P_87_left_R_122 : P_87.left R_122 := by
   have := isBezout_of_preValuationRing (R := R_122)
   exact coherent_of_isBezout_of_fg_annihilator R_122.fg_leftAnnihilator
 
-/-- **`RING_000122` is right coherent** (`PROP_000087`, DART side `3`). -/
-@[dart_ring_property]
-theorem P_87_right_R_122 : P_87.right R_122 :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ P_87_left_R_122
-
 end DartLean

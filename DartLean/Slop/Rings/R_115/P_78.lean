@@ -24,20 +24,6 @@ finitely cogenerated — and `P_78.right R` is the same statement for `Rᵐᵒ�
 ⚠ **Naming.** The paper's `R` is DaRT's `S` (the twisted power series ring) and the paper's `S` is
 DaRT's `R` (the trivial extension).  DaRT's names are used below, as in `Def.lean`.
 
-## The right-hand cell (closed)
-
-`R = S ⋉ E` and the composite is
-
-* `DartLean.TrivSqZeroExt.injective_op_of_injective_trivSqZeroExt_op` — C. Faith,
-  *Self-injective rings*, Proc. Amer. Math. Soc. **77** (1979), 157–164, Lemma 1 / (2.2):
-  a right self-injective trivial extension `(B, E)` forces `E_B` to be injective;
-* `DartLean.SkewInversePoly.not_injective_op` — Dischinger–Müller (9), p. 1226: `E_S` is *not*
-  injective, because `α` is not surjective.
-
-Non-surjectivity of `α` is `Y ∉ α(K) = L((Yⁿ))` (`R_115.Y_notMem_range_alpha`), which is where
-DaRT's dropped hypothesis `1 < n` is spent (`docs/definition_deviations.md`, row `R_115`): at
-`n = 1` the map `α` is the identity, `E_S` *is* injective and the ring is commutative.
-
 ## The left-hand cell (closed)
 
 `P_78.left R` is left self-injective and left finitely cogenerated.
@@ -77,13 +63,6 @@ theorem Y_notMem_range_alpha (prm : Param.{u}) :
   have hc := congrArg (fun x : Coeffs prm => x.coeff 1) hz
   rw [coeff_one_alpha] at hc
   simp at hc
-
-/-- **Dischinger–Müller (9)** for `RING_000115`: `E_S` is not injective. -/
-theorem not_injective_cogen_op (prm : Param.{u}) :
-    ¬ Module.Injective (Series prm)ᵐᵒᵖ (Cogen prm) := by
-  obtain ⟨u, hu, hbu⟩ :=
-    AlphaSection.exists_ne_zero_map_eq_zero (beta_one prm) (Y_notMem_range_alpha prm)
-  exact SkewInversePoly.not_injective_op (alpha_injective prm) (beta_one prm) hu hbu
 
 end R_115
 
@@ -314,19 +293,5 @@ theorem P_78_left_R_115 (prm : R_115.Param.{u}) : P_78.left (R_115 prm) := by
       Submodule.mem_iInf _ |>.2 hmem
     rw [hN, Submodule.mem_bot] at this
     exact R_115.P78.inr_single_ne_zero prm this
-
-/-- **`RING_000115` is not right pseudo-Frobenius** (`PROP_000078`, `has_on_right = false`,
-`origin = input`, `CITE_000335`).
-
-Right pseudo-Frobenius entails right self-injectivity, and Faith's Lemma 1 / (2.2) turns that into
-injectivity of `E_S` (`TrivSqZeroExt.injective_op_of_injective_trivSqZeroExt_op`).  But `E_S` is
-not injective (`R_115.not_injective_cogen_op`, Dischinger–Müller (9), p. 1226): `α` is not
-surjective, so the free right ideal `⊕_{i≥1} αⁱ⁻¹(u)Xⁱ S` carries a map to `E` that no single
-element of `E` can realise. -/
-@[dart_ring_property]
-theorem not_P_78_right_R_115 (prm : R_115.Param.{u}) : ¬ P_78.right (R_115 prm) := by
-  rintro ⟨hinj, -⟩
-  exact R_115.not_injective_cogen_op prm
-    (TrivSqZeroExt.injective_op_of_injective_trivSqZeroExt_op hinj)
 
 end DartLean

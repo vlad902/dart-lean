@@ -342,11 +342,6 @@ theorem R_134_commutator_mem_jacobson (x y : R_134) :
   rw [R_134_jacobson_eq, ← R_134.Nideal_eq_span]
   exact R_134_commutator_mem_N x y
 
-/-- `RING_000134` is left quasi-duo (`PROP_000096`): `R/J(R) ≅ 𝔽₂[c]` is commutative. -/
-@[dart_ring_property]
-theorem P_96_left_R_134 : P_96.left R_134 :=
-  DartLean.P_96_of_commutator_mem_jacobson R_134_commutator_mem_jacobson
-
 /-- `RING_000134` is right quasi-duo (`PROP_000096`). -/
 @[dart_ring_property]
 theorem P_96_right_R_134 : P_96.right R_134 :=

@@ -46,11 +46,6 @@ ring (`PiPIDFPF.P_79_left_pi`; Faith–Page's product theorem for commutative FP
 theorem P_79_left_R_105 : P_79.left R_105 :=
   PiPIDFPF.P_79_left_pi (A := fun p : Nat.Primes => PadicInt (p : ℕ))
 
-/-- `R_105` is commutative, so it is right FPF as well. -/
-@[dart_ring_property]
-theorem P_79_right_R_105 : P_79.right R_105 :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ P_79_left_R_105
-
 end
 
 section

@@ -31,44 +31,6 @@ namespace DartLean
 
 section
 
-/-- DART records `PROP_000001` (commutative) as **true** for `RING_000221`: it is a subring of
-the commutative ring `ℕ → ℤ`. -/
-@[dart_ring_property]
-theorem P_1_R_221 : P_1 R_221 := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
-/-- DART records `PROP_000006` (semiprimitive) as **true** for `RING_000221`.  If `x ∈ J`, then
-`1 + 3x` is a unit, so each coordinate `1 + 3xₙ ∈ {±1}`, forcing `xₙ = 0`. -/
-@[dart_ring_property]
-theorem P_6_R_221 : P_6 R_221 := by
-  change Ring.jacobson R_221 = ⊥
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Submodule.mem_bot]
-  refine R_221.eq_zero_of_ev fun n => ?_
-  have h := R_221.isUnit_ev ((TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hx) 3) n
-  simp only [map_add, map_one, map_mul, map_ofNat, Int.isUnit_iff] at h
-  omega
-
-end
-
-section
-
-/-- `RING_000221` does **not** have stable range 1 (`PROP_000027`): `ℤ` is an image of `R_221`,
-stable range 1 passes to quotients (`MP_4_P_27`), and `ℤ` lacks it (`not_P_27_R_1`). -/
-@[dart_ring_property]
-theorem not_P_27_R_221 : ¬ P_27 R_221 := fun h ↦
-  not_P_27_R_1 (RR_226.left_of_MP_4 MP_4_P_27 h)
-
-end
-
-section
-
 /-- DART records `PROP_000039` (orthogonally finite) as **false** for `RING_000221`: the
 indicators `R_221.e k` of `{i | v₂(i + 1) = k}` (period `2 ^ (k + 1)`) are infinitely many nonzero
 pairwise orthogonal idempotents. -/
@@ -136,11 +98,6 @@ theorem P_67_left_R_221 : P_67.left R_221 := by
   change IsBezout R_221
   rw [IsBezout.iff_span_pair_isPrincipal]
   exact fun x y => ⟨⟨R_221.gcd x y, R_221.span_pair_eq x y⟩⟩
-
-/-- `PROP_000067` for `RING_000221` on the right: `R_221` is commutative. -/
-@[dart_ring_property]
-theorem P_67_right_R_221 : P_67.right R_221 :=
-  P_67.well_defined (RingEquiv.toOpposite R_221) P_67_left_R_221
 
 end
 
@@ -224,12 +181,6 @@ theorem not_P_70_left_R_221 : ¬ P_70.left R_221 := by
   exact R_221.one_sub_dyadicInd_succ_notMem M
     (hIle (hle (M + 1) (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))))
 
-/-- `RING_000221` is not right hereditary: transported from the left cell (commutative). -/
-@[dart_ring_property]
-theorem not_P_70_right_R_221 : ¬ P_70.right R_221 := fun h =>
-  not_P_70_left_R_221
-    ((RingProperty.left_iff_right_of_isMulCommutative (R := R_221) ⟨⟨mul_comm⟩⟩).mpr h)
-
 end
 
 section
@@ -249,11 +200,6 @@ theorem P_72_left_R_221 : P_72.left R_221 := by
   refine ⟨⟨PiIndicator.ind (D := fun _ : ℕ => ℤ) {i | x.val i = 0}, n, hn, fun i => ?_⟩, rfl⟩
   classical
   simp [PiIndicator.ind, hx i]
-
-/-- `PROP_000072` for `RING_000221` on the right: `R_221` is commutative. -/
-@[dart_ring_property]
-theorem P_72_right_R_221 : P_72.right R_221 :=
-  P_72.well_defined (RingEquiv.toOpposite R_221) P_72_left_R_221
 
 end
 

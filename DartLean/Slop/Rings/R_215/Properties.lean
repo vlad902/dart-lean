@@ -21,17 +21,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000215`.**  `R_215 = R_214[X]` is a polynomial
-ring over a commutative ring. -/
-@[dart_ring_property]
-theorem P_1_R_215 (prm : R_215.Param.{u}) : P_1 (R_215 prm) := by
-  dsimp [P_1, R_215]
-  infer_instance
-
-end
-
-section
-
 universe u
 
 /-- `RING_000215 = R_214[X]` has **nil Jacobson radical** (`PROP_000022`): for a commutative ring

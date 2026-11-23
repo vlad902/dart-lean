@@ -86,10 +86,4 @@ end R_63T
 @[dart_ring_property]
 theorem not_P_176_left_R_63 : ¬ P_176.left R_63.{u} := R_63T.not_P_176_left
 
-/-- **`RING_000063` is not semi-Noetherian on the right** either (`R_63` is commutative). -/
-@[dart_ring_property]
-theorem not_P_176_right_R_63 : ¬ P_176.right R_63.{u} := fun hr =>
-  not_P_176_left_R_63 ((RingProperty.left_iff_right_of_isMulCommutative
-    CommMagma.to_isCommutative).mpr hr)
-
 end DartLean

@@ -83,31 +83,7 @@ end
 
 section
 
-/-- DART records `PROP_000043` (finite) as **true** for `RING_000041`: it has `32` elements. -/
-@[dart_ring_property]
-theorem P_43_R_41 : P_43 R_41 := by
-  dsimp [P_43]
-  infer_instance
-
-end
-
-section
-
 instance : Finite (R_41ᵐᵒᵖ) := Finite.of_equiv R_41 MulOpposite.opEquiv
-
-/-- DART records `PROP_000063` (Artinian) as **true on the left** for `RING_000041`: a finite
-ring is Artinian. -/
-@[dart_ring_property]
-theorem P_63_left_R_41 : P_63.left R_41 := by
-  dsimp [P_63, RingProperty.left]
-  exact isArtinian_of_finite
-
-/-- DART records `PROP_000063` (Artinian) as **true on the right** for `RING_000041`: its
-opposite is finite too, hence Artinian. -/
-@[dart_ring_property]
-theorem P_63_right_R_41 : P_63.right R_41 := by
-  dsimp [P_63, RingProperty.right]
-  exact isArtinian_of_finite
 
 end
 
@@ -154,26 +130,6 @@ theorem not_P_77_left_R_41 : ¬ P_77.left R_41 := by
   have hch := hch l
   rw [hx] at hch
   rcases hch (mk 0 0 1 0 0) (mk 0 0 0 1 0) with ⟨r, hr⟩ | ⟨r, hr⟩ <;>
-  · obtain ⟨a, b, c, d, e, rfl⟩ := exists_mk r
-    simp [mk_mul_mk, mk_eq_mk_iff] at hr
-
-open R_41 in
-/-- **`PROP_000077` (serial) fails on the right for `RING_000041`.** -/
-@[dart_ring_property]
-theorem not_P_77_right_R_41 : ¬ P_77.right R_41 := by
-  intro h
-  obtain ⟨κ, _, x, hsum, -, hch⟩ := SerialAnn.exists_idempotents h
-  have hsum' : ∑ l, (x l).unop = 1 := by
-    rw [← Finset.unop_sum, hsum, MulOpposite.unop_one]
-  obtain ⟨l, hl⟩ := exists_coord_eq_one (fun l => (x l).unop) hsum' 0 0 rfl
-  have hx : (x l).unop = mk 1 (coord 0 2 (x l).unop) (coord 0 3 (x l).unop)
-      (coord 1 3 (x l).unop) (coord 3 3 (x l).unop) := by
-    rw [← hl]; exact eq_mk_coord _
-  have hu : (x l).unop * mk 0 1 0 0 0 = mk 0 1 0 0 0 := by
-    rw [hx, mk_mul_mk]; simp
-  have hv : (x l).unop * mk 0 0 1 0 0 = mk 0 0 1 0 0 := by
-    rw [hx, mk_mul_mk]; simp
-  rcases SerialAnn.row_chain (hch l) hu hv with ⟨r, hr⟩ | ⟨r, hr⟩ <;>
   · obtain ⟨a, b, c, d, e, rfl⟩ := exists_mk r
     simp [mk_mul_mk, mk_eq_mk_iff] at hr
 

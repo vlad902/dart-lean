@@ -243,12 +243,6 @@ theorem P_64_left_R_206 : P_64.left R_206 := by
   dsimp [P_64, RingProperty.left]
   exact IsNoetherianRing.of_finite ℤ R_206
 
-/-- The same on the right: `Γ₂(ℤ)ᵐᵒᵖ` is likewise a finitely generated `ℤ`-module. -/
-@[dart_ring_property]
-theorem P_64_right_R_206 : P_64.right R_206 := by
-  dsimp [P_64, RingProperty.right]
-  exact IsNoetherianRing.of_finite ℤ R_206ᵐᵒᵖ
-
 end
 
 section
@@ -382,10 +376,6 @@ from the antidiagonal involution `R_206.starRing` (`PROP_000163`). -/
 @[dart_ring_property]
 theorem P_73_left_R_206 : P_73.left R_206 := R_206.isLeftNonsingular_R_206
 
-@[dart_ring_property]
-theorem P_73_right_R_206 : P_73.right R_206 :=
-  RingProperty.right_of_starRing R_206.starRing P_73_left_R_206
-
 end
 
 section
@@ -484,17 +474,9 @@ theorem P_96_left_R_206 : P_96.left R_206 := by
   rw [h]
   exact Ideal.zero_mem _
 
-@[dart_ring_property]
-theorem P_96_right_R_206 : P_96.right R_206 :=
-  RingProperty.right_of_starRing R_206.starRing P_96_left_R_206
-
 end
 
 section
-
-namespace R_206
-
-end R_206
 
 open R_206 in
 /-- **`RING_000206` (`Γ₂(ℤ)`) is compressible** (`PROP_000144`), by the triangular-ring argument.
@@ -688,12 +670,6 @@ theorem not_P_156_left_R_206 : ¬ P_156.left R_206 := by
     refine R_206.ext ?_ ?_
     · simp
     · rw [R_206.snd_mk]; rfl
-
-/-- `RING_000206` is not right McCoy (`PROP_000156`): `Γ₂(ℤ)` is a `*`-ring
-(`R_206.starRing`, the antidiagonal flip), so the left refutation transports. -/
-@[dart_ring_property]
-theorem not_P_156_right_R_206 : ¬ P_156.right R_206 :=
-  RingProperty.not_right_of_starRing R_206.starRing not_P_156_left_R_206
 
 end
 

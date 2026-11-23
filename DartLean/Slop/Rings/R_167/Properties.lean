@@ -52,17 +52,6 @@ end
 
 section
 
-/-- `RING_000167` (`ℤ[x₁, x₂, …]`) does **not** have stable range 1 (`PROP_000027`).  `R_168` is an
-image of `R_167` (`RR_19`) and lacks it (`not_P_27_R_168`); stable range 1 passes to quotients
-(`MP_4_P_27`). -/
-@[dart_ring_property]
-theorem not_P_27_R_167 : ¬ P_27 R_167 := fun h =>
-  not_P_27_R_168 (RR_19.left_of_MP_4 MP_4_P_27 h)
-
-end
-
-section
-
 /-! ### `RING_000167` (`ℤ[x₀, x₁, x₂, …]`) is coherent (`PROP_000087`)
 
 A polynomial ring over a Noetherian commutative ring in any number of variables is coherent
@@ -90,28 +79,6 @@ section
 
 open MvPolynomial
 
-/-! ### `RING_000167 = ℤ[x₀, x₁, …]` is **not** a Jacobson ring (`PROP_000125`)
-
-DaRT's reason: `RING_000128` (Akizuki's ring `C_M`) is a homomorphic image of `RING_000167` and
-is not Jacobson.  Every countable commutative ring is a quotient of `ℤ[x₀, x₁, …]`
-(`exists_surjective_mvPolynomial_nat_int`: send `xₙ` to the `n`-th element of an enumeration),
-`R_128` is countable (`P_149_R_128`), and a local domain that is not a field is not Jacobson
-(`jacobson ⊥ = 𝔪 ≠ ⊥`).  Jacobson rings pass to quotients (`isJacobsonRing_of_surjective`). -/
-
-/-- **Every countable commutative ring is a quotient of `ℤ[x₀, x₁, …]`.** -/
-theorem exists_surjective_mvPolynomial_nat_int (A : Type*) [CommRing A] [Countable A] :
-    ∃ f : MvPolynomial ℕ ℤ →+* A, Function.Surjective f := by
-  obtain ⟨g, hg⟩ := exists_surjective_nat A
-  refine ⟨(MvPolynomial.aeval g : MvPolynomial ℕ ℤ →ₐ[ℤ] A).toRingHom, fun a => ?_⟩
-  obtain ⟨n, rfl⟩ := hg a
-  exact ⟨X n, by simp⟩
-
-/-- `R_128` is a quotient of `R_167`. -/
-theorem exists_surjective_R_167_R_128 (prm : R_128.Param) :
-    ∃ f : R_167 →+* R_128 prm, Function.Surjective f := by
-  have : Countable (R_128 prm) := P_149_R_128 prm
-  exact exists_surjective_mvPolynomial_nat_int (R_128 prm)
-
 /-- A local domain whose maximal ideal is nonzero is not a Jacobson ring. -/
 theorem not_isJacobsonRing_of_isLocalRing_of_isDomain (A : Type*) [CommRing A] [IsLocalRing A]
     [IsDomain A] (h : IsLocalRing.maximalIdeal A ≠ ⊥) : ¬ IsJacobsonRing A := by
@@ -119,19 +86,6 @@ theorem not_isJacobsonRing_of_isLocalRing_of_isDomain (A : Type*) [CommRing A] [
   have h1 : (⊥ : Ideal A).jacobson = ⊥ := hJ.out Ideal.isPrime_bot.isRadical
   rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top] at h1
   exact h h1
-
-/-- `RING_000128` (Akizuki's `C_M`) is not a Jacobson ring. -/
-theorem not_isJacobsonRing_R_128 (prm : R_128.Param) : ¬ IsJacobsonRing (R_128 prm) :=
-  not_isJacobsonRing_of_isLocalRing_of_isDomain _ (R_128_maximalIdeal_ne_bot prm)
-
-/-- DaRT records `PROP_000125` (Jacobson) as **false** for `RING_000167`. -/
-@[dart_ring_property]
-theorem not_P_125_R_167 : ¬ P_125 R_167 := by
-  rintro ⟨_, hJ⟩
-  obtain ⟨prm⟩ := R_128.Param.nonempty
-  obtain ⟨f, hf⟩ := exists_surjective_R_167_R_128 prm
-  have : IsJacobsonRing R_167 := hJ
-  exact not_isJacobsonRing_R_128 prm (isJacobsonRing_of_surjective ⟨f, hf⟩)
 
 end
 
@@ -145,22 +99,6 @@ a finite extension of `Frac ℤ[x_ℕ]` descends to `Frac ℤ[x_<n]`, and the in
 theorem P_138_R_167 : P_138 R_167 :=
   InfPolyN2.P_138_of_isN2 (R := MvPolynomial ℕ ℤ)
     (InfPolyN2.isN2_mvPolynomial_nat fun n => isN2_mvPolynomial (Fin n) (isN2_of_charZero ℤ))
-
-end
-
-section
-
-/-- DaRT records `PROP_000139` (universally Japanese) as **false** for `RING_000167`: its
-homomorphic image `RING_000128` (Akizuki's `C_M`, `exists_surjective_R_167_R_128`) is a
-finite-type `R_167`-algebra and a domain, but not Japanese (`not_isJapanese_R_128`). -/
-@[dart_ring_property]
-theorem not_P_139_R_167 : ¬ P_139 R_167 := by
-  rintro ⟨_, hJ⟩
-  obtain ⟨prm⟩ := R_128.Param.nonempty
-  obtain ⟨f, hf⟩ := exists_surjective_R_167_R_128 prm
-  let : Algebra R_167 (R_128 prm) := f.toAlgebra
-  exact not_isJapanese_R_128 prm
-    (hJ (R_128 prm) (RingHom.FiniteType.of_surjective f hf) inferInstance)
 
 end
 

@@ -288,27 +288,6 @@ end
 
 section
 
-/-- **`RING_000080` is not Dedekind-finite** (`PROP_000041`).  From the Cuntz pair of
-`P_67.lean` (`t₀s₀ = t₁s₁ = 1`, `t₀s₁ = 0`): `s₀t₀ = 1` would give `s₁ = s₀t₀s₁ = 0`, but
-`t₁s₁ = 1 ≠ 0`. -/
-@[dart_ring_property]
-theorem not_P_41_R_80 (prm : R_80.Param.{u}) : ¬ P_41 (R_80 prm) := by
-  intro h
-  have : IsDedekindFiniteMonoid (R_80 prm) := h
-  have k00 := R_80.tElt_mul_sElt (prm := prm) 0 0 (by omega) (by omega)
-  have k01 := R_80.tElt_mul_sElt (prm := prm) 0 1 (by omega) (by omega)
-  have k11 := R_80.tElt_mul_sElt (prm := prm) 1 1 (by omega) (by omega)
-  simp only [ite_true, ite_false, zero_ne_one] at k00 k01 k11
-  have hst : R_80.sElt prm 0 * R_80.tElt prm 0 = 1 := this.mul_eq_one_symm k00
-  have hs1 : R_80.sElt prm 1 = 0 := by
-    rw [← one_mul (R_80.sElt prm 1), ← hst, mul_assoc, k01, mul_zero]
-  rw [hs1, mul_zero] at k11
-  exact zero_ne_one k11
-
-end
-
-section
-
 /-- **`RING_000080` is clean** (`PROP_000052`).  Both Peirce corners at the projection `eX` onto
 `X` are clean: `(1 − eX) B (1 − eX) ≅ End_F(Y)` is clean (`Ster2014.isClean_moduleEnd_any`), and
 `eX B eX` is anti-isomorphic to it through the involution, cleanness being left-right symmetric;
@@ -456,35 +435,6 @@ theorem not_P_148_left_R_80 (prm : R_80.Param.{u}) : ¬ P_148.left (R_80 prm) :=
     P_148.well_defined (R_80.cornerYEquiv prm).symm hc
   exact EndModFin.not_P_148_left (MarkovMaxPI.P_148_left_of_surjective (EndModFin.mk (F_80 prm))
     EndModFin.mk_surjective hE)
-
-/-- **`RING_000080` is not a right max ring**: transport of the left side along the
-involution (`T_496`, `T_100094`). -/
-@[dart_ring_property]
-theorem not_P_148_right_R_80 (prm : R_80.Param.{u}) : ¬ P_148.right (R_80 prm) := fun h =>
-  not_P_148_left_R_80 prm ((T_100094 P_148 (T_496 (P_163_R_80 prm))).mpr h)
-
-end
-
-section
-
-/-- **`RING_000080` is not left semi-Artinian** (`PROP_000177`).  Its corner
-`(1 − eX) B (1 − eX) ≅ End_F(Y)` (`R_80.cornerYEquiv`) would be left semi-Artinian (`MP_7_P_177`),
-hence so would its quotient `End_F(Y) ⧸ finite rank`, which is not
-(`EndModFin.not_P_177_left`). -/
-@[dart_ring_property]
-theorem not_P_177_left_R_80 (prm : R_80.Param.{u}) : ¬ P_177.left (R_80 prm) := by
-  intro h
-  have hc : P_177.left ((R_80.eX_idem prm).one_sub).Corner := MP_7_P_177 _ h
-  have hE : P_177.left (Module.End (F_80 prm) (Y_80 prm)) :=
-    P_177.well_defined (R_80.cornerYEquiv prm).symm hc
-  exact EndModFin.not_P_177_left (MaxRingSA.P_177_left_of_surjective (EndModFin.mk (F_80 prm))
-    EndModFin.mk_surjective hE)
-
-/-- **`RING_000080` is not right semi-Artinian**: transport of the left side along the
-involution (`T_496`, `T_100094`). -/
-@[dart_ring_property]
-theorem not_P_177_right_R_80 (prm : R_80.Param.{u}) : ¬ P_177.right (R_80 prm) := fun h =>
-  not_P_177_left_R_80 prm ((T_100094 P_177 (T_496 (P_163_R_80 prm))).mpr h)
 
 end
 

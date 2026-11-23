@@ -34,11 +34,8 @@ rules (`ExteriorAlgebra.basis_mul_of_disjoint` / `_of_not_disjoint`); this file 
   an element involves only finitely many generators, say `|S|` of them, and a product of
   `|S| + 1` monomials with nonempty support inside `S` must repeat a generator);
 * **`R_159_isLocalRing`**, `mem_jacobson_R_159_iff` (`J(R) = ker ε`);
-* **`E159_conj_eq_zero`** — `E s * r * E s = 0` for `s ≠ ∅` (`P_11`);
 * **`exists_mul_eq_E159`** — every nonzero `a` has `r * a = c • E W` with `c ≠ 0` (`P_105`);
-* the generators `g159 i` and `g159_listProd_ne_zero` (`P_89`, `P_97`);
-* the anti-automorphism `R_159_antiAutomorphic` (`CliffordAlgebra.reverseOpEquiv`), which
-  transports every one-sided cell from `.left` to `.right`.
+* the generators `g159 i` and `g159_listProd_ne_zero` (`P_89`, `P_97`).
 -/
 
 /-- The standard basis `eᵢ = δᵢ` of `V = ℕ →₀ ℚ`. -/
@@ -260,23 +257,6 @@ theorem mem_jacobson_R_159_iff {x : R_159} : x ∈ Ring.jacobson R_159 ↔ ε159
 
 /-! ### Conjugation by a monomial (`P_11`) -/
 
-/-- `E s * r * E s = 0` for every `r`, as soon as `s ≠ ∅`: the two copies of `E s` overlap. -/
-theorem E159_conj_eq_zero {s : Finset ℕ} (hs : s.Nonempty) (r : R_159) :
-    E159 s * r * E159 s = 0 := by
-  classical
-  have hbasis : ∀ t : Finset ℕ, E159 s * E159 t * E159 s = 0 := by
-    intro t
-    by_cases hd : Disjoint s t
-    · obtain ⟨c, _, hcm⟩ := E159_mul_of_disjoint hd
-      rw [hcm, smul_mul_assoc, E159_mul_of_not_disjoint (by
-        simp only [Finset.disjoint_left, not_forall]
-        obtain ⟨i, hi⟩ := hs
-        exact ⟨i, by simp [hi], by simp [hi]⟩), smul_zero]
-    · rw [E159_mul_of_not_disjoint hd, zero_mul]
-  rw [← basis159_sum_repr r, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_eq_zero fun t _ => ?_
-  rw [mul_smul_comm, smul_mul_assoc, hbasis t, smul_zero]
-
 /-! ### Every nonzero element has a monomial multiple (`P_105`) -/
 
 /-- **Key normal-form computation.**  For `a ≠ 0`, choose `s₁` minimal *by inclusion* in the
@@ -369,11 +349,5 @@ theorem g159_ofFn_prod_ne_zero (n : ℕ) : (List.ofFn (fun i : Fin n => g159 i))
   rw [g159_ofFn_eq_range]; exact g159_range_prod_ne_zero n
 
 /-! ### The anti-automorphism -/
-
-/-- `⋀(V)` is anti-automorphic (`PROP_000162`): Mathlib's `CliffordAlgebra.reverseOpEquiv`,
-word reversal, is an algebra isomorphism onto the opposite algebra.  This collapses `.left` and
-`.right` for every `RingProperty` (`RingProperty.left_iff_right_of_antiAutomorphic`). -/
-theorem R_159_antiAutomorphic : P_162 R_159 :=
-  ⟨(CliffordAlgebra.reverseOpEquiv (Q := (0 : QuadraticForm ℚ V_159))).toRingEquiv⟩
 
 end DartLean

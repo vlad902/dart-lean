@@ -84,25 +84,6 @@ namespace DartLean
 
 section
 
-open R_196 TrivSqZeroExt _root_.Matrix
-
-/-- `PROP_000011` for `RING_000197`: not semiprime — the scalar matrix `inr m · I` (`m ≠ 0` in
-`D/W`) has `a r a = 0` for every `r`, entrywise because `(0 ⋉ D/W)·R·(0 ⋉ D/W) = 0`. -/
-@[dart_ring_property]
-theorem not_P_11_R_197 (prm : R_197.Param) : ¬ P_11 (R_197 prm) := by
-  intro h
-  change ∀ a : Matrix (Fin 2) (Fin 2) (T prm), (∀ r : Matrix (Fin 2) (Fin 2) (T prm), a * r * a = 0) → a = 0 at h
-  obtain ⟨m, hm⟩ := exists_ne_zero (prm := prm)
-  have := h (diagonal fun _ => inr m) fun r => by
-    refine Matrix.ext fun i j => ?_
-    rw [mul_diagonal, diagonal_mul]
-    exact mul_eq_zero_of_fst (by simp) (by simp)
-  exact hm (by simpa using congrArg snd (congrFun (congrFun this 0) 0))
-
-end
-
-section
-
 open _root_.Matrix
 
 /-- `PROP_000033` for `RING_000197`: not NI — `E₀₁` and `E₁₀` are nilpotent but their sum squares
@@ -193,26 +174,12 @@ end
 
 section
 
-/-- `PROP_000044` for `RING_000197`: IBN, as a matrix ring over the IBN ring `R_196`
-(`invariantBasisNumber_matrix`; DaRT's reason is the map onto `M₂(ℚ)`). -/
-@[dart_ring_property]
-theorem P_44_R_197 (prm : R_197.Param) : P_44 (R_197 prm) := by
-  have : InvariantBasisNumber (R_196 prm) := P_44_R_196 prm
-  change InvariantBasisNumber (Matrix (Fin 2) (Fin 2) (R_196 prm))
-  exact invariantBasisNumber_matrix (by norm_num)
-
-end
-
-section
-
 /-! ### `R_197 = M₂(R_196)` is neither left nor right Bézout
 
 `fst : R_196 → A8` sends `x₁₁, x₁₂, x₂₁` (as `inl`) to free generators, which are left (and
 right) linearly independent in the free algebra `A8`; `A8` has the rank condition (augmentation
 to `ℚ`). `R_197.not_isBezout_matrix_two` then refutes Bézout for `M₂(R_196)`, and for
 the right side for `M₂(R_196ᵒᵖ) ≅ M₂(R_196)ᵒᵖ`. -/
-
-
 
 universe u
 
@@ -372,8 +339,6 @@ Every nonzero idempotent `e` of `M₂(R_196)` is full: `π e ≠ 0` (the kernel 
 (`R_197.exists_sum_eq_one_A8`), and a lift `Σ aⱼ e bⱼ ≡ 1 mod ker π` is a unit. Then
 `p144_of_forall_full`. -/
 
-
-
 universe u
 
 namespace R_197
@@ -454,8 +419,6 @@ section
 `M₂(A8)` is IC (`R_197.ic_A8`: over the fir `A8` every summand of `A8²` is free, of a rank fixed
 by IBN), and IC descends along `π : M₂(R_196) ↠ M₂(A8)`, whose kernel lies in the Jacobson radical
 (`RegUReg.of_ker_le_jacobson`, Khurana–Lam Prop. 5.2(1)). -/
-
-
 
 universe u
 

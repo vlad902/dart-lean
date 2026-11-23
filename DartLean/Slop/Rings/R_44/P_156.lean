@@ -203,39 +203,4 @@ theorem P_156_left_R_44 : P_156.left R_44 := by
   rw [coe_E (by omega), muMat_apply, coord_eq_zero hr (by omega), Finsupp.single_zero]
   rfl
 
-open R_44 R_44.P156 in
-/-- **`RING_000044` is right McCoy.** -/
-@[dart_ring_property]
-theorem P_156_right_R_44 : P_156.right R_44 := by
-  intro f g hf _ hfg
-  set F : R_44[X] := ((opRingEquiv R_44).symm f).unop
-  set G : R_44[X] := ((opRingEquiv R_44).symm g).unop
-  have hcG : ∀ k, G.coeff k = (g.coeff k).unop := by
-    intro k
-    have := coeff_opRingEquiv ((opRingEquiv R_44).symm g) k
-    rw [RingEquiv.apply_symm_apply] at this
-    rw [this]
-    rfl
-  have hGF : G * F = 0 := by
-    have := congrArg (fun z => ((opRingEquiv R_44).symm z).unop) hfg
-    simpa [F, G] using this
-  have hF0 : F ≠ 0 := by
-    intro h0
-    apply hf
-    have h1 : (opRingEquiv R_44).symm f = 0 := MulOpposite.unop_injective h0
-    simpa using congrArg (opRingEquiv R_44) h1
-  have hGJ : ∀ k, G.coeff k ∈ J := by
-    by_contra hcon
-    push Not at hcon
-    exact hF0 ((eq_zero_of_exists_coeff_notMem G F hcon).2 hGF)
-  refine ⟨MulOpposite.op (E 0 1), fun h0 => E_ne_zero (by omega : 0 < 1)
-    (MulOpposite.op_injective (h0.trans MulOpposite.op_zero.symm)), AddMonoidAlgebra.ext <| Finsupp.ext fun k => ?_⟩
-  rw [coeff_C_mul, coeff_zero]
-  apply MulOpposite.unop_injective
-  rw [MulOpposite.unop_mul, MulOpposite.unop_op, MulOpposite.unop_zero, ← hcG]
-  apply R_44_coe_injective
-  change ((G.coeff k : R_44) : End ℚ V_44) * ((E 0 1 : R_44) : End ℚ V_44) = 0
-  rw [coe_E (by omega)]
-  exact S_44_mul_muMat_zero_one (hGJ k)
-
 end DartLean

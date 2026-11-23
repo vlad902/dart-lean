@@ -2,7 +2,7 @@ module
 
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Modules.PrincipalProjective
-public import DartLean.Slop.Rings.R_39.OffAnnihilator
+public import DartLean.Slop.Rings.R_39.Basic
 public import DartLean.Slop.Rings.R_39.Rickart
 
 @[expose] public section
@@ -235,15 +235,5 @@ theorem P_71_left_R_39 (prm : R_39.Param) : P_71.left (R_39 prm) := by
       · exact absurd ⟨x, hx, h⟩ hdiag
     rw [hLeq]
     infer_instance
-
-/-- `PROP_000071` for `RING_000039`, **right** — Chase's ring is not right semihereditary. -/
-@[dart_ring_property]
-theorem not_P_71_right_R_39 (prm : R_39.Param) : ¬ P_71.right (R_39 prm) := by
-  intro h
-  have hfg : (Ideal.span ({MulOpposite.op (R_39.offOne prm)} : Set (R_39 prm)ᵐᵒᵖ)).FG :=
-    Submodule.fg_span_singleton _
-  have hproj := h _ hfg
-  exact R_39_no_idempotent_generator
-    (exists_isIdempotentElem_ker_eq_span_of_projective (MulOpposite.op (R_39.offOne prm)))
 
 end DartLean

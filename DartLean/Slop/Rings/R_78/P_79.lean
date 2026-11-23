@@ -28,16 +28,11 @@ not a ring direct summand of `R`."*
 
 DART's `RING_000078` is the **upper** triangular `[[Q,S],[0,D]]`, i.e. the opposite of Faith–Page's
 ring; all of DART's recorded data for it is the consistent transpose (left singular ideal
-`[[0,S],[0,0]]`, right singular ideal `0`, left FPF and not right FPF).  The two proofs below are
+`[[0,S],[0,0]]`, right singular ideal `0`, left FPF and not right FPF).  The proof below is
 *not* Faith–Page's (which routes through their Theorem 5.1 on the closure of the singular ideal);
-they are direct, and in particular the right-hand refutation needs nothing about `Q` at all.
-
-* `not_P_79_right_R_78`: the right ideal `e·R` (`e = [[1,0],[0,0]]`) is cyclic and faithful — faithful
-  because `S_D ≅ D_D` is a faithful right `D`-module — but every `R`-map out of it lands in the
-  proper two-sided ideal `ReR = [[Q,S],[0,0]]`, so it is not a generator.
-* `P_79_left_R_78`: the mirror-image module `Rf` is *not* faithful (`ann(Rf) = [[M,0],[0,0]] ≠ 0`,
-  since `ann_Q(S) = M`), and that asymmetry is exactly what makes the left side work.  See the
-  docstring of `P_79_left_R_78`.
+it is direct.  The mirror-image module `Rf` is *not* faithful (`ann(Rf) = [[M,0],[0,0]] ≠ 0`,
+since `ann_Q(S) = M`), and that asymmetry is exactly what makes the left side work.  See the
+docstring of `P_79_left_R_78`.
 -/
 
 namespace R_78.FPF
@@ -162,7 +157,6 @@ theorem theta_smul (θ : M →ₗ[Q_78] Q_78) (t : (R_78 prm)) (m : M) : θ (t �
   conv_lhs => rw [hdec]
   rw [add_smul, add_smul, map_add, map_add, h1, h2, add_zero, add_zero,
     ← qsmul_def (prm := prm), map_smul, smul_eq_mul]
-
 
 theorem exists_functional_eq_one {K V : Type} [CommRing K] [AddCommGroup V] [Module K V]
     (hK : IsField K) {v : V} (hv : v ≠ 0) : ∃ f : V →ₗ[K] K, f v = 1 := by
@@ -372,11 +366,7 @@ theorem P_79_left_R_78 (prm : R_78.Param) : P_79.left (R_78 prm) := by
   rw [hres, hv, hm, mk78_add, add_zero, zero_add, zero_add]
   exact mk78_fst_snd t
 
-
 /-! ### The right-hand refutation: `e · R_78` is a f.g. faithful non-generator -/
-
-theorem e78_mul_self : (e78 prm) * (e78 prm) = (e78 prm) := by
-  rw [show (e78 prm) = mk78 1 0 0 from rfl, mk78_mul_mk78]; simp
 
 theorem e78_mul_o78 : (e78 prm) * (o78 prm) = (o78 prm) := by
   rw [show (e78 prm) = mk78 1 0 0 from rfl, show (o78 prm) = mk78 0 0 (n78 prm) from rfl, mk78_mul_mk78]; simp
@@ -401,8 +391,6 @@ theorem eq_zero_of_e78_o78 {x : (R_78 prm)} (h1 : (e78 prm) * x = 0) (h2 : (o78 
 noncomputable def u78 (prm : R_78.Param) : (R_78 prm)ᵐᵒᵖ := op (e78 prm)
 /-- `op [[0,1],[0,0]]`, the second element needed to see that `e·R_78` is faithful. -/
 noncomputable def w78 (prm : R_78.Param) : (R_78 prm)ᵐᵒᵖ := op (o78 prm)
-
-theorem u78_mul_self : (u78 prm) * (u78 prm) = (u78 prm) := by rw [u78, ← op_mul, e78_mul_self]
 
 /-- The right ideal `e · R_78`, as a left `R_78ᵐᵒᵖ`-module. -/
 abbrev Mod78 (prm : R_78.Param) : Type := ↥(Ideal.span ({(u78 prm)} : Set (R_78 prm)ᵐᵒᵖ))
@@ -448,53 +436,6 @@ noncomputable def chi : (R_78 prm)ᵐᵒᵖ →+ (D_78 prm) where
   map_add' _ _ := rfl
 
 theorem chi_one : chi (prm := prm) 1 = 1 := rfl
-
-theorem chi_mul_u78_mul (a c : (R_78 prm)ᵐᵒᵖ) : chi (a * (u78 prm) * c) = 0 := by
-  change ((a * (u78 prm) * c).unop : (R_78 prm)).fst.2 = 0
-  rw [unop_mul, unop_mul, u78, unop_op, R_78_fst_mul, R_78_fst_mul,
-    show ((e78 prm) : (R_78 prm)).fst = (1, 0) from mk78_fst 1 0 0]
-  simp
-
-/-- **`R_78` is not right FPF** (DART's `RING_000078 × PROP_000079`, `has_on_right = false`).
-
-`M = e·R_78` (`e = [[1,0],[0,0]]`) is cyclic, and faithful: `[[q,s],[0,0]]·[[a,n],[0,b]] = 0` for
-all `q, s` forces `a = n = 0` (take `q = 1`) and then `s·b = 0` for all `s ∈ S`, i.e. `b = 0`,
-because `S` is a faithful right `D`-module (indeed `S_D ≅ D_D`).  But every `R_78`-linear
-`g : M → R_78` has `g(x) = g(e)·x ∈ ReR`, and `ReR = [[Q,S],[0,0]]` is a *proper* two-sided ideal
-(its `(2,2)`-entry is always `0`), so no finite family of such maps can hit `1`. -/
-@[dart_ring_property]
-theorem not_P_79_right_R_78 (prm : R_78.Param) : ¬ P_79.right (R_78 prm) := by
-  intro hFPF
-  obtain ⟨n, f, hf⟩ := hFPF (Mod78 prm) inferInstance inferInstance
-  obtain ⟨v, hv⟩ := hf 1
-  set g : Fin n → ((Mod78 prm) →ₗ[(R_78 prm)ᵐᵒᵖ] (R_78 prm)ᵐᵒᵖ) :=
-    fun j => f ∘ₗ LinearMap.single (R_78 prm)ᵐᵒᵖ (fun _ : Fin n => (Mod78 prm)) j with hg
-  have hsum : ∑ j, g j (v j) = 1 := by
-    have hh : ∑ j, f (Pi.single j (v j)) = f (∑ j, Pi.single j (v j)) := (map_sum f _ _).symm
-    simpa [hg, Finset.univ_sum_single, hv] using hh
-  have hz : ∀ j, chi (g j (v j)) = 0 := by
-    intro j
-    obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (v j).property
-    have hvj : v j = r • (⟨(u78 prm), u78_mem⟩ : (Mod78 prm)) := by
-      apply Subtype.ext
-      rw [coe_smul]
-      simpa [smul_eq_mul] using hr.symm
-    have hu : (⟨(u78 prm), u78_mem⟩ : (Mod78 prm)) = (u78 prm) • (⟨(u78 prm), u78_mem⟩ : (Mod78 prm)) := by
-      apply Subtype.ext
-      rw [coe_smul]
-      simp [u78_mul_self]
-    have hgj : g j (v j) = r * ((u78 prm) * (g j ⟨(u78 prm), u78_mem⟩)) := by
-      rw [hvj, map_smul, smul_eq_mul]
-      congr 1
-      conv_lhs => rw [hu]
-      rw [map_smul, smul_eq_mul]
-    rw [hgj, ← mul_assoc]
-    exact chi_mul_u78_mul r _
-  have hchi : chi (1 : (R_78 prm)ᵐᵒᵖ) = 0 := by
-    rw [← hsum, map_sum]
-    simp [hz]
-  rw [chi_one] at hchi
-  exact one_ne_zero hchi
 
 end R_78.FPF
 

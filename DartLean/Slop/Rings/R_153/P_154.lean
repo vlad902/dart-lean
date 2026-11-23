@@ -179,16 +179,6 @@ theorem right_comparable (a b : ↥R_153Sub) :
 
 end R_153
 
-/-- `RING_000153` is a **uniserial domain** on the left (`PROP_000154`,
-`has_on_left = true`). -/
-@[dart_ring_property]
-theorem P_154_left_R_153 : P_154.left R_153 := by
-  refine ⟨inferInstance, fun I J => submodule_le_total_of_cyclic_comparable ?_ I J⟩
-  intro x y
-  rcases R_153.left_comparable y x with ⟨c, hc⟩ | ⟨c, hc⟩
-  · exact Or.inl ⟨c, hc⟩
-  · exact Or.inr ⟨c, hc⟩
-
 /-- `RING_000153` is a **uniserial domain** on the right (`PROP_000154`,
 `has_on_right = true`). -/
 @[dart_ring_property]

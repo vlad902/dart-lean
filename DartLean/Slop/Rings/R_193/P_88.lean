@@ -158,10 +158,4 @@ instance R_193_wfDvdMonoid : WfDvdMonoid R_193 :=
 @[dart_ring_property]
 theorem P_88_left_R_193 : P_88.left R_193 := Ideal.setOfPred_isPrincipal_wellFoundedOn_gt
 
-/-- `RING_000193 = Int(ℤ)` **has** `PROP_000088` (ACC on principal ideals), on the right. -/
-@[dart_ring_property]
-theorem P_88_right_R_193 : P_88.right R_193 :=
-  have hcomm : IsMulCommutative R_193 := inferInstance
-  RingProperty.right_of_isMulCommutative hcomm P_88_left_R_193
-
 end DartLean

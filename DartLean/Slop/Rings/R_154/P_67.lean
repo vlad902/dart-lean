@@ -155,9 +155,4 @@ theorem P_67_left_R_154 : P_67.left R_154 := by
   · exact isPrincipal_of_fg_le_Mideal hI hle
   · exact isPrincipal_of_fg_not_le_Mideal hI hle
 
-/-- **`PROP_000067` (Bézout) for `RING_000154`**, on both sides (DART records
-`has_on_left = has_on_right = true`); the right half is the involution of `P_163`. -/
-@[dart_ring_property]
-theorem P_67_right_R_154 : P_67.right R_154 := R_154.left_iff_right.mp P_67_left_R_154
-
 end DartLean

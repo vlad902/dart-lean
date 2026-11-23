@@ -138,59 +138,6 @@ end
 
 section
 
-/-- **The augmentation ideal is contained in every prime two-sided ideal of `⋀(V)`.**
-
-Not because it is nil (a nil ideal need *not* lie in every prime — that is exactly the gap
-between the upper and lower nilradicals), but for the much stronger reason that every monomial
-`E s` with `s ≠ ∅` satisfies `E s * r * E s = 0` for **all** `r` (`E159_conj_eq_zero`); the
-elementwise primeness criterion then puts `E s` in `P` directly. -/
-theorem mem_of_isPrimeIdeal_R_159 {P : TwoSidedIdeal R_159} (hP : IsPrimeIdeal P) {x : R_159}
-    (hx : ε159 x = 0) : x ∈ P := by
-  classical
-  have hmono : ∀ s : Finset ℕ, s.Nonempty → E159 s ∈ P := by
-    intro s hs
-    rcases hP.2 (E159 s) (E159 s) (fun r => by
-      rw [E159_conj_eq_zero hs r]; exact P.zero_mem) with h | h <;> exact h
-  rw [← basis159_sum_repr x]
-  refine TwoSidedIdeal.mem_asIdeal.mp (Submodule.sum_mem _ fun s hs => ?_)
-  have hsne : s.Nonempty := by
-    rcases Finset.eq_empty_or_nonempty s with rfl | h
-    · exact absurd (Finsupp.mem_support_iff.mp hs) (by rw [← ε159_eq_repr, hx]; simp)
-    · exact h
-  rw [Algebra.smul_def]
-  exact TwoSidedIdeal.mem_asIdeal.mpr (P.mul_mem_left _ _ (hmono s hsne))
-
-/-- **`PROP_000034` (2-primal) holds for `RING_000159`**, the Grassmann algebra `⋀(V)` with
-`dim V = ℵ₀` (DART `has_on_left = true`, symmetric).
-
-DART's reason, verbatim: *"Minimal primes must contain `mR` for any monomial since `mR` is
-nilpotent.  Thus the maximal ideal is the only minimal prime.  It is completely prime […]"*.
-
-Formalized in the sharper form DART's own reason suggests: `⋀(V)` has **exactly one** prime
-two-sided ideal, the augmentation ideal `m = ker ε` — every prime contains `m`
-(`mem_of_isPrimeIdeal_R_159`) and cannot contain anything else, since outside `m` every element
-is a unit.  And `m` is completely prime because `⋀(V)/m ≅ ℚ`.  Minimality is never used. -/
-@[dart_ring_property]
-theorem P_34_R_159 : P_34 R_159 := by
-  intro P hP
-  refine ⟨(asIdeal_ne_top_iff P).mpr hP.1.1, ?_⟩
-  intro a b hab
-  by_cases ha : ε159 a = 0
-  · exact Or.inl (TwoSidedIdeal.mem_asIdeal.mpr (mem_of_isPrimeIdeal_R_159 hP.1 ha))
-  by_cases hb : ε159 b = 0
-  · exact Or.inr (TwoSidedIdeal.mem_asIdeal.mpr (mem_of_isPrimeIdeal_R_159 hP.1 hb))
-  exfalso
-  obtain ⟨u, hu⟩ := (isUnit_of_ε159_ne_zero ha).mul (isUnit_of_ε159_ne_zero hb)
-  refine hP.1.1 ?_
-  rw [← TwoSidedIdeal.one_mem_iff]
-  have h1 : (1 : R_159) = (↑u⁻¹ : R_159) * (a * b) := by rw [← hu, u.inv_mul]
-  rw [h1]
-  exact P.mul_mem_left _ _ (TwoSidedIdeal.mem_asIdeal.mp hab)
-
-end
-
-section
-
 /-- **`PROP_000051` (polynomial identity) holds for `RING_000159`** (the Grassmann algebra
 `⋀(V)` with `dim V = ℵ₀`), DART's `has_on_left = true` (a symmetric property).
 
@@ -294,12 +241,6 @@ theorem P_87_left_R_159 : P_87.left R_159 := by
     exact fg_ker_syz159 a
   exact Module.finitePresentation_of_free_of_surjective l hlsurj hlker
 
-/-- **`PROP_000087` (coherent) holds on the right for `RING_000159`**, by the reversal
-anti-automorphism. -/
-@[dart_ring_property]
-theorem P_87_right_R_159 : P_87.right R_159 :=
-  (RingProperty.left_iff_right_of_antiAutomorphic R_159_antiAutomorphic).mp P_87_left_R_159
-
 end
 
 section
@@ -370,12 +311,6 @@ theorem P_105_left_R_159 : P_105.left R_159 := by
   have hmemJ : E159 (W ∪ V) ∈ J := hq ▸ J.mul_mem_left q hVJ
   have : E159 (W ∪ V) ∈ (⊥ : Ideal R_159) := hIJ ▸ Submodule.mem_inf.mpr ⟨hmemI, hmemJ⟩
   exact E159_ne_zero _ (Submodule.mem_bot _ |>.mp this)
-
-/-- The right-handed half of `PROP_000105` for `RING_000159`, via the anti-automorphism
-(word reversal, `CliffordAlgebra.reverseOpEquiv`). -/
-@[dart_ring_property]
-theorem P_105_right_R_159 : P_105.right R_159 :=
-  (RingProperty.left_iff_right_of_antiAutomorphic R_159_antiAutomorphic).mp P_105_left_R_159
 
 end
 

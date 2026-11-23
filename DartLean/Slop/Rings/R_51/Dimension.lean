@@ -54,7 +54,7 @@ theorem R_51_card_op_eq : #(R_51ᵐᵒᵖ) = Cardinal.continuum := by
 /-! # `DIM_000002` (composition length) for `RING_000051`: `∞` on both sides
 
 `R_51 = 𝔽₂[ℝ≥0]/(X^t : t > 1)` fails the descending chain condition on annihilators
-(`not_P_90_left_R_51` / `not_P_90_right_R_51`: the annihilators of `X^{sₙ}` with `sₙ = 1/2 + 1/(n+2)`
+(`¬ P_90.left R_51` / `¬ P_90.right R_51`: the annihilators of `X^{sₙ}` with `sₙ = 1/2 + 1/(n+2)`
 strictly decrease) — this is DART's own recorded reason for `PROP_000090`, and it is exactly
 DART's stated route to `PROP_000063` being false on the right ("Logic 6: Artinian on the right
 ===> DCC annihilator on the right").  Left annihilators are left ideals, so an Artinian ring

@@ -143,16 +143,6 @@ end
 
 section
 
-/-- `ℤ_S`, `S = ((2) ∪ (3))ᶜ`, is excellent: DART's reason is "localization of an excellent ring
-(the integers)".  `ℤ` is excellent (Stacks 07QS) and each conjunct passes to localizations. -/
-@[dart_ring_property]
-theorem P_136_R_55 : P_136 R_55 :=
-  P_136_of_isLocalization ℤ isGrothendieckRing_int isJ2_int S_55 R_55
-
-end
-
-section
-
 /-- DART records `RING_000055 × PROP_000145` as **has**: "semilocal Noetherian domain with
 dimension 1".  Formalized through the cheaper criterion of `GoldmanDimension.lean`: `R_55` is a
 PID (hence `Ring.DimensionLEOne`) and `6 ≠ 0` lies in its Jacobson radical, so every nonzero

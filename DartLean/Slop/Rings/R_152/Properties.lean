@@ -73,11 +73,6 @@ theorem P_63_left_R_152 : P_63.left R_152 := by
   dsimp [P_63, RingProperty.left]
   infer_instance
 
-@[dart_ring_property]
-theorem P_63_right_R_152 : P_63.right R_152 := by
-  dsimp [P_63, RingProperty.right]
-  infer_instance
-
 end
 
 section

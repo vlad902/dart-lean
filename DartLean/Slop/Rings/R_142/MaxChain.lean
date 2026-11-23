@@ -23,8 +23,8 @@ form a chain with scalar corners (`CornerChain.P_148_left_of_chain`):
 
 using `S₀ = S e₀ S` (every finite-rank operator is a sum of `u e₀ v`).  The chain hypotheses are
 left–right symmetric, so this gives `P_148` on both sides.  The theorems are named
-`R_142.P_148_left_chain` / `R_142.P_148_right_chain` (the cells `P_148_left_R_142` /
-`P_148_right_R_142` are separate). -/
+`R_142.P_148_left_chain` / `R_142.P_148_right_chain` (the cells `P_148.left R_142` /
+`P_148.right R_142` are separate). -/
 
 namespace R_142
 

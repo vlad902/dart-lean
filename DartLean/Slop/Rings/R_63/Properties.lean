@@ -34,24 +34,11 @@ section
 (`TrivSqZeroExt.mem_jacobson_iff`): `J(R_63)` is exactly the kernel of the projection
 `R_63 ↠ ℤ`, and `ℤ` is not Artinian. -/
 
-/-- `PROP_000024` (semilocal) fails for `RING_000063`. -/
-@[dart_ring_property]
-theorem not_P_24_R_63 : ¬ P_24 R_63.{u} := by
-  change ¬ P_24 (TrivSqZeroExt ℤ Pru2.PruferTwo.{u})
-  refine SemilocalRefute.not_P_24_of_surjective (TrivSqZeroExt.fstRingHom ℤ Pru2.PruferTwo.{u})
-    (fun n => ⟨TrivSqZeroExt.inl n, by simp⟩) ?_ SemilocalRefute.not_isArtinianRing_int
-  intro x hx
-  have h := TrivSqZeroExt.mem_jacobson_iff.mp hx
-  rw [jacobson_int_eq_bot, Ideal.mem_bot] at h
-  rw [RingHom.mem_ker, TrivSqZeroExt.fstRingHom_apply]
-  exact h
-
 end
 
 section
 
 universe u
-
 
 /-! ### `RING_000063` is Bézout (`PROP_000067`, recorded **true**)
 
@@ -67,16 +54,11 @@ theorem isBezout_R_63 : IsBezout (TrivSqZeroExt ℤ Pru2.PruferTwo.{u}) :=
 @[dart_ring_property]
 theorem P_67_left_R_63 : P_67.left R_63.{u} := isBezout_R_63
 
-@[dart_ring_property]
-theorem P_67_right_R_63 : P_67.right R_63.{u} :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_67_left_R_63
-
 end
 
 section
 
 universe u
-
 
 /-! ### `RING_000063` has a simple socle (`PROP_000098`, recorded **true** on the right)
 
@@ -89,16 +71,11 @@ commutative, so the left and right cells agree. -/
 theorem P_98_left_R_63 : P_98.left R_63.{u} :=
   P_98_of_isLeast _ R_63T.socleGen_ne_bot R_63T.socleGen_le
 
-@[dart_ring_property]
-theorem P_98_right_R_63 : P_98.right R_63.{u} :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_98_left_R_63
-
 end
 
 section
 
 universe u
-
 
 /-! ### `RING_000063` has an essential socle (`PROP_000101`, recorded **true** on the right)
 
@@ -108,10 +85,6 @@ is contained in — hence meets — every nonzero ideal. -/
 @[dart_ring_property]
 theorem P_101_left_R_63 : P_101.left R_63.{u} :=
   P_101_of_isLeast _ R_63T.socleGen_ne_bot R_63T.socleGen_le
-
-@[dart_ring_property]
-theorem P_101_right_R_63 : P_101.right R_63.{u} :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_101_left_R_63
 
 end
 
@@ -129,7 +102,6 @@ section
 
 universe u
 
-
 /-- **`RING_000063` is universally Japanese** (`PROP_000139`): a finite-type `R_63`-domain kills
 the nil ideal `0 ⋉ ℤ(2^∞)`, so it is a finite-type `ℤ`-domain, and `ℤ` is universally Japanese
 (Nagata; "UJmin", `NilKernel.P_139_of_surjective_of_ker_le_nilradical`). -/
@@ -143,7 +115,6 @@ end
 section
 
 universe u
-
 
 /-- **`RING_000063` is J-1** (`PROP_000141`): its regular locus is the basic open `D((2, 0))`
 (`R_63.regularLocus_eq`): `T_(p) = ℤ_(p)` for `p` odd, `T_(0) = ℚ`, while `T_(2)` is not
@@ -161,7 +132,6 @@ section
 
 universe u
 
-
 /-- DART records `PROP_000149` (countable) as **true** for `RING_000063`, the trivial extension
 `T(ℤ, ℤ(2^∞))`: as a set it is `ℤ × (ℚ ⧸ ℤ_(2))`, a product of two countable groups. -/
 @[dart_ring_property]
@@ -176,7 +146,6 @@ end
 section
 
 universe u
-
 
 /-- `R_63 = T(ℤ, ℤ(2^∞))` is subdirectly irreducible, in every universe: essential simple socle
 (`P_101`, `P_98`) via `LOG_581`. -/

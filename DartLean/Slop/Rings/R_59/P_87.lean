@@ -71,9 +71,4 @@ end R_59
 theorem P_87_left_R_59 : P_87.left R_59 :=
   R_59.PrefixLength.P_87_left_monoidAlgebra (k := ℚ) R_59.S59
 
-/-- **`RING_000059` is right coherent** (`PROP_000087`), via the involution. -/
-@[dart_ring_property]
-theorem P_87_right_R_59 : P_87.right R_59 :=
-  RingProperty.right_of_starRing R_59.Inv.starRing P_87_left_R_59
-
 end DartLean

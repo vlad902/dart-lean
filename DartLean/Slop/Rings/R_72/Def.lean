@@ -38,7 +38,7 @@ cardinality (`DIM_000003`).
 * Cardinality `512` (`DIM_000003`) — `R_72_natCard_eq`.
 * Jacobson radical = *"the elements with `a = b = c = d = r = 0`"* (`SUBSET_000001`) —
   `R_72_jacobson_eq`, with the subset itself spelled out as `J_72`.
-* Krull dimension `0` (`DIM_000001`) — a consequence of finiteness, see `P_43_R_72`.
+* Krull dimension `0` (`DIM_000001`) — a consequence of finiteness, see `P_43 R_72`.
 -/
 
 /-! ### The parametrized matrix -/

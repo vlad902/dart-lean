@@ -258,60 +258,6 @@ If every word of `u` ends in `b`, then concatenating a word of `u` with a word o
 never creates an `aa`, so the coefficient of `w₀ ++ w₁` in `u·d` — for `w₀`, `w₁` words of maximal
 length in `u`, `d` — is the product of the two leading coefficients.  In particular `u·d ≠ 0`. -/
 
-theorem ev_mul_top_coeff {u d : R_112} (hu : ev u ∈ endSupp 1) {w₀ w₁ : Word}
-    (hw₀ : w₀ ∈ (ev u).support) (hw₁ : w₁ ∈ (ev d).support)
-    (hw₀max : ∀ p ∈ (ev u).support, p.length ≤ w₀.length)
-    (hw₁max : ∀ q ∈ (ev d).support, q.length ≤ w₁.length) :
-    ev (u * d) (w₀ ++ w₁) = (ev u) w₀ * (ev d) w₁ := by
-  have hlast : ∀ p ∈ (ev u).support, p.getLast? = some 1 := fun p hp =>
-    (Finsupp.mem_supported ℚ (ev u)).1 hu hp
-  rw [ev_mul, Finsupp.sum, Finsupp.finsetSum_apply]
-  have hterm : ∀ p ∈ (ev u).support,
-      ((ev u) p • repV (mon p) (ev d)) (w₀ ++ w₁)
-        = ∑ q ∈ (ev d).support, (if p ++ q = w₀ ++ w₁ then (ev u) p * (ev d) q else 0) := by
-    intro p hp
-    have hpr : Reduced p := reduced_of_mem_support_ev hp
-    have hexp : repV (mon p) (ev d) = (ev d).sum fun q c => Finsupp.single (p ++ q) c := by
-      conv_lhs => rw [← Finsupp.sum_single (ev d)]
-      rw [map_finsuppSum]
-      refine Finsupp.sum_congr fun q hq => ?_
-      exact repV_mon_single p q _
-        (reduced_append hpr (reduced_of_mem_support_ev hq) (hlast p hp))
-    rw [hexp, Finsupp.smul_apply, Finsupp.sum, Finsupp.finsetSum_apply, smul_eq_mul,
-      Finset.mul_sum]
-    refine Finset.sum_congr rfl fun q _ => ?_
-    rw [Finsupp.single_apply]
-    split_ifs <;> simp
-  rw [Finset.sum_congr rfl hterm, Finset.sum_eq_single_of_mem w₀ hw₀]
-  · rw [Finset.sum_eq_single_of_mem w₁ hw₁]
-    · rw [ite_eq_left rfl]
-    · intro q _ hqne
-      exact ite_eq_right fun hc => hqne (List.append_inj hc rfl).2
-  · intro p hp hpne
-    refine Finset.sum_eq_zero fun q hq => ite_eq_right fun hc => hpne ?_
-    have hlen : p.length = w₀.length := by
-      have := congrArg List.length hc
-      simp only [List.length_append] at this
-      have h0 := hw₀max p hp
-      have h1 := hw₁max q hq
-      omega
-    exact (List.append_inj hc hlen).1
-
-/-- **If every word of `u` ends in `b`, then `u` is not a left zero divisor.** -/
-theorem mul_ne_zero_of_endSupp_one {u d : R_112} (hu : ev u ∈ endSupp 1) (hu0 : u ≠ 0)
-    (hd0 : d ≠ 0) : u * d ≠ 0 := by
-  have hune : (ev u).support.Nonempty :=
-    Finsupp.support_nonempty_iff.mpr fun h => hu0 (ev_eq_zero_iff.mp h)
-  have hdne : (ev d).support.Nonempty :=
-    Finsupp.support_nonempty_iff.mpr fun h => hd0 (ev_eq_zero_iff.mp h)
-  obtain ⟨w₀, hw₀, hw₀max⟩ := Finset.exists_max_image (ev u).support List.length hune
-  obtain ⟨w₁, hw₁, hw₁max⟩ := Finset.exists_max_image (ev d).support List.length hdne
-  intro hzero
-  have hconv := ev_mul_top_coeff hu hw₀ hw₁ hw₀max hw₁max
-  rw [ev_eq_zero_iff.mpr hzero] at hconv
-  exact (mul_ne_zero (Finsupp.mem_support_iff.mp hw₀) (Finsupp.mem_support_iff.mp hw₁))
-    (by simpa using hconv.symm)
-
 end R_112
 
 end DartLean

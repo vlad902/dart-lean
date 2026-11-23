@@ -17,15 +17,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_7 : P_1 R_7 := by
-  dsimp [P_1, R_7]
-  infer_instance
-
-end
-
-section
-
 open Polynomial
 
 /-! ### `RING_000007` (`ℚ[x]`) does not have stable range 1
@@ -73,16 +64,6 @@ noncomputable instance R_7_algebraRat : Algebra ℚ R_7 :=
 
 instance R_7_finiteType : Algebra.FiniteType ℚ R_7 :=
   inferInstanceAs (Algebra.FiniteType ℚ (Polynomial ℚ))
-
-/-- `ℚ[x]` is excellent: DART's reason is "finite extension of an excellent ring (a field)".
-A finitely generated algebra over a field is a G-ring (Stacks 07PV), J-2 (Stacks 07QU) and
-universally catenary — see `DartLean/Slop/Excellence/FieldExcellent.lean`. -/
-@[dart_ring_property]
-theorem P_136_R_7 : P_136 R_7 := by
-  dsimp [P_136, R_7]
-  exact ⟨⟨⟨mul_comm⟩⟩, ⟨isGrothendieckRing_of_finiteType_field R_7 R_7_finiteType,
-    isJ2_of_finiteType_field R_7 R_7_finiteType⟩,
-    isUniversallyCatenaryRing_of_finiteType_field R_7 R_7_finiteType⟩
 
 end
 

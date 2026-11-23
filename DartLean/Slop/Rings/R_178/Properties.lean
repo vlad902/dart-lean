@@ -32,9 +32,7 @@ theorem R_178_ringKrullDim_eq : ringKrullDim R_178 = 0 := by
   have h := ((Ring.krullDimLE_zero_and_isLocalRing_tfae R_178).out 3 1 rfl rfl).mp key
   exact (ringKrullDimZero_iff_ringKrullDim_eq_zero).mp h.1
 
-
 end
-
 
 section
 
@@ -71,11 +69,6 @@ theorem P_63_left_R_178 : P_63.left R_178 := by
     Ring.krullDimLE_iff.mpr R_178_ringKrullDim_eq.le
   exact IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
 
-/-- **`RING_000178` is right Artinian** (`PROP_000063`). -/
-@[dart_ring_property]
-theorem P_63_right_R_178 : P_63.right R_178 :=
-  P_63.well_defined (RingEquiv.toOpposite R_178) P_63_left_R_178
-
 end
 
 section
@@ -91,11 +84,6 @@ are totally ordered (`R_178_preValuationRing`, in `Def.lean`). -/
 theorem P_76_left_R_178 : P_76.left R_178 :=
   have := R_178_preValuationRing
   P_76_left_of_preValuationRing R_178
-
-/-- **`RING_000178` is right uniserial** (`PROP_000076`). -/
-@[dart_ring_property]
-theorem P_76_right_R_178 : P_76.right R_178 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_76_left_R_178
 
 end
 

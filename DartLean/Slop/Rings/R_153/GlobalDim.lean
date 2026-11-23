@@ -185,14 +185,4 @@ theorem exists_gen (I : Ideal R) (hI : I ≠ ⊥) :
 
 end R_153
 
-open R_153 in
-/-- `RING_000153` is **not left hereditary**. -/
-@[dart_ring_property]
-theorem not_P_70_left_R_153 : ¬ P_70.left R_153 := fun h => not_projective_K0 (h K0)
-
-/-- `RING_000153` is **not right hereditary**. -/
-@[dart_ring_property]
-theorem not_P_70_right_R_153 : ¬ P_70.right R_153 := fun h =>
-  not_P_70_left_R_153 (R_153.left_iff_right.mpr h)
-
 end DartLean

@@ -72,27 +72,12 @@ instance R_61_isRegularRing : IsRegularRing R_61 := by
 instance R_61_isRegularLocalRing : IsRegularLocalRing R_61 :=
   IsRegularLocalRing.of_isRegularRing_of_isLocalRing R_61
 
-/-- DART records `RING_000061 × PROP_000116` ("regular") as **has**. -/
-@[dart_ring_property]
-theorem P_116_R_61 : P_116 R_61 := by
-  dsimp [P_116]
-  exact ⟨⟨⟨mul_comm⟩⟩, inferInstance⟩
-
 end
 
 section
 
 instance Q2_61_finiteType : Algebra.FiniteType ℚ Q2_61 :=
   inferInstanceAs (Algebra.FiniteType ℚ (MvPolynomial (Fin 2) ℚ))
-
-/-- `ℚ[X, Y]_{(X, Y)}` is excellent: DART's reason is "localization of a finite extension of an
-excellent ring (the rationals)".  `ℚ[X, Y]` is a finitely generated algebra over a field, hence
-excellent, and each conjunct passes to localizations. -/
-@[dart_ring_property]
-theorem P_136_R_61 : P_136 R_61 :=
-  P_136_of_isLocalization Q2_61
-    (isGrothendieckRing_of_finiteType_field Q2_61 Q2_61_finiteType)
-    (isJ2_of_finiteType_field Q2_61 Q2_61_finiteType) m_61.primeCompl R_61
 
 end
 

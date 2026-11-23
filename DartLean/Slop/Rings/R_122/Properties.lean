@@ -31,26 +31,6 @@ end
 
 section
 
-/-- **`PROP_000081` (Kasch) for `RING_000122`, on the left.** DaRT's reason (`LOG_000084`):
-pseudo-Frobenius iff Kasch and self-injective. `R_122` is commutative, so this is also DaRT's
-right-sided entry. -/
-@[dart_ring_property]
-theorem P_81_left_R_122 : P_81.left R_122 := (T_84.mp R_122.P_78_left_R_122).1
-
-end
-
-section
-
-/-- **`PROP_000095` (principally injective) for `RING_000122`, on the left.** DaRT's reason
-(`LOG_000090`): self-injective implies principally injective; `R_122` is self-injective
-(`R_122.P_80_left`). `R_122` is commutative, so this is also DaRT's right-sided entry. -/
-@[dart_ring_property]
-theorem P_95_left_R_122 : P_95.left R_122 := T_90_mirror R_122.P_80_left
-
-end
-
-section
-
 /-- **`R_122 = T(ℤ₂, ℚ₂/ℤ₂)` has a simple socle** (`PROP_000098`): every nonzero ideal contains
 `(0, 1/2)` (`R_122.soc_mem_of_ne_bot`), so `(0, 1/2)` spans the unique minimal ideal, which is the
 whole socle.  DART records `true`. -/
@@ -72,15 +52,6 @@ theorem P_98_left_R_122 : P_98.left R_122 := by
     · exact absurd h hne
     · exact h.ge
   rw [hsoc]; exact hA
-
-end
-
-section
-
-/-- **`PROP_000103` (finitely cogenerated) for `RING_000122`, on the left** (proved as
-`R_122.P_103_left`). `R_122` is commutative, so this is also DaRT's right-sided entry. -/
-@[dart_ring_property]
-theorem P_103_left_R_122 : P_103.left R_122 := R_122.P_103_left
 
 end
 

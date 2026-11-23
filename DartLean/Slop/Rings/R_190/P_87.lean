@@ -154,10 +154,4 @@ theorem not_P_87_left_R_190 (prm : R_190.Param) : ¬ P_87.left (R_190 prm) := by
   rw [this] at hker
   exact not_fg_lannA prm hker
 
-/-- **`PROP_000087` (coherent) fails on the right for `RING_000190`**, by the anti-automorphism
-`opEquiv_190`. -/
-@[dart_ring_property]
-theorem not_P_87_right_R_190 (prm : R_190.Param) : ¬ P_87.right (R_190 prm) := fun h =>
-  not_P_87_left_R_190 prm (P_87.well_defined (opEquiv_190 prm).symm h)
-
 end DartLean

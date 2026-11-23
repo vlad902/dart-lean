@@ -144,15 +144,6 @@ cell follows.
 The maximality of the order `ℤ[√-5]` is `R_77_isIntegrallyClosed`: `-5 ≡ 3 mod 4`, so
 `ℤ[√-5] = 𝓞_{ℚ(√-5)}`. -/
 
-@[dart_ring_property]
-theorem P_70_left_R_77 : P_70.left R_77 :=
-  have : IsDedekindDomain R_77 := P_111_R_77.2
-  fun I ↦ T_267Aux.projective_of_isDedekindDomain I
-
-@[dart_ring_property]
-theorem P_70_right_R_77 : P_70.right R_77 :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ P_70_left_R_77
-
 end
 
 section
@@ -237,12 +228,6 @@ theorem not_P_114_R_77 : ¬ P_114 R_77 := by
 end
 
 section
-
-/-- `ℤ[√−5]` is excellent: DART's reason is "finite extension of an excellent ring (the
-integers)". -/
-@[dart_ring_property]
-theorem P_136_R_77 : P_136 R_77 :=
-  P_136_of_finiteType_int (Zsqrtd (-5)) inferInstance
 
 /-- `ℤ[√-5] = R_77` is not Bézout: a Noetherian Bézout domain is a PID, hence a UFD, contradicting
 `not_P_114_R_77`. -/

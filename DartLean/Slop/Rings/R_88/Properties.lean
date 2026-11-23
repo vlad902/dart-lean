@@ -22,17 +22,6 @@ namespace DartLean
 
 section
 
-/-- `RING_000088` (`ℝ[x₁, x₂, …]`) does **not** have stable range 1 (`PROP_000027`).  The sphere
-ring `R_202` is an image of `R_88` (`RR_194`) and lacks it (`not_P_27_R_202`); stable range 1
-passes to quotients (`MP_4_P_27`). -/
-@[dart_ring_property]
-theorem not_P_27_R_88 : ¬ P_27 R_88 := fun h =>
-  not_P_27_R_202 (RR_194.left_of_MP_4 MP_4_P_27 h)
-
-end
-
-section
-
 /-! ### `RING_000088` (`ℝ[x₀, x₁, x₂, …]`) is coherent (`PROP_000087`)
 
 A polynomial ring over a Noetherian commutative ring in any number of variables is coherent
@@ -164,18 +153,6 @@ theorem not_P_142_R_88 : ¬ P_142 R_88 :=
   not_P_142_of_dense_singular R_88 fun f hf => by
     obtain ⟨q, hfq, hq⟩ := R_88.exists_singular f hf
     exact ⟨q, hfq, fun hreg => hq hreg.toIsNoetherian⟩
-
-end
-
-section
-
-@[dart_ring_property]
-theorem not_P_149_R_88 : ¬ P_149 R_88 := by
-  dsimp [P_149]
-  intro h
-  have hle : Cardinal.mk R_88 ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
-  rw [R_88_card_eq] at hle
-  exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
 
 end
 

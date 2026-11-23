@@ -33,7 +33,7 @@ linear `π`, the chain `coordPrime n i`, `n ≤ ringKrullDim`, and `ringKrullDim
 `Hadamard.lean` (`maximalIdeal_eq_span_coord : 𝔪 = (x_0, …, x_{n-1})`), `PowerSeries.lean`
 (convergent `MvPowerSeries` ↔ analytic germs: `exists_series_of_analyticAt`, `analyticAt_ev`),
 `Division.lean` (Weierstrass division, `exists_division`), `Noetherian.lean`
-(`isNoetherianRing`, Rückert's basis theorem), `P_64_left_R_136` (`P_generated.lean`), `P_115_R_136` (`Properties.lean`; regular local).
+(`isNoetherianRing`, Rückert's basis theorem), `P_115_R_136` (`Properties.lean`; regular local).
 `Derivations.lean` (`∂/∂zᵢ` as derivations, `partialDeriv`), `P_136_R_136` in `Properties.lean` (excellent, via
 Matsumura's weak Jacobian condition, `DartLean/Slop/CommutativeAlgebra/WeakJacobianCondition.lean`). -/
 

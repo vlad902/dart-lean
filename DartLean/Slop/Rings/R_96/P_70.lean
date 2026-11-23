@@ -213,10 +213,4 @@ instance isPrincipalIdealRing_S_96 : IsPrincipalIdealRing S_96 :=
 @[dart_ring_property]
 theorem P_70_left_R_96 : P_70.left R_96 := R_96.projective_ideal S_96
 
-/-- `RING_000096` **has** `PROP_000070` (hereditary), right cell (`R_96` is commutative). -/
-@[dart_ring_property]
-theorem P_70_right_R_96 : P_70.right R_96 := by
-  have hcomm : IsMulCommutative R_96 := ⟨⟨mul_comm⟩⟩
-  exact RingProperty.right_of_isMulCommutative hcomm P_70_left_R_96
-
 end DartLean

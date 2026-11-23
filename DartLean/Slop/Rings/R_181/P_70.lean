@@ -353,10 +353,4 @@ theorem not_P_70_left_R_181 : ¬ P_70.left R_181 := by
   rw [h4] at h2
   exact zero_ne_one h2
 
-/-- **`RING_000181` is not right hereditary** (`PROP_000070`, DART side `3`), via the
-involution. -/
-@[dart_ring_property]
-theorem not_P_70_right_R_181 : ¬ P_70.right R_181 := fun h =>
-  not_P_70_left_R_181 (R_181.left_of_right h)
-
 end DartLean

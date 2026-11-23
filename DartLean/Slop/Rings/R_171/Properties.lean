@@ -327,12 +327,6 @@ theorem P_67_left_R_171 (prm : R_171.Param.{u}) : P_67.left (R_171 prm) := by
     obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.1 hx
     exact I.smul_mem r (f 1).property
 
-/-- `RING_000171` is right Bézout. -/
-@[dart_ring_property]
-theorem P_67_right_R_171 (prm : R_171.Param.{u}) : P_67.right (R_171 prm) := by
-  obtain ⟨_⟩ := P_163_R_171 prm
-  exact P_67.well_defined (starRingEquiv (R := R_171 prm)) (P_67_left_R_171 prm)
-
 end
 
 section

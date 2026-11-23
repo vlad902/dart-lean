@@ -44,18 +44,6 @@ end
 
 section
 
-/-- **`PROP_000051` (polynomial identity) holds for `RING_000014`.**  `P_51_UT` (in
-`P_51/Meta.lean`): the product of `n` commutators over disjoint variable blocks is a monic
-identity, since it is a product of `n` strictly upper triangular elements. -/
-@[dart_ring_property]
-theorem P_51_R_14 (prm : R_14.Param) : P_51 (R_14 prm) := by
-  dsimp [P_51]
-  exact P_51_UT prm.n ℚ
-
-end
-
-section
-
 /-! ### `PROP_000070` (hereditary) for `RING_000014`, both sides
 
 DaRT records `has_on_left = has_on_right = True`, both directly input, with the reason
@@ -68,11 +56,6 @@ transported along the antidiagonal reflection `UpperTri.antiEquivOp : T_n(K) ≃
 @[dart_ring_property]
 theorem P_70_left_R_14 (prm : R_14.Param) : P_70.left (R_14 prm) :=
   UpperTri.projective_ideal_UT (K := ℚ) (m := prm.n)
-
-/-- **`RING_000014` is right hereditary** (`PROP_000070`, `has_on_right`). -/
-@[dart_ring_property]
-theorem P_70_right_R_14 (prm : R_14.Param) : P_70.right (R_14 prm) :=
-  P_70.well_defined (UpperTri.antiEquivOp prm.n ℚ) (P_70_left_R_14 prm)
 
 end
 
@@ -94,11 +77,6 @@ theorem P_77_left_R_14 (prm : R_14.Param) : P_77.left (R_14 prm) := by
   change P_77.left (UpperTri.UT prm.n ℚ)
   refine ⟨ULift (Fin prm.n), ?_⟩
   exact UpperTri.serial_data_UT prm.n ℚ Equiv.ulift
-
-/-- **`RING_000014` is right serial** (`PROP_000077`, `has_on_right`). -/
-@[dart_ring_property]
-theorem P_77_right_R_14 (prm : R_14.Param) : P_77.right (R_14 prm) :=
-  P_77.well_defined (UpperTri.antiEquivOp prm.n ℚ) (P_77_left_R_14 prm)
 
 end
 

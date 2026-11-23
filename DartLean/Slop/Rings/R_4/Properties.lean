@@ -37,14 +37,4 @@ theorem P_60_R_4 : P_60 R_4 := by
 
 end
 
-section
-
-@[dart_ring_property]
-theorem not_P_149_R_4 : ¬ P_149 R_4 := by
-  dsimp [P_149]
-  rw [← Cardinal.mk_le_aleph0_iff, R_4_card_eq]
-  exact not_le.mpr Cardinal.aleph0_lt_continuum
-
-end
-
 end DartLean

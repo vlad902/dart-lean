@@ -533,7 +533,7 @@ about countable sets.
 ## Both sides
 
 `R_189` is involutive (`P_163_R_189`), i.e. anti-isomorphic to itself, so left and right
-primitivity coincide here and `not_P_74_right_R_189` follows from the left statement by
+primitivity coincide here and `¬ P_74.right R_189` follows from the left statement by
 `RingProperty.left_iff_right_of_antiAutomorphic`.  (This is also ABR Proposition 2.2:
 `L_K(E)ᵒᵖ ≅ L_K(E)`.)
 -/
@@ -541,12 +541,6 @@ primitivity coincide here and `not_P_74_right_R_189` follows from the left state
 namespace R_189
 
 open CohnPath
-
-/-- `R_189` is anti-automorphic: its Leavitt involution `v ↦ v`, `e ↦ e*`, `e* ↦ e` gives a ring
-isomorphism onto the opposite ring (ABR Proposition 2.2). -/
-theorem antiAutomorphic_R_189 : P_162 R_189 := by
-  let := R_189.starRing
-  exact ⟨starRingEquiv⟩
 
 /-- **`RING_000189` is not left primitive** (`PROP_000074`, `has_on_left = false`).
 
@@ -559,13 +553,6 @@ Cuntz–Krieger system.  ABR Proposition 5.6, in the form
 theorem not_P_74_left_R_189 : ¬ P_74.left R_189 :=
   CohnPath.not_left_primitive_of_uncountable (K := ℚ) S189 adjoin_gens_eq_top
     (fun x => (finite_reach_to_189 x).countable) not_countable_univ_189 pv_ne_zero
-
-/-- **`RING_000189` is not right primitive** (`PROP_000074`, `has_on_right = false`), by the
-involution. -/
-@[dart_ring_property]
-theorem not_P_74_right_R_189 : ¬ P_74.right R_189 := fun h =>
-  not_P_74_left_R_189
-    ((RingProperty.left_iff_right_of_antiAutomorphic antiAutomorphic_R_189).mpr h)
 
 end R_189
 

@@ -26,21 +26,6 @@ section
 The substitution `x ↦ X`, `y ↦ 0` is a ring hom `ℚ[x, y] →+* ℚ[X]` sending the unimodular pair
 `(x, 1 - x²)` (witnessed by `x`) to `(X, 1 - X²)`, and `X + s(1 - X²)` is never a unit of `ℚ[X]`. -/
 
-/-- `PROP_000027` (stable range 1) fails for `RING_000207`. -/
-@[dart_ring_property]
-theorem not_P_27_R_207 : ¬ P_27 R_207 := by
-  let φ : R_207 →+* Polynomial ℚ :=
-    (MvPolynomial.aeval (fun i : Fin 2 => if i = 0 then Polynomial.X else 0) :
-      MvPolynomial (Fin 2) ℚ →ₐ[ℚ] Polynomial ℚ).toRingHom
-  have hx : φ (MvPolynomial.X 0) = Polynomial.X := by
-    change MvPolynomial.aeval (fun i : Fin 2 => if i = 0 then (Polynomial.X : Polynomial ℚ) else 0)
-      (MvPolynomial.X 0 : MvPolynomial (Fin 2) ℚ) = Polynomial.X
-    simp
-  refine StableRangeRefute.not_isStableRange1_of_hom φ (MvPolynomial.X 0)
-    (1 - MvPolynomial.X 0 ^ 2) (MvPolynomial.X 0) (by unfold R_207; ring) fun s => ?_
-  rw [map_sub, map_one, map_pow, hx]
-  exact StableRangeRefute.not_isUnit_X_add_mul_one_sub_X_sq s
-
 end
 
 section
@@ -50,50 +35,6 @@ section
 theorem P_114_R_207 : P_114 R_207 := by
   dsimp [P_114, R_207]
   refine ⟨⟨⟨mul_comm⟩⟩, ?_, ?_⟩ <;> infer_instance
-
-end
-
-section
-
-/-- `ℚ[x, y]` is a regular ring. -/
-@[dart_ring_property]
-theorem P_116_R_207 : P_116 R_207 := by
-  dsimp [P_116, R_207]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  infer_instance
-
-end
-
-section
-
-/-- `ℚ[x, y]` is a Jacobson ring (a finitely generated algebra over a field). -/
-@[dart_ring_property]
-theorem P_125_R_207 : P_125 R_207 := by
-  dsimp [P_125, R_207]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  infer_instance
-
-end
-
-section
-
-/-- `ℚ[x, y]` is excellent: a finitely generated algebra over a field is a G-ring (Stacks 07PV),
-J-2 (Stacks 07QU) and universally catenary — see `DartLean/Slop/Excellence/FieldExcellent.lean`. -/
-@[dart_ring_property]
-theorem P_136_R_207 : P_136 R_207 := by
-  dsimp [P_136, R_207]
-  refine ⟨⟨⟨mul_comm⟩⟩, ⟨?_, ?_⟩, ?_⟩
-  · exact isGrothendieckRing_of_finiteType_field R_207 R_207_finiteType
-  · exact isJ2_of_finiteType_field R_207 R_207_finiteType
-  · exact isUniversallyCatenaryRing_of_finiteType_field R_207 R_207_finiteType
-
-end
-
-section
-
-/-- `ℚ[x, y]` is countable. -/
-@[dart_ring_property]
-theorem P_149_R_207 : P_149 R_207 := R_207_countable
 
 end
 

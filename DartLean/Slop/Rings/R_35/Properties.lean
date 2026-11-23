@@ -212,12 +212,6 @@ theorem P_70_left_R_35 : P_70.left R_35 :=
   MP_1_P_70 (IsMoritaEquivalent.symm ℤ (IsMoritaEquivalent.matrix R_35 ℤ (ι := R_35.Cop.n)))
     fun L => R_35.Cop.projective_ideal L
 
-/-- `RING_000035` is right hereditary. -/
-@[dart_ring_property]
-theorem P_70_right_R_35 : P_70.right R_35 := by
-  obtain ⟨_⟩ := P_163_R_35
-  exact P_70.well_defined (starRingEquiv (R := R_35)) P_70_left_R_35
-
 end
 
 section

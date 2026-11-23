@@ -81,19 +81,8 @@ theorem wL_ne_zero : wL ≠ 0 := by
   rw [wL, mk_eq_zero_iff] at h
   exact two_ne_zero h.1
 
-theorem wR_ne_zero : wR ≠ 0 := by
-  intro h
-  rw [wR, mk_eq_zero_iff] at h
-  exact two_ne_zero h.2.1
-
 theorem wL_mul_xL : wL * xL = 0 := by
   rw [wL, xL, mk_mul_mk, mk_eq_zero_iff]
-  refine ⟨by ring, by ring, val_injective ?_⟩
-  rw [DartLean.R_206N.val_add, DartLean.R_206N.val_smul, DartLean.R_206N.val_smul, R_206N.val_of, R_206N.val_of, R_206N.val_zero]
-  decide
-
-theorem xR_mul_wR : xR * wR = 0 := by
-  rw [wR, xR, mk_mul_mk, mk_eq_zero_iff]
   refine ⟨by ring, by ring, val_injective ?_⟩
   rw [DartLean.R_206N.val_add, DartLean.R_206N.val_smul, DartLean.R_206N.val_smul, R_206N.val_of, R_206N.val_of, R_206N.val_zero]
   decide
@@ -120,28 +109,6 @@ theorem eq_zero_of_isIdempotentElem_of_mul_xL {y : R_206} (hi : IsIdempotentElem
   rw [R_206N.val_zero]
   exact Prod.ext hn1 h2
 
-/-- Only `0` is an idempotent in `r(xR)`. -/
-theorem eq_zero_of_isIdempotentElem_of_xR_mul {y : R_206} (hi : IsIdempotentElem y)
-    (h : xR * y = 0) : y = 0 := by
-  obtain ⟨c, d, n, rfl⟩ := exists_mk y
-  rw [xR, mk_mul_mk, mk_eq_zero_iff] at h
-  obtain ⟨hc, -, hn⟩ := h
-  have hval := congrArg R_206N.val hn
-  rw [DartLean.R_206N.val_add, DartLean.R_206N.val_smul, DartLean.R_206N.val_smul, R_206N.val_of, R_206N.val_zero] at hval
-  have h1 : 2 * (R_206N.val n).1 + d = 0 := by
-    have := congrArg Prod.fst hval
-    simpa [mul_comm] using this
-  have h2 : (R_206N.val n).2 = 0 := by
-    have := congrArg Prod.snd hval
-    simpa using this
-  have hd := (isIdempotentElem_diag hi).2
-  have hd0 : d = 0 := by rcases hd with h | h <;> omega
-  have hn1 : (R_206N.val n).1 = 0 := by omega
-  rw [mk_eq_zero_iff]
-  refine ⟨by omega, hd0, val_injective ?_⟩
-  rw [R_206N.val_zero]
-  exact Prod.ext hn1 h2
-
 end R_206
 
 /-- `PROP_000072` (Rickart) fails for `RING_000206` on the left: `l(xL)` contains the nonzero
@@ -160,32 +127,5 @@ theorem not_P_72_left_R_206 : ¬ P_72.left R_206 := by
     simpa using R_206.wL_mul_xL
   rw [hspan, Submodule.mem_bot] at hw
   exact R_206.wL_ne_zero hw
-
-/-- `PROP_000072` (Rickart) fails for `RING_000206` on the right: `r(xR)` contains the nonzero
-`wR` but no nonzero idempotent, so it is not a direct summand. -/
-@[dart_ring_property]
-theorem not_P_72_right_R_206 : ¬ P_72.right R_206 := by
-  intro h
-  obtain ⟨E, hE, hspan⟩ :=
-    P_72_left_iff_exists_isIdempotentElem.mp h (MulOpposite.op R_206.xR)
-  have hEidem : IsIdempotentElem E.unop := by
-    have := congrArg MulOpposite.unop hE.eq
-    simpa [IsIdempotentElem] using this
-  have hmul : R_206.xR * E.unop = 0 := by
-    have : E ∈ leftAnnihilator ({MulOpposite.op R_206.xR} : Set R_206ᵐᵒᵖ) := by
-      rw [hspan]; exact Ideal.mem_span_singleton_self E
-    rw [mem_leftAnnihilator_singleton] at this
-    exact MulOpposite.op_injective (by simpa using this)
-  have hE0 : E = 0 := by
-    refine MulOpposite.unop_injective ?_
-    rw [R_206.eq_zero_of_isIdempotentElem_of_xR_mul hEidem hmul]
-    rfl
-  rw [hE0, Ideal.span_singleton_eq_bot.mpr rfl] at hspan
-  have hw : MulOpposite.op R_206.wR ∈
-      leftAnnihilator ({MulOpposite.op R_206.xR} : Set R_206ᵐᵒᵖ) := by
-    rw [mem_leftAnnihilator_singleton, ← MulOpposite.op_mul, R_206.xR_mul_wR]
-    rfl
-  rw [hspan, Submodule.mem_bot] at hw
-  exact R_206.wR_ne_zero (MulOpposite.op_injective hw)
 
 end DartLean

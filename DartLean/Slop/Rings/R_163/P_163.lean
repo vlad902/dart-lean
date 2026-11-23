@@ -164,25 +164,6 @@ theorem antiHomSq_sigma163 : antiHomSq sigma163 = RingHom.id R_163 := by
   | mul p q hp hq => rw [map_mul, map_mul, hp, hq, map_mul, RingHom.id_apply, RingHom.id_apply]
   | add p q hp hq => rw [map_add, map_add, hp, hq, map_add, RingHom.id_apply, RingHom.id_apply]
 
-/-- `σ (σ r).unop = op r`. -/
-lemma sigma163_sigma163 (r : R_163) : sigma163 (sigma163 r).unop = MulOpposite.op r := by
-  have := DFunLike.congr_fun antiHomSq_sigma163 r
-  rw [antiHomSq_apply, RingHom.id_apply] at this
-  exact MulOpposite.unop_injective this
-
-/-- `σ` as a ring isomorphism `R₁₆₃ ≃+* R₁₆₃ᵐᵒᵖ`. -/
-noncomputable def sigmaEquiv163 : R_163 ≃+* R_163ᵐᵒᵖ where
-  toFun := sigma163
-  invFun x := (sigma163 x.unop).unop
-  left_inv r := by
-    change (sigma163 (sigma163 r).unop).unop = r
-    rw [sigma163_sigma163, MulOpposite.unop_op]
-  right_inv x := by
-    change sigma163 (sigma163 x.unop).unop = x
-    rw [sigma163_sigma163, MulOpposite.op_unop]
-  map_mul' := map_mul sigma163
-  map_add' := map_add sigma163
-
 /-- The involution of `R₁₆₃`. -/
 @[instance_reducible]
 noncomputable def starRing163 : StarRing R_163 := starRingOfAntiHom sigma163 antiHomSq_sigma163
@@ -190,9 +171,5 @@ noncomputable def starRing163 : StarRing R_163 := starRingOfAntiHom sigma163 ant
 /-- **`RING_000163` is involutive** (`PROP_000163`). -/
 @[dart_ring_property]
 theorem P_163_R_163 : P_163 R_163 := ⟨starRing163⟩
-
-/-- **`RING_000163` is anti-isomorphic to itself** (`PROP_000162`). -/
-@[dart_ring_property]
-theorem P_162_R_163 : P_162 R_163 := ⟨sigmaEquiv163⟩
 
 end DartLean

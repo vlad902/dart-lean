@@ -120,10 +120,4 @@ end R_145
 theorem not_P_100_left_R_145 (prm : R_145.Param) : ¬ P_100.left (R_145 prm) := fun h => h
     R_145.socle_eq_bot
 
-/-- **`RING_000145` has zero right socle** (`PROP_000100`, DART side `3`). -/
-@[dart_ring_property]
-theorem not_P_100_right_R_145 (prm : R_145.Param) : ¬ P_100.right (R_145 prm) := fun h =>
-  not_P_100_left_R_145 prm
-    ((RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mpr h)
-
 end DartLean

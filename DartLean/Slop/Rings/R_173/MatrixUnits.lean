@@ -8,12 +8,6 @@ public import DartLean.Slop.Matrix.AbstractMatrixUnitRefutations
 
 namespace DartLean
 
-/-- `R_173 = ℚ·1 + FM_ω(ℚ)` contains every matrix unit `E_{ij} = rankOne j eᵢ`: a matrix unit has
-exactly one nonzero entry, so it lies in `FM`. -/
-theorem R_173_matrixUnits (i j : ℕ) (_h : i < j) :
-    MatrixUnits.mu i j ∈ Set.range R_173.toEnd :=
-  R_173.rankOne_mem_range j (Finsupp.single i (1 : ℚ))
-
 /-! ### The matrix units as a system **inside the ring itself**
 
 `R_173` is a subring of `End_ℚ(ℚ^{(ℕ)})` that contains every `E_{ij}`, so the matrix units are

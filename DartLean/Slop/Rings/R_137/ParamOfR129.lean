@@ -30,9 +30,6 @@ noncomputable def R_137.paramOfR129 (p : R_129.Param.{u}) : R_137.Param.{u} wher
 theorem R_137_paramOfR129_eq (p : R_129.Param.{u}) : R_137 (R_137.paramOfR129 p) = R_129 p := rfl
 
 @[dart_ring_property]
-theorem P_1_R_129 (p : R_129.Param.{u}) : P_1 (R_129 p) := P_1_R_137 (R_137.paramOfR129 p)
-
-@[dart_ring_property]
 theorem not_P_138_R_129 (p : R_129.Param.{u}) : ¬ P_138 (R_129 p) :=
   not_P_138_R_137 (R_137.paramOfR129 p)
 

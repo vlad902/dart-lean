@@ -16,15 +16,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_32 : P_1 R_32 := by
-  dsimp [P_1, R_32]
-  infer_instance
-
-end
-
-section
-
 /-- `RING_000032` (`ℤ[x]/(x² - 1)`) does not have stable range 1 (`PROP_000027`): evaluation at
 `x = 1` is a surjection onto `ℤ`, which lacks it (witness `5, 26, -5` as in `not_P_27_R_1`). -/
 @[dart_ring_property]
@@ -52,14 +43,6 @@ theorem P_64_left_R_32 : P_64.left R_32 := by
   have h : IsNoetherianRing R_32 := by dsimp [R_32]; infer_instance
   exact h
 
-/-- **`PROP_000064` ("Noetherian") holds for `RING_000032` on the right**, transported from the
-left via `well_defined` along `RingEquiv.toOpposite`. -/
-@[dart_ring_property]
-theorem P_64_right_R_32 : P_64.right R_32 := by
-  dsimp [P_64, R_32, RingProperty.right]
-  have h : IsNoetherianRing R_32 := by dsimp [R_32]; infer_instance
-  exact P_64.well_defined (RingEquiv.toOpposite R_32) h
-
 end
 
 section
@@ -72,10 +55,6 @@ instance R_32_finiteType : Algebra.FiniteType ℤ R_32 := by
   unfold R_32
   exact Algebra.FiniteType.trans (inferInstance : Algebra.FiniteType ℤ (Polynomial ℤ))
     inferInstance
-
-@[dart_ring_property]
-theorem P_139_R_32 : P_139 R_32 :=
-  P_139_of_finiteType_int R_32 R_32_finiteType
 
 end
 

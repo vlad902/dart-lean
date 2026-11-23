@@ -25,16 +25,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000220`.** -/
-@[dart_ring_property]
-theorem P_1_R_220 : P_1 R_220 := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
 open R_220
 
 /-- **`RING_000220` is semiprimitive** (M. M. Parmenter, E. Spiegel, *Algebraic properties of
@@ -118,11 +108,6 @@ theorem not_P_83_left_R_220 : ¬ P_83.left R_220 := by
   have := Int.isUnit_iff.mp (hu.map (ψ 1))
   simp only [map_ofNat] at this
   omega
-
-/-- **`RING_000220` is not co-Hopfian (right)**, by commutativity. -/
-@[dart_ring_property]
-theorem not_P_83_right_R_220 : ¬ P_83.right R_220 := fun h ↦
-  not_P_83_left_R_220 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_220).mpr h)
 
 end
 
@@ -273,11 +258,6 @@ theorem not_P_88_left_R_220 : ¬ P_88.left R_220 := by
   have := hq.two_le
   omega
 
-/-- **`RING_000220` fails ACC on principal ideals (right)**, by commutativity. -/
-@[dart_ring_property]
-theorem not_P_88_right_R_220 : ¬ P_88.right R_220 := fun h ↦
-  not_P_88_left_R_220 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_220).mpr h)
-
 end
 
 section
@@ -330,11 +310,6 @@ theorem not_P_89_left_R_220 : ¬ P_89.left R_220 := by
   rw [h0] at h1
   simp only [hnd, ↓reduceIte, sub_zero] at h1
   exact (mul_pos two_pos (pow_pos two_pos n)).ne h1
-
-/-- **`RING_000220` fails ACC on right annihilators**, by commutativity. -/
-@[dart_ring_property]
-theorem not_P_89_right_R_220 : ¬ P_89.right R_220 := fun h ↦
-  not_P_89_left_R_220 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_220).mpr h)
 
 end
 
@@ -513,19 +488,6 @@ end
 
 section
 
-/-- **`RING_000220` is not countable**: its underlying set is `∏_{ℕ+} ℤ`, of cardinality `𝔠`. -/
-@[dart_ring_property]
-theorem not_P_149_R_220 : ¬ P_149 R_220 := by
-  dsimp [P_149]
-  intro h
-  have hle : Cardinal.mk R_220 ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0_iff.mpr h
-  rw [R_220_card_eq] at hle
-  exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
-
-end
-
-section
-
 open R_220
 
 /-- **`RING_000220` fails UGP (left).** Let `a = (e₃ + e₅)(15 − e₁₅)` and `r = 4 − e₃ − e₅`.
@@ -565,11 +527,6 @@ theorem not_P_157_left_R_220 : ¬ P_157.left R_220 := by
   have hd3 := ψ_sub_ψ_div_dvd u Nat.prime_three (n := 3) (m := 1) rfl
   have hd5 := ψ_sub_ψ_div_dvd u Nat.prime_five (n := 5) (m := 1) rfl
   rcases Int.isUnit_iff.mp (hu.map (ψ 1)) with h1 | h1 <;> rw [h1] at hd3 hd5 <;> omega
-
-/-- **`RING_000220` fails UGP (right)**, by commutativity. -/
-@[dart_ring_property]
-theorem not_P_157_right_R_220 : ¬ P_157.right R_220 := fun h ↦
-  not_P_157_left_R_220 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_220).mpr h)
 
 end
 

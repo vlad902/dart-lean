@@ -59,9 +59,7 @@ theorem x0_120_ne_zero : x0_120 ≠ 0 := by
   rw [xcount_120_x0, map_zero] at this
   exact X_ne_zero this
 
-
 end
-
 
 section
 
@@ -228,13 +226,7 @@ and strictness is a normal-form computation — in Cohn's monoid `M` a product `
 `d · xₙ = x_{n+1}`.  Hence the coefficient of the basis element `x_{n+1}` in every element of
 `R xₙ` is `0`, while it is `1` in `x_{n+1}`.
 
-This half does **not** rest on `R_120_isDomain`.
-
-The right half is `P_88_right_R_120` at the bottom of the file.  It does **not** go through Cohn's
-Theorem 2.10.3 (`DartLean/Slop/FreeAlgebra/TransfiniteWeakAlgorithm.lean`) at all: ACC on
-principal *right* ideals follows directly from additivity of Cohn's transfinite degree,
-`Cohn.adeg_mul`, since ordinal addition *is* strictly monotone in its right argument.  See
-`DartLean.P_88_right_monoidAlgebra`. -/
+This half does **not** rest on `R_120_isDomain`. -/
 
 /-- `xₙ = y · x_{n+1}`, so `R xₙ ⊆ R x_{n+1}`. -/
 theorem R_120chain_mem (n : ℕ) :
@@ -279,16 +271,6 @@ theorem R_120chain_notMem (n : ℕ) :
 @[dart_ring_property]
 theorem not_P_88_left_R_120 : ¬ P_88.left R_120 :=
   not_wellFoundedGT_isPrincipal_of_span_chain R_120chain R_120chain_mem R_120chain_notMem
-
-/-- **`RING_000120` satisfies ACC on principal right ideals** (`PROP_000088`, `right = T`).
-
-`P_88_right_monoidAlgebra` applied to Cohn's monoid `M_120`, whose three hypotheses
-(`M_120_isConicalMonoid`, `M_120_isRigidMonoid`, `M_120_rightACC1`) are verified in
-`DartLean/Slop/Rings/R_120/P_93.lean`.  This cell needs only additivity of the
-transfinite degree, not Cohn's Theorem 2.10.3. -/
-@[dart_ring_property]
-theorem P_88_right_R_120 : P_88.right R_120 :=
-  P_88_right_monoidAlgebra (k := ℚ) M_120_isConicalMonoid M_120_isRigidMonoid M_120_rightACC1
 
 end
 

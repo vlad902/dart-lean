@@ -22,9 +22,4 @@ theorem P_88_left_R_59 : P_88.left R_59 :=
   R_59.P_88_left (k := ℚ) (A := M_59) (fun m => (nf59 m).length)
     M_59.length_nf59_mul M_59.eq_one_of_length_nf59
 
-/-- **`RING_000059` has ACC on principal right ideals** (`PROP_000088`), via the involution. -/
-@[dart_ring_property]
-theorem P_88_right_R_59 : P_88.right R_59 :=
-  RingProperty.right_of_starRing R_59.Inv.starRing P_88_left_R_59
-
 end DartLean

@@ -49,19 +49,6 @@ end
 
 section
 
-/-- `R_9 = ZMod n` (`n` squarefree) is semisimple (`PROP_000005`): by CRT it is a finite product
-of fields (`R_9.crtEquiv`), each of which is semisimple, and a finite product of semisimple
-rings is semisimple. -/
-@[dart_ring_property]
-theorem P_5_R_9 (prm : R_9.Param) : P_5 (R_9 prm) := by
-  have : ∀ p : prm.n.primeFactors, IsSemisimpleRing (ZMod (p : ℕ)) :=
-    fun p => inferInstance
-  exact RingEquiv.isSemisimpleRing (R_9.crtEquiv prm).symm
-
-end
-
-section
-
 /-- **`RING_000009` is finite (`PROP_000043`).**  `ℤ/(n)` for a squarefree `n` with two prime
 divisors. -/
 @[dart_ring_property]

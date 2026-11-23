@@ -94,16 +94,6 @@ theorem exists_int_combo_gcd (a b : ℚ) (hab : ¬ (a = 0 ∧ b = 0)) :
 
 end
 
-
-section
-
-@[dart_ring_property]
-theorem P_1_R_36 : P_1 R_36 := by
-  dsimp [P_1, R_36]
-  infer_instance
-
-end
-
 section
 
 /-! ### `RING_000036` (`ℤ + xℚ[x]`) does not have stable range 1

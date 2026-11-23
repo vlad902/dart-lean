@@ -23,7 +23,6 @@ section
 
 universe u
 
-
 /-! ### `RING_000138` is **not** analytically normal (`PROP_000119`, *lacks*)
 
 DART records `RING_000138 × PROP_000119` as `has_on_left = false`, citing Nishimura's
@@ -84,13 +83,6 @@ prime `𝔭` — proved as `R_138_isNagata` (`Slop/Rings/R_138/Nagata032E.lean`)
 @[dart_ring_property]
 theorem P_139_R_138 : P_139 R_138 :=
   P_139_of_isN2_quotient R_138 R_138_isNagata.2
-
-/-- **`RING_000138 × PROP_000140`: `A = B_M` is a Nagata ring.**  Noetherian
-(`R_138_isNoetherianRing`, Nishimura Theorem 1.4) and universally Japanese (`P_139_R_138`). -/
-@[dart_ring_property]
-theorem P_140_R_138 : P_140 R_138 := by
-  dsimp [P_140]
-  exact ⟨CommMagma.to_isCommutative, P_139_R_138, R_138_isNoetherianRing⟩
 
 end
 

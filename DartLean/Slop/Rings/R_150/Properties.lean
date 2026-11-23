@@ -18,15 +18,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_150 : P_1 R_150 := by
-  dsimp [P_1, R_150]
-  infer_instance
-
-end
-
-section
-
 /-- **`PROP_000100` ("nonzero socle") fails for `RING_000150`, the 10-adic numbers
 `ℤ₁₀ ≅ ℤ₂ × ℤ₅`.**  DART's reason is exactly "It is the product of two domains, so has no minimal
 ideals" — `socle_prod_eq_bot` plus `soc(ℤ_p) = 0`.  DART records only the left value; `R_150` is
@@ -35,20 +26,6 @@ commutative. -/
 theorem not_P_100_left_R_150 : ¬ P_100.left R_150 :=
   not_P_100_of_socle_eq_bot
     (socle_prod_eq_bot (socle_padicInt_eq_bot 2) (socle_padicInt_eq_bot 5))
-
-end
-
-section
-
-/-- `ℤ_[p]` is a regular ring: a DVR is a Dedekind domain, hence regular (Mathlib instance). -/
-theorem P_116_left_padicInt (p : ℕ) [Fact p.Prime] : P_116.{0}.left (PadicInt p) :=
-  ⟨⟨⟨mul_comm⟩⟩, (inferInstance : IsRegularRing (PadicInt p))⟩
-
-/-- **The `10`-adic numbers `R_150 = ℤ₂ × ℤ₅` are regular (`PROP_000116`)**: each factor is a
-DVR, and regularity is stable under finite products (`MP_5_P_116`). -/
-@[dart_ring_property]
-theorem P_116_R_150 : P_116 R_150 :=
-  RingProperty.left_prod_of_MP_5 MP_5_P_116 (P_116_left_padicInt 2) (P_116_left_padicInt 5)
 
 end
 

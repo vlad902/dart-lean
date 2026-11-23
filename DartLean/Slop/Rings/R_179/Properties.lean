@@ -86,11 +86,6 @@ theorem P_67_left_R_179 : P_67.left R_179 := by
   dsimp [P_67, RingProperty.left]
   exact R_179_isBezout
 
-/-- `PROP_000067` (Bézout) holds for `RING_000179` on the right. -/
-@[dart_ring_property]
-theorem P_67_right_R_179 : P_67.right R_179 :=
-  P_67.well_defined (RingEquiv.toOpposite R_179) P_67_left_R_179
-
 end
 
 section

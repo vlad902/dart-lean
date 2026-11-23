@@ -96,11 +96,6 @@ theorem P_87_left_R_60 (prm : R_60.Param) : P_87.left (R_60 prm) :=
   have : Nontrivial (Localization (R_60.T prm)) := inferInstanceAs (Nontrivial (R_60 prm))
   MP_9_P_87 (R_60.T prm) R_60.P_87_left_S
 
-/-- **`RING_000060` is right coherent.** -/
-@[dart_ring_property]
-theorem P_87_right_R_60 (prm : R_60.Param) : P_87.right (R_60 prm) :=
-  (RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mp (P_87_left_R_60 prm)
-
 end
 
 section

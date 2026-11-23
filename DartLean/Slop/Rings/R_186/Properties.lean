@@ -21,25 +21,6 @@ namespace DartLean
 
 section
 
-/-- `R_186` is **not** semiprimitive: the image of `f = a² - a + bc` is a nonzero element of the
-Jacobson radical.  Indeed `1 + I` was inverted, so for every `y = n/d ∈ R_186` the element
-`f·y + 1 = (f·n + d)/d` has numerator in `1 + I` and is therefore a unit
-(`isUnit_mul_add_one`); `Ring.mem_jacobson_iff` turns that into membership in `J(R_186)`.
-And `f ≠ 0` in `R_186` because `1 + I` consists of nonzerodivisors of the domain `ℚ[a, b, c]`. -/
-@[dart_ring_property]
-theorem not_P_6_R_186 : ¬ P_6 R_186 := by
-  dsimp [P_6]
-  intro h
-  have hmem : f_186 ∈ Ring.jacobson R_186 :=
-    Ring.mem_jacobson_iff.mpr fun y =>
-      isUnit_mul_add_one R_186.Core.f (Ideal.mem_span_singleton_self R_186.Core.f) y
-  rw [h, Ideal.mem_bot] at hmem
-  exact f_186_ne_zero hmem
-
-end
-
-section
-
 namespace R_186.Core
 
 /-- `ℚ[a, b, c] → ℚ[X]`, `a, b ↦ 0`, `c ↦ X`. -/
@@ -80,13 +61,6 @@ theorem R_186.toPoly_surjective : Function.Surjective R_186.toPoly := by
   obtain ⟨x, hx⟩ := R_186.Core.toPoly_surjective p
   exact ⟨algebraMap R_186.Core.Base R_186 x, by
     rw [R_186.toPoly, IsLocalization.lift_eq]; exact hx⟩
-
-/-- `RING_000186` does not have stable range 1 (`PROP_000027`): it surjects onto `ℚ[X]`
-(`a, b ↦ 0`, `c ↦ X`; the localization at `1 + I` is inverted because `I ↦ 0`), and stable range
-1 passes to quotients (`MP_4_P_27`). -/
-@[dart_ring_property]
-theorem not_P_27_R_186 : ¬ P_27 R_186 := fun h =>
-  not_P_27_R_7 (ImageOf.left_of_MP_4 MP_4_P_27 ⟨R_186.toPoly, R_186.toPoly_surjective⟩ h)
 
 end
 
@@ -130,17 +104,6 @@ section
 theorem P_136_R_186 : P_136 R_186 :=
   P_136_of_isLocalization_of_finiteType_field (K := ℚ) R_186.Core.Base inferInstance R_186.Core.S
     (Localization R_186.Core.S)
-
-end
-
-section
-
-/-- `R_186` is countable: it is a quotient of `ℚ[a, b, c] × (1 + I)`, and `ℚ[a, b, c]` is
-countable. -/
-@[dart_ring_property]
-theorem P_149_R_186 : P_149 R_186 := by
-  dsimp [P_149]
-  infer_instance
 
 end
 

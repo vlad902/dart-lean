@@ -23,22 +23,6 @@ section
 instance : Module.Finite ℤ R_30 :=
   inferInstanceAs (Module.Finite ℤ ((ℤ × ZMod 2) × R_30N))
 
-/-- **`RING_000030` is Noetherian on the left (`PROP_000064`)** (Lam, *Lectures on Modules and
-Rings*, p. 248).  As an abelian group `R_30 = ℤ ⊕ ℤ/(2) ⊕ ℤ/(2)` is finitely generated, and `ℤ`
-is central in `R_30`, so every left ideal is a `ℤ`-submodule of a Noetherian `ℤ`-module. -/
-@[dart_ring_property]
-theorem P_64_left_R_30 : P_64.left R_30 :=
-  IsNoetherianRing.of_finite ℤ R_30
-
-/-- **`RING_000030` is Noetherian on the right (`PROP_000064`)** (Lam, *Lectures on Modules and
-Rings*, p. 248).  Same argument transported to `R_30ᵐᵒᵖ` via `Module.Finite.equiv`, since the
-additive equivalence with `R_30` still gives a finitely generated `ℤ`-module. -/
-@[dart_ring_property]
-theorem P_64_right_R_30 : P_64.right R_30 := by
-  have hfin : Module.Finite ℤ R_30ᵐᵒᵖ :=
-    Module.Finite.equiv (MulOpposite.opLinearEquiv ℤ : R_30 ≃ₗ[ℤ] R_30ᵐᵒᵖ)
-  exact IsNoetherianRing.of_finite ℤ R_30ᵐᵒᵖ
-
 end
 
 section
@@ -80,70 +64,6 @@ theorem mem_span_op {x : R_30} {Y : R_30ᵐᵒᵖ} :
     exact ⟨MulOpposite.op p, by rw [smul_eq_mul, op_mul_op]⟩
 
 end R_30
-
-/-- **`RING_000030` is not right CS (`PROP_000110`).**  DART's reason: *"the right ideal generated
-by `[[2,0],[0,0]]` is not essential in `R` or in `[[1,0],[0,0]] R`"*.
-
-Take `I = [[2,0],[0,0]] R = {[[2k,0],[0,0]]}`.  A direct summand `D ⊇ I` of `R_R` is `f R` for an
-idempotent `f`, and `[[2,0],[0,0]] ∈ f R` forces `f₁₁ = 1` (idempotents of `ℤ` are `0` and `1`).
-But then `[[0,1],[0,0]] = f · [[0,1],[0,0]] ∈ D`, and the right ideal it generates meets `I`
-trivially — so `I` is not essential in `D`. -/
-@[dart_ring_property]
-theorem not_P_110_right_R_30 : ¬ P_110.right R_30 := by
-  intro h
-  obtain ⟨D, ⟨D', hcompl⟩, hess⟩ := h (Ideal.span {MulOpposite.op (R_30.mk 2 0 0)}) (by
-    intro hbot
-    have hmem : MulOpposite.op (R_30.mk 2 0 0)
-        ∈ Ideal.span ({MulOpposite.op (R_30.mk 2 0 0)} : Set R_30ᵐᵒᵖ) := Ideal.subset_span rfl
-    rw [hbot, Submodule.mem_bot] at hmem
-    exact R_30.op_mk_ne_zero_iff.mpr (by decide) hmem)
-  obtain ⟨F, hFidem, hD⟩ := exists_isIdempotentElem_span_eq_of_isCompl hcompl
-  obtain ⟨f, rfl⟩ : ∃ f : R_30, F = MulOpposite.op f := ⟨F.unop, rfl⟩
-  have hfidem : f * f = f := MulOpposite.op_injective hFidem.eq
-  -- `f₁₁` is an idempotent of `ℤ`
-  have hf11 : f.fst.1 * f.fst.1 = f.fst.1 := by
-    have h : (f * f).fst.1 = f.fst.1 := congrArg (fun z : R_30 => z.fst.1) hfidem
-    rw [R_30.fst_mul', Prod.fst_mul] at h
-    exact h
-  -- `[[2,0],[0,0]] ∈ D` forces `f₁₁ = 1`
-  have hIle : Ideal.span ({MulOpposite.op (R_30.mk 2 0 0)} : Set R_30ᵐᵒᵖ) ≤ D := hess.le
-  have h2mem : MulOpposite.op (R_30.mk 2 0 0) ∈ D := hIle (Ideal.subset_span rfl)
-  rw [hD] at h2mem
-  obtain ⟨p, hp⟩ := R_30.mem_span_op.mp h2mem
-  rw [MulOpposite.op_inj, R_30.mul_eq] at hp
-  obtain ⟨h1, -, -⟩ := R_30.mk_eq_mk_iff.mp hp.symm
-  have hf1 : f.fst.1 = 1 := by
-    rcases mul_eq_zero.mp (by linarith [hf11] : f.fst.1 * (f.fst.1 - 1) = 0) with hc | hc
-    · rw [hc, zero_mul] at h1; omega
-    · omega
-  -- `[[0,1],[0,0]]` lies in `D`
-  have hoffD : MulOpposite.op (R_30.mk 0 0 1) ∈ D := by
-    rw [hD]
-    refine R_30.mem_span_op.mpr ⟨R_30.mk 0 0 1, ?_⟩
-    rw [R_30.mul_eq, R_30.fst_mk, R_30.entry_mk, hf1]
-    norm_num
-  refine hess.2 (Ideal.span {MulOpposite.op (R_30.mk 0 0 1)}) ?_ ?_ ?_
-  · rw [Ideal.span_le, Set.singleton_subset_iff]; exact hoffD
-  · intro hbot
-    have hmem : MulOpposite.op (R_30.mk 0 0 1)
-        ∈ Ideal.span ({MulOpposite.op (R_30.mk 0 0 1)} : Set R_30ᵐᵒᵖ) := Ideal.subset_span rfl
-    rw [hbot, Submodule.mem_bot] at hmem
-    exact R_30.op_mk_ne_zero_iff.mpr (by decide) hmem
-  · refine eq_bot_iff.mpr fun Y hY => ?_
-    obtain ⟨hY1, hY2⟩ := Submodule.mem_inf.mp hY
-    obtain ⟨u, hu⟩ := R_30.mem_span_op.mp hY1
-    obtain ⟨v, hv⟩ := R_30.mem_span_op.mp hY2
-    rw [R_30.mk_zero_zero_mul] at hu
-    have h20 : ((2 : ℤ) : ZMod 2) = 0 := by decide
-    rw [h20, zero_mul] at hu
-    have hveq : R_30.mk 0 0 1 * v = R_30.mk 0 0 v.fst.2 := by
-      rw [R_30.mul_eq, R_30.fst_mk, R_30.entry_mk]
-      norm_num
-    rw [hveq] at hv
-    rw [hu, MulOpposite.op_inj] at hv
-    obtain ⟨h1, -, -⟩ := R_30.mk_eq_mk_iff.mp hv
-    rw [Submodule.mem_bot, hu, show u.fst.1 = 0 by omega, mul_zero, R_30.mk_zero,
-      MulOpposite.op_zero]
 
 /-- **`RING_000030` is not left CS** (`PROP_000110`): `R(2E₁₁ + E₁₂)` is a closed left ideal that
 is not a summand (proved in `R_26/P_110.lean`). -/

@@ -18,7 +18,7 @@ variable (prm : R_143.Param)
   `φ ⊗ φ` for a `ℚ`-algebra map `φ : Mₙ(ℚ) × ℚ → R_93` (`R_93.exists_algHom`, the local
   matricial structure behind `P_13_R_142`), whose domain is finite-dimensional, hence Artinian, so
   strongly π-regular; the witness maps forward.  (This is `P_45 R_142`; it is stated under a
-  helper name here since `P_45_R_142` is a separate cell.)
+  helper name here since `P_45 R_142` is a separate cell.)
 * `R_143 → A × ℚ` has square-zero kernel and `A × ℚ` is strongly π-regular, so `R_143` is
   (`MarkovMaxPICore.P_45_of_lift`). -/
 

@@ -316,9 +316,4 @@ theorem cornerCenter_scalar (g : R_171 prm) (hg : IsIdempotentElem g) :
 
 end R_171
 
-/-- **`RING_000171` is compressible**: `Z(gSg) = g Z(S) g` for every idempotent `g`. -/
-@[dart_ring_property]
-theorem P_144_R_171 (prm : R_171.Param.{u}) : P_144 (R_171 prm) :=
-  CornerScalar.P_144_of_scalar (k := R_171.K prm) (R_171.cornerCenter_scalar prm)
-
 end DartLean

@@ -101,59 +101,6 @@ top-row elements of `S` (`R_44_socle_eq`), and contains every `E₀ⱼ`.  Each s
 finitely generated left ideal of socle elements has a common column bound `N`, while
 `E_{0,N+1}` has a nonzero column `N + 1`. -/
 
-namespace R_125
-
-open R_44
-
-/-- The left ideal of elements of `R_44` whose columns `≥ N` all vanish. -/
-noncomputable def ColBound (N : ℕ) : Ideal R_44 where
-  carrier := {x | ∀ j, N ≤ j → (x : End ℚ V_44) (ev44 j) = 0}
-  add_mem' := by
-    intro x y hx hy j hj
-    change (x : End ℚ V_44) (ev44 j) + (y : End ℚ V_44) (ev44 j) = 0
-    rw [hx j hj, hy j hj, add_zero]
-  zero_mem' := fun _ _ => rfl
-  smul_mem' := by
-    intro r x hx j hj
-    change (r : End ℚ V_44) ((x : End ℚ V_44) (ev44 j)) = 0
-    rw [hx j hj, map_zero]
-
-theorem ColBound_mono {M N : ℕ} (h : M ≤ N) : ColBound M ≤ ColBound N :=
-  fun _ hx j hj => hx j (h.trans hj)
-
-theorem mem_ColBound_of_mem_socle {x : R_44} (hx : x ∈ Ring.socle R_44) : ∃ N, x ∈ ColBound N := by
-  have hx' : x ∈ R_44.topRow := by
-    rw [← R_44_socle_eq]
-    exact hx
-  obtain ⟨N, hN⟩ := hx'.1.2
-  exact ⟨N, hN⟩
-
-theorem not_socle_fg : ¬ (Ring.socle R_44).FG := by
-  rintro ⟨s, hs⟩
-  have hb : ∀ x ∈ s, ∃ N, x ∈ ColBound N := fun x hx =>
-    mem_ColBound_of_mem_socle (hs ▸ Ideal.subset_span hx)
-  choose! Nf hNf using hb
-  set N := s.sup Nf
-  have hle : Ring.socle R_44 ≤ ColBound N := by
-    rw [← hs, Ideal.span_le]
-    intro x hx
-    exact ColBound_mono (Finset.le_sup (f := Nf) hx) (hNf x hx)
-  have hE := hle (E_zero_mem_socle (N + 1)) (N + 1) (by omega)
-  rw [coe_E (by omega), muMat_ev] at hE
-  simp only [↓reduceIte] at hE
-  exact ev_ne_zero 0 hE
-
-end R_125
-
-/-- `PROP_000099` (finitely generated socle) fails for `RING_000044` on the left. -/
-@[dart_ring_property]
-theorem not_P_99_left_R_44 : ¬ P_99.left R_44 := R_125.not_socle_fg
-
-/-- `PROP_000099` (finitely generated socle) fails for `RING_000125` on the left. -/
-@[dart_ring_property]
-theorem not_P_99_left_R_125 : ¬ P_99.left R_125 :=
-  fun h => not_P_99_left_R_44 (P_99.well_defined R_125RingEquiv h)
-
 end
 
 section
@@ -177,11 +124,6 @@ section
 theorem P_156_left_R_125 : P_156.left R_125 :=
   P_156.well_defined R_125RingEquiv.symm P_156_left_R_44
 
-/-- `PROP_000156` (McCoy) holds for `RING_000125` on the right. -/
-@[dart_ring_property]
-theorem P_156_right_R_125 : P_156.right R_125 :=
-  P_156.well_defined (RingEquiv.op R_125RingEquiv.symm) P_156_right_R_44
-
 end
 
 section
@@ -192,15 +134,6 @@ section
 @[dart_ring_property]
 theorem P_176_left_R_125 : P_176.left R_125 :=
   P_176.well_defined R_125RingEquiv.symm P_176_left_R_44
-
-end
-
-section
-
-/-- `R_125` is `R_44` (`R_125RingEquiv`), which is not subdirectly irreducible. -/
-@[dart_ring_property]
-theorem not_P_178_R_125 : ¬ P_178 R_125 :=
-  fun h => not_P_178_R_44 (P_178.well_defined R_125RingEquiv h)
 
 end
 

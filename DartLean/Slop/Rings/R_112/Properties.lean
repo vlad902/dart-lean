@@ -29,30 +29,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000009` ("prime") for `RING_000112` = `ℚ⟨a, b⟩/(a²)`.**  DART records `true`, reason
-"If `c, d ≠ 0`, then `cbd` is also not `0` (the pair of the longest words in `c` and `d` can't
-cancel with anything else)".
-
-That is exactly the argument formalized here, against the monomial normal form of
-`NormalForm.lean`: `u := c·b` is nonzero (right multiplication by `b` appends the letter `b`, and
-is injective) and *every* word of `u` ends in `b`, so no concatenation of a word of `u` with a
-word of `d` can create the forbidden factor `aa`.  The coefficient of `w₀ ++ w₁` in `u·d`, for
-`w₀`, `w₁` of maximal length, is then the product of the two leading coefficients
-(`R_112.ev_mul_top_coeff`), which is nonzero. -/
-@[dart_ring_property]
-theorem P_9_R_112 : P_9 R_112 := by
-  dsimp [P_9]
-  intro c d h
-  by_contra hcd
-  have hc : c ≠ 0 := fun hc => hcd (Or.inl hc)
-  have hd : d ≠ 0 := fun hd => hcd (Or.inr hd)
-  exact R_112.mul_ne_zero_of_endSupp_one (R_112.ev_mul_b_mem c)
-    (fun h0 => hc (R_112.mul_b_eq_zero h0)) hd (h R_112.b)
-
-end
-
-section
-
 /-- DART records `PROP_000010` (reduced) as **false** for `RING_000112`: `a ≠ 0` but `a² = 0`. -/
 @[dart_ring_property]
 theorem not_P_10_R_112 : ¬ P_10 R_112 := by
@@ -74,16 +50,6 @@ unit": `b · b + (1 - b²) = 1` is a unimodular relation, and no `y` makes `b + 
 Proof: kill `a` (`R_112.killA : R_112 ↠ ℚ[X]`, `a ↦ 0`, `b ↦ X`).  A unit maps to a unit, so
 `X + s(1 - X²)` would be a unit of `ℚ[X]`, i.e. a constant `c`; evaluating at `1` gives `c = 1`
 and at `-1` gives `c = -1`. -/
-
-/-- `PROP_000027` (stable range 1) **fails** for `RING_000112`, matching DART. -/
-@[dart_ring_property]
-theorem not_P_27_R_112 : ¬ P_27 R_112 := by
-  refine StableRangeRefute.not_isStableRange1_of_hom (R_112.killA : R_112 →+* ℚ[X])
-    R_112.b (1 - R_112.b ^ 2) R_112.b (by noncomm_ring) ?_
-  intro s
-  have hb : (R_112.killA : R_112 →+* ℚ[X]) R_112.b = X := R_112.killA_b
-  rw [hb, map_sub, map_one, map_pow, hb]
-  exact StableRangeRefute.not_isUnit_X_add_mul_one_sub_X_sq s
 
 end
 
@@ -202,12 +168,6 @@ theorem P_89_left_R_112 : P_89.left R_112 := by
   · exact ⟨i, hfij ▸ hmono' h⟩
   · exact ⟨j, hfij ▸ hmono' h⟩
 
-/-- `PROP_000089` ("ACC annihilator") holds for `RING_000112` on the right, by transporting the
-left-handed statement along the word-reversal anti-automorphism. -/
-@[dart_ring_property]
-theorem P_89_right_R_112 : P_89.right R_112 :=
-  P_89.well_defined R_112.revEquiv P_89_left_R_112
-
 end
 
 section
@@ -224,9 +184,6 @@ and right multiplication appends one, both injectively).  The left Ore condition
 regular `s'` and some `n` with `s'·a = n·b`; the left side lies in `Ra`, the right side in `Rb`,
 and `Ra ∩ Rb = 0`, so `s'·a = 0`.  But `s'` is regular, so `a = 0` — false. -/
 
-theorem b_mem_nonZeroDivisors : R_112.b ∈ nonZeroDivisors R_112 :=
-  ⟨fun _ h => b_mul_eq_zero h, fun _ h => mul_b_eq_zero h⟩
-
 theorem op_b_mem_nonZeroDivisors : MulOpposite.op R_112.b ∈ nonZeroDivisors R_112ᵐᵒᵖ := by
   constructor
   · intro x h
@@ -235,16 +192,6 @@ theorem op_b_mem_nonZeroDivisors : MulOpposite.op R_112.b ∈ nonZeroDivisors R_
   · intro x h
     have h' : R_112.b * x.unop = 0 := congrArg MulOpposite.unop h
     exact MulOpposite.unop_injective (b_mul_eq_zero h')
-
-@[dart_ring_property]
-theorem not_P_94_left_R_112 : ¬ P_94.left R_112 := by
-  rintro ⟨inst⟩
-  have he := OreLocalization.ore_eq (S := nonZeroDivisors R_112) R_112.a
-    ⟨R_112.b, b_mem_nonZeroDivisors⟩
-  set s' := OreLocalization.oreDenom (S := nonZeroDivisors R_112) R_112.a
-    ⟨R_112.b, b_mem_nonZeroDivisors⟩ with hs'
-  have h0 : (s' : R_112) * R_112.a = 0 := mul_a_eq_zero_of_eq_mul_b he
-  exact R_112.a_ne_zero (s'.property.1 R_112.a h0)
 
 @[dart_ring_property]
 theorem not_P_94_right_R_112 : ¬ P_94.right R_112 := by
@@ -300,8 +247,6 @@ polynomial over `R_112` vanishing at infinitely many rational points is `0`
 (`R_112.eq_zero_of_evalQ_eq_zero_of_infinite`), so one of the two alternatives holds
 identically, and then `mul_eq_zero_of_ann` finishes.
 -/
-
-
 
 namespace R_112
 
@@ -530,12 +475,6 @@ theorem P_157_left_R_112 : P_157.left R_112 := by
     rw [hform] at ha
     exact hne (sub_eq_zero.mp (hform ▸ eq_zero_of_const_add_mul_b_mul_a ha)).symm
   exact ⟨p, ⟨⟨p, q, mul_eq_one_symm hqp, hqp⟩, rfl⟩, hzp⟩
-
-/-- **`PROP_000157` ("UGP", right version) holds for `RING_000112`**, transported from the left
-version along word reversal `R_112.revEquiv : R_112 ≃+* R_112ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem P_157_right_R_112 : P_157.right R_112 :=
-  P_157.well_defined R_112.revEquiv P_157_left_R_112
 
 end
 

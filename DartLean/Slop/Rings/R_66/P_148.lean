@@ -336,9 +336,4 @@ theorem not_P_148_left_R_66 : ¬ P_148.left R_66 := by
   obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (htop ▸ Submodule.mem_top : t ∈ _)
   exact false_of_mem_span hs0 h2 hr
 
-/-- `RING_000066` is not a right max ring either (the anti-automorphism `x ↔ y`). -/
-@[dart_ring_property]
-theorem not_P_148_right_R_66 : ¬ P_148.right R_66 :=
-  fun h => not_P_148_left_R_66 ((R_66_left_iff_right P_148).mpr h)
-
 end DartLean

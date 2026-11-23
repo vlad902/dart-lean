@@ -98,12 +98,6 @@ because `C/ℚγ` is the degree-`0` part of a `ℤ`-graded polynomial ring `E` (
 theorem P_88_left_R_204 : P_88.left R_204 :=
   R_169.P_88_left_of_twoAcc R_169.twoAcc
 
-/-- **`RING_000204` has ACC on principal right ideals**, by transposition (`R_169` is
-commutative). -/
-@[dart_ring_property]
-theorem P_88_right_R_204 : P_88.right R_204 :=
-  (MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_88).mp P_88_left_R_204
-
 end
 
 section
@@ -113,11 +107,6 @@ commutative) has regular determinant, and `r · adj s · s = (det s · 1) · r`
 (`MatrixTwoConn.P_94_left`). -/
 @[dart_ring_property]
 theorem P_94_left_R_204 : P_94.left R_204 := MatrixTwoConn.P_94_left (C := R_169)
-
-/-- **`RING_000204` is right Ore**, by transposition (`R_169` is commutative). -/
-@[dart_ring_property]
-theorem P_94_right_R_204 : P_94.right R_204 :=
-  (MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_94).mp P_94_left_R_204
 
 end
 
@@ -130,11 +119,6 @@ independent minimal left ideals inside the socle (`MatrixColumn.not_P_98_left_of
 theorem not_P_98_left_R_204 : ¬ P_98.left R_204 :=
   MatrixColumn.not_P_98_left_of_isAtom (C := R_169) R_169.isAtom_span_γ
 
-/-- **`RING_000204` does not have a simple right socle**, by transposition. -/
-@[dart_ring_property]
-theorem not_P_98_right_R_204 : ¬ P_98.right R_204 := fun h =>
-  not_P_98_left_R_204 ((MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_98).mpr h)
-
 end
 
 section
@@ -146,11 +130,6 @@ simple-injectivity descends from `Mₙ(C)` to `C` (lift a bad map `φ : J → C`
 @[dart_ring_property]
 theorem not_P_107_left_R_204 : ¬ P_107.left R_204 := fun h =>
   not_P_107_left_R_169 (MatrixColumn.P_107_left_of_matrix (C := R_169) (n := Fin 2) 0 h)
-
-/-- **`RING_000204` is not right simple-injective**, by transposition. -/
-@[dart_ring_property]
-theorem not_P_107_right_R_204 : ¬ P_107.right R_204 := fun h =>
-  not_P_107_left_R_204 ((MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_107).mpr h)
 
 end
 
@@ -170,11 +149,6 @@ section
 nonzero ring never is (Camillo–Nielsen Prop. 10.2; `MatrixTwoConn.not_P_156_left`). -/
 @[dart_ring_property]
 theorem not_P_156_left_R_204 : ¬ P_156.left R_204 := MatrixTwoConn.not_P_156_left (C := R_169)
-
-/-- **`RING_000204` is not right McCoy**, by transposition. -/
-@[dart_ring_property]
-theorem not_P_156_right_R_204 : ¬ P_156.right R_204 := fun h =>
-  not_P_156_left_R_204 ((MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_156).mpr h)
 
 end
 

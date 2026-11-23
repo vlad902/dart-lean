@@ -93,9 +93,4 @@ end R_208
 theorem P_157_left_R_208 : P_157.left R_208 :=
   MP_6_P_157 (fun n : ℕ => Factor208 (n + 1)) fun _ => R_208.ugp
 
-/-- **`RING_000208` is a UGP ring** on the right; it is commutative. -/
-@[dart_ring_property]
-theorem P_157_right_R_208 : P_157.right R_208 :=
-  RingProperty.right_of_isMulCommutative P_1_R_208 P_157_left_R_208
-
 end DartLean

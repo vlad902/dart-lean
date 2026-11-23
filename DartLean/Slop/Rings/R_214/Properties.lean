@@ -56,12 +56,6 @@ theorem not_P_83_left_R_214 (prm : R_214.Param.{u}) : ¬ P_83.left (R_214 prm) :
   not_P_83_of_regular_nonunit (fun _ hy => R_214.mul_x_one_eq_zero_loc prm hy)
     ((IsLocalRing.mem_maximalIdeal _).mp (R_214.x_one_mem_maximalIdeal prm))
 
-/-- **`RING_000214` is not right co-Hopfian.** -/
-@[dart_ring_property]
-theorem not_P_83_right_R_214 (prm : R_214.Param.{u}) : ¬ P_83.right (R_214 prm) := fun h =>
-  not_P_83_left_R_214 prm
-    ((RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mpr h)
-
 end
 
 section
@@ -227,11 +221,6 @@ theorem not_P_85_left_R_214 (prm : R_214.Param.{u}) : ¬ P_85.left (R_214 prm) :
     refine hx (i + 1) _ ?_
     rw [← mul_assoc, ← map_pow, ← map_mul, ← R_214.u_sq, map_mul, mul_assoc]
     exact hs
-
-/-- **`RING_000214` has infinite right uniform dimension** (`PROP_000085` fails on the right). -/
-@[dart_ring_property]
-theorem not_P_85_right_R_214 (prm : R_214.Param.{u}) : ¬ P_85.right (R_214 prm) := fun h =>
-  not_P_85_left_R_214 prm ((RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mpr h)
 
 end
 

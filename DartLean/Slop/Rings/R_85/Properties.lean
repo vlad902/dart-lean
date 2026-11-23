@@ -44,16 +44,4 @@ theorem P_60_R_85 : P_60 R_85 := by
 
 end
 
-section
-
-@[dart_ring_property]
-theorem not_P_149_R_85 : ¬ P_149 R_85 := by
-  dsimp [P_149]
-  intro h
-  have := Cardinal.mk_le_aleph0_iff.mpr h
-  rw [R_85_card_eq] at this
-  exact absurd this (not_le.mpr Cardinal.aleph0_lt_continuum)
-
-end
-
 end DartLean

@@ -426,10 +426,4 @@ theorem P_74_left_R_35 : P_74.left R_35 :=
       obtain ⟨k, rfl⟩ := R_35.Prim.enum_surjective r
       exact ⟨R_35.Norm.wd (R_35.Prim.M k), R_35.Norm.wd (R_35.Prim.X k), R_35.Prim.ρ_e k hr⟩
 
-/-- **`RING_000035` is right primitive** (`PROP_000074`), by the transpose involution. -/
-@[dart_ring_property]
-theorem P_74_right_R_35 : P_74.right R_35 := by
-  obtain ⟨_⟩ := P_163_R_35
-  exact P_74.well_defined (starRingEquiv (R := R_35)) P_74_left_R_35
-
 end DartLean

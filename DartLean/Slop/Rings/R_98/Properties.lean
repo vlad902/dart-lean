@@ -21,26 +21,6 @@ namespace DartLean
 
 section
 
-/-- `RING_000098` does **not** have stable range 1 (`PROP_000027`): `ℚ[X]` is an image of
-`ℚ[x_1, …, x_n]` (kill all variables but the first), stable range 1 passes to quotients
-(`MP_4_P_27`), and `ℚ[X]` lacks it (`not_P_27_R_7`). -/
-@[dart_ring_property]
-theorem not_P_27_R_98 (prm : R_98.Param) : ¬ P_27 (R_98 prm) := fun h => by
-  have i0 : Fin prm.n := ⟨0, by have := prm.one_lt_n; omega⟩
-  let g : MvPolynomial (Fin prm.n) ℚ →ₐ[ℚ] Polynomial ℚ :=
-    MvPolynomial.aeval (fun i => if i = i0 then Polynomial.X else 0)
-  have himg : ImageOf R_7 (R_98 prm) :=
-    ⟨(g : MvPolynomial (Fin prm.n) ℚ →+* Polynomial ℚ), fun p =>
-      ⟨Polynomial.aeval (MvPolynomial.X i0) p, by
-        change g _ = _
-        rw [← Polynomial.aeval_algHom_apply]
-        simp [g]⟩⟩
-  exact not_P_27_R_7 (himg.left_of_MP_4 MP_4_P_27 h)
-
-end
-
-section
-
 /-- `ℚ[x_1, …, x_n]` is a Jacobson ring (`PROP_000125`): a finitely generated algebra over a
 field (Hilbert's Nullstellensatz; Mathlib's `MvPolynomial.isJacobsonRing`). -/
 @[dart_ring_property]

@@ -148,50 +148,6 @@ If `R a₀ + R b₀ = R z`, then `ε(z) = 0`, and comparing degree-`1` component
 `b₀ = r' z` gives `a₀ = ε(r) · dg₁ z`, `b₀ = ε(r') · dg₁ z`.  Both are nonzero so
 `ε(r) = ε(r') = 1` and `a₀ = b₀`, contradicting `φ(a₀) = 1 ≠ 0 = φ(b₀)`. -/
 
-/-- If `a₀`-type variable `v` equals `r * z` with `ε z = 0`, then `v = dg₁ z`. -/
-lemma var_eq_dg_one163 {v : Var163} {r z : R_163} (hz : eps163 z = 0) (h : r * z = v163 v) :
-    v163 v = dg 1 z := by
-  have h1 : dg 1 (r * z) = v163 v := by
-    rw [h, dg, psi163_v163, Polynomial.coeff_monomial]; simp
-  rw [dg_mul] at h1
-  have h0z : dg 0 z = 0 := by rw [dg_zero_eq_eps, hz, map_zero]
-  have hant : Finset.antidiagonal 1 = {(0, 1), (1, 0)} := by decide
-  rw [hant, Finset.sum_pair (by decide)] at h1
-  simp only [h0z, mul_zero, add_zero, dg_zero_eq_eps] at h1
-  have hr : eps163 r = 1 := by
-    rcases (by decide : ∀ x : ZMod 2, x = 0 ∨ x = 1) (eps163 r) with h0 | h0
-    · exfalso
-      rw [h0, map_zero, zero_mul] at h1
-      exact v163_ne_zero v h1.symm
-    · exact h0
-  rw [hr, map_one, one_mul] at h1
-  exact h1.symm
-
-/-- **`RING_000163` is not left Bézout** (`PROP_000067`). -/
-@[dart_ring_property]
-theorem not_P_67_left_R_163 : ¬ P_67.left R_163 := by
-  dsimp [P_67, RingProperty.left]
-  intro hbez
-  set I : Ideal R_163 := Ideal.span {v163 (va 0), v163 (vb 0)} with hIdef
-  have hfg : I.FG := Submodule.fg_span (Set.toFinite _)
-  obtain ⟨d, hd⟩ := IsBezout.isPrincipal_of_FG I hfg
-  have haI : v163 (va 0) ∈ I := Ideal.subset_span (by simp)
-  have hbI : v163 (vb 0) ∈ I := Ideal.subset_span (by simp)
-  have hdI : d ∈ I := by rw [hd]; exact Ideal.mem_span_singleton_self d
-  rw [hd, Ideal.mem_span_singleton'] at haI hbI
-  obtain ⟨r, hr⟩ := haI
-  obtain ⟨r', hr'⟩ := hbI
-  rw [hIdef, Ideal.mem_span_pair] at hdI
-  obtain ⟨p, q, hpq⟩ := hdI
-  have hε : eps163 d = 0 := by
-    rw [← hpq]
-    simp
-  have e1 := var_eq_dg_one163 hε hr
-  have e2 := var_eq_dg_one163 hε hr'
-  have := congrArg phi163 (e1.trans e2.symm)
-  rw [phi163_v163, phi163_v163, phiVal163_va_zero, phiVal163_vb] at this
-  exact one_ne_zero this
-
 end
 
 section

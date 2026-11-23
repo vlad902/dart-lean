@@ -53,13 +53,4 @@ theorem P_87_left_R_52 : P_87.left R_52 := T_60 (T_31 R_52_isVonNeumannRegular).
 
 end
 
-section
-
-/-- DART records `PROP_000152` (Boolean) as **true** for `RING_000052`: every element of `𝔽₂` is
-idempotent, hence so is every sequence, coordinatewise. -/
-@[dart_ring_property]
-theorem P_152_R_52 : P_152 R_52 := fun a => R_52_mul_self a
-
-end
-
 end DartLean

@@ -117,28 +117,4 @@ theorem R_34_conj_alpha : R_34_conj R_34_alpha = ((1 : ℤ) : R_34) - R_34_alpha
   push_cast
   ring
 
-/-- **`ℤ[(1+√-19)/2]` is the maximal order of `ℚ(√-19)`.**  The discriminant of `X² - X + 5` is
-`1 - 20 = -19`, which is prime, hence squarefree, so `quadratic_arith_of_squarefree` applies. -/
-theorem R_34_isIntegrallyClosed : IsIntegrallyClosed R_34 := by
-  refine isIntegrallyClosed_of_quadratic (t := 1) (n := 5) R_34_alpha
-    R_34_conj R_34_alpha_sq R_34_conj_alpha R_34_gen R_34_indep ?_
-  refine quadratic_arith_of_squarefree ?_
-  have hp : Prime ((1 : ℤ) ^ 2 - 4 * 5) := by
-    have he : ((1 : ℤ) ^ 2 - 4 * 5) = -19 := by norm_num
-    rw [he, Int.prime_iff_natAbs_prime]
-    norm_num
-  exact hp.squarefree
-
-/-- **`PROP_000111` ("Dedekind domain") for `RING_000034`.**  `R_34` is a domain
-(`AdjoinRoot.isDomain_of_prime`), Noetherian (a quotient of `ℤ[X]`) and of dimension `≤ 1`
-(going up from `ℤ`); the remaining clause is `R_34_isIntegrallyClosed`. -/
-@[dart_ring_property]
-theorem P_111_R_34 : P_111 R_34 := by
-  dsimp [P_111]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  have hic := R_34_isIntegrallyClosed
-  exact (isDedekindDomain_iff R_34 (FractionRing R_34)).mpr
-    ⟨inferInstance, inferInstance, inferInstance,
-      fun {_} hx ↦ (isIntegrallyClosed_iff (FractionRing R_34)).mp hic hx⟩
-
 end DartLean

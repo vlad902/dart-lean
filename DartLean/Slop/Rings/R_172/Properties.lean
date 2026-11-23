@@ -140,12 +140,6 @@ end R_172
 theorem P_67_left_R_172 (prm : R_172.Param.{u}) : P_67.left (R_172 prm) :=
   IsBezout.of_span_pair_isPrincipal (R_172.span_pair_isPrincipal prm)
 
-/-- `RING_000172` is right Bézout. -/
-@[dart_ring_property]
-theorem P_67_right_R_172 (prm : R_172.Param.{u}) : P_67.right (R_172 prm) := by
-  obtain ⟨_⟩ := P_163_R_172 prm
-  exact P_67.well_defined (starRingEquiv (R := R_172 prm)) (P_67_left_R_172 prm)
-
 end
 
 section
@@ -157,16 +151,6 @@ universe u
 `R_172` is Morita equivalent to `R_171` (`RR_24`), hereditary is Morita invariant (`MP_1_P_70`),
 and `R_171` is left and right hereditary (`P_70_left_R_171`, `P_70_right_R_171`). -/
 
-/-- `RING_000172` is left hereditary. -/
-@[dart_ring_property]
-theorem P_70_left_R_172 (prm : R_172.Param.{u}) : P_70.left (R_172 prm) :=
-  (RR_24 prm).symm.left_of_MP_1 MP_1_P_70 (P_70_left_R_171 prm)
-
-/-- `RING_000172` is right hereditary. -/
-@[dart_ring_property]
-theorem P_70_right_R_172 (prm : R_172.Param.{u}) : P_70.right (R_172 prm) :=
-  (RR_24 prm).op.symm.left_of_MP_1 MP_1_P_70 (P_70_right_R_171 prm)
-
 end
 
 section
@@ -177,16 +161,6 @@ universe u
 
 `R_172` is Morita equivalent to `R_171` (`RR_24`), left primitivity is Morita invariant
 (`MP_1_P_74`), and `R_171` is left and right primitive (`P_74_left_R_171`, `P_74_right_R_171`). -/
-
-/-- `RING_000172` is left primitive. -/
-@[dart_ring_property]
-theorem P_74_left_R_172 (prm : R_172.Param.{u}) : P_74.left (R_172 prm) :=
-  (RR_24 prm).symm.left_of_MP_1 MP_1_P_74 (P_74_left_R_171 prm)
-
-/-- `RING_000172` is right primitive. -/
-@[dart_ring_property]
-theorem P_74_right_R_172 (prm : R_172.Param.{u}) : P_74.right (R_172 prm) :=
-  (RR_24 prm).op.symm.left_of_MP_1 MP_1_P_74 (P_74_right_R_171 prm)
 
 end
 

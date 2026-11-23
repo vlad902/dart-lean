@@ -246,9 +246,4 @@ end R_214
 theorem P_87_left_R_214 (prm : R_214.Param.{u}) : P_87.left (R_214 prm) :=
   MP_9_P_87 (m_214 prm).primeCompl (R_214.P_87_left_base prm)
 
-/-- **`RING_000214` is right coherent.** -/
-@[dart_ring_property]
-theorem P_87_right_R_214 (prm : R_214.Param.{u}) : P_87.right (R_214 prm) :=
-  (RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mp (P_87_left_R_214 prm)
-
 end DartLean

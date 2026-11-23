@@ -101,10 +101,6 @@ Every `x ∈ R_142 = R_93 ⊗ R_93` lies in a finite-dimensional subalgebra, so 
 `ℚ` and hence strongly π-regular; this is `R_142Local.stronglyPiRegular`
 (`DartLean/Slop/Rings/R_143/P_45.lean`). -/
 
-/-- **`PROP_000045` (strongly π-regular) for `RING_000142`.** -/
-@[dart_ring_property]
-theorem P_45_R_142 : P_45 R_142 := R_142Local.stronglyPiRegular
-
 end
 
 section
@@ -212,14 +208,6 @@ section
 
 Both sides come from the ideal chain with division-ring corners, proved in
 `DartLean/Slop/Rings/R_142/MaxChain.lean`. -/
-
-/-- **`PROP_000148` (max ring) on the left for `RING_000142`.** -/
-@[dart_ring_property]
-theorem P_148_left_R_142 : P_148.left R_142 := R_142.P_148_left_chain
-
-/-- **`PROP_000148` (max ring) on the right for `RING_000142`.** -/
-@[dart_ring_property]
-theorem P_148_right_R_142 : P_148.right R_142 := R_142.P_148_right_chain
 
 end
 

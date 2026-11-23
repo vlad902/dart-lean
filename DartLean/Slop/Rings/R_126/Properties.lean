@@ -744,21 +744,6 @@ end
 
 section
 
-/-- **`RING_000126` is not a right max ring** (`PROP_000148`): it surjects onto `ℤ` (the `(1,1)`
-entry, kernel `0 ⊕ N ⊕ S`), and `2` is a central regular non-unit of `ℤ` (Camillo's lemma,
-`MaxRingCentralRegular.not_P_148_right_of_surjective`); concretely the right module `ℚ` (through
-`T → ℤ`) has no maximal submodule. -/
-@[dart_ring_property]
-theorem not_P_148_right_R_126 (prm : R_126.Param) : ¬ P_148.right (R_126 prm) :=
-  MaxRingCentralRegular.not_P_148_right_of_surjective
-    ((RingHom.fst ℤ R_66).comp (TrivSqZeroExt.fstRingHom (ℤ × R_66) (R_126N prm)))
-    (fun a => ⟨TrivSqZeroExt.inl (a, 0), rfl⟩) (d := (2 : ℤ)) (fun a => mul_comm _ _)
-    (fun x hx => by omega) (by rw [Int.isUnit_iff]; omega)
-
-end
-
-section
-
 /-- `R_126` is countable: it is `(ℤ × S) × (S/M)` as a type, `S = R_66` is countable, and `S/M` is
 a quotient of `Sᵐᵒᵖ`. -/
 @[dart_ring_property]

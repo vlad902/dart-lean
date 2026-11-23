@@ -131,73 +131,7 @@ theorem κ_mul (f g : A) : κ (f * g) = κ f * κ g := by
 
 theorem κ_add (f g : A) : κ (f + g) = κ f + κ g := by simp [κ]
 
-/-- **`ℍ[X, Y]` is not left FPF.** The left ideal `m = AX + AY` is finitely generated and faithful,
-but every `A`-linear map `φ : m → A` satisfies `Y φ(X) = φ(YX) = φ(XY) = X φ(Y)`; comparing the
-`X⁰Y¹` and `X¹Y⁰` coefficients gives `κ φ(X) = κ φ(Y) = 0`, so `φ(m)` lies in the kernel of the
-constant-term map `κ` and no map `mⁿ → A` reaches `1`. -/
-theorem not_P_79_left : ¬ P_79.left A := by
-  intro h
-  set x : A := C Polynomial.X
-  set y : A := Polynomial.X
-  have hxy : x * y = y * x := (commute_X x).eq.symm
-  let m : Submodule A A := Submodule.span A {x, y}
-  have hx : x ∈ m := Submodule.subset_span (by simp)
-  have hy : y ∈ m := Submodule.subset_span (by simp)
-  have hfin : Module.Finite A m :=
-    ⟨(Submodule.fg_top m).mpr (Submodule.fg_span (Set.toFinite _))⟩
-  have hfaith : FaithfulSMul A m := by
-    refine ⟨fun {r₁ r₂} hr => ?_⟩
-    have := congrArg Subtype.val (hr ⟨y, hy⟩)
-    simp only [SetLike.val_smul, smul_eq_mul] at this
-    exact mul_right_cancel₀ Polynomial.X_ne_zero this
-  obtain ⟨n, f, hf⟩ := h m hfin hfaith
-  -- Every linear map `m → A` lands in `ker κ`.
-  have key : ∀ φ : m →ₗ[A] A, ∀ v : m, κ (φ v) = 0 := by
-    intro φ v
-    have hsw : y • (⟨x, hx⟩ : m) = x • (⟨y, hy⟩ : m) := by
-      exact Subtype.ext (by simp only [SetLike.val_smul, smul_eq_mul]; exact hxy.symm)
-    have h1 : y * φ ⟨x, hx⟩ = x * φ ⟨y, hy⟩ := by
-      have := congrArg φ hsw; rwa [map_smul, map_smul, smul_eq_mul, smul_eq_mul] at this
-    have hX : κ (φ ⟨x, hx⟩) = 0 := by
-      have := congrArg (fun f : A => (f.coeff 1).coeff 0) h1
-      simpa [y, x, κ, coeff_X_mul, coeff_C_mul, Polynomial.coeff_X_mul_zero] using this
-    have hY : κ (φ ⟨y, hy⟩) = 0 := by
-      have := congrArg (fun f : A => (f.coeff 0).coeff 1) h1
-      simpa [y, x, κ, coeff_C_mul] using this.symm
-    obtain ⟨v, hv⟩ := v
-    obtain ⟨a, b, rfl⟩ := Submodule.mem_span_pair.mp hv
-    have : (⟨a • x + b • y, hv⟩ : m) = a • (⟨x, hx⟩ : m) + b • (⟨y, hy⟩ : m) := rfl
-    rw [this, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, κ_add, κ_mul, κ_mul, hX, hY]
-    simp
-  obtain ⟨v, hv⟩ := hf 1
-  have hsum : f v = ∑ i, f (Pi.single i (v i)) := by
-    conv_lhs => rw [← Finset.univ_sum_single v]
-    rw [map_sum]
-  have : κ (f v) = 0 := by
-    rw [hsum]
-    induction (Finset.univ : Finset (Fin n)) using Finset.induction_on with
-    | empty => simp [κ]
-    | insert i s hi ih =>
-      rw [Finset.sum_insert hi, κ_add, ih, add_zero]
-      exact key (f.comp (LinearMap.single A (fun _ => m) i)) (v i)
-  rw [hv] at this
-  simp [κ] at this
-
 end R_201
-
-/-- **`RING_000201 = M₂(ℍ[X])[Y]` is not left finitely pseudo-Frobenius** (`PROP_000079`, DART
-side `2`).  `R_201 ≅ M₂(ℍ[X, Y])` (`matPolyEquivNC`), and FPF passes to the full corner
-`E₀₀ M₂(ℍ[X,Y]) E₀₀ ≅ ℍ[X, Y]` (`MP_8_P_79`), which is not left FPF
-(`R_201.not_P_79_left`). -/
-@[dart_ring_property]
-theorem not_P_79_left_R_201 : ¬ P_79.left R_201 := by
-  intro h
-  have e : R_201 ≃+* Matrix (Fin 2) (Fin 2) (Polynomial (Polynomial (Quaternion ℝ))) :=
-    (matPolyEquivNC ℝ (Polynomial (Quaternion ℝ)) (n := Fin 2)).toRingEquiv.symm
-  have hM := P_79.well_defined e h
-  have hc := MP_8_P_79 (Corner.matrixUnit_idem (R := Polynomial (Polynomial (Quaternion ℝ)))
-    (0 : Fin 2)) (Corner.matrixUnit_full (0 : Fin 2)) hM
-  exact R_201.not_P_79_left (P_79.well_defined (Corner.matrixCornerEquiv (0 : Fin 2)) hc)
 
 end
 
@@ -207,45 +141,6 @@ section
 
 `Y` is a central regular non-unit of `R_199[Y]`, so Camillo's lemma (Proc. AMS 50 (1975),
 Thm 1; `DartLean/Slop/Socle/MaxRingCentralRegular.lean`) applies. -/
-
-theorem R_201.X_facts :
-    (∀ a : Polynomial R_199, (Polynomial.X : Polynomial R_199) * a = a * Polynomial.X) ∧
-    (∀ x : Polynomial R_199, x * Polynomial.X = 0 → x = 0) ∧
-    ¬ IsUnit (Polynomial.X : Polynomial R_199) :=
-  ⟨fun a => Polynomial.X_mul, fun x hx => Polynomial.isRegular_X.right (by simp [hx]),
-    Polynomial.not_isUnit_X⟩
-
-/-- **`RING_000201` is not a left max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_left_R_201 : ¬ P_148.left R_201 :=
-  MaxRingCentralRegular.not_P_148_left
-    (R := Polynomial R_199) R_201.X_facts.1 R_201.X_facts.2.1 R_201.X_facts.2.2
-
-/-- **`RING_000201` is not a right max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_right_R_201 : ¬ P_148.right R_201 :=
-  MaxRingCentralRegular.not_P_148_right
-    (R := Polynomial R_199) R_201.X_facts.1 R_201.X_facts.2.1 R_201.X_facts.2.2
-
-end
-
-section
-
-/-- DART records `PROP_000149` (countable) as **false on both sides** for `RING_000201`
-(`R_199[Y] = M₂(ℍ[X])[Y]`), with the reason "ring=3 lacks property=149 and is SUBRING_OF
-ring=201".
-
-DART routes this through `R_3 = ℝ`, which (as for `R_199`) is not a Lean `Subring` of `R_201`.
-The link that is real is `R_199 ↪ R_201` via the injective `Polynomial.C`, so countability of
-`R_201` pulls back to `R_199` and contradicts `not_P_149_R_199`; that in turn is where the `ℝ`-based
-cardinality argument DART cites actually lives.
-
-`P_149` is a `SymmetricRingProperty`, so this covers `has_on_left = has_on_right = false`. -/
-@[dart_ring_property]
-theorem not_P_149_R_201 : ¬ P_149 R_201 := by
-  intro h
-  dsimp [P_149, R_201] at h
-  exact not_P_149_R_199 Polynomial.C_injective.countable
 
 end
 

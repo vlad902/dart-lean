@@ -119,9 +119,4 @@ theorem not_P_110_left_R_204 : ¬ P_110.left R_204 := by
     simpa using hmem
   · simp [Matrix.mul_single_apply_of_ne]
 
-/-- **`RING_000204` is not right CS**, by transposition. -/
-@[dart_ring_property]
-theorem not_P_110_right_R_204 : ¬ P_110.right R_204 := fun h =>
-  not_P_110_left_R_204 ((MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_110).mpr h)
-
 end DartLean

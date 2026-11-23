@@ -108,17 +108,6 @@ theorem coeff_support_gen59 (i : Fin 8) :
   rw [gen59, MonoidAlgebra.coeff_single]
   exact Finsupp.support_single _ one_ne_zero
 
-/-- Every monomial of a *left* multiple of the generator `i` has last-letter class
-`lastCls i`. -/
-theorem m59Last_of_mem_support_mul (f : R_59) (i : Fin 8) {n : M_59}
-    (hn : n ∈ (f * gen59 i : MonoidAlgebra ℚ M_59).coeff.support) :
-    m59Last n = LastM.of (lastCls i) := by
-  classical
-  have h := MonoidAlgebra.support_coeff_mul_single_subset f (1 : ℚ) (m59 i) hn
-  rw [Finset.mem_image] at h
-  obtain ⟨p, -, rfl⟩ := h
-  rw [map_mul, m59Last_of, LastM.mul_of]
-
 /-- Every monomial of a *right* multiple of the generator `i` has first-letter class
 `firstCls i`. -/
 theorem m59First_of_mem_support_mul (f : R_59) (i : Fin 8) {n : M_59}
@@ -133,17 +122,6 @@ theorem m59First_of_mem_support_mul (f : R_59) (i : Fin 8) {n : M_59}
 theorem coeff_support_nonempty {x : R_59} (hx : x ≠ 0) :
     (x : MonoidAlgebra ℚ M_59).coeff.support.Nonempty :=
   Finsupp.support_nonempty_iff.mpr (fun h => hx (MonoidAlgebra.coeff_eq_zero.mp h))
-
-/-- Left multiples of two generators with different last-letter classes meet only in `0`. -/
-theorem eq_zero_of_mul_gen_eq (i j : Fin 8) (hij : lastCls i ≠ lastCls j) (f g : R_59)
-    (h : f * gen59 i = g * gen59 j) : f * gen59 i = 0 := by
-  classical
-  by_contra hne
-  obtain ⟨n, hn⟩ := coeff_support_nonempty hne
-  have h1 := m59Last_of_mem_support_mul f i hn
-  have h2 := m59Last_of_mem_support_mul g j (by rwa [← h])
-  rw [h1] at h2
-  exact hij (LastM.of_injective h2)
 
 /-- Right multiples of two generators with different first-letter classes meet only in `0`. -/
 theorem eq_zero_of_gen_mul_eq (i j : Fin 8) (hij : firstCls i ≠ firstCls j) (f g : R_59)

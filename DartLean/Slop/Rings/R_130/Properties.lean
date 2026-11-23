@@ -312,11 +312,6 @@ theorem not_P_88_left_R_130 : ¬ P_88.left R_130 := by
   gcongr
   linarith
 
-/-- `C([0,1], ℝ)` fails ACC on principal ideals (right): it is commutative. -/
-@[dart_ring_property]
-theorem not_P_88_right_R_130 : ¬ P_88.right R_130 := fun h =>
-  not_P_88_left_R_130 (P_88.well_defined (RingEquiv.toOpposite R_130).symm h)
-
 end
 
 section

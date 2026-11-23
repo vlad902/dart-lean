@@ -115,14 +115,6 @@ simple left `k[x; σ]`-module; every nonzero ideal contains some `xᵈ`, which a
 theorem P_74_left_R_21 (prm : R_21.Param.{u}) : P_74.left (R_21 prm) :=
   SkewPolynomial.P_74_left_of_injective (R_21.phi_injective prm) (R_21.phi_not_surjective prm)
 
-/-- **`RING_000021` is right primitive (`PROP_000074`)**: `k` with constants acting by right
-multiplication and `x` by a shift `T(v σ(a)) = T(v) a`, `T(1) = 1` (a left inverse of
-`σ : k_k → k_{σ(k)}`), is a faithful simple right module
-(`SkewPolynomial.P_74_right_of_injective`). -/
-@[dart_ring_property]
-theorem P_74_right_R_21 (prm : R_21.Param.{u}) : P_74.right (R_21 prm) :=
-  SkewPolynomial.P_74_right_of_injective (R_21.phi_injective prm) (R_21.phi_not_surjective prm)
-
 end
 
 section

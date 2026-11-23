@@ -168,11 +168,6 @@ theorem P_81_R_43_left : P_81.left (TrivSqZeroExt ℤ R_43M) := by
 @[dart_ring_property]
 theorem P_81_left_R_43 : P_81.left R_43 := P_81_R_43_left
 
-/-- **`RING_000043` is right Kasch**, by commutativity from `P_81_left_R_43`. -/
-@[dart_ring_property]
-theorem P_81_right_R_43 : P_81.right R_43 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_81_left_R_43
-
 end
 
 section

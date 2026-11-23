@@ -21,15 +21,6 @@ namespace DartLean
 section
 
 @[dart_ring_property]
-theorem P_1_R_49 : P_1 R_49 := by
-  dsimp [P_1, R_49]
-  infer_instance
-
-end
-
-section
-
-@[dart_ring_property]
 theorem P_23_R_49 : P_23 R_49 := by
   dsimp [P_23, R_49]
   infer_instance
@@ -69,13 +60,6 @@ theorem not_isLeftNonsingular_R_49 : ¬ IsLeftNonsingular R_49 := fun h ↦
 @[dart_ring_property]
 theorem not_P_73_left_R_49 : ¬ P_73.left R_49 := not_isLeftNonsingular_R_49
 
-/-- `PROP_000073` for `RING_000049`, **right** — see the note above. -/
-@[dart_ring_property]
-theorem not_P_73_right_R_49 : ¬ P_73.right R_49 :=
-  fun h ↦ not_isLeftNonsingular_R_49
-  ((RingProperty.left_iff_right_of_isMulCommutative
-  (P := P_73) CommMagma.to_isCommutative).mpr h)
-
 end
 
 section
@@ -87,19 +71,6 @@ DART records `PROP_000076` true on both sides, "has exactly three ideals".
 `R_49 = DualNumber ℝ = ℝ ⋉ ℝ`: an element `(a, b)` is a unit as soon as `a ≠ 0`, and the elements
 with `a = 0` are pairwise comparable for divisibility because `ℝ` is a field.  So the ideals are
 `0 ⊂ (ε) ⊂ R`, a chain (`preValuationRing_dualNumber`). -/
-
-theorem preValuationRing_R_49 : PreValuationRing R_49 := preValuationRing_dualNumber ℝ
-
-/-- **`PROP_000076` ("uniserial") holds for `RING_000049` on the left.** -/
-@[dart_ring_property]
-theorem P_76_left_R_49 : P_76.left R_49 :=
-  have := preValuationRing_R_49
-  P_76_left_of_preValuationRing R_49
-
-/-- **`PROP_000076` ("uniserial") holds for `RING_000049` on the right.** -/
-@[dart_ring_property]
-theorem P_76_right_R_49 : P_76.right R_49 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_76_left_R_49
 
 end
 

@@ -19,10 +19,7 @@ The Peirce decomposition `_RR = [[ℤ, 0], [0, 0]] ⊕ [[0, ℚ], [0, ℚ]]` has
 * `[[0, ℚ], [0, ℚ]]` is uniform because every nonzero left ideal inside it contains a nonzero
   off-diagonal element `[[0, q], [0, 0]]` (multiply by `[[0, 0], [0, 0]]`… precisely: by
   `[[0, q₀], [0, 0]]` on the left, which turns the `(2,2)`-entry into an off-diagonal entry), and
-  `ℚ` is a uniform `ℤ`-module — two nonzero rationals have a common nonzero integer multiple.
-
-The consequence that matters is `R_19_hasFiniteUniformDimension`: it feeds Small's theorem
-(`isLeftSemihereditaryRing_of_op_of_orthogonallyFinite`) in `P_71.lean`. -/
+  `ℚ` is a uniform `ℤ`-module — two nonzero rationals have a common nonzero integer multiple. -/
 
 /-- Two nonzero rationals have a common nonzero integer multiple: `ℚ` is a uniform `ℤ`-module. -/
 theorem rat_exists_common_zsmul (p p' : ℚ) (hp : p ≠ 0) (hp' : p' ≠ 0) :
@@ -69,11 +66,6 @@ theorem R_19_isUniformSum_two : IsUniformSum 2 (⊤ : Submodule R_19 R_19) := by
         rfl
       rw [h1]
       exact fun h => hne (R_19N.of_eq_zero_iff.mp h)
-
-/-- **`RING_000019` has finite left uniform dimension** (namely `2`, by
-`R_19_isUniformSum_two`). -/
-theorem R_19_hasFiniteUniformDimension : HasFiniteUniformDimension R_19 R_19 :=
-  hasFiniteUniformDimension_of_isUniformSum R_19_isUniformSum_two isEssential_top
 
 /-! ## Right uniform dimension of `R_19 = [[ℤ, ℚ], [0, ℚ]]`
 

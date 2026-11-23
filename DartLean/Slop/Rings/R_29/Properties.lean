@@ -7,7 +7,9 @@ public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.RingProperties.P_43.Def
 public import DartLean.RingProperties.P_63.Def
-public import DartLean.Slop.Rings.R_29.Symmetry
+public import DartLean.Slop.Framework.AntiAutomorphic
+public import DartLean.Slop.RingTheorems.T_496
+public import DartLean.Slop.Rings.R_29.P_163
 public import DartLean.Slop.RingProperties.P_95.Meta
 public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.Matrix.CompressibleInjective
@@ -74,21 +76,6 @@ end
 
 section
 
-/-- DART records `PROP_000063` (Artinian) as **true on the left** for `RING_000029`.  It is
-immediate from `PROP_000043`: the ring is finite, and a finite ring is left Artinian. -/
-@[dart_ring_property]
-theorem P_63_left_R_29 : P_63.left R_29 := inferInstanceAs (IsArtinianRing R_29)
-
-/-- The same **on the right** (`P_63.right R = IsArtinianRing Rᵐᵒᵖ`): `R_29ᵐᵒᵖ` is finite too. -/
-@[dart_ring_property]
-theorem P_63_right_R_29 : P_63.right R_29 := by
-  have : Finite R_29ᵐᵒᵖ := Finite.of_equiv _ MulOpposite.opEquiv
-  exact inferInstanceAs (IsArtinianRing R_29ᵐᵒᵖ)
-
-end
-
-section
-
 /-! ### `RING_000029` is a Kasch ring on both sides
 
 DART records `PROP_000081` for Osofsky's `32`-element ring as `has_on_left = has_on_right = true`,
@@ -103,8 +90,6 @@ need that classification, only the containment: a maximal left ideal `m` contain
 off-diagonal matrices, so if it contained an element with odd `(1,1)` entry *and* one with odd
 `(2,2)` entry it would contain `[[1,0],[0,0]]` and `[[0,0],[0,1]]`, hence `1`.  Therefore
 `m ⊆ m₁` or `m ⊆ m₂`, and the corresponding annihilators are `[[0,1],[0,0]]` and `[[0,0],[0,2]]`.
-
-The right cell is DART's *"(symmetry)"*: `R_29 ≅ R_29ᵐᵒᵖ` (`R_29_left_iff_right`).
 -/
 
 namespace R_29
@@ -195,11 +180,6 @@ theorem P_81_left_R_29 : P_81.left R_29 := by
       have hzero : ∀ c : ZMod 4, R_29cast c = 0 → 2 * c = 0 := by decide
       rw [hzero b hb, R_29.mk_zero]
 
-/-- **`PROP_000081` (Kasch) holds for `RING_000029` on the right.** -/
-@[dart_ring_property]
-theorem P_81_right_R_29 : P_81.right R_29 :=
-  (R_29_left_iff_right P_81).mp P_81_left_R_29
-
 end
 
 section
@@ -217,8 +197,6 @@ A ring is left P-injective iff `l(r(a)) = Ra` for every `a`; equivalently, every
   `2·(r₁₁ mod 2) = 2 r₁₁` in `ℤ/(4)`;
 * but `aR = {0, a}` too, so `[[2,0],[0,0]] ∉ aR` and the map is not right multiplication by
   anything — `a · d = [[0, d₂₂ mod 2],[0,0]]` always has zero `(1,1)` entry.
-
-The right cell is DART's *"(symmetry)"* — `R_29 ≅ R_29ᵐᵒᵖ` (`R_29_left_iff_right`).
 -/
 
 /-- The section `ℤ/(2) → ℤ/(4)` of reduction, `t ↦ t.val`. -/
@@ -300,11 +278,6 @@ theorem not_P_95_left_R_29 : ¬ P_95.left R_29 := by
     exact R_29.mk_eq_mk_iff.mpr ⟨by decide, rfl, rfl⟩
   rw [hrhs] at hval
   exact absurd (R_29.mk_eq_mk_iff.mp hval).1 (by decide)
-
-/-- **`PROP_000095` (principally injective) fails for `RING_000029` on the right.** -/
-@[dart_ring_property]
-theorem not_P_95_right_R_29 : ¬ P_95.right R_29 :=
-  fun hr => not_P_95_left_R_29 ((R_29_left_iff_right P_95).mpr hr)
 
 end
 

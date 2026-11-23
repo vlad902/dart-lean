@@ -273,9 +273,4 @@ theorem P_79_left_R_151 : P_79.left R_151 :=
     (RingProperty.left_prod_of_MP_5 MP_5_P_79 R_151.P_79_left_infiniteAdeleRing
       R_151.P_79_left_finiteAdeleRing)
 
-/-- **`𝔸_ℚ` is right FPF**, as DART's write-up records; it is commutative. -/
-@[dart_ring_property]
-theorem P_79_right_R_151 : P_79.right R_151 :=
-  RingProperty.right_of_isMulCommutative P_1_R_151 P_79_left_R_151
-
 end DartLean

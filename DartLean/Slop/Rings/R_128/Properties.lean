@@ -17,28 +17,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000128`.** -/
-@[dart_ring_property]
-theorem P_1_R_128 (prm : R_128.Param) : P_1 (R_128 prm) := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
-/-- **`PROP_000008` (domain) holds for `RING_000128`**: Akizuki's ring is (by construction)
-literally a `Subring ℤ_[2]`, and `ℤ_[2]` is a domain, so `R_128 prm` is a domain by Mathlib's
-generic `Subring`-of-a-domain instance. -/
-@[dart_ring_property]
-theorem P_8_R_128 (prm : R_128.Param) : P_8 (R_128 prm) := by
-  dsimp [P_8]
-  infer_instance
-
-end
-
-section
-
 /-! ### `RING_000128 × PROP_000137` (N-1): **lacks**
 
 Reid's Theorem (iv) (Miles Reid, *Akizuki's counterexample*, arXiv:alg-geom/9503017): the

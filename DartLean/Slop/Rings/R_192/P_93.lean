@@ -61,7 +61,6 @@ theorem gen_notMem_pow_two (i : Fin 2) :
   rw [FreeMonoid.toList_of, List.length_singleton] at hd
   omega
 
-
 /-! ### Truncations, lifts and word coefficients -/
 
 /-- One step of compatibility for a *lift*: a representative at level `n + 1` is one at
@@ -453,14 +452,5 @@ end R_192
 p. 207). -/
 @[dart_ring_property]
 theorem not_P_93_left_R_192 : ¬ P_93.left R_192 := fun h => R_192.R_192L_not_free (h.1 R_192L)
-
-/-- **`PROP_000093` ("free ideal ring") fails on the right for `RING_000192`.**  DART records
-**false**; this is the left-hand cell transported along **word reversal**, the involutive
-anti-automorphism of `ℚ⟪X, Y⟫` built in `P_163.lean` (`R_192.starRing`), which makes
-`ℚ⟪X, Y⟫ᵐᵒᵖ ≅ ℚ⟪X, Y⟫`.  Concretely the witness becomes the right ideal `{ ∑ᵢ Yⁱ X aᵢ }`. -/
-@[dart_ring_property]
-theorem not_P_93_right_R_192 : ¬ P_93.right R_192 := by
-  let : StarRing R_192 := R_192.starRing
-  exact fun h => not_P_93_left_R_192 (P_93.well_defined (starRingEquiv (R := R_192)).symm h)
 
 end DartLean

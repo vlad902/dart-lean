@@ -173,7 +173,6 @@ lemma exists_bezout : ∃ α β : R_121.S prm, α * sigS prm + β * tS prm = 1 :
   rw [smul_mul_assoc, smul_mul_assoc, ← smul_add, bezout_S, smul_smul, inv_mul_cancel₀ hc,
     one_smul, mm_zero_zero]
 
-
 /-! ## The module `C = K`, `x·z = −(1+y)σ(z)` -/
 
 /-- Scalars in `K`. -/
@@ -832,12 +831,5 @@ end R_121.UGP
 @[dart_ring_property]
 theorem not_P_157_left_R_121 (prm : R_121.Param.{u}) : ¬ P_157.left (R_121 prm) :=
   R_121.UGP.not_P_157_left_RR prm
-
-/-- **`RING_000121` is not a right UGP ring**: it has an involution (`P_163_R_121`). -/
-@[dart_ring_property]
-theorem not_P_157_right_R_121 (prm : R_121.Param.{u}) : ¬ P_157.right (R_121 prm) := by
-  intro h
-  obtain ⟨_⟩ := P_163_R_121 prm
-  exact not_P_157_left_R_121 prm (P_157.well_defined (starRingEquiv (R := R_121 prm)).symm h)
 
 end DartLean

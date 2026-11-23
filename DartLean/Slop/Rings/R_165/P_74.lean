@@ -224,12 +224,4 @@ theorem P_74_left_R_165 : P_74.left R_165 := by
     rwa [sub_add_cancel] at this
   exact hM.ne_top ((Ideal.eq_top_iff_one M).mpr this)
 
-/-- **`RING_000165 = ℚ⟨x, y⟩` is right primitive** (`PROP_000074`, DART side `3`), from the left
-cell along the word-reversal involution (`P_163_R_165`). -/
-@[dart_ring_property]
-theorem P_74_right_R_165 : P_74.right R_165 := by
-  obtain ⟨s⟩ := P_163_R_165
-  let := s
-  exact P_74.well_defined starRingEquiv P_74_left_R_165
-
 end DartLean

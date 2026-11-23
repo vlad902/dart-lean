@@ -386,13 +386,6 @@ ideals, or modulo that part it is a nonzero module over the field `R_70 / I = �
 theorem P_148_left_R_70 : P_148.left R_70 :=
   SocleDiv.p148_left (P := R70.FinRk) (fun _ => R70.mem_soc) (fun _ => R70.exists_left_inv)
 
-/-- **`RING_000070` is a right max ring** — the same argument on `R_70ᵐᵒᵖ` (right socle, right
-inverses modulo `I`). -/
-@[dart_ring_property]
-theorem P_148_right_R_70 : P_148.right R_70 :=
-  SocleDiv.p148_left (P := fun x : R_70ᵐᵒᵖ => R70.FinRk x.unop) (fun _ => R70.mem_soc_op)
-    (fun _ => R70.op_hinv)
-
 end
 
 end DartLean

@@ -70,11 +70,6 @@ transported along the antidiagonal reflection `UpperTri.antiEquivOp : T_n(K) ≃
 theorem P_70_left_R_13 (prm : R_13.Param.{u}) : P_70.left (R_13 prm) :=
   UpperTri.projective_ideal_UT (K := prm.F) (m := prm.n)
 
-/-- **`RING_000013` is right hereditary** (`PROP_000070`, `has_on_right`). -/
-@[dart_ring_property]
-theorem P_70_right_R_13 (prm : R_13.Param.{u}) : P_70.right (R_13 prm) :=
-  P_70.well_defined (UpperTri.antiEquivOp prm.n prm.F) (P_70_left_R_13 prm)
-
 end
 
 section
@@ -94,11 +89,6 @@ theorem P_77_left_R_13 (prm : R_13.Param.{u}) : P_77.left (R_13 prm) := by
   change P_77.left (UpperTri.UT prm.n prm.F)
   refine ⟨ULift (Fin prm.n), ?_⟩
   exact UpperTri.serial_data_UT prm.n prm.F Equiv.ulift
-
-/-- **`RING_000013` is right serial** (`PROP_000077`, `has_on_right`). -/
-@[dart_ring_property]
-theorem P_77_right_R_13 (prm : R_13.Param.{u}) : P_77.right (R_13 prm) :=
-  P_77.well_defined (UpperTri.antiEquivOp prm.n prm.F) (P_77_left_R_13 prm)
 
 end
 

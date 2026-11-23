@@ -24,33 +24,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_96 : P_1 R_96 := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
-/-- **`PROP_000048` (`I₀`) holds for `RING_000096`.**  `R(ℚ, ℤ)` has zero Jacobson radical, and a
-nonzero ideal contains a nonzero coordinate idempotent: rescale a nonzero coordinate of any
-nonzero element (`P_48_EvConst`). -/
-@[dart_ring_property]
-theorem P_48_R_96 : P_48 R_96 := P_48_EvConst S_96
-
-end
-
-section
-
-/-- `R_96 = R(ℚ, ℤ)` is Zorn: I_0 (`P_48_R_96`) with nil (zero) radical (`T_130`). -/
-@[dart_ring_property]
-theorem P_49_R_96 : P_49 R_96 := T_130.mpr ⟨P_48_R_96, P_22_of_jacobson_eq_bot R_96_jacobson_eq⟩
-
-end
-
-section
-
 /-! ### `RING_000096 = R(ℚ, ℤ)` is Bézout (`PROP_000067`)
 
 For a field `D` and a Bézout subring `S`, `R(D, S)` is Bézout.
@@ -168,12 +141,6 @@ theorem R_96_isBezout : IsBezout R_96 := by
 @[dart_ring_property]
 theorem P_67_left_R_96 : P_67.left R_96 := R_96_isBezout
 
-/-- `RING_000096` **has** `PROP_000067` (Bézout), right cell (`R_96` is commutative). -/
-@[dart_ring_property]
-theorem P_67_right_R_96 : P_67.right R_96 := by
-  have hcomm : IsMulCommutative R_96 := ⟨⟨mul_comm⟩⟩
-  exact RingProperty.right_of_isMulCommutative hcomm P_67_left_R_96
-
 end
 
 section
@@ -254,11 +221,6 @@ theorem P_101_left_R_96 : P_101.left R_96 := by
   rw [hcon] at hmem
   exact R_96.single_ne_zero k hk (by simpa using hmem)
 
-@[dart_ring_property]
-theorem P_101_right_R_96 : P_101.right R_96 :=
-  (RingProperty.left_iff_right_of_isMulCommutative (P := P_101) (R := R_96) inferInstance).mp
-    P_101_left_R_96
-
 end
 
 section
@@ -292,14 +254,6 @@ theorem P_139_R_96 : P_139 R_96 := by
   · exact ⟨_, hi, P_139_quotient_ker _ (EvConst.eval_surjective S_96 i) (P_139_of_field ℚ)⟩
   · exact ⟨_, h, P_139_quotient_ker _ (EvConst.tail_surjective S_96)
       (P_139_of_surjective intToS96 intToS96_surjective (P_139_of_finiteType_int ℤ inferInstance))⟩
-
-end
-
-section
-
-/-- `R_96 = R(ℚ, ℤ)` is potent: I_0 (`P_48_R_96`), and idempotents lift trivially since `J = 0`. -/
-@[dart_ring_property]
-theorem P_146_R_96 : P_146 R_96 := P_146_of_P_48_of_jacobson_eq_bot P_48_R_96 R_96_jacobson_eq
 
 end
 

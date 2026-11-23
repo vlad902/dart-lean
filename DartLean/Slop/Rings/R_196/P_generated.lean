@@ -41,10 +41,4 @@ theorem P_34_R_196 (prm : R_196.Param.{u}) : P_34 (R_196 prm) := by
   have t0 := T_100691 (R := (R_196 prm))
   tauto
 
-/-- Derived (LOG_108). -/
-theorem P_44_R_196 (prm : R_196.Param.{u}) : P_44 (R_196 prm) := by
-  have h0 : P_42 (R_196 prm) := P_42_R_196 prm
-  have t0 := T_108 (R := (R_196 prm))
-  tauto
-
 end DartLean

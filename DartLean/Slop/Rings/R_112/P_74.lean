@@ -207,9 +207,4 @@ theorem P_74_left_R_112 : P_74.left R_112 := by
     rwa [sub_add_cancel] at this
   exact hM.ne_top ((Ideal.eq_top_iff_one M).mpr this)
 
-/-- **`RING_000112` is right primitive** (DaRT `has:3:74`), by word reversal. -/
-@[dart_ring_property]
-theorem P_74_right_R_112 : P_74.right R_112 :=
-  P_74.well_defined R_112.revEquiv P_74_left_R_112
-
 end DartLean

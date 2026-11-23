@@ -19,16 +19,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000053`.** -/
-@[dart_ring_property]
-theorem P_1_R_53 (prm : R_53.Param) : P_1 (R_53 prm) := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
 /-- **`RING_000053` is not reduced (`PROP_000010`)**: DaRT's reason, verbatim, "if `p²` divides
 `n`, then `n/p` is a nonzero nilpotent".  `n` is not squarefree, so some prime `p` has `p² ∣ n`
 (`Nat.squarefree_iff_prime_squarefree`); writing `n = p² m`, the element `p * m` (i.e. `n / p`)
@@ -90,19 +80,6 @@ square. -/
 theorem P_43_R_53 (prm : R_53.Param) : P_43 (R_53 prm) := by
   dsimp [P_43, R_53]
   infer_instance
-
-end
-
-section
-
-/-- **`RING_000053` is a (left) principal ideal ring (`PROP_000066`)**: DaRT's reason, verbatim,
-"Quotient of a PID" — `ZMod prm.n` is the image of the surjective ring hom `ℤ → ZMod prm.n`
-(`Int.cast`, `ZMod.intCast_surjective`), and `ℤ` is a PID.  DaRT's right side (`derived`) is not
-proved by hand. -/
-@[dart_ring_property]
-theorem P_66_left_R_53 (prm : R_53.Param) : P_66.left (R_53 prm) := by
-  change IsPrincipalIdealRing (ZMod prm.n)
-  exact IsPrincipalIdealRing.of_surjective (Int.castRingHom (ZMod prm.n)) ZMod.intCast_surjective
 
 end
 

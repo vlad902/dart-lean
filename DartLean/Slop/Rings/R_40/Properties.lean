@@ -112,14 +112,6 @@ proved here.
 theorem P_76_right_R_40 (prm : R_40.Param.{u}) : P_76.right (R_40 prm) :=
   SkewSquareZero.op_ideal_total
 
-@[dart_ring_property]
-theorem not_P_76_left_R_40 (prm : R_40.Param.{u}) : ¬ P_76.left (R_40 prm) := by
-  intro h
-  refine SkewSquareZero.not_dual_ideal_total ?_ h
-  refine SkewSquareZero.not_surjective_of_not_finiteDimensional ?_
-  rw [iterateAction_phi_eq]
-  exact prm.infinite_index
-
 end
 
 section

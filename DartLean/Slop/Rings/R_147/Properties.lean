@@ -6,7 +6,9 @@ public import DartLean.Slop.RingProperties.P_142.Meta
 public import DartLean.Slop.Valuation.FGCProd
 public import DartLean.Slop.Rings.R_145.P_generated
 public import DartLean.Slop.Completion.LinearCompactProd
-public import DartLean.Slop.Rings.R_145.LinearCompact
+public import DartLean.Slop.Completion.AlmostMaximalDomain
+public import DartLean.Slop.RingProperties.P_170.Meta
+public import DartLean.Slop.Rings.R_145.Def
 public import DartLean.Slop.RingProperties.P_175.Def
 public import DartLean.Slop.Products.PiFactor
 public import DartLean.Slop.RingTheorems.T_100360
@@ -211,28 +213,6 @@ theorem P_168_R_147 (prm : R_147.Param) : P_168 (R_147 prm) := by
 
 end
 
-noncomputable section
-
-variable {prm : R_147.Param}
-
-/-- `RING_000147 × PROP_000170 = false`: the square of a torch ring is **not linearly compact**.
-
-This is DART's own two-step reason, *"the ring it is a square of is not linearly compact, and
-l.c. is inherited by [direct factors]"*: `IsLinearlyCompact.of_prodRing_left` (Zelinsky Prop. 2
-for the projection `R_145 × R_145 ↠ R_145`) reduces to `R_145_not_isLinearlyCompact`, which in
-turn reduces along `R_145 ↠ R_144` to the fact that a linearly compact commutative domain is
-local while `R_144` has two maximal ideals. -/
-@[dart_ring_property]
-theorem not_P_170_left_R_147 (prm : R_147.Param) : ¬ P_170.left (R_147 prm) := fun h =>
-  R_145_not_isLinearlyCompact (IsLinearlyCompact.of_prodRing_left h)
-
-@[dart_ring_property]
-theorem not_P_170_right_R_147 (prm : R_147.Param) : ¬ P_170.right (R_147 prm) := fun h =>
-  not_P_170_left_R_147 prm ((RingProperty.left_iff_right_of_isMulCommutative (P := P_170)
-    CommMagma.to_isCommutative).mpr h)
-
-end
-
 section
 
 variable {prm : R_147.Param}
@@ -246,22 +226,6 @@ theorem not_P_175_R_147 (prm : R_147.Param) : ¬ P_175 (R_147 prm) := by
   obtain ⟨_, _, hex, _⟩ := h
   obtain ⟨P, _, hPprime, hPmin, _⟩ := hex
   exact not_exists_min_prime_prod (A := R_145 prm) (B := R_145 prm) ⟨P, hPprime, hPmin⟩
-
-end
-
-section
-
-variable {prm : R_147.Param}
-
-/-- **`RING_000147 = R_145 × R_145` is not left semi-Noetherian** (`PROP_000176`, DART side `2`):
-`R_145` is a ?-ring (`P_175_R_145`), hence not semi-Noetherian (`T_100360`), and semi-Noetherian
-passes to corner rings (`MP_7_P_176`), in particular to the factor `R_145` of the product. -/
-@[dart_ring_property]
-theorem not_P_176_left_R_147 (prm : R_147.Param) : ¬ P_176.left (R_147 prm) := by
-  intro h
-  have hpi : P_176.left (∀ i, ringPairFam (R_145 prm) (R_145 prm) i) :=
-    P_176.well_defined (RingEquiv.piFinTwo (ringPairFam (R_145 prm) (R_145 prm))).symm h
-  exact (T_100360 (P_175_R_145 prm)).1 (PiFactor.left_factor_of_MP_7 _ MP_7_P_176 0 hpi)
 
 end
 

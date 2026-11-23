@@ -88,8 +88,4 @@ theorem P_157_left_R_116 : P_157.left R_116 := by
   · exact sub_eq_zero.mp (eq_zero_of_toPlane_toLine (comp _ R_116_eval_toPlane hPc)
       (comp _ R_116_eval_toLine hLc))
 
-@[dart_ring_property]
-theorem P_157_right_R_116 : P_157.right R_116 :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ P_157_left_R_116
-
 end DartLean

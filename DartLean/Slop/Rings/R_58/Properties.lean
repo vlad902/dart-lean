@@ -74,20 +74,6 @@ end
 
 section
 
-/-- `R_58` is not semisimple: a semisimple ring is Artinian, and an Artinian ring is Dedekind
-finite, but `R_58` is not (`not_P_41_R_58` — `π₁ι₁ = 1` while `ι₁π₁ ≠ 1`). -/
-@[dart_ring_property]
-theorem not_P_5_R_58 : ¬ P_5 R_58 := by
-  dsimp [P_5]
-  intro hss
-  have := hss
-  have : IsArtinianRing R_58 := inferInstance
-  exact not_P_41_R_58 (inferInstance : IsDedekindFiniteMonoid R_58)
-
-end
-
-section
-
 /-! ### `R_58` is not Baer (`PROP_000007`)
 
 Blocks `A_n = {m | (unpair m).1 = n}` give idempotents `[E_n] = [proj A_n]`.  If the right
@@ -214,27 +200,6 @@ theorem not_P_44_R_58 : ¬ P_44 R_58 := by
   · rw [← map_mul]; exact (congrArg R_58.mk π₂_mul_ι₂).trans (map_one _)
   · rw [← map_mul, ← map_mul, ← map_add]
     exact (congrArg R_58.mk ι₁_mul_π₁_add_ι₂_mul_π₂).trans (map_one _)
-
-end
-
-section
-
-/-- **`PROP_000052` (clean) for `RING_000058`.**
-
-DART records `has = true`, two-sided, with the reason *"homomorphic image of a clean ring"* —
-`R_58 = T/S` with `T = R_15 = End_ℚ(ℚ^{(ℕ)})` and `S` the ideal of finite-rank endomorphisms.
-
-Both halves of that reason are here:
-
-* `P_52_R_15` — `T` is clean.  Not by "unit regular ⟹ clean" (`T` is not unit regular, not even
-  Dedekind finite), but because `T` is **right self-injective** (`EndSelfInjective`) and von
-  Neumann regular, so `Tᵐᵒᵖ` is a regular left CS ring, hence clean by Camillo–Khurana–Lam–
-  Nicholson–Zhou; cleanness is left-right symmetric.
-* `IsClean.surjective` — cleanness passes along any surjective ring hom: `a = e + u` maps to
-  `φ a = φ e + φ u` with `φ e` idempotent and `φ u` a unit.  (This is also `MP_4_P_52`.) -/
-@[dart_ring_property]
-theorem P_52_R_58 : P_52 R_58 :=
-  IsClean.surjective (R := R_15) (S := R_58) P_52_R_15 R_58.mk R_58.mk_surjective
 
 end
 

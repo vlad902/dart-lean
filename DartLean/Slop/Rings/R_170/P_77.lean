@@ -269,11 +269,6 @@ theorem P_77_left_R_170 : P_77.left R_170 := by
     · exact uniserial_IA J K hJ hK
     · exact uniserial_IE J K hJ hK
 
-/-- **`PROP_000077` (serial) for `RING_000170`**, on the right. -/
-@[dart_ring_property]
-theorem P_77_right_R_170 : P_77.right R_170 :=
-  P_77.well_defined revEquiv P_77_left_R_170
-
 end R_170
 
 end DartLean

@@ -394,13 +394,6 @@ theorem not_isJacobsonRing_DLoc : ¬ IsJacobsonRing (DLoc prm) := by
 
 end R_210
 
-/-- **`RING_000210` is not a Jacobson ring** (`PROP_000125`). -/
-@[dart_ring_property]
-theorem not_P_125_R_210 (prm : R_210.Param.{u}) : ¬ P_125 (R_210 prm) := by
-  rintro ⟨_, h⟩
-  exact R_210.not_isJacobsonRing_DLoc prm
-    (isJacobsonRing_of_surjective ⟨R_210.jacMap prm, R_210.jacMap_surjective prm⟩)
-
 end
 
 section
@@ -516,49 +509,7 @@ theorem exists_isMaximal_notMem_stage {n : ℕ} {f : Roitman.Stage (R_210.T prm)
       neg_add_cancel, map_zero] at hu
     exact not_isUnit_zero hu
 
-/-- **Every nonzero `f ∈ A` avoids a prime `P` with `A_P` not Noetherian.** -/
-theorem exists_notMem_not_isNoetherianRing {f : R_210 prm} (hf : f ≠ 0) :
-    ∃ (P : Ideal (R_210 prm)) (_ : P.IsPrime), f ∉ P ∧
-      ¬ IsNoetherianRing (Localization.AtPrime P) := by
-  obtain ⟨n, f₀, rfl⟩ := Roitman.exists_of (R_210.T prm) f
-  have hf₀ : f₀ ≠ 0 := by rintro rfl; exact hf (map_zero _)
-  obtain ⟨m, hm, hfm⟩ := exists_isMaximal_notMem_stage prm hf₀
-  let := Ideal.Quotient.field m
-  set χ : Roitman.Stage (R_210.T prm) n →+* (Roitman.Stage (R_210.T prm) n ⧸ m) :=
-    Ideal.Quotient.mk m
-  set r : Roitman.Stage (R_210.T prm) n :=
-    Roitman.stageMap (R_210.T prm) 0 n (Nat.zero_le n) (Zelt prm)
-  have hr0 : r ≠ 0 := fun h ↦ Zelt_ne_zero prm
-    (Roitman.stageMap_injective (R_210.T prm) 0 n (Nat.zero_le n) (h.trans (map_zero _).symm))
-  have hru : ¬ IsUnit r := fun h ↦
-    Zelt_not_isUnit prm ((Roitman.isUnit_stageMap_iff (R_210.T prm) (Nat.zero_le n) (Zelt prm)).mp h)
-  refine ⟨P χ r, P_isPrime χ r, ofStage_notMem_P χ r ?_, fun hN ↦ ?_⟩
-  · rwa [Ne, Ideal.Quotient.eq_zero_iff_mem]
-  let I : ℕ → Ideal (Localization.AtPrime (P χ r)) :=
-    fun k ↦ (Q χ r k).map (algebraMap (R_210 prm) (Localization.AtPrime (P χ r)))
-  have hunder : ∀ k, (I k).under (R_210 prm) = Q χ r k := fun k ↦
-    IsLocalization.under_map_of_isPrime_disjoint (P χ r).primeCompl _ (Q_isPrime χ r k)
-      (Set.disjoint_left.mpr fun _ hx hxQ ↦ hx (Q_le_P χ r k hxQ))
-  refine not_strictMono_of_wellFoundedGT I (strictMono_nat_of_lt_succ fun k ↦
-    lt_of_le_of_ne (Ideal.map_mono (Q_le_succ χ r k)) fun h ↦ (Q_lt_succ χ hr0 hru k).ne ?_)
-  rw [← hunder k, ← hunder (k + 1), h]
-
 end R_210
-
-/-- **`RING_000210` is not J-0** (`PROP_000142`): no nonempty open subset of `Spec A` is
-contained in the regular locus. -/
-@[dart_ring_property]
-theorem not_P_142_R_210 (prm : R_210.Param.{u}) : ¬ P_142 (R_210 prm) := by
-  rintro ⟨_, U, hUo, ⟨p, hpU⟩, hUreg⟩
-  obtain ⟨_, ⟨f, rfl⟩, hpf, hfU⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hpU hUo
-  have hf0 : f ≠ 0 := by
-    rintro rfl
-    exact hpf (Submodule.zero_mem _)
-  obtain ⟨P, hP, hfP, hN⟩ := R_210.exists_notMem_not_isNoetherianRing prm hf0
-  have hmem : (⟨P, hP⟩ : PrimeSpectrum (R_210 prm)) ∈ PrimeSpectrum.basicOpen f := hfP
-  have hreg : IsRegularLocalRing (Localization.AtPrime P) := hUreg (hfU hmem)
-  exact hN inferInstance
 
 end
 

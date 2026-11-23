@@ -349,34 +349,7 @@ theorem mem_colIdeal {n : ℕ} {x : R_44} :
     x ∈ colIdeal n ↔ x ∈ R_44.J ∧ ∀ k < n, (x : End ℚ V_44) (ev44 k) = 0 := by
   simp [colIdeal, TwoSidedIdeal.mem_mk']
 
-theorem colIdeal_ne_bot (n : ℕ) : colIdeal n ≠ ⊥ := by
-  intro h
-  have hmem : (R_44.E 0 (n + 1) : R_44) ∈ colIdeal n := by
-    rw [mem_colIdeal]
-    refine ⟨R_44.mem_J_iff.2 ?_, fun k hk => ?_⟩
-    · rw [R_44.coe_E (by omega)]
-      exact muMat_mem_S_44 (by omega)
-    · rw [R_44.coe_E (by omega), muMat_ev]
-      exact ite_eq_right_iff.2 fun h => absurd h (by omega)
-  rw [h, TwoSidedIdeal.mem_bot] at hmem
-  exact R_44.E_ne_zero (by omega) hmem
-
 end R_44
-
-/-- `PROP_000178` (subdirectly irreducible) fails for `RING_000044`. -/
-@[dart_ring_property]
-theorem not_P_178_R_44 : ¬ P_178 R_44 := by
-  rintro ⟨I, hI, hmin⟩
-  obtain ⟨x, hxI, hx0⟩ : ∃ x ∈ I, x ≠ 0 := by
-    by_contra hc
-    push Not at hc
-    exact hI (eq_bot_iff.2 fun x hx => (TwoSidedIdeal.mem_bot _).2 (hc x hx))
-  obtain ⟨k, hk⟩ : ∃ k, (x : End ℚ V_44) (ev44 k) ≠ 0 := by
-    by_contra hc
-    push Not at hc
-    exact hx0 (R_44_coe_injective (End_ext_ev fun j => by rw [hc j]; rfl))
-  have h := hmin _ (R_44.colIdeal_ne_bot (k + 1)) hxI
-  exact hk ((R_44.mem_colIdeal.1 h).2 k (Nat.lt_succ_self k))
 
 end
 

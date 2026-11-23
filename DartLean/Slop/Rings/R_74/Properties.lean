@@ -36,28 +36,6 @@ DART records `has_on_left = has_on_right = true`, reason *"because of division a
 @[dart_ring_property]
 theorem P_65_left_R_74 : P_65.left R_74 := ⟨inferInstance, R_74_isPrincipalIdealRing⟩
 
-/-- The right-hand cell: quaternion conjugation is an involution of the Hurwitz order, so
-`R_74 ≃+* R_74ᵐᵒᵖ` and every right ideal is principal too. -/
-@[dart_ring_property]
-theorem P_65_right_R_74 : P_65.right R_74 :=
-  RingProperty.right_of_starRing R_74.starRing P_65_left_R_74
-
-end
-
-section
-
-/-- `ℍ[ℚ]` is countable: it is `ℚ⁴` as a set. -/
-theorem countable_quaternion_rat : Countable (Quaternion ℚ) :=
-  Countable.of_equiv _ (QuaternionAlgebra.equivProd (R := ℚ) (-1) 0 (-1)).symm
-
-/-- DART records `PROP_000149` (countable) as **true** for `RING_000074` (Hurwitz quaternions),
-with reason "equipotent to `ℤ⁴`": it is a subring of the countable ring `ℍ[ℚ]`. -/
-@[dart_ring_property]
-theorem P_149_R_74 : P_149 R_74 := by
-  dsimp [P_149, R_74]
-  have := countable_quaternion_rat
-  infer_instance
-
 end
 
 end DartLean

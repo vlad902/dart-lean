@@ -53,13 +53,6 @@ plus semilocality, which is the reason Shores–Wiegand give in Example 4.4. -/
 @[dart_ring_property]
 theorem P_67_left_R_144 (prm : R_144.Param) : P_67.left (R_144 prm) := R_144_isBezout
 
-/-- `RING_000144 × PROP_000067`, **right**: `R_144` is commutative, so the right cell transports
-from the left one. -/
-@[dart_ring_property]
-theorem P_67_right_R_144 (prm : R_144.Param) : P_67.right (R_144 prm) :=
-  (RingProperty.left_iff_right_of_isMulCommutative (P := P_67)
-    CommMagma.to_isCommutative).mp (P_67_left_R_144 prm)
-
 end
 
 noncomputable section
@@ -68,18 +61,12 @@ variable {prm : R_144.Param}
 
 /-! `RING_000144 × PROP_000068`: **`R_144` is a Bézout domain.**
 
-`R_144` being a Bézout ring is `P_67_left_R_144`/`P_67_right_R_144`. -/
+`R_144` being a Bézout ring is `P_67_left_R_144`/`P_67.right R_144`. -/
 
 /-- `PROP_000068` for `RING_000144`, **left** — see the note above. -/
 @[dart_ring_property]
 theorem P_68_left_R_144 (prm : R_144.Param) : P_68.left (R_144 prm) := ⟨inferInstance,
     R_144_isBezout⟩
-
-/-- `PROP_000068` for `RING_000144`, **right** — see the note above. -/
-@[dart_ring_property]
-theorem P_68_right_R_144 (prm : R_144.Param) : P_68.right (R_144 prm) :=
-  (RingProperty.left_iff_right_of_isMulCommutative (P := P_68)
-  CommMagma.to_isCommutative).mp ⟨inferInstance, R_144_isBezout⟩
 
 end
 
@@ -127,44 +114,6 @@ theorem isHLocal_R_144 : IsHLocal (R_144 prm) := by
   · exact not_le_and_le hP hbot hle hle'
   · exact not_le_and_le hP hbot hle' hle
   · exact hne rfl
-
-/-- `RING_000144 × PROP_000166`: **Osofsky's Type I ring is an `h`-local domain.**
-
-Shores–Wiegand, *Rings whose finitely generated modules are direct sums of cyclics*, J. Algebra
-**32** (1974), Example 4.4, p. 166.  The proof here is self-contained and does **not** use the
-classical input `F144_isAlgClosed` beyond the construction of `phi144` itself: it only needs that
-`R_144` is the intersection of two valuation subrings of a field, which forces the maximal
-spectrum to be `{M₁ ∩ R, M₂ ∩ R}`, plus the element `x(1−x)` which has positive valuation for
-both valuations and divides a power of every nonzero element. -/
-@[dart_ring_property]
-theorem P_166_R_144 (prm : R_144.Param) : P_166 (R_144 prm) :=
-  ⟨CommMagma.to_isCommutative, inferInstance, isHLocal_R_144⟩
-
-end
-
-noncomputable section
-
-variable {prm : R_144.Param}
-
-/-- **Every proper quotient of `R_144` is linearly compact.**
-
-Brandal's Theorem 2.9 "⟸" (`isLinearlyCompact_quotient_of_isHLocal'`,
-`DartLean/Slop/CommutativeAlgebra/HLocal.lean`): `R_144` is an `h`-local domain (`isHLocal_R_144`) whose
-localizations at the two maximal ideals are the almost maximal valuation rings `D₁`, `D₂`
-(`R_144_isAlmostMaximalValuation_localization`). -/
-theorem R_144_isLinearlyCompact_quotient {J : Ideal (R_144 prm)} (hJ : J ≠ ⊥) :
-    IsLinearlyCompact (R_144 prm ⧸ J) (R_144 prm ⧸ J) :=
-  isLinearlyCompact_quotient_of_isHLocal' isHLocal_R_144
-    R_144_isAlmostMaximalValuation_localization hJ
-
-/-- **`R_144` is an almost maximal domain** (`RING_000144 × PROP_000169`) — Shores–Wiegand,
-Example 4.4, p. 166 ("`R` is an almost maximal Bézout domain"). -/
-@[dart_ring_property]
-theorem P_169_R_144 (prm : R_144.Param) : P_169 (R_144 prm) := by
-  refine ⟨CommMagma.to_isCommutative, inferInstance, CommMagma.to_isCommutative, ?_⟩
-  intro J hJ
-  exact ⟨CommMagma.to_isCommutative,
-    (p170_left_iff_isLinearlyCompact (R_144 prm ⧸ J)).mpr (R_144_isLinearlyCompact_quotient hJ)⟩
 
 end
 

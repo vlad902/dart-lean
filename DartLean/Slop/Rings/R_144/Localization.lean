@@ -387,12 +387,6 @@ instance isLocalization_D144₁ : IsLocalization (M144 prm).primeCompl D144₁ :
   have : incl144 prm x = incl144 prm y := congrArg (fun z : D144₁ => (z : F144)) h
   rw [incl144_injective this]
 
-/-- **`R_144` localized at `M144` is `D₁`** (Kaplansky, *Commutative Rings*, Thm. 107, for two
-independent valuations). -/
-def localizationAtM144Equiv (prm : R_144.Param) : Localization.AtPrime (M144 prm) ≃+* D144₁ :=
-  (IsLocalization.algEquiv (M144 prm).primeCompl (Localization.AtPrime (M144 prm))
-      D144₁).toRingEquiv
-
 /-! ## `D₂` is the localization of `R_144` at `M144sec` -/
 
 /-- The inclusion `R_144 ⊆ D₂`. -/
@@ -472,28 +466,5 @@ def localizationAtM144secEquiv (prm : R_144.Param) : Localization.AtPrime (M144s
       (D144₂ prm)).toRingEquiv
 
 /-! ## Every localization at a maximal ideal is an almost maximal valuation ring -/
-
-/-- **`PROP_000167`'s fifth clause for `R_144`.**  Both localizations are the maximal valuation
-rings `D₁`, `D₂` (`Maximal.lean`), hence almost maximal valuation rings.  This is the content of
-Shores–Wiegand's Example 4.4 that makes `R_144` a candidate torch/FGC ring. -/
-theorem R_144_isAlmostMaximalValuationRing_localization :
-    ∀ M : Ideal (R_144 prm), ∀ _ : M.IsMaximal,
-      Torch.IsAlmostMaximalValuationRing (Localization.AtPrime M) := by
-  intro M hM
-  rcases isMaximal_eq hM with rfl | rfl
-  · exact DartLean.Torch.IsAlmostMaximalValuationRing.of_ringEquiv' (localizationAtM144Equiv prm).symm
-      D144₁_isAlmostMaximalValuationRing
-  · exact DartLean.Torch.IsAlmostMaximalValuationRing.of_ringEquiv' (localizationAtM144secEquiv prm).symm
-      D144₂_isAlmostMaximalValuationRing
-
-/-- The same statement in `P_165`'s (Kaplansky) spelling, which is what the FGC / almost-maximal
-machinery (`Vamos.isFGCRing_of_isHLocal`, `isLinearlyCompact_quotient_of_isHLocal'`) consumes. -/
-theorem R_144_isAlmostMaximalValuation_localization :
-    ∀ (m : Ideal (R_144 prm)) (hm : m.IsMaximal),
-      letI : m.IsPrime := hm.isPrime
-      IsAlmostMaximalValuation (Localization.AtPrime m) := by
-  intro m hm
-  exact Torch.IsAlmostMaximalValuationRing.isAlmostMaximalValuation
-    (R_144_isAlmostMaximalValuationRing_localization m hm)
 
 end DartLean

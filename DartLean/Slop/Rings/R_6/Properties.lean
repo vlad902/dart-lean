@@ -19,47 +19,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_114_R_6 : P_114 R_6 := by
-  dsimp [P_114, R_6]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_, ?_⟩ <;> infer_instance
-
-end
-
-section
-
-@[dart_ring_property]
-theorem P_116_R_6 : P_116 R_6 := by
-  dsimp [P_116, R_6]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  infer_instance
-
-end
-
-section
-
-@[dart_ring_property]
-theorem P_125_R_6 : P_125 R_6 := by
-  dsimp [P_125, R_6]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  infer_instance
-
-end
-
-section
-
-/-- `ℤ[x]` is excellent: DART's reason is "finite extension of an excellent ring (the integers)".
-It is a finitely generated `ℤ`-algebra, and each conjunct of excellence ascends along a
-finite-type map (Stacks 07PV / 07QU). -/
-@[dart_ring_property]
-theorem P_136_R_6 : P_136 R_6 := by
-  dsimp [R_6]
-  exact P_136_of_finiteType_int (Polynomial ℤ) inferInstance
-
-end
-
-section
-
 open Polynomial
 
 /-! ### `RING_000006` (`ℤ[x]`) is not an `h`-local domain

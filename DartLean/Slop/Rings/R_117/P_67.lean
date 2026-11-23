@@ -144,11 +144,4 @@ theorem R_117_isBezout : IsBezout R_117 := isBezout_ratGroupAlgebra
 @[dart_ring_property]
 theorem P_67_left_R_117 : P_67.left R_117 := R_117_isBezout
 
-/-- `RING_000117` (`ℚ[ℚ]`) **has** `PROP_000067` (Bézout), right cell too (`R_117` is
-commutative). -/
-@[dart_ring_property]
-theorem P_67_right_R_117 : P_67.right R_117 := by
-  have hcomm : IsMulCommutative R_117 := inferInstance
-  exact RingProperty.right_of_isMulCommutative hcomm P_67_left_R_117
-
 end DartLean

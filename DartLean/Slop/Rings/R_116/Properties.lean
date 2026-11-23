@@ -59,11 +59,6 @@ theorem P_64_left_R_116 : P_64.left R_116 := by
   dsimp [P_64, RingProperty.left]
   exact inferInstance
 
-/-- `ℚ[x, y, z]/(xz, yz)` is Noetherian on the right: it is commutative. -/
-@[dart_ring_property]
-theorem P_64_right_R_116 : P_64.right R_116 :=
-  P_64.well_defined (RingEquiv.toOpposite R_116) P_64_left_R_116
-
 end
 
 section

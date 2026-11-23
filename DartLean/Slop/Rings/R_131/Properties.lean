@@ -53,12 +53,6 @@ theorem R_131_infinite : Infinite (Localization S_131) := by
 /-- DART records `PROP_000043` (finite) as **false** for `RING_000131`. -/
 instance : Infinite R_131 := R_131_infinite
 
-@[dart_ring_property]
-theorem not_P_43_R_131 : ¬ P_43 R_131 := by
-  dsimp [P_43]
-  intro h
-  exact @not_finite R_131 _ h
-
 end
 
 section

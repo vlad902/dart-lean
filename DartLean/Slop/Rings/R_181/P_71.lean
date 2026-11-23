@@ -218,8 +218,4 @@ theorem P_71_left_R_181 : P_71.left R_181 :=
   isLeftSemihereditaryRing_of_isLeftRickartRing_matrix
     R_181.isLeftRickartRing_matrix_R_181
 
-/-- **`RING_000181` is right semihereditary** (`PROP_000071`, DART side `3`), via the involution. -/
-@[dart_ring_property]
-theorem P_71_right_R_181 : P_71.right R_181 := R_181.right_of_left P_71_left_R_181
-
 end DartLean

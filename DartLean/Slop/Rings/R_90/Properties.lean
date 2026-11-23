@@ -31,7 +31,6 @@ instance R_90_finiteType : Algebra.FiniteType ℚ R_90 :=
 
 end
 
-
 section
 
 /-! ### `RING_000090 = ℚ[x, y]/(x², xy)` lacks stable range 1 (`PROP_000027`)
@@ -59,12 +58,6 @@ theorem P_98_left_R_90 : P_98.left R_90 := by
   dsimp [P_98, RingProperty.left]
   rw [isSimpleModule_iff_isAtom, R_90_socle_eq]
   exact isAtom_span_x_90
-
-/-- `R_90` has simple right socle, transported from `P_98_left_R_90` by commutativity. -/
-@[dart_ring_property]
-theorem P_98_right_R_90 : P_98.right R_90 :=
-  have hcomm : IsMulCommutative R_90 := P_1_R_90
-  RingProperty.right_of_isMulCommutative hcomm P_98_left_R_90
 
 end
 
@@ -95,33 +88,6 @@ theorem not_P_107_left_R_90 : ¬ P_107.left R_90 := by
   obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp (mem_span_x_90_iff.mpr h1)
   apply x_90_ne_zero
   rw [hc, ← mul_assoc, mul_comm y_90 s, mul_assoc, mul_comm y_90 x_90, x_90_mul_y_90, mul_zero]
-
-@[dart_ring_property]
-theorem not_P_107_right_R_90 : ¬ P_107.right R_90 := fun h =>
-  not_P_107_left_R_90
-    ((RingProperty.left_iff_right_of_isMulCommutative (P := P_107) (R := R_90) inferInstance).mpr h)
-
-end
-
-section
-
-/-- `ℚ[x, y]/(x², xy)` is a Jacobson ring: a quotient of the finitely generated `ℚ`-algebra
-`ℚ[x, y]`. -/
-@[dart_ring_property]
-theorem P_125_R_90 : P_125 R_90 := by
-  dsimp [P_125, R_90]
-  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
-  infer_instance
-
-end
-
-section
-
-/-- `ℚ[x, y]/(x², xy)` is excellent: a finitely generated algebra over a field
-(`P_136_of_finiteType_field`). -/
-@[dart_ring_property]
-theorem P_136_R_90 : P_136 R_90 :=
-  P_136_of_finiteType_field R_90 R_90_finiteType
 
 end
 
@@ -183,16 +149,6 @@ theorem P_142_R_90 : P_142 R_90 := by
     exact Polynomial.X_ne_zero
   · intro P hP
     exact mem_regularLocus P hP
-
-end
-
-section
-
-/-- `ℚ[x, y]/(x², xy)` is countable, being a quotient of the countable ring `ℚ[x, y]`. -/
-@[dart_ring_property]
-theorem P_149_R_90 : P_149 R_90 := by
-  dsimp [P_149]
-  exact R_90_countable
 
 end
 

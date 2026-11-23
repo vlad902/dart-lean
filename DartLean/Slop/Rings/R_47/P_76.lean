@@ -51,9 +51,4 @@ theorem P_76_left_R_47 : P_76.left R_47 :=
   have := preValuationRing_R_47
   P_76_left_of_preValuationRing R_47
 
-/-- **`RING_000047` is right uniserial** (`PROP_000076`). -/
-@[dart_ring_property]
-theorem P_76_right_R_47 : P_76.right R_47 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_76_left_R_47
-
 end DartLean

@@ -62,9 +62,4 @@ theorem P_157_left_R_32 : P_157.left R_32 := by
   rw [map_mul, hu', Prod.ext_iff]
   exact ⟨h₁, h₂⟩
 
-/-- `RING_000032` is commutative, so UGP holds on the right as well. -/
-@[dart_ring_property]
-theorem P_157_right_R_32 : P_157.right R_32 :=
-  (RingProperty.left_iff_right_of_isMulCommutative ⟨⟨mul_comm⟩⟩).mp P_157_left_R_32
-
 end DartLean

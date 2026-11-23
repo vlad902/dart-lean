@@ -214,7 +214,7 @@ distinct members `b i ≠ b j`; these already lie in a single member `Rg` of the
 ("on the left") is `T_100026` itself and `3` ("on the right") is `T_100026_right`, obtained by
 instantiating at `Rᵐᵒᵖ`.
 
-**Relation to `RING_000120`.** `DartLean.not_P_93_left_R_120`
+**Relation to `RING_000120`.** `¬ P_93.left R_120`
 (`DartLean/Slop/Rings/R_120/P_93.lean`) proves, by a hands-on computation with Cohn's monoid, that
 Cohn's right-but-not-left fir fails `PROP_000093` on the left.  That is now the contrapositive
 *instance* of this general rule applied to `DartLean.not_P_88_left_R_120`; this has a

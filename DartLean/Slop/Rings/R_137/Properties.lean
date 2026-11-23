@@ -17,16 +17,6 @@ namespace DartLean
 
 section
 
-/-- **`PROP_000001` ("commutative") holds for `RING_000137`.** -/
-@[dart_ring_property]
-theorem P_1_R_137 (prm : R_137.Param) : P_1 (R_137 prm) := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
 universe u
 
 /-! ### `RING_000137` is **not** N-2 (`PROP_000138`, lacks)

@@ -17,15 +17,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_95 : P_1 R_95 := by
-  dsimp [P_1]
-  infer_instance
-
-end
-
-section
-
 /-! ### `RING_000095` is an exchange ring (`PROP_000047`, recorded **true**)
 
 `R_95 = R(ℚ, ℤ_(2))` and `ℤ_(2)` is a *local* ring, so for every `c ∈ ℤ_(2)` either `c` or `1 - c`
@@ -138,11 +129,6 @@ theorem P_101_left_R_95 : P_101.left R_95 := by
   have : R_95.single k 1 ∈ Ring.socle R_95 ⊓ K := ⟨hsoc, hmem⟩
   rw [hbot] at this
   exact R_95.single_ne_zero one_ne_zero this
-
-/-- `RING_000095` has essential socle (right): `R_95` is commutative. -/
-@[dart_ring_property]
-theorem P_101_right_R_95 : P_101.right R_95 :=
-  RingProperty.right_of_isMulCommutative CommMagma.to_isCommutative P_101_left_R_95
 
 end
 

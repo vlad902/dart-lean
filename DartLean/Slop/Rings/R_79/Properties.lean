@@ -136,12 +136,6 @@ theorem P_87_left_R_79 : P_87.left R_79 := by
     h5
   exact P_87.well_defined (Corner.matrixCornerEquiv 0) hc
 
-/-- **`RING_000079` is right coherent** (transpose involution). -/
-@[dart_ring_property]
-theorem P_87_right_R_79 : P_87.right R_79 := by
-  obtain ⟨_⟩ := P_163_R_79
-  exact P_87.well_defined (starRingEquiv (R := R_79)) P_87_left_R_79
-
 end
 
 section
@@ -290,12 +284,6 @@ theorem P_88_left_R_79 : P_88.left R_79 := by
       omega
     rw [hnext]
     exact Ideal.mul_mem_left _ _ (ih (by omega))
-
-/-- **`RING_000079` has ACC on principal right ideals** (transpose involution). -/
-@[dart_ring_property]
-theorem P_88_right_R_79 : P_88.right R_79 := by
-  obtain ⟨_⟩ := P_163_R_79
-  exact P_88.well_defined (starRingEquiv (R := R_79)) P_88_left_R_79
 
 end
 

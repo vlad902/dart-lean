@@ -143,16 +143,6 @@ end
 
 section
 
-/-- `RING_000217` (`T_2(𝔽_2)`) is **finite** (`PROP_000043`): it has `2 · 2 · 2 = 8` elements. -/
-@[dart_ring_property]
-theorem P_43_R_217 : P_43 R_217 := by
-  dsimp [P_43]
-  infer_instance
-
-end
-
-section
-
 /-- DART records `PROP_000063` (Artinian) as **true on the left** for `RING_000217`.  It is
 immediate from `PROP_000043`: the ring is finite, and a finite ring is left Artinian. -/
 @[dart_ring_property]
@@ -219,11 +209,6 @@ theorem P_77_left_R_217 : P_77.left R_217 := by
         · exact Or.inr R_217.nIdeal_le_fIdeal
         · exact Or.inl le_rfl
 
-/-- `PROP_000077` (serial) for `RING_000217`, on the right — DART's *"(symmetry)"*. -/
-@[dart_ring_property]
-theorem P_77_right_R_217 : P_77.right R_217 :=
-  (R_217_left_iff_right P_77).mp P_77_left_R_217
-
 end
 
 section
@@ -232,11 +217,6 @@ section
 principally injective (`T_160`), refuted by `not_P_95_left_R_217`. -/
 @[dart_ring_property]
 theorem not_P_108_left_R_217 : ¬ P_108.left R_217 := fun h => not_P_95_left_R_217 (T_160 h)
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_108_right_R_217 : ¬ P_108.right R_217 := fun h =>
-  not_P_108_left_R_217 ((R_217_left_iff_right P_108).mpr h)
 
 end
 
@@ -247,11 +227,6 @@ FI-injective (`T_91`), refuted by `not_P_108_left_R_217`. -/
 @[dart_ring_property]
 theorem not_P_80_left_R_217 : ¬ P_80.left R_217 := fun h => not_P_108_left_R_217 (T_91 h)
 
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_80_right_R_217 : ¬ P_80.right R_217 := fun h =>
-  not_P_80_left_R_217 ((R_217_left_iff_right P_80).mpr h)
-
 end
 
 section
@@ -260,11 +235,6 @@ section
 self-injective (`T_84`), refuted by `not_P_80_left_R_217`. -/
 @[dart_ring_property]
 theorem not_P_78_left_R_217 : ¬ P_78.left R_217 := fun h => not_P_80_left_R_217 (T_84.mp h).2
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_78_right_R_217 : ¬ P_78.right R_217 := fun h =>
-  not_P_78_left_R_217 ((R_217_left_iff_right P_78).mpr h)
 
 end
 
@@ -275,11 +245,6 @@ section
 @[dart_ring_property]
 theorem not_P_79_left_R_217 : ¬ P_79.left R_217 := fun h =>
   not_P_19_R_217 (T_256.mpr ⟨P_63_right_R_217, h⟩)
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_79_right_R_217 : ¬ P_79.right R_217 := fun h =>
-  not_P_79_left_R_217 ((R_217_left_iff_right P_79).mpr h)
 
 end
 
@@ -302,16 +267,6 @@ theorem not_P_81_left_R_217 : ¬ P_81.left R_217 := by
   have h4 : (1 : ZMod 2) * b = 0 := congrArg R_217N.val h3
   simpa using h4
 
-/-- `PROP_000081` (Kasch) fails for `RING_000217` on the right. -/
-@[dart_ring_property]
-theorem not_P_81_right_R_217 : ¬ P_81.right R_217 := by
-  refine Triangular.not_P_81_right_of_isMaximal (A := ZMod 2) (B := ZMod 2) (N := R_217N)
-    (fun _ _ => mul_comm _ _) Ideal.bot_isMaximal fun a ha => ?_
-  have h2 : a • (R_217N.of 1) = 0 := ha _
-  have h3 : R_217N.of (a * 1) = R_217N.of 0 := h2
-  have h4 : a * (1 : ZMod 2) = 0 := congrArg R_217N.val h3
-  simpa using h4
-
 end
 
 section
@@ -320,11 +275,6 @@ section
 right principally injective), refuted by `not_P_95_right_R_217`. -/
 @[dart_ring_property]
 theorem not_P_91_left_R_217 : ¬ P_91.left R_217 := fun h => not_P_95_right_R_217 (T_475 h)
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_91_right_R_217 : ¬ P_91.right R_217 := fun h =>
-  not_P_91_left_R_217 ((R_217_left_iff_right P_91).mpr h)
 
 end
 
@@ -336,11 +286,6 @@ section
 theorem not_P_109_left_R_217 : ¬ P_109.left R_217 := fun h =>
   not_P_109_left_R_16 ⟨2, by norm_num⟩ (P_109.well_defined R_217.equivUT h)
 
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_109_right_R_217 : ¬ P_109.right R_217 := fun h =>
-  not_P_109_left_R_217 ((R_217_left_iff_right P_109).mpr h)
-
 end
 
 section
@@ -349,11 +294,6 @@ section
 quasi-continuous (`T_138`), refuted by `not_P_109_left_R_217`. -/
 @[dart_ring_property]
 theorem not_P_92_left_R_217 : ¬ P_92.left R_217 := fun h => not_P_109_left_R_217 (T_138 h)
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_92_right_R_217 : ¬ P_92.right R_217 := fun h =>
-  not_P_92_left_R_217 ((R_217_left_iff_right P_92).mpr h)
 
 end
 
@@ -402,12 +342,6 @@ theorem not_P_102_left_R_217 : ¬ P_102.{0}.left R_217 := by
   · simpa using hk11
   · simpa using hk23
   · simpa using hk13
-
-/-- `PROP_000102` (cogenerator ring) fails for `RING_000217` on the right — DART's
-*"(symmetry)"*. -/
-@[dart_ring_property]
-theorem not_P_102_right_R_217 : ¬ P_102.{0}.right R_217 := fun hr =>
-  not_P_102_left_R_217 ((R_217_left_iff_right P_102.{0}).mpr hr)
 
 end
 
@@ -485,12 +419,6 @@ theorem not_P_106_left_R_217 : ¬ P_106.left R_217 := by
   rw [hb1', hc1', add_zero] at h1
   exact absurd h1.symm (by decide)
 
-/-- `PROP_000106` (Ikeda–Nakayama) fails for `RING_000217` on the right — DART's
-*"(symmetry)"*. -/
-@[dart_ring_property]
-theorem not_P_106_right_R_217 : ¬ P_106.right R_217 := fun hr =>
-  not_P_106_left_R_217 ((R_217_left_iff_right P_106).mpr hr)
-
 end
 
 section
@@ -501,11 +429,6 @@ section
 @[dart_ring_property]
 theorem not_P_107_left_R_217 : ¬ P_107.left R_217 := fun h =>
   not_P_80_left_R_217 (T_463 ⟨T_8 (Or.inl P_63_left_R_217), h⟩)
-
-/-- The same on the right, by the symmetry `R_217_left_iff_right`. -/
-@[dart_ring_property]
-theorem not_P_107_right_R_217 : ¬ P_107.right R_217 := fun h =>
-  not_P_107_left_R_217 ((R_217_left_iff_right P_107).mpr h)
 
 end
 

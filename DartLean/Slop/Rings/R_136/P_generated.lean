@@ -28,27 +28,4 @@ theorem P_116_R_136 (prm : R_136.Param) : P_116 (R_136 prm) := by
   have t0 := T_318 (R := (R_136 prm))
   tauto
 
-/-- Derived (LOG_317). -/
-theorem P_121_R_136 (prm : R_136.Param) : P_121 (R_136 prm) := by
-  have h0 : P_115 (R_136 prm) := P_115_R_136 prm
-  have t0 := T_317 (R := (R_136 prm))
-  tauto
-
-/-- Derived (LOG_308). -/
-theorem P_117_R_136 (prm : R_136.Param) : P_117 (R_136 prm) := by
-  have h0 : P_121 (R_136 prm) := P_121_R_136 prm
-  have t0 := T_308 (R := (R_136 prm))
-  tauto
-
-/-- Derived (LOG_352). -/
-theorem P_64_both_R_136 (prm : R_136.Param) : (P_64.left (R_136 prm) ∧ P_64.right (R_136 prm)) := by
-  have h0 : P_117 (R_136 prm) := P_117_R_136 prm
-  have t0 := T_352 (R := (R_136 prm))
-  tauto
-
-/-- Derived (std). -/
-theorem P_64_left_R_136 (prm : R_136.Param) : P_64.left (R_136 prm) := by
-  have h0 : (P_64.left (R_136 prm) ∧ P_64.right (R_136 prm)) := P_64_both_R_136 prm
-  tauto
-
 end DartLean

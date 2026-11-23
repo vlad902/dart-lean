@@ -104,11 +104,6 @@ theorem not_P_64_left_R_57 : ¬ P_64.left R_57 := by
   intro h
   exact R_57.span_range_e_not_fg (h _)
 
-/-- **`RING_000057` is not right Noetherian** (`PROP_000064`, `has_on_right = false`). -/
-@[dart_ring_property]
-theorem not_P_64_right_R_57 : ¬ P_64.right R_57 := fun hright =>
-  not_P_64_left_R_57 (P_64.well_defined (RingEquiv.toOpposite R_57).symm hright)
-
 end
 
 section
@@ -161,7 +156,6 @@ end
 section
 
 open Function
-
 
 /-! ### `RING_000057 = ∏_ℕ 𝔽₂` is not semi-Artinian (`PROP_000177` is **false**)
 

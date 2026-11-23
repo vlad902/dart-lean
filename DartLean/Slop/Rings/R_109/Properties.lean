@@ -60,11 +60,6 @@ theorem R_109_not_isUnit_gen_one :
     ¬ IsUnit (SkewLaurent.gen (1 : CozzensField.{u}) : R_109.{u}) :=
   SkewLaurent.not_isUnit_gen_one
 
-/-- **`RING_000109` is not left Artinian.** -/
-@[dart_ring_property]
-theorem not_P_63_left_R_109 : ¬ P_63.left R_109.{u} :=
-  not_isArtinianRing_of_isDomain R_109_gen_one_ne_zero R_109_not_isUnit_gen_one
-
 /-- **`RING_000109` is not right Artinian.** -/
 @[dart_ring_property]
 theorem not_P_63_right_R_109 : ¬ P_63.right R_109.{u} :=
@@ -76,16 +71,6 @@ theorem not_P_63_right_R_109 : ¬ P_63.right R_109.{u} :=
 end
 
 section
-
-/-- **`RING_000109` is a left principal ideal domain** (`PROP_000065`, left).
-
-`R_109 = 𝔽̄₂[t, t⁻¹; ρ]` is a domain (`SkewLaurent.instIsDomain`, from the degree/order
-additivity of the twisted Laurent multiplication) and every *left* ideal is principal by the
-left division algorithm `SkewLaurent.exists_leftDiv` with `width` as the Euclidean size. -/
-@[dart_ring_property]
-theorem P_65_left_R_109 : P_65.left R_109.{u} :=
-  ⟨inferInstanceAs (IsDomain (SkewLaurent CozzensField.{u})),
-   inferInstanceAs (IsPrincipalIdealRing (SkewLaurent CozzensField.{u}))⟩
 
 /-- **`RING_000109` is a right principal ideal domain** (`PROP_000065`, right).
 

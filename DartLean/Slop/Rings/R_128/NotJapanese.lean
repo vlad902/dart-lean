@@ -138,10 +138,4 @@ theorem not_module_finite_integralClosure :
 
 end R_128
 
-/-- **`RING_000128` is not Japanese (N-2)**: `L = Frac C_M` already witnesses it. -/
-theorem not_isJapanese_R_128 (prm : R_128.Param) : ¬ P138.IsJapanese (R_128 prm) := by
-  intro hJ
-  exact R_128.not_module_finite_integralClosure
-    (hJ (FractionRing (R_128 prm)) inferInstance)
-
 end DartLean

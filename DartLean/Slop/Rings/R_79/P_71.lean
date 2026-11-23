@@ -207,10 +207,4 @@ theorem not_P_71_left_R_79 : ¬ P_71.left R_79 := by
   rw [map_add, map_mul, map_mul, R_79.Model2.ψ_two, R_79.Model2.ψ_a, map_one] at h5
   simp at h5
 
-/-- **`RING_000079` is not right semihereditary** (transpose involution). -/
-@[dart_ring_property]
-theorem not_P_71_right_R_79 : ¬ P_71.right R_79 := by
-  obtain ⟨_⟩ := P_163_R_79
-  exact fun h => not_P_71_left_R_79 (P_71.well_defined (starRingEquiv (R := R_79)).symm h)
-
 end DartLean

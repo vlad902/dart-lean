@@ -13,10 +13,4 @@ Artinian by Hopkins–Levitzki. -/
 @[dart_ring_property]
 theorem P_63_left_R_50 : P_63.left R_50 := (inferInstance : IsArtinianRing R_50)
 
-/-- **`PROP_000063` (Artinian) for `RING_000050`**, on the right; being commutative it is
-Artinian on the right as well. -/
-@[dart_ring_property]
-theorem P_63_right_R_50 : P_63.right R_50 :=
-  P_63.well_defined (RingEquiv.toOpposite R_50) P_63_left_R_50
-
 end DartLean

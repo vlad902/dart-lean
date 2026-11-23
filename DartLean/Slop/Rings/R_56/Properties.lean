@@ -40,62 +40,12 @@ section
   `not_isArtinianRing_op_trivSqZeroExt`.
 -/
 
-
-
 universe u
-
-/-- **`RING_000056` is not left Artinian** (its left socle is zero). -/
-@[dart_ring_property]
-theorem not_P_63_left_R_56 (prm : R_56.Param.{u}) : ¬ P_63.left (R_56 prm) :=
-  not_isArtinianRing_of_socle_eq_bot (DartLean.R_56_socle_eq prm)
 
 /-- **`RING_000056` is not right Artinian** (N&Y Example 8.16, p. 212). -/
 @[dart_ring_property]
 theorem not_P_63_right_R_56 (prm : R_56.Param.{u}) : ¬ P_63.right (R_56 prm) :=
   not_isArtinianRing_op_trivSqZeroExt (W := prm.D) (R_56.not_isSimpleModule_S prm)
-
-end
-
-section
-
-universe u
-
-/-- `RING_000056` is not left Bezout (`PROP_000067`, `lacks:2`): the f.g. left ideal
-`R(0,1) + R(0,d)`, with `d` not commuting with `a`, is not principal. -/
-@[dart_ring_property]
-theorem not_P_67_left_R_56 (prm : R_56.Param.{u}) : ¬ P_67.left (R_56 prm) := by
-  change ¬ IsBezout (TrivSqZeroExt (R_56.S prm) prm.D)
-  intro hB
-  obtain ⟨d, hd⟩ := R_56.exists_not_commute_a prm
-  set L : Ideal (TrivSqZeroExt (R_56.S prm) prm.D) :=
-    Ideal.span {TrivSqZeroExt.inr (1 : prm.D), TrivSqZeroExt.inr d} with hL
-  have hfg : L.FG := Submodule.fg_span (Set.toFinite _)
-  obtain ⟨_⟩ := IsBezout.isPrincipal_of_FG L hfg
-  set x := Submodule.IsPrincipal.generator L with hx
-  have hLx : Ideal.span {x} = L := Submodule.IsPrincipal.span_singleton_generator L
-  have hxL : x ∈ L := hLx ▸ Ideal.mem_span_singleton_self x
-  have hxfst : x.fst = 0 := by
-    obtain ⟨a, b, hab⟩ := Submodule.mem_span_pair.mp hxL
-    rw [← hab]
-    simp [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_mul]
-  have hxeq : x = TrivSqZeroExt.inr x.snd := TrivSqZeroExt.ext (by simpa using hxfst) (by simp)
-  have h1 : (TrivSqZeroExt.inr (1 : prm.D) : TrivSqZeroExt (R_56.S prm) prm.D) ∈ Ideal.span {x} := by
-    rw [hLx]; exact Ideal.subset_span (by simp)
-  have h2 : (TrivSqZeroExt.inr d : TrivSqZeroExt (R_56.S prm) prm.D) ∈ Ideal.span {x} := by
-    rw [hLx]; exact Ideal.subset_span (by simp)
-  obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp h1
-  obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp h2
-  rw [hxeq, mul_inr, R_56.smul_def] at ha hb
-  have ha' : R_56.γ prm a.fst * x.snd = 1 := by simpa using congrArg TrivSqZeroExt.snd ha
-  have hb' : R_56.γ prm b.fst * x.snd = d := by simpa using congrArg TrivSqZeroExt.snd hb
-  have hv : x.snd = (R_56.γ prm a.fst)⁻¹ := eq_inv_of_mul_eq_one_right ha'
-  have hdd : d = R_56.γ prm b.fst * (R_56.γ prm a.fst)⁻¹ := by rw [← hv, hb']
-  have hcom : ∀ s : R_56.S prm, Commute prm.a (R_56.γ prm s) := fun s =>
-    ((Subalgebra.mem_centralizer_iff _).mp (R_56.γC prm s).property prm.a rfl)
-  have hc : Commute prm.a d := by
-    rw [hdd]
-    exact (hcom b.fst).mul_right (hcom a.fst).inv_right₀
-  exact hd hc.eq.symm
 
 end
 
@@ -118,8 +68,6 @@ Proof chain.
 * (A) Faith–Menal Th. 2.1 (`isRightJohns_trivSqZeroExt`): `T(S, D)` is right Johns, in particular
   right dual.
 -/
-
-
 
 universe u
 
@@ -193,8 +141,6 @@ annihilator `0 ⊕ ann_D(I₀)`.  `D_S` is simple, hence injective by Resco's Th
 (`R_56.RescoTensor.baer_and_unique`), which gives `ann_D(I₀ ∩ I₀') = ann_D(I₀) + ann_D(I₀')`
 (`P_106_toPred_op_trivSqZeroExt`).
 -/
-
-
 
 universe u
 
@@ -304,8 +250,6 @@ If `Ra = Rb` (resp. `aR = bR`) with `a = (a₁, a₂)`, `a₁ ≠ 0`, then `a = 
 * on the right, `a = b (d ⊗ 1, 0)` with `d = b₂⁻¹ a₂`, a unit of `S`.
 -/
 
-
-
 universe u
 
 open MulOpposite _root_.TrivSqZeroExt TensorProduct
@@ -324,46 +268,6 @@ theorem isUnit_of_mul_eq_one {x y : S prm} (h : x * y = 1) : IsUnit x :=
   ⟨⟨x, y, h, mul_eq_one_comm prm h⟩, rfl⟩
 
 end R_56
-
-/-- **`RING_000056` is left UGP** (`PROP_000157`, `has:2`). -/
-@[dart_ring_property]
-theorem P_157_left_R_56 (prm : R_56.Param.{u}) : P_157.left (R_56 prm) := by
-  change ∀ a b : TrivSqZeroExt (R_56.S prm) prm.D, {x | ∃ r, x = r * a} = {x | ∃ r, x = r * b} →
-    ∃ u, IsUnit u ∧ a = u * b
-  intro a b hab
-  have ha : a ∈ {x | ∃ r, x = r * b} := hab ▸ ⟨1, (one_mul a).symm⟩
-  have hb : b ∈ {x | ∃ r, x = r * a} := hab.symm ▸ ⟨1, (one_mul b).symm⟩
-  obtain ⟨r, hr⟩ := ha
-  obtain ⟨r', hr'⟩ := hb
-  have h1 : a.fst = r.fst * b.fst := by rw [hr, fst_mul]
-  have h2 : b.fst = r'.fst * a.fst := by rw [hr', fst_mul]
-  by_cases ha1 : a.fst = 0
-  · have hb1 : b.fst = 0 := by rw [h2, ha1, mul_zero]
-    have h3 : a.snd = R_56.γ prm r.fst * b.snd := by
-      rw [hr, snd_mul, hb1, op_zero, zero_smul, add_zero, R_56.smul_def]
-    have h4 : b.snd = R_56.γ prm r'.fst * a.snd := by
-      rw [hr', snd_mul, ha1, op_zero, zero_smul, add_zero, R_56.smul_def]
-    by_cases ha2 : a.snd = 0
-    · have hb2 : b.snd = 0 := by rw [h4, ha2, mul_zero]
-      refine ⟨1, isUnit_one, ?_⟩
-      rw [one_mul]
-      ext
-      · rw [ha1, hb1]
-      · rw [ha2, hb2]
-    · have hγ : R_56.γ prm (r.fst * r'.fst) = 1 := by
-        rw [map_mul]
-        refine mul_right_cancel₀ ha2 ?_
-        rw [one_mul, mul_assoc, ← h4, ← h3]
-      have hrr : r.fst * r'.fst = 1 :=
-        R_56.γ_injective prm (hγ.trans (map_one _).symm)
-      refine ⟨inl r.fst, isUnit_inl_iff.mpr (R_56.isUnit_of_mul_eq_one prm hrr), ?_⟩
-      ext
-      · rw [fst_mul, fst_inl, ha1, hb1, mul_zero]
-      · rw [snd_mul, fst_inl, snd_inl, smul_zero, add_zero, R_56.smul_def, h3]
-  · have hrr : r.fst * r'.fst = 1 := by
-      refine mul_right_cancel₀ ha1 ?_
-      rw [one_mul, mul_assoc, ← h2, ← h1]
-    exact ⟨r, isUnit_iff_isUnit_fst.mpr (R_56.isUnit_of_mul_eq_one prm hrr), hr⟩
 
 /-- **`RING_000056` is right UGP** (`PROP_000157`, `has:3`). -/
 @[dart_ring_property]

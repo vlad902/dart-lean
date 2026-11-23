@@ -219,11 +219,4 @@ theorem not_P_87_left_R_208 : ¬ P_87.left R_208 := by
   rw [← h1, PiIdeal.proj, Ideal.map_span, ← Set.range_comp]
   rfl
 
-/-- `PROP_000087` for `RING_000208`, **right**. -/
-@[dart_ring_property]
-theorem not_P_87_right_R_208 : ¬ P_87.right R_208 :=
-  fun h => DartLean.not_P_87_left_R_208
-    ((RingProperty.left_iff_right_of_isMulCommutative (P := P_87)
-      (⟨⟨mul_comm⟩⟩ : IsMulCommutative R_208)).mpr h)
-
 end DartLean

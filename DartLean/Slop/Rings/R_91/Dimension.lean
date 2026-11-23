@@ -74,6 +74,6 @@ theorem R_91_card_op_eq : #(R_91ᵐᵒᵖ) = Cardinal.continuum := by
 /-! ## `DIM_000005` (weak global dimension) for `RING_000091`, `ℝ[x,y]/(x²+y²−1)`
 
 `R_91` is a Dedekind domain that is not a field, so every ideal is projective
-(`P_70_left_R_91`) and it is not semisimple; hence its weak global dimension is `1`. -/
+(`P_70.left R_91`) and it is not semisimple; hence its weak global dimension is `1`. -/
 
 end DartLean

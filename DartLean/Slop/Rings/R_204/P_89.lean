@@ -131,12 +131,4 @@ theorem not_P_89_left_R_204 : ¬ P_89.left R_204 := by
   obtain ⟨n, hn⟩ := h R_204.chain (fun n ↦ ⟨R_204.Xset n, rfl⟩) R_204.chain_mono
   exact R_204.r_notMem_chain n (hn (R_204.r_mem_chain n))
 
-/-- **`RING_000204` fails ACC on right annihilators** (`PROP_000089`, `has_on_right = false`).
-`R_169` is commutative, so transposition is a ring isomorphism `M₂(R_169) ≃+* M₂(R_169)ᵐᵒᵖ`, and
-`P_89.right R_204` is `P_89.left R_204ᵐᵒᵖ`; transporting Kerr's chain along it gives the
-ascending chain of right annihilators of the sets `{rᵢ : i > n}`. -/
-@[dart_ring_property]
-theorem not_P_89_right_R_204 : ¬ P_89.right R_204 := fun h ↦
-  not_P_89_left_R_204 (P_89.well_defined (Matrix.transposeRingEquiv (Fin 2) R_169).symm h)
-
 end DartLean

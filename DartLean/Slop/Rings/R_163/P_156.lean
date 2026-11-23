@@ -63,7 +63,6 @@ unfolds to. -/
 
 section
 
-
 /-! ### `2 × 2` matrix units over `𝔽₂`
 
 Shared target values for the specializations `R₁₆₃ → M₂(𝔽₂)` used in the `RING_000163` property files. -/
@@ -78,7 +77,6 @@ def E22163 : Matrix (Fin 2) (Fin 2) (ZMod 2) := !![0, 0; 0, 1]
 lemma E12163_mul_self : E12163 * E12163 = 0 := by decide +kernel
 
 lemma E12163_ne_zero : E12163 ≠ 0 := by decide +kernel
-
 
 end
 
@@ -122,7 +120,6 @@ noncomputable def eps163 : R_163 →ₐ[ZMod 2] ZMod 2 :=
   simp [g163]
 
 /-! ### Every variable is nonzero -/
-
 
 /-- The square-zero specialization sending **every** variable to `E₁₂`.  Every defining relation
 is a sum of products of two variables, hence maps to a sum of `E₁₂E₁₂ = 0`; the tower relation is
@@ -486,12 +483,6 @@ lemma eps163_coeff_eq_zero {f g : Polynomial R_163} (hf : f ≠ 0) (hfg : f * g 
       rw [hkmin u hu, zero_mul]
 
 /-! ### `RING_000163` is left McCoy -/
-
-/-- `RING_000163` satisfies `PROP_000156` on the left. -/
-@[dart_ring_property]
-theorem P_156_left_R_163 : P_156.left R_163 := by
-  intro f g hf _ hfg
-  exact exists_left_annihilator (eps163_coeff_eq_zero hf hfg)
 
 /-! ### The right-handed mirror
 

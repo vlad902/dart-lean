@@ -45,18 +45,6 @@ end
 
 section
 
-/-- **`RING_000016` is finite (`PROP_000043`).**  DART's reason ("it has eight elements") is
-written for `n = 2`, but the cell itself holds for every `n`: `UT n (ZMod 2)` is a subtype of the
-finite matrix type `Matrix (Fin n) (Fin n) (ZMod 2)`. -/
-@[dart_ring_property]
-theorem P_43_R_16 (prm : R_16.Param) : P_43 (R_16 prm) := by
-  dsimp [P_43, R_16]
-  infer_instance
-
-end
-
-section
-
 /-! ### `PROP_000077` (serial) for `RING_000016`, both sides
 
 DaRT records `has_on_left = has_on_right = True`, both directly input; for `RING_000016` it even spells
@@ -73,11 +61,6 @@ theorem P_77_left_R_16 (prm : R_16.Param) : P_77.left (R_16 prm) := by
   change P_77.left (UpperTri.UT prm.n (ZMod 2))
   refine ⟨ULift (Fin prm.n), ?_⟩
   exact UpperTri.serial_data_UT prm.n (ZMod 2) Equiv.ulift
-
-/-- **`RING_000016` is right serial** (`PROP_000077`, `has_on_right`). -/
-@[dart_ring_property]
-theorem P_77_right_R_16 (prm : R_16.Param) : P_77.right (R_16 prm) :=
-  P_77.well_defined (UpperTri.antiEquivOp prm.n (ZMod 2)) (P_77_left_R_16 prm)
 
 end
 
@@ -109,12 +92,6 @@ theorem not_P_109_left_R_16 (prm : R_16.Param) : ¬ P_109.left (R_16 prm) := by
   obtain ⟨p, hp⟩ := h.2 e f he hf hef
   obtain ⟨u, huS, hgen⟩ := exists_idempotentGenerator_of_isCompl hp
   exact hz0 (by rw [← hgen z hzmem, hzann u huS])
-
-/-- **`RING_000016` is not right quasi-continuous (`PROP_000109`)**, for every `n > 1`: transport
-of `not_P_109_left_R_16` along the anti-automorphism `T_n(F_2) ≃+* T_n(F_2)ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem not_P_109_right_R_16 (prm : R_16.Param) : ¬ P_109.right (R_16 prm) := fun h =>
-  not_P_109_left_R_16 prm (P_109.well_defined (UpperTri.antiEquivOp prm.n (ZMod 2)).symm h)
 
 end
 
@@ -148,12 +125,6 @@ isomorphism `T_m(K) ≃+* T_m(K)ᵐᵒᵖ` given by reflection in the antidiagon
 theorem P_110_left_R_16 (prm : R_16.Param) : P_110.left (R_16 prm) :=
   fun I _ => UpperTri.isCSRing_UT (K := ZMod 2) (Nat.lt_of_lt_of_le Nat.zero_lt_one
     (Nat.le_of_lt prm.one_lt_n)) I
-
-/-- **`RING_000016` is right CS (`PROP_000110`)**, for every `n > 1`: transport of
-`P_110_left_R_16` along the anti-automorphism `T_n(F_2) ≃+* T_n(F_2)ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem P_110_right_R_16 (prm : R_16.Param) : P_110.right (R_16 prm) :=
-  P_110.well_defined (UpperTri.antiEquivOp prm.n (ZMod 2)) (P_110_left_R_16 prm)
 
 end
 

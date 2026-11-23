@@ -139,19 +139,4 @@ theorem not_P_84_left_R_198 : ¬ P_84.left R_198 := by
 
 end
 
-section
-
-@[dart_ring_property]
-theorem not_P_149_R_198 : ¬ P_149 R_198 := by
-  dsimp [P_149, R_198]
-  intro h
-  have hinj : Function.Injective (fun r : ℝ => Polynomial.C (⟨r, 0, 0, 0⟩ : Quaternion ℝ)) := by
-    intro a b hab
-    have hc := Polynomial.C_injective hab
-    simpa using congrArg QuaternionAlgebra.re hc
-  have hcr : Countable ℝ := @Function.Injective.countable _ _ h _ hinj
-  exact Cardinal.not_countable_real (Set.countable_univ_iff.mpr hcr)
-
-end
-
 end DartLean

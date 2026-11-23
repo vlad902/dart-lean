@@ -14,7 +14,7 @@ open Cardinal
 namespace DartLean
 
 /-- **`RING_000060` has cardinality `ℵ₀`** (`DIM_000003`).  It is countable (`R_60.countable`)
-and infinite, being a domain with a nonzero non-unit (`not_P_2_R_60`). -/
+and infinite, being a domain with a nonzero non-unit (`¬ P_2 R_60`). -/
 @[dart_ring_fact]
 theorem R_60_card_eq (prm : R_60.Param) : Cardinal.mk (R_60 prm) = ℵ₀ := by
   have : Infinite (R_60 prm) := CardFam.infinite_of_ne_zero_not_isUnit

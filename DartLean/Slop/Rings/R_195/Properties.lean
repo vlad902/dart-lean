@@ -248,12 +248,6 @@ theorem commutator_mem_jacobson (x y : R_195) : x * y - y * x ∈ Ring.jacobson 
 
 end R_195
 
-/-- **`RING_000195` is left quasi-duo (`PROP_000096`)**: `R/J = ℤ × 𝔽₂ × ℤ × 𝔽₂` is commutative,
-i.e. all commutators lie in `J` (`R_195_jacobson_eq`). -/
-@[dart_ring_property]
-theorem P_96_left_R_195 : P_96.left R_195 :=
-  DartLean.P_96_of_commutator_mem_jacobson R_195.commutator_mem_jacobson
-
 /-- **`RING_000195` is right quasi-duo (`PROP_000096`)**: the same argument in `R_195ᵐᵒᵖ`, where
 a commutator is the negative of the `op` of a commutator of `R_195`. -/
 @[dart_ring_property]
@@ -279,12 +273,6 @@ and `E₀₃`, `E₁₃` two distinct minimal **right** ideals, so neither socle
 /-- `PROP_000098` for `RING_000195`, **left** — see the note above. -/
 @[dart_ring_property]
 theorem not_P_98_left_R_195 : ¬ P_98.left R_195 := not_P_98_of_two_atoms R_195.isAtom_span_E03 R_195.isAtom_span_E01 R_195.span_E03_ne_span_E01
-
-/-- `PROP_000098` for `RING_000195`, **right** — see the note above. -/
-@[dart_ring_property]
-theorem not_P_98_right_R_195 : ¬ P_98.right R_195 :=
-  not_P_98_of_two_atoms R_195.isAtom_span_op_E03 R_195.isAtom_span_op_E13
-  R_195.span_op_E03_ne_span_op_E13
 
 end
 

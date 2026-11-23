@@ -41,7 +41,6 @@ section
 
 open NNReal AddMonoidAlgebra
 
-
 /-! ### `RING_000051` (the interval monoid ring) is **not** self-injective (`PROP_000080`)
 
 DART records `PROP_000080` false on both sides (via `LOG_000587`, whose remaining support was
@@ -198,32 +197,11 @@ theorem not_P_80_left_R_51 : ¬ P_80.left R_51 := fun h ↦
   c51_system_not_solvable
     (solvable_of_injective h (fun n ↦ x51 (b51 n)) c51 c51_system_finitely_solvable)
 
-@[dart_ring_property]
-theorem not_P_80_right_R_51 : ¬ P_80.right R_51 := fun h ↦
-  not_P_80_left_R_51
-    ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
-end
-
-section
-
-/-- `RING_000051` is not finitely pseudo-Frobenius (`PROP_000079`, DART: false both sides):
-it has nil radical (`P_22_R_51`) and is local, hence semiperfect (`T_96`), so FPF would make
-it self-injective (`T_231`), contradicting `not_P_80_left_R_51`. -/
-@[dart_ring_property]
-theorem not_P_79_left_R_51 : ¬ P_79.left R_51 := fun h ↦
-  not_P_80_left_R_51 (T_231 ⟨h, P_22_R_51, T_96 (R := R_51) R_51_isLocalRing⟩)
-
-@[dart_ring_property]
-theorem not_P_79_right_R_51 : ¬ P_79.right R_51 := fun h ↦
-  not_P_79_left_R_51 ((RingProperty.left_iff_right_of_isMulCommutative CommMagma.to_isCommutative).mpr h)
-
 end
 
 section
 
 open NNReal AddMonoidAlgebra
-
 
 /-! ### `RING_000051` is **not** coherent (`PROP_000087`, recorded **false** on the left)
 
@@ -319,7 +297,6 @@ section
 
 open NNReal
 
-
 /-! ### `RING_000051` fails DCC on annihilators (`PROP_000090`, recorded **false** on the right)
 
 DART's reason: *"A non-Artinian dual ring such as this one necessarily fails DCC on
@@ -334,84 +311,6 @@ annihilator at stage `n`) while `wₙ + s_{n+1} = 1` exactly, and `X¹ ≠ 0` in
 
 Since `R_51` is commutative, refuting `P_90` on the left refutes DART's right-handed statement
 too (`RingProperty.left_iff_right_of_isMulCommutative`). -/
-
-/-- The decreasing exponents `sₙ = 1/2 + 1/(n+2) ↘ 1/2`. -/
-noncomputable def annExp51 (n : ℕ) : ℝ≥0 := 1 / 2 + 1 / (n + 2)
-
-/-- The separating exponents `wₙ = (n+1)/(2(n+3)) = 1/2 - 1/(n+3) ↗ 1/2`. -/
-noncomputable def witExp51 (n : ℕ) : ℝ≥0 := (n + 1) / (2 * (n + 3))
-
-theorem coe_annExp51 (n : ℕ) : ((annExp51 n : ℝ≥0) : ℝ) = 1 / 2 + 1 / (n + 2) := by
-  rw [annExp51]; push_cast; ring
-
-theorem coe_witExp51 (n : ℕ) : ((witExp51 n : ℝ≥0) : ℝ) = (n + 1) / (2 * (n + 3)) := by
-  rw [witExp51]; push_cast; ring
-
-theorem annExp51_antitone (n : ℕ) : annExp51 (n + 1) ≤ annExp51 n := by
-  have h : ((annExp51 (n + 1) : ℝ≥0) : ℝ) ≤ ((annExp51 n : ℝ≥0) : ℝ) := by
-    rw [coe_annExp51, coe_annExp51]
-    have h2 : (0 : ℝ) < (n : ℝ) + 2 := by positivity
-    have h3 : (n : ℝ) + 2 < (n : ℝ) + 1 + 2 := by linarith
-    have := one_div_lt_one_div_of_lt h2 h3
-    push_cast
-    linarith
-  exact_mod_cast h
-
-theorem witExp51_add_annExp51 (n : ℕ) : 1 < witExp51 n + annExp51 n := by
-  have h : (1 : ℝ) < ((witExp51 n + annExp51 n : ℝ≥0) : ℝ) := by
-    push_cast [coe_annExp51, coe_witExp51]
-    have h2 : (0 : ℝ) < (n : ℝ) + 2 := by positivity
-    have h3 : (0 : ℝ) < (n : ℝ) + 3 := by positivity
-    have hlt := one_div_lt_one_div_of_lt h2 (by linarith : (n : ℝ) + 2 < (n : ℝ) + 3)
-    have heq : ((n : ℝ) + 1) / (2 * ((n : ℝ) + 3)) = 1 / 2 - 1 / ((n : ℝ) + 3) := by
-      field_simp
-      ring
-    rw [heq]
-    linarith
-  exact_mod_cast h
-
-theorem witExp51_add_annExp51_succ (n : ℕ) : witExp51 n + annExp51 (n + 1) = 1 := by
-  have h : ((witExp51 n + annExp51 (n + 1) : ℝ≥0) : ℝ) = 1 := by
-    push_cast [coe_annExp51, coe_witExp51]
-    have h3 : ((n : ℝ) + 3) ≠ 0 := by positivity
-    field_simp
-    ring
-  exact_mod_cast h
-
-/-- The descending chain of annihilators `ann(X^{sₙ})`. -/
-def annChain51 (n : ℕ) : Set R_51 :=
-  {a : R_51 | ∀ x ∈ ({x51 (annExp51 n)} : Set R_51), a * x = 0}
-
-theorem mem_annChain51 {n : ℕ} {a : R_51} :
-    a ∈ annChain51 n ↔ a * x51 (annExp51 n) = 0 := by
-  constructor
-  · intro h; exact h _ rfl
-  · rintro h x rfl; exact h
-
-theorem annChain51_antitone (n : ℕ) : annChain51 (n + 1) ⊆ annChain51 n := by
-  intro a ha
-  rw [mem_annChain51] at ha ⊢
-  obtain ⟨d, hd⟩ := NNReal_exists_add _ _ (annExp51_antitone n)
-  rw [← hd, ← x51_mul, ← mul_assoc, ha, zero_mul]
-
-/-- **`RING_000051` fails the descending chain condition on annihilators.** -/
-@[dart_ring_property]
-theorem not_P_90_left_R_51 : ¬ P_90.left R_51 := by
-  intro h
-  obtain ⟨n, hn⟩ := h annChain51 (fun n ↦ ⟨{x51 (annExp51 n)}, rfl⟩) annChain51_antitone
-  have hmem : x51 (witExp51 n) ∈ annChain51 n := by
-    rw [mem_annChain51, x51_mul, x51_eq_zero_iff]
-    exact witExp51_add_annExp51 n
-  have := hn hmem
-  rw [mem_annChain51, x51_mul, witExp51_add_annExp51_succ] at this
-  exact x51_one_ne_zero this
-
-/-- DART records `PROP_000090` **false on the right** for this ring; `R_51` is commutative, so
-the left refutation transports. -/
-@[dart_ring_property]
-theorem not_P_90_right_R_51 : ¬ P_90.right R_51 := fun h ↦
-  not_P_90_left_R_51 ((RingProperty.left_iff_right_of_isMulCommutative
-    (CommMagma.to_isCommutative (G := R_51))).mpr h)
 
 end
 
@@ -435,15 +334,6 @@ section
 for `t ∈ [0,1]` are pairwise distinct, so `𝔠 ≤ #R_51`. -/
 @[dart_ring_property]
 theorem not_P_149_R_51 : ¬ P_149 R_51 := R_51_uncountable
-
-end
-
-section
-
-/-- `RING_000051` is not FGC (`PROP_000168`, DART: false): FGC implies FPF (`T_517`),
-refuted by `not_P_79_left_R_51`. -/
-@[dart_ring_property]
-theorem not_P_168_R_51 : ¬ P_168 R_51 := fun h ↦ not_P_79_left_R_51 (T_517 h).1
 
 end
 

@@ -140,26 +140,11 @@ end
 
 section
 
-/-- `R_24` is finite: it is spanned over `𝔽₂` by the products of at most three generators. -/
-@[dart_ring_property]
-theorem P_43_R_24 : P_43 R_24 := inferInstanceAs (Finite R_24)
-
-end
-
-section
-
 /-- `R_24` is Artinian on the left, being a finite ring. -/
 @[dart_ring_property]
 theorem P_63_left_R_24 : P_63.left R_24 := by
   dsimp [P_63, RingProperty.left]
   have h : Finite R_24 := inferInstance
-  exact isArtinian_of_finite
-
-/-- `R_24` is Artinian on the right, being a finite ring. -/
-@[dart_ring_property]
-theorem P_63_right_R_24 : P_63.right R_24 := by
-  dsimp [P_63, RingProperty.right]
-  have hop : Finite R_24ᵐᵒᵖ := Finite.of_equiv _ (MulOpposite.opEquiv (α := R_24))
   exact isArtinian_of_finite
 
 end
@@ -196,10 +181,6 @@ theorem not_P_84_left_R_24 : ¬ P_84.left R_24 := by
     hts.mul_mem_of_left _ hx
   obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp hmem
   exact R_24.xz_ne_mul_gen_zero r (by rw [← hr, smul_eq_mul])
-
-/-- `PROP_000084` (duo) fails for `RING_000024` on the right. -/
-@[dart_ring_property]
-theorem not_P_84_right_R_24 : ¬ P_84.right R_24 := R_24_not_right_of_not_left not_P_84_left_R_24
 
 end
 

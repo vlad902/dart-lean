@@ -29,8 +29,8 @@ Kaplansky's Theorem 12 (`Kaplansky.isFGCRing_of_isAlmostMaximalValuation`, `T_50
 ring (`P_168`).
 
 Every `R_10 = ℤ/(pᵏ)` is finite (hence Artinian), local, and a `PreValuationRing`
-(`preValuationRing_zmod_pow`), so it is maximal, almost maximal and FGC (`P_164_R_10`,
-`P_165_R_10`, `P_168_R_10`).  `R_10U prm` is the same ring in `Type u`; it is *not* a domain,
+(`preValuationRing_zmod_pow`), so it is maximal, almost maximal and FGC (`P_164 R_10`,
+`P_165 R_10`, `P_168 R_10`).  `R_10U prm` is the same ring in `Type u`; it is *not* a domain,
 which is exactly why it complements `PSDvrWitness`.  The `MP_14` witness `Z4Witness = ULift (ℤ/4)`
 is its member `p = k = 2`.
 -/
@@ -85,22 +85,6 @@ theorem R_10.p_not_isUnit (prm : R_10.Param) : ¬ IsUnit (prm.p : R_10 prm) := b
   change IsUnit (prm.p : ZMod (prm.p ^ prm.k)) at h
   rw [ZMod.isUnit_iff_coprime, Nat.coprime_pow_right_iff (by have := prm.one_lt_k; omega)] at h
   exact (Nat.Prime.coprime_iff_not_dvd prm.prime).mp h dvd_rfl
-
-/-- **`RING_000010` is a maximal valuation ring** (`PROP_000164`). -/
-@[dart_ring_property]
-theorem P_164_R_10 (prm : R_10.Param) : P_164 (R_10 prm) :=
-  ⟨inferInstance, P_76_left_R_10 prm, congruenceSolvable_of_isArtinianRing_of_preValuationRing _⟩
-
-/-- **`RING_000010` is an almost maximal valuation ring** (`PROP_000165`). -/
-@[dart_ring_property]
-theorem P_165_R_10 (prm : R_10.Param) : P_165 (R_10 prm) :=
-  ⟨inferInstance, isAlmostMaximalValuation_of_isArtinianRing_of_preValuationRing _⟩
-
-/-- **`RING_000010` is an FGC ring** (`PROP_000168`), by Kaplansky's Theorem 12 (`T_505`). -/
-@[dart_ring_property]
-theorem P_168_R_10 (prm : R_10.Param) : P_168 (R_10 prm) :=
-  ⟨inferInstance, Kaplansky.isFGCRing_of_isAlmostMaximalValuation
-    (isAlmostMaximalValuation_of_isArtinianRing_of_preValuationRing _)⟩
 
 /-! ## `R_10` in `Type u` -/
 

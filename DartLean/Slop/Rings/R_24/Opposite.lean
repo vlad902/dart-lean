@@ -94,7 +94,4 @@ noncomputable def R_24_opRingEquiv : R_24 ≃+* R_24ᵐᵒᵖ :=
 theorem R_24_right_of_left {P : RingProperty} (h : P.left R_24) : P.right R_24 :=
   P.well_defined R_24_opRingEquiv h
 
-theorem R_24_not_right_of_not_left {P : RingProperty} (h : ¬ P.left R_24) : ¬ P.right R_24 :=
-  fun hr => h (P.well_defined R_24_opRingEquiv.symm hr)
-
 end DartLean

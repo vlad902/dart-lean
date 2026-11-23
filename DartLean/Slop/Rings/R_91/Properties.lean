@@ -27,14 +27,6 @@ a Dedekind domain every ideal is projective (`T_267Aux.projective_of_isDedekindD
 is torsion-free hence flat, and finitely presented, so projective).  `R_91` is commutative, so
 the right-hand cell follows. -/
 
-@[dart_ring_property]
-theorem P_70_left_R_91 : P_70.left R_91 :=
-  fun I ↦ T_267Aux.projective_of_isDedekindDomain I
-
-@[dart_ring_property]
-theorem P_70_right_R_91 : P_70.right R_91 :=
-  RingProperty.right_of_isMulCommutative ⟨⟨mul_comm⟩⟩ P_70_left_R_91
-
 end
 
 section
@@ -56,15 +48,6 @@ noncomputable instance R_91_algebraReal : Algebra ℝ R_91 :=
 
 instance R_91_finiteType : Algebra.FiniteType ℝ R_91 :=
   inferInstanceAs (Algebra.FiniteType ℝ (MvPolynomial (Fin 2) ℝ ⧸ I_91))
-
-/-- `ℝ[x, y]/(x² + y² − 1)` is excellent: it is a finitely generated algebra over a field, hence
-a G-ring (Stacks 07PV), J-2 (Stacks 07QU) and universally catenary. -/
-@[dart_ring_property]
-theorem P_136_R_91 : P_136 R_91 := by
-  dsimp [P_136, R_91]
-  exact ⟨⟨⟨mul_comm⟩⟩, ⟨isGrothendieckRing_of_finiteType_field R_91 R_91_finiteType,
-    isJ2_of_finiteType_field R_91 R_91_finiteType⟩,
-    isUniversallyCatenaryRing_of_finiteType_field R_91 R_91_finiteType⟩
 
 end
 

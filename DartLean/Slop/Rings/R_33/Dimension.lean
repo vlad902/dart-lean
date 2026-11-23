@@ -49,7 +49,7 @@ here; the Bézout route is the only one.  DART's `DIM_000004` (global dimension)
 a separate question and is not settled here.
 
 Both DART cells are `1`: `R_33` is commutative, so `R_33ᵐᵒᵖ` is again a Bézout domain that is not
-a field (`P_68_right_R_33`).
+a field (`P_68.right R_33`).
 -/
 
 end DartLean

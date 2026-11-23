@@ -500,13 +500,6 @@ theorem card_lt : Cardinal.mk (T prm) < 2 ^ Cardinal.mk (ULift.{u} ℕ) := by
 end R_188.Max
 
 open R_188.Max in
-/-- **`RING_000188` is not a left max ring** (every `Λ`). -/
-@[dart_ring_property]
-theorem not_P_148_left_R_188 (prm : R_188.Param.{u}) : ¬ P_148.left (R_188 prm) := fun h =>
-  MaxRingIND.not_P_148_left_of_orthogonalIdempotents_of_listFull (orthogonalIdempotents_e prm)
-    (full_e prm) (card_lt prm) (MarkovMaxPI.P_148_left_of_surjective (π prm) (π_surjective prm) h)
-
-open R_188.Max in
 /-- **`RING_000188` is not a right max ring** (every `Λ`). -/
 @[dart_ring_property]
 theorem not_P_148_right_R_188 (prm : R_188.Param.{u}) : ¬ P_148.right (R_188 prm) := fun h =>

@@ -35,15 +35,6 @@ instance : Infinite R_148 := by
     rw [constantCoeffQuot_mk, MvPolynomial.constantCoeff_C]
   exact Infinite.of_surjective _ h1
 
-/-- **`PROP_000043` (finite) fails for `RING_000148`.**  DART's reason is "there are at least
-infinitely many indeterminates"; formalized through the composite surjection
-`R_148 ↠ T ↠ ℚ` (constant coefficient in the skew variable, then constant term in the `xᵢ`),
-which already forces `R_148` to be infinite. -/
-@[dart_ring_property]
-theorem not_P_43_R_148 : ¬ P_43 R_148 := by
-  dsimp [P_43]
-  exact not_finite_iff_infinite.mpr inferInstance
-
 end
 
 section

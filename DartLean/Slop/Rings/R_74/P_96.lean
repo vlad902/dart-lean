@@ -152,9 +152,4 @@ theorem not_P_96_left_R_74 : ¬ P_96.left R_74 := fun h =>
     (h (Ideal.span {alpha74}) span_alpha74_isMaximal alpha74
       (Submodule.mem_span_singleton_self _) i74)
 
-/-- **`PROP_000096` fails on the right too**, by the involution of `PROP_000163`. -/
-@[dart_ring_property]
-theorem not_P_96_right_R_74 : ¬ P_96.right R_74 :=
-  RingProperty.not_right_of_starRing R_74.starRing not_P_96_left_R_74
-
 end DartLean

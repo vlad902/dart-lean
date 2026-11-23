@@ -23,8 +23,7 @@ namespace R_15.Split
 
 which is the standard witness that `End_ℚ(V)` fails to be Dedekind finite and fails IBN.  Because
 these are ring-theoretic identities they survive any ring homomorphism, in particular the quotient
-`T ↠ T/S = R_58` — which is why they live in their own file rather than inside `R_15/P_44.lean`
-(where an unexported copy of the same data is used).
+`T ↠ T/S = R_58`.
 
 Also recorded here: `ι₂` is injective with non-finitely-generated range, which is what keeps
 `ι₂ π₂` outside the finite-rank ideal `S`, i.e. what makes the failure survive the quotient. -/

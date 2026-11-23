@@ -38,46 +38,11 @@ end
 
 section
 
-/-- `RING_000203` (`M₃(R_202)`) does **not** have stable range 1 (`PROP_000027`, `false`).
-
-`T_470` (`LOG_000470`: stable range 1 ⟹ unit-regular-generated / `PROP_000157` on both sides)
-followed by `T_471` (`LOG_000471`: `PROP_000157` on the left ⟹ IC) would make `M₃(R_202)` an IC
-ring, contradicting `not_P_158_R_203`. -/
-@[dart_ring_property]
-theorem not_P_27_R_203 : ¬ P_27 R_203 := fun h => not_P_158_R_203 (T_471 (T_470 h).1)
-
-end
-
-section
-
 /-- **`RING_000203` (`M₃(R_202)`) is compressible** (`PROP_000144`): `R_202` is a commutative
 Noetherian domain, so every nonzero idempotent of `M₃(R_202)` is full
 (`MatrixFullIdempotent.p144`). -/
 @[dart_ring_property]
 theorem P_144_R_203 : P_144 R_203 := MatrixFullIdempotent.p144 (S := R_202) (n := Fin 3)
-
-end
-
-section
-
-/-- `RING_000203` (`M₃(R_202)`) is **not** countable (`PROP_000149`,
-`has_on_left = has_on_right = false`).
-
-DART's recorded reason is `relationlogic.dl: ring=203 lacks property=149 because ring=202 lacks
-property=149 and is SUBRING_OF ring=203`.  `R_202` is not realised in this repo as a literal
-Lean-level subring of `M₃(R_202)`, so the fact is proved directly with the same content: the
-constant map `r ↦ (r)ᵢⱼ` is an injection `R_202 → R_203` (read off any entry), so countability of
-`R_203` would force countability of `R_202`, which `not_P_149_R_202` refutes. -/
-@[dart_ring_property]
-theorem not_P_149_R_203 : ¬ P_149 R_203 := by
-  dsimp [P_149]
-  intro h
-  refine not_P_149_R_202 ?_
-  dsimp [P_149]
-  have hc : Countable (Matrix (Fin 3) (Fin 3) R_202) := h
-  exact Function.Injective.countable
-    (f := fun r : R_202 => (Matrix.of fun _ _ => r : Matrix (Fin 3) (Fin 3) R_202))
-    fun a b hab => congrFun (congrFun hab 0) 0
 
 end
 

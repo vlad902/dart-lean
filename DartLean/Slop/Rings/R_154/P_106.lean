@@ -168,8 +168,4 @@ theorem P_106_left_R_154 : P_106.left R_154 := by
   · rintro ⟨b, c, hb, hc, rfl⟩ x hx
     rw [mul_add, hb x hx.1, hc x hx.2, add_zero]
 
-/-- **`RING_000154` is right Ikeda–Nakayama**, by the anti-automorphism. -/
-@[dart_ring_property]
-theorem P_106_right_R_154 : P_106.right R_154 := R_154.left_iff_right.mp P_106_left_R_154
-
 end DartLean

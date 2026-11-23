@@ -208,9 +208,4 @@ presented, since `ann(x)` is not finitely generated (`R_220.not_fg_ann`). -/
 theorem not_P_87_left_R_220 : ¬ P_87.left R_220 :=
   not_P_87_of_not_fg_leftAnnihilator R_220.not_fg_ann
 
-/-- **`RING_000220` is not coherent (right)**, by commutativity. -/
-@[dart_ring_property]
-theorem not_P_87_right_R_220 : ¬ P_87.right R_220 := fun h ↦
-  not_P_87_left_R_220 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_220).mpr h)
-
 end DartLean

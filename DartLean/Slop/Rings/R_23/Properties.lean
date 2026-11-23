@@ -16,16 +16,6 @@ namespace DartLean
 
 section
 
-/-- `𝔽₂[x, y]/(x, y)²` has exactly eight elements, so it is finite. -/
-@[dart_ring_property]
-theorem P_43_R_23 : P_43 R_23 := by
-  dsimp [P_43]
-  infer_instance
-
-end
-
-section
-
 /-! ### `RING_000023 = 𝔽₂[x, y]/(x, y)²` is not CS (`PROP_000110`, **lacks**)
 
 `R_23` is local, so its only direct summands are `0` and `R_23`; a local ring is CS iff it is
@@ -53,11 +43,6 @@ theorem not_P_110_left_R_23 : ¬ P_110.left R_23 := fun h => by
   obtain ⟨_, hu⟩ := T_458_mirror.mp ⟨h, h37⟩
   exact hu _ _ (by simpa [Ideal.span_singleton_eq_bot] using x_23_ne_zero)
     (by simpa [Ideal.span_singleton_eq_bot] using y_23_ne_zero) span_x_inf_span_y_23
-
-/-- **`RING_000023` is not right CS** (it is commutative). -/
-@[dart_ring_property]
-theorem not_P_110_right_R_23 : ¬ P_110.right R_23 := fun h =>
-  not_P_110_left_R_23 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_23).mpr h)
 
 end
 

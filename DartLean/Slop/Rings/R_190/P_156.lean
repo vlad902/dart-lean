@@ -193,10 +193,4 @@ theorem P_156_left_R_190 (prm : R_190.Param) : P_156.left (R_190 prm) := by
   · exact hr _ (Finset.mem_image_of_mem _ hj)
   · rw [Polynomial.notMem_support_iff.mp hj, mul_zero]
 
-/-- **`PROP_000156` (McCoy) holds on the right for `RING_000190`**, by the anti-automorphism
-`opEquiv_190 : R_190 ≃+* R_190ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem P_156_right_R_190 (prm : R_190.Param) : P_156.right (R_190 prm) :=
-  P_156.well_defined (opEquiv_190 prm) (P_156_left_R_190 prm)
-
 end DartLean

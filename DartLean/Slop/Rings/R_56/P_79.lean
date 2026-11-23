@@ -65,9 +65,6 @@ def J : Submodule (TrivSqZeroExt (S prm) prm.D) (TrivSqZeroExt (S prm) prm.D) wh
   zero_mem' := rfl
   smul_mem' c x hx := by simp_all [smul_eq_mul]
 
-theorem one_not_mem_J : (1 : TrivSqZeroExt (S prm) prm.D) ∉ J prm :=
-  fun h => one_ne_zero (α := S prm) h
-
 /-- `J = 0 ⊕ D`, viewed in `Rᵐᵒᵖ`. -/
 def Jop : Submodule (TrivSqZeroExt (S prm) prm.D)ᵐᵒᵖ (TrivSqZeroExt (S prm) prm.D)ᵐᵒᵖ where
   carrier := {r | (unop r).fst = 0}
@@ -87,11 +84,6 @@ def C' : Subfield prm.D :=
   { Subring.centralizer ({prm.a} : Set prm.D) with
     inv_mem' := fun z hz => Subring.mem_centralizer_iff.mpr fun g hg =>
       (Commute.inv_right₀ (Subring.mem_centralizer_iff.mp hz g hg : Commute g z)).eq }
-
-theorem mem_C'_iff (x : prm.D) : x ∈ C' prm ↔ x * prm.a = prm.a * x := by
-  change x ∈ Subring.centralizer _ ↔ _
-  rw [Subring.mem_centralizer_iff]
-  exact ⟨fun h => (h _ rfl).symm, fun h g hg => (Set.mem_singleton_iff.mp hg) ▸ h.symm⟩
 
 end R_56
 
@@ -174,103 +166,5 @@ theorem not_P_79_right_R_56 (prm : R_56.Param.{u}) : ¬ P_79.right (R_56 prm) :=
   rw [unop_add, unop_mul, unop_mul, fst_add, fst_mul, fst_mul, hP, hQ, zero_mul, zero_mul, add_zero]
 
 /-! ### Left -/
-
-/-- **`RING_000056` is not left FPF** (`PROP_000079`, `lacks:2`). -/
-@[dart_ring_property]
-theorem not_P_79_left_R_56 (prm : R_56.Param.{u}) : ¬ P_79.left (R_56 prm) := by
-  change ¬ ∀ (M : Type u) [AddCommGroup M] [Module (TrivSqZeroExt (R_56.S prm) prm.D) M], Module.Finite (TrivSqZeroExt (R_56.S prm) prm.D) M →
-    FaithfulSMul (TrivSqZeroExt (R_56.S prm) prm.D) M → ∃ (n : ℕ) (f : (Fin n → M) →ₗ[(TrivSqZeroExt (R_56.S prm) prm.D)] (TrivSqZeroExt (R_56.S prm) prm.D)), Function.Surjective f
-  intro hP
-  let C' := R_56.C' prm
-  have hmemC' : ∀ s : R_56.S prm, R_56.γ prm s ∈ C' := fun s =>
-    (R_56.mem_C'_iff prm _).mpr ((R_56.mem_C_iff prm _).mp (R_56.γ_mem_C prm s))
-  -- the projection `π : D → C'` with `π(1) = 1`
-  obtain ⟨π, hπ⟩ := LinearMap.exists_leftInverse_of_injective
-    (LinearMap.toSpanSingleton C' prm.D 1) (LinearMap.ker_eq_bot.mpr fun x y h => by
-      simpa using h)
-  have hπmul : ∀ c : C', ∀ w : prm.D, π ((c : prm.D) * w) = c * π w := fun c w => by
-    change π (c • w) = c • π w
-    exact map_smul π c w
-  have hπc : ∀ c : C', π (c : prm.D) = c := fun c => by
-    calc π (c : prm.D) = π (c • (1 : prm.D)) := by
-          change π (c : prm.D) = π ((c : prm.D) * 1)
-          rw [mul_one]
-      _ = c := LinearMap.congr_fun hπ c
-  -- `V = π⁻¹(γ(S))`
-  let L : Submodule (TrivSqZeroExt (R_56.S prm) prm.D) (TrivSqZeroExt (R_56.S prm) prm.D) :=
-    { carrier := {r | r.fst = 0 ∧ ∃ s, ((π r.snd : C') : prm.D) = R_56.γ prm s}
-      add_mem' := by
-        rintro x y ⟨hx, s, hs⟩ ⟨hy, s', hs'⟩
-        refine ⟨by simp [hx, hy], s + s', ?_⟩
-        rw [snd_add, map_add, Subring.coe_add, hs, hs', map_add]
-      zero_mem' := ⟨rfl, 0, by rw [snd_zero, map_zero, map_zero, ZeroMemClass.coe_zero]⟩
-      smul_mem' := by
-        rintro c x ⟨hx, s, hs⟩
-        have hx' : x = inr x.snd := TrivSqZeroExt.ext hx rfl
-        refine ⟨by rw [smul_eq_mul, fst_mul, hx, mul_zero], c.fst * s, ?_⟩
-        rw [smul_eq_mul, hx', R_56.snd_mul_inr]
-        rw [show R_56.γ prm c.fst = ((⟨_, hmemC' c.fst⟩ : C') : prm.D) from rfl, hπmul]
-        rw [Subring.coe_mul, hs, map_mul] }
-  have hL : ∀ v, inr v ∈ L ↔ ∃ s, ((π v : C') : prm.D) = R_56.γ prm s := fun v =>
-    ⟨fun h => h.2, fun h => ⟨rfl, h⟩⟩
-  -- `c₀ = γ(t)⁻¹ ∈ C' ∖ γ(S)`
-  have hγt : R_56.γ prm (R_56.t prm) ≠ 0 := fun h =>
-    R_56.t_ne_zero prm (R_56.γ_injective prm (h.trans (map_zero _).symm))
-  let c₀ : C' := (⟨_, hmemC' (R_56.t prm)⟩ : C')⁻¹
-  have hc₀ : ∀ s, (c₀ : prm.D) ≠ R_56.γ prm s := by
-    intro s hs
-    apply R_56.not_left_inv_t prm s
-    apply R_56.γ_injective prm
-    rw [map_mul, ← hs, map_one]
-    exact inv_mul_cancel₀ hγt
-  let N := (TrivSqZeroExt (R_56.S prm) prm.D) ⧸ L
-  have hfin : Module.Finite (TrivSqZeroExt (R_56.S prm) prm.D) N := Module.Finite.of_surjective L.mkQ L.mkQ_surjective
-  have hfaith : FaithfulSMul (TrivSqZeroExt (R_56.S prm) prm.D) N := by
-    refine ⟨fun {r₁ r₂} h => ?_⟩
-    rw [← sub_eq_zero]
-    have hz : ∀ z : (TrivSqZeroExt (R_56.S prm) prm.D), (r₁ - r₂) * z ∈ L := fun z => by
-      have := h (L.mkQ z)
-      rw [← map_smul, ← map_smul, Submodule.mkQ_apply, Submodule.mkQ_apply,
-        Submodule.Quotient.eq, smul_eq_mul, smul_eq_mul, ← sub_mul] at this
-      exact this
-    obtain ⟨hfst, -⟩ := mul_one (r₁ - r₂) ▸ hz 1
-    set w := (r₁ - r₂).snd
-    have hx : r₁ - r₂ = inr w := TrivSqZeroExt.ext hfst rfl
-    by_cases hw : w = 0
-    · rw [hx, hw, inr_zero]
-    exfalso
-    have := hz (inl ((w⁻¹ * c₀) ⊗ₜ (1 : RatFunc prm.F)))
-    rw [hx, inr_mul_inl, hL, R_56.op_tmul_one_smul, ← mul_assoc, mul_inv_cancel₀ hw, one_mul,
-      hπc] at this
-    obtain ⟨s, hs⟩ := this
-    exact hc₀ s hs
-  refine not_exists_surjective_of_forall_mem (R_56.J prm) (R_56.one_not_mem_J prm) N ?_
-    (hP N hfin hfaith)
-  intro g m
-  set c := g (L.mkQ 1)
-  have hgz : ∀ z : (TrivSqZeroExt (R_56.S prm) prm.D), g (L.mkQ z) = z * c := fun z => by
-    rw [← smul_eq_mul, ← map_smul, ← map_smul, smul_eq_mul, mul_one]
-  have hV : ∀ v, inr v ∈ L → op c.fst • v = 0 := fun v hv => by
-    have := hgz (inr v)
-    rw [Submodule.mkQ_apply, (Submodule.Quotient.mk_eq_zero L).mpr hv, map_zero, R_56.inr_mul_eq] at this
-    have := congrArg TrivSqZeroExt.snd this
-    simpa using this.symm
-  have hall : ∀ w : prm.D, op c.fst • w = 0 := fun w => by
-    have h1 : inr (1 : prm.D) ∈ L := (hL 1).mpr ⟨1, by rw [map_one (R_56.γ prm)]; exact congrArg Subtype.val (hπc 1)⟩
-    have h2 : inr (w - ((π w : C') : prm.D)) ∈ L := (hL _).mpr ⟨0, by
-      rw [map_sub, hπc, sub_self, ZeroMemClass.coe_zero, map_zero]⟩
-    have : w = ((π w : C') : prm.D) * 1 + (w - ((π w : C') : prm.D)) := by rw [mul_one, add_sub_cancel]
-    rw [this, smul_add, R_56.op_smul_mul_of_mem_C prm _
-      ((R_56.mem_C_iff prm _).mpr ((R_56.mem_C'_iff prm _).mp (π w).property)), hV _ h1, hV _ h2,
-      mul_zero, add_zero]
-  have hc0 : c.fst = 0 := by
-    apply R_56.ρ_injective prm
-    rw [map_zero]
-    apply unop_injective
-    ext w
-    exact hall w
-  obtain ⟨z, rfl⟩ := L.mkQ_surjective m
-  change (g (L.mkQ z)).fst = 0
-  rw [hgz, fst_mul, hc0, mul_zero]
 
 end DartLean

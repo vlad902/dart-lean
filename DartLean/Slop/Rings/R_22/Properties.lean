@@ -259,16 +259,6 @@ theorem P_64_left_R_22 : P_64.left R_22 := by
 
 end R_22
 
-/-- **`PROP_000064` (Noetherian) fails on the right for `RING_000022`** (DART `has_on_right =
-false`; Lam, *A First Course in Noncommutative Rings*, p. 21).  A right Noetherian ring has
-finite right uniform dimension (`T_10` at `R_22ᵐᵒᵖ`), which `R_22` does not
-(`not_P_85_right_R_22`).  This is the exact left/right asymmetry of the ring: right
-multiplication on the ideal `ℤ[x]·y` factors through `ε : R_22 ↠ ℤ`, so that ideal is `ℤ[X]` as
-a *left* module but only a `ℤ`-module on the right. -/
-@[dart_ring_property]
-theorem not_P_64_right_R_22 : ¬ P_64.right R_22 := fun h =>
-  R_22.not_P_85_right_R_22 (T_10 (R := R_22ᵐᵒᵖ) h).1
-
 end
 
 section
@@ -826,11 +816,6 @@ theorem commutator_mem_jacobson (a b : R_22) : a * b - b * a ∈ Ring.jacobson R
 
 end R_22
 
-/-- **`RING_000022` is left quasi-duo (`PROP_000096`)**: commutators lie in `J(R)`. -/
-@[dart_ring_property]
-theorem P_96_left_R_22 : P_96.left R_22 :=
-  DartLean.P_96_of_commutator_mem_jacobson R_22.commutator_mem_jacobson
-
 /-- **`RING_000022` is right quasi-duo (`PROP_000096`)**: the same argument in `R_22ᵐᵒᵖ`. -/
 @[dart_ring_property]
 theorem P_96_right_R_22 : P_96.right R_22 := by
@@ -844,12 +829,6 @@ theorem P_96_right_R_22 : P_96.right R_22 := by
 end
 
 section
-
-/-- **`RING_000022` has zero left socle** (`PROP_000100`): a minimal left ideal `S` would satisfy
-`S = 2S = 2ⁿS ⊆ ⋂ 2ⁿ R = 0` (`R_22.twoAdicSep`). -/
-@[dart_ring_property]
-theorem not_P_100_left_R_22 : ¬ P_100.left R_22 := fun h =>
-  h (socle_eq_bot_of_twoAdicSep R_22 R_22.twoAdicSep)
 
 /-- **`RING_000022` has zero right socle** (`PROP_000100`): the same argument in `R_22ᵐᵒᵖ`. -/
 @[dart_ring_property]

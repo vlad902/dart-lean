@@ -111,13 +111,6 @@ theorem P_67_left_R_119 : P_67.left R_119 where
     obtain ⟨c, hc⟩ := R_119.span_pair_principal a b
     exact ⟨⟨c, hc⟩⟩
 
-attribute [local instance] R_119.instStarRing119 in
-/-- **`RING_000119` is right Bézout** (`PROP_000067`, right): the left-hand cell transported
-along the involution `x ↔ y`. -/
-@[dart_ring_property]
-theorem P_67_right_R_119 : P_67.right R_119 :=
-  P_67.well_defined (starRingEquiv : R_119 ≃+* R_119ᵐᵒᵖ) P_67_left_R_119
-
 end
 
 section
@@ -131,12 +124,6 @@ graphs, via Bergman's coproduct theorem).  This proof is elementary instead
 `R f`, `f² = f`) or `d` right regular.  In the second case take a complement `K` of
 `R d ∩ FM` inside the semisimple module `I ∩ FM`; then `I = R d ⊕ K ≅ R × K`.  The right-hand
 cell follows from the involution `x ↔ y` (`PROP_000163`). -/
-
-namespace R_119
-
-open R_119
-
-end R_119
 
 open R_119 R_119 in
 /-- **`RING_000119` is left hereditary** (`PROP_000070`, left). -/
@@ -202,13 +189,6 @@ theorem P_70_left_R_119 : P_70.left R_119 := by
       rw [hg, add_mul, add_assoc, ← hw, add_sub_cancel]
     have := projective_of_le_FM (hKI₀.trans inf_le_right)
     exact Module.Projective.of_equiv (LinearEquiv.ofBijective g ⟨hinj, hsurj⟩)
-
-attribute [local instance] R_119.instStarRing119 in
-/-- **`RING_000119` is right hereditary** (`PROP_000070`, `has_on_right`): the left-hand cell
-transported along the involution `x ↔ y`. -/
-@[dart_ring_property]
-theorem P_70_right_R_119 : P_70.right R_119 :=
-  P_70.well_defined (starRingEquiv : R_119 ≃+* R_119ᵐᵒᵖ) P_70_left_R_119
 
 end
 
@@ -519,26 +499,6 @@ theorem not_P_107_left_R_119 : ¬ P_107.left R_119 := by
   have hj := hv (v.support.sup id + 1)
   have hm : v.support.sup id + 1 ∈ v.support := Finsupp.mem_support_iff.mpr (by rw [hj]; exact one_ne_zero)
   exact Nat.not_succ_le_self _ (Finset.le_sup (f := id) hm)
-
-end
-
-section
-
-/-- `ℚ⟨x, y⟩` is countable (words in two letters with rational coefficients). -/
-theorem countable_R_119Free : Countable R_119Free := by
-  have h1 : Countable (FreeMonoid (Fin 2)) := Function.Injective.countable (f := FreeMonoid.toList) (fun _ _ => FreeMonoid.ext)
-  have h2 : Countable (MonoidAlgebra ℚ (FreeMonoid (Fin 2))) :=
-    Function.Injective.countable (f := MonoidAlgebra.coeff) (fun a b => by
-      cases a; cases b; simp)
-  exact Countable.of_equiv _ (FreeAlgebra.equivMonoidAlgebraFreeMonoid).toEquiv.symm
-
-/-- DART records `PROP_000149` (countable) as **true** for `RING_000119`: it is a quotient of
-the countable ring `ℚ⟨x, y⟩`. -/
-@[dart_ring_property]
-theorem P_149_R_119 : P_149 R_119 := by
-  dsimp [P_149]
-  have := countable_R_119Free
-  exact R_119.mk_surjective.countable
 
 end
 

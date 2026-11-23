@@ -50,9 +50,4 @@ theorem R_60.algebraMap_witness_not_isUnit (prm : R_60.Param) :
     simp [R_60.gen_ne_zero prm 0]
   simp [hc]
 
-@[dart_ring_property]
-theorem not_P_2_R_60 (prm : R_60.Param) : ¬ P_2 (R_60 prm) := fun h =>
-  R_60.algebraMap_witness_not_isUnit prm
-    (h.forall_isUnit _ (R_60.algebraMap_witness_ne_zero prm))
-
 end DartLean

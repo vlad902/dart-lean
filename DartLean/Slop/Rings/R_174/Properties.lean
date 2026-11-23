@@ -334,40 +334,7 @@ private theorem shiftR_mem_R_174Sub : R_119.shiftR ∈ R_174Sub := by
     exact hj (Finsupp.single_eq_of_ne hne)
   simp [hij]
 
-/-- The left shift `e₀ ↦ 0`, `eₙ₊₁ ↦ eₙ` is row-finite: row `i` meets only column `i + 1`. -/
-private theorem shiftL_mem_R_174Sub : R_119.shiftL ∈ R_174Sub := by
-  intro i
-  refine Set.Finite.subset (Set.finite_singleton (i + 1)) ?_
-  intro j hj
-  simp only [Set.mem_ofPred_eq, entry_def, R_119.shiftL, Finsupp.linearCombination_single,
-    one_smul] at hj
-  rcases Nat.eq_zero_or_pos j with h0 | hpos
-  · simp [h0] at hj
-  · simp only [hpos.ne', ite_false] at hj
-    have hij : j - 1 = i := by
-      by_contra hne
-      exact hj (Finsupp.single_eq_of_ne (Ne.symm hne))
-    simp only [Set.mem_singleton_iff]
-    omega
-
-private noncomputable def L174 : R_174 := ⟨R_119.shiftL, shiftL_mem_R_174Sub⟩
-
 private noncomputable def R174 : R_174 := ⟨R_119.shiftR, shiftR_mem_R_174Sub⟩
-
-private theorem L174_mul_R174 : L174 * R174 = 1 :=
-  R_174.toEnd_injective <| by
-    rw [map_mul, map_one]
-    exact R_119.shiftL_mul_shiftR
-
-/-- `PROP_000041` (Dedekind finite) fails for `RING_000174`. -/
-@[dart_ring_property]
-theorem not_P_41_R_174 : ¬ P_41 R_174 := by
-  dsimp [P_41]
-  intro h
-  have hba : R174 * L174 = 1 := h.mul_eq_one_symm L174_mul_R174
-  refine R_119.shiftR_mul_shiftL_ne_one ?_
-  have h' := congrArg R_174.toEnd hba
-  rwa [map_mul, map_one] at h'
 
 end
 
@@ -972,13 +939,6 @@ theorem card_lt : Cardinal.mk Q < 2 ^ Cardinal.mk (ℕ → Bool) := by
   exact h1.trans_lt (Cardinal.cantor _)
 
 end R_174
-
-/-- **`R_174 = RCFM_ω(ℚ)` is not a left max ring.** -/
-@[dart_ring_property]
-theorem not_P_148_left_R_174 : ¬ P_148.left R_174 := fun h =>
-  MaxRingIND.not_P_148_left_of_orthogonalIdempotents_of_full R_174.orthogonalIdempotents_e
-    R_174.full_e R_174.card_lt
-    (MarkovMaxPI.P_148_left_of_surjective R_174.mk R_174.mk_surjective h)
 
 /-- **`R_174 = RCFM_ω(ℚ)` is not a right max ring.** -/
 @[dart_ring_property]

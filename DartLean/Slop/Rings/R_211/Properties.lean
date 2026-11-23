@@ -23,34 +23,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_211 (prm : R_211.Param) : P_1 (R_211 prm) := by
-  dsimp [P_1, R_211]
-  infer_instance
-
-end
-
-section
-
-/-- `RING_000211` (`R_210[t]`, a polynomial ring over a domain) is semiprimitive
-(`PROP_000006`): if `f ∈ J` then `1 + xf` is a unit, hence constant, so `f = 0`. -/
-@[dart_ring_property]
-theorem P_6_R_211 (prm : R_211.Param) : P_6 (R_211 prm) :=
-  jacobson_polynomial_eq_bot (R_210 prm)
-
-end
-
-section
-
-@[dart_ring_property]
-theorem P_8_R_211 (prm : R_211.Param) : P_8 (R_211 prm) := by
-  dsimp [P_8, R_211]
-  infer_instance
-
-end
-
-section
-
 /-! ### `RING_000211 = R_210[t]` does not have stable range one (`PROP_000027`)
 
 No polynomial ring over a domain has stable range one (`PolyNeg.not_stableRangeOne`):
@@ -320,7 +292,7 @@ universe u
 /-! ### `RING_000211 = R_210[t]` is not J-0 (`PROP_000142`)
 
 A nonempty open set of `Spec A[t]` (`A = R_210`) contains a basic open
-`D(F)`, `F ≠ 0`; pick a nonzero coefficient `f` of `F`.  As in `not_P_142_R_210`, the chain engine
+`D(F)`, `F ≠ 0`; pick a nonzero coefficient `f` of `F`.  As in `¬ P_142 R_210`, the chain engine
 `R_210` gives a prime `P` of `A` with `f ∉ P` containing a strictly increasing chain of
 primes `Q₀ ⊊ Q₁ ⊊ ⋯`.  Then `P[t]` is a prime of `A[t]` avoiding `F`, and it contains the strictly
 increasing chain of primes `Qₖ[t]`, so `A[t]_{P[t]}` is not Noetherian

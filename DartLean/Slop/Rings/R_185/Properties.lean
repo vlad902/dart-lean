@@ -119,11 +119,6 @@ theorem not_P_110_left_R_185 : ¬ P_110.left R_185 := by
   rw [← hb, hc', zero_smul]
   exact Submodule.zero_mem _
 
-/-- **`PROP_000110` ("CS") fails for `RING_000185` on the right**, via `R_185 ≅ R_185ᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem not_P_110_right_R_185 : ¬ P_110.right R_185 := fun h =>
-  not_P_110_left_R_185 (P_110.well_defined R_185.opRingEquiv.symm h)
-
 end
 
 section
@@ -408,12 +403,6 @@ theorem P_156_left_R_185 : P_156.left R_185 := by
   ext n
   rw [Polynomial.coeff_zero]
   exact R_185.eq_zero_of_coords (hfN n).1 (hfN n).2 (hx n) (hy n) (hz n)
-
-/-- **DART's `PROP_000156` (McCoy) for `RING_000185`, right-hand cell.**  `R_185` is isomorphic
-to its opposite (`R_185.opRingEquiv`, `Opposite.lean`), so the left-hand cell transports. -/
-@[dart_ring_property]
-theorem P_156_right_R_185 : P_156.right R_185 :=
-  R_185.right_of_left P_156_left_R_185
 
 end
 

@@ -19,17 +19,6 @@ namespace DartLean
 
 section
 
-/-- `RING_000202` (`ℝ[x, y, z]/(x² + y² + z² − 1)`) does **not** have stable range 1
-(`PROP_000027`, `false`), by DART's own `relationlogic.dl` route: `R_203 = M₃(R_202)` (`RR_196`)
-lacks it (`not_P_27_R_203`), and stable range 1 passes to matrix rings (`MP_2_P_27`). -/
-@[dart_ring_property]
-theorem not_P_27_R_202 : ¬ P_27 R_202 := fun h =>
-  not_P_27_R_203 (RR_196.left_of_MP_2 MP_2_P_27 h)
-
-end
-
-section
-
 /-- `ℝ[X, Y, Z]/(X² + Y² + Z² − 1)` is excellent: a finitely generated algebra over a field
 (`P_136_of_finiteType_field`). -/
 @[dart_ring_property]

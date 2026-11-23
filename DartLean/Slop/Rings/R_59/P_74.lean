@@ -574,9 +574,4 @@ end R_59.Prim
 @[dart_ring_property]
 theorem P_74_left_R_59 : P_74.left R_59 := R_59.Prim.P_74_left
 
-/-- **`RING_000059` is right primitive** (`PROP_000074`), via the involution. -/
-@[dart_ring_property]
-theorem P_74_right_R_59 : P_74.right R_59 :=
-  RingProperty.right_of_starRing R_59.Inv.starRing P_74_left_R_59
-
 end DartLean

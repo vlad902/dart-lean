@@ -20,15 +20,6 @@ namespace DartLean
 
 section
 
-@[dart_ring_property]
-theorem P_1_R_177 : P_1 R_177 := by
-  dsimp [P_1, R_177]
-  infer_instance
-
-end
-
-section
-
 namespace R_177
 
 -- The ideal of sequences that vanish before coordinate `n`, i.e. free on `[n, ∞)` and `0` on
@@ -47,39 +38,7 @@ theorem mem_K (n : ℕ) (f : R_177) : f ∈ K n ↔ ∀ i < n, f i = 0 := by
 
 noncomputable def e (n : ℕ) : R_177 := Pi.single n 1
 
-theorem e_mem_K (n : ℕ) : e n ∈ K n := by
-  rw [mem_K]
-  intro i hi
-  simp only [e, Pi.single_apply]
-  rw [ite_eq_right (by omega)]
-
-theorem e_not_mem_K_succ (n : ℕ) : e n ∉ K (n + 1) := by
-  rw [mem_K]
-  intro h
-  have := h n (by omega)
-  simp [e] at this
-
-theorem K_strictAnti : StrictAnti K := by
-  apply strictAnti_nat_of_succ_lt
-  intro n
-  constructor
-  · intro f hf
-    rw [mem_K] at hf ⊢
-    exact fun i hi => hf i (by omega)
-  · intro hle
-    exact e_not_mem_K_succ n (hle (e_mem_K n))
-
-theorem not_artinian : ¬ IsArtinianRing R_177 :=
-  fun _ => not_strictAnti_of_wellFoundedLT K K_strictAnti
-
 end R_177
-
-@[dart_ring_property]
-theorem not_P_5_R_177 : ¬ P_5 R_177 := by
-  dsimp [P_5]
-  intro h
-  have hfin : Module.Finite R_177 R_177 := Module.Finite.self R_177
-  exact R_177.not_artinian instIsArtinianOfIsSemisimpleModuleOfFinite
 
 end
 

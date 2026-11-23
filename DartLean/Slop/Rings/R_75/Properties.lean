@@ -29,12 +29,6 @@ theorem P_64_left_R_75 : P_64.left R_75 := by
   dsimp [P_64, R_75, RingProperty.left]
   exact IsNoetherianRing.of_finite ℤ (Quaternion ℤ)
 
-/-- **`RING_000075` is right Noetherian** (`PROP_000064`). -/
-@[dart_ring_property]
-theorem P_64_right_R_75 : P_64.right R_75 := by
-  dsimp [P_64, R_75, RingProperty.right]
-  exact IsNoetherianRing.of_finite ℤ (Quaternion ℤ)ᵐᵒᵖ
-
 end
 
 section
@@ -45,10 +39,5 @@ theorem P_163_R_75 : P_163 R_75 := by
   exact ⟨inferInstance⟩
 
 end
-
-/-- **`PROP_000008` (domain) for `RING_000075`**. -/
-@[dart_ring_property]
-theorem P_8_R_75 : P_8 R_75 :=
-  (inferInstance : IsDomain R_75)
 
 end DartLean

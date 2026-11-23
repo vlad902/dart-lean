@@ -86,20 +86,6 @@ theorem x_zero_ne_zero : algebraMap (R_212Base prm) (R_212 prm) (x_212 prm 0) �
     ((Ideal.Quotient.eq_zero_iff_mem).mp hx)
   simp [φ_212]
 
-/-- `y₀ − 1 ≠ 0` in `R_212`. -/
-theorem y_zero_sub_one_ne_zero :
-    algebraMap (R_212Base prm) (R_212 prm) (y_212 prm 0 - 1) ≠ 0 := by
-  intro h
-  have hx : y_212 prm 0 - 1 = 0 := algebraMap_injective prm (by rw [h, map_zero])
-  have hmem : (X (Sum.inr 0) - 1 : R_212Poly prm) ∈ I_212 prm := by
-    refine (Ideal.Quotient.eq_zero_iff_mem).mp ?_
-    change π_212 prm (X (Sum.inr 0) - 1) = 0
-    rw [map_sub, map_one]
-    exact hx
-  refine notMem_I_212_of_shift_degree_one prm (F := (X (Sum.inr 0) - 1 : R_212Poly prm))
-    (d := Finsupp.single (Sum.inr 0) 1) ?_ (by simp) hmem
-  simp [φ_212]
-
 end R_212
 
 end DartLean

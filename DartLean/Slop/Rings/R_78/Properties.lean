@@ -30,33 +30,6 @@ theorem R_78_jacobson_diag_eq_bot : Ring.jacobson (Q_78 × (D_78 prm)) = ⊥ :=
   jacobson_prod_eq_bot (jacobson_eq_bot_of_boolean S_39_boolean)
     (jacobson_eq_bot_of_boolean A_39_boolean)
 
-theorem R_78_jacobson_le_ker :
-    Ring.jacobson (R_78 prm) ≤ RingHom.ker (Triangular.fstRingHom (A := Q_78) (B := (D_78 prm)) (N := (R_78N prm))) := by
-  intro x hx
-  have h : x.fst ∈ Ring.jacobson (Q_78 × (D_78 prm)) := TrivSqZeroExt.mem_jacobson_iff.mp hx
-  rw [R_78_jacobson_diag_eq_bot, Ideal.mem_bot] at h
-  change x.fst.1 = 0
-  rw [h]
-  rfl
-
-/-- The induced surjection `R_78 / J(R_78) ↠ Q`. -/
-noncomputable def R_78topQ : ((R_78 prm) ⧸ Ring.jacobson (R_78 prm)) →+* Q_78 :=
-  Ideal.Quotient.lift _ (Triangular.fstRingHom (A := Q_78) (B := (D_78 prm)) (N := (R_78N prm)))
-    fun _a ha => R_78_jacobson_le_ker ha
-
-theorem R_78topQ_surjective : Function.Surjective (R_78topQ (prm := prm)) := by
-  intro q
-  obtain ⟨x, hx⟩ := Triangular.fstRingHom_surjective' (A := Q_78) (B := (D_78 prm)) (N := (R_78N prm)) q
-  exact ⟨Ideal.Quotient.mk (Ring.jacobson (R_78 prm)) x, hx⟩
-
-@[dart_ring_property]
-theorem not_P_24_R_78 (prm : R_78.Param) : ¬ P_24 (R_78 prm) := by
-  intro h
-  have hQ : IsArtinianRing Q_78 :=
-    Function.Surjective.isArtinianRing (R_78topQ_surjective (prm := prm)) (H := h)
-  have hN : IsNoetherianRing Q_78 := instIsNoetherianRingOfIsArtinianRing Q_78
-  exact not_P_64_left_R_57 hN
-
 end
 
 section

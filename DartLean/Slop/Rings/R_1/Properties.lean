@@ -34,30 +34,6 @@ namespace DartLean
 
 section
 
-/-- `ℤ` is a semifir (`PROP_000015`): as a PID, every finitely generated ideal is a finitely
-generated torsion-free `ℤ`-module, hence free, and `ℤ` has IBN.  (DART derives this through its
-rules; this is a direct proof.) -/
-@[dart_ring_property]
-theorem P_15_R_1 : P_15 R_1 := by
-  have h : P_15 ℤ := by
-    dsimp [P_15, P_44]
-    refine ⟨fun I hI => ?_, inferInstance⟩
-    have : Module.Finite ℤ I := Module.Finite.iff_fg.mpr hI
-    exact Module.free_of_finite_type_torsion_free'
-  exact h
-
-end
-
-section
-
-/-- `R_1 = ℤ` lifts idempotents modulo `J(ℤ) = 0` trivially. -/
-@[dart_ring_property]
-theorem P_26_R_1 : P_26 R_1 := P_26_of_jacobson_eq_bot R_1_jacobson_eq
-
-end
-
-section
-
 /-! ### `RING_000001` (`ℤ`) does not have stable range 1
 
 DART's reason is "use `a = 5` and `b = 13`": `(5, 13)` is a unimodular row of `ℤ`
@@ -96,14 +72,6 @@ end
 
 section
 
-/-- `R_1 = ℤ` is not Zorn: Zorn ⟹ I_0 (`T_130`), and `ℤ` is not I_0 (`not_P_48_R_1`). -/
-@[dart_ring_property]
-theorem not_P_49_R_1 : ¬ P_49 R_1 := fun h => not_P_48_R_1 (T_130.mp h).1
-
-end
-
-section
-
 /-- `PROP_000050` (semiregular) fails for `RING_000001` (`ℤ`): a semiregular ring without nontrivial idempotents is local (`T_271`), and `ℤ` is not local. -/
 @[dart_ring_property]
 theorem not_P_50_R_1 : ¬ P_50 R_1 := fun h => not_P_23_R_1 (T_271 ⟨h, P_37_R_1⟩)
@@ -132,76 +100,6 @@ section
 theorem P_113_R_1 : P_113 R_1 := by
   dsimp only [R_1]
   exact P_113.of_euclideanDomain ℤ Int.natAbs fun _ _ h => h
-
-end
-
-section
-
-/-- `ℤ` is a Krull domain (Dedekind, `T_284`). -/
-@[dart_ring_property]
-theorem P_130_R_1 : P_130 R_1 := T_284 P_111_R_1
-
-end
-
-section
-
-/-- `ℤ` is a Mori domain (Krull, `T_286`). -/
-@[dart_ring_property]
-theorem P_122_R_1 : P_122 R_1 := T_286 P_130_R_1
-
-end
-
-section
-
-/-- `ℤ` is a GCD domain (a UFD, `T_321`). -/
-@[dart_ring_property]
-theorem P_123_R_1 : P_123 R_1 := (T_321.mp ⟨P_1_R_1, P_114_R_1⟩).2.1
-
-end
-
-section
-
-/-- `ℤ` is a Schreier domain (GCD, `T_307`). -/
-@[dart_ring_property]
-theorem P_126_R_1 : P_126 R_1 := T_307 P_123_R_1
-
-end
-
-section
-
-/-- `ℤ` is a normal domain (Dedekind, `T_298`). -/
-@[dart_ring_property]
-theorem P_127_R_1 : P_127 R_1 := T_298 P_111_R_1
-
-end
-
-section
-
-/-- **`ℤ` is excellent** — Stacks [07QS](https://stacks.math.columbia.edu/tag/07QS), which is
-DART's own cited reason.  See `DartLean/Slop/Excellence/DedekindExcellent.lean`: `ℤ` is a regular Noetherian
-domain of Krull dimension `≤ 1` with `CharZero`, hence a G-ring, J-2 and universally catenary. -/
-@[dart_ring_property]
-theorem P_136_R_1 : P_136 R_1 := by
-  dsimp [P_136, R_1]
-  exact ⟨⟨⟨mul_comm⟩⟩, ⟨isGrothendieckRing_int, isJ2_int⟩, isUniversallyCatenaryRing_int⟩
-
-end
-
-section
-
-/-- `ℤ` is N-1 (normal domain, `T_410`). -/
-@[dart_ring_property]
-theorem P_137_R_1 : P_137 R_1 := T_410 P_127_R_1
-
-end
-
-section
-
-/-- `ℤ` is N-2: excellent (`P_136_R_1`) ⟹ quasi-excellent ⟹ Nagata ⟹ universally Japanese,
-and a universally Japanese domain is N-2 (`T_357`, `T_358`, `T_348`, `T_368`). -/
-@[dart_ring_property]
-theorem P_138_R_1 : P_138 R_1 :=
-  T_368 ⟨P_8_R_1, (T_348.mp (T_358 (T_357.mp P_136_R_1).1)).2⟩
 
 end
 

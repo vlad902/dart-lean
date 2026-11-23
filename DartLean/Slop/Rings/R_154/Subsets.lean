@@ -3,7 +3,12 @@ module
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_154.Properties
 public import DartLean.Slop.RingTheorems.T_100030
-public import DartLean.Slop.Rings.R_154.P_generated
+public import DartLean.RingProperties.P_32.Def
+public import DartLean.RingProperties.P_84.Def
+public import DartLean.Slop.RingProperties.P_34.Def
+public import DartLean.Slop.RingTheorems.T_112
+public import DartLean.Slop.RingTheorems.T_195
+public import DartLean.Slop.Rings.R_154.Def
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.Socle.SubsetsOpposite
 

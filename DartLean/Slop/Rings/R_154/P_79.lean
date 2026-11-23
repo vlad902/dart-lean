@@ -238,9 +238,4 @@ theorem not_P_79_left_R_154 : ¬ P_79.left R_154 := by
   linear_combination (-piC ^ (e + e')) * hdiff - piC ^ (e + e') * hw + piC ^ (e + e') * hw'
     + piC ^ (e + e') * hck - piC ^ (e + e') * hck' + piC ^ (e + e') * hq
 
-/-- **`RING_000154` is not right FPF**, by the anti-automorphism. -/
-@[dart_ring_property]
-theorem not_P_79_right_R_154 : ¬ P_79.right R_154 := fun h =>
-  not_P_79_left_R_154 (R_154.left_iff_right.mpr h)
-
 end DartLean

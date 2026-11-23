@@ -179,26 +179,6 @@ section
 
 open Triangular MulOpposite R_97
 
-/-- **`R_97` fails ACC on left annihilators.**  `l([[0, 0], [0, 2^k]]) = [[ℤ_(2), N_k], [0, 0]]`
-(`N_k = 2^{-k}ℤ/ℤ`) is strictly increasing in `k`: `[[0, 1/2^{k+1}], [0, 0]]` lies in the
-`(k+1)`-st but not the `k`-th. -/
-@[dart_ring_property]
-theorem not_P_89_left_R_97 : ¬ P_89.left R_97 := by
-  intro h
-  let y : ℕ → R_97 := fun k => M 0 ((2 : ℤ_[2]) ^ k) 0
-  have hy : ∀ k, y (k + 1) = y k * M 0 2 0 := fun k => by
-    simp only [y, M_mul_M, pow_succ]
-    simp
-  obtain ⟨n, hn⟩ := h (fun k => {a : R_97 | ∀ x ∈ ({y k} : Set R_97), a * x = 0})
-    (fun k => ⟨_, rfl⟩) (fun k a ha x hx => by
-      rw [Set.mem_singleton_iff.mp hx, hy, ← mul_assoc, ha (y k) rfl, zero_mul])
-  have key : ∀ k m, M 0 0 m * y k = 0 ↔ ((2 : ℤ_[2]) ^ k) • m = 0 := fun k m => by
-    simp only [y, M_mul_M, M_eq_zero_iff]
-    simp
-  have hmem := hn (a := M 0 0 (Zpinf.gen (n + 1))) (fun x hx => by
-    rw [Set.mem_singleton_iff.mp hx, key]; exact DartLean.Zpinf.two_pow_smul_gen (n + 1))
-  exact two_pow_smul_gen_succ_ne_zero n ((key n _).mp (hmem (y n) rfl))
-
 /-- **`R_97` fails ACC on right annihilators.**  `r([[2^k, 0], [0, 0]]) = [[0, N_k], [0, ℤ₂]]`
 is strictly increasing in `k`. -/
 @[dart_ring_property]
@@ -291,20 +271,6 @@ theorem not_P_144_R_97 : ¬ P_144 R_97 := by
     exact R_69ToPadic_not_surjective h
   exact Triangular.not_P_144_of_notMem_center_snd (A := R_69) (B := ℤ_[2]) (N := Zpinf)
     mul_comm s fun z hz h => hs z.fst.1 (by rw [← h]; exact (R_97_center_snd hz).symm)
-
-end
-
-section
-
-/-- `RING_000097` is **not countable** (`PROP_000149`, recorded `false`): its `ℤ_2` corner already
-has cardinality `𝔠`. -/
-@[dart_ring_property]
-theorem not_P_149_R_97 : ¬ P_149 R_97 := by
-  dsimp [P_149]
-  intro h
-  have hle : Cardinal.mk R_97 ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0_iff.mpr h
-  rw [R_97_card_eq] at hle
-  exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
 
 end
 

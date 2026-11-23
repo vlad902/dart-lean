@@ -29,7 +29,7 @@ Everything reduces to the single structural fact that `P̄ = P/I` is a **prime a
 annihilator ideals `⊥`, `P̄`, `l(P̄)`, `⊤` (*"so, with only finitely many annihilator ideals, `R`
 surely satisfies the ACC on annihilators"*).
 
-Note that `R_169` is **not** Noetherian (`not_P_64_left_R_169`), so the cheap route
+Note that `R_169` is **not** Noetherian (`¬ P_64.left R_169`), so the cheap route
 "Noetherian ⟹ Goldie" is unavailable — Kerr's whole point is that this Goldie ring is far from
 Noetherian. -/
 
@@ -84,11 +84,5 @@ because the image `ℚ·γ` of the prime `P = ker f` is a minimal ideal of `R_16
 @[dart_ring_property]
 theorem P_86_left_R_169 : P_86.left R_169 :=
   R_169.P_86_left R_169.prime_span_γ R_169.isAtom_span_γ
-
-/-- **`PROP_000086` (Goldie) for `RING_000169`**, on the right; `R_169` is commutative, so this
-is the same statement transported along `R ≃+* Rᵐᵒᵖ`. -/
-@[dart_ring_property]
-theorem P_86_right_R_169 : P_86.right R_169 :=
-  P_86.well_defined (RingEquiv.toOpposite R_169) P_86_left_R_169
 
 end DartLean

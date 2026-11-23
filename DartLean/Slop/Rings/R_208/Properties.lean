@@ -61,13 +61,6 @@ theorem R_208.toPoly_surjective : Function.Surjective R_208.toPoly := by
   rw [Pi.single_eq_same]
   simp [R_208.toPolyFactor]
 
-/-- `RING_000208` does not have stable range 1 (`PROP_000027`): it surjects onto `ℚ[x]`
-(project to a factor and kill the `yᵢ`), and stable range 1 passes to quotients
-(`MP_4_P_27`). -/
-@[dart_ring_property]
-theorem not_P_27_R_208 : ¬ P_27 R_208 := fun h =>
-  not_P_27_R_7 (ImageOf.left_of_MP_4 MP_4_P_27 ⟨R_208.toPoly, R_208.toPoly_surjective⟩ h)
-
 end
 
 section
@@ -180,11 +173,6 @@ theorem not_P_72_left_R_208 : ¬ P_72.left R_208 := by
     rw [R_208.phiB_xx, map_zero] at this
     exact Polynomial.X_ne_zero this
 
-/-- `RING_000208` is not right Rickart, as DART records; it is commutative. -/
-@[dart_ring_property]
-theorem not_P_72_right_R_208 : ¬ P_72.right R_208 := fun h =>
-  not_P_72_left_R_208 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_208).mpr h)
-
 end
 
 section
@@ -201,11 +189,6 @@ theorem not_P_83_left_R_208 : ¬ P_83.left R_208 := by
   have hu := h (show R_208 from fun n => R_208.ww n)
     (fun y hy => funext fun n => R_208.eq_zero_of_mul_ww (congrFun hy n))
   exact R_208.not_isUnit_ww (Pi.isUnit_iff.mp hu 0)
-
-/-- `RING_000208` is not right co-Hopfian, as DART records; it is commutative. -/
-@[dart_ring_property]
-theorem not_P_83_right_R_208 : ¬ P_83.right R_208 := fun h =>
-  not_P_83_left_R_208 ((RingProperty.left_iff_right_of_isMulCommutative P_1_R_208).mpr h)
 
 end
 

@@ -161,9 +161,4 @@ columns `x = (b₂, q)ᵀ`, `y = (b₁b₂, q)ᵀ` (padded by a zero column) gen
 @[dart_ring_property]
 theorem not_P_157_left_R_204 : ¬ P_157.left R_204 := not_P_157_left_matrix_R_169
 
-/-- **`RING_000204` is not right UGP**, by transposition. -/
-@[dart_ring_property]
-theorem not_P_157_right_R_204 : ¬ P_157.right R_204 := fun h =>
-  not_P_157_left_R_204 ((MatrixTwoConn.left_iff_right (C := R_169) (n := Fin 2) P_157).mpr h)
-
 end DartLean

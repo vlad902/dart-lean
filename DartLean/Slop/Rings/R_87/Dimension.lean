@@ -24,12 +24,6 @@ theorem R_87_card_eq : Cardinal.mk R_87 = Cardinal.continuum := by
   simp only [Cardinal.lift_id]
   rw [Cardinal.continuum_mul_self, Cardinal.continuum_mul_self]
 
-/-- `R_87` is uncountable. -/
-theorem R_87_not_countable : ¬ Countable R_87 := fun h => by
-  have hle := Cardinal.mk_le_aleph0_iff.mpr h
-  rw [R_87_card_eq] at hle
-  exact absurd hle (not_le.mpr Cardinal.aleph0_lt_continuum)
-
 /-! # `DIM_000002` (composition length) for `RING_000087`: `4` on the left, **`3` on the right**
 
 Berberian's incompressible Baer ring is the triangular ring `R_87 = [[ℂ, ℍ], [0, ℍ]]`, and this

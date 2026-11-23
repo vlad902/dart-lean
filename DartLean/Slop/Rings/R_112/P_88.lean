@@ -370,9 +370,4 @@ theorem P_88_left_R_112 : P_88.left R_112 := by
   obtain ⟨n, hn⟩ := exists_eq_of_monotone_of_forall_free free_submodule 2 N hN
   exact ⟨n, fun k hk => Subtype.ext (Submodule.restrictScalars_injective FAQ _ _ (hn k hk))⟩
 
-/-- **`RING_000112` satisfies ACC on principal right ideals** (word reversal). -/
-@[dart_ring_property]
-theorem P_88_right_R_112 : P_88.right R_112 :=
-  P_88.well_defined R_112.revEquiv P_88_left_R_112
-
 end DartLean
