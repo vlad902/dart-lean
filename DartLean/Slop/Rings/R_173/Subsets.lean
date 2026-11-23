@@ -172,10 +172,4 @@ theorem R_173_mem_socle_op_iff (x : R_173ᵐᵒᵖ) :
   rw [this]
   exact R_173FM_smul_mem _ hq
 
-/-- `Ring.socle R_173ᵐᵒᵖ` as a set (`R_173_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_173_socle_op_eq :
-    (Ring.socle R_173ᵐᵒᵖ : Set R_173ᵐᵒᵖ) = {x : R_173ᵐᵒᵖ | R_173.toEnd x.unop ∈ R_173FM} :=
-  Set.ext fun y => R_173_mem_socle_op_iff (x := y)
-
 end DartLean

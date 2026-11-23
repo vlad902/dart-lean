@@ -154,19 +154,4 @@ theorem R_80_mem_socle_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
       ≠ 0
     simpa [hj] using hw
 
-open R_80 in
-/-- **`SUB_7` (right socle) for `RING_000080`**: again the finite-rank elements of `B`. -/
-theorem R_80_mem_socle_op_iff (prm : R_80.Param.{u}) (x : (R_80 prm)ᵐᵒᵖ) :
-    x ∈ Ring.socle (R_80 prm)ᵐᵒᵖ ↔ (LinearMap.range (toEnd prm x.unop)).FG := by
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  rw [MulOpposite.unop_op]
-  refine ⟨fun hx => EndSocle.fg_range_of_op_mem_socle (toEnd prm) (toEnd_injective prm)
-    (fun w => ?_) hx, fun hx => EndSocle.op_mem_socle_of_fg_range' (toEnd prm) (Admissible prm)
-    (toEnd_injective prm) (fun _ hψ u => ⟨⟨_, smulRight_mem_sub hψ u⟩, rfl⟩) admissible_comp hx⟩
-  refine ⟨⟨_, smulRight_mem_sub (admissible_rY 0) w⟩, ⟨(0, Finsupp.single 0 1), ?_⟩,
-    range_smulRight_fg _ _⟩
-  change ((Finsupp.lapply 0).comp (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))).smulRight w
-    (0, Finsupp.single 0 1) = w
-  simp
-
 end DartLean

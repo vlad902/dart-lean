@@ -208,11 +208,6 @@ theorem R_154_krullDim_eq : ringClassicalKrullDim R_154 = 1 := by
     Order.krullDim_eq_of_orderIso (primeTwoSidedOrderIso (R := ↥Vcap)),
     ← ringKrullDim, ringKrullDim_Vcap]
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_154_krullDim_op_eq : ringClassicalKrullDim R_154ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]; exact R_154_krullDim_eq
-
 /-- **`DIM_000004` (left) for `RING_000154`: global dimension `3`.**  Every left ideal has
 `pd ≤ 2` (the ideals inside `M = (0, ℚ(i)/V₁)` have `pd ≤ 1`, including `M` itself via an infinite
 free presentation; the others are principal with kernel inside `M`), and `w.gl.dim ≥ 3`
@@ -220,12 +215,6 @@ free presentation; the others are principal with kernel inside `M`), and `w.gl.d
 @[dart_ring_fact]
 theorem R_154_globalDimension_eq : globalDimension.{0} R_154 = 3 :=
   R_154.eq_three_of_le_of_not_le R_154.globalDimension_le_three R_154.not_globalDimension_le_two
-
-/-- **`DIM_000004` (right) for `RING_000154`: `3`**, transported along the anti-automorphism
-`R_154 ≃+* R_154ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_154_globalDimension_op_eq : globalDimension.{0} R_154ᵐᵒᵖ = 3 := by
-  rw [← globalDimension_eq_of_ringEquiv R_154.opRingEquiv, R_154_globalDimension_eq]
 
 /-- **`DIM_000005` for `RING_000154`: weak global dimension `3`.** -/
 @[dart_ring_fact]

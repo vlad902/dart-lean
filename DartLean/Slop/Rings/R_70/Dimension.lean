@@ -67,9 +67,4 @@ theorem R_70_krullDim_eq : ringClassicalKrullDim R_70 = 1 :=
         have := congrArg (fun x : R_70 => (val70 x) (e_70 0) 0) h
         simp [val70, e_70] at this⟩
 
-/-- DART's `DIM_000001` for `RING_000070`, read in `R_70ᵐᵒᵖ`: `1`. -/
-@[dart_ring_fact]
-theorem R_70_krullDim_op_eq : ringClassicalKrullDim R_70ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op R_70, R_70_krullDim_eq]
-
 end DartLean

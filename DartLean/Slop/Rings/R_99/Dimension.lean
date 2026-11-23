@@ -541,12 +541,6 @@ theorem R_99_krullDim_eq (prm : R_99.Param.{u}) : ringClassicalKrullDim (R_99 pr
   unfold R_99
   exact le_antisymm (R_99.Dim.ringKrullDim_le_n prm) (R_99.Dim.n_le_ringKrullDim prm)
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_99_krullDim_op_eq (prm : R_99.Param.{u}) :
-    ringClassicalKrullDim (R_99 prm)ᵐᵒᵖ = prm.n := by
-  rw [ringClassicalKrullDim_op]; exact R_99_krullDim_eq prm
-
 /-- `RING_000099` is not an almost Dedekind domain: it is a valuation ring of Krull dimension
 `n ≥ 2`, whereas an almost Dedekind domain has local DVR localizations (dimension `1`) or is a
 field. -/

@@ -24,13 +24,6 @@ theorem R_142_mem_socle_op_iff (x : R_142ᵐᵒᵖ) :
     x ∈ Ring.socle R_142ᵐᵒᵖ ↔ R_142.counit x.unop = 0 ∧ R_142.counit' x.unop = 0 :=
   R_142.op_mem_socle_op_iff x.unop
 
-/-- `Ring.socle R_142ᵐᵒᵖ` as a set (`R_142_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_142_socle_op_eq :
-    (Ring.socle R_142ᵐᵒᵖ : Set R_142ᵐᵒᵖ) =
-      {x : R_142ᵐᵒᵖ | R_142.counit x.unop = 0 ∧ R_142.counit' x.unop = 0} :=
-  Set.ext fun y => R_142_mem_socle_op_iff (x := y)
-
 /-- `units R_142` as a set (`DartLean.R_142.mem_units_iff`). -/
 @[dart_ring_fact]
 theorem R_142_units_eq :

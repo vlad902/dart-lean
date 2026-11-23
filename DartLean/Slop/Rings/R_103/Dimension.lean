@@ -112,12 +112,6 @@ theorem R_103_krullDim_eq : ringClassicalKrullDim R_103 = 1 := by
   unfold R_103
   exact le_antisymm R_103.ringKrullDim_le_one R_103.one_le_ringKrullDim
 
-/-- The right-hand cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_103_krullDim_op_eq : ringClassicalKrullDim R_103ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_103_krullDim_eq
-
 /-- Explicit refutation of DART's recorded value `DIM_000001 = ∞` for `RING_000103`. -/
 theorem R_103_ringKrullDim_ne_top : ringKrullDim R_103 ≠ ⊤ := by
   rw [((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans R_103_krullDim_eq)]

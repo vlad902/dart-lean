@@ -55,11 +55,6 @@ theorem R_201_krullDim_eq : ringClassicalKrullDim R_201 = 2 := by
   rw [ringClassicalKrullDim_eq_of_ringEquiv e, ringClassicalKrullDim_matrix]
   exact R_201.ringClassicalKrullDim_eq_two
 
-@[dart_ring_fact]
-theorem R_201_krullDim_op_eq : ringClassicalKrullDim R_201ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_201_krullDim_eq
-
 section
 end
 

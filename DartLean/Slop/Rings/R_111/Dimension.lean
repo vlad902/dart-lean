@@ -58,12 +58,6 @@ theorem R_111_krullDim_eq (prm : R_111.Param.{u}) :
   rw [ringClassicalKrullDim_op]
   exact R_111.ringClassicalKrullDim_S prm
 
-@[dart_ring_fact]
-theorem R_111_krullDim_op_eq (prm : R_111.Param.{u}) :
-    ringClassicalKrullDim (R_111 prm)ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_111_krullDim_eq prm
-
 section
 
 universe u

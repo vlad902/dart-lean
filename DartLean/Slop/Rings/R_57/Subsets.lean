@@ -38,11 +38,4 @@ theorem R_57_socle_eq : Ring.socle R_57 = PiSocle.finsuppIdeal (R := fun _ : ℕ
     eq_top_iff.mpr fun x _ => (Ideal.mem_pi _ _).mpr fun _ => Submodule.mem_top, inf_top_eq] at h
   exact h
 
-/-- The right socle of the commutative ring `R_57`, read off the left one (`R_57_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_57_socle_op_eq :
-    (Ring.socle R_57ᵐᵒᵖ : Set R_57ᵐᵒᵖ) = MulOpposite.op ''
-      SetLike.coe (show Ideal R_57 from PiSocle.finsuppIdeal (R := fun _ : ℕ => ZMod 2)) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_57_socle_eq))
-
 end DartLean

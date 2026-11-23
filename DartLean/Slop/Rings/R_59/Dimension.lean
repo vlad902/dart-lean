@@ -79,11 +79,6 @@ theorem R_59_globalDimension_eq : globalDimension.{0} R_59 = 2 :=
 end
 
 section
-/-- **DART's `DIM_000004` (right) for `RING_000059`: `2`** (the involution `R_59 ≃ R_59ᵐᵒᵖ`). -/
-@[dart_ring_fact]
-theorem R_59_globalDimension_op_eq : globalDimension.{0} R_59ᵐᵒᵖ = 2 := by
-  let := R_59.Inv.starRing
-  rw [← globalDimension_eq_of_ringEquiv (starRingEquiv (R := R_59)), R_59_globalDimension_eq]
 end
 
 section

@@ -254,12 +254,6 @@ theorem R_214_krullDim_eq (prm : R_214.Param.{u}) : ringClassicalKrullDim (R_214
     (Localization.AtPrime (m_214 prm)), R_214.height_m_eq_one]
   rfl
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_214_krullDim_op_eq (prm : R_214.Param.{u}) :
-    ringClassicalKrullDim (R_214 prm)ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]; exact R_214_krullDim_eq prm
-
 /-- **`RING_000214` has cardinality `max ℵ₀ #K`** (`DIM_000003`).  `R_214` is a localization of a
 quotient of `K[xₙ | n ≥ 1]`, so `#R_214 ≤ max ℵ₀ #K`; conversely `K` embeds, and `R_214` is
 infinite, having Krull dimension `1` (`R_214_krullDim_eq`). -/

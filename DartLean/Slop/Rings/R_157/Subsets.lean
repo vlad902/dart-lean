@@ -148,22 +148,6 @@ theorem R_157_singularIdeal_eq :
   Set.ext fun y => R_157_mem_singularIdeal_iff (x := y)
 
 open R_157.Rad in
-/-- **Right singular ideal** of `𝔽₂[S₄]`: also `J = ker ρ`. -/
-theorem R_157_mem_singularIdeal_op_iff (x : R_157ᵐᵒᵖ) :
-    x ∈ singularIdeal R_157ᵐᵒᵖ ↔ augA x.unop = 0 ∧ psiA x.unop = 0 := by
-  have hinj : Module.Injective R_157ᵐᵒᵖ R_157ᵐᵒᵖ := (P_19.symmetric P_19_R_157).2
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  rw [← SetLike.mem_coe, singularIdeal_eq_jacobson hinj, SetLike.mem_coe,
-    TauCeti.Ring.op_mem_jacobson_mulOpposite_iff, MulOpposite.unop_op, R_157_mem_jacobson_iff]
-
-open R_157.Rad in
-/-- `singularIdeal R_157ᵐᵒᵖ` as a set (`R_157_mem_singularIdeal_op_iff`). -/
-@[dart_ring_fact]
-theorem R_157_singularIdeal_op_eq :
-    (singularIdeal R_157ᵐᵒᵖ : Set R_157ᵐᵒᵖ) = {x : R_157ᵐᵒᵖ | augA x.unop = 0 ∧ psiA x.unop = 0} :=
-  Set.ext fun y => R_157_mem_singularIdeal_op_iff (x := y)
-
-open R_157.Rad in
 /-- **Idempotents** of `𝔽₂[S₄]`: the conjugates `u εₖ u⁻¹` of six representatives from `𝔽₂[S₃]`
 (`R_157.Rad.eps`): `0`, `1`, `1 + σ + σ²`, `σ + σ²`, `1 + (01) + (02) + (12)(01)` and
 `(01) + (02) + (01)(12)` (`σ = (01)(12)`), lifting the six conjugacy classes of idempotents of

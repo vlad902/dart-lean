@@ -127,27 +127,6 @@ theorem exists_mul_eq_E159_superset {a : R_159} (ha : a ≠ 0) (T₀ : Finset �
   · rw [smul_mul_assoc, hexp, hcm, smul_smul, smul_smul, mul_assoc,
       inv_mul_cancel₀ (mul_ne_zero hfs₁ hc), one_smul]
 
-/-- **Every nonzero element has a right multiple `E W` with `W ⊇ T₀`.** -/
-theorem exists_mul_eq_E159_superset_right {a : R_159} (ha : a ≠ 0) (T₀ : Finset ℕ) :
-    ∃ (r : R_159) (W : Finset ℕ), T₀ ⊆ W ∧ a * r = E159 W := by
-  classical
-  obtain ⟨s₁, hs₁mem, hmin⟩ := exists_minimal_monomial159 ha T₀
-  set u := (T₀ ∪ supp159 a) \ s₁ with hu
-  have hexp : a * E159 u = basis159.repr a s₁ • (E159 s₁ * E159 u) := by
-    conv_lhs => rw [← basis159_sum_repr a]
-    rw [Finset.sum_mul, Finset.sum_eq_single s₁]
-    · rw [smul_mul_assoc]
-    · intro s hs hne'
-      rw [smul_mul_assoc, E159_mul_of_not_disjoint (hmin s hs hne').2, smul_zero]
-    · intro h; exact absurd hs₁mem h
-  obtain ⟨c, hc, hcm⟩ :=
-    E159_mul_of_disjoint (Finset.sdiff_disjoint.symm : Disjoint s₁ u)
-  have hfs₁ : basis159.repr a s₁ ≠ 0 := Finsupp.mem_support_iff.mp hs₁mem
-  refine ⟨(basis159.repr a s₁ * c)⁻¹ • E159 u, s₁ ∪ u, ?_, ?_⟩
-  · rw [Finset.union_comm, hu, supp159_union_sdiff_eq hs₁mem]; exact Finset.subset_union_left
-  · rw [mul_smul_comm, hexp, hcm, smul_smul, smul_smul, mul_assoc,
-      inv_mul_cancel₀ (mul_ne_zero hfs₁ hc), one_smul]
-
 /-- **`SUB_6` (left singular ideal) for `RING_000159`**: the augmentation ideal. -/
 theorem R_159_mem_singularIdeal_iff (x : R_159) : x ∈ singularIdeal R_159 ↔ ε159 x = 0 := by
   rw [mem_singularIdeal_iff_forall]
@@ -167,27 +146,6 @@ theorem R_159_mem_singularIdeal_iff (x : R_159) : x ∈ singularIdeal R_159 ↔ 
 theorem R_159_singularIdeal_eq :
     (singularIdeal R_159 : Set R_159) = {x : R_159 | ε159 x = 0} :=
   Set.ext fun y => R_159_mem_singularIdeal_iff (x := y)
-
-/-- **`SUB_5` (right singular ideal) for `RING_000159`**: the augmentation ideal. -/
-theorem R_159_mem_singularIdeal_op_iff (x : R_159ᵐᵒᵖ) :
-    x ∈ singularIdeal R_159ᵐᵒᵖ ↔ ε159 x.unop = 0 := by
-  rw [← MulOpposite.op_unop x, DartLean.op_mem_singularIdeal_iff_forall, MulOpposite.unop_op]
-  constructor
-  · intro h
-    by_contra hx
-    obtain ⟨r, hr, hrx⟩ := h 1 one_ne_zero
-    rw [one_mul] at hr hrx
-    exact hr ((isUnit_of_ε159_ne_zero hx).mul_right_eq_zero.mp hrx)
-  · intro hx y hy
-    obtain ⟨r, W, hW, hyr⟩ := exists_mul_eq_E159_superset_right hy (supp159 x.unop)
-    exact ⟨r, by rw [hyr]; exact E159_ne_zero W,
-      by rw [hyr]; exact (E159_mul_eq_zero_of_supp hx hW).2⟩
-
-/-- `singularIdeal R_159ᵐᵒᵖ` as a set (`R_159_mem_singularIdeal_op_iff`). -/
-@[dart_ring_fact]
-theorem R_159_singularIdeal_op_eq :
-    (singularIdeal R_159ᵐᵒᵖ : Set R_159ᵐᵒᵖ) = {x : R_159ᵐᵒᵖ | ε159 x.unop = 0} :=
-  Set.ext fun y => R_159_mem_singularIdeal_op_iff (x := y)
 
 /-- **`SUBSET_000010` for `RING_000159`**: the unique maximal left ideal (the nonunits) is the
 Jacobson radical (`T_100031`), `R_159_jacobson_eq`. -/

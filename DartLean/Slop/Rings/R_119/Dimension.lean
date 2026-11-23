@@ -28,10 +28,4 @@ nonzero two-sided ideal contains `e = 1 − yx` (hence the socle `FM = ker φ`),
 theorem R_119_krullDim_eq : ringClassicalKrullDim R_119 = 2 :=
   R_119Krull.R_119_krullDim_eq'
 
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_119_krullDim_op_eq : ringClassicalKrullDim R_119ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]; exact R_119_krullDim_eq
-
 end DartLean

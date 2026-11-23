@@ -43,17 +43,6 @@ theorem R_134_globalDimension_eq : globalDimension.{0} R_134 = 3 := by
       have : k = 3 := by omega
       subst this; rfl
 
-/-- **`DIM_000005` for `RING_000134`: weak global dimension `3`** (left Noetherian, `T_100462`). -/
-@[dart_ring_fact]
-theorem R_134_weakGlobalDim_eq : weakGlobalDim R_134 = 3 := by
-  rw [T_100462 P_64_left_R_134, R_134_globalDimension_eq]
-
-/-- **`DIM_000004` (right) for `RING_000134`: `3`** — `R_134` is right Noetherian, so its right
-global dimension is its weak global dimension (`T_100462`). -/
-@[dart_ring_fact]
-theorem R_134_globalDimension_op_eq : globalDimension.{0} R_134ᵐᵒᵖ = 3 := by
-  rw [← T_100462_right P_64_right_R_134, R_134_weakGlobalDim_eq]
-
 section
 open R_134 Polynomial in
 /-- **DART's `DIM_000006` for `RING_000134`**, left: uniform dimension `2`. -/

@@ -60,13 +60,6 @@ theorem R_157_udim_eq : udim R_157 R_157 = 3 := by
     disjoint_U2_U3 disjoint_U1_U23
     (IsEssential.mono socle_le (isEssential_socle_of_isArtinianRing R_157))
 
-/-- **Uniform dimension** of `𝔽₂[S₄]` (right): `3`, by the anti-automorphism `g ↦ g⁻¹`
-(`P_163_R_157`). -/
-@[dart_ring_fact]
-theorem R_157_udim_op_eq : udim R_157ᵐᵒᵖ R_157ᵐᵒᵖ = 3 := by
-  obtain ⟨_⟩ := P_163_R_157
-  rw [← udim_ringEquiv (starRingEquiv : R_157 ≃+* R_157ᵐᵒᵖ), R_157_udim_eq]
-
 section
 open R_157.Len in
 /-- **DART's `DIM_000002` (left) for `RING_000157`: composition length `16`.** -/
@@ -81,13 +74,6 @@ theorem R_157_length_eq : Module.length R_157 R_157 = 16 := by
 end
 
 section
-open R_157.Len in
-/-- **DART's `DIM_000002` (right) for `RING_000157`: composition length `16`**, by the
-anti-automorphism `g ↦ g⁻¹`. -/
-@[dart_ring_fact]
-theorem R_157_length_op_eq : Module.length R_157ᵐᵒᵖ R_157ᵐᵒᵖ = 16 := by
-  obtain ⟨_⟩ := P_163_R_157
-  rw [← length_eq_of_ringEquiv (starRingEquiv : R_157 ≃+* R_157ᵐᵒᵖ), R_157_length_eq]
 end
 
 end DartLean

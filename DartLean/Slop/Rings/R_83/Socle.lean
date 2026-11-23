@@ -146,13 +146,6 @@ theorem isSmall_of_mem_socle {x : SC F F'} (hx : x ∈ Ring.socle (SC F F')) : I
 theorem mem_socle_iff (x : SC F F') : x ∈ Ring.socle (SC F F') ↔ IsSmall x.val :=
   ⟨isSmall_of_mem_socle, mem_socle_of_isSmall⟩
 
-open MulOpposite in
-theorem mem_socle_op_iff (x : (SC F F')ᵐᵒᵖ) :
-    x ∈ Ring.socle (SC F F')ᵐᵒᵖ ↔ IsSmall x.unop.val := by
-  rw [← mem_socle_iff]
-  exact ⟨fun h => SimpleInjectiveRules.mem_socle_of_op_mem semiprime h,
-    fun h => SimpleInjectiveRules.op_mem_socle_op semiprime h⟩
-
 end R_83
 
 /-- **DART `SUBSET_000008` (left socle) of `RING_000083`.**  The socle is the ideal of matrices
@@ -165,13 +158,5 @@ theorem R_83_mem_socle_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
         ∃ W : Submodule (F_83 prm) (R_83.V (F'_83 prm)), W.FG ∧
           ∀ i j v, R_83.cEnd (SterS.entry (x : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val i j) v ∈ W :=
   R_83.mem_socle_iff (F := F_83 prm) (F' := F'_83 prm) x
-
-/-- **DART `SUBSET_000007` (right socle) of `RING_000083`**: the same ideal (`A` is semiprime). -/
-theorem R_83_mem_socle_op_iff (prm : R_83.Param.{u}) (x : (R_83 prm)ᵐᵒᵖ) :
-    x ∈ Ring.socle (R_83 prm)ᵐᵒᵖ ↔
-      ∃ n, SterS.RowsVanish n (x.unop : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val ∧
-        ∃ W : Submodule (F_83 prm) (R_83.V (F'_83 prm)), W.FG ∧
-          ∀ i j v, R_83.cEnd (SterS.entry (x.unop : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val i j) v ∈ W :=
-  R_83.mem_socle_op_iff (F := F_83 prm) (F' := F'_83 prm) x
 
 end DartLean

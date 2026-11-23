@@ -49,20 +49,6 @@ theorem R_67_socle_eq (prm : R_67.Param.{u}) :
         (SterS.entry x.val i j) = 0} :=
   Set.ext fun y => R_67_mem_socle_iff (x := y)
 
-/-- **`SUB_7` (right socle)**: also `M_fin(I_B)` (`R_67` is semiprime). -/
-theorem R_67_mem_socle_op_iff (prm : R_67.Param.{u}) (x : (R_67 prm)ᵐᵒᵖ) :
-    x ∈ Ring.socle (R_67 prm)ᵐᵒᵖ ↔ SterS.FinEntries x.unop.val ∧
-      ∀ i j, SterS.symbol (F_67 prm) (F_67 prm) (SterS.entry x.unop.val i j) = 0 :=
-  R_67.L.op_mem_socle_op_iff x.unop
-
-/-- `Ring.socle (R_67 prm)ᵐᵒᵖ` as a set (`R_67_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_67_socle_op_eq (prm : R_67.Param.{u}) :
-    (Ring.socle (R_67 prm)ᵐᵒᵖ : Set ((R_67 prm)ᵐᵒᵖ)) =
-      {x : (R_67 prm)ᵐᵒᵖ | SterS.FinEntries x.unop.val ∧ ∀ i j, SterS.symbol (F_67 prm) (F_67 prm)
-        (SterS.entry x.unop.val i j) = 0} :=
-  Set.ext fun y => R_67_mem_socle_op_iff (x := y)
-
 /-- **Units** (`SUBSET_000002`): `R_67` is von Neumann regular inside the column-finite matrices
 over `R₇₀`, so its units are exactly the matrices bijective as operators on `R₇₀^(ℕ)`
 (`subring_isUnit_iff_bijective_of_regular`). -/

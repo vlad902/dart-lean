@@ -55,12 +55,4 @@ theorem R_82_socle_eq (prm : R_82.Param.{u}) :
     (Ring.socle (R_82 prm) : Set (R_82 prm)) = {x : R_82 prm | psiR (F_82 prm) x = 0} :=
   Set.ext fun y => R_82_mem_socle_iff (x := y)
 
-open GoodearlBergman in
-/-- `Ring.socle (R_82 prm)ᵐᵒᵖ` as a set (`R_82_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_82_socle_op_eq (prm : R_82.Param.{u}) :
-    (Ring.socle (R_82 prm)ᵐᵒᵖ : Set ((R_82 prm)ᵐᵒᵖ)) =
-      {x : (R_82 prm)ᵐᵒᵖ | psiR (F_82 prm) x.unop = 0} :=
-  Set.ext fun y => R_82_mem_socle_op_iff (x := y)
-
 end DartLean

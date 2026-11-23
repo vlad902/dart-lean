@@ -56,11 +56,4 @@ theorem P_98_left_R_169 : P_98.left R_169 := by
   rw [R_169_socle_eq, isSimpleModule_iff_isAtom]
   exact R_169.isAtom_span_γ
 
-/-- The right socle of the commutative ring `R_169`, read off the left one (`R_169_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_169_socle_op_eq :
-    (Ring.socle R_169ᵐᵒᵖ : Set R_169ᵐᵒᵖ) = MulOpposite.op ''
-      (Ideal.span ({γ_R169} : Set R_169) : Set R_169) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_169_socle_eq))
-
 end DartLean

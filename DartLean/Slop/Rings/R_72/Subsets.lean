@@ -150,17 +150,6 @@ self-injective, so Utumi's theorem applies). -/
 theorem R_72_singularIdeal_eq : (singularIdeal R_72 : Set R_72) = J_72 := by
   rw [singularIdeal_eq_jacobson P_19_R_72.2, R_72_jacobson_eq]
 
-/-- **Right singular ideal** (`SUBSET_000005`): `J_72`. -/
-@[dart_ring_fact]
-theorem R_72_singularIdeal_op_eq :
-    (singularIdeal R_72ᵐᵒᵖ : Set R_72ᵐᵒᵖ) = {x | x.unop ∈ J_72} := by
-  rw [singularIdeal_eq_jacobson (P_19.symmetric P_19_R_72).2]
-  ext x
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  rw [SetLike.mem_coe, TauCeti.Ring.op_mem_jacobson_mulOpposite_iff, ← SetLike.mem_coe,
-    R_72_jacobson_eq]
-  rfl
-
 /-- **Right socle** (`SUBSET_000007`): `J_72` (the elements killed on the right by `J`). -/
 @[dart_ring_fact]
 theorem R_72_socle_op_eq : (Ring.socle R_72ᵐᵒᵖ : Set R_72ᵐᵒᵖ) = {x | x.unop ∈ J_72} := by

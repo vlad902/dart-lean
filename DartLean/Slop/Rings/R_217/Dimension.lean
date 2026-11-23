@@ -71,12 +71,4 @@ theorem R_217_isUniformSum_two : IsUniformSum 2 (⊤ : Submodule R_217 R_217) :=
 theorem R_217_udim_eq : udim R_217 R_217 = 2 :=
   udim_eq_of_isUniformSum R_217_isUniformSum_two isEssential_top
 
-/-- **DART's `DIM_000006` for `RING_000217`**, right: `2`, because `R_217` is anti-automorphic
-(`P_162_R_217`). -/
-@[dart_ring_fact]
-theorem R_217_udim_op_eq : udim R_217ᵐᵒᵖ R_217ᵐᵒᵖ = 2 := by
-  obtain ⟨φ⟩ := P_162_R_217
-  rw [← udim_ringEquiv φ]
-  exact R_217_udim_eq
-
 end DartLean

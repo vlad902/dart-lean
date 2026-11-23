@@ -77,9 +77,4 @@ theorem R_172_krullDim_eq (prm : R_172.Param.{u}) :
   top_le_iff.mp ((R_171_krullDim_eq prm).symm.le.trans
     (ringClassicalKrullDim_le_of_fullCornerOf (RR_24.fullCornerOf prm)))
 
-@[dart_ring_fact]
-theorem R_172_krullDim_op_eq (prm : R_172.Param.{u}) :
-    ringClassicalKrullDim (R_172 prm)ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]; exact R_172_krullDim_eq prm
-
 end DartLean

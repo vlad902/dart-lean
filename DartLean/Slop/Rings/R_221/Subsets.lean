@@ -32,11 +32,6 @@ theorem R_221_socle_eq : Ring.socle R_221 = ⊥ :=
     push Not at hc
     exact hb (R_221.eq_zero_of_ev fun n => hc (R_221.ev n).toAddMonoidHom)
 
-/-- DART's `SUBSET_000007` (right socle) for `RING_000221`: `{0}`; `R_221` is commutative. -/
-@[dart_ring_fact]
-theorem R_221_socle_op_eq : Ring.socle R_221ᵐᵒᵖ = ⊥ := by
-  rw [socle_op_eq_map_toOpposite, R_221_socle_eq, Ideal.map_bot]
-
 /-- DART's `SUBSET_000002` (units) for `RING_000221`: the sequences with every entry `±1`
 (each such sequence squares to `1`). -/
 @[dart_ring_fact]

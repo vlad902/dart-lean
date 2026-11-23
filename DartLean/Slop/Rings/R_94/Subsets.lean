@@ -102,22 +102,5 @@ theorem R_94_socle_op_eq :
       :=
   coe_socle_op_eq _ (Set.ext fun y => R_94_mem_socle_iff (z := y))
 
-/-- **The singular ideal** of `RING_000094` is its (nil) maximal ideal `ker φ_94`: nilpotent
-elements of a commutative ring are singular, and units are not. -/
-theorem R_94_mem_singularIdeal_iff (z : R_94) : z ∈ singularIdeal R_94 ↔ φ_94 z = 0 := by
-  constructor
-  · intro hz
-    by_contra h
-    exact not_isUnit_of_mem_singularIdeal hz (isUnit_of_φ_94_ne_zero h)
-  · intro h
-    exact mem_singularIdeal_of_isNilpotent (isNilpotent_of_φ_94_eq_zero h)
-
-
-/-- The right singular ideal of the commutative ring `R_94`, read off the left one
-(`R_94_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_94_singularIdeal_op_eq :
-    (singularIdeal R_94ᵐᵒᵖ : Set R_94ᵐᵒᵖ) = MulOpposite.op '' {z : R_94 | φ_94 z = 0} :=
-  coe_singularIdeal_op_eq _ (Set.ext fun y => R_94_mem_singularIdeal_iff (z := y))
 
 end DartLean

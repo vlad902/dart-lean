@@ -143,10 +143,4 @@ theorem R_93_mem_socle_op_iff (x : R_93ᵐᵒᵖ) : x ∈ Ring.socle R_93ᵐᵒ�
   rw [map_sub, map_mul, AlgHom.commutes, map_one]
   exact sub_eq_zero.mpr (mul_inv_cancel₀ hy)
 
-/-- `Ring.socle R_93ᵐᵒᵖ` as a set (`R_93_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_93_socle_op_eq :
-    (Ring.socle R_93ᵐᵒᵖ : Set R_93ᵐᵒᵖ) = {x : R_93ᵐᵒᵖ | R_93.toQ x.unop = 0} :=
-  Set.ext fun y => R_93_mem_socle_op_iff (x := y)
-
 end DartLean

@@ -17,15 +17,6 @@ sequences.  Each `ℚ · δᵢ` is a minimal ideal, and every minimal ideal is o
 theorem R_95_socle_eq : Ring.socle R_95 = SubringPiSocle.finsupp (EvConst S_95) :=
   SubringPiSocle.socle_evConst S_95
 
-/-- DART's `SUBSET_000007` (right socle) for `RING_00095`: `R_95` is commutative, so the right
-socle is the `op`-image of `⊕ ℚ`. -/
-@[dart_ring_fact]
-theorem R_95_socle_op_eq :
-    Ring.socle R_95ᵐᵒᵖ =
-      (SubringPiSocle.finsupp (EvConst S_95)).map
-        (RingEquiv.toOpposite R_95 : R_95 →+* R_95ᵐᵒᵖ) := by
-  rw [socle_op_eq_map_toOpposite, R_95_socle_eq]
-
 /-- The idempotents of Nicholson's `R(ℚ, ℤ_(2))` are the `0/1` sequences. -/
 theorem R_95_mem_idempotents_iff (x : R_95) :
     x ∈ idempotents R_95 ↔ ∀ i, x.val i = 0 ∨ x.val i = 1 :=

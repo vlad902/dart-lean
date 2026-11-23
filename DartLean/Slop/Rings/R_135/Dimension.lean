@@ -596,12 +596,6 @@ theorem R_135_krullDim_eq (prm : R_135.Param.{u}) :
       ((R_135.ringKrullDim_B_le_R prm).trans (R_135.ringKrullDim_R_le prm)))
     (R_135.two_le_ringKrullDim_A prm)
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_135_krullDim_op_eq (prm : R_135.Param.{u}) :
-    ringClassicalKrullDim (R_135 prm)ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]; exact R_135_krullDim_eq prm
-
 /-- `#A = max ℵ₀ #k`: `A ⊆ B`, a localization of `T = k[x, z₁, z₂, …]`, a countably generated
 `k`-algebra, so `#A ≤ #T ≤ max ℵ₀ #k`; conversely `k ⊆ A`, and `A` is infinite, having Krull
 dimension `2`. -/

@@ -83,19 +83,4 @@ every finite length (`R_100.exists_ltSeries`). -/
 theorem R_100_krullDim_eq (prm : R_100.Param) : ringClassicalKrullDim (R_100 prm) = ⊤ :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (Order.krullDim_eq_top_iff.mpr ⟨R_100.exists_ltSeries prm⟩)
 
-/-- **DART `DIM_000004` for `RING_000100` is `∞`**: for a regular ring the global dimension equals
-the Krull dimension (`IsRegularRing.globalDimension_eq_ringKrullDim`, Serre / Auslander–Buchsbaum,
-mathlib PR #29699), and `R_100 prm` is regular (`R_100.isRegularRing`) of Krull dimension `∞`. -/
-@[dart_ring_fact]
-theorem R_100_globalDimension_eq (prm : R_100.Param) : globalDimension.{0} (R_100 prm) = ⊤ := by
-  have := R_100.isRegularRing prm
-  rw [IsRegularRing.globalDimension_eq_ringKrullDim.{0, 0} (R_100 prm), ((ringClassicalKrullDim_eq_ringKrullDim _).symm.trans (R_100_krullDim_eq _))]
-
-/-- The right-hand `DIM_000004` cell: `R_100 prm` is commutative, so `R_100 prm ≃+* (R_100 prm)ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_100_globalDimension_op_eq (prm : R_100.Param) :
-    globalDimension.{0} (R_100 prm)ᵐᵒᵖ = ⊤ := by
-  rw [← globalDimension_eq_of_ringEquiv (R_100 prm) (R_100 prm)ᵐᵒᵖ (RingEquiv.toOpposite _)]
-  exact R_100_globalDimension_eq prm
-
 end DartLean

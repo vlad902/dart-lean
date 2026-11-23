@@ -216,24 +216,4 @@ theorem R_174_socle_eq :
       {x : R_174 | {j : ℕ | R_174.toEnd x (Finsupp.single j 1) ≠ 0}.Finite} :=
   Set.ext fun y => R_174_mem_socle_iff (x := y)
 
-/-- **`SUB_7`**: the right socle of `RCFM_ω(ℚ)` is also `FM_ω(ℚ)`. -/
-theorem R_174_mem_socle_op_iff (x : R_174ᵐᵒᵖ) :
-    x ∈ Ring.socle R_174ᵐᵒᵖ ↔
-      {j : ℕ | R_174.toEnd x.unop (Finsupp.single j 1) ≠ 0}.Finite := by
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  refine ⟨fun hx => ?_, op_mem_socle_of_finite_columns R_174.toEnd R_174.toEnd_injective
-    R_174.rankOne_mem_range⟩
-  have := socle_op_le_of_rowRankOne R_174.toEnd R_174.toEnd_injective R_174.rankOne_mem_range
-    (TwoSidedIdeal.asIdealOpposite R_174.finColsIdeal) (fun r f j u hr => by
-      rw [TwoSidedIdeal.mem_asIdealOpposite, MulOpposite.unop_op, R_174.mem_finColsIdeal]
-      exact R_174.finCols_of_rowRankOne hr) hx
-  rwa [TwoSidedIdeal.mem_asIdealOpposite, MulOpposite.unop_op, R_174.mem_finColsIdeal] at this
-
-/-- `Ring.socle R_174ᵐᵒᵖ` as a set (`R_174_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_174_socle_op_eq :
-    (Ring.socle R_174ᵐᵒᵖ : Set R_174ᵐᵒᵖ) =
-      {x : R_174ᵐᵒᵖ | {j : ℕ | R_174.toEnd x.unop (Finsupp.single j 1) ≠ 0}.Finite} :=
-  Set.ext fun y => R_174_mem_socle_op_iff (x := y)
-
 end DartLean

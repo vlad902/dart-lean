@@ -137,21 +137,4 @@ theorem R_81_mem_socle_iff (prm : R_81.Param.{u}) (x : R_81 prm) :
       rintro _ ⟨v, rfl⟩
       exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self w))
 
-open R_81 in
-/-- **`SUB_7` (right socle) for `RING_000081`**: again the finite-rank elements of `Q`. -/
-theorem R_81_mem_socle_op_iff (prm : R_81.Param.{u}) (x : (R_81 prm)ᵐᵒᵖ) :
-    x ∈ Ring.socle (R_81 prm)ᵐᵒᵖ ↔ (LinearMap.range (toEnd prm x.unop)).FG := by
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  rw [MulOpposite.unop_op]
-  refine ⟨fun hx => EndSocle.fg_range_of_op_mem_socle (toEnd prm) (toEnd_injective prm)
-    (fun w => ?_) hx, fun hx => EndSocle.op_mem_socle_of_fg_range' (toEnd prm) KillsTge
-    (toEnd_injective prm) (fun _ hθ u => smulRight_mem_range prm hθ u) (killsTge_comp prm) hx⟩
-  obtain ⟨θ, hθ, hθ1⟩ := exists_killsTge_apply_eq_one (one_ne_zero (α := K (F_81 prm)))
-  refine ⟨⟨_, smulRight_mem_Qsub hθ w⟩, ⟨1, ?_⟩, ?_⟩
-  · change θ.smulRight w 1 = w
-    rw [LinearMap.smulRight_apply, hθ1, one_smul]
-  · exact (Submodule.fg_span_singleton w).of_le (by
-      rintro _ ⟨v, rfl⟩
-      exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self w))
-
 end DartLean

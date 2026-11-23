@@ -77,11 +77,6 @@ idempotent `e`; `R_182_idempotent_splits` says there are none. -/
 theorem R_182_socle_eq : Ring.socle R_182 = ⊥ :=
   socle_eq_bot_of_isVonNeumannRegular_of_splits R_182_isVonNeumannRegular R_182_idempotent_splits
 
-@[dart_ring_fact]
-theorem R_182_socle_op_eq : Ring.socle R_182ᵐᵒᵖ = ⊥ :=
-  socle_mop_eq_bot_of_isVonNeumannRegular_of_splits R_182_isVonNeumannRegular
-    R_182_idempotent_splits
-
 /-- **Idempotents** of `lim ℚ^{2^n}`: the images of the `0/1`-vectors in some `ℚ^{2^n}`. -/
 theorem R_182_mem_idempotents_iff (e : R_182) :
     e ∈ idempotents R_182 ↔

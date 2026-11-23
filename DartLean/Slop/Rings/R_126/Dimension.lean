@@ -213,14 +213,6 @@ theorem R_126_globalDimension_op_eq (prm : R_126.Param) :
     globalDimension_eq_of_ringEquiv (opTri prm)]
   exact triOp_globalDimension_eq prm
 
-/-- **DART's `DIM_000005` for `RING_000126`: `2`.**  `R_126` is right Noetherian, so its weak
-global dimension is its right global dimension. -/
-@[dart_ring_fact]
-theorem R_126_weakGlobalDim_op_eq (prm : R_126.Param) :
-    weakGlobalDim (R_126 prm)ᵐᵒᵖ = 2 := by
-  have : IsNoetherianRing (R_126 prm)ᵐᵒᵖ := P_64_right_R_126 prm
-  rw [← globalDimension_eq_weakGlobalDim, R_126_globalDimension_op_eq]
-
 section
 open R_126 in
 /-- **DART's `DIM_000006` for `RING_000126`**, right: uniform dimension `2`, for every maximal

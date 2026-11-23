@@ -34,15 +34,6 @@ theorem R_177_socle_eq : Ring.socle R_177 = PiSocle.finsuppIdeal (R := fun _ : �
     eq_top_iff.mpr fun x _ => (Ideal.mem_pi _ _).mpr fun _ => Submodule.mem_top, inf_top_eq] at h
   exact h
 
-/-- DART's `SUBSET_000007` (right socle) for `RING_000177`: `R_177` is commutative, so the right
-socle is the `op`-image of `⊕ ℚ`. -/
-@[dart_ring_fact]
-theorem R_177_socle_op_eq :
-    Ring.socle R_177ᵐᵒᵖ =
-      (PiSocle.finsuppIdeal (R := fun _ : ℕ => ℚ)).map
-        (RingEquiv.toOpposite R_177 : R_177 →+* R_177ᵐᵒᵖ) := by
-  rw [socle_op_eq_map_toOpposite, R_177_socle_eq]
-
 /-- The idempotents of `∏_ℕ ℚ` are the `0/1` sequences. -/
 theorem R_177_mem_idempotents_iff (f : R_177) :
     f ∈ idempotents R_177 ↔ ∀ i, f i = 0 ∨ f i = 1 :=

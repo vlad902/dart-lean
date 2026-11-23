@@ -142,9 +142,4 @@ theorem R_166_globalDimension_eq : globalDimension.{0} R_166 = 2 :=
   le_antisymm R_166.globalDimension_le_two
     (R_166.two_le_weakGlobalDim.trans (weakGlobalDim_le_globalDimension R_166))
 
-/-- **DART's `DIM_000004` (right) for `RING_000166`: `2`** (word reversal `R_166 ≃ R_166ᵐᵒᵖ`). -/
-@[dart_ring_fact]
-theorem R_166_globalDimension_op_eq : globalDimension.{0} R_166ᵐᵒᵖ = 2 := by
-  rw [← globalDimension_eq_of_ringEquiv R_166.starEquiv, R_166_globalDimension_eq]
-
 end DartLean

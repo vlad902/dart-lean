@@ -17,15 +17,6 @@ theorem R_209_socle_eq : Ring.socle R_209 = SubringPiSocle.finsupp evConstSubrin
   SubringPiSocle.socle_eq fun i c => ⟨0, i + 1, fun j (hj : i + 1 ≤ j) => by
     simp [show j ≠ i by omega]⟩
 
-/-- DART's `SUBSET_000007` (right socle) for `RING_000209`: `R_209` is commutative, so the right
-socle is the `op`-image of `⊕ ℚ`. -/
-@[dart_ring_fact]
-theorem R_209_socle_op_eq :
-    Ring.socle R_209ᵐᵒᵖ =
-      (SubringPiSocle.finsupp evConstSubring).map
-        (RingEquiv.toOpposite R_209 : R_209 →+* R_209ᵐᵒᵖ) := by
-  rw [socle_op_eq_map_toOpposite, R_209_socle_eq]
-
 /-- The idempotents of the eventually-constant rational sequences are the `0/1` sequences. -/
 theorem R_209_mem_idempotents_iff (x : R_209) :
     x ∈ idempotents R_209 ↔ ∀ i, x.val i = 0 ∨ x.val i = 1 :=

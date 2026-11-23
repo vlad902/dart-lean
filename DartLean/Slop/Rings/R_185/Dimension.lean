@@ -117,11 +117,6 @@ theorem R_185_length_eq : Module.length R_185 R_185 = 5 := by
   · have := le_length_of_strictMono (R := R_185) (M := R_185) (n := 5) _ chain_strictMono
     simpa using this
 
-/-- **`DIM_000002` (right) for `RING_000185`: composition length `5`** (`R_185 ≅ R_185ᵐᵒᵖ`). -/
-@[dart_ring_fact]
-theorem R_185_length_op_eq : Module.length R_185ᵐᵒᵖ R_185ᵐᵒᵖ = 5 := by
-  rw [← length_eq_of_ringEquiv R_185.opRingEquiv, R_185_length_eq]
-
 theorem R_185_jacobson_sq_eq_bot : Ring.jacobson R_185 ^ 2 = ⊥ := by
   rw [jacobson_sq_eq_mul, eq_bot_iff, Ideal.mul_le]
   intro a ha b hb
@@ -140,11 +135,6 @@ theorem R_185_loewyLength_eq : loewyLengthLeft R_185 = 2 := by
   have : IsArtinianRing R_185 := P_63_left_R_185
   exact loewyLengthLeft_eq_two_of_semisimple_quotient R_185_jacobson_sq_eq_bot
     R_185_jacobson_ne_bot
-
-/-- **`DIM_000007` (right) for `RING_000185`: Loewy length `2`.** -/
-@[dart_ring_fact]
-theorem R_185_loewyLength_op_eq : loewyLengthLeft R_185ᵐᵒᵖ = 2 := by
-  rw [← loewyLengthLeft_ringEquiv R_185.opRingEquiv, R_185_loewyLength_eq]
 
 open R_185 in
 /-- **`DIM_000004` (left) for `RING_000185`: global dimension `∞`.**  `z` is a loop at the
@@ -219,10 +209,5 @@ theorem R_185_length_socle : Module.length R_185 (Ring.socle R_185) = 3 := by
 theorem R_185_udim_eq : udim R_185 R_185 = 3 := by
   have : IsArtinianRing R_185 := P_63_left_R_185
   exact udim_self_eq_of_length_socle R_185_length_socle
-
-/-- **`DIM_000006` (right) for `RING_000185`: uniform dimension `3`.** -/
-@[dart_ring_fact]
-theorem R_185_udim_op_eq : udim R_185ᵐᵒᵖ R_185ᵐᵒᵖ = 3 := by
-  rw [← udim_ringEquiv R_185.opRingEquiv, R_185_udim_eq]
 
 end DartLean

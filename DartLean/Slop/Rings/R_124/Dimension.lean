@@ -17,11 +17,6 @@ namespace DartLean
 theorem R_124_krullDim_eq : ringClassicalKrullDim R_124 = 2 :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (R_124.Core.ringKrullDim_eq_two)
 
-@[dart_ring_fact]
-theorem R_124_krullDim_op_eq : ringClassicalKrullDim R_124ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_124_krullDim_eq
-
 section
 open CategoryTheory
 /-- **`gl.dim R_124 = 3`** (`DIM_000004`, left; the ring is commutative). -/
@@ -51,10 +46,6 @@ end
 
 section
 open CategoryTheory
-/-- **`r.gl.dim R_124 = 3`** (`R_124` is commutative). -/
-@[dart_ring_fact]
-theorem R_124_globalDimension_op_eq : globalDimension.{0} R_124ᵐᵒᵖ = 3 := by
-  rw [← globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite R_124), R_124_globalDimension_eq]
 end
 
 section

@@ -95,12 +95,6 @@ theorem R_70_mem_socle_op_iff (x : R_70ᵐᵒᵖ) : x ∈ Ring.socle R_70ᵐᵒ�
     (fun _ hy => (socle_eq_sSup_atoms R_70ᵐᵒᵖ).symm ▸ R70.mem_soc_op (x := MulOpposite.op _) hy)
     (fun _ hy => R70.exists_right_inv hy) R_70_not_isSemisimpleRing x
 
-/-- `Ring.socle R_70ᵐᵒᵖ` as a set (`R_70_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_70_socle_op_eq :
-    (Ring.socle R_70ᵐᵒᵖ : Set R_70ᵐᵒᵖ) = {x : R_70ᵐᵒᵖ | R70.FinRk x.unop} :=
-  Set.ext fun y => R_70_mem_socle_op_iff (x := y)
-
 /-- `R_70sub F` *is* Šter's `S(F, F)`: `R70.toSterS` is the identity on underlying maps, so it is a
 ring isomorphism. -/
 noncomputable def R70.sterEquiv (F : Type*) [Field F] : ↥(R_70sub F) ≃+* ↥(SterS.sub F F) :=

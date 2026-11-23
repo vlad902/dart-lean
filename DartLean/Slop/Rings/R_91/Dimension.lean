@@ -66,11 +66,6 @@ theorem R_91_card_eq : #R_91 = Cardinal.continuum := by
   · have h := Cardinal.mk_le_of_injective π_91_C_injective
     rwa [Cardinal.mk_real] at h
 
-/-- DART's `DIM_000003` for `RING_000091`, **right** cell: also `𝔠`, since `#Rᵐᵒᵖ = #R`. -/
-@[dart_ring_fact]
-theorem R_91_card_op_eq : #(R_91ᵐᵒᵖ) = Cardinal.continuum := by
-  rw [Cardinal.mk_mulOpposite]; exact R_91_card_eq
-
 /-! ## `DIM_000005` (weak global dimension) for `RING_000091`, `ℝ[x,y]/(x²+y²−1)`
 
 `R_91` is a Dedekind domain that is not a field, so every ideal is projective

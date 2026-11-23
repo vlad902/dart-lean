@@ -44,9 +44,4 @@ theorem R_192_krullDim_eq : ringClassicalKrullDim R_192 = ⊤ := by
   exact ⟨fun n => ⟨⟨n, fun i => f (n - i), fun i => hf (by
     have := i.isLt; simp only [Fin.val_castSucc, Fin.val_succ]; omega)⟩, rfl⟩⟩
 
-@[dart_ring_fact]
-theorem R_192_krullDim_op_eq : ringClassicalKrullDim R_192ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]
-  exact R_192_krullDim_eq
-
 end DartLean

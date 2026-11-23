@@ -18,13 +18,6 @@ theorem R_79_globalDimension_eq : globalDimension.{0} R_79 = 2 :=
   le_antisymm R_79.GlDim.globalDimension_le_two
     (R_79.GlDim.two_le_weakGlobalDim.trans (weakGlobalDim_le_globalDimension R_79))
 
-/-- **DART's `DIM_000004` (right) for `RING_000079`: `2`** (transpose involution
-`R_79 ≃ R_79ᵐᵒᵖ`, `P_163_R_79`). -/
-@[dart_ring_fact]
-theorem R_79_globalDimension_op_eq : globalDimension.{0} R_79ᵐᵒᵖ = 2 := by
-  obtain ⟨_⟩ := P_163_R_79
-  rw [← globalDimension_eq_of_ringEquiv (starRingEquiv (R := R_79)), R_79_globalDimension_eq]
-
 /-- **DART's `DIM_000005` for `RING_000079`: `2`.** -/
 @[dart_ring_fact]
 theorem R_79_weakGlobalDim_eq : weakGlobalDim R_79 = 2 :=

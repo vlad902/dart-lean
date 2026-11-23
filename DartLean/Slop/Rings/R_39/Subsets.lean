@@ -132,21 +132,6 @@ theorem R_39_socle_eq :
     (Ring.socle (R_39 prm) : Set ((R_39 prm))) = {x : (R_39 prm) | {i | x.fst.2 i ≠ 0}.Finite} :=
   Set.ext fun y => R_39_mem_socle_iff (x := y)
 
-/-- **`SUB_5` (right singular ideal) for `RING_000039`**: the strictly upper triangular matrices,
-transported from the left singular ideal of `R_78 ≅ R_39ᵐᵒᵖ` (`R_78_singularIdeal_eq`). -/
-theorem R_39_mem_singularIdeal_op_iff (x : (R_39 prm)ᵐᵒᵖ) :
-    x ∈ singularIdeal (R_39 prm)ᵐᵒᵖ ↔ x.unop.fst = 0 := by
-  rw [mem_singularIdeal_congr R_39.opEquivR78.symm, RingEquiv.symm_symm, ← SetLike.mem_coe,
-    (R_78_singularIdeal_eq prm)]
-  change (R_39.toR78 x).fst = 0 ↔ _
-  simp [R_39.toR78, Prod.ext_iff, and_comm]
-
-/-- `singularIdeal (R_39 prm)ᵐᵒᵖ` as a set (`R_39_mem_singularIdeal_op_iff`). -/
-@[dart_ring_fact]
-theorem R_39_singularIdeal_op_eq :
-    (singularIdeal (R_39 prm)ᵐᵒᵖ : Set ((R_39 prm)ᵐᵒᵖ)) = {x : (R_39 prm)ᵐᵒᵖ | x.unop.fst = 0} :=
-  Set.ext fun y => R_39_mem_singularIdeal_op_iff (x := y)
-
 end
 
 end DartLean

@@ -25,11 +25,6 @@ theorem R_23_card_eq : Cardinal.mk R_23 = 8 := by
 theorem R_23_length_eq : Module.length R_23 R_23 = 3 :=
   (MvPolynomialSqZero.length_eq (σ := Fin 2) (k := ZMod 2)).trans (by norm_num)
 
-/-- DART's `DIM_000002` (composition length) for `RING_000023`, **right** value: `3`. -/
-@[dart_ring_fact]
-theorem R_23_length_op_eq : Module.length R_23ᵐᵒᵖ R_23ᵐᵒᵖ = 3 := by
-  rw [length_op_eq_length R_23, R_23_length_eq]
-
 /-- **DART's `DIM_000007` for `RING_000023`**, left: Loewy length `2` (`J² = 0 ≠ J`). -/
 @[dart_ring_fact]
 theorem R_23_loewyLength_eq : loewyLengthLeft R_23 = 2 :=

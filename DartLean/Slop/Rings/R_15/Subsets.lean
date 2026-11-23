@@ -86,17 +86,4 @@ theorem R_15_socle_eq :
       {x : R_15 | (LinearMap.range (show Module.End ℚ (ℕ →₀ ℚ) from x)).FG} :=
   Set.ext fun y => R_15_mem_socle_iff (x := y)
 
-/-- **`SUB_7`**: the right socle of `End_ℚ(ℚ^(ℕ))` is also the ideal of finite-rank operators. -/
-theorem R_15_mem_socle_op_iff (x : R_15ᵐᵒᵖ) :
-    x ∈ Ring.socle R_15ᵐᵒᵖ ↔ (LinearMap.range (show Module.End ℚ (ℕ →₀ ℚ) from x.unop)).FG := by
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  exact EndFinsupp.End_op_mem_socle_iff (show Module.End ℚ (ℕ →₀ ℚ) from x)
-
-/-- `Ring.socle R_15ᵐᵒᵖ` as a set (`R_15_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_15_socle_op_eq :
-    (Ring.socle R_15ᵐᵒᵖ : Set R_15ᵐᵒᵖ) =
-      {x : R_15ᵐᵒᵖ | (LinearMap.range (show Module.End ℚ (ℕ →₀ ℚ) from x.unop)).FG} :=
-  Set.ext fun y => R_15_mem_socle_op_iff (x := y)
-
 end DartLean

@@ -165,12 +165,4 @@ theorem R_80_socle_eq (prm : R_80.Param.{u}) :
       {x : R_80 prm | (LinearMap.range (toEnd prm x)).FG} :=
   Set.ext fun y => R_80_mem_socle_iff (x := y)
 
-open R_80 in
-/-- `Ring.socle (R_80 prm)ᵐᵒᵖ` as a set (`R_80_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_80_socle_op_eq (prm : R_80.Param.{u}) :
-    (Ring.socle (R_80 prm)ᵐᵒᵖ : Set ((R_80 prm)ᵐᵒᵖ)) =
-      {x : (R_80 prm)ᵐᵒᵖ | (LinearMap.range (toEnd prm x.unop)).FG} :=
-  Set.ext fun y => R_80_mem_socle_op_iff (x := y)
-
 end DartLean

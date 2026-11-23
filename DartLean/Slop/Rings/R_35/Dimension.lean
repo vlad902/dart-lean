@@ -75,9 +75,4 @@ theorem R_35_krullDim_eq : ringClassicalKrullDim R_35 = ⊤ := by
   rw [h165] at h
   exact top_le_iff.mp h
 
-@[dart_ring_fact]
-theorem R_35_krullDim_op_eq : ringClassicalKrullDim R_35ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]
-  exact R_35_krullDim_eq
-
 end DartLean

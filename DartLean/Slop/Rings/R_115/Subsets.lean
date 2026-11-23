@@ -508,17 +508,4 @@ theorem R_115_singularIdeal_eq (prm : R_115.Param.{u}) :
       {x : R_115 prm | (TrivSqZeroExt.fst x : R_115.Series prm).coeff 0 = 0} :=
   Set.ext fun y => R_115_mem_singularIdeal_iff (x := y)
 
-/-- **`SUB_5` (right singular ideal) for `RING_000115`**: also `J(R) = {s + e : s₀ = 0}`. -/
-theorem R_115_mem_singularIdeal_op_iff (prm : R_115.Param.{u}) (X : (R_115 prm)ᵐᵒᵖ) :
-    X ∈ singularIdeal (R_115 prm)ᵐᵒᵖ ↔
-      (TrivSqZeroExt.fst X.unop : R_115.Series prm).coeff 0 = 0 :=
-  R_115.Sub.op_mem_singularIdeal_op_iff (prm := prm) X.unop
-
-/-- `singularIdeal (R_115 prm)ᵐᵒᵖ` as a set (`R_115_mem_singularIdeal_op_iff`). -/
-@[dart_ring_fact]
-theorem R_115_singularIdeal_op_eq (prm : R_115.Param.{u}) :
-    (singularIdeal (R_115 prm)ᵐᵒᵖ : Set ((R_115 prm)ᵐᵒᵖ)) =
-      {X : (R_115 prm)ᵐᵒᵖ | (TrivSqZeroExt.fst X.unop : R_115.Series prm).coeff 0 = 0} :=
-  Set.ext fun y => R_115_mem_singularIdeal_op_iff (X := y)
-
 end DartLean

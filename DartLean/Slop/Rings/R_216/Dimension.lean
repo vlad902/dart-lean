@@ -31,29 +31,14 @@ theorem R_216_card_eq : Cardinal.mk R_216 = 32 := by
 theorem R_216_length_eq : Module.length R_216 R_216 = 5 :=
   (MvPolynomialSqZero.length_eq (σ := Fin 4) (k := ZMod 2)).trans (by norm_num)
 
-/-- Right composition length `5` (`R_216` is commutative). -/
-@[dart_ring_fact]
-theorem R_216_length_op_eq : Module.length R_216ᵐᵒᵖ R_216ᵐᵒᵖ = 5 := by
-  rw [length_op_eq_length R_216, R_216_length_eq]
-
 /-- Uniform dimension `4`: the socle is `𝔪 ≅ 𝔽₂⁴`, a direct sum of four simple ideals. -/
 @[dart_ring_fact]
 theorem R_216_udim_eq : udim R_216 R_216 = 4 :=
   (MvPolynomialSqZero.udim_eq (σ := Fin 4) (k := ZMod 2)).trans (by norm_num)
 
-/-- Right uniform dimension `4` (`R_216` is commutative). -/
-@[dart_ring_fact]
-theorem R_216_udim_op_eq : udim R_216ᵐᵒᵖ R_216ᵐᵒᵖ = 4 := by
-  rw [← udim_ringEquiv (RingEquiv.toOpposite R_216), R_216_udim_eq]
-
 /-- Loewy length `2`: `𝔪² = 0 ≠ 𝔪`. -/
 @[dart_ring_fact]
 theorem R_216_loewyLength_eq : loewyLengthLeft R_216 = 2 :=
   MvPolynomialSqZero.loewyLengthLeft_eq (σ := Fin 4) (k := ZMod 2)
-
-/-- Right Loewy length `2` (`R_216` is commutative). -/
-@[dart_ring_fact]
-theorem R_216_loewyLength_op_eq : loewyLengthLeft R_216ᵐᵒᵖ = 2 :=
-  (loewyLengthLeft_ringEquiv (RingEquiv.toOpposite R_216)).symm.trans R_216_loewyLength_eq
 
 end DartLean

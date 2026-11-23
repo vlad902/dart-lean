@@ -182,17 +182,6 @@ theorem socle_eq_FS : Ring.socle AB = FS :=
 @[dart_ring_fact]
 theorem R_151_socle_eq : Ring.socle R_151 = FS := socle_eq_FS
 
-/-- **DART's `SUBSET_000007` for `RING_000151`**: the *right* socle of `𝔸_ℚ`.  `𝔸_ℚ` is
-commutative, so `op` is a ring isomorphism `AB ≃+* ABᵐᵒᵖ` and the right socle is the `op`-image
-of `FS` (`socle_op_eq_map_toOpposite`, `DartLean/Slop/Socle/SubsetsOpposite.lean`). -/
-theorem socle_op_eq_map_FS :
-    Ring.socle ABᵐᵒᵖ = FS.map (RingEquiv.toOpposite AB : AB →+* ABᵐᵒᵖ) := by
-  rw [socle_op_eq_map_toOpposite, socle_eq_FS]
-
-@[dart_ring_fact]
-theorem R_151_socle_op_eq :
-    Ring.socle R_151ᵐᵒᵖ = FS.map (RingEquiv.toOpposite AB : AB →+* ABᵐᵒᵖ) := socle_op_eq_map_FS
-
 end R_151
 
 /-- **Zero divisors** of the adele ring `𝔸_ℚ`: the adeles with a vanishing coordinate (at the

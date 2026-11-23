@@ -102,18 +102,6 @@ theorem R_38_singularIdeal_eq (prm : R_38.Param) :
       {x : R_38 prm | TrivSqZeroExt.fst (R_38EquivOpDual prm x).unop = 0} :=
   Set.ext fun y => R_38_mem_singularIdeal_iff (x := y)
 
-/-- **`SUBSET_000005` (right singular ideal)**: `J`. -/
-theorem R_38_op_mem_singularIdeal_iff (prm : R_38.Param) (x : (R_38 prm)ᵐᵒᵖ) :
-    x ∈ singularIdeal (R_38 prm)ᵐᵒᵖ ↔ TrivSqZeroExt.fst (R_38EquivOpDual prm x.unop).unop = 0 :=
-  SkewSquareZero.op_mem_singularIdeal_iff_of_equivOpDual (R_38EquivOpDual prm) x.unop
-
-/-- `singularIdeal (R_38 prm)ᵐᵒᵖ` as a set (`R_38_op_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_38_singularIdeal_op_eq (prm : R_38.Param) :
-    (singularIdeal (R_38 prm)ᵐᵒᵖ : Set (R_38 prm)ᵐᵒᵖ) =
-      {x : (R_38 prm)ᵐᵒᵖ | TrivSqZeroExt.fst (R_38EquivOpDual prm x.unop).unop = 0} :=
-  Set.ext fun x => R_38_op_mem_singularIdeal_iff prm x
-
 /-- `Ring.socle (R_38 prm)ᵐᵒᵖ` as a set (`R_38_op_mem_socle_iff`). -/
 @[dart_ring_fact]
 theorem R_38_socle_op_eq (prm : R_38.Param) :

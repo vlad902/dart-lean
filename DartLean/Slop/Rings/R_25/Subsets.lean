@@ -86,18 +86,4 @@ theorem R_25_singularIdeal_eq :
     (singularIdeal R_25 : Set R_25) = { x : R_25 | x.coeff.sum (fun _ c => c) = 0 } := by
   rw [singularIdeal_eq_jacobson P_80_left_R_25, R_25_jacobson_eq]
 
-/-- **DART's `SUBSET_000005` for `RING_000025`**: the right singular ideal is also `J`, i.e. the
-elements of even weight. -/
-@[dart_ring_fact]
-theorem R_25_singularIdeal_op_eq :
-    (singularIdeal R_25ᵐᵒᵖ : Set R_25ᵐᵒᵖ) =
-      { x : R_25ᵐᵒᵖ | x.unop.coeff.sum (fun _ c => c) = 0 } := by
-  have hinj : Module.Injective R_25ᵐᵒᵖ R_25ᵐᵒᵖ := (P_19.symmetric P_19_R_25).2
-  rw [singularIdeal_eq_jacobson hinj]
-  ext x
-  obtain ⟨x, rfl⟩ := MulOpposite.op_surjective x
-  rw [SetLike.mem_coe, TauCeti.Ring.op_mem_jacobson_mulOpposite_iff, ← SetLike.mem_coe,
-    R_25_jacobson_eq]
-  rfl
-
 end DartLean

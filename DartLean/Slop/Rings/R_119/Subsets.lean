@@ -374,24 +374,6 @@ theorem star_E (i j : ℕ) : star (E i j) = E j i := by
   rw [E, E, star_mul, star_mul, star_pow, star_pow, star_x_119, star_y_119, star_e_119,
     ← mul_assoc]
 
-/-- **DART's `SUBSET_000007` (right socle) for `RING_000119`**: the right socle is again
-`FM_ω(ℚ)`, the span of the matrix units, now inside `R_119ᵐᵒᵖ`. -/
-@[dart_ring_fact]
-theorem R_119_socle_op_eq :
-    Ring.socle R_119ᵐᵒᵖ = Ideal.span (Set.range fun p : ℕ × ℕ => MulOpposite.op (E p.1 p.2)) := by
-  rw [← socle_map (starRingEquiv : R_119 ≃+* R_119ᵐᵒᵖ), R_119_socle_eq, FM, Ideal.map_span]
-  congr 1
-  ext w
-  constructor
-  · rintro ⟨_, ⟨p, rfl⟩, rfl⟩
-    refine ⟨(p.2, p.1), ?_⟩
-    change MulOpposite.op (E p.2 p.1) = MulOpposite.op (star (E p.1 p.2))
-    rw [star_E]
-  · rintro ⟨p, rfl⟩
-    refine ⟨E p.2 p.1, ⟨(p.2, p.1), rfl⟩, ?_⟩
-    change MulOpposite.op (star (E p.2 p.1)) = MulOpposite.op (E p.1 p.2)
-    rw [star_E]
-
 end Star
 
 end R_119

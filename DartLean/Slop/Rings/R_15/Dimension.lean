@@ -157,12 +157,6 @@ theorem R_15_krullDim_eq : ringClassicalKrullDim R_15 = 1 := by
       le_trans le_add_self (Order.height_add_one_le hlt)
     exact_mod_cast h1
 
-/-- The same on the right; `ringClassicalKrullDim` is left/right symmetric
-(`ringClassicalKrullDim_op`). -/
-@[dart_ring_fact]
-theorem R_15_krullDim_op_eq : ringClassicalKrullDim R_15ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]; exact R_15_krullDim_eq
-
 end
 
 section

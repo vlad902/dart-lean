@@ -178,10 +178,6 @@ theorem R_112_krullDim_eq : ringClassicalKrullDim R_112 = ⊤ := by
 end
 
 section
-@[dart_ring_fact]
-theorem R_112_krullDim_op_eq : ringClassicalKrullDim R_112ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]
-  exact R_112_krullDim_eq
 end
 
 end DartLean

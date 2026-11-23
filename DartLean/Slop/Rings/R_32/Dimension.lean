@@ -51,12 +51,6 @@ theorem R_32_krullDim_eq : ringClassicalKrullDim R_32 = 1 := by
   rw [TauCeti.ringKrullDim_eq_of_isIntegral_of_faithfulSMul (R := ℤ) (S := R_32)]
   exact IsPrincipalIdealRing.ringKrullDim_eq_one ℤ Int.not_isField
 
-/-- The right-hand cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_32_krullDim_op_eq : ringClassicalKrullDim R_32ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_32_krullDim_eq
-
 /-- **`udim R_32 = 2`** (`DIM_000006`): `R_32 = ℤ[x]/(x²-1) ↪ ℤ × ℤ` (evaluation at `1` and `-1`)
 contains `(2, 0)` and `(0, -2)`, so `R_32` is the essential sum of the two uniform ideals
 `{r | r(-1) = 0}` and `{r | r(1) = 0}` (`R_32.udim_eq_two`).  The ring is commutative,

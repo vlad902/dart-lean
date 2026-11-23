@@ -46,11 +46,6 @@ theorem R_51_card_eq : #R_51 = Cardinal.continuum := by
   exact (Cardinal.mk_le_of_surjective hsurj).trans
     cardinalMk_addMonoidAlgebra_zmod_two_nnreal_le
 
-/-- DART's `DIM_000003` for `RING_000051`, **right** cell: also `𝔠`, since `#Rᵐᵒᵖ = #R`. -/
-@[dart_ring_fact]
-theorem R_51_card_op_eq : #(R_51ᵐᵒᵖ) = Cardinal.continuum := by
-  rw [Cardinal.mk_mulOpposite]; exact R_51_card_eq
-
 /-! # `DIM_000002` (composition length) for `RING_000051`: `∞` on both sides
 
 `R_51 = 𝔽₂[ℝ≥0]/(X^t : t > 1)` fails the descending chain condition on annihilators

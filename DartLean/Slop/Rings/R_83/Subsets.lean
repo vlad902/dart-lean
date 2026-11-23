@@ -109,13 +109,4 @@ theorem R_83_socle_eq (prm : R_83.Param.{u}) :
         (SterS.entry (x : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val i j) v ∈ W} :=
   Set.ext fun y => R_83_mem_socle_iff (x := y)
 
-/-- `Ring.socle (R_83 prm)ᵐᵒᵖ` as a set (`R_83_mem_socle_op_iff`). -/
-@[dart_ring_fact]
-theorem R_83_socle_op_eq (prm : R_83.Param.{u}) :
-    (Ring.socle (R_83 prm)ᵐᵒᵖ : Set ((R_83 prm)ᵐᵒᵖ)) =
-      {x : (R_83 prm)ᵐᵒᵖ | ∃ n, SterS.RowsVanish n (x.unop : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val ∧
-        ∃ W : Submodule (F_83 prm) (R_83.V (F'_83 prm)), W.FG ∧ ∀ i j v, R_83.cEnd
-        (SterS.entry (x.unop : R_83.SterSMU.SC (F_83 prm) (F'_83 prm)).val i j) v ∈ W} :=
-  Set.ext fun y => R_83_mem_socle_op_iff (x := y)
-
 end DartLean

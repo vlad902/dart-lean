@@ -34,11 +34,6 @@ theorem R_25_boolean : ∀ r : R_25, r * r - r ∈ Ring.jacobson R_25 := by
   rw [← SetLike.mem_coe, R_25_jacobson_eq, Set.mem_ofPred_eq, ← R_25.Aux.aug_apply, map_sub, map_mul]
   exact (by decide : ∀ t : ZMod 2, t * t - t = 0) _
 
-/-- **DART's `DIM_000002` for `RING_000025`**, right: `8`. -/
-@[dart_ring_fact]
-theorem R_25_length_op_eq : Module.length R_25ᵐᵒᵖ R_25ᵐᵒᵖ = 8 :=
-  length_op_eq_of_boolean R_25_boolean R_25_natCard_eq
-
 /-- **DART's `DIM_000002` for `RING_000025`**, left: `8`. -/
 @[dart_ring_fact]
 theorem R_25_length_eq : Module.length R_25 R_25 = 8 :=
@@ -79,12 +74,5 @@ theorem R_25_loewyLength_eq : loewyLengthLeft R_25 = 5 := by
         | [b₁, b₂, b₃, b₄, b₅], _ => R_25.Aux.cw_five b₁ b₂ b₃ b₄ b₅ g)
       _ rfl _ R_25.Aux.cw_uvuv
   simpa using h
-
-/-- **`DIM_000007` (right) for `RING_000025`: Loewy length `5`.** -/
-@[dart_ring_fact]
-theorem R_25_loewyLength_op_eq : loewyLengthLeft R_25ᵐᵒᵖ = 5 := by
-  have h : loewyLengthLeft R_25ᵐᵒᵖ = loewyLengthLeft R_25 :=
-    loewyLengthLeft_groupAlgebra_op_eq (ZMod 2) (QuaternionGroup 2)
-  rw [h, R_25_loewyLength_eq]
 
 end DartLean

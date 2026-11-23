@@ -134,9 +134,4 @@ theorem R_114_udim_eq : udim R_114 R_114 = 258 := by
   exact udim_self_eq_of_card_socle (n := 258) R_114_boolean
     (by rw [R_114_socle_eq]; exact natCard_pow_three)
 
-/-- **DART's `DIM_000006` (right) for `RING_000114`: uniform dimension `258`.** -/
-@[dart_ring_fact]
-theorem R_114_udim_op_eq : udim R_114ᵐᵒᵖ R_114ᵐᵒᵖ = 258 := by
-  rw [← udim_ringEquiv σ, R_114_udim_eq]
-
 end DartLean

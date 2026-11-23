@@ -123,9 +123,4 @@ theorem R_181_krullDim_eq : ringClassicalKrullDim R_181 = 1 := by
   rw [← h] at hmem
   exact (TwoSidedIdeal.mem_bot _).mp hmem
 
-@[dart_ring_fact]
-theorem R_181_krullDim_op_eq : ringClassicalKrullDim R_181ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_181_krullDim_eq
-
 end DartLean

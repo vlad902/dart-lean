@@ -113,13 +113,6 @@ theorem R_179_socle_eq : Ring.socle R_179 = FS_179 := by
   rw [FS_179, ← congrArg Ideal.pi (funext fun i => socle_zmod_two_pow i)]
   exact PiSocle.socle_eq_finsupp_inf_pi (R := fun i : ℕ => ZMod (2 ^ (i + 1)))
 
-/-- **DART's `SUBSET_000007` (right socle) for `RING_000179`**: `R_179` is commutative, so the
-right socle is the `op`-image of the left one. -/
-@[dart_ring_fact]
-theorem R_179_socle_op_eq :
-    Ring.socle R_179ᵐᵒᵖ = FS_179.map (RingEquiv.toOpposite R_179 : R_179 →+* R_179ᵐᵒᵖ) := by
-  rw [socle_op_eq_map_toOpposite, R_179_socle_eq]
-
 
 /-! ### The Jacobson radical of `RING_000179` -/
 

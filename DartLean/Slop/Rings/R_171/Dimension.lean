@@ -65,9 +65,4 @@ theorem R_171_krullDim_eq (prm : R_171.Param.{u}) :
     ringClassicalKrullDim_eq_of_ringEquiv (R_171.cornerEquiv prm)] at h1
   exact h1.trans (CornerKrull.ringClassicalKrullDim_corner_le (R_171.e_isIdempotentElem prm))
 
-@[dart_ring_fact]
-theorem R_171_krullDim_op_eq (prm : R_171.Param.{u}) :
-    ringClassicalKrullDim (R_171 prm)ᵐᵒᵖ = ⊤ := by
-  rw [ringClassicalKrullDim_op]; exact R_171_krullDim_eq prm
-
 end DartLean

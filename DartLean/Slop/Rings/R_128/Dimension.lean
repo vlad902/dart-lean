@@ -410,12 +410,4 @@ end R_128
 theorem R_128_krullDim_eq (prm : R_128.Param) : ringClassicalKrullDim (R_128 prm) = 1 :=
   (ringClassicalKrullDim_eq_ringKrullDim _).trans (le_antisymm (Ring.krullDimLE_iff.mp (R_128.krullDimLE_one prm)) (R_128_one_le_ringKrullDim prm))
 
-/-- And on the right (DaRT records `DIM_000001 = 1` on both sides);
-`ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_128_krullDim_op_eq (prm : R_128.Param) :
-    ringClassicalKrullDim (R_128 prm)ᵐᵒᵖ = 1 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_128_krullDim_eq prm
-
 end DartLean

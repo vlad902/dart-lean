@@ -98,11 +98,4 @@ end
 @[dart_ring_fact]
 theorem R_63_socle_eq : Ring.socle R_63.{u} = R_63T.socleGen.{u} := R_63T.socle_eq
 
-/-- The right socle of the commutative ring `R_63`, read off the left one (`R_63_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_63_socle_op_eq :
-    (Ring.socle R_63.{u}ᵐᵒᵖ : Set R_63.{u}ᵐᵒᵖ) = MulOpposite.op ''
-      SetLike.coe (show Ideal R_63.{u} from R_63T.socleGen.{u}) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_63_socle_eq))
-
 end DartLean

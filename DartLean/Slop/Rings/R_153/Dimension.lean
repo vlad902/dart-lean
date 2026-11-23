@@ -62,11 +62,6 @@ theorem R_153_krullDim_eq : ringClassicalKrullDim R_153 = 2 := by
       · exact ⟨0, hb⟩
       · exact ⟨1, eq_P1 hP (fun f hf => mem_P1.mpr (h f hf)) hb⟩
 
-@[dart_ring_fact]
-theorem R_153_krullDim_op_eq : ringClassicalKrullDim R_153ᵐᵒᵖ = 2 := by
-  rw [ringClassicalKrullDim_op]
-  exact R_153_krullDim_eq
-
 open R_153 in
 /-- **`DIM_000004` (left) for `RING_000153`: global dimension `2`.** -/
 @[dart_ring_fact]
@@ -74,11 +69,5 @@ theorem R_153_globalDimension_eq : globalDimension.{0} R_153 = 2 :=
   globalDimension_eq_two (R := ↥R_153Sub)
     (ChainCountable.globalDimension_le_two_of_chain R_153.left_comparable exists_gen)
     not_projective_K0
-
-/-- **`DIM_000004` (right) for `RING_000153`: global dimension `2`** (anti-automorphism). -/
-@[dart_ring_fact]
-theorem R_153_globalDimension_op_eq : globalDimension.{0} R_153ᵐᵒᵖ = 2 := by
-  rw [← globalDimension_eq_of_ringEquiv R_153.opRingEquiv]
-  exact R_153_globalDimension_eq
 
 end DartLean
