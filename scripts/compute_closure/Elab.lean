@@ -36,10 +36,10 @@ statement, since a value statement is about every ring: it is a *local* statemen
 unit there, copied along the same equations by ring schemas (see "Local values" below,
 `ringLocals`).
 
-Every proof is checked by the kernel as it is added (`tryThm`), and `DartClosure.sound` may use no
-axiom beyond `propext`, `Classical.choice` and `Quot.sound`. The kernel also checks that each
-index of the tables holds the ring, property, value statement or local statement the output names
-for it, and each label is checked against its statement's shape (see "Labels" below). Any
+Every proof is checked by the kernel as it is added (`tryThm`; independent groups and label
+checks in parallel, `tryThms`), and `DartClosure.sound` may use no axiom beyond `propext`,
+`Classical.choice` and `Quot.sound`. The kernel also checks that each index of the tables holds
+the ring, property, value statement or local statement the output names for it, and each label is checked against its statement's shape (see "Labels" below). Any
 rejection stops the run with the kernel's error, naming the declaration (or the item of a group);
 so does a rule whose formulas mention a local atom. Proofs are grouped one theorem per ring (units,
 ring schemas), per declaration (rules, relations) and per relation kind (meta-properties): checking
@@ -151,22 +151,78 @@ def tryThm (name : Name) (type value : Expr) : CoreM (Option String) := do
 /-- The axioms a kernel-checked declaration of the closure may use. -/
 def stdAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- The axioms outside `stdAxioms` that the constant `c` uses. -/
-def badAxioms (c : Name) : CoreM (Array Name) :=
-  return (← collectAxioms c).filter (!stdAxioms.contains ·)
+/-- The axioms the constant `c` uses, as `collectAxioms` finds them, memoized in the state across
+calls: an imported constant's come from `collectAxioms` (precomputed per module), those of a
+theorem, definition or opaque of this run from its type and value. Without the memo, every closure
+constant would walk `DartClosure.tables` again. -/
+partial def axiomsMemo (c : Name) : StateRefT (NameMap NameSet) CoreM NameSet := do
+  if let some s := (← get).find? c then return s
+  -- a cycle, if any, sees nothing more
+  modify (·.insert c {})
+  let env ← getEnv
+  let own (es : List Expr) (acc : NameSet) : StateRefT (NameMap NameSet) CoreM NameSet :=
+    es.foldlM (init := acc) fun acc e => e.getUsedConstants.foldlM (init := acc) fun acc d =>
+      return (← axiomsMemo d).foldl NameSet.insert acc
+  let r ← if (env.getModuleIdxFor? c).isSome then
+      pure ((← collectAxioms c).foldl NameSet.insert {})
+    else match env.checked.get.find? c with
+      | some (.thmInfo v) => own [v.type, v.value] {}
+      | some (.defnInfo v) => own [v.type, v.value] {}
+      | some (.opaqueInfo v) => own [v.type, v.value] {}
+      | some (.axiomInfo v) => own [v.type] (NameSet.empty.insert c)
+      | some _ => pure ((← collectAxioms c).foldl NameSet.insert {})
+      | none => pure {}
+  modify (·.insert c r)
+  return r
 
-/-- Adds the theorem `name : ∀ x ∈ [xs], P x`, returning the list and the theorem. If the kernel
-rejects it, fails with the first item whose proof the kernel rejects (by its label) and the
-kernel's error. -/
+/-- `tryThm` for theorems none of which mentions another: the kernel checks them in parallel, each
+against the current environment, then each one it accepts is added without a second check (it is
+the declaration the kernel just accepted, in the same environment). -/
+def tryThms (thms : Array (Name × Expr × Expr)) : CoreM (Array (Option String)) := do
+  if Elab.async.get (← getOptions) then
+    throwError "tryThms needs `Elab.async` off, so that `addDecl` reports kernel errors"
+  let opts ← getOptions
+  let kenv := (← getEnv).toKernelEnv
+  let decl (name : Name) (type value : Expr) : Declaration :=
+    .thmDecl { name, levelParams := [], type, value, all := [name] }
+  let tasks : Array (Task (Except Kernel.Exception Unit)) :=
+    thms.map fun (name, type, value) => Task.spawn fun _ =>
+      (Kernel.Environment.addDecl kenv opts (decl name type value)).map fun _ => ()
+  let mut out := #[]
+  for h : i in [0:thms.size] do
+    let (name, type, value) := thms[i]
+    match tasks[i]!.get with
+    | .error e => out := out.push (some (← (e.toMessageData opts).toString))
+    | .ok () =>
+      withOptions (debug.skipKernelTC.set · true) <| addDecl (decl name type value)
+      unless ((← getEnv).checked.get.find? name).isSome do
+        throwError "{name} was added, but it is not in the kernel-checked environment"
+      out := out.push none
+  return out
+
+/-- Adds each theorem `name : ∀ x ∈ [xs], P x` of `groups` (`tryThms`), returning the lists and the
+theorems. If the kernel rejects one, fails with the first item whose proof the kernel rejects (by
+its label) and the kernel's error. -/
+def checkedGroups (groups : Array (Name × Expr × Expr × Array (Expr × Expr × String))) :
+    CoreM (Array (Expr × Expr)) := do
+  let built : Array (Name × Expr × Expr × Expr) := groups.map fun (name, α, P, items) =>
+    let (l, pf) := mkForallMem α P (items.toList.map fun (x, px, _) => (x, px))
+    (name, memStmt α P l, pf, l)
+  let errs ← tryThms (built.map fun (name, ty, pf, _) => (name, ty, pf))
+  for h : g in [0:groups.size] do
+    let some err := errs[g]! | continue
+    let (name, _, P, items) := groups[g]
+    for h : i in [0:items.size] do
+      let (x, px, label) := items[i]
+      if let some e ← tryThm ((name ++ `item).appendIndexAfter i) (mkApp P x).headBeta px then
+        throwError "the kernel rejected {label} (in {name}): {e}"
+    throwError "the kernel rejected {name}: {err}"
+  return built.map fun (name, _, _, l) => (l, mkConst name)
+
+/-- `checkedGroups` for one group. -/
 def checkedGroup (name : Name) (α P : Expr) (items : Array (Expr × Expr × String)) :
-    CoreM (Expr × Expr) := do
-  let (l, pf) := mkForallMem α P (items.toList.map fun (x, px, _) => (x, px))
-  let some err ← tryThm name (memStmt α P l) pf | return (l, mkConst name)
-  for h : i in [0:items.size] do
-    let (x, px, label) := items[i]
-    if let some e ← tryThm ((name ++ `item).appendIndexAfter i) (mkApp P x).headBeta px then
-      throwError "the kernel rejected {label} (in {name}): {e}"
-  throwError "the kernel rejected {name}: {err}"
+    CoreM (Expr × Expr) :=
+  return (← checkedGroups #[(name, α, P, items)])[0]!
 
 /-! ### Tables -/
 
@@ -654,13 +710,13 @@ index `n` is the ring `rings[n]` (its parameter type and carrier), and index `k`
 statement `vals[k]`, as theorems under `pfx`. Fails on any mismatch. -/
 def checkLabels (rings : Array DartRingEntry) (propNames : Array Name) (vals : Array ValPred)
     (locals : Array (Array Expr)) (pfx : Name := `DartClosure.label) : MetaM Unit := do
-  let check (name : Name) (α lhs rhs : Expr) (u : Level) : MetaM Unit := do
-    let ty := mkApp3 (mkConst ``Eq [u]) α lhs rhs
-    if let some err ← tryThm name ty (mkApp2 (mkConst ``Eq.refl [u]) α rhs) then
-      throwError "label check {name} failed: {err}"
+  let mut thms : Array (Name × Expr × Expr) := #[]
+  let eqRfl (name : Name) (α lhs rhs : Expr) (u : Level) : Name × Expr × Expr :=
+    (name, mkApp3 (mkConst ``Eq [u]) α lhs rhs, mkApp2 (mkConst ``Eq.refl [u]) α rhs)
   let rpTy := mkConst `DartLean.RingProperty [0]
   for h : m in [0:propNames.size] do
-    check ((pfx ++ `prop).appendIndexAfter m) rpTy (propE m) (← propAsRP propNames[m]) 2
+    thms := thms.push <| eqRfl ((pfx ++ `prop).appendIndexAfter m) rpTy (propE m)
+      (← propAsRP propNames[m]) 2
   for h : n in [0:rings.size] do
     let r := rings[n]
     let c ← instZero r.name
@@ -669,23 +725,25 @@ def checkLabels (rings : Array DartRingEntry) (propNames : Array Name) (vals : A
         pure (mkApp (mkConst ``ULift [1, s]) P, fun p => mkApp c (mkApp2 (mkConst ``ULift.down [1, s]) P p))
       else pure (mkConst ``PUnit [2], fun _ => c)
     let type1 := mkSort (Level.succ Level.one)
-    check ((pfx ++ `param).appendIndexAfter n) type1 (paramE n) U 3
+    thms := thms.push <| eqRfl ((pfx ++ `param).appendIndexAfter n) type1 (paramE n) U 3
     let (ty, val) ← withLocalDeclD `p (paramE n) fun p => do
       let car ← ringCarrier (member p)
       let eq := mkApp3 (mkConst ``Eq [2]) (mkSort Level.one) (carrierE n p) car
       pure (← mkForallFVars #[p] eq,
         ← mkLambdaFVars #[p] (mkApp2 (mkConst ``Eq.refl [2]) (mkSort Level.one) car))
-    let name := (pfx ++ `ring).appendIndexAfter n
-    if let some err ← tryThm name ty val then throwError "label check {name} failed: {err}"
+    thms := thms.push ((pfx ++ `ring).appendIndexAfter n, ty, val)
   let predTy := thy "Pred"
   for h : k in [0:vals.size] do
-    check ((pfx ++ `val).appendIndexAfter k) predTy
+    thms := thms.push <| eqRfl ((pfx ++ `val).appendIndexAfter k) predTy
       (mkApp2 (thy "Tables.val") tablesE (natE k)) vals[k].pred 2
   for h : n in [0:locals.size] do
     let locTy := mkForall `p .default (paramE n) (mkSort Level.zero)
     for h' : j in [0:locals[n].size] do
-      check ((pfx ++ `loc).appendIndexAfter n |>.appendIndexAfter j) locTy
+      thms := thms.push <| eqRfl ((pfx ++ `loc).appendIndexAfter n |>.appendIndexAfter j) locTy
         (mkApp3 (thy "Tables.loc") tablesE (natE n) (natE j)) locals[n][j] 2
+  let errs ← tryThms thms
+  for h : i in [0:thms.size] do
+    if let some err := errs[i]! then throwError "label check {thms[i].1} failed: {err}"
 
 /-- Whether `lhs` is `head` applied to `target` and nothing else, up to coercions to a set, with
 every universe at `0`. -/
@@ -956,28 +1014,65 @@ def ringNamespaces : MetaM (NameMap NameSet) := do
 /-- The namespaces `ppValue` opens besides `DartLean` (`withRingNamespaces`). -/
 initialize valueOpensRef : IO.Ref (List OpenDecl) ← IO.mkRef []
 
+/-- An `Expr` compared with its binder names (`Expr.equal`), which printing shows. -/
+structure ExprKey where
+  e : Expr
+
+instance : BEq ExprKey := ⟨fun a b => a.e.equal b.e⟩
+instance : Hashable ExprKey := ⟨fun a => hash a.e⟩
+
+/-- `ppValue`'s results inside the innermost `withRingNamespaces`, if any: it prints the same
+value many times (each copy reaching a local value prints it). Kept only there, where the
+namespaces opened and the local context (the family parameter) stay put. -/
+initialize ppCacheRef : IO.Ref (Option (Std.HashMap ExprKey String)) ← IO.mkRef none
+
 /-- Runs `k` with `ppValue` opening the namespace of the ring `ring` and those inside it. -/
 def withRingNamespaces {α : Type} (ring : Name) (k : MetaM α) : MetaM α := do
   let nss := ((← ringNamespaces).find? ring).getD {}
   let saved ← valueOpensRef.get
+  let savedCache ← ppCacheRef.get
   valueOpensRef.set (nss.toList.map (OpenDecl.simple · []))
-  try k finally valueOpensRef.set saved
+  ppCacheRef.set (some {})
+  try k finally
+    valueOpensRef.set saved
+    ppCacheRef.set savedCache
 
 /-- Namespaces `ppValue` always opens, with their scoped notation (`ℵ₀`, `𝔠`, `#`, `R[X]`, …): the
 ones ring files open most. A name they make ambiguous stays qualified. -/
 def valueOpenNamespaces : List Name :=
   [`Cardinal, `MulOpposite, `Polynomial, `MvPolynomial, `PowerSeries, `TrivSqZeroExt]
 
+/-- The environment `ppValue` prints in, once computed: the first one it ran in, with
+`valueOpenNamespaces`' scoped entries active. Activating them takes milliseconds, so it is done
+once rather than for each value; the declarations added afterwards (the closure's own) never occur
+in a value. -/
+initialize ppEnvRef : IO.Ref (Option Environment) ← IO.mkRef none
+
+/-- The environment `ppValue` prints in (`ppEnvRef`). -/
+def ppEnv : MetaM Environment := do
+  if let some env ← ppEnvRef.get then return env
+  let env ← withoutModifyingEnv do
+    for ns in valueOpenNamespaces do activateScoped ns
+    getEnv
+  ppEnvRef.set env
+  return env
+
 /-- `value` printed as on the site: in the namespace `DartLean`, with `valueOpenNamespaces` and the
 current ring's namespaces open (`withRingNamespaces`), so that a stated value and one the closure
 derives print alike however the stating file was set up. -/
 def ppValue (e : Expr) : MetaM String := do
+  if let some c ← ppCacheRef.get then
+    if let some str := c[ExprKey.mk e]? then return str
+  let str ← ppValueUncached e
+  ppCacheRef.modify (·.map (·.insert ⟨e⟩ str))
+  return str
+where ppValueUncached (e : Expr) : MetaM String := do
   let ds := (`DartLean :: valueOpenNamespaces).map (OpenDecl.simple · []) ++ (← valueOpensRef.get)
   let inNs (c : Core.Context) : Core.Context :=
     { c with currNamespace := `DartLean, openDecls := ds }
   -- the scoped notation only while printing, so no scoped instance or simp lemma reaches the closure
   withoutModifyingEnv do
-    for ns in valueOpenNamespaces do activateScoped ns
+    setEnv (← ppEnv)
     -- as the lakefile's `leanOptions` set it
     withOptions (·.setBool `pp.unicode.fun true) <| withTheReader Core.Context inNs do
       return toString (← ppExpr e)
@@ -1576,11 +1671,9 @@ unsafe def run : MetaM Output := do
     unitItems := unitItems.modify n (·.push (mkProdE pfTy boolTy (pfE n i₁ false) (boolE true),
       mkApp5 (thy "Tables.holds_true") tablesE (natE n) (natE i₁) (boolE false) lam,
       s!"{rings[n].name} is commutative"))
-  let mut unitGroups := #[]
   let unitNames := rings.map (·.name)
-  for h : n in [0:rings.size] do
-    let (l, pf) ← checkedGroup (`DartClosure.units ++ rings[n].name) pairTy unitP unitItems[n]!
-    unitGroups := unitGroups.push (l, pf)
+  let unitGroups ← checkedGroups <| rings.mapIdx fun n r =>
+    (`DartClosure.units ++ r.name, pairTy, unitP, unitItems[n]!)
   progress "units checked"
   -- rules: theorems, symmetric properties, anti-automorphic rings, value exclusions and copies
   let some iA := propIdx.find? `DartLean.P_162 | throwError "P_162 is not a `@[dart_property]`"
@@ -1722,7 +1815,7 @@ unsafe def run : MetaM Output := do
   let rsP : Expr := .lam `x rsTy (mkApp3 (thy "Interp.RingSchemaValid" [1]) interpE
     (mkApp3 (mkConst ``Prod.fst [0, 0]) natTy schemaTy (.bvar 0))
     (mkApp3 (mkConst ``Prod.snd [0, 0]) natTy schemaTy (.bvar 0))) .default
-  let mut ringSchemaGroups := #[]
+  let mut ringSchemaItems := #[]
   let mut ringRuleNames : Array Name := #[]
   let mut ringCopies : Array (Array (Nat × LocalCopy)) := #[]
   for h : n in [0:rings.size] do
@@ -1744,10 +1837,10 @@ unsafe def run : MetaM Output := do
       let schema := lits.foldr (fun l acc => mkApp3 (mkConst ``List.cons [0]) slitTy l acc)
         (mkApp (mkConst ``List.nil [0]) slitTy)
       return (mkProdE natTy schemaTy (natE n) schema, pf, s!"{rings[n].name}: copy along {c.label}")
-    ringSchemaGroups := ringSchemaGroups.push
-      (← checkedGroup (`DartClosure.ringRules ++ rings[n].name) rsTy rsP items)
+    ringSchemaItems := ringSchemaItems.push (`DartClosure.ringRules ++ rings[n].name, rsTy, rsP, items)
     ringRuleNames := ringRuleNames.push rings[n].name
     ringCopies := ringCopies.push (cps.map fun (c, _) => (n, c))
+  let ringSchemaGroups ← checkedGroups ringSchemaItems
   progress s!"{ringCopies.foldl (· + ·.size) 0} ring schemas checked"
   -- relations
   let linkTy := mkConst ``Link
@@ -1848,9 +1941,10 @@ unsafe def run : MetaM Output := do
     #[interpE, inputC, mkConst `DartClosure.valid, natE fuel]
   if let some err ← tryThm `DartClosure.sound (← inferType soundPf) soundPf then
     throwError "DartClosure.sound rejected: {err}"
-  let bad ← badAxioms `DartClosure.sound
+  let axioms ← collectAxioms `DartClosure.sound
+  let bad := axioms.filter (!stdAxioms.contains ·)
   unless bad.isEmpty do throwError "DartClosure.sound uses the axioms {bad}"
-  progress s!"DartClosure.sound checked, axioms {← collectAxioms `DartClosure.sound}"
+  progress s!"DartClosure.sound checked, axioms {axioms}"
   let state ← evalExpr DartLean.Closure.State (mkConst ``DartLean.Closure.State) (mkApp2 (mkConst ``closure) inputC (natE fuel))
   -- the same closure, recording why each fact is decided
   let input ← evalExpr Input (mkConst ``Input) inputC

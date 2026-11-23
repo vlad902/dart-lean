@@ -216,8 +216,9 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
     let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
     if e.holds then tagged := tagged.insert (k, m) e.name
   -- constants known to use only `stdAxioms`; `DartClosure.sound` covers what it is built from
-  let mut clean : NameSet := [`DartClosure.sound, `DartClosure.valid, `DartClosure.input,
+  let clean : NameSet := [`DartClosure.sound, `DartClosure.valid, `DartClosure.input,
     `DartClosure.tables].foldl NameSet.insert {}
+  let mut thms : Array (Name × Expr × Expr) := #[]
   for ((k, m), reason) in derived do
     let P ← propAsRP propNames[m]!
     let target ← notMPE k P
@@ -272,13 +273,18 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
                 args := args.push (← instZero t)
             let body := mkApp hc (mkAppN lemE args)
             pure (← mkForallFVars #[hc] target, ← mkLambdaFVars #[hc, hh] body)
-    if let some err ← tryThm name ty val then
+    thms := thms.push (name, ty, val)
+  let errs ← tryThms thms
+  let mut memo : NameMap NameSet := clean.foldl (·.insert · {}) {}
+  for h : i in [0:thms.size] do
+    let (name, ty, val) := thms[i]
+    if let some err := errs[i]! then
       throwError "the kernel rejected the meta-property refutation {name}: {err}"
     let mut bad := #[]
     for c in ty.getUsedConstants ++ val.getUsedConstants do
-      if clean.contains c then continue
-      let b ← badAxioms c
-      if b.isEmpty then clean := clean.insert c else bad := bad ++ b
+      let (axs, memo') ← (axiomsMemo c).run memo
+      memo := memo'
+      bad := bad ++ axs.toArray.filter (!stdAxioms.contains ·)
     unless bad.isEmpty do
       throwError "the meta-property refutation {name} uses the axioms {bad}"
 
