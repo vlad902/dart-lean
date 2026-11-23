@@ -219,15 +219,6 @@ function theoremsPage() {
 }
 
 function homePage() {
-  let pairs = 0, decided = 0, direct = 0;
-  for (const r of Object.values(D.rings))
-    for (const p of Object.keys(D.props)) {
-      pairs++;
-      const c = r.props[p];
-      const cells = !c ? [] : D.props[p].sym ? [c] : c.filter(x => x);
-      if (cells.length) decided++;
-      if (cells.some(x => x[1])) direct++;
-    }
   const fmt = x => x.toLocaleString("en-US");
   return `<h1>dart-lean</h1>
     <p><b>dart-lean</b> is a Lean formalization of the
@@ -243,13 +234,57 @@ function homePage() {
     </p>
     <p>Only some facts are proved directly in Lean (${LEAN}). The rest are derived (${DERIVED}) by a closure computation
     that combines those facts with the theorems, ring relations, and metaproperties.
-    Entries in <b>bold</b> are formalized but not recorded in DaRT, and anything numbered 100,000
+    (The closure is proved sound in Lean, but running it relies on the Lean compiler, not just the kernel.)</p>
+    <p>Database entries in <b>bold</b> are formalized but not recorded in DaRT. Anything numbered 100,000
     or above (such as T_100004) was added by this project and doesn't have a DaRT counterpart.
-    (These are primarily new theorems and some ring relations.)</p>
+    These are primarily new theorems and some ring relations.</p>
     <p>This snapshot covers ${fmt(Object.keys(D.rings).length)} rings, ${fmt(Object.keys(D.props).length)} properties
-    and ${fmt(D.theorems.length)} theorems. It decides ${fmt(decided)} of the ${fmt(pairs)} ring/property
-    pairs, ${fmt(direct)} of them with a direct proof.</p>
-    See the <a href="${D.meta.github}" target="_blank">source on GitHub</a>.</p>`;
+    and ${fmt(D.theorems.length)} theorems.</p>
+    ${provenanceTable()}
+    <p class="note">(Each side of a one-sided property or dimension counts separately.)</p>
+    <p>See the <a href="${D.meta.github}" target="_blank">source on GitHub</a>.</p>`;
+}
+
+// How many cells are proved directly in Lean, derived by the closure, or undecided: a ring's
+// property (one cell for a symmetric property, one per side otherwise), subset, dimension (one
+// per side) and a property's metaproperty. A not-applicable subset (`subsetNA`) is not undecided.
+function provenanceTable() {
+  const props = [], subs = [], dims = [], mps = [];
+  let nProps = 0, nSubs = 0, nDims = 0, nMps = 0;
+  for (const r of Object.values(D.rings)) {
+    for (const [p, P] of Object.entries(D.props)) {
+      const c = r.props[p];
+      nProps += P.sym ? 1 : 2;
+      if (c) P.sym ? props.push(c) : props.push(...c);
+    }
+    for (const i of Object.keys(D.subsets)) {
+      if (r.subsets[i]) subs.push(r.subsets[i]);
+      if (!subsetNA(r, i)) nSubs++;
+    }
+    for (const i of Object.keys(D.dimensions)) {
+      nDims += 2;
+      if (r.dims[i]) dims.push(...r.dims[i]);
+    }
+  }
+  for (const P of Object.values(D.props)) {
+    nMps += Object.keys(D.metaprops).length;
+    mps.push(...Object.values(P.mps));
+  }
+  const fmt = x => x.toLocaleString("en-US");
+  const row = (name, cells, possible = null) => {
+    const all = cells.filter(c => c), direct = all.filter(c => c[1]).length;
+    return `<tr><td>${name}</td><td class="n">${fmt(direct)}</td>
+      <td class="n">${fmt(all.length - direct)}</td><td class="n">${fmt(all.length)}</td>
+      <td class="n">${possible === null ? "" : fmt(possible - all.length)}</td></tr>`;
+  };
+  const holds = cs => cs.filter(c => c && c[0] === 1), fails = cs => cs.filter(c => c && c[0] === 0);
+  const split = cs => row(`&emsp;${glyph(1)} holds`, holds(cs)) + row(`&emsp;${glyph(0)} fails`, fails(cs));
+  return `<table><tr><th></th><th class="n">Proved directly</th><th class="n">From the closure</th>
+    <th class="n">Total</th><th class="n">Undecided</th></tr>
+    ${row("Ring properties", props, nProps)}${split(props)}
+    ${row("Subsets", subs, nSubs)}${row("Dimensions", dims, nDims)}
+    ${row("Metaproperties", mps, nMps)}${split(mps)}
+    </table>`;
 }
 
 // "Unique maximal ideal" (SUBSET_10) has no value unless the ring is local (P_23), so it is

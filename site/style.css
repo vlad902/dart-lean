@@ -12,7 +12,8 @@ nav .filter[hidden] { display: none; }
 nav .filter a { margin-left: .3em; padding: .15em .5em; border: 1px solid #7f8c8d; border-radius: 3px; }
 nav .filter a.on { background: #ecf0f1; color: #2c3e50; }
 h2 .count { font-size: .7em; font-weight: normal; color: #777; margin-left: .6em; }
-main { max-width: 960px; margin: 0 auto; padding: 1em 1.5em 3em; }
+main { max-width: 960px; margin: 0 auto; padding: 1em 1.5em 2em; }
+main > :last-child { margin-bottom: 0; }
 h1 { font-size: 1.5em; margin-bottom: .2em; }
 h2 { font-size: 1.2em; margin-top: 1.6em; }
 .links { margin-bottom: 1em; }
@@ -21,6 +22,7 @@ table { border-collapse: collapse; width: 100%; }
 th, td { border-bottom: 1px solid #ddd; padding: .3em .8em; text-align: left; vertical-align: top; }
 th { background: #f4f4f4; position: sticky; top: 2.6em; }
 th.c, td.c { text-align: center; white-space: nowrap; }
+th.n, td.n { text-align: center; white-space: nowrap; font-variant-numeric: tabular-nums; }
 /* Shrink the ID column (first in every table) and the icon columns to their content, so the
    name/statement columns get the remaining width. */
 th:first-child, td:first-child, th.c, td.c { width: 1%; white-space: nowrap; }
