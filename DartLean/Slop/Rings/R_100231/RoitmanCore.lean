@@ -25,7 +25,7 @@ For linear forms `f, a` (coordinate functions `σ → 𝔽₂`), the coefficient
 `π f a`.  The main result `cc1_QZL` is Roitman's Lemma 7.1 in the form needed by the lifting
 theorem: the ring `R[ε] = (B/I)[ε]` has the chain condition on annihilators, restricted to
 degree-one elements `x = a + bε`, `y = f + gε` (the reduction of arbitrary elements to these is
-`R_100231.lean`).  `y x = 0` in `R[ε]` iff `QZL y x`:
+`QZeroReduction.lean`).  `y x = 0` in `R[ε]` iff `QZL y x`:
 `Good (π f a) ∧ Good (π f b + π g a)`.
 
 The proof is not Roitman's (which classifies all annihilators).  After separating `U`- and

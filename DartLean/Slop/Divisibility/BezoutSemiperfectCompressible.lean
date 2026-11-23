@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # Left Bezout ∧ semiperfect ⟹ compressible
 
-Helpers for `T_101108` / `T_101109`.
+Helpers for `T_101108`.
 
 * `BezoutSemiperfect.corner_mul_eq_one_symm` — if `R ⧸ J(R)` is left Noetherian, every corner
   `cRc` is Dedekind-finite (`U = g + (1 - c)`, `V = a + (1 - c)`: `UV = 1` lifts to `VU = 1`).

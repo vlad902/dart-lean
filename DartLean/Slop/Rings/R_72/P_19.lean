@@ -173,7 +173,7 @@ end R_72
 attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 /-- **`PROP_000019` (quasi-Frobenius) holds for `RING_000072`** — Nakayama's `9`-dimensional
 `𝔽₂`-algebra that is QF but not Frobenius (Lam, *Lectures on Modules and Rings*, p. 429).  See
-`DartLean.R72QF` for the proof. -/
+`R_72.P_19_Λ72` for the proof. -/
 @[dart_ring_property]
 theorem P_19_R_72 : P_19 R_72 :=
   MP_1_P_19 (Corner.corner_isMoritaEquivalent R_72.f72_idem R_72.f72_full).symm R_72.P_19_Λ72

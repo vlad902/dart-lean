@@ -16,7 +16,7 @@ instance : Ring R_166 := inferInstanceAs (Ring (FreeAlgebra ℤ ℕ))
 
 instance : IsDomain R_166 := inferInstanceAs (IsDomain (FreeAlgebra ℤ ℕ))
 
--- `R_166` is noncommutative (`P_1` is false, see `not_P_1_R_166`), so `ringKrullDim` (which needs
+-- `R_166` is noncommutative (`P_1` is false), so `ringKrullDim` (which needs
 -- `CommSemiring`) is not statable for it. DART lists no dimensions for this ring anyway.
 
 -- DART lists the Jacobson radical as `{0}`. (DART's justification is that a free algebra on ≥2

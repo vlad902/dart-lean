@@ -83,8 +83,9 @@ the zero ring has a one-point ideal lattice (uniserial), and `x = 0` solves ever
 congruences.  So `MP_7_of_MP_9_of_isMulCommutative` turns the already-proved `MP_9_P_164` (Gill
 1971, Lemma 2) into `MP_7`.
 
-Contrast `MP_7_P_171` / `MP_9_P_171`: the *general* maximal-ring family loses `MP_9` (localization
-manufactures maximal ideals) but keeps `MP_7`; the *valuation* family keeps both, because a
+Contrast `MP_7_P_171` / `not_MP_9_P_171`: the *general* maximal-ring family loses `MP_9`
+(localization manufactures maximal ideals) but keeps `MP_7`; the *valuation* family keeps both,
+because a
 uniserial ring is local and every localization of it is again local. -/
 @[dart_metaproperty]
 theorem MP_7_P_164 : MP_7 P_164 := by

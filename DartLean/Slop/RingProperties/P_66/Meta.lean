@@ -106,7 +106,6 @@ Remark 20) that principality/Bézout-ness is not a Morita invariant, whose own c
 (Warfield 1979 p. 536; Robson 1967 p. 625, attributing the example to Swan) are discussed in
 `P_67/Meta.lean`.
 
-**Formalized:** `not_MP_1_P_66` in `P_66/MetaRefutations.lean` (via `MP_8_of_MP_1`).
 The conditional statement below records
 exactly what shape any witness must have. -/
 

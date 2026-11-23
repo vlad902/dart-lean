@@ -15,7 +15,7 @@ isomorphism (J. von Neumann, *Continuous Geometry*, Princeton 1960, Part II; cit
 
 Since `R_161 prm = (RC prm.k prm.D)ᵐᵒᵖ`, the principal right ideal `x · R_161` is the principal
 left ideal `RC · x.unop`, and the isomorphism sends it to `Θ x.unop`, the "row space" of `x.unop`
-(`DartLean/Slop/Rings/R_161/R_161.lean`: `Θ_le_iff`, `Θ_surjective`).
+(`RankCompletionLattice.lean`: `Θ_le_iff`, `Θ_surjective`).
 -/
 
 namespace DartLean

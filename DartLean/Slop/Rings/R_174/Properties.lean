@@ -840,7 +840,7 @@ section
 
 /-! ### `R_174 = RCFM_ω(ℚ)` is neither a left nor a right max ring (`PROP_000148`)
 
-`R_174` is **not** countable (`not_P_149_R_174`: it contains all diagonal matrices), so the
+`R_174` is **not** countable (it contains all diagonal matrices), so the
 countable form (`MaxRingIND.P_85_left_of_countable_of_P_148_left`) does not apply to `R_174`
 itself.  Instead pass to
 `Q = R_174 / FM` (`FM` = matrices with finitely many nonzero columns, `R_174FMIdeal`), with

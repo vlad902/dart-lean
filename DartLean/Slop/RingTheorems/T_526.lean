@@ -15,7 +15,8 @@ variable {R : Type*} [Ring R]
 
 /-- `P_1 ∧ P_20 ∧ P_23 ∧ P_66` (commutative ∧ semiprimary ∧ local ∧ principal ideal ring) `⟹ P_173`
 (valuation ring). Not found directly in Mathlib (the closest related result,
-`DiscreteValuationRing/TFAE.lean`, assumes Noetherian + domain, which we don't have here).
+`Mathlib/RingTheory/DiscreteValuationRing/TFAE.lean`, assumes Noetherian + domain, which we don't
+have here).
 
 Mathematical content: `P_66` (PIR) already forces Noetherian (every ideal, in particular, is
 finitely generated). Being local with `P_20` (semiprimary) pins down the extra fact that the

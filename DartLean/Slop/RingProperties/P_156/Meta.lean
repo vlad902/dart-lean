@@ -315,7 +315,8 @@ property for a **commutative** ring, so a property enjoyed by *every* commutativ
 for free, with the hypothesis entirely unused.  Since the property (McCoy) holds for every
 commutative ring (`P_156_of_isMulCommutative`), this closes both DART-unrecorded pairs.  `MP_13`
 is *not* free: the completion `NCAdicCompletion` of a noncommutative ring need not be commutative,
-and it is refuted (`not_MP_13_P_156` in `MetaRefutations.lean`). -/
+and it is refuted: `MP_12` holds, so `not_MP_14_P_156` forces `¬ MP_13`
+(`MP_14_of_MP_12_of_MP_13`). -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
 for `PROP_000156`).  Degenerate, exactly as `MP_9_P_156`/`MP_10_P_156`:

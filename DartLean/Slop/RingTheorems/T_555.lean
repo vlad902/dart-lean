@@ -33,7 +33,7 @@ precisely the reverse-order statement, which is why `T_555_mirror` is proved dir
 by a trivial `Rᵐᵒᵖ` substitution of `T_555`.
 
 The mathematics is `exists_reverse_prod_eq_zero_of_semiArtinian`
-(`DartLean/Slop/Socle/R_142.lean`); all that is left here is the `Rᵐᵒᵖ` transport. -/
+(`DartLean/Slop/Socle/SemiArtinian.lean`); all that is left here is the `Rᵐᵒᵖ` transport. -/
 theorem T_555_mirror : P_177.left R → P_97.right R := by
   dsimp [P_177, P_97, RingProperty.right]
   -- The content of the theorem, stated inside `R` with products in *reverse* index order.

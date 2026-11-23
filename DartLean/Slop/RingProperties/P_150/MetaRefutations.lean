@@ -62,8 +62,9 @@ Generic engine: `DartLean/Slop/Framework/LocalFamilyProducts.lean`
 local-completion family `P_115, P_119, P_120, P_129, P_143, P_150`.
 
 **Relation to DART's own record.** DART records `METAPROP_000006` as **false** for `PROP_000150`,
-with counterexample `RING_000057` = `∏_{i=1}^∞ 𝔽₂`.  `not_MP_6_P_150` below therefore *confirms* a
-recorded DART fact (by a cheaper route: two copies of `ℚ` suffice, no infinite product needed).
+with counterexample `RING_000057` = `∏_{i=1}^∞ 𝔽₂`. The product refutation below therefore
+*confirms* a recorded DART fact (by a cheaper route: two copies of `ℚ` suffice, no infinite product
+needed).
 `METAPROP_000005` is unrecorded, and the finite-product statement proved here is strictly
 stronger — DART could record `METAPROP_000005 = false` for `PROP_000150` with the two-factor
 witness `𝔽₂ × 𝔽₂`, which then implies its existing `METAPROP_000006` row. -/

@@ -219,6 +219,6 @@ images, and `A[[x]]` *is* the `(x)`-adic completion of `A[x]`.)
 K. Kurano & K. Shimomoto, *Ideal-adic completion of quasi-excellent rings (after Gabber)*,
 Kyoto J. Math. **61** (2021), no. 3, 707–722 (arXiv:1609.09246), Main Theorem 2 (from Main Theorem 1 = Gabber's lifting theorem, via weak local
 uniformization).  `P_135`'s G-ring conjunct supplies the Noetherian hypothesis.  Proving it in Lean
-would also give `MP_14_P_135` (`MP_14_of_MP_12_of_MP_13`).  Not formalizable here. -/
+would also give `MP_14 P_135` (`MP_14_of_MP_12_of_MP_13`).  Not formalizable here. -/
 
 end DartLean

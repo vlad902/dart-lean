@@ -23,7 +23,7 @@ namespace DartLean
 
 /-- **Arbitrary corners — REFUTED** (`MP_7`). DART-unrecorded. Witness: the triangular ring
 `T = [[ℤ, ∏_ℕ ℚ], [0, ∏_ℕ ℚ]]` has zero left socle, while its corner `E₂₂ T E₂₂ ≅ ∏_ℕ ℚ` has socle
-`⊕_ℕ ℚ`, which is not finitely generated (`DartLean/Slop/RingProperties/P_99/R_100019.lean`). -/
+`⊕_ℕ ℚ`, which is not finitely generated (`DartLean/Slop/Rings/R_100019/Def.lean`). -/
 @[dart_metaproperty]
 theorem not_MP_7_P_99.{u} : ¬ MP_7.{u} P_99 :=
   R_100019.cornerOf.not_MP_7 (P_99.ulift_iff.mpr R_100019.P_99_left)

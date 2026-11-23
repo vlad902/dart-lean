@@ -24,7 +24,7 @@ Unfolding the definitions in this repo, the statement is
 * `P_21 R` = `IsNilpotent (J(R))`;
 * `P_30 R` = `IsSimpleRing (R ⧸ J(R)) ∧ IsArtinianRing (R ⧸ J(R))`.
 
-So — unlike `T_105`/`T_093`, where the right-hand side was *literally* the conjunction defining the
+So — unlike `T_105`/`T_93`, where the right-hand side was *literally* the conjunction defining the
 left-hand side — this one is **not** an `Iff.rfl`. `P_28`'s `Def.lean` builds "primary" out of
 `P_20` ("semiprimary") and `P_29` ("top simple"), which is DART's `LOG_000175`; `LOG_000176`
 replaces "semiprimary" by "nilpotent radical" and strengthens "top simple" to "top simple

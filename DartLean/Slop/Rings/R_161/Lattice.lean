@@ -11,7 +11,7 @@ DaRT describes `RING_000161` as the ring that von Neumann's coordinatization the
 "an irreducible continuous geometry in case `∞` … as constructed in von Neumann's *Examples of
 Continuous Geometries*".  That geometry is `L^(∞)[𝔇]` of J. von Neumann, *Examples of continuous
 geometries*, Proc. Nat. Acad. Sci. USA **22** (1936) 101–108, formalized literally (for the
-parameters `prm.D = 𝔇`, `prm.k`) in `DartLean/Slop/Rings/R_161/R_161.lean` as
+parameters `prm.D = 𝔇`, `prm.k`) in `VonNeumannGeometry.lean` as
 `R_161.vNGeometry prm.k prm.D`:
 
 * `L_{n_v}[𝔇]` (§2, p. 101) = `Submodule D (Idx k v → D)` (left subspaces of the row space);

@@ -58,8 +58,8 @@ theorem R_37_card_eq : Cardinal.mk R_37 = Cardinal.continuum := by
 (`weakGlobalDim_le_one_of_isBezout`, Stacks 0539), and `≠ 0` because a commutative domain of
 weak dimension `0` is von Neumann regular, hence a field.
 
-The *global* dimension route is unavailable: `R_37` is not Noetherian (`not_P_66_left_R_37`
-exhibits a non-principal — indeed non-finitely-generated — ideal), so it is not hereditary.
+The *global* dimension route is unavailable: `R_37` is not Noetherian (it has a
+non-principal — indeed non-finitely-generated — ideal), so it is not hereditary.
 Both DART cells are `1`, `R_37` being commutative.
 -/
 

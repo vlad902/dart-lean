@@ -19,7 +19,7 @@ Source: J. Ram, *On the semisimplicity of skew polynomial rings*, Proc. Amer. Ma
 Ram calling `T` "semisimple" in Example 3.2 — for a *commutative* ring, Jacobson-semisimple
 already implies reduced.
 
-Nevertheless `R_148 = T[Y; σ]` is **not** reduced, and not even 2-primal (`not_P_34_R_148`):
+Nevertheless `R_148 = T[Y; σ]` is **not** reduced, and not even 2-primal:
 Ram's Example 3.2(iii)/Theorem 3.1 exhibit a nonzero nil ideal, using Van der Waerden's theorem on
 arithmetic progressions.  Concretely `C(x₁)·Y` is nilpotent
 (`(C(x₁)·Y)^n = C(x₁·σ(x₁)⋯σ^{n-1}(x₁))·Yⁿ = C(x₁x₂⋯x_n)·Yⁿ = 0` once `n ≥ 3`, since `1,2,3` is

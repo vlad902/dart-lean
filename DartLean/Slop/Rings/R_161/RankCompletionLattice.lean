@@ -11,7 +11,7 @@ public import DartLean.Slop.Rings.R_161.VonNeumannGeometry
 For the concrete regular ring `RC k E` (the rank-metric completion of `lim→ M_{n_v}(E)`,
 `DartLean/Slop/Regular/RankCompletion.lean`) we construct the "row-space" map
 `Θ : RC k E → vNGeometry k E` into von Neumann's continuous geometry `L^(∞)[E]`
-(`DartLean/Slop/Rings/R_161/R_161.lean`) and prove
+(`VonNeumannGeometry.lean`) and prove
 
 * `Θ_le_iff`: `Θ x ≤ Θ y ↔ x ∈ RC · y` (i.e. `∃ r, r * y = x`);
 * `Θ_surjective`: every point of `L^(∞)[E]` is some `Θ x`.

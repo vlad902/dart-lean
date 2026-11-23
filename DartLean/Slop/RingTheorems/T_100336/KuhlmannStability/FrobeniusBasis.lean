@@ -35,7 +35,8 @@ Lemmas 4.7–4.8 (= [K5] Thm 10).
 
 Exported: `exists_frobeniusClosed_basis` — a function field of one variable `F` over an
 algebraically closed `k` of characteristic `p` has a `k`-basis `B ∋ 1` with `B^p ⊆ B`.
-Consequence used by the normal forms of `Slop/KuhlmannStability/` (Kuhlmann 2010 Lemma 4.8): if
+Consequence used by the normal forms of
+`DartLean/Slop/RingTheorems/T_100336/KuhlmannStability/` (Kuhlmann 2010 Lemma 4.8): if
 `Σ cᵢ bᵢ ∈ F^p` (`bᵢ ∈ B` distinct,
 `cᵢ ≠ 0`) then every `bᵢ ∈ B^p` (`mem_pow_of_sum_eq_pow`).
 

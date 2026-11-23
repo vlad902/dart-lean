@@ -293,7 +293,7 @@ property for a **commutative** ring, so a property enjoyed by *every* commutativ
 for free, with the hypothesis entirely unused.  Since the property holds for every commutative
 ring (`P_34_of_isMulCommutative`), this closes both DART-unrecorded pairs.  `MP_13` is *not* free:
 the completion `NCAdicCompletion` of a noncommutative ring need not be commutative, and it is
-refuted (`not_MP_13_P_34` in `MetaRefutations.lean`). -/
+refuted. -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
 for `PROP_000034`).  Degenerate, exactly as `MP_9_P_34`/`MP_10_P_34`:

@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # Left Bezout ∧ NI ⟹ stably finite
 
-Helpers for `T_101112` / `T_101113`.
+Helpers for `T_101112`.
 
 * `BezoutNI.PairCond` — "`Ra + Rb = Rc`", elementwise; it holds in a left Bezout ring and passes
   along surjective ring homs.

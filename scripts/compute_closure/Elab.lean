@@ -796,8 +796,9 @@ def valueSides (q : ValPred) : MetaM ValueSides :=
 
 A subset/dimension value that mentions the ring (`R_216.m`, `{x : R_49 | x.fst = 0}`) or a
 family's parameter (`↑prm.n`) has no value statement; it is a *local* statement of its ring
-(`DartLean.Closure.RingEntry.locals`), about the ring's member, in a canonical form: for a subset,
-`(head S : Set S) = V` with `S` the ring or its opposite; for a dimension, the head's
+(`RingEntry.locals`, `DartLean/Slop/Closure/Model.lean`), about the ring's member, in a canonical
+form: for a subset, `(head S : Set S) = V` with `S` the ring or its opposite; for a dimension, the
+head's
 `DartFactSpec.lhsTemplate` at `S`, `= v`. A *cell* is the head with whether `S` is the opposite.
 
 Each `@[dart_ring_fact]` stating such a value is a unit of its ring. Each local value is copied

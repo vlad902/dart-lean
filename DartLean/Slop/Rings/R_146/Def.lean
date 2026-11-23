@@ -22,7 +22,7 @@ Source: Alberto Facchini, *On the structure of torch rings*, Rocky Mountain J. M
 
 `W = RING_000178 = W₂(F)` with `F = F₂tbar = AlgebraicClosure 𝔽₂((t))`
 (`Slop/Rings/R_178/Def.lean`), so `p = 2` and the ring has characteristic `4`.  All of
-Facchini's construction downstream of `(V₁, V₂)` is `DartLean/Slop/Rings/R_146/R_146.lean`, stated for an
+Facchini's construction downstream of `(V₁, V₂)` lives in `WittTorch.lean`, stated for an
 arbitrary `S : Subring F` and `M : AddSubgroup F` with `S · M ⊆ M`: `R_146.T S` is DaRT's
 `T` (a subring of `RING_000178`), `R_146.torchIdeal` is DaRT's `I` — *that `I` is an ideal of
 `T`, which DaRT asserts, is verified there* — and `R_146.TorchRing` is `T ⧸ I`.

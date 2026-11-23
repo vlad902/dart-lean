@@ -9,8 +9,9 @@ import compute_closure.MetaRefute
 Usage: `lake exe export_results [--closure] [MODULE...] > results.json`.
 
 Without `--closure`: dumps every `@[dart_*]`-tagged declaration (see `DartLean/Attributes.lean`) as
-JSON, analogous to equational_theories's `scripts/export_implications.lean`. With no `MODULE`
-arguments it imports `DartLean` (the whole project); otherwise exactly the given modules. Only
+JSON, analogous to equational_theories's `scripts/export_implications.lean` (in that repository).
+With no `MODULE` arguments it imports `DartLean` (the whole project); otherwise exactly the given
+modules. Only
 declarations reachable from the imported modules show up, since tagging happens as a side effect of
 compiling them.
 

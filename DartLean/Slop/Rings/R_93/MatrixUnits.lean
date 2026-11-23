@@ -14,8 +14,8 @@ open MatrixUnits EndFinsupp
 
 `R_93 = ℚ·1 + S` with `S` the socle of `R_15 = End_ℚ(ℚ^{(ℕ)})`, i.e. the ideal of finite-rank
 endomorphisms.  Every matrix unit `E_{ij} = mu i j` has rank `≤ 1`, hence lies in `S ⊆ R_93`.
-This one membership fact feeds both `not_P_51_R_93` (no polynomial identity) and `not_P_155_R_93` (not
-Armendariz). -/
+This one membership fact feeds both the failure of a polynomial identity (`P_51`) and the failure
+of Armendariz (`P_155`). -/
 
 /-- Every matrix unit is a finite-rank endomorphism, hence lies in `R_93 = ℚ·1 + S`. -/
 theorem R_93_mu_mem (i j : ℕ) : mu i j ∈ R_93Sub := by

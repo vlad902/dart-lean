@@ -148,7 +148,7 @@ attribute [dart_ring] R_25
 `Q₈` is finite, so an element of `A = 𝔽₂[Q₈]` is just its coefficient vector
 `QuaternionGroup 2 → ZMod 2`, and multiplication is convolution.  This reduces universally
 quantified identities in `A` to **decidable** statements about the `2⁸ = 256` coefficient
-vectors, which is how `P_35_R_25` (reversible) and `P_84_left_R_25` (duo) are certified below:
+vectors, which is how `P_35_R_25` (reversible) and duo (`PROP_000084`) are certified below:
 Marks's Example 7 argument is a finite case analysis, and this is the same case analysis run by
 the kernel. -/
 

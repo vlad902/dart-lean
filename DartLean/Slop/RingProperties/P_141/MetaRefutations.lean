@@ -94,7 +94,7 @@ ideals of `∏_ℕ ℤ` itself.  The remaining two ingredients are the ones the 
   `UPi.not_isNoetherianRing_localization_of_deep`.
 
 The whole refutation is ~200 lines.  The same machinery is what the parallel `MP_6` walls in
-`P_131`/`P_132`/`P_134`/`MP_14_P_141` need, and should be reused there rather than re-derived. -/
+`P_131`/`P_132`/`P_134` need, and should be reused there rather than re-derived. -/
 
 /-- **`MP_6` (arbitrary products) — REFUTED.**  `∏_{n ∈ ℕ} ℤ` is a product of J-1 rings that is
 not J-1: see `DartLean/Slop/Rings/R_100054/Def.lean` and the note above. -/

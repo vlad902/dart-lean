@@ -303,7 +303,7 @@ All three hypotheses hold here, and the last one for a reason special to this ri
   `A`-module is flat, in particular `N = A/L`.  Nothing about `L` is used.
 
 Note that the analogous *left*-handed statement fails at the very same point: `N = A/L` is not
-projective as a left `A`-module (that is `not_P_71_left_R_143`), which is what makes `R_143` the
+projective as a left `A`-module, which is what makes `R_143` the
 right-but-not-left example DART records. -/
 
 namespace R_143

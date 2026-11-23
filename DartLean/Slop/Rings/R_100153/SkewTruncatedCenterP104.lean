@@ -8,8 +8,8 @@ public import DartLean.Slop.RingTheorems.T_74
 
 /-! # `ℂ[π; conj]/(π³)` is distributive, its centre is not
 
-`W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/R_100153.lean`) is left uniserial, hence left
-distributive (`DartLean.T_74`).  Its centre `ℝ ⊕ ℂπ²` is not distributive: `ℂπ²` is a
+`W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/SkewTruncatedCenter.lean`) is left uniserial,
+hence left distributive (`DartLean.T_74`). Its centre `ℝ ⊕ ℂπ²` is not distributive: `ℂπ²` is a
 square-zero ideal on which the centre acts through its real constant term, so it is a
 two-dimensional `ℝ`-space and the three lines `ℝπ²`, `ℝiπ²`, `ℝ(1 - i)π²` violate distributivity:
 

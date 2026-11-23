@@ -16,7 +16,7 @@ namespace R_204
 
 This is J. W. Kerr, *An example of a Goldie ring whose matrix ring is not Goldie*, J. Algebra
 **61** (1979) 590–592 (`CITE_000587`, Kerr 1979), and it is the entire point of the pair
-`(RING_000169, RING_000204)`: `R = R_169` is a commutative Goldie ring (`P_86_R_169`) while
+`(RING_000169, RING_000204)`: `R = R_169` is a commutative Goldie ring (`PROP_000086`) while
 `M₂(R)` fails ACC on annihilators on *both* sides, so it is not Goldie and "Goldie" is not a
 Morita invariant.  DART records `PROP_000089` with `has_on_left = has_on_right = false`, both
 directly input.

@@ -23,8 +23,8 @@ ordered field, and by construction (`R_17_subfield_mem_constructibleSubfields`) 
 under square roots of their nonnegative elements.
 
 DART's reason reads "since the constructible numbers are quadratically closed"; that wording is
-loose — `R_17` is correctly recorded as *not* quadratically closed (`PROP_000057`, see
-`not_P_57_R_17`, since `-1` is not a square in an ordered field).  The intended meaning is closure
+loose — `R_17` is correctly recorded as *not* quadratically closed (`PROP_000057`, since
+`-1` is not a square in an ordered field).  The intended meaning is closure
 under square roots of *nonnegative* elements, which is exactly `P_56`. -/
 @[dart_ring_property]
 theorem P_56_R_17 : P_56 R_17 :=

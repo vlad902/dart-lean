@@ -267,8 +267,8 @@ universally catenary ring stays universally catenary after adjoining an indeterm
 5.6.2; Stacks [00NM](https://stacks.math.columbia.edu/tag/00NM) *ff.*  No Noetherian hypothesis
 is needed for the *ascent* here (`P_132`'s predicate does not bundle one).
 
-Contrast `MP_12_P_131`: plain catenarity does **not** pass to `R[X]` — see the `P_131` docstring.
-That difference is exactly why DART has both `PROP_000131` and `PROP_000132`. -/
+Contrast `not_MP_12_P_131`: plain catenarity does **not** pass to `R[X]` — see the `P_131`
+docstring. That difference is exactly why DART has both `PROP_000131` and `PROP_000132`. -/
 @[dart_metaproperty]
 theorem MP_12_P_132 : MP_12 P_132 :=
   MP_12_of_MP_15_of_isMulCommutative P_132 (fun ⟨h, _⟩ ↦ h) MP_15_P_132

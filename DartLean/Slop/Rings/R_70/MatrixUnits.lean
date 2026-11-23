@@ -15,8 +15,8 @@ open MatrixUnits
 DART's `RING_000070` is the subring of `CF_ℕ(ℚ) = End_ℚ(ℚ^{(ℕ)})` of matrices that are Toeplitz
 from some row on.  A matrix unit `E_{pq}` has a single nonzero entry, so *every* row from row
 `p + 1` on is zero: the Toeplitz condition `a_{i+1,j+1} = a_{i,j}` for `i ≥ p + 1` reads `0 = 0`.
-Hence `R_70` contains all the matrix units, which is what both `not_P_51_R_70` (no polynomial
-identity) and `not_P_155_R_70` (not Armendariz) need. -/
+Hence `R_70` contains all the matrix units, which is what both the failure of a polynomial
+identity (`P_51`) and the failure of Armendariz (`P_155`) need. -/
 
 /-- Below row `p`, the matrix unit `E_{pq}` has no nonzero entries. -/
 theorem entry_70_mu_eq_zero (p q a b : ℕ) (h : p < a) : entry_70 (mu p q) a b = 0 := by

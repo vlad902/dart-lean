@@ -29,7 +29,7 @@ satisfies `P ⊕ R ≅ R³ ≅ R² ⊕ R` with `P ≇ R²`.  Reading `M₃(R_202
 precisely a failure of internal cancellation.  The algebraic reduction (a free `P` yields a
 nowhere-zero polynomial tangent field on `S²`) is `not_P_158_R_203_of_hairyBall`
 (`P_158Reduction.lean`); the hairy ball theorem itself is `R_203.statement` (Milnor's
-analytic proof, `R_203.lean`). -/
+analytic proof, `HairyBall.lean`). -/
 @[dart_ring_property]
 theorem not_P_158_R_203 : ¬ P_158 R_203 :=
   not_P_158_R_203_of_hairyBall R_203.statement

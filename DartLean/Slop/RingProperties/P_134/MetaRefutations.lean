@@ -58,7 +58,7 @@ theorem not_MP_6_P_134.{v} : ¬ MP_6.{v} P_134 := by
   exact isClosed_compl_iff.mp (hj _ inferInstance)
 
 /-- **`MP_14` (power series) is FALSE for `P_134` (J-2).**  DART-unrecorded.  Witness: Nagata's
-non-excellent DVR `V ⊆ K⟦t⟧`, `K = 𝔽₂(x₀, x₁, …)` (`R_100247.NagataDVR.V`, `DartLean/Slop/Rings/R_100247/R_100247.NagataDVR.lean`;
+non-excellent DVR `V ⊆ K⟦t⟧`, `K = 𝔽₂(x₀, x₁, …)` (`R_100247.NagataDVR.V`, `DartLean/Slop/Rings/R_100247/NagataDVR.lean`;
 Matsumura, *Commutative Algebra*, 2nd ed. 1980, (34.B) Example).  `V` is a Noetherian local ring
 of dimension one, hence J-2 (`R_100247.NagataDVR.isJ2`, Stacks 07PJ), but `V⟦X⟧` is not
 (`R_100247.NagataDVR.not_isJ2_powerSeries`, `DartLean/Slop/Rings/R_100247/PowerSeriesNotJ2.lean`): the finite

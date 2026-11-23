@@ -23,7 +23,7 @@ This is a direct instantiation of Mathlib's `MonoidAlgebra`, with `Equiv.Perm (F
 DART records `cardinality = 16,777,216 = 2^24` (`|S₄| = 24`), proved below as
 `R_157_card_eq`; DART's `krull_dim = 0` is the *classical* (noncommutative) Krull dimension,
 which has no `ringKrullDim` counterpart here (`ringKrullDim` needs `CommSemiring`, and `R_157`
-is noncommutative — see `not_P_1_R_157`), so it is omitted.  DART records no subsets for this
+is noncommutative), so it is omitted.  DART records no subsets for this
 ring. -/
 
 /-- `RING_000157`: `𝔽₂[S₄]`. -/

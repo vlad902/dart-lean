@@ -52,7 +52,7 @@ theorem addValuationRing_dvd_of_le {K : Type*} [Field K] {Γ : Type*}
 
 /-- **Divisibility only increases the valuation**: if `a ∣ b` in the valuation ring, `v a ≤ v b`.
 Converse direction to `addValuationRing_dvd_of_le`, used to show the valuation ring is not
-Noetherian when its value group isn't (`not_P_65_left_R_99`). -/
+Noetherian when its value group isn't. -/
 theorem addValuationRing_le_of_dvd {K : Type*} [Field K] {Γ : Type*}
     [LinearOrderedAddCommGroupWithTop Γ] (v : AddValuation K Γ)
     {a b : ↥(addValuationRing v)} (hdvd : a ∣ b) : v (a : K) ≤ v (b : K) := by

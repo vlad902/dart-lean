@@ -38,7 +38,7 @@ Three observations produce it.
   available because `K` is a division ring) yields `θ`.
 
 The splitting hypothesis is what makes the second bullet work; it holds for every
-infinite-dimensional `V`, in particular for `V = ℚ^{(ℕ)}` (`DartLean.R15Split`). -/
+infinite-dimensional `V`, in particular for `V = ℚ^{(ℕ)}` (`DartLean.R_15.Split.splitEquiv`). -/
 
 namespace EndSelfInjective
 

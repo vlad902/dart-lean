@@ -17,8 +17,8 @@ theorem P_151_zmod_two : P_151 (ZMod 2) := by
   intro x
   exact ⟨2, one_lt_two, ZMod.pow_card x⟩
 
-/-- DaRT records `PROP_000151` failing `METAPROP_000014` with no witness.  Same witness as
-`not_MP_12_P_151`: `Xⁿ ≠ X` in `F₂⟦X⟧` for `n > 1`. -/
+/-- DaRT records `PROP_000151` failing `METAPROP_000014` with no witness.  Same witness
+as for polynomial rings: `Xⁿ ≠ X` in `F₂⟦X⟧` for `n > 1`. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_151.{u} : ¬ MP_14.{u} P_151 := by
   intro h
@@ -50,7 +50,7 @@ theorem not_MP_6_P_151 : ¬ MP_6.{u} P_151 := fun h =>
 
 end
 
-/-- **`MP_15` (finitely generated commutative algebras) — REFUTED**, Rule-I route (field base). `F₂` is periodic (`P_151_zmod_two`), but `F₂[X]` is a finite-type `F₂`-algebra and is not periodic: same witness `X` as `not_MP_12_P_151`. -/
+/-- **`MP_15` (finitely generated commutative algebras) — REFUTED**, Rule-I route (field base). `F₂` is periodic (`P_151_zmod_two`), but `F₂[X]` is a finite-type `F₂`-algebra and is not periodic: witness `X`. -/
 theorem not_P_151_zmod_two_polynomial.{u} : ¬ P_151 (Polynomial (ULift.{u} (ZMod 2))) := by
   intro h
   obtain ⟨n, hn, hX⟩ := h Polynomial.X

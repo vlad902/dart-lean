@@ -7,7 +7,7 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 
 /-! # The power series ring over Nagata's DVR is not J-2
 
-Let `V ⊆ K⟦t⟧` be Nagata's non-excellent DVR of characteristic `2` (`DartLean/Slop/Rings/R_100247/R_100247.NagataDVR.lean`),
+Let `V ⊆ K⟦t⟧` be Nagata's non-excellent DVR of characteristic `2` (`NagataDVR.lean`),
 which is J-2 (`R_100247.NagataDVR.isJ2`). This file proves that `S = V⟦X⟧` is **not** J-2
 (`R_100247.NagataDVR.not_isJ2_powerSeries`). Hence J-2 is not inherited by power series rings, even over a
 Noetherian (indeed discrete valuation) base.

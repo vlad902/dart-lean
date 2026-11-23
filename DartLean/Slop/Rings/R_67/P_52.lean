@@ -25,8 +25,9 @@ argument there covers only the scalar parts `λ ∈ {0, 1}` (his scalar field is
 Here `R = F` (a field: clean, and separative since `K₀(F) = ℤ`), so `S(F,F) = R_70F`.  Theorem 5.4
 is `R_67.P52.ster_theorem_5_4`, stated here without the symbol map `ψ` ("`ψ(A)` scalar" is
 "`A ≡ c·1 (mod M_k(I))` for some `c ∈ S`", `I = {rows eventually vanish} = ker ψ`) and proved in
-`Slop/SterTheorem54/` (`SterT54.isCleanElem_of_not_scalar`, with `ψ = SterS.symbol` from
-`DartLean/Slop/EventuallyToeplitz/SterSSymbol.lean`).  The rest is proved here:
+`DartLean/Slop/EventuallyToeplitz/Main.lean` (`SterT54.isCleanElem_of_not_scalar`, with
+`ψ = SterS.symbol` from `DartLean/Slop/EventuallyToeplitz/SterSSymbol.lean`). The rest is proved
+here:
 
 * **Reduction to a block.**  `x = κ(λ) + N` with `N = block n N₀`; for `m = n + 1` and `P` the
   projection on the first `m` coordinates, `x` is block diagonal, `P x P = block m A`, and

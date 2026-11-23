@@ -25,8 +25,9 @@ public import Mathlib.Tactic.ENatToNat
 namespace DartLean
 
 /-- `MP_10` (centre) fails for `P_77` (serial). DART-unrecorded. Witness: the local uniserial ring
-`W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/R_100153.lean`); `W` is serial by `T_71`, its
-centre is local (`MP_10_P_23`), and a local serial ring is uniserial (`T_71` again), which the
+`W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/SkewTruncatedCenter.lean`); `W` is serial by
+`T_71`, its centre is local (`MP_10_P_23`), and a local serial ring is uniserial (`T_71` again),
+which the
 centre `ℝ ⊕ ℂπ²` is not. -/
 @[dart_metaproperty]
 theorem not_MP_10_P_77.{u} : ¬ MP_10.{u} P_77 := fun h => by

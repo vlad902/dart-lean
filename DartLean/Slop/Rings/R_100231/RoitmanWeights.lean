@@ -16,7 +16,7 @@ Algebra **61** (1989) 53–77, grades `E = B[Z, Z⁻¹]` by `w(f Zᵐ) = deg f +
 * `H j` — weight-homogeneous elements of weight `j`, and `comp j` the weight-`j` component.
 
 The main result is `not_mem_W_mul`: the lowest weight is additive (`E` is a domain), which yields
-Roitman's Lemmas 2.1, 2.2 and 2.6 in `R_100231.lean`.
+Roitman's Lemmas 2.1, 2.2 and 2.6 (see `RoitmanLift.lean`).
 -/
 
 namespace DartLean

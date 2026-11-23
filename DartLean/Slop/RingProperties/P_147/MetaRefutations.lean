@@ -29,7 +29,7 @@ theorem not_MP_2_P_147.{u} : ¬ MP_2.{u} P_147 := fun h => by
 
 /-! ## Products (`MP_5` / `MP_6`) — **both FALSE**, both proved below
 
-DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000147`); **`MP_6`** is `not_MP_6_P_147` below and
+DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000147`); **`MP_6`** is refuted by `BooleanWitness` below and
 **`MP_5`** is `not_MP_5_P_147` below, obtained by building `RING_000109` — Cozzens' simple
 V-domain — directly (`DartLean/Slop/OreExtension/SkewLaurent.lean`, `DartLean/Slop/Rings/R_109/`).
 
@@ -39,7 +39,7 @@ semisimple rings need not be semisimple, and `BooleanWitness = ∏_{n ∈ ℕ} �
 immediately: each factor `𝔽₂` is a field, hence semisimple, hence PCI, while the product is not
 even Noetherian (`not_isNoetherianRing_booleanWitness`) and **a left PCI ring is left Noetherian**
 by Damiano's theorem, already formalized here as
-`Damiano.isNoetherianRing_of_isLeftPCIRing` (`DartLean/Slop/Injectivity/PCI.lean`).  See `not_MP_6_P_147` below.
+`Damiano.isNoetherianRing_of_isLeftPCIRing` (`DartLean/Slop/Injectivity/PCI.lean`).
 
 **`MP_5` is now closed** and the rest of this section is the analysis of why it was hard: at
 `|ι| = 2` a product of semisimple rings *is* semisimple, so a witness genuinely needs a

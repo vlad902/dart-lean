@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # Minimal one-sided ideals of two-sided V rings are finite-dimensional
 
-The main result, in the form needed for `T_100539`.  Let `S` be a
+The main result, in the form needed for `T_100621`.  Let `S` be a
 semiprime ring that is a V ring on both sides, and let `S f` (`f` idempotent) be a minimal left
 ideal, with division ring `D = f S f`.  Then `f S` is finite-dimensional over `D`.
 
@@ -29,7 +29,7 @@ The proof is a **double-dual** argument that needs no Erdős–Kaplansky:
   a functional on `D^ι` vanishing on `D^(ι)` but not on `1` is `β(·, v)` for some `v`, whose
   coordinates all vanish, so `v = 0` — impossible when `ι` is infinite.
 
-`VRingDual.false_of_seq` packages the consequence used by `T_100539`: such a ring has no infinite
+`VRingDual.false_of_seq` packages the consequence used by `T_100621`: such a ring has no infinite
 family `wₙ ∈ f S \ 0` with `wₙ Eₘ = δₙₘ wₙ`. -/
 
 namespace VRingDual

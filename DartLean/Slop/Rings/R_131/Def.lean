@@ -54,7 +54,7 @@ is manifestly a submonoid) and `mem_S_131_iff_dart` certifies that it is DART's 
 * Nilpotents `{0}`, idempotents `{0,1}`, zero divisors `{0}` — forced by being a domain.
 * `PROP_000149` (countable) — `R_131_countable`.
 * `PROP_000064` (Noetherian) — `P_64_left_R_131` (`Properties.lean`, via `Spec.lean`).
-* `PROP_000131` (catenary) — `P_131_R_131` (via `KrullDim.lean`).
+* `PROP_000131` (catenary) — via `KrullDim.lean`.
 * `PROP_000137` (¬ N-1) — `not_P_137_R_131` (`Properties.lean`) and `PROP_000142` (¬ J-0) —
   `not_P_142_R_131` (`Properties.lean`), both from the cusp `xᵢ³/xᵢ² ∉ R_131`
   (`IntegralClosure.lean`).

@@ -24,7 +24,7 @@ then every simple (right) `T`-module is injective, and any two simple `T`-module
 ## Abstract setting
 
 The argument only uses the following features of a ring `A` (for Resco's right `T`-modules take
-`A = Tᵐᵒᵖ`, `E = Dᵐᵒᵖ`, see `DartLean/Slop/Rings/R_56/R_56.RescoTensor.lean`), packaged as `RescoData`:
+`A = Tᵐᵒᵖ`, `E = Dᵐᵒᵖ`, see `DartLean/Slop/Rings/R_56/RescoTensor.lean`), packaged as `RescoData`:
 
 * `E` a division ring acting on `A` on the left (`[Module E A] [IsScalarTower E A A]`), so every
   `A`-module is an `E`-vector space (`ιE e = e • 1`);

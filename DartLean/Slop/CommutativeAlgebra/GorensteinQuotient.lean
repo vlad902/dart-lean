@@ -18,7 +18,7 @@ If `f` is a nonzerodivisor in the maximal ideal of a Noetherian local ring `R`, 
 Gorenstein iff `R ⧸ (f)` is (Bruns–Herzog, *Cohen–Macaulay Rings*, Prop. 3.1.19(b); Matsumura,
 *Commutative Ring Theory*, Exercise 18.1).  Only the direction "`R ⧸ (f)` Gorenstein `⟹` `R`
 Gorenstein" is needed here; it is the Gorenstein analogue of
-`DartLean.isRegularLocalRing_of_quotient_span_singleton` (Algebra 10.106.7 / Stacks 00NU).
+`TauCeti.IsRegularLocalRing.of_quotient_nonZeroDivisor` (Algebra 10.106.7 / Stacks 00NU).
 
 The content is Rees' change-of-rings theorem for injective dimension, which is already available
 as `injectiveDimension_quotSMulTop_succ_eq_injectiveDimension` (mathlib PR #32098): for a finite
@@ -50,7 +50,7 @@ open scoped Pointwise in
 Noetherian local ring `R` and `R ⧸ (f)` is Gorenstein local, then `R` is Gorenstein local
 (Bruns–Herzog, *Cohen–Macaulay Rings*, Prop. 3.1.19(b)).
 
-This is the Gorenstein analogue of `isRegularLocalRing_of_quotient_span_singleton`. -/
+This is the Gorenstein analogue of `TauCeti.IsRegularLocalRing.of_quotient_nonZeroDivisor`. -/
 theorem isGorensteinLocalRing_of_quotient_span_singleton {R : Type u} [CommRing R] [IsLocalRing R]
     [IsNoetherianRing R] {f : R} (hf : f ∈ nonZeroDivisors R)
     (h : IsGorensteinLocalRing (R ⧸ Ideal.span ({f} : Set R))) : IsGorensteinLocalRing R := by

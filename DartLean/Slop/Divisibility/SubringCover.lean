@@ -14,9 +14,9 @@ A commutative ring which is the *directed union* of a family of subrings inherit
 property that only ever involves finitely many elements at a time.  Two such properties are
 recorded here:
 
-* `DartLean.SubringCover.decompositionMonoid` — every element is primal (Cohn's *pre-Schreier*
-  condition);
-* `DartLean.SubringCover.isIntegrallyClosed` — the ring is integrally closed.
+* `DartLean.SubringCover.decompositionMonoid_of_cover` — every element is primal (Cohn's
+  *pre-Schreier* condition);
+* `DartLean.SubringCover.isIntegrallyClosed_of_cover` — the ring is integrally closed.
 
 Both are stated against the hypothesis "every finite subset of `R` lies in a subring which is a
 unique factorization domain".  Together they say that a directed union of UFDs is a **Schreier

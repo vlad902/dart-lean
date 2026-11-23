@@ -21,8 +21,8 @@ Noetherian Rings* (1975), 6.25–6.26.)
 **Generalization.**  The entry's hypothesis "Noetherian on both sides" (`PROP_000064`, side 1) is
 weakened to "**left Ore**" (`PROP_000094`, side 2): `T_100160` proves
 `P_94.left ∧ P_147.right ⟹ P_147.left`.  Right Noetherian is automatic (Damiano), and left
-Noetherian follows from left Ore by Cozzens–Faith 6.25 (`PCIDuality.isNoetherianRing_of_isLeftPCIRing_op`,
-which is entry T_100205).  The entry as stated is `T_100160_entry` (a two-sided Noetherian domain is
+Noetherian follows from left Ore by Cozzens–Faith 6.25 (`PCIDuality.isNoetherianRing_of_isLeftPCIRing_op`).
+The entry as stated is `T_100160_entry` (a two-sided Noetherian domain is
 left Ore by Goldie).
 
 **Proof** (`DartLean/Slop/Injectivity/PCIDuality.lean`).  Not via Ext-duality: for `0 ≠ a` the pairing

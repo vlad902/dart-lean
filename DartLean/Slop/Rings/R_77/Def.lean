@@ -17,8 +17,9 @@ instance : CommRing R_77 := by unfold R_77; infer_instance
 instance : Nontrivial R_77 := inferInstanceAs (Nontrivial (Zsqrtd (-5)))
 
 /-- Unlike `GaussianInt`, `ℤ√(-5)` has no ready-made `IsDomain`/`EuclideanDomain` instance in
-Mathlib (the generic `NoZeroDivisors (ℤ√d)` instance in `Zsqrtd/Basic.lean` is only stated for
-`d : ℕ`, i.e. nonneg discriminants). Build it directly instead: `norm a = a.re^2 + 5*a.im^2 = 0`
+Mathlib (the generic `NoZeroDivisors (ℤ√d)` instance in `Mathlib/NumberTheory/Zsqrtd/Basic.lean` is
+only stated for `d : ℕ`, i.e. nonneg discriminants). Build it directly instead:
+`norm a = a.re^2 + 5*a.im^2 = 0`
 forces `a.re = a.im = 0` since both summands are nonneg squares. -/
 theorem R_77_norm_eq_zero {a : Zsqrtd (-5)} (h : Zsqrtd.norm a = 0) : a = 0 := by
   rw [Zsqrtd.norm_def] at h

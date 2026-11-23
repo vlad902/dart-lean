@@ -51,7 +51,7 @@ theorem t_47_mem_jacobson (k : ℕ) : t_47 k ∈ Ring.jacobson R_47 :=
 DART's reason, verbatim: *"`x^{1/2ᵏ}` has nilpotency index `2ᵏ`, so there are elements of
 arbitrarily high nilpotency index."*  Formalized as: for every `n` the monomial `x^{1/2ᵏ}` with
 `2ᵏ > n` lies in `J(R_47)` and its `n`-th power `x^{n/2ᵏ}` is nonzero, so `J(R_47)ⁿ ≠ 0`.  (The
-radical is nil — `P_22_R_47` — but idempotent.) -/
+radical is nil but idempotent.) -/
 @[dart_ring_property]
 theorem not_P_21_R_47 : ¬ P_21 R_47 := by
   refine RadicalShape.not_P_21_of_forall_pow_ne_bot fun n hn => ?_

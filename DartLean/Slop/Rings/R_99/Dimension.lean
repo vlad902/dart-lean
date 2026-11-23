@@ -18,7 +18,7 @@ namespace DartLean
 
 /-! # DART `DIM_000003` (cardinality) for `RING_000099`: `ℵ₀`
 
-`R_99` is countable (a subring of the countable field `prm.K`, `P_149_R_99`), so it remains only to
+`R_99` is countable (a subring of the countable field `prm.K`), so it remains only to
 exhibit infinitely many elements: the constant vectors `g k := toLex (fun _ => (k : ℤ))`,
 `k : ℕ`, are pairwise distinct, non-negative in the lexicographic order (`toLex_monotone`, since
 they are pointwise non-negative), hence witnessed by elements of `R_99` (`prm.value_group`) that

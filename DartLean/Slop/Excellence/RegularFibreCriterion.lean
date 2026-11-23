@@ -21,8 +21,8 @@ Two general-purpose statements that Stacks' composition law for regular ring map
 [07PV](https://stacks.math.columbia.edu/tag/07PV):
 
 * `DartLean.isRegularRing_of_flat_of_isRegularRing_fiber` — the fibre criterion in terms of the
-  *fibre rings* `κ(p) ⊗_C N` rather than of the local quotients `N_𝔫 ⧸ p N_𝔫` used by
-  `DartLean.isRegularRing_of_flat_of_regular_fibres`.  The translation is Mathlib's
+  *fibre rings* `κ(p) ⊗_C N` rather than of the local quotients `N_𝔫 ⧸ p N_𝔫`.  The
+  translation is Mathlib's
   `Ideal.Fiber.localizationAlgEquivQuotient` (`N_𝔫 ⧸ p N_𝔫` is a localization of `κ(p) ⊗_C N`),
   exactly as in `DartLean.IsNormalRing.of_flat_of_normal_fibers_of_isNoetherianRing`.
 * `DartLean.isRegularRing_tensor_localCompletion_of_isLocalization` — if `E` is a localization of
@@ -63,8 +63,7 @@ theorem isRegularLocalRing_quotient_of_isRegularRing_fiber
 
 /-- **The fibre criterion for regularity**, in terms of the fibre rings `κ(p) ⊗_C N`: a flat
 algebra with regular fibres over a regular ring is regular.  (Stacks Algebra Lemma 10.112.8,
-globalized; this is the form of `DartLean.isRegularRing_of_flat_of_regular_fibres` that is
-actually usable.) -/
+globalized.) -/
 theorem isRegularRing_of_flat_of_isRegularRing_fiber [IsRegularRing C] [IsNoetherianRing N]
     [Module.Flat C N]
     (hfib : ∀ (p : Ideal C) (_ : p.IsPrime), IsRegularRing (p.ResidueField ⊗[C] N)) :

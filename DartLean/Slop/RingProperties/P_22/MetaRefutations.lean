@@ -50,8 +50,7 @@ theorem not_MP_6_P_22 : ¬ MP_6.{u} P_22 := fun h =>
 
 DART-unrecorded (`METAPROP_000001`/`METAPROP_000002` have no record for `PROP_000022`); **settled**.  **Each of `MP_1 P_22` and `MP_2 P_22` is *equivalent
 to Köthe's conjecture***, one of the oldest open problems in noncommutative ring theory (Köthe,
-1930) — and the conjecture is **false**, so both cells are **false**: `not_MP_2_P_22` /
-`not_MP_1_P_22` below.
+1930) — and the conjecture is **false**, so both cells are **false**: `not_MP_2_P_22` below.
 
 Köthe's conjecture is refuted, in Krempa's matrix form, by the machine-found proof of GPT-6 Astra
 (Epoch AI's `wikipedia-vega-1000usd` LeanOpenProblems run, 2026-09; packaged for the Palomar

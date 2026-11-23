@@ -24,7 +24,7 @@ This is the affine form of Krull's principal ideal theorem together with the dim
 
 The general-ring form `trdeg_quotient_add_one_eq_of_mem_minimalPrimes` (for `L` minimal over
 `q ⊔ span {g}`, `q` prime, `g ∉ q`) is what the König gluing of
-`DartLean/Slop/Rings/R_124/R_124.lean` consumes.
+`DartLean/Slop/Rings/R_124/UnionTrdegGluing.lean` consumes.
 -/
 
 namespace DartLean.AffineTrdegStep

@@ -133,7 +133,7 @@ theorem isLeftNonsingular_of_acc (hV : P_75.left S)
   rw [← hf0]
   exact hdesc (n + 1) 0 (by simpa using hzero)
 
-/-- **Core of T_100797** (left-handed): a left V ring in which `l(x) = 0` forces `x` to be a unit
+/-- A left V ring in which `l(x) = 0` forces `x` to be a unit
 (`P_83`) is left nonsingular. -/
 theorem isLeftNonsingular_of_P_83 (hV : P_75.left S) (hco : P_83.left S) :
     IsLeftNonsingular S := by

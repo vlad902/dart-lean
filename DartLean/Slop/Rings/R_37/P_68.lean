@@ -21,7 +21,7 @@ The ring is a domain by the identity theorem (`instIsDomainR_37`); the Bézout p
 `DartLean.R_37.exists_gcd_bezout` (`DartLean/Slop/Rings/R_37/EntireBezout.lean`) transported to the
 bundled subring.  Note this is *strictly stronger* than what the "only finitely generated ideals
 are principal" reading might suggest: `R_37` is emphatically **not** a principal ideal ring
-(`not_P_66_left_R_37`) — it is not even Noetherian.
+— it is not even Noetherian.
 -/
 
 /-- **The ring of entire functions is Bézout**: every two-generated ideal is principal, the

@@ -24,8 +24,8 @@ found no source).  Let `R` be left co-Hopfian (`P_83`: `l(x) = 0 ⟹ x` a unit) 
 Semiprimitivity (`J(R) = 0`) then gives `Z = 0`.
 
 The general fact is `Z_l(R) ⊆ J(R)` in every left co-Hopfian ring.  Semiprimitivity cannot be
-weakened to semiprime: `Z ⊆ J` only kills `Z` when `J = 0`.  The mirror contains `T_100797`
-(right V ∧ right co-Hopfian ⟹ right nonsingular), since a right V ring is semiprimitive. -/
+weakened to semiprime: `Z ⊆ J` only kills `Z` when `J = 0`. The mirror statement (right V ∧ right
+co-Hopfian ⟹ right nonsingular) follows, since a right V ring is semiprimitive. -/
 
 namespace CoHopfianSingular
 

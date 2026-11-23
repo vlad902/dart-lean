@@ -397,7 +397,7 @@ inherited verbatim.
 
 Note the sharp contrast with `P_176` (semi-Noetherian, "every `N ≠ ⊥` has a maximal proper
 subideal"), whose condition is about intervals *below* a given ideal: there the correspondence
-gives no control, and `MP_4_P_176` is in fact **false** (Kaplansky's `F + A·1` with `A` a
+gives no control, and `MP_4 P_176` is in fact **false** (Kaplansky's `F + A·1` with `A` a
 `ℚ`-valued valuation domain — see `not_MP_4_P_176` in `P_176/MetaRefutations.lean`).
 The `⊥`/`⊤` asymmetry of the quotient correspondence is exactly what separates the two cells.
 

@@ -14,7 +14,7 @@ universe u
 
 Generic facts about `block h 1 = Σ_{i<h} e_ii ∈ M_ℕ(A)` (moved here from
 `Slop/Rings/R_67/P_52.lean`, where they were first used, so that the proof of Šter's Theorem 5.4
-in `Slop/SterTheorem54/` can share them): its products with an arbitrary `f` are read off
+in this folder can share them): its products with an arbitrary `f` are read off
 entrywise, the corner `block h 1 · f · block h 1` is the block of the top-left entries of `f`,
 and when `f ≡ c·1` modulo rows `≥ h` the lower blocks of `f` are `0` and `c·(1 − block h 1)`.
 Also `matMap`, `Matrix.map` along a non-unital ring map.

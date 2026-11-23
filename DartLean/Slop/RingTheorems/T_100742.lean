@@ -12,9 +12,9 @@ namespace DartLean
 
 The other side, left Ore, already follows from semiprime ∧ right FPF (T_100737).
 
-**Source.**  None found: this project's proof (same search as T_100741, `T_100741`).
+**Source.**  None found: this project's proof.
 
-**Proof** (`DartLean/Slop/FPF/FPFSameSideOre.lean`, left-handed).  As for T_100741, it suffices to have the
+**Proof** (`DartLean/Slop/FPF/FPFSameSideOre.lean`, left-handed).  It suffices to have the
 left Ore condition in the image of `B` in every Pierce stalk, which is a domain
 (`FPFSameSideOre.stalk_domain`).  Stephenson's criterion for the left distributive ring `B` gives
 `α` with `α c = c' t` and `(1 - α) t = d c`; on the stalk either `α ≠ 0`, or `t = d c` with

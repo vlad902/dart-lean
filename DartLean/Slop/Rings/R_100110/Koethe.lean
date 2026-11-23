@@ -53,7 +53,7 @@ keeping the conjunct `∀ x : R, x ∈ I ∨ IsUnit x`, and everything below is 
 neither).  `S` is the R_100110.counterexample ring itself; `J(S) = I` because `I` is a nil ideal, hence
 inside the radical, while every element outside `I` is a unit.
 
-Downstream: `not_MP_2_P_22`, `not_MP_1_P_22`, `not_MP_2_P_49`, `not_MP_1_P_49`.
+Downstream: `not_MP_2_P_22`, `not_MP_2_P_49`.
 -/
 
 /-- Nilness of a set of ring elements, copied verbatim from `Challenge.lean` in the `koethe`

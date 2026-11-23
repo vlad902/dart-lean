@@ -23,7 +23,7 @@ universe u
 /-! ## Products (`MP_5`/`MP_6`) — both **FALSE**
 
 DART records `METAPROP_000006` false for `PROP_000046`; `METAPROP_000005` is unrecorded.  Both are
-refuted here: `not_MP_6_P_46` below, and `not_MP_5_P_46` at the end of this file.
+false; `MP_5` is refuted by `not_MP_5_P_46` at the end of this file.
 
 ### `MP_5` (finite products)
 

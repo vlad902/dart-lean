@@ -28,7 +28,8 @@ universe u
 /-- **The centre (`MP_10`) — FALSE.**  DART-unrecorded (`METAPROP_000010` has no record for
 `PROP_000104`).  *The centre of a left distributive ring need not be distributive.*
 
-Witness: `W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/R_100153.lean`, 6-dimensional over `ℝ`).
+Witness: `W = ℂ[π; conj]/(π³)` (`DartLean/Slop/Rings/R_100153/SkewTruncatedCenter.lean`,
+6-dimensional over `ℝ`).
 Its left ideals form the chain `0 ⊊ Wπ² ⊊ Wπ ⊊ W`, so it is distributive
 (`DartLean.T_74`).  Its centre is `ℝ ⊕ ℂπ²` (central elements have real constant term
 since they commute with `π`), a local ring whose maximal ideal `ℂπ²` is a square-zero

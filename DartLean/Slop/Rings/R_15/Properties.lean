@@ -45,7 +45,8 @@ The route is *not* "unit regular ⟹ clean": `R_15` is **not** unit regular (it 
 Dedekind finite).  Instead:
 
 1. `R_15` is **right self-injective** — `EndSelfInjective.module_injective_op_moduleEnd`, proved
-   by Baer's criterion in `R_15ᵐᵒᵖ` using the splitting `V ≅ V ⊕ V` of `DartLean.R15Split`.
+   by Baer's criterion in `R_15ᵐᵒᵖ` using the splitting `V ≅ V ⊕ V` of
+   `DartLean.R_15.Split`.
    (`R_15` is *not* left self-injective; see that file's module docstring.)
 2. Hence `R_15ᵐᵒᵖ` is left CS (`InjectiveHull.isCSRing_of_injective`).
 3. `R_15ᵐᵒᵖ` is von Neumann regular (`P_14` is symmetric).

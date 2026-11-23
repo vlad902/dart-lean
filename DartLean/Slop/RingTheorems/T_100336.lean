@@ -37,8 +37,9 @@ domains*, J. Algebra (2025), arXiv:2502.12357, **Theorem 4**. Stated exactly as 
 generalization.
 
 * `←` is `T_368` (universally Japanese domain ⟹ N-2), a Prüfer domain being a domain.
-* `→` is Lyu's Theorem 4, `PruferJapanese.isJapanese_of_finiteType_of_prufer` (`Slop/T100336/`).
-  Its Noetherian case is also proved independently, giving `T_100336_of_isNoetherianRing`. -/
+* `→` is Lyu's Theorem 4, `PruferJapanese.isJapanese_of_finiteType_of_prufer`
+  (`DartLean/Slop/RingTheorems/T_100336/`). Its Noetherian case is also proved independently, giving
+  `T_100336_of_isNoetherianRing`. -/
 @[dart_ring_theorem]
 theorem T_100336 : P_138 R ∧ P_112 R ↔ P_139 R ∧ P_112 R := by
   constructor

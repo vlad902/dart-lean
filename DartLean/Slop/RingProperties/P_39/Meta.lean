@@ -122,7 +122,7 @@ subring remark on p. 233), yet it is not a Morita invariant.  It is the cleanest
 **Formalization status.**  The generic reduction is below
 (`not_MP_2_P_39_of_matrix_mul_eq_one`, `matrix_mul_eq_one_comm_of_MP_2_P_39`); instantiated at
 Shepherdson's ring `RING_000035` (now formalized, `DartLean/Slop/Rings/R_35/`) it closes both cells
-unconditionally: `not_MP_2_P_39`/`not_MP_1_P_39` in
+unconditionally: `not_MP_2_P_39` in
 `DartLean/Slop/RingProperties/P_39/MetaRefutations.lean`.  DART could record both cells today with
 no new ring at all. -/
 

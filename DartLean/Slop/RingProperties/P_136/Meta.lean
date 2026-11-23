@@ -213,6 +213,6 @@ images, and `A[[x]]` *is* the `(x)`-adic completion of `A[x]`.)
 `MP_13 P_136` is true: K. Kurano & K. Shimomoto, *Ideal-adic completion of quasi-excellent rings (after Gabber)*,
 Kyoto J. Math. **61** (2021), no. 3, 707–722 (arXiv:1609.09246), Main Theorem 2 (quasi-excellent part: Gabber; universally catenary
 part: Ratliff, *Amer. J. Math.* **91** (1969) 508–528, Thm 3.1, via PSEP ⟺ ICP).  Would also
-give `MP_14_P_136`.  Not formalizable here. -/
+give `MP_14 P_136`.  Not formalizable here. -/
 
 end DartLean

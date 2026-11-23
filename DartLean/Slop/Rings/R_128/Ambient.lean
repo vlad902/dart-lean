@@ -104,9 +104,9 @@ theorem aeval_injective : Function.Injective (aeval (zQ prm 0) : ℚ[X] →ₐ[�
 /-! ## `C` is not local
 
 ⚠ **These declarations are not about `R_128`, and none of them is a DaRT cell.**  `RING_000128`
-is `R_128 = C_M`, which *is* local (`P_23_R_128`); `C = subringC prm`, the ring it localizes, is
-not.  Deliberately **not** named `not_P_23_R_128`: it is not a claim about the ring `R_128`
-denotes and must not be scored as one.
+is `R_128 = C_M`, which *is* local; `C = subringC prm`, the ring it localizes, is
+not.  Deliberately **not** named as a non-locality fact about `R_128`: it is not a claim
+about the ring `R_128` denotes and must not be scored as one.
 
 The witness is `1 + (z₀ − 1)²`, i.e. `1` plus one of `C`'s generators.  Its complement
 `1 − (1 + (z₀ − 1)²) = −(z₀ − 1)²` is a non-unit because `‖z₀ − 1‖ ≤ 1/4 < 1` in `ℤ_[2]`; and it

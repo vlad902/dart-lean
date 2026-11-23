@@ -55,7 +55,7 @@ end
 DART-unrecorded.  For **every** nontrivial `R`, neither `R[X]` nor `R⟦X⟧` is subdirectly
 irreducible: the two-sided ideals `Jₙ = {g | gᵢ = 0 for i < n}` are all nonzero (`Xⁿ ∈ Jₙ`) and
 any `f ≠ 0` with `f_d ≠ 0` escapes `J_{d+1}`, so no nonzero ideal lies below all of them.
-Witness: `ℚ` (`P_178_R_2`), with `RR_167` (`R_7 = ℚ[X]`) and `RR_166` (`R_184 = ℚ⟦X⟧`). -/
+Witness: `ℚ`, with `RR_167` (`R_7 = ℚ[X]`) and `RR_166` (`R_184 = ℚ⟦X⟧`). -/
 
 namespace SubdirectlyIrreducibleChain
 

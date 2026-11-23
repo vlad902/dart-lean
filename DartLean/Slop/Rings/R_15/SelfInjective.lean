@@ -12,7 +12,7 @@ namespace DartLean
 
 `R_15 = End_ℚ(ℚ^{(ℕ)})` satisfies `Module.Injective R_15ᵐᵒᵖ R_15ᵐᵒᵖ`, i.e. `PROP_000080`
 "on the right", by Baer's criterion in `R_15ᵐᵒᵖ` (`DartLean/Slop/Injectivity/EndSelfInjective.lean`); the only
-input beyond the general argument is the splitting `V ≅ V ⊕ V` of `DartLean.R15Split`.
+input beyond the general argument is the splitting `V ≅ V ⊕ V` of `DartLean.R_15.Split`.
 
 `R_15` is **not** left self-injective — see `DartLean/Slop/Rings/R_15/P_80.lean`. -/
 

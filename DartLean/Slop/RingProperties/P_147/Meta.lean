@@ -194,7 +194,7 @@ modules are injective.  See also Cozzens–Faith, *Simple Noetherian Rings*,, CU
 
 **Now unconditional in Lean.**  The witness is `RING_000109` (Cozzens–Faith, *Simple Noetherian
 Rings*, Example 5.22, a skew Laurent ring over `𝔽̄₂`), proved left PCI in
-`DartLean/Slop/Rings/R_109/Properties.lean`; see `not_MP_2_P_147`/`not_MP_1_P_147` in
+`DartLean/Slop/Rings/R_109/Properties.lean`; see `not_MP_2_P_147` in
 `DartLean/Slop/RingProperties/P_147/MetaRefutations.lean`.
 
 **`MP_1` is false a fortiori**, by the contrapositive of `MP_2_of_MP_1`

@@ -26,7 +26,8 @@ DART records `PROP_000099` as `has_on_left = has_on_right = true` for Bergman's 
 the reason *"trivial socle is finitely generated"* on both sides.  So the content is that the
 socle is `⊥`, and `⊥` is (freely) finitely generated.
 
-`B` is a **domain** (`P_8_R_73`), and a domain with nonzero left socle is a division ring
+`B` is a **domain** (the `IsDomain` instance in `R_73/Def.lean`), and a domain with nonzero left
+socle is a division ring
 (`T_279_isDivisionRing_of_socle`, DART's `LOG_000279`).  `B` is not a division ring: for
 `n₀ ∈ S`, `Φ = Φ_{n₀}` is a polynomial, so the constant `Φ ∈ B`, but its inverse in
 `A = ℚ(X)[Y; α]` is the constant `Φ⁻¹`, and `ν_{n₀}(Φ⁻¹) = -1 < 0` puts that outside `B`

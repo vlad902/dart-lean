@@ -33,8 +33,7 @@ DART records `MP_1` (Morita invariance, via the generic `MP_1_of_MP_2_and_MP_8` 
   `MP_8` (full-idempotent case) is a free specialization.
 
 DART records `MP_3`/`MP_6`/`MP_12` as **false** for `PROP_000063` (subrings, arbitrary products,
-polynomial rings), consistent with `MP_5_P_64`/`MP_6_P_64` and `MP_12_P_64` not existing for
-Artinian-ness either — e.g. `ℤ` is a subring of `ℚ` (Artinian) but is not itself Artinian, and
+polynomial rings) — e.g. `ℤ` is a subring of `ℚ` (Artinian) but is not itself Artinian, and
 `k[x]` is a polynomial ring over the Artinian (indeed a field) `k` but is not Artinian. -/
 
 /-- **Matrix rings over an Artinian ring are Artinian.** Direct, with no Morita theory: `Mₙ(R)` is

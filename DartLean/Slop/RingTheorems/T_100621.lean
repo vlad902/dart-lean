@@ -27,7 +27,7 @@ regularity needed).  Suppose `x` is not unit-regular.  Zorn gives a two-sided id
 with `x` not unit-regular modulo `P`; in `S = R ⧸ P` the image `x̄` is not unit-regular but is
 unit-regular modulo every nonzero ideal.  `S` is left semi-Artinian, V on both sides, semiprime,
 so it has a minimal left ideal `S f` (`f` idempotent), and by `VRingDual.finite_leftPart` (the
-double-dual argument of `T_100539`) `f S` is finite-dimensional over `D = f S f`, spanned by
+double-dual argument) `f S` is finite-dimensional over `D = f S f`, spanned by
 `w₁, …, wₙ`.  Each `S wᵢ` is `0` or minimal, so `∑ S wᵢ = S e` with `e` idempotent (Brauer), and
 `wᵢ e = wᵢ`.  Hence `e ∈ H = S f S` and `1 - e ∈ P' = r.ann(f S)`, while `H ∩ P' = 0`
 (semiprime).  If `P' = 0` then `S = ∑ S wᵢ` is semisimple, hence unit-regular; otherwise `x̄` is

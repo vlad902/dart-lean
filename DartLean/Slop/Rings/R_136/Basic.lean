@@ -9,7 +9,7 @@ public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 /-! # Basic API for `R_136 = O_n`, the germs at `0 ∈ ℂⁿ` of holomorphic functions
 
-All statements are about the underlying subring `holomorphicGerms n` (namespace `DartLean.R136`);
+All statements are about the underlying subring `holomorphicGerms n` (namespace `DartLean.R_136`);
 instances are transferred to `R_136 prm` at the end of this file.
 
 * Representatives: `mk F hF` (germ of `F` with `hF : AnalyticAt ℂ F 0`), `exists_rep x`

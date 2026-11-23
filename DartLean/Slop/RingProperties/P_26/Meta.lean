@@ -223,7 +223,7 @@ What survives, and what is left:
   does **not** refute this cell: there `R[X] ⧸ J(R[X]) ≅ k[X]` is a domain, so its only
   idempotents are `0, 1`, which lift.
 
-No Lean statement is recorded in either direction; in particular **no `MP_12_P_26` is
-stated**, since the claim is not known. -/
+No Lean statement is recorded in either direction; in particular **no Lean statement
+of `MP_12 P_26` is made**, since the claim is not known. -/
 
 end DartLean

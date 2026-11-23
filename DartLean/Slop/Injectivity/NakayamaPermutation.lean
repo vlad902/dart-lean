@@ -64,7 +64,7 @@ Write `J = Ring.jacobson R`, so `J` is nilpotent and `R ⧸ J` is semisimple.
 The injective-hull input (existence inside an injective module, Eckmann–Schopf uniqueness,
 indecomposable injective ⟹ uniform) is `DartLean/Slop/Injectivity/InjectiveHull.lean`; the essentiality
 vocabulary is `DartLean/Slop/Injectivity/Essential.lean`; the idempotent/indecomposable dictionary is
-TauCeti's `RingTheory/PrimitiveIdempotent.lean`.  Semiperfect rings and
+TauCeti's `RingTheory/Semisimple/PrimitiveIdempotent.lean`.  Semiperfect rings and
 projective covers are not needed: the top side is handled by lifting idempotents out of
 `R ⧸ J` rather than by projective covers, which is what keeps the counting argument (step 4)
 one-directional.

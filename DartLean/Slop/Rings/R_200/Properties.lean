@@ -16,9 +16,9 @@ section
 
 /-! ### `RING_000200` is involutive
 
-The anti-automorphism of
-`P_162_R_200` becomes an involution once the coefficient twist is semilinear over an involution `s`
-of `K = prm.F` inverting the roots of unity (`P_163_R_200_of_conj`). Such an `s` exists by
+The anti-automorphism making `R_200` self-opposite (`PROP_000162`) becomes an involution once
+the coefficient twist is semilinear over an involution `s` of `K = prm.F` inverting the roots
+of unity (`P_163_R_200_of_conj`). Such an `s` exists by
 Artin–Schreier: `K = F(i)` with `F` real closed, and `s` is complex conjugation
 (`ArtinSchreier.exists_ringEquiv_involutive_inv`).
 -/

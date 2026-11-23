@@ -69,7 +69,7 @@ theorem not_MP_11_P_43 : ¬ MP_11 P_43 := by
 
 /-- `PROP_000043` (finite) does not satisfy `METAPROP_000015` (finite-type commutative
 algebras) — Rule I: `𝔽₂` is a finite field but `𝔽₂[X]` (a finite-type `𝔽₂`-algebra) is
-infinite, the same witness as `not_MP_12_P_43`. -/
+infinite. -/
 @[dart_metaproperty]
 theorem not_MP_15_P_43.{u'} : ¬ MP_15.{u'} P_43 := by
   refine not_MP_15_of_polynomial (R := ULift.{u'} (ZMod 2)) P_43_ulift_zmod2 ?_

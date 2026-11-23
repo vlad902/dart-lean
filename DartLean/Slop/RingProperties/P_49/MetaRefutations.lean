@@ -84,8 +84,7 @@ theorem not_MP_6_P_49 : ¬ MP_6.{u} P_49 := fun h =>
 /-! ## Matrix rings and Morita invariance (`MP_2`/`MP_1`) — **REFUTED**
 
 DART-unrecorded (`METAPROP_000001`/`METAPROP_000002` have no record for `PROP_000049`); **settled**.  **Each of `MP_1 P_49` and `MP_2 P_49` is *equivalent
-to Köthe's conjecture***, exactly as for `P_22` (see `not_MP_2_P_22`) — and the conjecture is **false**, so both cells are **false**: `not_MP_2_P_49` /
-`not_MP_1_P_49` below.
+to Köthe's conjecture***, exactly as for `P_22` (see `not_MP_2_P_22`) — and the conjecture is **false**, so both cells are **false**: `not_MP_2_P_49` below.
 
 The disproof of Köthe's conjecture is vendored and rechecked in this repository
 (`DartLean/Slop/Rings/R_100110/KoetheResolution.lean`, `DartLean/Slop/Rings/R_100110/KoetheLocal.lean`); the reduction to

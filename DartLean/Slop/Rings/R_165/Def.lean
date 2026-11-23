@@ -16,7 +16,7 @@ instance : Ring R_165 := inferInstanceAs (Ring (FreeAlgebra ℚ (Fin 2)))
 
 instance : IsDomain R_165 := inferInstanceAs (IsDomain (FreeAlgebra ℚ (Fin 2)))
 
--- `R_165` is noncommutative (`P_1` is false, see `not_P_1_R_165`), so `ringKrullDim` (which needs
+-- `R_165` is noncommutative (`P_1` is false), so `ringKrullDim` (which needs
 -- `CommSemiring`) is not statable for it. DART also lists "global dimension = 1" but that
 -- dimension has no corresponding lemma name in this repo's template, so it's omitted too.
 

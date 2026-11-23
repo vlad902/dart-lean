@@ -19,7 +19,7 @@ pairwise incomparable (because `xᵢ² ∈ pᵢ` but `xᵢ² ∉ pⱼ` for `j �
 `R_131` is not a field.
 
 This is DART's recorded Krull dimension for `RING_000131`; it is re-exported at the bottom of
-this file as `R_131_krullDim_eq` and consumed by `P_131_R_131`. -/
+this file as `R_131_krullDim_eq`, which is used to show `R_131` is catenary. -/
 
 theorem Xsq_notMem_p131 {i j : ℕ} (h : i ≠ j) : Xsq i ∉ p131 j := by
   rw [mem_p131, coe_Xsq, X_dvd_iff_support]

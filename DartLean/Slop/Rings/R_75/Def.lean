@@ -22,7 +22,7 @@ instance : Ring R_75 := by unfold R_75; infer_instance
 instance : IsDomain R_75 := by unfold R_75; infer_instance
 
 -- `ringKrullDim` needs `[CommSemiring R]`: `ℍ[ℤ]` is genuinely noncommutative
--- (`i * j = k ≠ -k = j * i`, see `not_P_1_R_75`), so it has no such instance and this dimension
+-- (`i * j = k ≠ -k = j * i`), so it has no such instance and this dimension
 -- fact is not statable here.
 
 /-- The unit quaternion `i`. -/

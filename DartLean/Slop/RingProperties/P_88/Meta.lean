@@ -38,7 +38,7 @@ send a principal ideal to a 2-generated one, which is why this does not work; th
 `spanIdeal`/`cornerIdeal` pair introduced later for `P_110` does not have that defect.
 
 `MP_2` (matrix rings) is *not* proved here — `Mₙ(R)` is not a corner of `R` — and is genuinely
-harder for ACCP.  It is now **settled false** and formalized (`not_MP_2_P_88`, `not_MP_1_P_88` in
+harder for ACCP.  It is now **settled false** and formalized (`not_MP_2_P_88` in
 `MetaRefutations.lean`); see the `MP_1`/`MP_2` section at the end of this file. -/
 
 /-- **`MP_7` for `P_88` (ACC on principal left ideals)**: *every* corner `eRe` of a ring with ACC on

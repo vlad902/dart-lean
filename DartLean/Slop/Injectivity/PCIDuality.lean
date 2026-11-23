@@ -443,7 +443,7 @@ theorem projective_of_fg_of_op [IsNoetherianRing Rᵐᵒᵖ]
         (orthogonallyFinite_matrix_of_hasFiniteUniformDimension hdim n)))
   exact isLeftSemihereditaryRing_of_op_of_orthogonallyFinite hR horth L hL
 
-/-- **Cozzens–Faith 6.25** (`T_100205`): a **left Ore** (`P_94.left`) ring that is **right PCI** is
+/-- **Cozzens–Faith 6.25**: a **left Ore** (`P_94.left`) ring that is **right PCI** is
 **left Noetherian**.  If `R` is not semisimple it is a right Noetherian, right hereditary domain
 (Damiano); Small's theorem makes finitely generated left ideals projective
 (`projective_of_fg_of_op`); `R ⧸ a R` is semisimple of finite length (Damiano/Osofsky–Smith),
