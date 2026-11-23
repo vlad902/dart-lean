@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_100030.Def
-public import DartLean.Slop.Rings.R_100021.Def
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.PowerSeries.PowerSeriesInjective
@@ -30,11 +29,6 @@ Engine: `DartLean/Slop/Rings/R_100030/Def.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_9_P_83.{u} : ¬ MP_9.{u} P_83 :=
   fun h => not_P_83_nlIdealLoc (h (Submonoid.powers idS) P_83_nlIdeal)
-
-/-- **Centres — REFUTED.**  `R = [[∏_p 𝔽_p, ∏_p 𝔽_p], [0, ℤ]]` is co-Hopfian, its centre `ℤ` is not
-(`DartLean/Slop/Rings/R_100021/Def.lean`). -/
-@[dart_metaproperty]
-theorem not_MP_10_P_83.{u} : ¬ MP_10.{u} P_83 := R_100021.not_MP_10
 
 section
 

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.Endomorphism.KaplanskyCenter
+public import DartLean.Slop.Socle.SocleZeroCells
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Rings.R_182.Subsets
 public import Mathlib.Algebra.Order.Algebra
@@ -15,16 +15,6 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 /-! # Hand-written relation-witnessed refutations for `P_101` -/
 
 namespace DartLean
-
-/-- `PROP_000101` does not pass to the centre (`METAPROP_000010`). DART-unrecorded. Witness:
-Kaplansky's ring `R = F + A·1 ⊆ End_K(K^(ℕ))` (Lam, GTM 131, (11.21)) with `Z(R) ≅ A`
-(`KaplanskyCenter`), `A = ℤ_(2) ⊆ ℚ`: every nonzero left ideal of `R` contains a rank-one idempotent
-generating a minimal left ideal, while `soc(ℤ_(2)) = 0`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_101.{u} : ¬ MP_10.{u} P_101 :=
-  KaplanskyCenter.not_MP_10 KaplanskyCenter.Z2
-    (P_101.ulift_iff.mpr (KaplanskyCenter.P_101_left KaplanskyCenter.Z2))
-    (fun h => KaplanskyCenter.not_P_101_Z2 (P_101.ulift_iff.mp h))
 
 section
 

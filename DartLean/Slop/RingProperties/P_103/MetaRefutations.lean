@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_103.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_63.LocalizationAway2
-public import DartLean.Slop.PI.JensenJondrupCenter
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Products.PiBooleanProducts
 public import Mathlib.Algebra.Order.Algebra
@@ -23,16 +22,6 @@ namespace DartLean
 theorem not_MP_9_P_103.{u} : ¬ MP_9.{u} P_103 :=
   LocR63.localizationOf.not_MP_9 (P_103.ulift_iff.mpr LocR63.P_103_R_63T)
     (fun h => LocR63.not_P_103_Z2 (P_103.ulift_iff.mp h))
-
-/-- `PROP_000103` (finitely cogenerated) is **not** inherited by centres (`METAPROP_000010`):
-Jensen–Jøndrup-type witness `R = {[[a, b, c], [0, s a, 0], [0, 0, a]]} ⊆ M₃(ℚ(t₀, t₁, …))`
-(`s : tᵢ ↦ tᵢ₊₁`) is left Artinian, hence has `P_103`, while its centre `{a + c v : s a = a}`
-does not: `Z(R)` has infinite uniform dimension (`not_P_85_Z`, via `T_278`).
-See `DartLean/Slop/PI/JensenJondrupCenter.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_103.{u} : ¬ MP_10.{u} P_103 :=
-  JensenJondrupCenter.not_MP_10_of JensenJondrupCenter.P_103_left_R
-    JensenJondrupCenter.not_P_103_Z
 
 section
 

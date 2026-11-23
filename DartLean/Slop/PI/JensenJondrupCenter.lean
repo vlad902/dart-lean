@@ -2,13 +2,11 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.Polynomial.ShiftField
-public import DartLean.Slop.Modules.FinitelyCogenerated
 public import DartLean.Slop.RingTheorems.T_9
 public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_11
 public import DartLean.Slop.RingTheorems.T_115
 public import DartLean.Slop.RingTheorems.T_519
-public import DartLean.Slop.RingTheorems.T_278
 public import DartLean.Slop.RingTheorems.T_520
 
 @[expose] public section
@@ -31,7 +29,7 @@ i.e. `K ⊕ Ku ⊕ Kv` with `u a = s(a) u`, `v a = a v`, `u² = v² = uv = vu = 
   `N = K v` of `Z(R)` is not finitely generated, it is the socle of `Z(R)`, and the lines
   `Z(R)·(t₀ⁿ v)` form an infinite independent family of ideals.
 
-Consequently `MP_10` fails for `P_63, P_64, P_85, P_86, P_87, P_99, P_103, P_170`. -/
+Consequently `MP_10` fails for `P_63, P_64, P_85, P_86, P_87, P_99, P_170`. -/
 
 universe u
 
@@ -339,10 +337,9 @@ theorem not_P_99_Z : ¬ P_99.left Z.{u} := fun h => not_fg_N (socle_Z.{u} ▸ h)
 theorem not_P_86_Z : ¬ P_86.left Z.{u} := fun h => not_P_85_Z h.1
 theorem not_P_64_Z : ¬ P_64.left Z.{u} := fun h => not_P_86_Z (T_10 h)
 theorem not_P_63_Z : ¬ P_63.left Z.{u} := fun h => not_P_64_Z (T_9 h)
-theorem not_P_103_Z : ¬ P_103.left Z.{u} := fun h => not_P_85_Z (T_278 h)
 theorem not_P_170_Z : ¬ P_170.left Z.{u} := fun h => not_P_85_Z (T_520 h)
 
-/-! ### Upstairs: `R` has all eight properties -/
+/-! ### Upstairs: `R` has all seven properties -/
 
 theorem P_63_left_R : P_63.left R.{u} := isArtinianRing_R
 theorem P_64_left_R : P_64.left R.{u} := T_9 P_63_left_R
@@ -350,9 +347,6 @@ theorem P_86_left_R : P_86.left R.{u} := T_10 P_64_left_R
 theorem P_85_left_R : P_85.left R.{u} := P_86_left_R.1
 theorem P_87_left_R : P_87.left R.{u} := T_11 P_64_left_R
 theorem P_99_left_R : P_99.left R.{u} := T_115 P_85_left_R
-theorem P_103_left_R : P_103.left R.{u} :=
-  have : IsArtinianRing R.{u} := isArtinianRing_R
-  P_103_left_of_isArtinianRing R.{u}
 theorem P_170_left_R : P_170.left R.{u} := T_519 P_63_left_R
 
 /-- **Generic `MP_10` refutation** from the Jensen–Jøndrup-type ring `R`. -/

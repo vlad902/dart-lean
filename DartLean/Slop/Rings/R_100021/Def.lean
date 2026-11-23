@@ -1,12 +1,10 @@
 module
 
 public import DartLean.Slop.Triangular.TriangularRefutations
-public import DartLean.Slop.Triangular.TriangularCorner
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Rings.R_1.Def
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Group.Pi.Units
-public import DartLean.Slop.Framework.RingRelationMeta
 
 /-!
 # A co-Hopfian triangular ring with a non-co-Hopfian corner and centre
@@ -31,7 +29,6 @@ replaced by `∏_p 𝔽_p` (the argument only needs the vectors `ε_p`).
 
 @[expose] public section
 
-universe u
 
 namespace DartLean
 
@@ -168,21 +165,6 @@ theorem not_P_83_left_R_1 : ¬ P_83.left R_1 := by
     exact this)
   have := Int.isUnit_iff.mp h2
   omega
-
-/-- `Z(ULift R) ≅ ULift ℤ`. -/
-noncomputable def centerULiftEquiv : Subring.center (ULift.{u} R) ≃+* ULift.{u} R_1 :=
-  ((Subring.centerCongr (ULift.ringEquiv (R := R))).trans centerEquiv.symm).trans
-    (ULift.ringEquiv (R := ℤ)).symm
-
-/-- **`MP_7` fails for `P_83`**: `R` is co-Hopfian, its corner `E₂₂ R E₂₂ ≅ ℤ` is not. -/
-theorem not_MP_7 : ¬ MP_7.{u} P_83 :=
-  (Triangular.cornerOf_B (A := B) (B := ℤ) (N := N) : CornerOf R_1 R).not_MP_7
-    (P_83.ulift_iff.mpr P_83_R) (fun h => not_P_83_left_R_1 (P_83.ulift_iff.mp h))
-
-/-- **`MP_10` fails for `P_83`**: `R` is co-Hopfian, its centre `ℤ` is not. -/
-theorem not_MP_10 : ¬ MP_10.{u} P_83 := fun h =>
-  not_P_83_left_R_1 (P_83.ulift_iff.mp
-    (P_83.well_defined centerULiftEquiv (h (P_83.ulift_iff.mpr P_83_R))))
 
 end R_100021
 

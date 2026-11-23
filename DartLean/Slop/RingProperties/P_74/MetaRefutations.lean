@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingProperties.P_74.Meta
 public import DartLean.Slop.Products.PiCentralIdempotent
-public import DartLean.Slop.Endomorphism.KaplanskyCenter
 public import DartLean.Slop.Matrix.CornerZero
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
@@ -71,16 +70,6 @@ DaRT does not record `METAPROP_000006` for `PROP_000074` (only `MP_5`). -/
 @[dart_metaproperty]
 theorem not_MP_5_P_74.{u} : ¬ MP_5.{u} P_74 :=
   not_MP_5_of_qWitness_pair P_74_qWitness not_P_74_piPairWitness
-
-/-- `PROP_000074` does not pass to the centre (`METAPROP_000010`). DART-unrecorded. Witness:
-Kaplansky's ring `R = F + A·1 ⊆ End_K(K^(ℕ))` (Lam, GTM 131, (11.21)) with `Z(R) ≅ A`
-(`KaplanskyCenter`), `A = ℤ_(2) ⊆ ℚ`: `R` is left primitive (`V` is a faithful simple module) while
-`ℤ_(2)` is a commutative non-field (`T_168`). -/
-@[dart_metaproperty]
-theorem not_MP_10_P_74.{u} : ¬ MP_10.{u} P_74 :=
-  KaplanskyCenter.not_MP_10 KaplanskyCenter.Z2
-    (P_74.ulift_iff.mpr (KaplanskyCenter.P_74_left KaplanskyCenter.Z2))
-    (fun h => KaplanskyCenter.not_P_74_Z2 (P_74.ulift_iff.mp h))
 
 section
 

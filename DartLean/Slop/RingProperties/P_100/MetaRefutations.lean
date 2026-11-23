@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_100.Def
-public import DartLean.Slop.Endomorphism.KaplanskyCenter
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Rings.R_182.Subsets
 public import Mathlib.Combinatorics.Matroid.Init
@@ -20,16 +19,6 @@ public import Mathlib.Topology.MetricSpace.Bounded
 /-! # Hand-written relation-witnessed refutations for `P_100` -/
 
 namespace DartLean
-
-/-- `PROP_000100` does not pass to the centre (`METAPROP_000010`). DART-unrecorded. Witness:
-Kaplansky's ring `R = F + A·1 ⊆ End_K(K^(ℕ))` (Lam, GTM 131, (11.21)) with `Z(R) ≅ A`
-(`KaplanskyCenter`), `A = ℤ_(2) ⊆ ℚ`: `soc(R) ⊇ R e ≠ 0` for a rank-one idempotent `e` while the
-domain `ℤ_(2)` (non-unit `2`) has zero socle. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_100.{u} : ¬ MP_10.{u} P_100 :=
-  KaplanskyCenter.not_MP_10 KaplanskyCenter.Z2
-    (P_100.ulift_iff.mpr (KaplanskyCenter.P_100_left KaplanskyCenter.Z2))
-    (fun h => KaplanskyCenter.not_P_100_Z2 (P_100.ulift_iff.mp h))
 
 section
 

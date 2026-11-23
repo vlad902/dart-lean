@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.Endomorphism.EndPrimitive
 public import DartLean.Slop.Endomorphism.EndRankOneSocle
-public import DartLean.Slop.Socle.SocleZeroCells
 public import DartLean.Slop.Rings.R_100103.CenterTopRegular
 public import DartLean.Slop.Rings.R_100180.Def
 public import DartLean.Slop.RingProperties.P_6.Def
@@ -10,8 +8,6 @@ public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.RingProperties.P_22.Def
 public import DartLean.Slop.RingProperties.P_49.Def
 public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.RingProperties.P_100.Def
-public import DartLean.Slop.RingTheorems.T_168
 public import DartLean.RingMetaProperty
 
 @[expose] public section
@@ -36,8 +32,7 @@ Noncommutative Rings*, GTM 131, 2nd ed., (11.21)):
   scalar `c·1`, and `(c - a)·1` has finite rank only if `c = a` (`V` is infinite-dimensional).
 
 So any property that `R` inherits from these facts but that `A` lacks is not inherited by centres
-(`not_MP_10`).  Instances used downstream: `A = ℤ_(2) ⊆ ℚ` (local domain, `J ≠ 0` not nil, zero
-socle, not primitive) and `A ≅ R_100180.T` (a local domain with `𝔪 = 𝔪² ≠ 0`, not
+(`not_MP_10`).  Instances used downstream: `A = ℤ_(2) ⊆ ℚ` (local domain, `J ≠ 0` not nil) and `A ≅ R_100180.T` (a local domain with `𝔪 = 𝔪² ≠ 0`, not
 semi-Noetherian) inside its fraction field.
 -/
 
@@ -184,9 +179,6 @@ theorem rankOne_mem_range (i : ℕ) (w : ℕ →₀ K) : rankOne i w ∈ Set.ran
 theorem jacobson_eq_bot : Ring.jacobson (kap A) = ⊥ :=
   jacobson_eq_bot_of_rankOne _ (subtype_injective A) (rankOne_mem_range A)
 
-theorem P_74_left : P_74.left (kap A) :=
-  EndFinsupp.P_74_left_of_rankOne _ (subtype_injective A) (rankOne_mem_range A)
-
 theorem P_6_kap : P_6 (kap A) := jacobson_eq_bot A
 
 theorem P_21_kap : P_21 (kap A) := by
@@ -213,24 +205,6 @@ theorem P_49_kap : P_49 (kap A) := by
   obtain ⟨y, hid, hne, -⟩ :=
     exists_idempotent_atom _ (subtype_injective A) (rankOne_mem_range A) hx0
   exact ⟨y * x, I.smul_mem y hxI, hid, hne⟩
-
-theorem P_101_left : P_101.left (kap A) := by
-  intro I hI hcon
-  obtain ⟨x, hxI, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
-  obtain ⟨y, -, hne, hatom⟩ :=
-    exists_idempotent_atom _ (subtype_injective A) (rankOne_mem_range A) hx0
-  have hmem : y * x ∈ Ring.socle (kap A) ⊓ I :=
-    ⟨le_socle_of_isAtom hatom (Ideal.mem_span_singleton_self _), I.smul_mem y hxI⟩
-  rw [hcon, Submodule.mem_bot] at hmem
-  exact hne hmem
-
-theorem P_100_left : P_100.left (kap A) := by
-  intro hbot
-  obtain ⟨y, -, hne, hatom⟩ :=
-    exists_idempotent_atom _ (subtype_injective A) (rankOne_mem_range A) (one_ne_zero (α := kap A))
-  have := le_socle_of_isAtom hatom (Ideal.mem_span_singleton_self (y * 1))
-  rw [hbot, Submodule.mem_bot] at this
-  exact hne this
 
 /-! ### The centre is `A` -/
 
@@ -349,16 +323,6 @@ theorem not_P_97_Z2 : ¬ P_97.left Z2 := by
   obtain ⟨n, hn⟩ := h (fun _ => 2) (fun _ => two_mem_jacobson)
   rw [List.prod_ofFn, Fin.prod_const] at hn
   exact not_isNilpotent_two ⟨_, hn⟩
-
-theorem not_P_74_Z2 : ¬ P_74.left Z2 := fun h =>
-  not_isUnit_two ((T_168 ⟨(inferInstance : IsMulCommutative Z2), Or.inl h⟩ :
-    IsDivisionRing Z2).forall_isUnit _ two_ne_zero')
-
-theorem socle_Z2 : Ring.socle Z2 = ⊥ := socle_eq_bot_of_not_isUnit two_ne_zero' not_isUnit_two
-
-theorem not_P_100_Z2 : ¬ P_100.left Z2 := not_P_100_of_socle_eq_bot socle_Z2
-
-theorem not_P_101_Z2 : ¬ P_101.left Z2 := not_P_101_of_socle_eq_bot socle_Z2
 
 /-! ### A centre that is not semi-Noetherian -/
 
