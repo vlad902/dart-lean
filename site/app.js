@@ -422,20 +422,27 @@ function propWhy(ring, p, right) {
   return `why/${ring}/P_${p}${D.props[p].sym ? "" : right ? "/right" : "/left"}`;
 }
 
+// Atom `a` at `ring`: from `D.prov.atoms.length` on, the ring's own local value statements.
+function atomAt(ring, a) {
+  const N = D.prov.atoms.length;
+  return a < N ? D.prov.atoms[a] : ((D.prov.local || {})[ring] || [])[a - N];
+}
+
 // What a subset/dimension atom says on side `right`: kind, DaRT id, whether about Rᵒᵖ.
 function valueInfo(atom, right) {
   const op = !!atom.op || right === 1;
   if (atom.k === "d") return {k: "d", id: atom.ids[0], op};
-  if (atom.op) return {k: "s", id: right ? null : atom.ids[0], op, base: atom.ids[0]};
-  return {k: "s", id: atom.ids[right], op, base: atom.ids[0]};
+  const base = atom.base ?? atom.ids[0];
+  if (atom.op) return {k: "s", id: right ? null : atom.ids[0], op, base};
+  return {k: "s", id: atom.ids[right], op, base};
 }
 
 // The fact [atom, right] stating that subset/dimension `id` (on side `right`, for a dimension)
 // of `ring` has value `value`, if the closure records it.
 function valueAtom(ring, k, id, right, value) {
-  const m = whyMap(ring);
-  for (let a = 0; a < D.prov.atoms.length; a++) {
-    const atom = D.prov.atoms[a];
+  const m = whyMap(ring), n = D.prov.atoms.length + ((D.prov.local || {})[ring] || []).length;
+  for (let a = 0; a < n; a++) {
+    const atom = atomAt(ring, a);
     if (typeof atom === "number" || atom.k !== k || atom.eq || atom.v !== value) continue;
     for (const rt of [0, 1]) {
       const info = valueInfo(atom, rt);
@@ -454,7 +461,7 @@ function valueWhy(ring, k, id, right, cell) {
 
 // The statement of a fact, without its truth value.
 function factText(ring, a, right) {
-  const atom = D.prov.atoms[a];
+  const atom = atomAt(ring, a);
   if (typeof atom === "number") {
     const P = D.props[atom];
     const side = P.sym ? "" : right ? "right " : "left ";
@@ -472,7 +479,7 @@ function factText(ring, a, right) {
 
 // The Lean-proof source of an input fact, if it is a stated cell.
 function inputSource(ring, a, right) {
-  const atom = D.prov.atoms[a], r = D.rings[ring];
+  const atom = atomAt(ring, a), r = D.rings[ring];
   if (typeof atom === "number") {
     const c = r.props[atom];
     const cell = !c ? null : D.props[atom].sym ? c : c[right];
@@ -480,7 +487,8 @@ function inputSource(ring, a, right) {
   } else if (!atom.eq) {
     const info = valueInfo(atom, right);
     const cell = info.k === "s" ? r.subsets[info.id] : (r.dims[info.id] || [])[info.op ? 1 : 0];
-    if (cell && cell[1] && cell[0] === atom.v) return originIcon(cell);
+    // a local statement's value may print differently from the cell's (`↑m` for the ideal `m`)
+    if (cell && cell[1] && (cell[0] === atom.v || a >= D.prov.atoms.length)) return originIcon(cell);
   }
   return '<span class="note" title="a fact given to the closure without a tagged declaration for this cell">input</span>';
 }
@@ -531,6 +539,17 @@ function mirrorTheorem(t) {
   return [t[0], t[1], t[2].map(flip), t[3].map(flip), ...t.slice(4)];
 }
 
+// A ring's copy of one of its own values (`local.R_<n>`): along an equation between two
+// subsets/dimensions, from R to Rᵒᵖ, or between the left and right value of a dimension.
+function localRuleText(ring, lits) {
+  const atoms = lits.map(([a]) => atomAt(ring, a));
+  if (atoms.some(x => typeof x === "object" && x.eq)) return ruleText("copy");
+  if (atoms.some(x => typeof x === "number")) return ruleText("valAnti");
+  if (atoms.every(x => x.k === "s"))
+    return "the subset of Rᵒᵖ is the image of the same subset of R under the bijection R → Rᵒᵖ";
+  return ruleText("valSymm");
+}
+
 // The rule behind a closure step; `lits` (the step's literals) tells a theorem's mirror image apart.
 function ruleText(name, lits) {
   const T = name.match(/^T_\d+(?:_\d+)?$/);
@@ -548,10 +567,39 @@ function ruleText(name, lits) {
   if (kind === "anti") return `on an anti-automorphic ring (${propLink(162)}), ${propLink(arg.slice(2))} holds on the left iff on the right`;
   if (kind === "comm") return `DaRT defines ${propLink(arg.slice(2))} only for commutative rings, so a ring that is not commutative lacks it`;
   if (kind.startsWith("excl")) return "two different values of the same subset/dimension exclude each other";
-  if (kind.startsWith("copy")) return "an equation between two subsets/dimensions carries their values across";
+  if (kind === "local") return localRuleText(Number(arg.slice(2)), lits);
+  if (kind.startsWith("copy")) return "equal subsets/dimensions have the same value";
   if (kind.startsWith("valSymm")) return "this subset/dimension is the same on both sides";
   if (kind.startsWith("valAnti")) return `on an anti-automorphic ring (${propLink(162)}), left and right values agree`;
   return esc(name);
+}
+
+// Schema step `step` deciding (ring, a, right) as `v`: the rule's text and the premises' lines.
+// A copy along an equation (`X = Y`, `X = v` ⟹ `Y = v`) whose equation a rule derives shows that
+// rule in its place: "by T_n: …", T_n's premises, then `X = v`. A copy that refutes an equation
+// (`X = v`, `Y ≠ v` ⟹ `X ≠ Y`) says so.
+function schemaStep(ring, a, right, v, step) {
+  const lits = D.prov.schemas[step].map(x => [x >> 2, (x >> 1) & 1, x & 1]);
+  const rule = D.prov.rules[D.prov.schemaRule[step]], copy = /^(copy|local)[._]/.test(rule);
+  const seen = new Set(), premises = [];
+  let eq = null;
+  for (const [la, lr, pos] of lits) {
+    const key = la * 2 + lr;
+    if ((la === a && lr === right && pos === v) || seen.has(key)) continue;
+    seen.add(key);
+    const x = atomAt(ring, la);
+    if (copy && typeof x === "object" && x.eq) eq = [la, lr];
+    else premises.push(factLine(ring, la, lr));
+  }
+  const [ev, estep] = eq ? whyMap(ring).get(eq[0] * 2 + eq[1]) || [] : [];
+  if (eq && ev === 1 && estep >= 0) {
+    const e = schemaStep(ring, eq[0], eq[1], ev, estep);
+    return {rule: e.rule, premises: e.premises.concat(premises)};
+  }
+  if (eq) premises.unshift(factLine(ring, eq[0], eq[1]));
+  const concl = atomAt(ring, a);
+  return {rule: copy && typeof concl === "object" && concl.eq
+    ? "the two sides have different values, so they are not equal" : ruleText(rule, lits), premises};
 }
 
 // Why the fact (ring, atom, right) was decided: the step and the facts it used.
@@ -560,16 +608,8 @@ function explain(ring, a, right) {
   if (step === null) return '<p class="note">Not decided.</p>';
   if (step === -1) return `<p>Input fact ${inputSource(ring, a, right)}</p>`;
   if (step >= 0) {
-    const lits = D.prov.schemas[step].map(x => [x >> 2, (x >> 1) & 1, x & 1]);
-    const seen = new Set(), premises = [];
-    for (const [la, lr, pos] of lits) {
-      const key = la * 2 + lr;
-      if ((la === a && lr === right && pos === v) || seen.has(key)) continue;
-      seen.add(key);
-      premises.push(`<li>${factLine(ring, la, lr)}</li>`);
-    }
-    return `<p>${ruleText(D.prov.rules[D.prov.schemaRule[step]], lits)}</p>` +
-      (premises.length ? `<ul>${premises.join("")}</ul>` : "");
+    const {rule, premises} = schemaStep(ring, a, right, v, step);
+    return `<p>${rule}</p>` + (premises.length ? `<ul>${premises.map(l => `<li>${l}</li>`).join("")}</ul>` : "");
   }
   const [src, , kind, val, j] = D.prov.links[-2 - step];
   const rr = D.prov.relations[j];

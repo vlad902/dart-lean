@@ -3,8 +3,6 @@ citation:
 - CITE
 concs: ring_deduced("has",2,79) AND ring_deduced("has",3,79)
 hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,84) AND ring_deduced("has",3,76) AND ring_deduced("has",3,170)
-readable: ring is duo on the left AND ring is duo on the right AND ring is uniserial on the right
-  AND ring is linearly compact on the right ===> ring is finitely pseudo-Frobenius on the left
-  AND ring is finitely pseudo-Frobenius on the right
+readable: ring is duo on the left AND ring is duo on the right AND ring is uniserial ring on the right AND ring is linearly compact on the right ===> ring is finitely pseudo-Frobenius on the left AND ring is finitely pseudo-Frobenius on the right
 symmetric: false
 variety: 0

@@ -27,8 +27,12 @@ Output layout (compact, everything keyed by DaRT number as a string):
     prov:   why the closure decides each fact, from closure.json's `closure.provenance`:
             atoms[a]   property number (int), or a subset/dimension value statement
                        {k: "s"|"d", ids: [id about R, id about Rᵐᵒᵖ] (null: none), v: value, eq,
-                       op: stated about Rᵐᵒᵖ (then ids = [its id, null])}
-            rules[g]   rule name ("T_40", "symm.P_1", "excl_3_26", ...)
+                       op: stated about Rᵐᵒᵖ (then ids = [its id, null]),
+                       base: the subset's id, when op and its id is null}
+            local[ring][j]  atom len(atoms) + j at that ring: a value statement about the ring's
+                       own members (`jacobson R = ↑m`), in the same form, read on the left only
+            rules[g]   rule name ("T_40", "symm.P_1", "excl_3_26", "local.R_216": a ring's copies
+                       of its local values, ...)
             schemas[i] clause of rule schemaRule[i], each literal atom*4 + right*2 + positive
             links[i]   [src ring, dst ring, kind, value, relation index]; relations[j] = "RR_<n>"
             why[ring]  flat [atom*2 + right, value, step, ...]: step -1 = input fact,
@@ -134,12 +138,41 @@ def provenance(P: dict) -> dict:
         for src, dst, kind, val in r["links"]:
             links.append([ring_num[src], ring_num[dst], kind, val, j])
         loff.append(len(links))
+    # a ring's copies of its local values: rule `local.R_<n>`, schemas after the rules' ones
+    roff = []
+    for r in P["ring_rules"]:
+        roff.append(len(schemas))
+        rules.append(f"local.R_{num(r['ring'])}")
+        for sch in r["schemas"]:
+            schemas.append([a * 4 + rt * 2 + pos for a, rt, pos in sch])
+            schema_rule.append(len(rules) - 1)
+    # local atom j of a ring is atom len(atoms) + j there; the DaRT id of a subset head, for a
+    # statement about Rᵐᵒᵖ that is no DaRT cell
+    head_id = {a["head"]: a["dart"]["id"] for L in P["local_atoms"] for a in L["atoms"]
+               if not a["op"] and a["dart"]}
+
+    def local_atom(a):
+        rd = a["dart"]
+        k = rd["kind"][0] if rd else "s"
+        out = {"k": k, "v": show_value(a["value"], k, rd and rd["id"]), "eq": False}
+        if k == "d":
+            out["ids"] = [rd["id"], rd["id"]]
+            if a["op"]:
+                out["op"] = True
+        elif rd:
+            out["ids"] = [rd["id"], None]
+        else:
+            out.update(ids=[None, None], op=True, base=head_id[a["head"]])
+        return out
+
+    local = {ring_num[L["ring"]]: [local_atom(a) for a in L["atoms"]] for L in P["local_atoms"]}
     why = {}
-    for ring, a, rt, val, kind, g, *i in P["facts"]:
-        step = -1 if kind == "u" else soff[g] + i[0] if kind == "s" else -2 - (loff[g] + i[0])
+    for ring, a, rt, val, kind, g, *i in P["facts"] + P["local_facts"]:
+        step = (-1 if kind == "u" else soff[g] + i[0] if kind == "s" else roff[g] + i[0]
+                if kind == "r" else -2 - (loff[g] + i[0]))
         why.setdefault(ring_num[ring], []).extend([a * 2 + rt, val, step])
-    return {"atoms": [atom(a) for a in P["atoms"]], "rules": rules, "schemas": schemas,
-            "schemaRule": schema_rule, "links": links,
+    return {"atoms": [atom(a) for a in P["atoms"]], "local": local, "rules": rules,
+            "schemas": schemas, "schemaRule": schema_rule, "links": links,
             "relations": [r["name"].split(".")[-1] for r in P["relations"]], "why": why}
 
 

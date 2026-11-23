@@ -2,7 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,64)
 hyps: ring_deduced("has",0,134) AND ring_deduced("has",2,170) AND ring_deduced("has",2,89)
-readable: ring is J-2 AND ring is linearly compact on the left AND ring has ACC on annihilators
-  on the left ===> ring is Noetherian on the left
+readable: ring is J-2 AND ring is linearly compact on the left AND ring is ACC annihilator on the left ===> ring is Noetherian on the left
 symmetric: false
 variety: 0
