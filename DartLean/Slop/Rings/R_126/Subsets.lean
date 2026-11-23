@@ -33,12 +33,6 @@ theorem R_126_primeRadical_eq (prm : R_126.Param) :
     (primeRadical (R_126 prm) : Set ((R_126 prm))) = {x : (R_126 prm) | TrivSqZeroExt.fst x = 0} :=
   Set.ext fun y => R_126_mem_primeRadical_iff (x := y)
 
-/-- The Jacobson radical of `R_126`: its prime radical, the radical being nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_126_jacobson_eq (prm : R_126.Param) :
-    (Ring.jacobson (R_126 prm) : Set (R_126 prm)) = {x : R_126 prm | TrivSqZeroExt.fst x = 0} :=
-  (T_100448 (P_21_R_126 prm)).trans (R_126_primeRadical_eq prm)
-
 /-- A unit of `[[ℤ, S/M], [0, S]]` (`S = A₁(ℚ)`) is a matrix with diagonal entries units:
 `±1 ∈ ℤ` and a nonzero scalar of the Weyl algebra. -/
 theorem R_126_mem_units_iff (prm : R_126.Param) (x : R_126 prm) :

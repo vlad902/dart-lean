@@ -138,13 +138,6 @@ theorem R_23_singularIdeal_eq :
 `R_23` is commutative, so `op : R_23 → R_23ᵐᵒᵖ` is a ring isomorphism and both right-hand cells
 are the `op`-image of the left-hand ones (`DartLean/Slop/Socle/SubsetsOpposite.lean`). -/
 
-/-- **DART's `SUBSET_000007` for `RING_000023`**: the *right* socle is again the "even weight"
-elements, `op '' 𝔪`. -/
-@[dart_ring_fact]
-theorem R_23_socle_op_eq :
-    (Ring.socle R_23ᵐᵒᵖ : Set R_23ᵐᵒᵖ) = MulOpposite.op '' (m_23 : Set R_23) :=
-  coe_socle_op_eq _ (by rw [R_23_socle_eq])
-
 /-- **DART's `SUBSET_000005` for `RING_000023`**: the *right* singular ideal is again the
 "even weight" elements, `op '' 𝔪`. -/
 @[dart_ring_fact]

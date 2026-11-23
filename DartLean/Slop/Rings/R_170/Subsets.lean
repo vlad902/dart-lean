@@ -51,11 +51,6 @@ theorem R_170_jacobson_eq : (Ring.jacobson R_170 : Set R_170) = U_170 := by
     exact ⟨⟨1 + y * x * z, 1 - y * x * z, by rw [hkey, h0, sub_zero],
       by rw [hkey2, h0, sub_zero]⟩, rfl⟩
 
-/-- The prime radical of `R_170`: its Jacobson radical, which is nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_170_primeRadical_eq : (primeRadical R_170 : Set R_170) = U_170 :=
-  (T_100448 P_21_R_170).symm.trans R_170_jacobson_eq
-
 namespace R_170
 
 open MulOpposite

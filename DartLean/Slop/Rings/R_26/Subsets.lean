@@ -45,14 +45,6 @@ theorem R_26_primeRadical_eq :
         R_26T.eps (x : Unitization ℤ R_26T).snd = 0} :=
   (T_100448 P_21_R_26).symm.trans R_26_jacobson_eq
 
-/-- The nilpotents of `R_26`: its prime radical, `R_26` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_26_nilpotents_eq :
-    nilpotents R_26 =
-      {x : R_26 | (x : Unitization ℤ R_26T).fst = 0 ∧
-        R_26T.eps (x : Unitization ℤ R_26T).snd = 0} :=
-  (T_100030 P_34_R_26).symm.trans R_26_primeRadical_eq
-
 /-- The units of `D(ℤ, F₂[S])`: the `ℤ`-coordinate is `±1` and the `F₂[S]`-coordinate has
 augmentation `0`.  (`R_26 ↠ ℤ × F₂`, `(n, u) ↦ (n, n + ε u)`, has kernel `J(R_26)`.) -/
 theorem R_26_mem_units_iff (x : R_26) :

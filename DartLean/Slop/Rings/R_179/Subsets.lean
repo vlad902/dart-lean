@@ -203,12 +203,6 @@ theorem R_179_mem_nilpotents_iff (x : R_179) :
     x ∈ nilpotents R_179 ↔ ∃ n : ℕ, ∀ i, x i ^ n = 0 := by
   refine ⟨fun ⟨n, hn⟩ => ⟨n, fun i => congrFun hn i⟩, fun ⟨n, hn⟩ => ⟨n, funext hn⟩⟩
 
-/-- `nilpotents R_179` as a set (`R_179_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_179_nilpotents_eq :
-    (nilpotents R_179 : Set R_179) = {x : R_179 | ∃ n : ℕ, ∀ i, x i ^ n = 0} :=
-  Set.ext fun y => R_179_mem_nilpotents_iff (x := y)
-
 @[dart_ring_fact]
 theorem R_179_units_eq : units R_179 = {x | ∀ i, (x i).val % 2 = 1} := by
   ext x
@@ -304,13 +298,5 @@ theorem R_179_mem_singularIdeal_iff (z : R_179) :
 theorem R_179_singularIdeal_eq :
     (singularIdeal R_179 : Set R_179) = {z : R_179 | ∀ i, (z i).val % 2 = 0} :=
   Set.ext fun y => R_179_mem_singularIdeal_iff (z := y)
-
-/-- The right singular ideal of the commutative ring `R_179`, read off the left one
-(`R_179_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_179_singularIdeal_op_eq :
-    (singularIdeal R_179ᵐᵒᵖ : Set R_179ᵐᵒᵖ) = MulOpposite.op '' {z : R_179 | ∀ i, (z i).val % 2 = 0}
-      :=
-  coe_singularIdeal_op_eq _ (R_179_singularIdeal_eq)
 
 end DartLean

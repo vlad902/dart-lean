@@ -11,38 +11,10 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 
 namespace DartLean
 
-/-- **Nilpotents** of the trivial extension `T(ℚ, V)`: the elements with zero `ℚ`-coordinate. -/
-@[dart_ring_fact]
-theorem R_62_nilpotents_eq (prm : R_62.Param) :
-    nilpotents (R_62 prm) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℚ) (M := prm.V)
-
 @[dart_ring_fact]
 theorem R_62_units_eq (prm : R_62.Param) : units (R_62 prm) = {x | TrivSqZeroExt.fst x ≠ 0} := by
   ext x
   exact (TrivSqZeroExt.isUnit_iff_isUnit_fst (x := x)).trans isUnit_iff_ne_zero
-
-@[dart_ring_fact]
-theorem R_62_zeroDivisors_eq (prm : R_62.Param) :
-    zeroDivisors (R_62 prm) = {x | TrivSqZeroExt.fst x = 0} := by
-  have : Nontrivial prm.V := by
-    rw [← not_subsingleton_iff_nontrivial]
-    intro h
-    exact prm.not_finiteDimensional inferInstance
-  ext x
-  refine (mem_zeroDivisors_trivSqZeroExt_iff (x := x)).trans ?_
-  constructor
-  · rintro ⟨m, hm, h⟩
-    exact (smul_eq_zero.mp h).resolve_right hm
-  · intro h
-    obtain ⟨m, hm⟩ := exists_ne (0 : prm.V)
-    exact ⟨m, hm, by rw [h, zero_smul]⟩
-
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_62_primeRadical_eq (prm : R_62.Param) :
-    (primeRadical (R_62 prm) : Set (R_62 prm)) = {x | TrivSqZeroExt.fst x = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_62_nilpotents_eq]
 
 /-- `J(T(ℚ, V)) = {x | x.fst = 0}`. -/
 @[dart_ring_fact]
@@ -110,13 +82,6 @@ theorem R_62_socle_eq (prm : R_62.Param) :
     rw [← SetLike.mem_coe, R_62_jacobson_eq] at hj
     exact R_62_mul_eq_zero_of_fst prm (a := j) (b := x) hj hx
 
-/-- The right socle of the commutative ring `R_62`, read off the left one (`R_62_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_62_socle_op_eq (prm : R_62.Param) :
-    (Ring.socle (R_62 prm)ᵐᵒᵖ : Set (R_62 prm)ᵐᵒᵖ) = MulOpposite.op '' {x | TrivSqZeroExt.fst x = 0}
-      :=
-  coe_socle_op_eq _ (R_62_socle_eq prm)
-
 /-- **`SUB_6`**: the singular ideal of `T(ℚ, V)` is `V = {x | x.fst = 0}`. -/
 @[dart_ring_fact]
 theorem R_62_singularIdeal_eq (prm : R_62.Param) :
@@ -145,13 +110,5 @@ theorem R_62_singularIdeal_eq (prm : R_62.Param) :
             TrivSqZeroExt.fst ((TrivSqZeroExt.inr w : TrivSqZeroExt ℚ prm.V) * y') = 0 := by
           intro y'; simp
         exact R_62_mul_eq_zero_of_fst prm (key y) hz
-
-/-- The right singular ideal of the commutative ring `R_62`, read off the left one
-(`R_62_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_62_singularIdeal_op_eq (prm : R_62.Param) :
-    (singularIdeal (R_62 prm)ᵐᵒᵖ : Set (R_62 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      {x | TrivSqZeroExt.fst x = 0} :=
-  coe_singularIdeal_op_eq _ (R_62_singularIdeal_eq prm)
 
 end DartLean

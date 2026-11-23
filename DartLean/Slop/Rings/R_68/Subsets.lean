@@ -274,12 +274,4 @@ theorem R_68_socle_eq (prm : R_68.Param) :
         (show C(prm.X, ℝ) from x) t ≠ 0 → ∃ U ∈ s, t ∈ U} :=
   Set.ext fun y => R_68_mem_socle_iff (x := y)
 
-/-- The right socle of the commutative ring `R_68`, read off the left one (`R_68_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_68_socle_op_eq (prm : R_68.Param) :
-    (Ring.socle (R_68 prm)ᵐᵒᵖ : Set (R_68 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      {x : R_68 prm | ∃ s : Finset (Set prm.X), (∀ U ∈ s, IsClopenAtomSet U) ∧ ∀ t,
-      (show C(prm.X, ℝ) from x) t ≠ 0 → ∃ U ∈ s, t ∈ U} :=
-  coe_socle_op_eq _ (R_68_socle_eq prm)
-
 end DartLean

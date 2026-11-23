@@ -32,12 +32,6 @@ theorem R_145_jacobson_eq :
 theorem R_145_nilpotents_eq : nilpotents (R_145 prm) = {x | TrivSqZeroExt.fst x = 0} :=
   nilpotents_trivSqZeroExt_of_isReduced (R := R_144 prm) (M := Mod145 prm)
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements (`R_145` is commutative). -/
-@[dart_ring_fact]
-theorem R_145_primeRadical_eq :
-    (primeRadical (R_145 prm) : Set (R_145 prm)) = {x | TrivSqZeroExt.fst x = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_145_nilpotents_eq]
-
 /-- A unit of the trivial extension `R_144 ⋉ M` is an element whose `R_144`-part is a unit,
 i.e. avoids both maximal ideals of `R_144`. -/
 theorem R_145_mem_units_iff (x : R_145 prm) :

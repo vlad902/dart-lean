@@ -18,12 +18,6 @@ namespace DartLean
 theorem R_19_jacobson_eq : (Ring.jacobson R_19 : Set R_19) = {x | ∃ q : ℚ, x = R_19.mk 0 0 q} :=
   Set.ext fun _ => R_19_mem_jacobson_iff_mk
 
-/-- The prime radical of `R_19`: its Jacobson radical, which is nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_19_primeRadical_eq :
-    (primeRadical R_19 : Set R_19) = {x | ∃ q : ℚ, x = R_19.mk 0 0 q} :=
-  (T_100448 P_21_R_19).symm.trans R_19_jacobson_eq
-
 /-- **DART's `SUBSET_000007` for `RING_000019`**: the right socle is `[[0, ℚ], [0, ℚ]]`, i.e. the
 set of matrices whose `ℤ`-entry vanishes. -/
 @[dart_ring_fact]

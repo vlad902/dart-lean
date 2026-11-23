@@ -27,12 +27,6 @@ ideal is in particular a `K`-subspace — it embeds into the `K`-subspace lattic
 dimension is `dim_K T_n(K) = n(n+1)/2`.  The right-hand value is the left one transported along
 the antidiagonal reflection `UpperTri.antiEquivOp`. -/
 
-/-- **`RING_000016` has composition length `n(n+1)/2` on the left** (`DIM_000002`). -/
-@[dart_ring_fact]
-theorem R_16_length_eq (prm : R_16.Param) :
-    Module.length (R_16 prm) (R_16 prm) = ((prm.n * (prm.n + 1) / 2 : ℕ) : ℕ∞) :=
-  UpperTri.length_UT_eq prm.n (ZMod 2)
-
 /-- **`RING_000016` has composition length `n(n+1)/2` on the right** (`DIM_000002`). -/
 @[dart_ring_fact]
 theorem R_16_length_op_eq (prm : R_16.Param) :
@@ -40,17 +34,6 @@ theorem R_16_length_op_eq (prm : R_16.Param) :
   UpperTri.length_op_UT_eq prm.n (ZMod 2)
 
 /-! ## `DIM_000007` (Loewy length) `= n`, both sides -/
-
-/-- **`RING_000016` has Loewy length `n` on the left** (`DIM_000007`): `J(T_n)^n = 0 ≠ J(T_n)^(n-1)`
-and `T_n / J` is semisimple. -/
-@[dart_ring_fact]
-theorem R_16_loewyLength_eq (prm : R_16.Param) :
-    loewyLengthLeft (R_16 prm) = ((prm.n : ℕ) : WithTop Ordinal.{0}) := by
-  have key : ∀ m d : ℕ, m = d + 1 →
-      loewyLengthLeft (UpperTri.UT m (ZMod 2)) = ((m : ℕ) : WithTop Ordinal.{0}) := by
-    rintro m d rfl
-    exact UpperTri.loewyLengthLeft_eq (K := (ZMod 2)) d
-  exact key prm.n (prm.n - 1) (by have := prm.one_lt_n; omega)
 
 /-- **`RING_000016` has Loewy length `n` on the right** (`DIM_000007`). -/
 @[dart_ring_fact]
@@ -64,12 +47,6 @@ theorem R_16_loewyLength_op_eq (prm : R_16.Param) :
   exact key prm.n (prm.n - 1) (by have := prm.one_lt_n; omega)
 
 /-! ## `DIM_000006` (uniform dimension) `= n`, both sides -/
-
-/-- **`RING_000016` has uniform dimension `n` on the left** (`DIM_000006`): `T_n` is the sum of its
-`n` uniform columns `T_n · Eᵢᵢ`. -/
-@[dart_ring_fact]
-theorem R_16_udim_eq (prm : R_16.Param) : udim (R_16 prm) (R_16 prm) = prm.n :=
-  UpperTri.udim_UT_eq (K := (ZMod 2)) (by have := prm.one_lt_n; omega)
 
 /-- **`RING_000016` has uniform dimension `n` on the right** (`DIM_000006`). -/
 @[dart_ring_fact]

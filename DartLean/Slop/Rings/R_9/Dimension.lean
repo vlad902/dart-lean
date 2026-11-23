@@ -47,14 +47,4 @@ theorem R_9_length_op_eq (prm : R_9.Param) :
 `R_9` (ℤ/(n), n squarefree with at least two prime factors) is semisimple, so its uniform dimension on each side is its composition length
 (`T_545`, DaRT's `LOG_000545`). -/
 
-/-- The left uniform dimension of `R_9` is its composition length. -/
-@[dart_ring_fact]
-theorem R_9_udim_eq (prm : R_9.Param) : udim (R_9 prm) (R_9 prm) = ArithmeticFunction.cardFactors prm.n := by
-  exact_mod_cast (T_545 (P_5_R_9 prm)).symm.trans (R_9_length_eq prm)
-
-/-- The right uniform dimension of `R_9` is its composition length. -/
-@[dart_ring_fact]
-theorem R_9_udim_op_eq (prm : R_9.Param) : udim (R_9 prm)ᵐᵒᵖ (R_9 prm)ᵐᵒᵖ = ArithmeticFunction.cardFactors prm.n := by
-  exact_mod_cast (T_545 (P_5.symmetric (P_5_R_9 prm))).symm.trans (R_9_length_op_eq prm)
-
 end DartLean

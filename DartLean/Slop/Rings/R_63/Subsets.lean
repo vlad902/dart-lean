@@ -13,29 +13,10 @@ open TrivSqZeroExt
 
 namespace DartLean
 
-/-- **Nilpotents** of the trivial extension `ℤ ⋉ ℤ(2^∞)`: the elements with zero
-`ℤ`-coordinate. -/
-@[dart_ring_fact]
-theorem R_63_nilpotents_eq : nilpotents R_63 = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℤ) (M := Pru2.PruferTwo)
-
 @[dart_ring_fact]
 theorem R_63_units_eq : units R_63.{u} = {x | TrivSqZeroExt.fst x = 1 ∨ TrivSqZeroExt.fst x = -1} := by
   ext x
   exact (TrivSqZeroExt.isUnit_iff_isUnit_fst (x := x)).trans Int.isUnit_iff
-
-@[dart_ring_fact]
-theorem R_63_zeroDivisors_eq : zeroDivisors R_63.{u} = {x | Even (TrivSqZeroExt.fst x)} := by
-  ext x
-  refine (mem_zeroDivisors_trivSqZeroExt_iff (x := x)).trans ?_
-  constructor
-  · rintro ⟨m, hm, h⟩
-    by_contra hodd
-    exact hm (Pru2.PruferTwo.eq_zero_of_odd_smul (Int.not_even_iff_odd.mp hodd) h)
-  · rintro ⟨k, hk⟩
-    refine ⟨Pru2.PruferTwo.e 1, Pru2.PruferTwo.e_one_ne_zero, ?_⟩
-    change (TrivSqZeroExt.fst x) • Pru2.PruferTwo.e 1 = 0
-    rw [hk, ← two_mul, mul_comm, mul_smul, Pru2.PruferTwo.two_smul_e_one, smul_zero]
 
 /-- `J(ℤ ⋉ M) = {x | x.fst = 0}`. -/
 @[dart_ring_fact]
@@ -86,14 +67,6 @@ theorem R_63_singularIdeal_eq :
     (singularIdeal R_63.{u} : Set R_63.{u}) = {x | Even (TrivSqZeroExt.fst x)} := by
   ext z
   exact R_63T_mem_singularIdeal_iff z
-
-/-- The right singular ideal of the commutative ring `R_63`, read off the left one
-(`R_63_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_63_singularIdeal_op_eq :
-    (singularIdeal R_63.{u}ᵐᵒᵖ : Set R_63.{u}ᵐᵒᵖ) = MulOpposite.op ''
-      {x | Even (TrivSqZeroExt.fst x)} :=
-  coe_singularIdeal_op_eq _ (R_63_singularIdeal_eq)
 
 section
 open TrivSqZeroExt

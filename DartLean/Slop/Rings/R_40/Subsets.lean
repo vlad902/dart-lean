@@ -27,12 +27,6 @@ theorem R_40_mem_jacobson_iff (prm : R_40.Param) (z : R_40 prm) :
   rw [h0, Ideal.mem_bot] at this
   exact this
 
-/-- `Ring.jacobson (R_40 prm)` as a set (`R_40_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_40_jacobson_eq (prm : R_40.Param) :
-    (Ring.jacobson (R_40 prm) : Set (R_40 prm)) = {z : R_40 prm | TrivSqZeroExt.fst z = 0} :=
-  Set.ext fun y => R_40_mem_jacobson_iff (z := y)
-
 /-- **The unique maximal (left) ideal** of the local ring `k ⋉ k` is the ideal of nonunits, `J`. -/
 theorem R_40_mem_maximalIdeal_iff (prm : R_40.Param) (z : R_40 prm) :
     z ∈ IsLocalRing.nonunitsIdeal (R_40 prm) ↔ TrivSqZeroExt.fst z = 0 := by
@@ -81,12 +75,6 @@ theorem R_40_mem_zeroDivisors_iff (prm : R_40.Param.{u}) (z : R_40 prm) :
   rw [zeroDivisors_eq_compl_units_of_nonunits_nilpotent h, Set.mem_compl_iff,
     R_40_mem_units_iff, not_not]
 
-/-- `zeroDivisors (R_40 prm)` as a set (`R_40_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_40_zeroDivisors_eq (prm : R_40.Param.{u}) :
-    (zeroDivisors (R_40 prm) : Set (R_40 prm)) = {z : R_40 prm | TrivSqZeroExt.fst z = 0} :=
-  Set.ext fun y => R_40_mem_zeroDivisors_iff (z := y)
-
 /-! ### Socles and singular ideals (`SUBSET_000005`–`000008`)
 
 `k ⋉ k` is local with `J² = 0 ≠ J`, so both socles and both singular ideals are `J`
@@ -124,12 +112,6 @@ theorem R_40_mem_singularIdeal_iff (prm : R_40.Param.{u}) (z : R_40 prm) :
   rw [mem_singularIdeal_iff_of_isLocalRing (R_40_jacobson_mul_eq_zero prm)
     (R_40_jacobson_ne_bot prm),
     R_40_mem_jacobson_iff]
-
-/-- `singularIdeal (R_40 prm)` as a set (`R_40_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_40_singularIdeal_eq (prm : R_40.Param.{u}) :
-    (singularIdeal (R_40 prm) : Set (R_40 prm)) = {z : R_40 prm | TrivSqZeroExt.fst z = 0} :=
-  Set.ext fun y => R_40_mem_singularIdeal_iff (z := y)
 
 /-- **`SUBSET_000005` (right singular ideal)** of `k ⋉ k`: `J`. -/
 theorem R_40_op_mem_singularIdeal_iff (prm : R_40.Param.{u}) (z : (R_40 prm)ᵐᵒᵖ) :

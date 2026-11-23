@@ -73,21 +73,6 @@ theorem R_90_nilpotents_eq : nilpotents R_90 = (RingHom.ker toPoly_90 : Set R_90
   · intro h
     exact ⟨2, by rw [pow_two]; exact mul_self_eq_zero_of_toPoly_eq_zero h⟩
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_90_primeRadical_eq : (primeRadical R_90 : Set R_90) = (RingHom.ker toPoly_90 : Set R_90) := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_90_nilpotents_eq]
-
-/-- `J(R_90) = ker toPoly_90`: the nilpotent ideal `(x)`, with `R_90 / (x) ≅ ℚ[y]` of trivial
-radical. -/
-@[dart_ring_fact]
-theorem R_90_jacobson_eq : Ring.jacobson R_90 = RingHom.ker toPoly_90 :=
-  jacobson_eq_ker_of_isNilpotent toPoly_90 toPoly_90_surjective (jacobson_polynomial_eq_bot ℚ)
-    (fun x hx => by
-      have : x ∈ nilpotents R_90 := by
-        rw [R_90_nilpotents_eq]; exact RingHom.mem_ker.mpr hx
-      exact this)
-
 /-- An element of `ker toPoly_90` is `x * g`. -/
 theorem R_90_exists_eq_x_mul {a : R_90} (h : toPoly_90 a = 0) : ∃ g : R_90, a = x_90 * g := by
   obtain ⟨f, rfl⟩ := π_90_surjective a
@@ -144,13 +129,6 @@ theorem R_90_singularIdeal_eq :
       · obtain ⟨g, rfl⟩ := R_90_exists_eq_x_mul hz
         calc y_90 * f * (x_90 * g) = (x_90 * y_90) * (f * g) := by ring
           _ = 0 := by rw [x_90_mul_y_90, zero_mul]
-
-/-- The right singular ideal of the commutative ring `R_90`, read off the left one
-(`R_90_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_90_singularIdeal_op_eq :
-    (singularIdeal R_90ᵐᵒᵖ : Set R_90ᵐᵒᵖ) = MulOpposite.op '' (RingHom.ker toPoly_90 : Set R_90) :=
-  coe_singularIdeal_op_eq _ (R_90_singularIdeal_eq)
 
 /-- An element of `ℚ[x, y]/(x², xy)` is a unit iff its image in `ℚ[y]` (setting `x = 0`) is a
 nonzero constant. -/

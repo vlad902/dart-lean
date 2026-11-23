@@ -20,13 +20,6 @@ theorem R_13_mem_nilpotents_iff (prm : R_13.Param) (x : R_13 prm) :
   rw [funext_iff]
   rfl
 
-/-- `nilpotents (R_13 prm)` as a set (`R_13_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_13_nilpotents_eq (prm : R_13.Param) :
-    (nilpotents (R_13 prm) : Set (R_13 prm)) =
-      {x : R_13 prm | ∀ i, (show UpperTri.UT prm.n prm.F from x).val i i = 0} :=
-  Set.ext fun y => R_13_mem_nilpotents_iff (x := y)
-
 @[dart_ring_fact]
 theorem R_13_units_eq (prm : R_13.Param) :
     units (R_13 prm) = {x | ∀ i, (show UpperTri.UT prm.n prm.F from x).val i i ≠ 0} := by
@@ -45,13 +38,6 @@ theorem R_13_zeroDivisors_eq (prm : R_13.Param) :
 theorem R_13_mem_jacobson_iff (prm : R_13.Param) (x : R_13 prm) :
     x ∈ Ring.jacobson (R_13 prm) ↔ ∀ i, (show UpperTri.UT prm.n prm.F from x).val i i = 0 :=
   UpperTri.mem_jacobson_iff (show UpperTri.UT prm.n prm.F from x)
-
-/-- `Ring.jacobson (R_13 prm)` as a set (`R_13_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_13_jacobson_eq (prm : R_13.Param) :
-    (Ring.jacobson (R_13 prm) : Set (R_13 prm)) =
-      {x : R_13 prm | ∀ i, (show UpperTri.UT prm.n prm.F from x).val i i = 0} :=
-  Set.ext fun y => R_13_mem_jacobson_iff (x := y)
 
 /-- **The prime radical** (`SUBSET_000011`) of `T_n`: the strictly upper triangular matrices. -/
 theorem R_13_mem_primeRadical_iff (prm : R_13.Param) (x : R_13 prm) :

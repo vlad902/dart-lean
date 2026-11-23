@@ -130,9 +130,4 @@ theorem R_20_isNilpotent_jacobson : IsNilpotent (Ring.jacobson R_20) :=
 
 attribute [dart_ring] R_20
 
-/-- `Ring.jacobson R_20` as a set (`R_20_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_20_jacobson_eq : (Ring.jacobson R_20 : Set R_20) = {x : R_20 | x.fst = 0} :=
-  Set.ext fun _ => R_20_mem_jacobson_iff
-
 end DartLean

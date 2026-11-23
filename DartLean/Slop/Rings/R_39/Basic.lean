@@ -154,10 +154,4 @@ theorem R_39_sq_sub_mem_jacobson (x : (R_39 prm)) : x * x - x ∈ Ring.jacobson 
   · exact A_39_boolean _
   · exact S_39_boolean _
 
-/-- `Ring.jacobson (R_39 prm)` as a set (`R_39_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_39_jacobson_eq (prm : R_39.Param) :
-    (Ring.jacobson (R_39 prm) : Set (R_39 prm)) = {x : R_39 prm | x.fst = 0} :=
-  Set.ext fun _ => R_39_mem_jacobson_iff
-
 end DartLean

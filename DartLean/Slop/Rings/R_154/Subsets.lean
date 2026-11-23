@@ -205,12 +205,6 @@ theorem R_154_nilpotents_eq :
     (nilpotents R_154 : Set R_154) = {x : R_154 | R_154.alphaHom x = 0} :=
   Set.ext fun y => R_154_mem_nilpotents_iff (x := y)
 
-/-- The prime radical of `R_154`: its nilpotents, `R_154` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_154_primeRadical_eq :
-    (primeRadical R_154 : Set R_154) = {x : R_154 | R_154.alphaHom x = 0} :=
-  (T_100030 P_34_R_154).trans R_154_nilpotents_eq
-
 open R_154 Complex in
 /-- **Zero divisors** of `R_154`: exactly the non-units.  If `α = 0` the element squares to zero;
 if `α ≠ 0` is not a unit of `V = V₁ ∩ V₂`, then `α⁻¹ ∉ V₁` or `ᾱ⁻¹ ∉ V₁`, and `(0, α⁻¹)·(α, v)` or

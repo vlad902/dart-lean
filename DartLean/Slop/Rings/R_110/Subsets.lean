@@ -17,13 +17,6 @@ theorem R_110_mem_nilpotents_iff (prm : R_110.Param) (x : R_110 prm) :
     x ∈ nilpotents (R_110 prm) ↔ TrivSqZeroExt.fst (R_110EquivOpDual prm x).unop = 0 :=
   SkewSquareZero.isNilpotent_iff_fst_eq_zero (R_110EquivOpDual prm) x
 
-/-- `nilpotents (R_110 prm)` as a set (`R_110_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_110_nilpotents_eq (prm : R_110.Param) :
-    (nilpotents (R_110 prm) : Set (R_110 prm)) =
-      {x : R_110 prm | TrivSqZeroExt.fst (R_110EquivOpDual prm x).unop = 0} :=
-  Set.ext fun y => R_110_mem_nilpotents_iff (x := y)
-
 /-- `R_110` is left Artinian, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_110_zeroDivisors_eq (prm : R_110.Param) :
@@ -38,13 +31,6 @@ local instance (prm : R_110.Param.{u}) : IsLocalRing (R_110 prm) := P_23_R_110 p
 theorem R_110_mem_jacobson_iff (prm : R_110.Param) (x : R_110 prm) :
     x ∈ Ring.jacobson (R_110 prm) ↔ TrivSqZeroExt.fst (R_110EquivOpDual prm x).unop = 0 :=
   SkewSquareZero.mem_jacobson_iff_fst_eq_zero (R_110EquivOpDual prm) x
-
-/-- `Ring.jacobson (R_110 prm)` as a set (`R_110_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_110_jacobson_eq (prm : R_110.Param) :
-    (Ring.jacobson (R_110 prm) : Set (R_110 prm)) =
-      {x : R_110 prm | TrivSqZeroExt.fst (R_110EquivOpDual prm x).unop = 0} :=
-  Set.ext fun y => R_110_mem_jacobson_iff (x := y)
 
 /-- **The unique maximal (left) ideal** of the local ring `k[x; σ]/(x²)` is the ideal of
 nonunits, which is `J`. -/

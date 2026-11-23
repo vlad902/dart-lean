@@ -83,13 +83,6 @@ theorem R_114_jacobson_eq : Ring.jacobson R_114 = RingHom.ker R_114.eps := by
 theorem R_114_isNilpotent_jacobson : IsNilpotent (Ring.jacobson R_114) :=
   ⟨4, by rw [R_114_jacobson_eq, R_114.pow_four_eq_bot le_rfl]; rfl⟩
 
-/-- The prime radical of `R_114`: its Jacobson radical `ker ε`, which is nilpotent
-(`R_114_isNilpotent_jacobson`, `T_100448`). -/
-@[dart_ring_fact]
-theorem R_114_primeRadical_eq :
-    (primeRadical R_114 : Set R_114) = (RingHom.ker R_114.eps : Set R_114) :=
-  (T_100448 R_114_isNilpotent_jacobson).symm.trans (congrArg SetLike.coe R_114_jacobson_eq)
-
 /-- The nilpotents of `R_114` are `ker ε`: a nilpotent maps to a nilpotent of the field `𝔽₂`, and
 every `x ∈ ker ε` has `x ^ 4 ∈ (ker ε) ^ 4 = ⊥`. -/
 @[dart_ring_fact]

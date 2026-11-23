@@ -75,11 +75,6 @@ theorem R_29_jacobson_eq :
   revert a b n
   decide
 
-@[dart_ring_fact]
-theorem R_29_primeRadical_eq :
-    (primeRadical R_29 : Set R_29) = {x | x.fst.1.val % 2 = 0 ∧ x.fst.2.val % 2 = 0} := by
-  rw [DartLean.T_100030 P_34_R_29, R_29_nilpotents_eq]
-
 theorem R_29_mem_jacobson_iff {x : R_29} :
     x ∈ Ring.jacobson R_29 ↔ x.fst.1.val % 2 = 0 ∧ x.fst.2.val % 2 = 0 := by
   simpa using Set.ext_iff.mp R_29_jacobson_eq x

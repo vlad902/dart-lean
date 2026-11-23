@@ -54,35 +54,17 @@ theorem R_51_mem_nilpotents_iff (z : R_51) :
   rw [h, SetLike.mem_coe]
   exact R_51_mem_maximalIdeal_iff z
 
-/-- `nilpotents R_51` as a set (`R_51_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_51_nilpotents_eq :
-    (nilpotents R_51 : Set R_51) = {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
-  Set.ext fun y => R_51_mem_nilpotents_iff (z := y)
-
 /-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
 theorem R_51_mem_primeRadical_iff (z : R_51) :
     z ∈ primeRadical R_51 ↔ ∃ g, π_51 g = z ∧ g.coeff 0 = 0 := by
   rw [← SetLike.mem_coe, primeRadical_eq_nilpotents_of_commRing]
   exact R_51_mem_nilpotents_iff z
 
-/-- `primeRadical R_51` as a set (`R_51_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_51_primeRadical_eq :
-    (primeRadical R_51 : Set R_51) = {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
-  Set.ext fun y => R_51_mem_primeRadical_iff (z := y)
-
 /-- **The Jacobson radical** of the local ring `RING_000051` is its maximal ideal. -/
 theorem R_51_mem_jacobson_iff (z : R_51) :
     z ∈ Ring.jacobson R_51 ↔ ∃ g, π_51 g = z ∧ g.coeff 0 = 0 := by
   rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact R_51_mem_maximalIdeal_iff z
-
-/-- `Ring.jacobson R_51` as a set (`R_51_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_51_jacobson_eq :
-    (Ring.jacobson R_51 : Set R_51) = {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
-  Set.ext fun y => R_51_mem_jacobson_iff (z := y)
 
 theorem R_51_mem_units_iff (z : R_51) :
     z ∈ units R_51 ↔ ¬ ∃ g, π_51 g = z ∧ g.coeff 0 = 0 := by
@@ -99,12 +81,6 @@ theorem R_51_units_eq :
 theorem R_51_socle_eq : Ring.socle R_51 = Ideal.span {x51 1} :=
   DartLean.socle_eq_of_isLeast _ span_x51_one_ne_bot span_x51_one_isLeast
 
-/-- The right socle of the commutative ring `R_51`, read off the left one (`R_51_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_51_socle_op_eq :
-    (Ring.socle R_51ᵐᵒᵖ : Set R_51ᵐᵒᵖ) = MulOpposite.op '' (Ideal.span {x51 1} : Set R_51) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_51_socle_eq))
-
 /-- `R_51` is uniform: every nonzero ideal contains `X¹ ≠ 0`. -/
 theorem R_51_uniform (I J : Ideal R_51) (hI : I ≠ ⊥) (hJ : J ≠ ⊥) : I ⊓ J ≠ ⊥ := by
   intro hbot
@@ -120,12 +96,6 @@ theorem R_51_mem_zeroDivisors_iff (z : R_51) :
   obtain ⟨g, rfl, hg⟩ := (R_51_mem_maximalIdeal_iff x).mp hx
   exact R_51_isNilpotent_of_coeff_zero g hg
 
-/-- `zeroDivisors R_51` as a set (`R_51_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_51_zeroDivisors_eq :
-    (zeroDivisors R_51 : Set R_51) = {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
-  Set.ext fun y => R_51_mem_zeroDivisors_iff (z := y)
-
 /-- **The singular ideal** of `RING_000051` is the maximal ideal (`R_51` is uniform). -/
 theorem R_51_mem_singularIdeal_iff (z : R_51) :
     z ∈ singularIdeal R_51 ↔ ∃ g, π_51 g = z ∧ g.coeff 0 = 0 := by
@@ -136,13 +106,5 @@ theorem R_51_mem_singularIdeal_iff (z : R_51) :
 theorem R_51_singularIdeal_eq :
     (singularIdeal R_51 : Set R_51) = {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
   Set.ext fun y => R_51_mem_singularIdeal_iff (z := y)
-
-/-- The right singular ideal of the commutative ring `R_51`, read off the left one
-(`R_51_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_51_singularIdeal_op_eq :
-    (singularIdeal R_51ᵐᵒᵖ : Set R_51ᵐᵒᵖ) = MulOpposite.op ''
-      {z : R_51 | ∃ g, π_51 g = z ∧ g.coeff 0 = 0} :=
-  coe_singularIdeal_op_eq _ (R_51_singularIdeal_eq)
 
 end DartLean

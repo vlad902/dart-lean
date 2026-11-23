@@ -144,11 +144,6 @@ theorem R_72_mem_idempotents_iff (a b c d p q r s t : ZMod 2) :
   change (e72 a b c d p q r s t * e72 a b c d p q r s t = e72 a b c d p q r s t) ↔ _
   rw [e72_mul_e72, e72_eq_iff_params]
 
-/-- **Prime radical** (`SUBSET_000011`): the Jacobson radical `J_72` (`R_72` is finite). -/
-@[dart_ring_fact]
-theorem R_72_primeRadical_eq : (primeRadical R_72 : Set R_72) = J_72 := by
-  rw [primeRadical_eq_jacobson_of_finite, R_72_jacobson_eq]
-
 /-- **Left singular ideal** (`SUBSET_000006`): `J_72` (`R_72` is quasi-Frobenius, hence
 self-injective, so Utumi's theorem applies). -/
 @[dart_ring_fact]

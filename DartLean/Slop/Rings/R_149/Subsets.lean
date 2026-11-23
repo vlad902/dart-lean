@@ -80,12 +80,6 @@ theorem R_149_nilpotents_eq (prm : R_149.Param.{u}) :
       calc (c * x_149 prm) ^ 2 = c ^ 2 * (x_149 prm * x_149 prm) := by ring
         _ = 0 := by rw [x_149_mul_self, mul_zero]⟩
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_149_primeRadical_eq (prm : R_149.Param.{u}) :
-    (primeRadical (R_149 prm) : Set (R_149 prm)) = (Ideal.span {x_149 prm} : Set (R_149 prm)) := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_149_nilpotents_eq]
-
 namespace R_149
 
 variable (prm : R_149.Param.{u})
@@ -151,14 +145,6 @@ theorem R_149_singularIdeal_eq (prm : R_149.Param.{u}) :
       · obtain ⟨g, rfl⟩ := R_149.exists_eq_x_mul prm hz
         calc y_149 prm * f * (x_149 prm * g) = (x_149 prm * y_149 prm) * (f * g) := by ring
           _ = 0 := by rw [R_149.x_mul_y, zero_mul]
-
-/-- The right singular ideal of the commutative ring `R_149`, read off the left one
-(`R_149_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_149_singularIdeal_op_eq (prm : R_149.Param.{u}) :
-    (singularIdeal (R_149 prm)ᵐᵒᵖ : Set (R_149 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      (RingHom.ker (R_149.φ₀ prm) : Set (R_149 prm)) :=
-  coe_singularIdeal_op_eq _ (R_149_singularIdeal_eq prm)
 
 theorem R_149_mem_units_iff (prm : R_149.Param.{u}) (z : R_149 prm) :
     z ∈ units (R_149 prm) ↔ z ∉ Ideal.span {x_149 prm, y_149 prm} := by

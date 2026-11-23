@@ -88,13 +88,6 @@ theorem R_178_socle_eq :
       {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
   Set.ext fun y => R_178_mem_socle_iff (x := y)
 
-/-- The right socle of the commutative ring `R_178`, read off the left one (`R_178_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_178_socle_op_eq :
-    (Ring.socle R_178ᵐᵒᵖ : Set R_178ᵐᵒᵖ) = MulOpposite.op ''
-      {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
-  coe_socle_op_eq _ (R_178_socle_eq)
-
 /-- **`SUBSET_000006` (singular ideal) for `RING_000178`: the maximal ideal `{x | x₀ = 0}`.** -/
 theorem R_178_mem_singularIdeal_iff (x : R_178) :
     x ∈ singularIdeal R_178 ↔ (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0 := by
@@ -108,14 +101,6 @@ theorem R_178_singularIdeal_eq :
     (singularIdeal R_178 : Set R_178) =
       {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
   Set.ext fun y => R_178_mem_singularIdeal_iff (x := y)
-
-/-- The right singular ideal of the commutative ring `R_178`, read off the left one
-(`R_178_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_178_singularIdeal_op_eq :
-    (singularIdeal R_178ᵐᵒᵖ : Set R_178ᵐᵒᵖ) = MulOpposite.op ''
-      {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
-  coe_singularIdeal_op_eq _ (R_178_singularIdeal_eq)
 
 /-- In the chain ring `R_178`, `J` is a minimal ideal. -/
 theorem R_178_isAtom_jacobson : IsAtom (Ring.jacobson R_178) := by

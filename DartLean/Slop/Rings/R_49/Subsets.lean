@@ -12,11 +12,6 @@ open Cardinal
 
 namespace DartLean
 
-/-- **Nilpotents** of `ℝ[x]/(x²)`: the elements with zero constant term. -/
-@[dart_ring_fact]
-theorem R_49_nilpotents_eq : nilpotents R_49 = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℝ) (M := ℝ)
-
 @[dart_ring_fact]
 theorem R_49_units_eq : units R_49 = {x | TrivSqZeroExt.fst x ≠ 0} := by
   ext x
@@ -24,18 +19,6 @@ theorem R_49_units_eq : units R_49 = {x | TrivSqZeroExt.fst x ≠ 0} := by
   rw [TrivSqZeroExt.isUnit_iff_isUnit_fst]
   simp only [isUnit_iff_ne_zero, ne_eq]
   exact Iff.rfl
-
-@[dart_ring_fact]
-theorem R_49_zeroDivisors_eq : zeroDivisors R_49 = {x | TrivSqZeroExt.fst x = 0} := by
-  rw [zeroDivisors_eq_compl_units_of_artinian, R_49_units_eq]
-  ext x
-  exact not_not
-
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements (`R_49` is commutative). -/
-@[dart_ring_fact]
-theorem R_49_primeRadical_eq :
-    (primeRadical R_49 : Set R_49) = {x | TrivSqZeroExt.fst x = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_49_nilpotents_eq]
 
 /-- `J(ℝ[ε]) = {x | x.fst = 0}`, the ideal `(ε)`. -/
 @[dart_ring_fact]
@@ -101,12 +84,6 @@ theorem R_49_socle_eq : Ring.socle R_49 = Ideal.span {eps_49} := by
       simp [TrivSqZeroExt.snd_mul, hx, hj]
     exact key j x hj' hx
 
-/-- The right socle of the commutative ring `R_49`, read off the left one (`R_49_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_49_socle_op_eq :
-    (Ring.socle R_49ᵐᵒᵖ : Set R_49ᵐᵒᵖ) = MulOpposite.op '' (Ideal.span {eps_49} : Set R_49) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_49_socle_eq))
-
 /-- **`SUB_6`**: the left singular ideal of `ℝ[x]/(x²)` is `(x)`. -/
 @[dart_ring_fact]
 theorem R_49_singularIdeal_eq :
@@ -121,12 +98,5 @@ theorem R_49_singularIdeal_eq :
   · intro h s hs
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hs
     rw [mul_assoc, h, mul_zero]
-
-/-- The right singular ideal of the commutative ring `R_49`, read off the left one
-(`R_49_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_49_singularIdeal_op_eq :
-    (singularIdeal R_49ᵐᵒᵖ : Set R_49ᵐᵒᵖ) = MulOpposite.op '' {x | TrivSqZeroExt.fst x = 0} :=
-  coe_singularIdeal_op_eq _ (R_49_singularIdeal_eq)
 
 end DartLean

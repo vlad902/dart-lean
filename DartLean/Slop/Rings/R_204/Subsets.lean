@@ -53,14 +53,6 @@ theorem R_204_mem_jacobson_iff (x : R_204) :
   change x ∈ Ring.jacobson (Matrix (Fin 2) (Fin 2) R_169) ↔ _
   rw [ring_jacobson_matrix, Ideal.mem_matrix, R_169_jacobson_eq]
 
-/-- `Ring.jacobson R_204` as a set (`R_204_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_204_jacobson_eq :
-    (Ring.jacobson R_204 : Set R_204) =
-      {x : R_204 | ∀ i j, (x : Matrix (Fin 2) (Fin 2) R_169) i j ∈ Ideal.span
-        ({γ_R169} : Set R_169)} :=
-  Set.ext fun y => R_204_mem_jacobson_iff (x := y)
-
 /-- **Units** (`SUB_2`) of `RING_000204`: the determinant is a unit of `R_169`, i.e. `F (det x)`
 is a nonzero rational constant. -/
 theorem R_204_mem_units_iff (x : R_204) :

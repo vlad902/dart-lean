@@ -81,12 +81,6 @@ theorem R_87_mem_primeRadical_iff (x : R_87) :
     x ∈ primeRadical R_87 ↔ TrivSqZeroExt.fst x = 0 := by
   exact TrivSqZeroExt.mem_primeRadical_iff_of_isReduced (R := ℂ × ℍ[ℝ]) (M := TriBimod ℂ ℍ[ℝ] R_87N) (x := x)
 
-/-- `primeRadical R_87` as a set (`R_87_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_87_primeRadical_eq :
-    (primeRadical R_87 : Set R_87) = {x : R_87 | TrivSqZeroExt.fst x = 0} :=
-  Set.ext fun y => R_87_mem_primeRadical_iff (x := y)
-
 /-- **The Jacobson radical** of the triangular ring `[[ℂ, ℍ], [0, ℍ]]`-type ring: the strictly
 upper triangular matrices (both diagonal blocks are division rings). -/
 theorem R_87_mem_jacobson_iff (x : R_87) : x ∈ Ring.jacobson R_87 ↔ TrivSqZeroExt.fst x = 0 :=

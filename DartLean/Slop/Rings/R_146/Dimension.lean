@@ -92,10 +92,4 @@ theorem R_146_krullDim_eq (prm : R_146.Param) :
   · rw [← height_QV]; exact Ideal.height_le_ringKrullDim_of_isPrime
   · rw [← height_QW]; exact Ideal.height_le_ringKrullDim_of_isPrime
 
-@[dart_ring_fact]
-theorem R_146_krullDim_op_eq (prm : R_146.Param) :
-    ringClassicalKrullDim (R_146 prm)ᵐᵒᵖ = ringKrullDim prm.V₁ ⊔ ringKrullDim prm.V₂ := by
-  rw [ringClassicalKrullDim_op]
-  exact R_146_krullDim_eq prm
-
 end DartLean

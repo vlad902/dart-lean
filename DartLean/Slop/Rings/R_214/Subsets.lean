@@ -46,12 +46,6 @@ theorem R_214_mem_nilpotents_iff (prm : R_214.Param.{u}) (x : R_214 prm) :
     obtain ⟨k, hk⟩ := R_214.exists_Q_le prm p
     exact hk (RingHom.mem_ker.mpr (hx k))
 
-/-- `nilpotents (R_214 prm)` as a set (`R_214_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_214_nilpotents_eq (prm : R_214.Param.{u}) :
-    (nilpotents (R_214 prm) : Set (R_214 prm)) = {x : R_214 prm | ∀ k : ℕ∞, R_214.θ prm k x = 0} :=
-  Set.ext fun y => R_214_mem_nilpotents_iff (x := y)
-
 /-- **The prime radical** (`SUBSET_000011`) of `RING_000214`: the nilpotent elements. -/
 theorem R_214_mem_primeRadical_iff (prm : R_214.Param.{u}) (x : R_214 prm) :
     x ∈ primeRadical (R_214 prm) ↔ ∀ k : ℕ∞, R_214.θ prm k x = 0 := by
@@ -115,13 +109,5 @@ theorem R_214_singularIdeal_eq (prm : R_214.Param.{u}) :
     (singularIdeal (R_214 prm) : Set (R_214 prm)) =
       {x : R_214 prm | ∀ k : ℕ∞, R_214.θ prm k x = 0} :=
   Set.ext fun y => R_214_mem_singularIdeal_iff (x := y)
-
-/-- The right singular ideal of the commutative ring `R_214`, read off the left one
-(`R_214_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_214_singularIdeal_op_eq (prm : R_214.Param.{u}) :
-    (singularIdeal (R_214 prm)ᵐᵒᵖ : Set (R_214 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      {x : R_214 prm | ∀ k : ℕ∞, R_214.θ prm k x = 0} :=
-  coe_singularIdeal_op_eq _ (R_214_singularIdeal_eq prm)
 
 end DartLean

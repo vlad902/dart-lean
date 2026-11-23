@@ -138,12 +138,6 @@ theorem R_56_mem_singularIdeal_iff (x : R_56 prm) :
     rw [this]
     exact R_56_inr_mem_singularIdeal prm _
 
-/-- `singularIdeal (R_56 prm)` as a set (`R_56_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_56_singularIdeal_eq :
-    (singularIdeal (R_56 prm) : Set (R_56 prm)) = {x : R_56 prm | TrivSqZeroExt.fst x = 0} :=
-  Set.ext fun y => R_56_mem_singularIdeal_iff (x := y)
-
 /-- **`SUB_1` (Jacobson radical) for `RING_000056`**: the square-zero ideal `0 ⊕ D`, since
 `S = D ⊗_F F(x)` is simple, so `J(S) = 0`. -/
 theorem R_56_mem_jacobson_iff (x : R_56 prm) :
@@ -151,12 +145,6 @@ theorem R_56_mem_jacobson_iff (x : R_56 prm) :
   change x ∈ Ring.jacobson (TrivSqZeroExt (S prm) prm.D) ↔ _
   rw [R_56.jacobson_eq_ker]
   rfl
-
-/-- `Ring.jacobson (R_56 prm)` as a set (`R_56_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_56_jacobson_eq :
-    (Ring.jacobson (R_56 prm) : Set (R_56 prm)) = {x : R_56 prm | TrivSqZeroExt.fst x = 0} :=
-  Set.ext fun y => R_56_mem_jacobson_iff (x := y)
 
 /-- **`SUB_2` (units) for `RING_000056`**: `s + d` is a unit iff `s` is a unit of
 `S = D ⊗_F F(x)`. -/

@@ -64,11 +64,6 @@ theorem R_50_zeroDivisors_eq : zeroDivisors R_50 = (units R_50)ᶜ := by
   have : IsArtinianRing R_50 := P_63_left_R_50
   exact zeroDivisors_eq_compl_units_of_artinian
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_50_primeRadical_eq : (primeRadical R_50 : Set R_50) = (RingHom.ker ev_50 : Set R_50) := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_50_nilpotents_eq]
-
 /-- `J(R_50) = ker ev_50`, the maximal ideal `(x, y, z)`. -/
 @[dart_ring_fact]
 theorem R_50_jacobson_eq : Ring.jacobson R_50 = RingHom.ker ev_50 :=
@@ -90,13 +85,6 @@ radical `ker ev_50`. -/
 theorem R_50_singularIdeal_eq :
     (singularIdeal R_50 : Set R_50) = (RingHom.ker ev_50 : Set R_50) := by
   rw [coe_singularIdeal_eq_jacobson_of_isArtinianRing_of_isLocalRing, R_50_jacobson_eq]
-
-/-- The right singular ideal of the commutative ring `R_50`, read off the left one
-(`R_50_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_50_singularIdeal_op_eq :
-    (singularIdeal R_50ᵐᵒᵖ : Set R_50ᵐᵒᵖ) = MulOpposite.op '' (RingHom.ker ev_50 : Set R_50) :=
-  coe_singularIdeal_op_eq _ (R_50_singularIdeal_eq)
 
 theorem R_50_mem_units_iff (x : R_50) : x ∈ units R_50 ↔ ev_50 x ≠ 0 :=
   R_50.isUnit_iff_ev_ne_zero
@@ -133,12 +121,5 @@ theorem R_50_socle_eq : Ring.socle R_50 = Ideal.span {R_50.xx * R_50.yy} := by
   refine ((hS.le_iff.mp hle).resolve_left fun h => R_50_xy_ne_zero ?_).symm
   have : R_50.xx * R_50.yy ∈ Ideal.span {R_50.xx * R_50.yy} := Ideal.subset_span rfl
   rwa [h, Ideal.mem_bot] at this
-
-/-- The right socle of the commutative ring `R_50`, read off the left one (`R_50_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_50_socle_op_eq :
-    (Ring.socle R_50ᵐᵒᵖ : Set R_50ᵐᵒᵖ) = MulOpposite.op '' (Ideal.span {R_50.xx * R_50.yy} : Set R_50)
-      :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_50_socle_eq))
 
 end DartLean

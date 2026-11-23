@@ -114,12 +114,6 @@ theorem R_78_mem_jacobson_iff (x : (R_78 prm)) : x ∈ Ring.jacobson (R_78 prm) 
   refine (TrivSqZeroExt.mem_jacobson_iff (R := Q_78 × (D_78 prm))).trans ?_
   rw [R_78_jacobson_diag_eq_bot, Ideal.mem_bot]
 
-/-- `Ring.jacobson (R_78 prm)` as a set (`R_78_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_78_jacobson_eq :
-    (Ring.jacobson (R_78 prm) : Set ((R_78 prm))) = {x : (R_78 prm) | x.fst = 0} :=
-  Set.ext fun y => R_78_mem_jacobson_iff (x := y)
-
 /-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
 triangular), since the diagonal is reduced. -/
 @[dart_ring_fact]

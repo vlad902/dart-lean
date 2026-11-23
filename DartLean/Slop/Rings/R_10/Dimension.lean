@@ -22,13 +22,6 @@ theorem R_10_length_eq (prm : R_10.Param) :
     Module.length (R_10 prm) (R_10 prm) = prm.k :=
   length_zmod_pow_eq prm.p prm.k prm.prime
 
-/-- **DART's recorded right composition length `k` for `RING_000010`**: `R_10` is commutative,
-so this transports from the left. -/
-@[dart_ring_fact]
-theorem R_10_length_op_eq (prm : R_10.Param) :
-    Module.length (R_10 prm)ᵐᵒᵖ (R_10 prm)ᵐᵒᵖ = prm.k := by
-  rw [length_op_eq_length, R_10_length_eq]
-
 /-- **DART's `DIM_000007` for `RING_000010`**: Loewy length `k`. `R_10` is finite with
 `J = (p)`, so `J ^ j = (p ^ j)`, which vanishes exactly when `k ≤ j`. -/
 @[dart_ring_fact]
@@ -51,12 +44,5 @@ theorem R_10_loewyLength_eq (prm : R_10.Param) :
     have := Nat.le_of_dvd (pow_pos prm.prime.pos _) h
     have := (Nat.pow_le_pow_iff_right prm.prime.one_lt).1 this
     omega
-
-/-- The right Loewy length of the commutative ring `R_10` is the left one (`R_10_loewyLength_eq`).
--/
-@[dart_ring_fact]
-theorem R_10_loewyLength_op_eq (prm : R_10.Param) :
-    loewyLengthLeft (R_10 prm)ᵐᵒᵖ = (prm.k : WithTop Ordinal.{0}) :=
-  (loewyLengthLeft_ringEquiv (RingEquiv.toOpposite (R_10 prm))).symm.trans (R_10_loewyLength_eq prm)
 
 end DartLean

@@ -48,40 +48,6 @@ theorem R_25_jacobson_eq :
   rfl
 
 @[dart_ring_fact]
-theorem R_25_nilpotents_eq :
-    nilpotents R_25 = { x : R_25 | x.coeff.sum (fun _ c => c) = 0 } := by
-  ext x
-  simp only [Set.mem_ofPred_eq, ← R_25.Aux.aug_apply]
-  exact R_25.Aux.isNilpotent_iff_aug x
-
-/-- The prime radical of `R_25`: its Jacobson radical, which is nilpotent as `R_25` is Artinian
-(`T_8`, `T_93`, `T_100448`). -/
-@[dart_ring_fact]
-theorem R_25_primeRadical_eq :
-    (primeRadical R_25 : Set R_25) = { x : R_25 | x.coeff.sum (fun _ c => c) = 0 } := by
-  have h21 : P_21 R_25 := by
-    have h63 := P_63_left_R_25
-    have t8 := T_8 (R := R_25)
-    have t93 := T_93 (R := R_25)
-    tauto
-  exact (T_100448 h21).symm.trans R_25_jacobson_eq
-
-@[dart_ring_fact]
-theorem R_25_zeroDivisors_eq :
-    zeroDivisors R_25 = { x : R_25 | x.coeff.sum (fun _ c => c) = 0 } := by
-  ext x
-  simp only [Set.mem_ofPred_eq, ← R_25.Aux.aug_apply]
-  constructor
-  · intro h
-    by_contra h0
-    exact h ((R_25.Aux.isUnit_iff_aug x).2 h0).mem_nonZeroDivisors
-  · intro h0 hmem
-    have hp : (x : R_25.Aux.A) ^ 4 ∈ nonZeroDivisors R_25.Aux.A := pow_mem hmem 4
-    rw [R_25.Aux.pow_four_eq_zero h0] at hp
-    have : Nontrivial R_25 := (inferInstance : Nontrivial R_25.Aux.A)
-    exact nonZeroDivisors.ne_zero hp rfl
-
-@[dart_ring_fact]
 theorem R_25_units_eq :
     units R_25 = { x : R_25 | x.coeff.sum (fun _ c => c) ≠ 0 } := by
   ext x

@@ -23,13 +23,6 @@ theorem R_178_mem_nilpotents_iff (x : R_178) :
   · intro h
     exact ⟨2, by rw [pow_two]; exact R_178_mul_eq_zero x x h h⟩
 
-/-- `nilpotents R_178` as a set (`R_178_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_178_nilpotents_eq :
-    (nilpotents R_178 : Set R_178) =
-      {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
-  Set.ext fun y => R_178_mem_nilpotents_iff (x := y)
-
 /-- `R_178` is left Artinian, so its zero divisors are exactly its non-units. -/
 @[dart_ring_fact]
 theorem R_178_zeroDivisors_eq : zeroDivisors R_178 = (units R_178)ᶜ := by
@@ -41,13 +34,6 @@ theorem R_178_mem_primeRadical_iff (x : R_178) :
     x ∈ primeRadical R_178 ↔ (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0 := by
   rw [← SetLike.mem_coe, primeRadical_eq_nilpotents_of_commRing]
   exact R_178_mem_nilpotents_iff x
-
-/-- `primeRadical R_178` as a set (`R_178_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_178_primeRadical_eq :
-    (primeRadical R_178 : Set R_178) =
-      {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
-  Set.ext fun y => R_178_mem_primeRadical_iff (x := y)
 
 local instance : IsLocalRing R_178 := R_178_isLocalRing
 
@@ -63,13 +49,6 @@ theorem R_178_mem_jacobson_iff (x : R_178) :
     have hnt : Nontrivial R_178 := R_178_nontrivial
     obtain ⟨n, hn⟩ := (R_178_mem_nilpotents_iff x).mpr h
     exact not_isUnit_zero (hn ▸ hu.pow n : IsUnit (0 : R_178))
-
-/-- `Ring.jacobson R_178` as a set (`R_178_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_178_jacobson_eq :
-    (Ring.jacobson R_178 : Set R_178) =
-      {x : R_178 | (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0} :=
-  Set.ext fun y => R_178_mem_jacobson_iff (x := y)
 
 /-- The maximal ideal of `W₂(𝔽₂((t))^alg)`. -/
 theorem R_178_mem_maximalIdeal_iff (x : R_178) :

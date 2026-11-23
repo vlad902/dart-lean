@@ -24,12 +24,6 @@ theorem R_47_mem_jacobson_iff (z : R_47) : z ∈ Ring.jacobson R_47 ↔ ε_47 z 
   · intro h
     exact PiNilIndex.mem_jacobson_of_isNilpotent (R_47_isNilpotent_of_ε_eq_zero h)
 
-/-- `Ring.jacobson R_47` as a set (`R_47_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_47_jacobson_eq :
-    (Ring.jacobson R_47 : Set R_47) = {z : R_47 | ε_47 z = 0} :=
-  Set.ext fun y => R_47_mem_jacobson_iff (z := y)
-
 /-- The dyadic midpoint of `a` and `1`. -/
 theorem dyadicMonoid_mid_mem {a : dyadicMonoid} : ((a : ℚ) + 1) / 2 ∈ dyadicMonoid := by
   obtain ⟨ha, m, n, hmn⟩ := a.property
@@ -77,22 +71,10 @@ theorem R_47_mem_nilpotents_iff (z : R_47) : z ∈ nilpotents R_47 ↔ ε_47 z =
     exact pow_eq_zero_iff'.mp this |>.1
   · exact R_47_isNilpotent_of_ε_eq_zero
 
-/-- `nilpotents R_47` as a set (`R_47_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_47_nilpotents_eq :
-    (nilpotents R_47 : Set R_47) = {z : R_47 | ε_47 z = 0} :=
-  Set.ext fun y => R_47_mem_nilpotents_iff (z := y)
-
 /-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
 theorem R_47_mem_primeRadical_iff (z : R_47) : z ∈ primeRadical R_47 ↔ ε_47 z = 0 := by
   rw [← SetLike.mem_coe, primeRadical_eq_nilpotents_of_commRing]
   exact R_47_mem_nilpotents_iff z
-
-/-- `primeRadical R_47` as a set (`R_47_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_47_primeRadical_eq :
-    (primeRadical R_47 : Set R_47) = {z : R_47 | ε_47 z = 0} :=
-  Set.ext fun y => R_47_mem_primeRadical_iff (z := y)
 
 local instance : IsLocalRing R_47 := P_23_R_47
 
@@ -149,12 +131,6 @@ theorem R_47_mem_zeroDivisors_iff (z : R_47) : z ∈ zeroDivisors R_47 ↔ ε_47
   intro x hx
   exact R_47_isNilpotent_of_ε_eq_zero ((R_47_mem_maximalIdeal_iff x).mp hx)
 
-/-- `zeroDivisors R_47` as a set (`R_47_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_47_zeroDivisors_eq :
-    (zeroDivisors R_47 : Set R_47) = {z : R_47 | ε_47 z = 0} :=
-  Set.ext fun y => R_47_mem_zeroDivisors_iff (z := y)
-
 /-- **The singular ideal** of `RING_000047` is the maximal ideal `ker ε_47`: `R_47` is uniform,
 so `ann(z)` is essential exactly when it is nonzero. -/
 theorem R_47_mem_singularIdeal_iff (z : R_47) : z ∈ singularIdeal R_47 ↔ ε_47 z = 0 := by
@@ -165,12 +141,5 @@ theorem R_47_mem_singularIdeal_iff (z : R_47) : z ∈ singularIdeal R_47 ↔ ε_
 theorem R_47_singularIdeal_eq :
     (singularIdeal R_47 : Set R_47) = {z : R_47 | ε_47 z = 0} :=
   Set.ext fun y => R_47_mem_singularIdeal_iff (z := y)
-
-/-- The right singular ideal of the commutative ring `R_47`, read off the left one
-(`R_47_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_47_singularIdeal_op_eq :
-    (singularIdeal R_47ᵐᵒᵖ : Set R_47ᵐᵒᵖ) = MulOpposite.op '' {z : R_47 | ε_47 z = 0} :=
-  coe_singularIdeal_op_eq _ (R_47_singularIdeal_eq)
 
 end DartLean

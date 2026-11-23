@@ -82,13 +82,6 @@ theorem R_115_mem_jacobson_iff (prm : R_115.Param.{u}) (x : R_115 prm) :
   rw [IsLocalRing.jacobson_eq_nonunitsIdeal, IsLocalRing.mem_nonunitsIdeal]
   exact R_115.Sub.not_isUnit_iff x
 
-/-- `Ring.jacobson (R_115 prm)` as a set (`R_115_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_115_jacobson_eq (prm : R_115.Param.{u}) :
-    (Ring.jacobson (R_115 prm) : Set (R_115 prm)) =
-      {x : R_115 prm | (TrivSqZeroExt.fst x : R_115.Series prm).coeff 0 = 0} :=
-  Set.ext fun y => R_115_mem_jacobson_iff (x := y)
-
 /-- **`SUB_10` (maximal ideal) for `RING_000115`**: the unique maximal ideal, `{s + e : s₀ = 0}`. -/
 theorem R_115_mem_maximalIdeal_iff (prm : R_115.Param.{u}) (x : R_115 prm) :
     x ∈ IsLocalRing.nonunitsIdeal (R_115 prm) ↔

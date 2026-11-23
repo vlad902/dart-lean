@@ -38,13 +38,6 @@ theorem R_215_mem_nilpotents_iff (prm : R_214.Param.{u}) (p : R_215 prm) :
   rw [Polynomial.isNilpotent_iff]
   exact forall_congr' fun i => R_214_mem_nilpotents_iff prm _
 
-/-- `nilpotents (R_215 prm)` as a set (`R_215_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_215_nilpotents_eq (prm : R_215.Param.{u}) :
-    (nilpotents (R_215 prm) : Set (R_215 prm)) =
-      {p : R_215 prm | ∀ i, ∀ k : ℕ∞, R_214.θ prm k ((p : Polynomial (R_214 prm)).coeff i) = 0} :=
-  Set.ext fun y => R_215_mem_nilpotents_iff (p := y)
-
 
 /-- **The prime radical** (`SUBSET_000011`) of `R_214[x]`: the nilpotent polynomials. -/
 theorem R_215_mem_primeRadical_iff (prm : R_214.Param.{u}) (p : R_215 prm) :
@@ -52,13 +45,6 @@ theorem R_215_mem_primeRadical_iff (prm : R_214.Param.{u}) (p : R_215 prm) :
       ∀ i, ∀ k : ℕ∞, R_214.θ prm k ((p : Polynomial (R_214 prm)).coeff i) = 0 := by
   rw [← SetLike.mem_coe, primeRadical_eq_nilpotents_of_commRing]
   exact R_215_mem_nilpotents_iff prm p
-
-/-- `primeRadical (R_215 prm)` as a set (`R_215_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_215_primeRadical_eq (prm : R_215.Param.{u}) :
-    (primeRadical (R_215 prm) : Set (R_215 prm)) =
-      {p : R_215 prm | ∀ i, ∀ k : ℕ∞, R_214.θ prm k ((p : Polynomial (R_214 prm)).coeff i) = 0} :=
-  Set.ext fun y => R_215_mem_primeRadical_iff (p := y)
 
 
 /-- **The Jacobson radical** of `R_214[x]` is its nilradical (Amitsur): the polynomials with
@@ -200,14 +186,6 @@ theorem R_215_singularIdeal_eq (prm : R_215.Param.{u}) :
     (singularIdeal (R_215 prm) : Set (R_215 prm)) =
       {p : R_215 prm | ∀ i, ∀ k : ℕ∞, R_214.θ prm k ((p : Polynomial (R_214 prm)).coeff i) = 0} :=
   Set.ext fun y => R_215_mem_singularIdeal_iff (p := y)
-
-/-- The right singular ideal of the commutative ring `R_215`, read off the left one
-(`R_215_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_215_singularIdeal_op_eq (prm : R_215.Param.{u}) :
-    (singularIdeal (R_215 prm)ᵐᵒᵖ : Set (R_215 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      {p : R_215 prm | ∀ i, ∀ k : ℕ∞, R_214.θ prm k ((p : Polynomial (R_214 prm)).coeff i) = 0} :=
-  coe_singularIdeal_op_eq _ (R_215_singularIdeal_eq prm)
 
 
 end DartLean

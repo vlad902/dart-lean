@@ -16,9 +16,6 @@ The Jacobson radical, the nilpotents and the maximal ideal are all
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_216_jacobson_eq : Ring.jacobson R_216 = R_216.m := R_216.jacobson_eq
-
 /-- The units are the elements with nonzero constant term. -/
 @[dart_ring_fact]
 theorem R_216_units_eq : units R_216 = {x : R_216 | R_216.ev x ≠ 0} := by
@@ -42,11 +39,5 @@ theorem R_216_idempotents_eq : idempotents R_216 = {0, 1} := by
 @[dart_ring_fact]
 theorem R_216_socle_eq : Ring.socle R_216 = R_216.m :=
   (MvPolynomialSqZero.socle_eq (σ := Fin 4) (k := ZMod 2)).trans R_216.ker_ev
-
-/-- The right socle is again `𝔪` (`R_216` is commutative). -/
-@[dart_ring_fact]
-theorem R_216_socle_op_eq :
-    (Ring.socle R_216ᵐᵒᵖ : Set R_216ᵐᵒᵖ) = MulOpposite.op '' (R_216.m : Set R_216) :=
-  coe_socle_op_eq _ (by rw [R_216_socle_eq])
 
 end DartLean

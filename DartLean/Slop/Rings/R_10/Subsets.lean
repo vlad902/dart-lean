@@ -41,28 +41,6 @@ theorem R_10_jacobson_eq (prm : R_10.Param) :
   · rintro ⟨c, rfl⟩ hu'
     exact hpnu (isUnit_of_mul_isUnit_left hu')
 
-/-- **Nilpotents** of `ℤ/(pᵏ)`: the ideal `(p)`. -/
-@[dart_ring_fact]
-theorem R_10_nilpotents_eq (prm : R_10.Param) :
-    nilpotents (R_10 prm) = (Ideal.span {(prm.p : R_10 prm)} : Set (R_10 prm)) := by
-  have : Finite (R_10 prm) := by
-    have : NeZero (prm.p ^ prm.k) := ⟨by have := prm.one_lt_pow; omega⟩
-    change Finite (ZMod (prm.p ^ prm.k))
-    infer_instance
-  have : IsArtinianRing (R_10 prm) := IsArtinianRing.of_finite (R_10 prm) (R_10 prm)
-  have h : (nilradical (R_10 prm) : Set (R_10 prm)) = ↑(Ideal.span {(prm.p : R_10 prm)}) := by
-    rw [← R_10_jacobson_eq, Ring.jacobson_eq_nilradical_of_krullDimLE_zero]
-  rw [← h]
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq, SetLike.mem_coe, mem_nilradical]
-
-/-- The prime radical of `R_10`: its nilpotents, `R_10` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_10_primeRadical_eq (prm : R_10.Param) :
-    (primeRadical (R_10 prm) : Set (R_10 prm)) =
-      (Ideal.span {(prm.p : R_10 prm)} : Set (R_10 prm)) :=
-  (T_100030 (P_34_R_10 prm)).trans (R_10_nilpotents_eq prm)
-
 @[dart_ring_fact]
 theorem R_10_units_eq (prm : R_10.Param) : units (R_10 prm) = {x | ¬ prm.p ∣ (x : ZMod (prm.p ^ prm.k)).val} := by
   ext x
@@ -119,13 +97,6 @@ theorem R_10_socle_eq (prm : R_10.Param) :
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hj
     rw [mul_assoc, h, mul_zero]
 
-/-- The right socle of the commutative ring `R_10`, read off the left one (`R_10_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_10_socle_op_eq (prm : R_10.Param) :
-    (Ring.socle (R_10 prm)ᵐᵒᵖ : Set (R_10 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      (Ideal.span {(prm.p : R_10 prm) ^ (prm.k - 1)} : Set (R_10 prm)) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_10_socle_eq prm))
-
 /-- **`SUB_6`**: the left singular ideal of `ℤ/(pᵏ)` is `(p)`. -/
 @[dart_ring_fact]
 theorem R_10_singularIdeal_eq (prm : R_10.Param) :
@@ -153,14 +124,6 @@ theorem R_10_singularIdeal_eq (prm : R_10.Param) :
     calc d * (prm.p : R_10 prm) ^ (prm.k - 1) * (c * prm.p)
         = d * c * (prm.p : R_10 prm) ^ (prm.k - 1 + 1) := by ring
       _ = 0 := by rw [hk, h0, mul_zero]
-
-/-- The right singular ideal of the commutative ring `R_10`, read off the left one
-(`R_10_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_10_singularIdeal_op_eq (prm : R_10.Param) :
-    (singularIdeal (R_10 prm)ᵐᵒᵖ : Set (R_10 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      (Ideal.span {(prm.p : R_10 prm)} : Set (R_10 prm)) :=
-  coe_singularIdeal_op_eq _ (R_10_singularIdeal_eq prm)
 
 /-- `R_10` is local: a valuation ring (`preValuationRing_zmod_pow`). -/
 instance R_10_isLocalRing (prm : R_10.Param) : IsLocalRing (R_10 prm) :=

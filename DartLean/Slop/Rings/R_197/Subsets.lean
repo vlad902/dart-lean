@@ -77,14 +77,6 @@ theorem R_197_mem_jacobson_iff (prm : R_196.Param.{u}) (X : R_197 prm) :
   rw [ring_jacobson_matrix, Ideal.mem_matrix]
   exact forall₂_congr fun i j => R_196.mem_jacobson_T_iff _
 
-/-- `Ring.jacobson (R_197 prm)` as a set (`R_197_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_197_jacobson_eq (prm : R_197.Param.{u}) :
-    (Ring.jacobson (R_197 prm) : Set (R_197 prm)) =
-      {X : R_197 prm | ∀ i j, TrivSqZeroExt.fst ((X : Matrix (Fin 2) (Fin 2) (R_196.T prm)) i j) =
-        0} :=
-  Set.ext fun y => R_197_mem_jacobson_iff (X := y)
-
 
 /-- **`SUB_2` (units) for `RING_000197`**: a matrix is a unit iff its image in `M₂(A8)` (forget the
 `D/W`-parts) is a unit. -/

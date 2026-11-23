@@ -38,13 +38,6 @@ theorem R_53_length_eq (prm : R_53.Param) :
     Nat.support_factorization, Nat.cast_sum]
   exact Finset.sum_coe_sort prm.n.primeFactors (fun p => (prm.n.factorization p : ℕ∞))
 
-/-- **DART's recorded right composition length `Ω(n)` for `RING_000053`**: `R_53` is commutative,
-so this transports from the left. -/
-@[dart_ring_fact]
-theorem R_53_length_op_eq (prm : R_53.Param) :
-    Module.length (R_53 prm)ᵐᵒᵖ (R_53 prm)ᵐᵒᵖ = ArithmeticFunction.cardFactors prm.n := by
-  rw [length_op_eq_length, R_53_length_eq]
-
 /-! ### Loewy length
 
 `J(ℤ/(n)) = (rad n)` with `rad n = ∏_{p ∣ n} p`, so `Jᵐ = (rad nᵐ)` vanishes iff
@@ -155,13 +148,6 @@ theorem R_53_loewyLength_eq (prm : R_53.Param) :
     rw [← hpe] at this
     change R_53.maxExp prm ≤ R_53.maxExp prm - 1 at this
     omega
-
-/-- The right Loewy length of the commutative ring `R_53` is the left one (`R_53_loewyLength_eq`).
--/
-@[dart_ring_fact]
-theorem R_53_loewyLength_op_eq (prm : R_53.Param) :
-    loewyLengthLeft (R_53 prm)ᵐᵒᵖ = (R_53.maxExp prm : WithTop Ordinal) :=
-  (loewyLengthLeft_ringEquiv (RingEquiv.toOpposite (R_53 prm))).symm.trans (R_53_loewyLength_eq prm)
 
 /-! ### Uniform dimension
 
@@ -312,11 +298,5 @@ theorem R_53_udim_eq (prm : R_53.Param) :
     udim (R_53 prm) (R_53 prm) = prm.n.primeFactors.card := by
   change udim (ZMod prm.n) (ZMod prm.n) = _
   exact udim_self_eq_of_length_socle (R_53.length_socle prm)
-
-/-- The right uniform dimension of the commutative ring `R_53` is the left one (`R_53_udim_eq`). -/
-@[dart_ring_fact]
-theorem R_53_udim_op_eq (prm : R_53.Param) :
-    udim (R_53 prm)ᵐᵒᵖ (R_53 prm)ᵐᵒᵖ = prm.n.primeFactors.card :=
-  (udim_ringEquiv (RingEquiv.toOpposite (R_53 prm))).symm.trans (R_53_udim_eq prm)
 
 end DartLean

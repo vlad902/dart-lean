@@ -23,11 +23,6 @@ theorem R_159_nilpotents_eq : nilpotents R_159 = {x | ε159 x = 0} := by
     exact pow_eq_zero_iff'.mp this |>.1
   · exact isNilpotent_of_ε159_eq_zero
 
-/-- The prime radical of `R_159`: its nilpotents, `R_159` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_159_primeRadical_eq : (primeRadical R_159 : Set R_159) = {x | ε159 x = 0} :=
-  (T_100030 P_34_R_159).trans R_159_nilpotents_eq
-
 /-- **The Jacobson radical of the Grassmann algebra** `⋀(V)`, `dim V = ℵ₀`: the augmentation ideal
 (the kernel of the constant-term map `ε159 : ⋀(V) → ℚ` is nil and `ℚ` is a field). -/
 @[dart_ring_fact]

@@ -112,19 +112,6 @@ theorem R_41_units_eq : units R_41 = {x | R_41.α x = 1 ∧ R_41.ε x = 1} := by
   simp only [units, Set.mem_ofPred_eq, R_41.isUnit_mk_iff, R_41.α_mk, R_41.ε_mk]
 
 @[dart_ring_fact]
-theorem R_41_nilpotents_eq : nilpotents R_41 = {x | R_41.α x = 0 ∧ R_41.ε x = 0} := by
-  ext x
-  obtain ⟨a, b, c, d, e, rfl⟩ := R_41.exists_mk x
-  simp only [nilpotents, Set.mem_ofPred_eq, R_41.α_mk, R_41.ε_mk]
-  constructor
-  · intro h
-    exact ⟨(h.map R_41.α).eq_zero, (h.map R_41.ε).eq_zero⟩
-  · rintro ⟨rfl, rfl⟩
-    refine ⟨2, ?_⟩
-    rw [pow_two, R_41.mk_mul_mk, ← R_41.mk_zero, R_41.mk_eq_mk_iff]
-    simp
-
-@[dart_ring_fact]
 theorem R_41_zeroDivisors_eq : zeroDivisors R_41 = {x | R_41.α x = 0 ∨ R_41.ε x = 0} := by
   rw [zeroDivisors_eq_compl_units_of_finite, R_41_units_eq]
   ext x

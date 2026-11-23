@@ -43,12 +43,6 @@ theorem R_125_nilpotents_eq :
     (nilpotents R_125 : Set R_125) = {x : R_125 | R_125RingEquiv x ∈ R_44.J} :=
   Set.ext fun y => R_125_mem_nilpotents_iff (x := y)
 
-/-- The prime radical of `R_125`: its nilpotents, `R_125` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_125_primeRadical_eq :
-    (primeRadical R_125 : Set R_125) = {x : R_125 | R_125RingEquiv x ∈ R_44.J} :=
-  (T_100030 P_34_R_125).trans R_125_nilpotents_eq
-
 /-- **Zero divisors**: `R_125 ≅ R_44`, whose zero divisors are `J`. -/
 theorem R_125_mem_zeroDivisors_iff (x : R_125) :
     x ∈ zeroDivisors R_125 ↔ R_125RingEquiv x ∈ R_44.J := by

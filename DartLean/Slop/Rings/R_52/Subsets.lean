@@ -76,13 +76,6 @@ theorem R_52_socle_eq :
     (Ring.socle R_52 : Set R_52) = {x : R_52 | ∃ N, ∀ n, N ≤ n → x.val n = 0} :=
   Set.ext fun y => R_52_mem_socle_iff (x := y)
 
-/-- The right socle of the commutative ring `R_52`, read off the left one (`R_52_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_52_socle_op_eq :
-    (Ring.socle R_52ᵐᵒᵖ : Set R_52ᵐᵒᵖ) = MulOpposite.op '' {x : R_52 | ∃ N, ∀ n, N ≤ n → x.val n = 0}
-      :=
-  coe_socle_op_eq _ (R_52_socle_eq)
-
 @[dart_ring_fact]
 theorem R_52_units_eq : units R_52 = {1} := units_eq_of_boolean R_52_mul_self
 

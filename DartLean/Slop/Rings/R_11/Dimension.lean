@@ -21,16 +21,6 @@ theorem R_11_card_eq (prm : R_11.Param) : Cardinal.mk (R_11 prm) = 2 ^ prm.n ^ 2
   rw [Cardinal.mk_fintype, hcard]
   simp
 
-/-- **DART's recorded (left) composition length `n` for `RING_000011`.**  `M_n(F_2)` is a matrix
-ring over the field `F_2`, so `length_matrix_eq_of_field` (`DartLean/Slop/Matrix/MatrixColumnLength.lean`)
-applies directly. -/
-@[dart_ring_fact]
-theorem R_11_length_eq (prm : R_11.Param) : Module.length (R_11 prm) (R_11 prm) = prm.n := by
-  have : NeZero prm.n := ⟨by have := prm.one_lt_n; omega⟩
-  change Module.length (Matrix (Fin prm.n) (Fin prm.n) (ZMod 2))
-    (Matrix (Fin prm.n) (Fin prm.n) (ZMod 2)) = prm.n
-  exact length_matrix_eq_of_field
-
 /-- **DART's recorded right composition length `n` for `RING_000011`.** -/
 @[dart_ring_fact]
 theorem R_11_length_op_eq (prm : R_11.Param) :
@@ -44,15 +34,5 @@ theorem R_11_length_op_eq (prm : R_11.Param) :
 
 `R_11` (Mₙ(𝔽₂)) is semisimple, so its uniform dimension on each side is its composition length
 (`T_545`, DaRT's `LOG_000545`). -/
-
-/-- The left uniform dimension of `R_11` is its composition length. -/
-@[dart_ring_fact]
-theorem R_11_udim_eq (prm : R_11.Param) : udim (R_11 prm) (R_11 prm) = prm.n := by
-  exact_mod_cast (T_545 (P_5_R_11 prm)).symm.trans (R_11_length_eq prm)
-
-/-- The right uniform dimension of `R_11` is its composition length. -/
-@[dart_ring_fact]
-theorem R_11_udim_op_eq (prm : R_11.Param) : udim (R_11 prm)ᵐᵒᵖ (R_11 prm)ᵐᵒᵖ = prm.n := by
-  exact_mod_cast (T_545 (P_5.symmetric (P_5_R_11 prm))).symm.trans (R_11_length_op_eq prm)
 
 end DartLean

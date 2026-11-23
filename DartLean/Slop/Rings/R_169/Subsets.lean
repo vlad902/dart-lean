@@ -150,12 +150,4 @@ theorem R_169_singularIdeal_eq :
     (singularIdeal R_169 : Set R_169) = {r : R_169 | r ∈ Ideal.span ({γ_R169} : Set R_169)} :=
   Set.ext fun y => R_169_mem_singularIdeal_iff (r := y)
 
-/-- The right singular ideal of the commutative ring `R_169`, read off the left one
-(`R_169_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_169_singularIdeal_op_eq :
-    (singularIdeal R_169ᵐᵒᵖ : Set R_169ᵐᵒᵖ) = MulOpposite.op ''
-      {r : R_169 | r ∈ Ideal.span ({γ_R169} : Set R_169)} :=
-  coe_singularIdeal_op_eq _ (R_169_singularIdeal_eq)
-
 end DartLean

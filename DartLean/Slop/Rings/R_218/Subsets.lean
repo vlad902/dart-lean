@@ -24,24 +24,6 @@ theorem R_218_idempotents_eq : idempotents R_218 = {0, 1} := by
   simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   exact isIdempotentElem_iff R_218.Aux.data (e : R_218.Aux.A)
 
-/-- The Jacobson radical of `𝔽₂[D₄]` is the augmentation ideal: the elements of even weight. -/
-@[dart_ring_fact]
-theorem R_218_jacobson_eq :
-    Ring.jacobson R_218 = { x : R_218 | x.coeff.sum (fun _ c => c) = 0 } := by
-  have h : Ring.jacobson R_218 = augIdeal (DihedralGroup 4) := jacobson_eq_augIdeal R_218.Aux.data
-  rw [h]
-  ext x
-  rw [SetLike.mem_coe, mem_augIdeal, aug_apply]
-  rfl
-
-/-- The nilpotents of `𝔽₂[D₄]` are the elements of even weight. -/
-@[dart_ring_fact]
-theorem R_218_nilpotents_eq :
-    nilpotents R_218 = { x : R_218 | x.coeff.sum (fun _ c => c) = 0 } := by
-  ext x
-  simp only [Set.mem_ofPred_eq, ← aug_apply]
-  exact isNilpotent_iff_aug R_218.Aux.data (x : R_218.Aux.A)
-
 /-- The units of `𝔽₂[D₄]` are the elements of odd weight. -/
 @[dart_ring_fact]
 theorem R_218_units_eq :

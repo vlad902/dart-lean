@@ -228,14 +228,6 @@ theorem R_24_units_eq : units R_24 = {x | R_24.aug x ≠ 0} := by
   rw [RingHom.coe_coe, hx] at this
   exact not_isUnit_zero this
 
-/-- **Nilpotents** (`SUBSET_000003`): the elements with augmentation `0` (the maximal ideal). -/
-@[dart_ring_fact]
-theorem R_24_nilpotents_eq : nilpotents R_24 = {x | R_24.aug x = 0} := by
-  ext x
-  change IsNilpotent x ↔ R_24.aug x = 0
-  refine ⟨fun h => ?_, R_24.isNilpotent_of_aug_eq_zero⟩
-  exact (h.map (R_24.aug : R_24 →+* ZMod 2)).eq_zero
-
 /-- **Zero divisors** (`SUBSET_000009`): the non-units, i.e. the elements with augmentation `0`. -/
 @[dart_ring_fact]
 theorem R_24_zeroDivisors_eq : zeroDivisors R_24 = {x | R_24.aug x = 0} := by

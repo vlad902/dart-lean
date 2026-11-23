@@ -34,28 +34,10 @@ theorem R_98_krullDim_eq (prm : R_98.Param) : ringClassicalKrullDim (R_98 prm) =
     ringKrullDim_eq_zero_of_field ℚ, zero_add, Nat.card_eq_fintype_card, Fintype.card_fin]
   norm_cast
 
-/-- The right-hand `DIM_000001` cell: `ringClassicalKrullDim` is left/right symmetric. -/
-@[dart_ring_fact]
-theorem R_98_krullDim_op_eq (prm : R_98.Param) :
-    ringClassicalKrullDim (R_98 prm)ᵐᵒᵖ = (prm.n : ℕ∞) := by
-  rw [ringClassicalKrullDim_op]; exact R_98_krullDim_eq prm
-
 /-- The global dimension of `R_98`: its Krull dimension, `R_98` being regular (`T_100053`). -/
 @[dart_ring_fact]
 theorem R_98_globalDimension_eq (prm : R_98.Param) :
     globalDimension.{0} (R_98 prm) = (prm.n : ℕ∞) :=
   (T_100053 (P_116_R_98 prm)).1.trans (R_98_krullDim_eq prm)
-
-/-- The right global dimension of the commutative ring `R_98` is the left one. -/
-@[dart_ring_fact]
-theorem R_98_globalDimension_op_eq (prm : R_98.Param) :
-    globalDimension.{0} (R_98 prm)ᵐᵒᵖ = (prm.n : ℕ∞) :=
-  (globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite (R_98 prm))).symm.trans
-    (R_98_globalDimension_eq prm)
-
-/-- The weak global dimension of the Noetherian ring `R_98` is its global dimension (`T_100462`). -/
-@[dart_ring_fact]
-theorem R_98_weakGlobalDim_eq (prm : R_98.Param) : weakGlobalDim (R_98 prm) = (prm.n : ℕ∞) :=
-  (T_100462 (P_64_left_R_98 prm)).trans (R_98_globalDimension_eq prm)
 
 end DartLean

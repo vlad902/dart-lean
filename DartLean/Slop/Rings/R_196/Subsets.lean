@@ -52,14 +52,6 @@ theorem R_196_primeRadical_eq (prm : R_196.Param.{u}) :
     (primeRadical (R_196 prm) : Set (R_196 prm)) = {x | TrivSqZeroExt.fst (x : R_196.T prm) = 0} :=
   (T_100030 (P_34_R_196 prm)).trans (R_196_nilpotents_eq prm)
 
-/-- The Jacobson radical of `R_196`: its prime radical, the radical being nilpotent
-(`T_100448`). -/
-@[dart_ring_fact]
-theorem R_196_jacobson_eq (prm : R_196.Param.{u}) :
-    (Ring.jacobson (R_196 prm) : Set (R_196 prm)) =
-      {x | TrivSqZeroExt.fst (x : R_196.T prm) = 0} :=
-  (T_100448 (P_21_R_196 prm)).trans (R_196_primeRadical_eq prm)
-
 /-! ## Zero divisors and the singular ideals (`SUB_9`, `SUB_6`, `SUB_5`)
 
 Every non-unit of `R_196` kills a nonzero element of `D/W` on each side

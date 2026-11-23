@@ -38,12 +38,6 @@ so `A × ℚ` is semiprimitive and `J([[A, N], [0, ℚ]]) = [[0, N], [0, 0]]` sq
 theorem P_21_R_143 : P_21 (R_143 prm) :=
   TrivSqZeroExt.isNilpotent_jacobson_of_jacobson_eq_bot R_143.jacobson_diag_eq_bot
 
-/-- The prime radical of `R_143`: its Jacobson radical, which is nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_143_primeRadical_eq : (primeRadical (R_143 prm) : Set (R_143 prm))
-    = {x : R_143 prm | x.fst = 0} :=
-  (T_100448 (P_21_R_143 prm)).symm.trans (R_143_jacobson_eq prm)
-
 end
 
 section

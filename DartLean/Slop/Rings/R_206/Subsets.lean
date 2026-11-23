@@ -78,12 +78,6 @@ theorem R_206_mem_jacobson_iff (x : R_206) : x ∈ Ring.jacobson R_206 ↔ TrivS
     (jacobson_prod_eq_bot jacobson_int_eq_bot jacobson_int_eq_bot)
   exact Set.ext_iff.mp this x
 
-/-- `Ring.jacobson R_206` as a set (`R_206_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_206_jacobson_eq :
-    (Ring.jacobson R_206 : Set R_206) = {x : R_206 | TrivSqZeroExt.fst x = 0} :=
-  Set.ext fun y => R_206_mem_jacobson_iff (x := y)
-
 /-- **The prime radical** of the Kronecker algebra `Γ₂(ℤ)`: the off-diagonal part. -/
 theorem R_206_mem_primeRadical_iff (x : R_206) :
     x ∈ primeRadical R_206 ↔ TrivSqZeroExt.fst x = 0 := by

@@ -17,13 +17,6 @@ theorem R_53_mem_nilpotents_iff (prm : R_53.Param) (x : R_53 prm) :
   have : NeZero prm.n := ⟨by have := prm.one_lt; omega⟩
   exact isNilpotent_zmod_iff (n := prm.n) x
 
-/-- `nilpotents (R_53 prm)` as a set (`R_53_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_53_nilpotents_eq (prm : R_53.Param) :
-    (nilpotents (R_53 prm) : Set (R_53 prm)) =
-      {x : R_53 prm | ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) x} :=
-  Set.ext fun y => R_53_mem_nilpotents_iff (x := y)
-
 @[dart_ring_fact]
 theorem R_53_units_eq (prm : R_53.Param) :
     units (R_53 prm) = {x | (x : ZMod prm.n).val.Coprime prm.n} := by
@@ -44,13 +37,6 @@ theorem R_53_mem_primeRadical_iff (prm : R_53.Param) (x : R_53 prm) :
     x ∈ primeRadical (R_53 prm) ↔ ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) x := by
   rw [← SetLike.mem_coe, primeRadical_eq_nilpotents_of_commRing]
   exact R_53_mem_nilpotents_iff prm x
-
-/-- `primeRadical (R_53 prm)` as a set (`R_53_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_53_primeRadical_eq (prm : R_53.Param) :
-    (primeRadical (R_53 prm) : Set (R_53 prm)) =
-      {x : R_53 prm | ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) x} :=
-  Set.ext fun y => R_53_mem_primeRadical_iff (x := y)
 
 /-- **The Jacobson radical** of `ℤ/(n)`: `x` lies in it iff every prime dividing `n` divides `x`
 (`ℤ/(n)` is zero-dimensional, so `J` is the nilradical). -/
@@ -147,13 +133,6 @@ theorem R_53_socle_eq (prm : R_53.Param) :
     (Ring.socle (R_53 prm) : Set (R_53 prm)) =
       {x : R_53 prm | prm.n / R_53_rad prm ∣ ZMod.val (n := prm.n) x} :=
   Set.ext fun y => R_53_mem_socle_iff (x := y)
-
-/-- The right socle of the commutative ring `R_53`, read off the left one (`R_53_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_53_socle_op_eq (prm : R_53.Param) :
-    (Ring.socle (R_53 prm)ᵐᵒᵖ : Set (R_53 prm)ᵐᵒᵖ) = MulOpposite.op ''
-      {x : R_53 prm | prm.n / R_53_rad prm ∣ ZMod.val (n := prm.n) x} :=
-  coe_socle_op_eq _ (R_53_socle_eq prm)
 
 /-- **`SUB_6`**: the singular ideal of `ℤ/(n)` is its Jacobson radical: `z` is singular iff every
 prime dividing `n` divides `z`. -/

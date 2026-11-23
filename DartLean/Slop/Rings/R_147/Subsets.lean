@@ -61,14 +61,6 @@ theorem R_147_nilpotents_eq :
     · exact pow_eq_zero_of_le (le_max_left n m) hn
     · exact pow_eq_zero_of_le (le_max_right n m) hm
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_147_primeRadical_eq :
-    (primeRadical (R_147 prm) : Set (R_147 prm)) =
-      {x | TrivSqZeroExt.fst (x : R_145 prm × (R_145 prm)).1 = 0 ∧ TrivSqZeroExt.fst (x : R_145 prm
-          × (R_145 prm)).2 = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_147_nilpotents_eq]
-
 /-- A unit of `R_145 × R_145` is a pair of units of `R_145`. -/
 theorem R_147_mem_units_iff (x : R_147 prm) :
     x ∈ units (R_147 prm) ↔ (TrivSqZeroExt.fst x.1 ∉ M144₁ prm ∧ TrivSqZeroExt.fst x.1 ∉ M144₂ prm)
@@ -116,13 +108,5 @@ theorem R_147_singularIdeal_eq :
     (singularIdeal (R_147 prm) : Set (R_147 prm)) =
       {x : R_147 prm | TrivSqZeroExt.fst x.1 ∈ M144 prm ∧ TrivSqZeroExt.fst x.2 ∈ M144 prm} :=
   Set.ext fun y => R_147_mem_singularIdeal_iff (x := y)
-
-/-- The right singular ideal of the commutative ring `R_147`, read off the left one. -/
-@[dart_ring_fact]
-theorem R_147_singularIdeal_op_eq :
-    (singularIdeal (R_147 prm)ᵐᵒᵖ : Set (R_147 prm)ᵐᵒᵖ) =
-      MulOpposite.op '' {x : R_147 prm | TrivSqZeroExt.fst x.1 ∈ M144 prm ∧
-        TrivSqZeroExt.fst x.2 ∈ M144 prm} :=
-  coe_singularIdeal_op_eq _ R_147_singularIdeal_eq
 
 end DartLean

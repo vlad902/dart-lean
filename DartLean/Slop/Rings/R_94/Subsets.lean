@@ -87,11 +87,6 @@ theorem R_94_zeroDivisors_eq : zeroDivisors R_94 = (RingHom.ker φ_94 : Set R_94
   · intro h0 hu
     exact (hu.map φ_94).ne_zero h0
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_94_primeRadical_eq : (primeRadical R_94 : Set R_94) = (RingHom.ker φ_94 : Set R_94) := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_94_nilpotents_eq]
-
 /-- **The socle** of `RING_000094`: the annihilator of the maximal ideal `(x₁, x₂, …)`.  (`R_94`
 is local, so `R_94/J ≅ ℚ` is semisimple and `soc R = r(J)`.) -/
 theorem R_94_mem_socle_iff (z : R_94) :

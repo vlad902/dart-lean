@@ -18,9 +18,4 @@ theorem R_134_primeRadical_eq :
     (primeRadical R_134 : Set R_134) = (Ideal.span {R_134.a, R_134.b} : Set R_134) :=
   (T_100448 P_21_R_134).symm.trans (congrArg SetLike.coe R_134_jacobson_eq)
 
-/-- The nilpotents of `R_134`: its prime radical, `R_134` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_134_nilpotents_eq : nilpotents R_134 = (Ideal.span {R_134.a, R_134.b} : Set R_134) :=
-  (T_100030 P_34_R_134).symm.trans R_134_primeRadical_eq
-
 end DartLean

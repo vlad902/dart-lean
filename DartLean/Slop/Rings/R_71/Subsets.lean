@@ -166,11 +166,4 @@ theorem R_71_singularIdeal_op_eq :
 @[dart_ring_fact]
 theorem R_71_socle_eq : Ring.socle R_71 = Ideal.span ({m71} : Set R_71) := socle_R_71
 
-/-- The right socle of the commutative ring `R_71`, read off the left one (`R_71_socle_eq`). -/
-@[dart_ring_fact]
-theorem R_71_socle_op_eq :
-    (Ring.socle R_71ᵐᵒᵖ : Set R_71ᵐᵒᵖ) = MulOpposite.op ''
-      (Ideal.span ({m71} : Set R_71) : Set R_71) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_71_socle_eq))
-
 end DartLean

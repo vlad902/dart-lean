@@ -51,12 +51,6 @@ theorem R_54_nilpotents_eq : nilpotents R_54 = {x | TrivSqZeroExt.fst x = 0} :=
 theorem R_54_units_eq : units R_54 = (IsLocalRing.maximalIdeal R_54 : Set R_54)ᶜ :=
   units_eq_compl_maximalIdeal R_54
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements (`R_54` is commutative). -/
-@[dart_ring_fact]
-theorem R_54_primeRadical_eq :
-    (primeRadical R_54 : Set R_54) = {x | TrivSqZeroExt.fst x = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_54_nilpotents_eq]
-
 /-- **The maximal ideal** of `R_54`: the elements whose `ℤ_(2)`-coordinate is divisible by `2`. -/
 @[dart_ring_fact]
 theorem R_54_maximalIdeal_eq :
@@ -96,14 +90,6 @@ theorem R_54_singularIdeal_eq :
   constructor
   · intro h; simpa using congrArg TrivSqZeroExt.snd h
   · intro h; rw [h]; rfl
-
-/-- The right singular ideal of the commutative ring `R_54`, read off the left one
-(`R_54_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_54_singularIdeal_op_eq :
-    (singularIdeal R_54ᵐᵒᵖ : Set R_54ᵐᵒᵖ) = MulOpposite.op '' {x | (2 : R_69) ∣ TrivSqZeroExt.fst x}
-      :=
-  coe_singularIdeal_op_eq _ (R_54_singularIdeal_eq)
 
 /-- **Zero divisors** of Clark's ring: the maximal ideal `{x | 2 ∣ x.fst}`.  If `2 ∣ a`, then `a`
 kills `[1/2] ≠ 0`; a unit kills nothing. -/

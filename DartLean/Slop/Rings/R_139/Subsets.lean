@@ -49,30 +49,6 @@ theorem R_139_units_eq : units R_139 = {x | (TrivSqZeroExt.fst x).val % 2 = 1} :
   ext x
   exact (R_139_isUnit_iff x).trans (ZMod8_isUnit_iff _)
 
-/-- **Nilpotents**: the elements with even constant term. -/
-@[dart_ring_fact]
-theorem R_139_nilpotents_eq : nilpotents R_139 = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨n, hn⟩
-    by_contra h
-    have hu : IsUnit x := (R_139_isUnit_iff x).mpr
-      ((ZMod8_isUnit_iff _).mpr (by omega))
-    exact not_isUnit_zero (hn ▸ hu.pow n : IsUnit (0 : R_139))
-  · intro h
-    refine ⟨6, ?_⟩
-    revert x
-    decide
-
-/-- **Zero divisors**: the non-units, i.e. the elements with even constant term. -/
-@[dart_ring_fact]
-theorem R_139_zeroDivisors_eq : zeroDivisors R_139 = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
-  rw [zeroDivisors_eq_compl_units_of_finite, R_139_units_eq]
-  ext x
-  simp only [Set.mem_compl_iff, Set.mem_ofPred_eq]
-  omega
-
 /-- **Jacobson radical** (`R_139` is local): the elements with even constant term. -/
 @[dart_ring_fact]
 theorem R_139_jacobson_eq :
@@ -92,12 +68,6 @@ theorem R_139_maximalIdeal_eq :
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact R_139_jacobson_eq
 
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements (`R_139` is commutative). -/
-@[dart_ring_fact]
-theorem R_139_primeRadical_eq :
-    (primeRadical R_139 : Set R_139) = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_139_nilpotents_eq]
-
 /-- **The singular ideal** (`SUBSET_000006`): the elements with even constant term, i.e. `J`. -/
 @[dart_ring_fact]
 theorem R_139_singularIdeal_eq :
@@ -106,13 +76,5 @@ theorem R_139_singularIdeal_eq :
   rw [SetLike.mem_coe, mem_singularIdeal_iff_forall, Set.mem_ofPred_eq]
   revert x
   decide +kernel
-
-/-- The right singular ideal of the commutative ring `R_139`, read off the left one
-(`R_139_singularIdeal_eq`). -/
-@[dart_ring_fact]
-theorem R_139_singularIdeal_op_eq :
-    (singularIdeal R_139ᵐᵒᵖ : Set R_139ᵐᵒᵖ) = MulOpposite.op ''
-      {x | (TrivSqZeroExt.fst x).val % 2 = 0} :=
-  coe_singularIdeal_op_eq _ (R_139_singularIdeal_eq)
 
 end DartLean
