@@ -97,13 +97,14 @@ clean), `RING_000095` and `RING_000096`.  An elementary self-contained witness i
 
 > **A commutative Zorn ring need not be π-regular.**  Let `B ⊆ ∏_ℕ ℚ` be the `ℚ`-subalgebra of all
 > functions `ℕ → ℚ` with *finite image*, and let `R := B[x] ⊆ ∏_ℕ ℚ` where `x := (1,2,3,…)`, i.e.
-> `R = {n ↦ ∑_{i≤d} c_i(n)·nⁱ : c_i ∈ B}`.  `R` is reduced, so by `P_49_comm_iff` it is Zorn as
-> soon as every nonzero `f` has an idempotent multiple — and it does: pick `n₀` with `f(n₀) ≠ 0`,
-> then `f · (f(n₀)⁻¹ χ_{n₀}) = χ_{n₀}`.  But `x` is a non-zero-divisor and is not a unit
+> `R = {n ↦ ∑_{i≤d} c_i(n)·nⁱ : c_i ∈ B}`.  `R` is reduced, so by the commutative criterion below
+> it is Zorn as soon as every nonzero `f` has an idempotent multiple — and it does: pick `n₀` with
+> `f(n₀) ≠ 0`, then `f · (f(n₀)⁻¹ χ_{n₀}) = χ_{n₀}`. But `x` is a non-zero-divisor and is not a unit
 > (`n ↦ 1/n` has infinite image, and on an infinite set where all the `c_i` are constant it would
 > have to agree with a fixed polynomial), so `xⁿ ∉ (xⁿ⁺¹)` for every `n`: `R` is not π-regular.
 
-By `P_49_comm_iff` (`P_49/CommutativeCriterion.lean`), with `K := ker (R → T)`, `T := S⁻¹R`:
+A commutative ring is Zorn iff every non-nilpotent element has a nonzero idempotent multiple
+(nilpotents lie in `J(R)`, which is then nil). With `K := ker (R → T)`, `T := S⁻¹R` this gives:
 
   `MP_9 P_49` ⟺ for every commutative Zorn `R`, every `S`, and every `a ∈ R` with `aⁿ ∉ K` for
   all `n`, **some idempotent of `a·R` survives in `T`** (i.e. is not `S`-torsion),

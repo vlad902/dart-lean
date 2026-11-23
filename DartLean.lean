@@ -991,7 +991,6 @@ public import DartLean.Slop.MonoidAlgebra.MonoidAlgebraSupported
 public import DartLean.Slop.MonoidAlgebra.OrderedGroupAlgebraJacobson
 public import DartLean.Slop.MonoidAlgebra.QuantumTorus
 public import DartLean.Slop.MonoidAlgebra.SkewGroupAntiInvolution
-public import DartLean.Slop.NCAdicCompletion.Abelian
 public import DartLean.Slop.NCAdicCompletion.Algebra
 public import DartLean.Slop.NCAdicCompletion.Basic
 public import DartLean.Slop.NCAdicCompletion.Chain
@@ -1156,8 +1155,6 @@ public import DartLean.Slop.PowerSeries.SkewPowerSeriesSubdirIrr
 public import DartLean.Slop.PowerSeries.TranscendentalPowerSeries
 public import DartLean.Slop.PowerSeries.TrivExtFamilySubsets
 public import DartLean.Slop.Products.Center
-public import DartLean.Slop.Products.EvConstBaer
-public import DartLean.Slop.Products.EvConstCompletion
 public import DartLean.Slop.Products.EvConstExchange
 public import DartLean.Slop.Products.EvConstTail
 public import DartLean.Slop.Products.EvConstUnits
@@ -1430,7 +1427,6 @@ public import DartLean.Slop.RingProperties.P_129.Def
 public import DartLean.Slop.RingProperties.P_129.Meta
 public import DartLean.Slop.RingProperties.P_129.MetaRefutations
 public import DartLean.Slop.RingProperties.P_13.Meta
-public import DartLean.Slop.RingProperties.P_13.MetaRefutations
 public import DartLean.Slop.RingProperties.P_130.Def
 public import DartLean.Slop.RingProperties.P_130.KrullLocalization
 public import DartLean.Slop.RingProperties.P_130.KrullPolynomial
@@ -1655,7 +1651,6 @@ public import DartLean.Slop.RingProperties.P_35.Meta
 public import DartLean.Slop.RingProperties.P_35.MetaRefutations
 public import DartLean.Slop.RingProperties.P_36.Meta
 public import DartLean.Slop.RingProperties.P_36.MetaRefutations
-public import DartLean.Slop.RingProperties.P_36.NonunitSqZero
 public import DartLean.Slop.RingProperties.P_37.Meta
 public import DartLean.Slop.RingProperties.P_37.MetaRefutations
 public import DartLean.Slop.RingProperties.P_38.Def
@@ -1690,7 +1685,6 @@ public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingProperties.P_48.Meta
 public import DartLean.Slop.RingProperties.P_48.MetaRefutations
 public import DartLean.Slop.RingProperties.P_48.ULift
-public import DartLean.Slop.RingProperties.P_49.CommutativeCriterion
 public import DartLean.Slop.RingProperties.P_49.Def
 public import DartLean.Slop.RingProperties.P_49.Meta
 public import DartLean.Slop.RingProperties.P_49.MetaRefutations
@@ -1818,7 +1812,6 @@ public import DartLean.Slop.RingProperties.P_91.MetaRefutations
 public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_92.Meta
 public import DartLean.Slop.RingProperties.P_92.MetaRefutations
-public import DartLean.Slop.RingProperties.P_92.SemiArtinianContinuous
 public import DartLean.Slop.RingProperties.P_93.Def
 public import DartLean.Slop.RingProperties.P_93.Meta
 public import DartLean.Slop.RingProperties.P_93.MetaRefutations
@@ -4030,7 +4023,6 @@ public import DartLean.Slop.Rings.R_112.P_88
 public import DartLean.Slop.Rings.R_112.Properties
 public import DartLean.Slop.Rings.R_112.Regular
 public import DartLean.Slop.Rings.R_112.Sides
-public import DartLean.Slop.Rings.R_112.Subsets
 public import DartLean.Slop.Rings.R_113.CoordAPI
 public import DartLean.Slop.Rings.R_113.Def
 public import DartLean.Slop.Rings.R_113.Dimension
@@ -5556,7 +5548,6 @@ public import DartLean.Slop.Rings.R_66.Properties
 public import DartLean.Slop.Rings.R_66.Stafford
 public import DartLean.Slop.Rings.R_66.Subsets
 public import DartLean.Slop.Rings.R_67.BergmanRankOne
-public import DartLean.Slop.Rings.R_67.Corner
 public import DartLean.Slop.Rings.R_67.CornerSpanAntiAut
 public import DartLean.Slop.Rings.R_67.Def
 public import DartLean.Slop.Rings.R_67.Dimension
@@ -5637,7 +5628,6 @@ public import DartLean.Slop.Rings.R_74.Def
 public import DartLean.Slop.Rings.R_74.Dimension
 public import DartLean.Slop.Rings.R_74.Euclidean
 public import DartLean.Slop.Rings.R_74.HurwitzNorm
-public import DartLean.Slop.Rings.R_74.Multiples
 public import DartLean.Slop.Rings.R_74.P_163
 public import DartLean.Slop.Rings.R_74.P_27
 public import DartLean.Slop.Rings.R_74.P_96
@@ -5713,7 +5703,6 @@ public import DartLean.Slop.Rings.R_83.Dimension
 public import DartLean.Slop.Rings.R_83.Fred
 public import DartLean.Slop.Rings.R_83.FreeRank
 public import DartLean.Slop.Rings.R_83.Krull
-public import DartLean.Slop.Rings.R_83.MatrixClean
 public import DartLean.Slop.Rings.R_83.P_107
 public import DartLean.Slop.Rings.R_83.P_16
 public import DartLean.Slop.Rings.R_83.P_67

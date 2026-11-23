@@ -96,8 +96,7 @@ theorem isClean_matrix_sub {R : Type u} [Ring R] [Nontrivial R] {F : Type v} [Fi
   · push Not at hsc
     exact DartLean.SterT54.isCleanElem_of_not_scalar_of_isClean hR n B hsc
 
-/-- **Šter 2014, Theorem 6.2 ("if", `k = n`)**: `Mₙ(R_83)` is clean — the statement of
-`P_52_matrix_R_83` in `Rings/R_83/MatrixClean.lean`. -/
+/-- **Šter 2014, Theorem 6.2 ("if", `k = n`)**: `Mₙ(R_83)` is clean. -/
 theorem P_52_matrix_R_83' (prm : R_83.Param.{u}) :
     P_52 (Matrix (Fin prm.n) (Fin prm.n) (R_83 prm)) := by
   obtain ⟨a, b, hab, hba⟩ := exists_C_iso_pow_succ (F_83 prm) (F'_83 prm)
