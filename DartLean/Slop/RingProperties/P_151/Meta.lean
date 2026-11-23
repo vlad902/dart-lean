@@ -36,9 +36,6 @@ theorem MP_3_P_151 : MP_3 P_151 := by
   rw [S.coe_pow]
   exact heq
 
-@[dart_metaproperty]
-theorem MP_10_P_151 : MP_10 P_151 := MP_10_of_MP_3 MP_3_P_151
-
 /-- **Quotients by a proper (two-sided) ideal.** The quotient map `I.ringCon.mk'` is surjective, so
 every `y` lifts to some `x` with `I.ringCon.mk' x = y`; periodicity of `x` in `R` pushes forward
 along the ring hom. `MP_4`'s hypothesis `I ≠ ⊤` is not used (as with `P_47`'s `MP_4`). -/
@@ -80,11 +77,6 @@ theorem MP_7_P_151 : MP_7 P_151 := by
   refine ⟨n, hn, Subtype.ext ?_⟩
   rw [corner_pow_val idem q n (by omega)]
   exact heq
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_151` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_151 : MP_8 P_151 := MP_8_of_MP_7 MP_7_P_151
 
 /-! ### Localizations (`MP_9`) -/
 

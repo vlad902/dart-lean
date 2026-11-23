@@ -86,11 +86,6 @@ theorem MP_6_P_101 : MP_6 P_101 := by
     exact (Submodule.ne_bot_iff _).mpr ⟨e * k, ⟨hekN, hekK⟩, hek0⟩
   exact IsEssential.mono hNle hEss
 
-/-- **Finite products.** A free specialization of `MP_6_P_101` via the generic `MP_5_of_MP_6`
-bridge. -/
-@[dart_metaproperty]
-theorem MP_5_P_101 : MP_5 P_101 := MP_5_of_MP_6 MP_6_P_101
-
 /-! ## Full corners (`MP_8`)
 
 **DART-unrecorded (`METAPROP_000008` has no record for `PROP_000101`).**

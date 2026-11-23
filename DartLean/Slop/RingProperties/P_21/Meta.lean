@@ -16,22 +16,12 @@ universe u
 (`METAPROP_000007` has no record for `PROP_000021`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_21` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_21 : MP_7 P_21 := by
   dsimp [MP_7, P_21, RingProperty.left]
   intro R _ e he h
   exact isNilpotent_jacobson_corner_of_isNilpotent he h
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000021`).
-
-`DartLean/Slop/Radicals/JacobsonIdempotent.lean` already proves exactly this transfer for an *arbitrary*
-idempotent: `J(eRe) = e J(R) e` (`mem_corner_jacobson_iff`) propagates to powers
-(`val_mem_jacobson_pow_of_mem_jacobson_pow`), so `J(R) ^ n = 0` forces `J(eRe) ^ n = 0`.
-(The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_21 : MP_8 P_21 := MP_8_of_MP_7 MP_7_P_21
 
 /-! ## Products (`MP_5`/`MP_6`) — `MP_5` **TRUE**, `MP_6` **FALSE**
 
@@ -79,15 +69,6 @@ theorem MP_2_P_21 : MP_2 P_21 := by
   dsimp [MP_2, P_21, RingProperty.left]
   intro R _ n _ h
   exact isNilpotent_ring_jacobson_matrix h
-
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000021`).
-
-Free from `MP_2_P_21` and `MP_8_P_21` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_21 : MP_1 P_21 := MP_1_of_MP_2_and_MP_8 MP_2_P_21 MP_8_P_21
 
 /-! ### Polynomial rings (`MP_12`) — **TRUE**, via Amitsur's theorem
 

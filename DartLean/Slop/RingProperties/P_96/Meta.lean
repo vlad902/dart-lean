@@ -127,10 +127,6 @@ theorem MP_7_P_96 : MP_7 P_96 := by
   rw [hMeq] at hx ⊢
   exact hm2 x.val hx r.val
 
-/-- **The full-idempotent corner**, a free specialization of `MP_7_P_96`. -/
-@[dart_metaproperty]
-theorem MP_8_P_96 : MP_8 P_96 := MP_8_of_MP_7 MP_7_P_96
-
 /-! ### `MP_11`, `MP_15` — both free from commutativity
 
 `MP_11` (descent from the stalks) and `MP_15` (finitely generated algebras) each conclude the
@@ -212,26 +208,6 @@ theorem P_96_iff (R : Type u) [Ring R] :
       rw [h1a]; exact ha
     exact hI.ne_top ((Ideal.eq_top_iff_one I).mpr
       (hst ▸ I.add_mem (I.mul_mem_left s hu) (I.mul_mem_left t hv)))
-
-/-- **Arbitrary products.**  DART-unrecorded (`METAPROP_000006` has no record for `PROP_000096`).
-
-Maximal left ideals of an infinite product are *not* coordinatewise (they sit over ultrafilters on
-the index set), so the ideal-lattice route is hopeless here.  `P_96_iff` bypasses it entirely:
-left quasi-duo is the pairwise condition `∀ u r, ∃ s t, s * u + t * (1 - u * r) = 1`, whose
-witnesses are chosen one coordinate at a time and reassembled — exactly the `MP_6_P_94`
-(Ore-set) / `MP_6_P_84` (duo) pattern.  Only `Classical.choice` is used, never finiteness. -/
-@[dart_metaproperty]
-theorem MP_6_P_96 : MP_6.{u} P_96 := by
-  dsimp [MP_6, RingProperty.left]
-  intro ι _ R _ h
-  refine (P_96_iff _).mpr fun u r => ?_
-  choose s t hst using fun i => (P_96_iff (R i)).mp (h i) (u i) (r i)
-  exact ⟨s, t, funext fun i => hst i⟩
-
-/-- **Finite products.**  DART-unrecorded (`METAPROP_000005` has no record for `PROP_000096`) —
-immediate from the stronger `MP_6_P_96`. -/
-@[dart_metaproperty]
-theorem MP_5_P_96 : MP_5.{u} P_96 := MP_5_of_MP_6 MP_6_P_96
 
 /-! ### Power series rings (`MP_14`) — **TRUE** -/
 

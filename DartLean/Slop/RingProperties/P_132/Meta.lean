@@ -30,17 +30,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_132 : MP_10 P_132 := MP_10_of_isMulCommutative P_132 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000132`).
-
-`PROP_000132` ("universally catenary") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_132.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_132 : MP_8 P_132 := MP_8_of_isMulCommutative P_132 fun ⟨h, _⟩ ↦ h
-
 /-! ### Localizations -/
 
 /-- **A localization of a universally catenary ring is universally catenary.**  Stacks
@@ -95,7 +84,7 @@ theorem IsUniversallyCatenaryRing.of_finiteType {R S : Type u} [CommRing R] [Com
 
 /-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000132`).
 
-`MP_8_P_132` above is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0`
+`MP_8 P_132` is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0`
 is allowed and the corner may be the zero ring.  `PROP_000132` holds vacuously there (every
 finite-type algebra over the zero ring is the zero ring, whose `Spec` is empty), so the
 `CornerZero.lean` refutation does not apply and the metaproperty has to be proved.

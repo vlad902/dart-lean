@@ -23,7 +23,7 @@ here
 in the stronger, unconditional form `MP_7` (the corner `eRe` for an *arbitrary* idempotent `e`, full
 or not), with `MP_8` following for free via the generic `MP_8_of_MP_7` bridge.
 
-## `MP_7_P_24` / `MP_8_P_24`
+## `MP_7_P_24`
 
 The route avoids ever computing `Ring.jacobson idem.Corner` directly:
 
@@ -75,17 +75,6 @@ theorem MP_7_P_24 : MP_7 P_24 := by
   have hquot : IsSemisimpleRing (idem.Corner ⧸ Ring.jacobson idem.Corner) :=
     (Corner.quotJacobsonEquiv idem).symm.isSemisimpleRing
   infer_instance
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_24` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_24 : MP_8 P_24 := MP_8_of_MP_7 MP_7_P_24
-
-/-- **Morita invariance.** Free from `MP_2_P_24`/`MP_8_P_24` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_24 : MP_1 P_24 := MP_1_of_MP_2_and_MP_8 MP_2_P_24 MP_8_P_24
 
 /-! ### The centre (`MP_10`) -/
 

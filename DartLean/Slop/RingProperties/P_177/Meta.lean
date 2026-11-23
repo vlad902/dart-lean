@@ -21,7 +21,7 @@ minimal ideal sits).
 
 `P_177 ==> P_47` is what DART's logic table records to justify pairing `P_177` with the same
 outstanding `MP_5` DART already tracks for `P_47`. But this has nothing to do with the actual
-argument: `P_47`'s `MP_6_P_47` (arbitrary products of *exchange* rings are exchange) has no
+argument: `MP_6 P_47` (arbitrary products of *exchange* rings are exchange) has no
 specialization to finite products that would say anything about ideal lattices, and semi-Artinian
 is a chain-condition-flavored property with no known relation to exchange rings' closure
 properties. The proof here is a self-contained argument about the ideal lattice of a finite
@@ -119,7 +119,7 @@ Now `N ≠ ⊤` (as `⊤ ∩ eRe = ⊤ ≠ K`), so `P_177 R` hands us a cover `S
   `q e = q`, hence `n e = n`, so the Peirce projection gives `e n e = e n ∈ N` and
   `q = proj n + proj y ∈ K + L' ≤ L'`.  Thus `L ≤ L'`.
 
-Since no fullness is used, `MP_8_P_177` follows via `MP_8_of_MP_7`.  Classical context:
+Since no fullness is used, `MP_8 P_177` follows via `MP_8_of_MP_7`.  Classical context:
 semi-Artinian is a Morita-invariant condition — Năstăsescu–Van Oystaeyen, *Dimensions of Ring
 Theory*, Ch. 4; Năstăsescu, *Anneaux semi-artiniens*, Bull. SMF **96** (1968) 357–368 — but none
 of that theory is needed here. -/
@@ -189,11 +189,6 @@ theorem MP_7_P_177 : MP_7 P_177 := by
         rw [← Corner.proj_add, hny, Corner.proj_apply_val]
       rw [hsum]
       exact L'.add_mem hprojn hprojy
-
-/-- **Full corners (`MP_8`).**  DART-unrecorded (`METAPROP_000008` has no record for
-`PROP_000177`) — free from `MP_7_P_177`, since the corner argument never uses fullness. -/
-@[dart_metaproperty]
-theorem MP_8_P_177 : MP_8 P_177 := MP_8_of_MP_7 MP_7_P_177
 
 /-! ### Localizations (`MP_9`) -/
 
@@ -365,17 +360,6 @@ theorem MP_2_P_177 : MP_2.{u} P_177 := by
     P_177.well_defined (Corner.matrixCornerEquiv i₀).symm hR
   exact HasCoverAbove.of_orderIso (Corner.matrixIdealPiOrderIso i₀).symm
     (hasCoverAbove_pi n hC)
-
-/-- **`MP_1` for `PROP_000177` (semi-Artinian)**: semi-Artinianity is a Morita invariant.
-DART-unrecorded (`METAPROP_000001` has no record for `PROP_000177`).
-
-Free from `MP_2_P_177` and `MP_8_P_177` via the generic bridge `MP_1_of_MP_2_and_MP_8`
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is a full idempotent corner of some
-`Mₙ(R)`.  Classically this is the standard fact that the Loewy length / semi-Artinian condition is
-a property of the module category — Năstăsescu, *Anneaux semi-artiniens*, Bull. Soc. Math. France
-**96** (1968) 357–368; Năstăsescu–Van Oystaeyen, *Dimensions of Ring Theory*, Ch. 4. -/
-@[dart_metaproperty]
-theorem MP_1_P_177 : MP_1.{u} P_177 := MP_1_of_MP_2_and_MP_8 MP_2_P_177 MP_8_P_177
 
 /-! ### Quotients (`MP_4`) — **TRUE**
 

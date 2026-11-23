@@ -29,13 +29,9 @@ theorem P_32_of_isMulCommutative (R : Type u) [Ring R] (hc : IsMulCommutative R)
     intro a b hab x
     rw [mul_comm a x, mul_assoc, hab, mul_zero]
 
-@[dart_metaproperty]
-theorem MP_10_P_32 : MP_10 P_32 :=
-  MP_10_of_forall_isMulCommutative P_32 P_32_of_isMulCommutative
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000032`).
 
-Degenerate, exactly as `MP_10_P_32` above: every commutative ring is semicommutative, and
+Degenerate: every commutative ring is semicommutative, and
 `Localization S` is commutative whenever `R` is, so `MP_9`'s hypothesis on `R` is never used.
 See `DartLean.MP_9_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -46,22 +42,12 @@ theorem MP_9_P_32 : MP_9 P_32 :=
 (`METAPROP_000007` has no record for `PROP_000032`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_32` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_32 : MP_7 P_32 := by
   dsimp [MP_7, P_32, RingProperty.left]
   intro R _ e he h a b hab x
   exact Corner.val_inj he (h a.val b.val (congrArg Subtype.val hab) x.val)
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000032`).
-
-Semicommutativity is an equation in `*` and `0` only, and the corner `eRe` inherits both from `R`
-verbatim (`(q * p).1 = q.1 * p.1`, `(0 : eRe).1 = 0`).  So `a * b = 0` in `eRe` is literally
-`a.1 * b.1 = 0` in `R`, and `R`'s semicommutativity applied at `x.1 ∈ eRe ⊆ R` gives
-`a.1 * x.1 * b.1 = 0`.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_32 : MP_8 P_32 := MP_8_of_MP_7 MP_7_P_32
 
 /-! ### `MP_11`, `MP_15` — both free from commutativity
 
@@ -73,7 +59,7 @@ commutative ring (`P_32_of_isMulCommutative`), this closes both DART-unrecorded 
 and it is refuted (`not_MP_13_P_32` in `MetaRefutations.lean`). -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000032`).  Degenerate, exactly as `MP_9_P_32`/`MP_10_P_32`:
+for `PROP_000032`).  Degenerate, exactly as `MP_9_P_32`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -101,11 +87,6 @@ theorem MP_6_P_32 : MP_6.{u} P_32 := by
   intro ι _ R _ h a b hab x
   funext i
   simpa using h i (a i) (b i) (by simpa using congrFun hab i) (x i)
-
-/-- **Finite products.**  DART-unrecorded (`METAPROP_000005` has no record for `PROP_000032`) —
-immediate from the stronger `MP_6_P_32`. -/
-@[dart_metaproperty]
-theorem MP_5_P_32 : MP_5.{u} P_32 := MP_5_of_MP_6 MP_6_P_32
 
 /-- **Subrings.**  DART-unrecorded (`METAPROP_000003` has no record for `PROP_000032`).
 

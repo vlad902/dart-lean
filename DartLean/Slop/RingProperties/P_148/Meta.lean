@@ -25,52 +25,14 @@ theorem MP_4_P_148 : MP_4 P_148 := by
   obtain ⟨N, hN⟩ := h M hnt
   exact ⟨e N, (e.isCoatom_iff N).mpr hN⟩
 
-/-! ## `MP_8`: a full-idempotent corner of a max ring is a max ring
-
-**DART-unrecorded (`METAPROP_000008` has no record for `PROP_000148`).**
-
-`P_148` says: every nonzero module has a maximal submodule, i.e. `Submodule R M` has a coatom
-whenever `M` is nontrivial. This is a *purely order-theoretic* condition on the submodule lattice,
-so it transports along the corner lattice isomorphism
-`Corner.submoduleOrderIso : Submodule R M ≃o Submodule eRe (e • M)`
-(`DartLean/Slop/RingProperties/P_75/Meta.lean`, built for the V-ring `MP_8`), exactly as `P_75`
-did — the same free lead as for `P_75`.
-
-Route: an arbitrary `eRe`-module `N` is `e • M` for `M = Hom_{eRe}(eR, N)` (`Corner.coind`, with
-`Corner.subCoindEquiv` the evaluation-at-`e` isomorphism). `N` nontrivial forces `M` nontrivial,
-`P_148 R` produces a coatom of `Submodule R M`, and the two order isomorphisms
-(`Corner.submoduleOrderIso`, then `Submodule.orderIsoMapComap (Corner.subCoindEquiv he)`) carry it
-to a coatom of `Submodule eRe N`.
-
-Classical content: max rings are characterized by `R/J(R)` being left semiartinian
-(Hamsher/Koifman/Bass), a Morita-invariant condition, so `MP_8` is expected; the proof here needs
-none of that theory. -/
-
-/-- **`MP_8` for `PROP_000148` (max ring)** — DART-unrecorded. -/
-@[dart_metaproperty]
-theorem MP_8_P_148 : MP_8 P_148 := by
-  dsimp [MP_8, P_148, RingProperty.left]
-  intro R _ e he hfull h N _ _ hnt
-  -- `N` is the `e`-part of the `R`-module `M = Hom_{eRe}(eR, N)`.
-  set M := Corner.coind he N with hM
-  set eq₁ : ↥(Corner.sub he M) ≃ₗ[he.Corner] N := Corner.subCoindEquiv he with heq₁
-  -- `M` is nontrivial because `e • M ≃ N` is
-  obtain ⟨x, hx⟩ := exists_ne (0 : N)
-  have hMnt : Nontrivial M := by
-    refine nontrivial_of_ne ((eq₁.symm x : ↥(Corner.sub he M)) : M) 0 fun hc => hx ?_
-    have h0 : eq₁.symm x = 0 := Subtype.ext hc
-    have := congrArg eq₁ h0
-    rwa [eq₁.apply_symm_apply, map_zero] at this
-  obtain ⟨P, hP⟩ := h M hMnt
-  refine ⟨Submodule.orderIsoMapComap eq₁ (Corner.submoduleOrderIso he hfull P), ?_⟩
-  rw [OrderIso.isCoatom_iff, OrderIso.isCoatom_iff]
-  exact hP
-
 /-! ## `MP_7`: an **arbitrary** corner of a max ring is a max ring
 
-**DART-unrecorded (`METAPROP_000007` has no record for `PROP_000148`).  Strictly stronger than `MP_8_P_148` above: no fullness.**
+**DART-unrecorded (`METAPROP_000007` has no record for `PROP_000148`).  Strictly stronger than `MP_8`: no fullness.**
 
-`MP_8_P_148` rides the whole lattice isomorphism `Corner.submoduleOrderIso`, whose
+`P_148` says every nonzero module has a maximal submodule, a purely order-theoretic condition on
+the submodule lattice.  An arbitrary `eRe`-module `N` is `e • M` for `M = Hom_{eRe}(eR, N)`
+(`Corner.coind`, with `Corner.subCoindEquiv` the evaluation-at-`e` isomorphism).  For a *full* `e`
+a coatom transports along the whole lattice isomorphism `Corner.submoduleOrderIso`, whose
 `spanSubmodule ∘ subSubmodule = id` half genuinely needs `1 = ∑ᵢ aᵢ e bᵢ`.  Only *one* direction of
 it is really needed, and that direction is fullness-free — this is the `P_75` lesson applied again
 (`Corner.isCoatom_subSubmodule`: a coatom `P ≤ M` **not containing all of `e • M`** restricts to a
@@ -90,7 +52,7 @@ isomorphism.
 
 Classical content unchanged (max rings are `R/J(R)` left semiartinian — Hamsher, Koifman, Bass — a
 Morita-invariant condition), but the corner statement proved here is stronger than Morita
-invariance.  `MP_8_P_148` is kept above as the independently readable full-idempotent argument. -/
+invariance. -/
 
 namespace Corner
 
@@ -316,7 +278,7 @@ DART-unrecorded (`METAPROP_000001` / `METAPROP_000002` have no record for `PROP_
 `P_148` is a condition on the *lattice* `Submodule A M` of each nonzero `A`-module `M` ("it has a
 coatom"), i.e. a condition on the category `A`-Mod, so it is Morita invariant classically.  Here
 it is proved directly, and in the *small → big* direction, by riding the same cross-ring lattice
-isomorphism that `MP_8_P_148` above rides backwards:
+isomorphism that a full-corner argument would ride backwards:
 
 `Corner.submoduleOrderIso he hfull : Submodule A M ≃o Submodule (eAe) ↥(e • M)`
 (`DartLean/Slop/RingProperties/P_75/Meta.lean`), for the full idempotent `e = E_{i₀i₀}` of
@@ -365,13 +327,6 @@ theorem MP_2_P_148 : MP_2 P_148 := by
     (compHomSubmoduleOrderIso φ ↥(Corner.sub he M) K), ?_⟩
   rw [OrderIso.isCoatom_iff, OrderIso.isCoatom_iff]
   exact hK
-
-/-- **`MP_1` for `PROP_000148` (max ring)** — DART-unrecorded.
-Being a max ring is a Morita invariant.  Free from `MP_2_P_148` and `MP_8_P_148` via the generic
-bridge `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is a
-full idempotent corner of some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_148 : MP_1 P_148 := MP_1_of_MP_2_and_MP_8 MP_2_P_148 MP_8_P_148
 
 /-! ### Local property (`MP_11`) — **TRUE** -/
 

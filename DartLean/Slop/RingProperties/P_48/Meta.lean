@@ -20,7 +20,7 @@ via the generic bridge) — both citing Nicholson, *I-rings*, Trans. AMS **207**
 only the full-idempotent `MP_8` is recorded and `MP_7` turns out to be a free upgrade, here DART
 *already* records the stronger `MP_7` itself).
 
-**`MP_1_P_48` and `MP_2_P_48` are DART-*unrecorded* bonus facts.** DART's `metaproperties.yaml`
+**`MP_1 P_48` and `MP_2_P_48` are DART-*unrecorded* bonus facts.** DART's `metaproperties.yaml`
 has *no* entry for `PROP_000048` under `METAPROP_000001` (Morita invariance) or `METAPROP_000002`
 (matrix rings) — neither `true` nor `false` — so these two do not correspond to any
 `has_metaproperty: true` record and should not be counted against DART's denominator.
@@ -85,9 +85,6 @@ theorem MP_6_P_48 : MP_6 P_48 := by
     simp only [Pi.single_eq_same, Pi.zero_apply] at hval
     exact hg0 hval
 
-@[dart_metaproperty]
-theorem MP_5_P_48 : MP_5 P_48 := MP_5_of_MP_6 MP_6_P_48
-
 /-- **The corner `eRe` for an arbitrary idempotent, matching DART's own strength.** Given
 `K ⊄ J(eRe)` pick `q ∈ K` with `q.1 ∉ J(R)` (`mem_corner_jacobson_iff`). Semipotence of `R` applied
 to `Ideal.span {q.1}` gives a nonzero idempotent `g = r * q.1` with `g * e = g` (since `q.1 * e =
@@ -130,9 +127,6 @@ theorem MP_7_P_48 : MP_7 P_48 := by
     have hval : (Corner.proj idem g).val = 0 := congrArg Subtype.val hcon
     exact hegne (hproj_eq ▸ hval)
 
-@[dart_metaproperty]
-theorem MP_8_P_48 : MP_8 P_48 := MP_8_of_MP_7 MP_7_P_48
-
 /-- **Matrix rings** (`MP_2`), *not recorded by DART* — see the module docstring.
 
 `P_48`'s predicate is literally the right-hand side of `isSemipotentRing_iff`, so this is a direct
@@ -145,14 +139,6 @@ theorem MP_2_P_48 : MP_2 P_48 := by
   dsimp [MP_2, P_48, RingProperty.left]
   intro R _ n _ hR
   exact isSemipotentRing_iff.mp (isSemipotentRing_matrix (isSemipotentRing_iff.mpr hR))
-
-/-- **Morita invariance** (`MP_1`), *not recorded by DART* — see the module docstring.
-
-Free from `MP_2_P_48` and `MP_8_P_48` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_48 : MP_1 P_48 := MP_1_of_MP_2_and_MP_8 MP_2_P_48 MP_8_P_48
 
 /-! ### Power series rings (`MP_14`) — **TRUE**
 

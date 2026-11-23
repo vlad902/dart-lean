@@ -106,12 +106,6 @@ theorem MP_7_P_20 : MP_7 P_20 := by
 @[dart_metaproperty]
 theorem MP_8_P_20 : MP_8 P_20 := MP_8_of_MP_7 MP_7_P_20
 
-/-- **Morita invariance of semiprimarity.** Free from `MP_2_P_20`/`MP_8_P_20` via
-`DartLean.Morita`'s generic `MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita
-equivalent to `R` is a full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_20 : MP_1 P_20 := MP_1_of_MP_2_and_MP_8 MP_2_P_20 MP_8_P_20
-
 /-! ### The centre (`MP_10`) -/
 
 section CentreSemiprimary

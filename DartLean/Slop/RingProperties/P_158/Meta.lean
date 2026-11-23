@@ -114,9 +114,6 @@ theorem MP_6_P_158 : MP_6 P_158 := by
   have h2 : RegUReg (∀ i, (R i)ᵐᵒᵖ) := RegUReg.pi h1
   exact regUReg_op_ic (RegUReg.of_mulEquiv (piMulOppositeMulEquiv R).symm h2)
 
-@[dart_metaproperty]
-theorem MP_5_P_158 : MP_5 P_158 := MP_5_of_MP_6 MP_6_P_158
-
 /-- **Modular step.** If `P, Q ≤ N` are complementary *within* `N` (`P ⊓ Q = ⊥`, `P ⊔ Q = N`) and
 `N, N'` are complementary in the whole module, then `P` and `Q ⊔ N'` are complementary in the
 whole module. The nontrivial half is disjointness: `x ∈ P ⊓ (Q ⊔ N')` writes as `x = q + n'`
@@ -229,11 +226,6 @@ theorem MP_7_P_158 : MP_7 P_158 := by
   have hCorner : RegUReg idem.Corner :=
     RegUReg.of_mulEquiv (Corner.equivEndOp idem).symm.toMulEquiv hEndOp
   exact regUReg_op_ic hCorner.op
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_158` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_158 : MP_8 P_158 := MP_8_of_MP_7 MP_7_P_158
 
 /-- **Power series rings.** Khurana–Lam, Corollary 5.4(1): `S` is IC iff `S⟦X⟧` is IC; DART records
 the direction `MP_14` needs (`S` IC ⟹ `S⟦X⟧` IC).

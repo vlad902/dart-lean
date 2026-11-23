@@ -327,11 +327,6 @@ theorem MP_6_P_73 : MP_6.{u} P_73 := by
   rw [PiCoord.leftAnnihilator_singleton_eq_pi] at hx
   exact funext fun i => hR i (x i) (PiCoord.isEssential_coord hx i)
 
-/-- **`MP_5` is TRUE for `P_73`**, a free specialization of `MP_6_P_73`. -/
-@[dart_metaproperty]
-theorem MP_5_P_73 : MP_5.{u} P_73 := MP_5_of_MP_6 MP_6_P_73
-
-
 /-! ### Power series rings (`MP_14`) — TRUE
 
 DART-unrecorded (`METAPROP_000014` has no record for `PROP_000073`).  The exact power-series mirror of Shock's polynomial theorem `MP_12_P_73`

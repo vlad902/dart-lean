@@ -52,9 +52,6 @@ theorem MP_6_P_7 : MP_6 P_7 := by
       rw [← hspan i] at hcoord
       exact hcoord (x i) ⟨x, hx, rfl⟩
 
-@[dart_metaproperty]
-theorem MP_5_P_7 : MP_5 P_7 := MP_5_of_MP_6 MP_6_P_7
-
 /-! ## MP_7 / MP_8: any / full-idempotent corners of Baer rings are Baer
 
 Classical fact for Baer rings (e.g. Berberian, *Baer \*-Rings*): if `R` is Baer and `e` is any
@@ -126,9 +123,6 @@ theorem MP_7_P_7 : MP_7 P_7 := by
         change (e * h) * Subtype.val x = 0
         rw [mul_assoc, hhx, mul_zero]
       rw [← hs', mul_assoc, hh'x, mul_zero]
-
-@[dart_metaproperty]
-theorem MP_8_P_7 : MP_8 P_7 := MP_8_of_MP_7 MP_7_P_7
 
 /-! ## MP_10: the center of a Baer ring is Baer
 

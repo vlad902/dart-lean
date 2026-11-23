@@ -101,11 +101,6 @@ theorem MP_7_P_147 : MP_7 P_147 := by
         · exact sub_eq_zero.1 h0
       exact P_147.well_defined (cornerRingEquivOfEqOne he h1) h
 
-/-- **`MP_8` for `PROP_000147` (PCI ring)** — DART-unrecorded.  Free
-specialization of the fullness-free `MP_7_P_147`. -/
-@[dart_metaproperty]
-theorem MP_8_P_147 : MP_8 P_147 := MP_8_of_MP_7 MP_7_P_147
-
 /-! ### Localizations (`MP_9`) -/
 
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000147`).
@@ -202,7 +197,7 @@ Rings*, Example 5.22, a skew Laurent ring over `𝔽̄₂`), proved left PCI in
 Concretely, `R` and `M₂(R)` are Morita equivalent while only the former is PCI.
 
 **The shape of this row.**  `MP_7`/`MP_8` (corners) are *true* for `P_147`
-(`MP_7_P_147`, `MP_8_P_147`) while `MP_1`/`MP_2` are false — a corner-true / Morita-false split.
+(`MP_7_P_147`, and `MP_8` via `MP_8_of_MP_7`) while `MP_1`/`MP_2` are false — a corner-true / Morita-false split.
 That is unusual: a true `MP_8` row is normally weak evidence for Morita invariance, and indeed
 `MP_1 ↔ MP_2 ∧ MP_8` (`MP_1_of_MP_2_and_MP_8` + `MP_8_of_MP_1`), so all the failure sits in
 `MP_2`.  The explanation is that `MP_7`/`MP_8` hold here for a *degenerate* reason rather than a

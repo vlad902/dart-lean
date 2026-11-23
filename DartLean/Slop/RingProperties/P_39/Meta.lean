@@ -31,14 +31,11 @@ theorem MP_3_P_39 : MP_3 P_39 := by
   simp only [Function.comp_apply] at hn
   exact S.subtype_injective (by rw [hn, map_zero])
 
-@[dart_metaproperty]
-theorem MP_10_P_39 : MP_10 P_39 := MP_10_of_MP_3 MP_3_P_39
-
 /-- **Arbitrary (not necessarily full) corners.**  DART-unrecorded
 (`METAPROP_000007` has no record for `PROP_000039`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_39` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_39 : MP_7 P_39 := by
   dsimp [MP_7, P_39, RingProperty.left]
@@ -48,15 +45,6 @@ theorem MP_7_P_39 : MP_7 P_39 := by
     fun n hn ↦ hne n (Corner.val_inj he hn)⟩
   intro i j hij
   exact congrArg Subtype.val (hf.ortho hij)
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000039`).
-
-A countable family of nonzero orthogonal idempotents of `eRe` *is* one in `R`: idempotence,
-orthogonality and nonvanishing are all statements about `*` and `0`, which the corner inherits
-verbatim.  So orthogonal finiteness of `R` forbids one in `eRe` too.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_39 : MP_8 P_39 := MP_8_of_MP_7 MP_7_P_39
 
 /-! ### Products (`MP_5` true, `MP_6` false)
 
@@ -249,18 +237,6 @@ those are still *nonzero*: an idempotent with vanishing constant coefficient is 
 (`polynomial_eq_zero_of_isIdempotentElem` / `powerSeries_eq_zero_of_isIdempotentElem`,
 `DartLean/Slop/Polynomial/PolynomialPowerSeriesIdempotent.lean`).  So `R` orthogonally finite forces `R[X]`
 and `R⟦X⟧` orthogonally finite. -/
-
-/-- **Polynomial rings.**  DART-unrecorded (`METAPROP_000012` has no record for `PROP_000039`). -/
-@[dart_metaproperty]
-theorem MP_12_P_39 : MP_12 P_39 := by
-  dsimp [MP_12, P_39]
-  intro R _ h
-  rintro ⟨e, he, hne⟩
-  refine h ⟨fun n => Polynomial.constantCoeff (e n), ⟨fun n => ?_, fun i j hij => ?_⟩,
-    fun n hn => ?_⟩
-  · exact (he.idem n).map (Polynomial.constantCoeff (R := R))
-  · simpa using congrArg (Polynomial.constantCoeff (R := R)) (he.ortho hij)
-  · exact hne n (polynomial_eq_zero_of_isIdempotentElem (he.idem n) hn)
 
 /-- **Power series rings.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000039`). -/
 @[dart_metaproperty]

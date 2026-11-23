@@ -96,10 +96,6 @@ theorem MP_6_P_83 : MP_6.{u} P_83 := by
   have := congrFun (hx _ hs) i
   simpa using this
 
-/-- **Finite products.**  The special case of `MP_6_P_83` via the generic bridge `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_83 : MP_5.{u} P_83 := MP_5_of_MP_6 MP_6_P_83
-
 /-! ### `MP_11` ("is local") is **TRUE** for `P_83` -/
 
 section

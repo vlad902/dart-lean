@@ -83,18 +83,6 @@ theorem MP_7_P_9 : MP_7 P_9 := by
   · exact Or.inl (Subtype.ext h0)
   · exact Or.inr (Subtype.ext h0)
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_9` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_9 : MP_8 P_9 := MP_8_of_MP_7 MP_7_P_9
-
-/-- **Morita invariance.** Free from `MP_2_P_9`/`MP_8_P_9` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`) — this is literally Lam's own suggested route
-for primeness. -/
-@[dart_metaproperty]
-theorem MP_1_P_9 : MP_1 P_9 := MP_1_of_MP_2_and_MP_8 MP_2_P_9 MP_8_P_9
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000009`).
 
 **The center of a prime ring is an integral domain**, hence a prime ring.  Given central `a, b`

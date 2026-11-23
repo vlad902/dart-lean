@@ -24,7 +24,7 @@ of `Rⁿ` is `n`-generated) — and `A ⊕ 𝔭 ⊆ A²` is *not* `2`-generated 
 — see the section at the foot of this file. None of this affects `MP_2_P_67` below, which is
 proved outright.
 
-* `MP_4_P_67`, `MP_6_P_67` are proved directly, from two general (any `Semiring`, not just
+* `MP_6_P_67` is proved directly, from general (any `Semiring`, not just
   `CommRing`) facts about `IsBezout` that generalize Mathlib's `CommRing`-only
   `Function.Surjective.isBezout` / `IsBezout.iff_span_pair_isPrincipal`
   (`Mathlib/RingTheory/Bezout.lean`) — the same generalization `P_67/Def.lean` already made for
@@ -83,14 +83,6 @@ theorem IsBezout.of_span_pair_isPrincipal {R : Type*} [Semiring R]
       exact H _ _
 
 end BezoutGeneral
-
-/-- **`MP_4` for `P_67` (Bezout passes to quotients).** `I.ringCon.Quotient` is a surjective image
-of `R`, so `IsBezout.of_surjective` applies. -/
-@[dart_metaproperty]
-theorem MP_4_P_67 : MP_4 P_67 := by
-  dsimp [MP_4, P_67]
-  intro R _ I _ h
-  exact IsBezout.of_surjective I.ringCon.mk' I.ringCon.mk'_surjective
 
 /-- **`MP_6` for `P_67` (Bezout is stable under arbitrary products).** Combine two elements
 `a b : ∀ i, R i` coordinatewise: in each `R i`, `IsBezout.span_pair_isPrincipal` gives a generator

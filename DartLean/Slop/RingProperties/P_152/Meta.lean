@@ -23,26 +23,6 @@ theorem MP_3_P_152 : MP_3 P_152 := by
   intro R _ S h a
   exact Subtype.ext (h a)
 
-@[dart_metaproperty]
-theorem MP_4_P_152 : MP_4 P_152 := by
-  dsimp [MP_4, P_152, RingProperty.left]
-  intro R _ I _ h x
-  obtain ⟨r, rfl⟩ := I.ringCon.mk'_surjective x
-  change I.ringCon.mk' r * I.ringCon.mk' r = I.ringCon.mk' r
-  rw [← map_mul, h r]
-
-/-- **Arbitrary products.** Proved directly (no fullness/finiteness needed): idempotency of a
-tuple is checked coordinatewise. -/
-@[dart_metaproperty]
-theorem MP_6_P_152 : MP_6 P_152 := by
-  dsimp [MP_6, P_152, RingProperty.left]
-  intro ι _ R _ h f
-  funext i
-  exact h i (f i)
-
-@[dart_metaproperty]
-theorem MP_5_P_152 : MP_5 P_152 := MP_5_of_MP_6 MP_6_P_152
-
 /-- **The corner `eRe` for an arbitrary idempotent.** No fullness hypothesis is needed: every
 element of `eRe` is already an element of `R`, hence idempotent by hypothesis; `Subtype.ext`
 reduces the corner-ring equation to the ambient one. -/
@@ -51,9 +31,6 @@ theorem MP_7_P_152 : MP_7 P_152 := by
   dsimp [MP_7, P_152, RingProperty.left]
   intro R _ e idem h q
   exact Subtype.ext (h q.val)
-
-@[dart_metaproperty]
-theorem MP_8_P_152 : MP_8 P_152 := MP_8_of_MP_7 MP_7_P_152
 
 /-- **Localizations.** Every element of `Localization S` is `mk r s` for `r : R`, `s : S`; since
 `mk_mul` computes `mk r s * mk r s = mk (r * r) (s * s)`, and both `r * r = r` and (the
@@ -68,9 +45,6 @@ theorem MP_9_P_152 : MP_9 P_152 := by
     have hs : s * s = s := Subtype.ext (h s.val)
     change Localization.mk r s * Localization.mk r s = Localization.mk r s
     rw [Localization.mk_mul, h r, hs]
-
-@[dart_metaproperty]
-theorem MP_10_P_152 : MP_10 P_152 := MP_10_of_MP_3 MP_3_P_152
 
 /-- **Booleanness is a local property.**  DART-unrecorded (`METAPROP_000011` has no record for
 `PROP_000152`).

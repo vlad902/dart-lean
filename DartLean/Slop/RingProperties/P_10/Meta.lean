@@ -47,11 +47,6 @@ theorem MP_6_P_10 : MP_6 P_10 := by
   have : ∀ i, IsReduced (R i) := hR
   infer_instance
 
-/-- **Finite products.** A free specialization of `MP_6_P_10` via the generic `MP_5_of_MP_6`
-bridge. -/
-@[dart_metaproperty]
-theorem MP_5_P_10 : MP_5 P_10 := MP_5_of_MP_6 MP_6_P_10
-
 /-- **The corner `eRe` for an arbitrary idempotent.** Uses the `k = 2` reformulation of
 `IsReduced` (`isReduced_iff_pow_one_lt`) to avoid any induction on the nilpotency exponent: for
 `q : eRe`, `(q * q).1 = q.1 * q.1` is definitional (`MulMemClass.coe_mul`), so `q ^ 2 = 0` in the
@@ -70,27 +65,6 @@ theorem MP_7_P_10 : MP_7 P_10 := by
   have hcoe : (q * q).val = q.val * q.val := rfl
   have := congrArg Subtype.val hq
   rwa [pow_two, hcoe] at this
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_10` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_10 : MP_8 P_10 := MP_8_of_MP_7 MP_7_P_10
-
-/-- **The center.** A free specialization of `MP_3_P_10` via the generic `MP_10_of_MP_3` bridge:
-the center is itself a subring. -/
-@[dart_metaproperty]
-theorem MP_10_P_10 : MP_10 P_10 := MP_10_of_MP_3 MP_3_P_10
-
-/-- **Polynomial rings.** `DartLean.isReduced_polynomial`: reducedness passes to `R[X]` for an
-arbitrary (possibly noncommutative) semiring, because `X` is central and so a square-zero
-polynomial can be stripped of one degree at a time. No Armendariz theory is needed — that is
-required for the strictly stronger cross-coefficient vanishing, not for reducedness. -/
-@[dart_metaproperty]
-theorem MP_12_P_10 : MP_12 P_10 := by
-  dsimp [MP_12, P_10, RingProperty.left]
-  intro R _ hR
-  have := hR
-  exact isReduced_polynomial R
 
 /-! ### Localizations (`MP_9`) -/
 
@@ -127,7 +101,7 @@ theorem MP_11_P_10 : MP_11 P_10 :=
 
 DART-unrecorded (`METAPROP_000014` has no record for `PROP_000010`).
 
-The power-series mirror of `MP_12_P_10`, and it needs *no* commutativity either — the standard
+The power-series mirror of `MP_12 P_10` (`isReduced_polynomial`), and it needs *no* commutativity either — the standard
 "lowest coefficient" argument.  It suffices to kill squares (`isReduced_iff_pow_one_lt 2`).  If
 `f * f = 0`, prove `coeff n f = 0` by strong induction on `n`: assuming `coeff i f = 0` for every
 `i < n`, the bottom-coefficient rule

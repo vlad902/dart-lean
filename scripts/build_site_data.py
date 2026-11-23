@@ -44,7 +44,9 @@ PUB*.yaml files in the dart-lean theorem directory T_<n>/ for the repo-local T_1
 A cell is [holds_or_value, origin, upstream, extra?]:
     origin   = [file_idx, line] when directly proved in Lean, 0 when derived by the closure
     upstream = 1 when DaRT records a value for this cell, 0 otherwise
-    extra    = closure reason (metaproperties only)
+    extra    = closure reason (metaproperties only): {side, rel, has, lacks} (refuted along a
+               relation), {via, lemma} (refuted: implies metaproperty `via`, which fails) or
+               {implied, lemma} (holds: implied by the metaproperties `implied`)
 A missing cell (null) means Lean decides nothing.
 """
 
@@ -220,6 +222,9 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
             if "relation" in r:
                 cell.append({"side": r["side"], "rel": r["relation"].split(".")[-1],
                              "has": num(r["has"]), "lacks": num(r["lacks"])})
+            elif "implied_by" in r:  # holds: the metaproperties `implied_by` imply it
+                cell.append({"implied": [str(k) for k in r["implied_by"]],
+                             "lemma": r["lemma"].split(".")[-1]})
             else:
                 cell.append({"via": num(r["via"]), "lemma": r["lemma"].split(".")[-1]})
         prop["mps"][mp] = cell

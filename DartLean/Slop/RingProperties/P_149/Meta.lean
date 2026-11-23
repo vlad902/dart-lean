@@ -71,17 +71,6 @@ theorem MP_7_P_149 : MP_7 P_149 := by
   unfold IsIdempotentElem.Corner
   infer_instance
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_149` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_149 : MP_8 P_149 := MP_8_of_MP_7 MP_7_P_149
-
-/-- **Morita invariance.** Free from `MP_2_P_149`/`MP_8_P_149` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_149 : MP_1 P_149 := MP_1_of_MP_2_and_MP_8 MP_2_P_149 MP_8_P_149
-
 /-- **Localizations.** Direct: `Localization S = OreLocalization S R` is (definitionally) a
 quotient of `R × S`, and the quotient map `(r, s) ↦ r /ₒ s` is surjective, so the localization of
 a countable ring is countable. -/
@@ -94,10 +83,6 @@ theorem MP_9_P_149 : MP_9 P_149 := by
     induction q using OreLocalization.ind with
     | _ r s => exact ⟨(r, s), rfl⟩
   exact hsurj.countable
-
-/-- **The center.** A free specialization of `MP_3_P_149` via the generic `MP_10_of_MP_3` bridge. -/
-@[dart_metaproperty]
-theorem MP_10_P_149 : MP_10 P_149 := MP_10_of_MP_3 MP_3_P_149
 
 /-- **Polynomial rings.** Direct: `Polynomial R ≃ AddMonoidAlgebra R ℕ ≃ (ℕ →₀ R)`, and
 `ℕ →₀ R` is countable whenever `R` is (`Mathlib.Data.Finsupp.Encodable`). -/

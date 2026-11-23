@@ -43,11 +43,6 @@ theorem MP_3_P_44 : MP_3 P_44 := by
   intro R _ S h
   exact invariantBasisNumber_of_ringHom S.subtype
 
-/-- **The center.** A free specialization of `MP_3_P_44` via the generic `MP_10_of_MP_3` bridge:
-the center is a subring. -/
-@[dart_metaproperty]
-theorem MP_10_P_44 : MP_10 P_44 := MP_10_of_MP_3 MP_3_P_44
-
 /-- **Arbitrary products.** Only *one* factor needs IBN: the evaluation ring hom
 `Pi.evalRingHom R i₀ : (∀ i, R i) →+* R i₀` at any single index `i₀` (using `Nonempty ι` to pick
 one) pulls `InvariantBasisNumber (R i₀)` back to the whole product via
@@ -60,22 +55,8 @@ theorem MP_6_P_44 : MP_6 P_44 := by
   have := hR (Classical.arbitrary ι)
   exact invariantBasisNumber_of_ringHom (Pi.evalRingHom R (Classical.arbitrary ι))
 
-/-- **Finite products.** A free specialization of `MP_6_P_44` via the generic `MP_5_of_MP_6`
-bridge. -/
-@[dart_metaproperty]
-theorem MP_5_P_44 : MP_5 P_44 := MP_5_of_MP_6 MP_6_P_44
-
-/-- **Polynomial rings.** The constant-coefficient ring hom `Polynomial.constantCoeff : R[X] →+* R`
-(valid for any, possibly noncommutative, semiring `R`) pulls `InvariantBasisNumber R` back to
-`R[X]` via `invariantBasisNumber_of_ringHom`. -/
-@[dart_metaproperty]
-theorem MP_12_P_44 : MP_12 P_44 := by
-  dsimp [MP_12, P_44, RingProperty.left]
-  intro R _ h
-  exact invariantBasisNumber_of_ringHom Polynomial.constantCoeff
-
-/-- **Power series rings.** Same argument as `MP_12_P_44`, using
-`PowerSeries.constantCoeff : R⟦X⟧ →+* R` instead. -/
+/-- **Power series rings.** The constant-coefficient ring hom
+`PowerSeries.constantCoeff : R⟦X⟧ →+* R` pulls `InvariantBasisNumber R` back to `R⟦X⟧`. -/
 @[dart_metaproperty]
 theorem MP_14_P_44 : MP_14 P_44 := by
   dsimp [MP_14, P_44, RingProperty.left]

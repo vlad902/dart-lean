@@ -35,29 +35,6 @@ theorem MP_12_P_116 : MP_12 P_116 := by
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact ⟨inferInstance, inferInstance⟩
 
-/-- **Power series rings — TRUE.**  DART-unrecorded (`METAPROP_000014` has no record for
-`PROP_000116`).
-
-`R` regular `⟹` `R⟦X⟧` regular, with no extra hypotheses (`P_116` already carries
-`IsNoetherianRing`, which `R⟦X⟧` inherits).  See
-`DartLean.PowerSeries.isRegularRing_of_isRegularRing`
-(`DartLean/Slop/PowerSeries/PowerSeriesRegularRing.lean`).
-
-This avoids the "flat-local ascent wall": neither flatness of `R → R⟦X⟧` (Chase) nor an identification of
-the fibre `κ(𝔭) ⊗_R R⟦X⟧` is needed.  It suffices to check the *maximal* ideals of `R⟦X⟧`
-(`isRegularRing_of_localization_maximal_isRegularLocalRing`, `MathlibPRs/PR29802`, whose companion
-is Serre's theorem that a regular local ring is a regular ring), and every maximal ideal of `R⟦X⟧`
-contains `X`; for such an ideal `M`, `R⟦X⟧_M ⧸ (X)` is the localization of `R` at
-`𝔭 = constantCoeff(M)`, and `X` is a nonzerodivisor, so Algebra 10.106.7 / Stacks
-[00NU](https://stacks.math.columbia.edu/tag/00NU) lifts regularity from `R_𝔭` to `R⟦X⟧_M`. -/
-@[dart_metaproperty]
-theorem MP_14_P_116 : MP_14 P_116 := by
-  dsimp [MP_14, P_116, RingProperty.left]
-  rintro R _ ⟨hcomm, hreg⟩
-  let _ : CommRing R := IsMulCommutative.instCommRing
-  have _ : IsRegularRing R := hreg
-  exact ⟨inferInstance, PowerSeries.isRegularRing_of_isRegularRing R⟩
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000116`).
 
 `PROP_000116` ("regular") is `commutative_only: true` in DART, and this repo formalizes it
@@ -67,17 +44,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 `well_defined` transports the property straight back onto the center. -/
 @[dart_metaproperty]
 theorem MP_10_P_116 : MP_10 P_116 := MP_10_of_isMulCommutative P_116 fun ⟨h, _⟩ ↦ h
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000116`).
-
-`PROP_000116` ("regular") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_116.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_116 : MP_8 P_116 := MP_8_of_isMulCommutative P_116 fun ⟨h, _⟩ ↦ h
 
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000116`).
 

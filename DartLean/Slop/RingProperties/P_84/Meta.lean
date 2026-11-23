@@ -25,19 +25,6 @@ back along the surjective quotient map `π` to `J.comap π : Ideal R`, which is 
 hypothesis on `R`; push the two-sidedness back forward using `J = map π (comap π J)`.
 -/
 
-@[dart_metaproperty]
-theorem MP_4_P_84 : MP_4 P_84 := by
-  dsimp [MP_4]
-  intro R _ I hI h
-  apply P_84.well_defined (TwoSidedIdeal.ringConQuotientRingEquiv I).symm
-  dsimp [P_84] at h ⊢
-  intro J
-  set π := Ideal.Quotient.mk I.asIdeal with hπ
-  have hsurj : Function.Surjective π := Ideal.Quotient.mk_surjective
-  have h2 : (J.comap π).IsTwoSided := h (J.comap π)
-  rw [← Ideal.map_comap_of_surjective π hsurj J]
-  infer_instance
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000084`).
 
 Degenerate: *every* commutative ring is duo (every ideal of a commutative ring is two-sided), and
@@ -65,7 +52,7 @@ theorem MP_9_P_84 : MP_9 P_84 :=
 (`METAPROP_000007` has no record for `PROP_000084`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_84` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_84 : MP_7 P_84 := by
   dsimp [MP_7, P_84, RingProperty.left]
@@ -81,17 +68,6 @@ theorem MP_7_P_84 : MP_7 P_84 := by
     exact (Corner.coe_mul he a b).symm)
   rw [← key]
   exact K.mul_mem_left _ ha
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000084`).
-
-**Left duo passes to every corner.**  Let `K` be a left ideal of `eRe`, `a ∈ K` and `b : eRe`.
-The left ideal `R · a.1` of `R` is two-sided by hypothesis, so `a.1 * b.1 = c * a.1` for some
-`c : R`.  Multiplying by `e` on both sides and using `e * a.1 = a.1`, `a.1 * e = a.1` turns this
-into `a.1 * b.1 = (e * c * e) * a.1`, and `e * c * e ∈ eRe`, so `a * b ∈ K` because `K` is a left
-ideal of `eRe`.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_84 : MP_8 P_84 := MP_8_of_MP_7 MP_7_P_84
 
 /-! ### `MP_11`, `MP_15` — both free from commutativity
 

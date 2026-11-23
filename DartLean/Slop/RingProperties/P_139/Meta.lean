@@ -138,17 +138,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_139 : MP_10 P_139 := MP_10_of_isMulCommutative P_139 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000139`).
-
-`PROP_000139` ("universally Japanese") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_139.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_139 : MP_8 P_139 := MP_8_of_isMulCommutative P_139 fun ⟨h, _⟩ ↦ h
-
 /-! ### Arbitrary corners -/
 
 /-- **Universal Japanese-ness passes to finite-type algebras.**  Purely formal: a finite-type
@@ -175,7 +164,7 @@ theorem P139.universallyJapanese_of_finiteType {R S : Type u} [CommRing R] [Comm
 
 /-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000139`).
 
-`MP_8_P_139` above is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0`
+`MP_8 P_139` is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0`
 is legal and the corner may be the zero ring.  `PROP_000139` holds vacuously there (a finite-type
 algebra over the zero ring is the zero ring, which is not a domain), so the `CornerZero.lean`
 refutation does not apply and there is genuine content.

@@ -28,15 +28,22 @@ declaration, file or line) for each property fact, or subset/dimension value, th
 that no direct entry states. Those values include ring-specific ones: a value that mentions the
 ring is a local atom of the closure, copied from a `@[dart_ring_fact]` along the equations between
 two subsets or dimensions; a DART cell gets one value (see "Local values" below).
-`metaproperties` gets the same marking, plus an entry `"holds": false, "source": "closure"` for
-each meta-property refutation the closure gives that no `@[dart_metaproperty]` declaration states
-(`scripts/compute_closure/MetaRefute.lean`), with its `reason`: the relation and the two rings
-(`"relation"`, `"has"`, `"lacks"`, `"side"`), or the implication lemma and the refuted
-meta-property (its conclusion) it comes from (`"lemma"`, `"via"`). A top-level `closure` field
-names the theorem, lists the declarations the closure doesn't cover (`skipped`: theorems it can't
-read as a rule, relations of a kind it has no `RelKind` for), the stated refutations the closure
-gives without them (`redundant_metaproperties`, which can be deleted), any refutation of a tagged
-meta-property (`metaproperty_contradictions`), the ring-specific values chosen for DART cells with
+`metaproperties` gets the same marking, plus an entry `"holds": true, "source": "closure"` for
+each meta-property the tagged ones give along the implications between meta-properties that no
+`@[dart_metaproperty]` declaration states, with its `reason`: the implication lemma and the `k` of
+each of its hypotheses `MP_<k>` (`"lemma"`, `"implied_by"`), and an entry `"holds": false,
+"source": "closure"` for each meta-property refutation the closure gives that no declaration
+states (`scripts/compute_closure/MetaRefute.lean`), with its `reason`: the relation and the two
+rings (`"relation"`, `"has"`, `"lacks"`, `"side"`), or the implication lemma and the refuted
+meta-property (its conclusion) it comes from (`"lemma"`, `"via"`). The derived meta-properties of
+a relation's kind are part of the closure's input, like the tagged ones. A top-level `closure`
+field names the theorem, lists the declarations the closure doesn't cover (`skipped`: theorems it
+can't read as a rule, relations of a kind it has no `RelKind` for), the stated refutations the
+closure gives without them (`redundant_metaproperties`, which can be deleted), any refutation of
+a tagged or derived meta-property (`metaproperty_contradictions`), tagged meta-properties the
+implications give from the property's other tagged ones (`derivable_metaproperties`: `name`,
+`prop`, `metaprop`; per property a largest set that can be deleted together, cycles such as
+`MP_1 ⟹ MP_2`, `MP_2 ∧ MP_8 ⟹ MP_1` included), the ring-specific values chosen for DART cells with
 their source and the equations copied along (`ring_values`), the other values the closure gives
 those cells (`alternative_values`: `ring`, the cell, the chosen `value`, the `other` value, and the
 `from`/`via` of each, the other's as the trace derived it), ring-specific `@[dart_ring_fact]`s
@@ -69,11 +76,14 @@ kernel-checked:
 
 Each meta-property refutation is a kernel-checked theorem, using only the three axioms above,
 whose only premises are lookups into the closure's evaluation (`DartClosure.mpRefute.*`: two, or
-three for an `MP_15` one), or a checked implication step (`DartClosure.mpStep.*`).
+three for an `MP_15` one), or a checked implication step (`DartClosure.mpStep.*`). Each derived
+meta-property is a kernel-checked theorem using only those axioms (`DartClosure.mpForward.*`: an
+implication lemma applied to tagged or derived proofs).
 
 Failures stop the run with an error and no output: a proof the kernel rejects (the error names the
 declaration or group item and shows the kernel's message), a value statement whose label check
-fails, a rule mentioning a local atom, a meta-property refutation the kernel rejects. A
+fails, a rule mentioning a local atom, a meta-property refutation or derived meta-property the
+kernel rejects. A
 meta-property contradiction (the closure refutes a meta-property a tagged declaration claims) is a
 finding about the data, not a failure: the output is still written, each is listed on stderr and in
 `closure.metaproperty_contradictions`, and the exit status is 1. With `CLOSURE_DEBUG` set, the
@@ -449,19 +459,26 @@ unsafe def exportClosure : IO UInt32 := do
   let skipJson := out.skips.map fun s => Json.mkObj [("decl", toJson s.decl), ("reason", toJson s.reason)]
   let root := (← IO.currentDir).toString
   -- meta-property refutations
-  let mpr := ComputeClosure.computeRefutations env out.propNames out.links out.state
+  let mpr := ComputeClosure.computeRefutations env out.propNames out.links out.state out.mpForward
   -- the kernel checks each refutation, in the environment holding `DartClosure.sound`
   discard <| (ComputeClosure.checkRefutations out.ringNames out.families out.propNames
-    mpr.derived ComputeClosure.fuel).toIO ctx cstate
+    mpr.derived out.mpForward ComputeClosure.fuel).toIO ctx cstate
   let entry := fun ((key, r) : ComputeClosure.MPKey × ComputeClosure.MPReason) =>
     ComputeClosure.MPRefutations.entryJson out.ringNames out.propNames key r
+  -- meta-properties the tagged ones give, and tagged ones deletable together
+  let forwardJson := out.mpForward.map (ComputeClosure.forwardEntryJson out.propNames)
+  let derivableMPs := ComputeClosure.derivableMetaProperties env out.propNames
   let fields := ExportAttributes.exportFields env root [("source", toJson "direct")] derived
-    derivedFacts (mpr.derived.map entry) factValues.find?
+    derivedFacts (forwardJson ++ mpr.derived.map entry) factValues.find?
   IO.println (Json.mkObj (fields ++ [("closure", Json.mkObj [
     ("theorem", toJson "DartClosure.sound"),
     ("skipped", Json.arr skipJson),
     ("redundant_metaproperties", Json.arr (mpr.redundant.map (toJson ·.toString))),
     ("metaproperty_contradictions", Json.arr (mpr.contradictions.map entry)),
+    ("derivable_metaproperties", Json.arr (derivableMPs.map fun e => Json.mkObj [
+      ("name", toJson e.name.toString),
+      ("prop", toJson e.propName.toString),
+      ("metaprop", toJson e.metaPropName.toString)])),
     ("ring_values", Json.arr lv.values),
     ("alternative_values", Json.arr lv.alternatives),
     ("derivable_ring_facts", Json.arr lv.derivable),
@@ -477,6 +494,8 @@ unsafe def exportClosure : IO UInt32 := do
     IO.eprintln s!"  contradiction: ¬ MP_{key.1} {out.propNames[key.2]!}"
   IO.eprintln s!"all {mpr.derived.size} kernel-checked (from closure lookups, or one implication \
     step)"
+  IO.eprintln s!"{out.mpForward.size} meta-properties the tagged ones give along the implications \
+    (kernel-checked), {derivableMPs.size} tagged ones deletable together"
   let nLocal := out.locals.foldl (· + ·.atoms.size) 0
   let nTrue := out.state.fold (fun c f v => if f.prop ≥ out.nAtoms && v then c + 1 else c) 0
   IO.eprintln s!"{nLocal} local values ({nTrue} true), \

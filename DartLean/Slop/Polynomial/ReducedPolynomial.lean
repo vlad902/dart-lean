@@ -38,8 +38,7 @@ arbitrary `Semiring`. The point is that `X` is *central* in `R[X]` for any `R`
 -/
 
 /-- **Reducedness passes to polynomial rings**, with no commutativity hypothesis on `R` (and, in
-fact, over an arbitrary `Semiring`). Compare `MP_12_P_10`, the `RingMetaProperty` packaging of this
-statement. Not registered as an instance, to leave typeclass search unchanged. -/
+fact, over an arbitrary `Semiring`). This is `MP_12 P_10`. Not registered as an instance, to leave typeclass search unchanged. -/
 theorem isReduced_polynomial (R : Type*) [Semiring R] [IsReduced R] : IsReduced R[X] := by
   rw [isReduced_iff_pow_one_lt 2 one_lt_two]
   intro f

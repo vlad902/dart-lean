@@ -149,12 +149,6 @@ theorem MP_7_P_144 : MP_7 P_144 := by
   calc f.val * (e * z * e) * f.val = (f.val * e) * z * (e * f.val) := by noncomm_ring
     _ = f.val * z * f.val := by rw [hfe, hef]
 
-/-- **Finite corners.** A free specialization of `MP_7_P_144` via the generic `MP_8_of_MP_7`
-bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_144 : MP_8 P_144 := MP_8_of_MP_7 MP_7_P_144
-
-
 /-! ### Localizations (`MP_9`) -/
 
 /-- Every commutative ring is compressible: both `Z(eRe)` and `e Z(R) e` are literally the
@@ -313,11 +307,6 @@ theorem MP_6_P_144 : MP_6.{u} P_144 := by
   ext x
   simp only [Set.mem_ofPred_eq]
   exact forall_congr' fun i => by rw [h i (e i) (hei i)]
-
-/-- **Finite products.**  The special case of `MP_6_P_144` via the generic bridge
-`MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_144 : MP_5.{u} P_144 := MP_5_of_MP_6 MP_6_P_144
 
 /-! ### Quotient rings (`MP_4`) — **REFUTED**
 

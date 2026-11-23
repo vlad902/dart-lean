@@ -73,10 +73,6 @@ theorem MP_7_P_76 : MP_7 P_76 := by
     have := Corner.cornerIdeal_mono he hle
     rwa [Corner.cornerIdeal_spanIdeal, Corner.cornerIdeal_spanIdeal] at this
 
-/-- **The full-idempotent corner**, a free specialization of `MP_7_P_76`. -/
-@[dart_metaproperty]
-theorem MP_8_P_76 : MP_8 P_76 := MP_8_of_MP_7 MP_7_P_76
-
 /-! ### Localizations (`MP_9`) -/
 
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000076`).

@@ -29,7 +29,7 @@ That matters for the products column:
 
 * The criterion is a `∀ a b, ∃ …` statement in which every equation is checked coordinatewise, so
   it transfers to an **arbitrary** product `∏ᵢ Rᵢ` by classical choice (`arithCriterion_pi`), with
-  no hypothesis on the index type at all.  This is what makes `MP_6_P_159` true.
+  no hypothesis on the index type at all.  This is what makes `MP_6 P_159` true.
 * The ideal-lattice route does *not* do this: the decomposition
   `Ideal (∀ i, R i) ≃o ∀ i, Ideal (R i)` (`PiIdeal.piIdealOrderIso`,
   `DartLean/Slop/Products/PiIdealLattice.lean`) needs `Finite ι` — for an infinite index type the ideal
@@ -127,7 +127,7 @@ theorem P_159_iff_arithCriterion (R : Type u) [CommRing R] :
 choose witnesses in each factor and assemble them by `funext`; the index type is completely
 unconstrained (no `Finite`, no `Nonempty`).
 
-This is the whole content of `MP_6_P_159`, and the reason arithmeticity behaves better than the
+This is the whole content of `MP_6 P_159`, and the reason arithmeticity behaves better than the
 ideal-lattice-decomposition properties, whose product proofs need `Finite ι`
 (`PiIdeal.piIdealOrderIso`, `DartLean/Slop/Products/PiIdealLattice.lean`). -/
 theorem arithCriterion_pi {ι : Type u} (R : ι → Type u) [∀ i, CommRing (R i)]

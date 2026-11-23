@@ -66,11 +66,6 @@ theorem MP_7_P_146 : MP_7 P_146 := by
   rw [P146.liftRad_iff_p26] at hlr ⊢
   exact MP_7_P_26 he hlr
 
-/-- **`MP_8` for `PROP_000146` (potent)** — DART-unrecorded.  Free specialization
-of the fullness-free `MP_7_P_146`. -/
-@[dart_metaproperty]
-theorem MP_8_P_146 : MP_8 P_146 := MP_8_of_MP_7 MP_7_P_146
-
 /-! ## Products (`MP_5`/`MP_6`) — **TRUE, and true for arbitrary products**
 
 DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000146`). -/
@@ -136,11 +131,6 @@ theorem MP_6_P_146 : MP_6.{u} P_146 := by
   refine ⟨e, funext fun i => he i, ?_⟩
   rw [PiIdeal.jacobson_pi]
   exact (Ideal.mem_pi _ _).mpr fun i => by simpa using hem i
-
-/-- **Finite products.**  The special case of `MP_6_P_146` via the generic bridge
-`MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_146 : MP_5.{u} P_146 := MP_5_of_MP_6 MP_6_P_146
 
 /-! ## Power series rings (`MP_14`) — **TRUE**
 

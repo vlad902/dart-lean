@@ -55,11 +55,6 @@ theorem MP_3_P_33 : MP_3 P_33 := by
     rw [hnil] at ha ⊢
     exact hright a.val r.val ha
 
-/-- **The center.** A free specialization of `MP_3_P_33` via the generic `MP_10_of_MP_3` bridge:
-the center is itself a subring. -/
-@[dart_metaproperty]
-theorem MP_10_P_33 : MP_10 P_33 := MP_10_of_MP_3 MP_3_P_33
-
 /-- **Finite products.** Each conjunct of `P_33` is proved componentwise using
 `exists_uniform_exponent` to promote the (a priori different, per-coordinate) nilpotency-closure
 exponents to a single global one. -/
@@ -89,7 +84,7 @@ theorem MP_5_P_33 : MP_5 P_33 := by
 (`METAPROP_000007` has no record for `PROP_000033`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_33` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_33 : MP_7 P_33 := by
   dsimp [MP_7, P_33, RingProperty.left]
@@ -102,15 +97,6 @@ theorem MP_7_P_33 : MP_7 P_33 := by
       (hleft a.val r.val ((Corner.isNilpotent_coe_iff he).2 ha))
   · exact (Corner.isNilpotent_coe_iff he).1
       (hright a.val r.val ((Corner.isNilpotent_coe_iff he).2 ha))
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000033`).
-
-Nilpotence in `eRe` is nilpotence in `R` (`Corner.isNilpotent_coe_iff`), and the corner shares
-`R`'s `+` and `*`, so each of the three closure conditions defining an NI ring restricts from `R`
-to `eRe` verbatim.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_33 : MP_8 P_33 := MP_8_of_MP_7 MP_7_P_33
 
 /-! ### Localizations (`MP_9`) -/
 
@@ -145,7 +131,7 @@ commutative ring (`P_33_of_isMulCommutative`), this closes both DART-unrecorded 
 and it is refuted (`not_MP_13_P_33` in `MetaRefutations.lean`). -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000033`).  Degenerate, exactly as `MP_9_P_33`/`MP_10_P_33`:
+for `PROP_000033`).  Degenerate, exactly as `MP_9_P_33`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]

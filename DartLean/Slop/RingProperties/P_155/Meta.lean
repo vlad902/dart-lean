@@ -54,12 +54,6 @@ theorem MP_6_P_155 : MP_6 P_155 := by
   have := hR i _ _ hmap m n
   rwa [Polynomial.coeff_map, Polynomial.coeff_map] at this
 
-@[dart_metaproperty]
-theorem MP_5_P_155 : MP_5 P_155 := MP_5_of_MP_6 MP_6_P_155
-
-@[dart_metaproperty]
-theorem MP_10_P_155 : MP_10 P_155 := MP_10_of_MP_3 MP_3_P_155
-
 /-- **Polynomial rings**, following Anderson–Camillo, *Armendariz rings and Gaussian rings*,
 Comm. Algebra **26** (1998), Theorem 2: if `R` is Armendariz then so is `R[X]`.
 
@@ -184,11 +178,6 @@ theorem MP_7_P_155 : MP_7 P_155 := by
   have := hR _ _ hmap i j
   rw [P155.coeff_valPoly, P155.coeff_valPoly] at this
   exact Subtype.ext this
-
-/-- **`MP_8` for `PROP_000155` (Armendariz)** — DART-unrecorded.  Free
-specialization of the fullness-free `MP_7_P_155`. -/
-@[dart_metaproperty]
-theorem MP_8_P_155 : MP_8 P_155 := MP_8_of_MP_7 MP_7_P_155
 
 /-! ### Localizations (`MP_9`) -/
 

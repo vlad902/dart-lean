@@ -39,9 +39,8 @@ section
 The two-sided ideal correspondence itself (`Corner.push`, `Corner.cornerOf`,
 `Corner.twoSidedOrderIso`, …) lives in `DartLean/Slop/Matrix/CornerMorita.lean`'s `TwoSidedIdeals`
 section — it is not specific to `P_34`. What's specific here is that `push`/`cornerOf` also match
-up **primeness** in the elementwise sense of `DartLean.IsPrimeIdeal` (`isPrimeIdeal_push_iff`), so
-by `minimal_orderIso_iff` they match up *minimal* primes — which is exactly what `MP_8_P_34`
-(2-primal) runs on.
+up **primeness** in the elementwise sense of `DartLean.IsPrimeIdeal` (`isPrimeIdeal_push_iff`),
+which is what the corner proof `MP_7_P_34` (2-primal) runs on.
 -/
 
 namespace P34
@@ -96,13 +95,6 @@ theorem isPrimeIdeal_push_iff {J : TwoSidedIdeal he.Corner} :
     rcases hP a.val b.val (mem_push_of_corner_mul he hab) with h | h
     · exact Or.inl (Corner.mem_of_val_mem_push he h)
     · exact Or.inr (Corner.mem_of_val_mem_push he h)
-
-/-- **Minimal primes match up.** -/
-theorem minimal_isPrimeIdeal_push_iff (hfull : TwoSidedIdeal.span ({e} : Set R) = ⊤)
-    (J : TwoSidedIdeal he.Corner) :
-    Minimal IsPrimeIdeal J ↔ Minimal IsPrimeIdeal (push he J) := by
-  exact minimal_orderIso_iff (p := IsPrimeIdeal) (q := IsPrimeIdeal)
-    (twoSidedOrderIso he hfull) (fun _ => isPrimeIdeal_push_iff he) J
 
 /-- **The trace of a prime on a corner is prime.**  If `I` is a prime two-sided ideal of `R` with
 `e ∉ I`, then `I ∩ eRe` is a prime two-sided ideal of `eRe`.  **No fullness** — the only
@@ -167,70 +159,20 @@ theorem P_34_of_isMulCommutative (R : Type u) [Ring R] (hc : IsMulCommutative R)
     rw [show a * r * b = r * (a * b) by ring]
     exact P.mul_mem_left r _ (TwoSidedIdeal.mem_asIdeal.mp hab)
 
-@[dart_metaproperty]
-theorem MP_10_P_34 : MP_10 P_34 :=
-  MP_10_of_forall_isMulCommutative P_34 P_34_of_isMulCommutative
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000034`).
 
-Degenerate, exactly as `MP_10_P_34` above: every commutative ring is 2-primal, and
+Degenerate: every commutative ring is 2-primal, and
 `Localization S` is commutative whenever `R` is, so `MP_9`'s hypothesis on `R` is never used.
 See `DartLean.MP_9_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
 theorem MP_9_P_34 : MP_9 P_34 :=
   MP_9_of_forall_isMulCommutative P_34 P_34_of_isMulCommutative
 
-/-! ### Full-idempotent corners (`MP_8`) -/
+/-! ### Corners (`MP_7`) -/
 
-/-- **A full corner of a 2-primal ring is 2-primal.**  DART-unrecorded (`METAPROP_000008` has no
-record for `PROP_000034`).
+/-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000034`).  **Strictly stronger than `MP_8`: no fullness.**
 
-**Consistency with DART's own data**: `PROP_000034` is recorded `MP_1` (Morita) **and** `MP_2`
-(matrix rings) **false** — indeed `Mₙ(k)` for `n ≥ 2` has `⊥` as its unique minimal prime and `⊥`
-is not completely prime — so the whole Morita failure sits on the matrix leg and `MP_8` is free to
-hold, exactly as for `P_7`, `P_92`, `P_98`, `P_104`, `P_105`.
-
-The engine is new and reusable: **the two-sided ideal correspondence across a full corner**,
-`DartLean/Slop/RingProperties/P_34/Meta.lean`.  For a full `e`,
-
-```
-push J = {x | ∀ r s, e r x s e ∈ J}     and     cornerOf I = I ∩ eRe
-```
-
-are mutually inverse, monotone maps between `TwoSidedIdeal (eRe)` and `TwoSidedIdeal R`
-(`Corner.twoSidedOrderIso`; only `push ∘ cornerOf = id` uses `1 = ∑ aᵢ e bᵢ`), and they match up
-elementwise primeness (`P34.isPrimeIdeal_push_iff`) hence, by `minimal_orderIso_iff`, *minimal*
-primes.  Given a minimal prime `Q` of `eRe`, the ideal `P := push Q` is then a minimal prime of
-`R`, so it is completely prime by hypothesis; and for `a b : eRe` with `a * b ∈ Q` we get
-`a.1 * b.1 ∈ P`, hence `a.1 ∈ P` or `b.1 ∈ P`, hence `a ∈ Q` or `b ∈ Q` by
-`Corner.val_mem_push_iff`.
-
-Conceptually this is the statement that the lower nilradical is a corner-compatible radical,
-`Nil_*(eRe) = e Nil_*(R) e`, combined with Shin's characterisation of 2-primality; the ideal
-correspondence proves it without ever mentioning either.  Shin, *Prime ideals and sheaf
-representation of a pseudo symmetric ring*, Trans. Amer. Math. Soc. **184** (1973) 43–60,
-Prop. 1.11; Marks, *A taxonomy of 2-primal rings*, J. Algebra **266** (2003) 494–520, §2. -/
-@[dart_metaproperty]
-theorem MP_8_P_34 : MP_8 P_34 := by
-  dsimp [MP_8, P_34, RingProperty.left]
-  intro R _ e he hfull h Q hQ
-  have hP : Minimal IsPrimeIdeal (Corner.push he Q) :=
-    (P34.minimal_isPrimeIdeal_push_iff he hfull Q).mp hQ
-  have hprime := h _ hP
-  refine ⟨(asIdeal_ne_top_iff Q).mpr hQ.1.1, ?_⟩
-  intro a b hab
-  have hab' : a.val * b.val ∈ (Corner.push he Q).asIdeal := by
-    rw [TwoSidedIdeal.mem_asIdeal]
-    exact (Corner.val_mem_push_iff he).mpr (TwoSidedIdeal.mem_asIdeal.mp hab)
-  rcases hprime.mem_or_mem hab' with hx | hx
-  · exact Or.inl (TwoSidedIdeal.mem_asIdeal.mpr
-      ((Corner.val_mem_push_iff he).mp (TwoSidedIdeal.mem_asIdeal.mp hx)))
-  · exact Or.inr (TwoSidedIdeal.mem_asIdeal.mpr
-      ((Corner.val_mem_push_iff he).mp (TwoSidedIdeal.mem_asIdeal.mp hx)))
-
-/-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000034`).  **Strictly stronger than `MP_8_P_34`: no fullness.**
-
-`MP_8_P_34` transports minimal primes *upwards* along `Corner.twoSidedOrderIso`, and that order
+A full-corner argument transports minimal primes *upwards* along `Corner.twoSidedOrderIso`, and that order
 isomorphism is exactly where `1 = ∑ᵢ aᵢ e bᵢ` enters (`Corner.push_cornerOf`).  Running the
 correspondence in the other direction avoids it entirely:
 
@@ -296,7 +238,7 @@ the completion `NCAdicCompletion` of a noncommutative ring need not be commutati
 refuted. -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000034`).  Degenerate, exactly as `MP_9_P_34`/`MP_10_P_34`:
+for `PROP_000034`).  Degenerate, exactly as `MP_9_P_34`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -512,8 +454,7 @@ theorem MP_3_P_34 : MP_3 P_34 := by
   have hb' : b ∉ Q := fun h => hb (TwoSidedIdeal.mem_asIdeal.mpr h)
   exact hNQ (hNmul a b (hsub ha') (hsub hb')) (TwoSidedIdeal.mem_asIdeal.mp hab)
 
-/-- **The center.**  Already available as `MP_10_P_34` (proved above from commutativity of the
-centre); `MP_10_of_MP_3 MP_3_P_34` is a second, independent route to the same statement. -/
+/-- **The center.**  `MP_10_of_MP_3 MP_3_P_34`. -/
 example : MP_10 P_34 := MP_10_of_MP_3 MP_3_P_34
 
 end DartLean

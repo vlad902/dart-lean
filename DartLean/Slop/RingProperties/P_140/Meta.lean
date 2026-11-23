@@ -26,17 +26,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_140 : MP_10 P_140 := MP_10_of_isMulCommutative P_140 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000140`).
-
-`PROP_000140` ("Nagata") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_140.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_140 : MP_8 P_140 := MP_8_of_isMulCommutative P_140 fun ⟨h, _⟩ ↦ h
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000140`).
 
 "A localization of a Nagata ring is Nagata" — Nagata, *Local Rings*, (36.5)/(36.9); Stacks
@@ -65,7 +54,7 @@ theorem MP_9_P_140 : MP_9 P_140 := by
 
 /-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000140`).
 
-`MP_8_P_140` is vacuous (a full central idempotent is `1`); `MP_7` allows `e = 0`, whose corner is
+`MP_8 P_140` is vacuous (a full central idempotent is `1`); `MP_7` allows `e = 0`, whose corner is
 the zero ring — which is Noetherian and vacuously universally Japanese, so the `CornerZero.lean`
 refutation does not apply.
 
@@ -178,11 +167,11 @@ Noetherian.* -/
 theorem MP_12_P_140 : MP_12 P_140 :=
   MP_12_of_MP_15_of_isMulCommutative P_140 (fun ⟨h, _⟩ ↦ h) MP_15_P_140
 
-/-! ### Power series rings (`MP_14`) — TRUE, `MP_14_P_140` below (via `MP_13_P_140`)
+/-! ### Power series rings (`MP_14`) — TRUE (via `MP_13_P_140`)
 
 DART-unrecorded (`METAPROP_000014` has no record for `PROP_000140`),
-settled via Marot (1980/81).  Formalized as
-`MP_14_P_140`, from `MP_13_P_140` and `MP_12_P_140`.
+settled via Marot (1980/81).  It follows from
+`MP_13_P_140` and `MP_12_P_140`.
 
 **`MP_14 P_140` is true**, and the reference is a 1975 Marot paper (free on NUMDAM) rather than either of the two candidates the wall guessed at:
 
@@ -256,10 +245,5 @@ theorem MP_13_P_140 : MP_13 P_140 := by
   have : IsNoetherianRing R := hN
   refine P_140.well_defined (NCAdicCompletion.equivAdicCompletion I).symm ?_
   exact ⟨inferInstance, P_139_adicCompletion I hJ, (inferInstance : IsNoetherianRing _)⟩
-
-/-- **Power series — TRUE** (Marot, Proposition 3.5): from `MP_13_P_140` and `MP_12_P_140`, since
-`R⟦X⟧` is the `(X)`-adic completion of `R[X]`. -/
-@[dart_metaproperty]
-theorem MP_14_P_140 : MP_14 P_140 := MP_14_of_MP_12_of_MP_13 MP_12_P_140 MP_13_P_140
 
 end DartLean

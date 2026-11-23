@@ -19,7 +19,7 @@ DART records `PROP_000006` as having exactly the metaproperties Morita invarianc
 matrix-stability (`MP_2`), finite and arbitrary products (`MP_5`/`MP_6`, the latter proved directly
 and the former via `MP_5_of_MP_6`), and the full corner `eRe` (`MP_8`). The last of these is proved
 here in the stronger form `MP_7` (the corner `eRe` for an *arbitrary* idempotent, full or not),
-which DART does not record either way; `MP_8_P_6` is then a free specialization via `MP_8_of_MP_7`.
+which DART does not record either way; `MP_8` is then a free specialization via `MP_8_of_MP_7`.
 `MP_2` and `MP_8` are both proved directly (no Morita theory), and `MP_1` is then free from them
 via `MP_1_of_MP_2_and_MP_8`. -/
 
@@ -65,9 +65,6 @@ theorem MP_6_P_6 : MP_6 P_6 := by
   rw [hR i] at hxi
   simpa using hxi
 
-@[dart_metaproperty]
-theorem MP_5_P_6 : MP_5 P_6 := MP_5_of_MP_6 MP_6_P_6
-
 /-- **The corner `eRe` for an arbitrary idempotent.** If `Ring.jacobson R = ⊥` then
 `Ring.jacobson eRe = ⊥`, with *no* fullness hypothesis on `e`: a free specialization of the general
 inclusion `J(eRe) ⊆ J(R)` (`JacobsonIdempotent.mem_jacobson_of_corner_mem_jacobson`, see there for
@@ -85,17 +82,6 @@ theorem MP_7_P_6 : MP_7 P_6 := by
   have hmem := mem_jacobson_of_corner_mem_jacobson idem hq
   rw [hJ, Ideal.mem_bot] at hmem
   exact Subtype.ext hmem
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_6` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_6 : MP_8 P_6 := MP_8_of_MP_7 MP_7_P_6
-
-/-- **Morita invariance.** Free from `MP_2_P_6`/`MP_8_P_6` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_6 : MP_1 P_6 := MP_1_of_MP_2_and_MP_8 MP_2_P_6 MP_8_P_6
 
 /-! ### Polynomial rings (`MP_12`) — **TRUE**, via Amitsur's theorem
 

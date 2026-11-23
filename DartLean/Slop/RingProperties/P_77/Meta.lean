@@ -549,15 +549,6 @@ theorem MP_2_P_77 : MP_2.{u} P_77 := by
     (Corner.submoduleOrderIso (Corner.matrixUnit_idem (R := R) ⟨0, hn⟩)
       (Corner.matrixUnit_full (R := R) ⟨0, hn⟩)).symm
 
-/-- **`MP_1` for `PROP_000077` (serial)** — DART-unrecorded.
-
-Being left serial is a Morita invariant.  Free from `MP_2_P_77` and `MP_8_P_77` via the generic
-bridge `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is a
-full idempotent corner of some `Mₙ(R)`.  Warfield, J. Algebra **37** (1975) 187–222; Puninski,
-*Serial Rings*, Kluwer 2001, Ch. 1. -/
-@[dart_metaproperty]
-theorem MP_1_P_77 : MP_1.{u} P_77 := MP_1_of_MP_2_and_MP_8 MP_2_P_77 MP_8_P_77
-
 /-! ### Adic completions (`MP_13`) -/
 
 /-- **`MP_13` for `P_77`** (left serial ring), over noncommutative rings; DART-unrecorded.

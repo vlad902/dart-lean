@@ -95,11 +95,6 @@ theorem MP_6_P_162 : MP_6.{u} P_162 := by
   exact ⟨(RingEquiv.piCongrRight fun i => Classical.choice (h i)).trans
     (piMulOppositeRingEquiv R).symm⟩
 
-/-- **Finite products.**  DART-unrecorded (`METAPROP_000005` has no record for `PROP_000162`) —
-immediate from the stronger `MP_6_P_162`. -/
-@[dart_metaproperty]
-theorem MP_5_P_162 : MP_5.{u} P_162 := MP_5_of_MP_6 MP_6_P_162
-
 /-! ### Matrix rings (`MP_2`) — **TRUE** -/
 
 /-- **Matrix rings.**  DART-unrecorded (`METAPROP_000002` has no record for `PROP_000162`).

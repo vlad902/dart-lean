@@ -700,7 +700,8 @@ function mpLine(p, m) {
 
 // The "Why?" page of a meta-property cell (`#/why/P_<n>/MP_<m>`): the closure refutes a
 // meta-property by a ring relation it would move the property along, or because it implies
-// another meta-property that fails.
+// another meta-property that fails; it derives one that holds from other meta-properties of the
+// same property that imply it.
 function mpWhyPage(p, mpId) {
   const P = D.props[p], m = (mpId || "").replace(/^MP_/, "");
   if (!P || !D.metaprops[m]) return "<h1>Why?</h1><p class=\"note\">Unknown cell.</p>";
@@ -713,6 +714,10 @@ function mpWhyPage(p, mpId) {
   if (!x) return `${head}<p class="note">No explanation recorded.</p>`;
   if (x.via) return `${head}<div class="whytree"><p>it would imply another meta-property, which fails:</p>
     <ul><li>${mpLine(p, x.via)}</li></ul></div>`;
+  if (x.implied) return `${head}<div class="whytree"><p>by <code>${esc(x.lemma)}</code>:
+    ${x.implied.map(k => `MP_${k}`).join(" ∧ ")} ⟹ MP_${m}</p>
+    <ul>${x.implied.map(k => `<li>${mpLine(p, k)}</li>`).join("")}</ul></div>
+    <p class="note">${DERIVED} links to why a derived meta-property holds; ${LEAN} links to a direct Lean proof.</p>`;
   const a = propAtom(Number(p)), rt = !P.sym && x.side === "right" ? 1 : 0;
   const rel = D.rels[x.rel] ? `${rrLink(x.rel)}: ${relationSentence(x.rel, {plain: true})}` : esc(x.rel);
   return `${head}<div class="whytree"><p>the property would move along ${rel}, but:</p>

@@ -43,17 +43,11 @@ theorem MP_6_P_41 : MP_6 P_41 := by
   refine ⟨fun {x y} hxy ↦ funext fun i ↦ ?_⟩
   exact (hR i).mul_eq_one_symm (congrFun hxy i)
 
-@[dart_metaproperty]
-theorem MP_5_P_41 : MP_5 P_41 := MP_5_of_MP_6 MP_6_P_41
-
-@[dart_metaproperty]
-theorem MP_10_P_41 : MP_10 P_41 := MP_10_of_MP_3 MP_3_P_41
-
 /-- **Arbitrary (not necessarily full) corners.**  DART-unrecorded
 (`METAPROP_000007` has no record for `PROP_000041`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_41` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_41 : MP_7 P_41 := by
   dsimp [MP_7, P_41, RingProperty.left]
@@ -79,18 +73,6 @@ theorem MP_7_P_41 : MP_7 P_41 := by
   have := congrArg (· - (1 - e)) hrev
   simpa using this
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000041`).
-
-**Peirce padding.**  If `a * b = 1` in `eRe` — i.e. `a.1 * b.1 = e` in `R` — then
-`(a.1 + (1 - e)) * (b.1 + (1 - e)) = 1` in `R`, because `a.1 * (1 - e) = 0` and
-`(1 - e) * b.1 = 0` (corner elements absorb `e` on both sides) and `(1 - e)² = 1 - e`.  Dedekind
-finiteness of `R` reverses that product, and expanding the reversed product the same way leaves
-`b.1 * a.1 + (1 - e) = 1`, i.e. `b * a = 1` in `eRe`.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_41 : MP_8 P_41 := MP_8_of_MP_7 MP_7_P_41
-
-
 /-! ### Localizations (`MP_9`) -/
 
 /-- Every commutative ring is Dedekind finite: `a * b = 1` gives `b * a = 1` by `mul_comm`. -/
@@ -114,7 +96,7 @@ both DART-unrecorded pairs at once.  (`MP_13` is **false**: the noncommutative `
 completion is not commutative; see `not_MP_13_P_41` in `MetaRefutations.lean`.) -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000041`).  Degenerate, exactly as `MP_9_P_41`/`MP_10_P_41`:
+for `PROP_000041`).  Degenerate, exactly as `MP_9_P_41`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -138,22 +120,6 @@ The idempotent engine of `DartLean/Slop/Polynomial/PolynomialPowerSeriesIdempote
 in `R[X]` then `h := g * f` is idempotent (`h * h = g * (f * g) * f = h`) and its constant
 coefficient is `g₀ * f₀`, which is `1` because `f₀ * g₀ = 1` and `R` is Dedekind finite.  An
 idempotent with constant coefficient `1` is `1`, so `g * f = 1`.  Verbatim the same for `R⟦X⟧`. -/
-
-/-- **Polynomial rings.**  DART-unrecorded (`METAPROP_000012` has no record for `PROP_000041`). -/
-@[dart_metaproperty]
-theorem MP_12_P_41 : MP_12 P_41 := by
-  dsimp [MP_12, P_41]
-  intro R _ h
-  have := h
-  refine ⟨fun {f g} hfg => ?_⟩
-  have hidem : IsIdempotentElem (g * f) := by
-    change g * f * (g * f) = g * f
-    rw [mul_assoc, ← mul_assoc f g f, hfg, one_mul]
-  refine polynomial_eq_one_of_isIdempotentElem hidem ?_
-  have h0 : f.coeff 0 * g.coeff 0 = 1 := by
-    have := congrArg (Polynomial.constantCoeff (R := R)) hfg
-    simpa using this
-  simpa [Polynomial.mul_coeff_zero] using mul_eq_one_symm h0
 
 /-- **Power series rings.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000041`). -/
 @[dart_metaproperty]

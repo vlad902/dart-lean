@@ -25,9 +25,6 @@ theorem MP_6_P_40 : MP_6 P_40 := by
   funext i
   exact hR i (e i) (congrFun he i) (x i)
 
-@[dart_metaproperty]
-theorem MP_5_P_40 : MP_5 P_40 := MP_5_of_MP_6 MP_6_P_40
-
 /-- **Subrings.** If `S : Subring R` and `e : S` is idempotent, it's idempotent in `R` too (via
 the subring inclusion, a `MulHomClass` map), so `R`'s abelian-ness makes `(e : R)` central in `R`
 — in particular commuting with `(x : R)` for `x : S`. Transport that equation back into `S` via
@@ -39,96 +36,16 @@ theorem MP_3_P_40 : MP_3 P_40 := by
   refine Subtype.ext ?_
   simpa using hR (e : R) (he.map S.subtype) (x : R)
 
-@[dart_metaproperty]
-theorem MP_10_P_40 : MP_10 P_40 := MP_10_of_MP_3 MP_3_P_40
-
-open Polynomial in
-/-- Every idempotent of `R[X]`, for `R` abelian, is the constant polynomial on an idempotent of
-`R`. -/
-theorem isIdempotentElem_polynomial_eq_C (R : Type*) [Ring R]
-    (hR : ∀ e : R, IsIdempotentElem e → ∀ x : R, e * x = x * e)
-    (p : R[X]) (hp : IsIdempotentElem p) : p = C (p.coeff 0) := by
-  set e0 := p.coeff 0 with he0
-  have hidem0 : IsIdempotentElem e0 := by
-    rw [he0, IsIdempotentElem]
-    have := congrArg (fun q => q.coeff 0) hp.eq
-    simpa [Polynomial.mul_coeff_zero] using this
-  have hzero : ∀ n, 1 ≤ n → p.coeff n = 0 := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-      intro hn
-      obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (Nat.one_le_iff_ne_zero.mp hn)
-      have hcoeff : ∑ x ∈ Finset.antidiagonal (m + 1), p.coeff x.1 * p.coeff x.2 = p.coeff (m + 1) := by
-        have := congrArg (fun q => q.coeff (m + 1)) hp.eq
-        simpa [Polynomial.coeff_mul] using this
-      rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ (fun i j => p.coeff i * p.coeff j),
-        Finset.sum_range_succ', Finset.sum_range_succ] at hcoeff
-      have hmid : ∑ x ∈ Finset.range m, p.coeff (x + 1) * p.coeff (m + 1 - (x + 1)) = 0 := by
-        apply Finset.sum_eq_zero
-        intro x hx
-        rw [Finset.mem_range] at hx
-        rw [ih (x + 1) (by omega) (by omega), zero_mul]
-      rw [hmid, Nat.sub_self, Nat.sub_zero, zero_add] at hcoeff
-      -- hcoeff : p.coeff (m + 1) * p.coeff 0 + p.coeff 0 * p.coeff (m + 1) = p.coeff (m + 1)
-      set b := p.coeff (m + 1) with hb
-      have hcomm : e0 * b = b * e0 := hR e0 hidem0 b
-      rw [← hcomm] at hcoeff
-      -- hcoeff : e0 * b + e0 * b = b
-      have h3 : e0 * (e0 * b + e0 * b) = e0 * b := by rw [hcoeff]
-      rw [mul_add, ← mul_assoc, hidem0.eq] at h3
-      -- h3 : e0 * b + e0 * b = e0 * b
-      have hab : e0 * b = 0 := add_left_cancel (a := e0 * b) (by rw [add_zero]; exact h3)
-      rw [hab, add_zero] at hcoeff
-      exact hcoeff.symm
-  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n ↦ ?_
-  rcases eq_or_ne n 0 with rfl | hn
-  · simp [he0]
-  · rw [hzero n (Nat.one_le_iff_ne_zero.mpr hn), Polynomial.coeff_C]
-    simp [hn]
-
-open Polynomial in
-/-- **Polynomial rings.** Every idempotent `p` of `R[X]` equals `C (p.coeff 0)` for an idempotent
-`p.coeff 0` of `R` (`isIdempotentElem_polynomial_eq_C`) — this step genuinely uses `R`'s
-abelian-ness (not just commutativity of `R`, which `R` need not have): the coefficient-`1` argument
-in that lemma's induction relies on the centrality of `p.coeff 0` to commute `p.coeff i * p.coeff 0`
-past `p.coeff 0 * p.coeff i`, not on any commutativity of the other coefficients with each other.
-Once `p = C e0`, `e0`'s centrality in `R` gives centrality of `C e0` in `R[X]` directly:
-`R[X]`'s multiplication scales coefficients on one side only (`coeff_C_mul`/`coeff_mul_C`, true for
-any, even noncommutative, semiring), so `(C e0 * q).coeff n = e0 * q.coeff n` and
-`(q * C e0).coeff n = q.coeff n * e0` agree by `e0`'s centrality (`hR`) applied to `q.coeff n`. -/
-@[dart_metaproperty]
-theorem MP_12_P_40 : MP_12 P_40 := by
-  dsimp [MP_12, P_40, RingProperty.left]
-  intro R _ hR p hp q
-  have hpC := isIdempotentElem_polynomial_eq_C R hR p hp
-  have hidem0 : IsIdempotentElem (p.coeff 0) := by
-    have h0 := congrArg (fun r => r.coeff 0) hp.eq
-    simpa [Polynomial.mul_coeff_zero, IsIdempotentElem] using h0
-  rw [hpC]
-  refine AddMonoidAlgebra.ext <| Finsupp.ext fun n ↦ ?_
-  rw [Polynomial.coeff_C_mul, Polynomial.coeff_mul_C]
-  exact hR (p.coeff 0) hidem0 (q.coeff n)
-
 /-- **Arbitrary (not necessarily full) corners.**  DART-unrecorded
 (`METAPROP_000007` has no record for `PROP_000040`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_40` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_40 : MP_7 P_40 := by
   dsimp [MP_7, P_40, RingProperty.left]
   intro R _ e he h f hf x
   exact Corner.val_inj he (h f.val (congrArg Subtype.val hf) x.val)
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000040`).
-
-An idempotent of `eRe` is an idempotent of `R` (the corner's multiplication *is* `R`'s), so it is
-central in `R` by hypothesis and a fortiori commutes with every element of `eRe ⊆ R`.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_40 : MP_8 P_40 := MP_8_of_MP_7 MP_7_P_40
-
 
 /-! ### Localizations (`MP_9`) -/
 
@@ -157,7 +74,7 @@ both DART-unrecorded pairs at once.  (`MP_13` is **false**: the noncommutative `
 completion is not commutative; see `not_MP_13_P_40` in `MetaRefutations.lean`.) -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000040`).  Degenerate, exactly as `MP_9_P_40`/`MP_10_P_40`:
+for `PROP_000040`).  Degenerate, exactly as `MP_9_P_40`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -178,8 +95,8 @@ theorem MP_15_P_40 : MP_15 P_40 :=
 DART-unrecorded (`METAPROP_000014` has no record for `PROP_000040`).  (`METAPROP_000012` is DART-recorded **true**; this is the power-series companion.)
 
 Over an abelian ring the idempotents of `R⟦X⟧` are not merely central, they are exactly the
-**constant** ones.  The `MP_12` proof above (`isIdempotentElem_polynomial_eq_C`) cannot be reused
-verbatim — it is a degree argument — but the power-series side has a cleaner mechanism, already
+**constant** ones.  The polynomial-ring degree argument behind `MP_12` cannot be
+reused verbatim, but the power-series side has a cleaner mechanism, already
 built for `P_144`: every idempotent `f` of `R⟦X⟧` is *conjugate by a unit* to the constant
 idempotent `C (constantCoeff f)` (`PowerSeriesCompressible.exists_conj_constant`, the unit being
 `w = f·C c + (1-f)(1-C c)`, whose constant coefficient is `1`).  If `R` is abelian then

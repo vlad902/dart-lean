@@ -8,7 +8,7 @@ public import DartLean.Slop.Regular.ExchangeElem
 /-!
 # Matrix rings over an exchange ring are exchange
 
-This file closes `MP_2_P_47` (and hence `MP_1_P_47`): if `R` is an exchange (suitable) ring then
+This file closes `MP_2_P_47` (and hence `MP_1 P_47`): if `R` is an exchange (suitable) ring then
 so is `Mₙ(R)`.  Nicholson (*Lifting idempotents and exchange rings*, Trans. AMS **229** (1977),
 Corollary 2.6) states this as a corollary of two module-theoretic inputs — Warfield's theorem
 (his Theorem 2.1: `End M` is suitable iff `M` has the finite exchange property) and

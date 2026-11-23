@@ -52,11 +52,6 @@ theorem MP_6_P_100 : MP_6 P_100 := by
   intro ι hι R _ hR
   exact socle_ne_bot_pi_of_socle_ne_bot R hι.some (hR hι.some)
 
-/-- **Finite products.** A free specialization of `MP_6_P_100` via the generic `MP_5_of_MP_6`
-bridge. -/
-@[dart_metaproperty]
-theorem MP_5_P_100 : MP_5 P_100 := MP_5_of_MP_6 MP_6_P_100
-
 /-! ## `MP_8`: a full-idempotent corner of a ring with nonzero socle has nonzero socle
 
 **DART-unrecorded (`METAPROP_000008` has no record for `PROP_000100`).**

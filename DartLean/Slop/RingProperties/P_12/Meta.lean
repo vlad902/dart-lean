@@ -19,23 +19,6 @@ regularity is witnessed componentwise (choice picks a weak inverse in each facto
 no finiteness needed), and Mathlib already has a general instance for reducedness of an arbitrary
 (dependent) product, `instIsReducedForall`. -/
 
-/-- **Arbitrary products.** A weak inverse for `x : Π i, R i` is assembled componentwise from a
-weak inverse in each factor (no finiteness of the index type needed at all): if `x i = x i * y i
-* x i` for every `i`, then `x = x * y * x` holds in the product ring since multiplication there is
-defined pointwise. Reducedness of the product is `instIsReducedForall`, already in Mathlib. -/
-@[dart_metaproperty]
-theorem MP_6_P_12 : MP_6 P_12 := by
-  dsimp [MP_6, P_12, RingProperty.left]
-  intro ι _ R _ hR
-  refine ⟨fun x => ?_, ?_⟩
-  · choose y hy using fun i => (hR i).1 (x i)
-    exact ⟨y, funext fun i => hy i⟩
-  · have : ∀ i, IsReduced (R i) := fun i => (hR i).2
-    infer_instance
-
-@[dart_metaproperty]
-theorem MP_5_P_12 : MP_5 P_12 := MP_5_of_MP_6 MP_6_P_12
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000012`).
 
 Both conjuncts pass to the center separately: von Neumann regularity by
@@ -57,7 +40,7 @@ theorem MP_10_P_12 : MP_10 P_12 := by
 (`METAPROP_000007` has no record for `PROP_000012`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_12` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_12 : MP_7 P_12 := by
   dsimp [MP_7, P_12, RingProperty.left]
@@ -65,15 +48,6 @@ theorem MP_7_P_12 : MP_7 P_12 := by
   obtain ⟨hreg, hred⟩ := h
   refine ⟨Corner.isVonNeumannRegular he hreg, ⟨fun q hq ↦ ?_⟩⟩
   exact hred.eq_zero q.val ((Corner.isNilpotent_coe_iff he).2 hq) |> Corner.val_inj he
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000012`).
-
-Both halves transfer to an arbitrary corner.  Regularity is `Corner.isVonNeumannRegular`
-(`DartLean/Slop/Matrix/Corner.lean`); reducedness is immediate because nilpotence in `eRe` is nilpotence
-in `R` (`Corner.isNilpotent_coe_iff`).  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_12 : MP_8 P_12 := MP_8_of_MP_7 MP_7_P_12
 
 /-! ### Localizations (`MP_9`) -/
 

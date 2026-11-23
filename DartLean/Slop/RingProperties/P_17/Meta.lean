@@ -169,11 +169,6 @@ theorem MP_7_P_17 : MP_7 P_17 := by
   · exact Or.inl (Corner.mem_of_val_mem_push idem h)
   · exact Or.inr (Corner.mem_of_val_mem_push idem h)
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_17` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_17 : MP_8 P_17 := MP_8_of_MP_7 MP_7_P_17
-
 universe u
 
 /-! ### Matrix rings (`MP_2`) and Morita invariance (`MP_1`) -/
@@ -201,15 +196,6 @@ theorem MP_2_P_17 : MP_2 P_17 := by
   refine (prime_quotient_iff _).mpr fun A B hAB ↦ ?_
   exact MatrixPrimeIdeal.prime_matrix I
     ((prime_quotient_iff I).mp (hR I (hprop hJ))) A B hAB
-
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000017`).
-
-Free from `MP_2_P_17` and `MP_8_P_17` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_17 : MP_1 P_17 := MP_1_of_MP_2_and_MP_8 MP_2_P_17 MP_8_P_17
 
 /-! ### `MP_13` (adic completion) is **TRUE** for `P_17` -/
 

@@ -67,14 +67,6 @@ order of a product of power series is the sum of the orders
 (`PowerSeries.instIsDomain`, via `PowerSeries.order_mul`).  Lam, *A First Course in
 Noncommutative Rings*, 2nd ed., §1. -/
 
-/-- **Polynomial rings.**  `R[X]` is a domain whenever `R` is. -/
-@[dart_metaproperty]
-theorem MP_12_P_8 : MP_12 P_8 := by
-  dsimp [MP_12, P_8, RingProperty.left]
-  intro R _ h
-  have := h
-  infer_instance
-
 /-- **Power series rings.**  `R⟦X⟧` is a domain whenever `R` is. -/
 @[dart_metaproperty]
 theorem MP_14_P_8 : MP_14 P_8 := by

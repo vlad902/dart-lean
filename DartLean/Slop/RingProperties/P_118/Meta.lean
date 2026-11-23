@@ -63,18 +63,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_118 : MP_10 P_118 := MP_10_of_isMulCommutative P_118 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000118`).
-
-`PROP_000118` ("normal") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_118.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_118 : MP_8 P_118 := MP_8_of_isMulCommutative P_118 fun ⟨h, _⟩ ↦ h
-
-
 /-- **Any corner (`MP_7`).**  DART-unrecorded (`METAPROP_000007` has no record for
 `PROP_000118`).
 
@@ -98,30 +86,6 @@ theorem MP_7_P_118 : MP_7 P_118 := by
   exact isEmptyElim (⟨p, hp⟩ : PrimeSpectrum R)
 
 /-! ## Products (`MP_5`/`MP_6`) -/
-
-/-- **Finite products — TRUE.**  DART-unrecorded (`METAPROP_000005` has no record for
-`PROP_000118`).
-
-`P_118`'s predicate is purely local: *every* localization at a prime is an integrally closed
-domain, with no global (Noetherian-style) conjunct.  For a finite product every prime `P` of
-`∏ᵢRᵢ` avoids one coordinate idempotent `Pi.single j 1` (the idempotents sum to `1`), and then the
-`j`-th projection identifies `(∏ᵢRᵢ)_P` with `(R j)_𝔭` — see
-`DartLean/Slop/Products/PiSpectrum.lean` (`PiSpec.forall_localizationAtPrime`).  Both conjuncts are
-isomorphism-invariant, so they transport. -/
-@[dart_metaproperty]
-theorem MP_5_P_118 : MP_5.{u} P_118 := by
-  classical
-  dsimp [MP_5, P_118, RingProperty.left]
-  intro ι _ _ R _ h
-  choose hcomm h using h
-  let : ∀ i, CommRing (R i) := fun i => @IsMulCommutative.instCommRing (R i) _ (hcomm i)
-  refine ⟨PiSpec.isMulCommutative_pi hcomm, ?_⟩
-  intro P hP
-  refine PiSpec.forall_localizationAtPrime (Q := fun A _ => IsDomain A ∧ IsIntegrallyClosed A)
-    R ?_ (fun j p hp => h j p) P
-  rintro A B _ _ e ⟨hdom, hic⟩
-  have := hic
-  exact ⟨e.toMulEquiv.isDomain_iff.mp hdom, IsIntegrallyClosed.of_equiv e⟩
 
 /-- **Arbitrary products — TRUE.**  DART-unrecorded (`METAPROP_000006` has no record for
 `PROP_000118`).

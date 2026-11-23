@@ -86,11 +86,6 @@ theorem MP_6_P_95 : MP_6 P_95 := by
     rw [single_mul, one_mul]
   rw [heq, map_smul, smul_eq_mul, Pi.mul_apply, Pi.single_eq_same, one_mul]
 
-/-- **Finite products.** A free specialization of `MP_6_P_95` via the generic `MP_5_of_MP_6`
-bridge: no finiteness of the index type is needed. -/
-@[dart_metaproperty]
-theorem MP_5_P_95 : MP_5 P_95 := MP_5_of_MP_6 MP_6_P_95
-
 /-! ## `MP_8` (full-idempotent corners)
 
 DART's `PROP_000095/metaproperties.yaml` records `MP_3`, `MP_4`, `MP_12` (all false) and `MP_5`,

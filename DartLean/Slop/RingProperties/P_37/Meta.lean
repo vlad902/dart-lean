@@ -49,15 +49,6 @@ theorem MP_7_P_37 : MP_7 P_37 := by
       rwa [h1, mul_one] at hmul
     exact .inr (Subtype.ext (h1.trans he1.symm))
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_37` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_37 : MP_8 P_37 := MP_8_of_MP_7 MP_7_P_37
-
-/-- **The center.** A free specialization of `MP_3_P_37` via the generic `MP_10_of_MP_3` bridge. -/
-@[dart_metaproperty]
-theorem MP_10_P_37 : MP_10 P_37 := MP_10_of_MP_3 MP_3_P_37
-
 /-! ### Polynomial and power series rings (`MP_12`/`MP_14`) — **both true**
 
 DART-unrecorded (`METAPROP_000012`/`METAPROP_000014` have no record for `PROP_000037`).
@@ -70,14 +61,6 @@ hence `0` or `1` by strong connectedness; the engine then pins the whole (power)
 Note the *stronger* folklore-sounding statement "every idempotent of `R[X]` is constant" is **false**
 for noncommutative `R` — `!![1, X; 0, 0]` is a non-constant idempotent of `M₂(k[X])` — so the
 argument really has to go through the fibre over `0` rather than through a constancy claim. -/
-
-/-- **Polynomial rings.**  DART-unrecorded (`METAPROP_000012` has no record for `PROP_000037`). -/
-@[dart_metaproperty]
-theorem MP_12_P_37 : MP_12 P_37 := by
-  dsimp [MP_12, P_37]
-  intro R _ h f hf
-  exact polynomial_eq_zero_or_one_of_isIdempotentElem hf
-    (h _ (hf.map (Polynomial.constantCoeff (R := R))))
 
 /-- **Power series rings.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000037`). -/
 @[dart_metaproperty]

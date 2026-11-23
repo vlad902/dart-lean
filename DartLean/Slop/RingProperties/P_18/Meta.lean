@@ -183,9 +183,7 @@ because `Mₙ(R) ⧸ J(Mₙ(R)) ≅ Mₙ(R ⧸ J(R))` (`matrixQuotJacobsonEquiv`
 because a quasi-Frobenius ring is semiprimary (Faith's theorem,
 `P19.isSemiprimaryRing_of_injective`).
 
-The quasi-Frobenius conjunct is assembled from `MP_2_P_64` and `MP_2_P_80` directly rather than
-taken from `MP_2_P_19`, purely to keep the dependency chain short — the two routes are
-mathematically the same and `MP_2_P_19` would serve equally well. -/
+The quasi-Frobenius conjunct is assembled from `MP_2_P_64` and `MP_2_P_80` directly. -/
 
 namespace MatrixSocle
 
@@ -265,8 +263,7 @@ end MatrixSocle
 /-- **`MP_2` is TRUE for `P_18`**: a matrix ring over a Frobenius ring is Frobenius.
 DART-unrecorded (`METAPROP_000002` has no record for `PROP_000018`).
 
-The quasi-Frobenius conjunct is `MP_2_P_64` + `MP_2_P_80` (assembled directly rather than via
-`MP_2_P_19`, which would serve equally well — see the note on the section docstring above).
+The quasi-Frobenius conjunct is `MP_2_P_64` + `MP_2_P_80`.
 For the socle conjunct, a Frobenius generator
 `x` — `R x = soc(R)`, `l.ann(x) = J(R)` — is sent to the scalar matrix `diag(x, …, x)`, which is a
 Frobenius generator of `Mₙ(R)` because both conditions are entrywise

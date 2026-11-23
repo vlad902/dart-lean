@@ -14,23 +14,13 @@ namespace DartLean
 (`METAPROP_000007` has no record for `PROP_000031`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_31` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_31 : MP_7 P_31 := by
   dsimp [MP_7, P_31, RingProperty.left]
   intro R _ e he h
   have hc := Corner.isVonNeumannRegular (he.map (Ideal.Quotient.mk (Ring.jacobson R))) h
   exact vnr_of_ringEquiv (Corner.quotJacobsonEquiv he).symm hc
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000031`).
-
-`eRe ⧸ J(eRe) ≃+* ē (R ⧸ J(R)) ē` for *any* idempotent `e` (`Corner.quotJacobsonEquiv`,
-`DartLean/Slop/Radicals/JacobsonIdempotent.lean`), and von Neumann regularity passes to corners
-(`Corner.isVonNeumannRegular`, `DartLean/Slop/Matrix/Corner.lean`).  So `R ⧸ J(R)` regular gives
-`ē (R ⧸ J(R)) ē` regular, which transports back along the isomorphism.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_31 : MP_8 P_31 := MP_8_of_MP_7 MP_7_P_31
 
 /-! ### The sharp boundary: a **nil** radical can never refute `MP_10 P_31` -/
 
@@ -218,32 +208,6 @@ can wreck by opening up new maximal ideals.
 
 universe u
 
-/-! ## Products (`MP_5`/`MP_6`) — **TRUE, and true for arbitrary products**
-
-DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000031`). -/
-
-/-- **An arbitrary product of top-regular rings is top regular.**
-
-`P_31` is exactly "`R ⧸ J(R)` is von Neumann regular", i.e. the second conjunct of `P_50`
-(semiregular), so this is the `MP_6_P_50` argument with the idempotent-lifting half deleted.
-Two ingredients, neither needing finiteness: `J(∏ᵢRᵢ) = ∏ᵢJ(Rᵢ)` with the induced
-`(∏ᵢRᵢ) ⧸ J ≃+* ∏ᵢ (Rᵢ ⧸ J(Rᵢ))` (`PiIdeal.jacobson_pi` / `PiIdeal.piQuotJacobsonEquiv`), and the fact that `x = x * y * x` is solved independently in each coordinate — a
-coordinatewise-witnessed condition, so only `Classical.choice` is used. -/
-@[dart_metaproperty]
-theorem MP_6_P_31 : MP_6.{u} P_31 := by
-  classical
-  dsimp [MP_6, P_31, RingProperty.left]
-  intro ι _ R _ h
-  have hreg : ∀ x : (∀ i, R i ⧸ Ring.jacobson (R i)), ∃ y, x = x * y * x := by
-    intro x
-    choose y hy using fun i => h i (x i)
-    exact ⟨y, funext hy⟩
-  exact vnr_of_ringEquiv PiIdeal.piQuotJacobsonEquiv.symm hreg
-
-/-- **Finite products.**  The special case of `MP_6_P_31` via the generic bridge `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_31 : MP_5.{u} P_31 := MP_5_of_MP_6 MP_6_P_31
-
 /-! ## Matrix rings (`MP_2`) and Morita invariance (`MP_1`) — **TRUE**
 
 DART-unrecorded (`METAPROP_000001`/`METAPROP_000002` have no record for `PROP_000031`). -/
@@ -267,16 +231,6 @@ theorem MP_2_P_31 : MP_2 P_31 := by
       ∃ y : Matrix (Fin n) (Fin n) (R ⧸ Ring.jacobson R), x = x * y * x :=
     MP_2_P_14 (R := R ⧸ Ring.jacobson R) n hn h
   exact vnr_of_ringEquiv (matrixQuotJacobsonEquiv (R := R) (n := Fin n)).symm hmat
-
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000031`).
-
-Free from `MP_2_P_31` and `MP_8_P_31` through the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`.  Classically this is the statement that both `J(-)` and von Neumann regularity are
-Morita invariant (Lam, *Lectures on Modules and Rings*, GTM 189, (18.44); Goodearl, Ch. 1). -/
-@[dart_metaproperty]
-theorem MP_1_P_31 : MP_1 P_31 := MP_1_of_MP_2_and_MP_8 MP_2_P_31 MP_8_P_31
 
 /-- **Quotient rings** (`MP_4`) — **TRUE**.  DART-unrecorded (`METAPROP_000004` has no record for
 `PROP_000031`).

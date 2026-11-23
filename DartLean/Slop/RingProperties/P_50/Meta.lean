@@ -48,11 +48,6 @@ theorem MP_7_P_50 : MP_7 P_50 := by
   intro R _ e idem hR
   exact p50_of_isSemiregularRing ((isSemiregularRing_of_p50 hR).corner idem)
 
-/-- **The full-idempotent corner of a semiregular ring is semiregular.**  A free specialization of
-the unconditional `MP_7_P_50` via the generic `MP_8_of_MP_7` bridge. -/
-@[dart_metaproperty]
-theorem MP_8_P_50 : MP_8 P_50 := MP_8_of_MP_7 MP_7_P_50
-
 /-- **Semiregularity passes to matrix rings `M_n(R)`, `n > 0`.**
 
 `P_50.matrix` (`DartLean/Slop/Regular/MatrixSemiregular.lean`): a Peirce-corner induction on `n`, exactly
@@ -65,15 +60,6 @@ theorem MP_2_P_50 : MP_2 P_50 := by
   dsimp [MP_2, RingProperty.left]
   intro R _ n hn hR
   exact P_50.matrix hR n hn
-
-/-- **Semiregularity is a Morita invariant** (DART's `METAPROP_000001`).
-
-Free from `MP_2_P_50` and `MP_8_P_50` via `DartLean.Morita`'s `MP_1_of_MP_2_and_MP_8`: a ring
-Morita equivalent to `R` is a full-idempotent corner of some `Mₙ(R)`.  This replaces the
-module-categorical route (Nicholson's projective-cover characterization of semiregularity), which
-Mathlib's contentless `IsMoritaEquivalent` cannot currently support. -/
-@[dart_metaproperty]
-theorem MP_1_P_50 : MP_1 P_50 := MP_1_of_MP_2_and_MP_8 MP_2_P_50 MP_8_P_50
 
 /-! ## Products (`MP_5`/`MP_6`) — **TRUE, and true for arbitrary products**
 
@@ -116,11 +102,6 @@ theorem MP_6_P_50 : MP_6.{u} P_50 := by
       choose y hy using fun i => (h i).2 (x i)
       exact ⟨y, funext hy⟩
     exact P_14.well_defined PiIdeal.piQuotJacobsonEquiv.symm hreg
-
-/-- **Finite products.**  The special case of `MP_6_P_50` via the generic bridge
-`MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_50 : MP_5.{u} P_50 := MP_5_of_MP_6 MP_6_P_50
 
 /-! ## Quotients (`MP_4`) -/
 

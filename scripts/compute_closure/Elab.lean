@@ -2,6 +2,7 @@ import Lean
 import DartLean.Attributes
 import DartLean.Slop.Closure.Clause
 import compute_closure.Trace
+import compute_closure.MetaImplications
 
 /-!
 # Building the closure's input and its validity proof
@@ -46,6 +47,11 @@ ring schemas), per declaration (rules, relations) and per relation kind (meta-pr
 one proof of everything is several times slower. The only declarations left out are those the
 closure doesn't cover (`Skip`): theorems it can't read as a rule, and relations of a kind with no
 `RelKind`.
+
+The input's meta-properties are the tagged `@[dart_metaproperty]` ones and those they give along
+`mpImplications` (`MetaImplications.lean`), each of those a kernel-checked theorem
+`DartClosure.mpForward.MP_<k>.P_<m>`: the implication lemma applied to the proofs of its
+hypotheses, tagged or derived before it.
 
 The theory (`DartLean.Slop.Closure.Model`, `Sound`) is referred to by name: it is only loaded at
 run time, with the rest of `DartLean`.
@@ -1510,6 +1516,15 @@ structure Output where
   /-- The ring behind each group of `input.ringSchemas`, and each ring schema's copy. -/
   ringRuleNames : Array Name
   ringCopies : Array (Array (Nat × LocalCopy))
+  /-- The meta-properties the tagged ones give along `mpImplications` and no tag states, each
+  after its hypotheses, with the lemma and the `k` of its hypotheses; each is the theorem
+  `mpForwardName`. -/
+  mpForward : Array (MPKey × Name × List Nat)
+
+/-- The theorem `DartClosure.mpForward.MP_<k>.<prop>` proving the derived meta-property `MP_<k>`
+of `prop`. -/
+def mpForwardName (k : Nat) (prop : Name) : Name :=
+  `DartClosure.mpForward ++ Name.mkSimple s!"MP_{k}" ++ Name.mkSimple (lastStr prop)
 
 /-- The number of passes the closure may make; it stops as soon as one changes nothing. -/
 def fuel : Nat := 10000
@@ -1904,15 +1919,44 @@ unsafe def run : MetaM Output := do
   let kinds : Array RelKind := #[.morita, .matrix, .subring, .image, .corner, .fullCorner,
     .localization, .polynomial, .powerSeries, .completion, .center]
   let mut mpItems : Array (Array (Expr × Expr × String)) := kinds.map fun _ => #[]
+  -- `(MP_k, m)` with a proof of `MP_k P_m` and its label
+  let mut mpProofs : Std.HashMap MPKey (Expr × String) := {}
+  -- the input's, in order: the tagged ones, then the derived ones
+  let mut mpList : Array (MPKey × Expr × String) := #[]
   for e in ← extractDartMetaProperties do
     unless e.holds do continue
-    let (some k, some m) := (mpKindOf e.metaPropName, propIdx.find? e.propName) | continue
-    let some i := kinds.idxOf? k | continue
+    let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
+    mpProofs := mpProofs.insert (k, m) (← instZero e.name, e.name.toString)
+    mpList := mpList.push ((k, m), ← instZero e.name, e.name.toString)
+  -- those the tagged ones give, each a kernel-checked theorem, after its hypotheses
+  let mpForward := forwardMPs (mpProofs.toArray.map (·.1))
+  let mut axMemo : NameMap NameSet := {}
+  for ((k, m), lem, hyps) in mpForward do
+    let P ← propAsRP props[m]!.name
+    let name := mpForwardName k props[m]!.name
+    let some mpF ← elabClosed s!"fun P : DartLean.RingProperty.\{0} => DartLean.MP_{k}.\{0} P"
+      | throwError "can't elaborate MP_{k}"
+    let ty := mpF.beta #[P]
+    let mut args := #[]
+    for j in hyps do
+      let some (pf, _) := mpProofs[(j, m)]? | throwError "MP_{j} {props[m]!.name} has no proof"
+      args := args.push pf
+    let val := mkAppN (mkApp (← instZero lem) P) args
+    if let some err ← tryThm name ty val then
+      throwError "the kernel rejected the derived meta-property {name}: {err}"
+    let (axs, memo') ← (axiomsMemo name).run axMemo
+    axMemo := memo'
+    let bad := axs.toArray.filter (!stdAxioms.contains ·)
+    unless bad.isEmpty do throwError "the derived meta-property {name} uses the axioms {bad}"
+    mpProofs := mpProofs.insert (k, m) (mkConst name, name.toString)
+    mpList := mpList.push ((k, m), mkConst name, name.toString)
+  for ((k, m), proof, label) in mpList do
+    let some rk := mpKindOf (Name.mkSimple s!"MP_{k}") | continue
+    let some i := kinds.idxOf? rk | continue
     let pf := mkApp4 (mkConst ``And.intro) (mkApp4 (mkConst ``LT.lt [0]) (mkConst ``Nat)
-      (mkConst ``instLTNat) (natE m) nPropsE) (← inferType (← instZero e.name)) (ltPf m)
-      (← instZero e.name)
+      (mkConst ``instLTNat) (natE m) nPropsE) (← inferType proof) (ltPf m) proof
     mpItems := mpItems.modify i (·.push
-      (mkProdE kindTy natTy (relKindE k) (natE m), pf, e.name.toString))
+      (mkProdE kindTy natTy (relKindE rk) (natE m), pf, label))
   let mut mpGroups := #[]
   for h : i in [0:kinds.size] do
     mpGroups := mpGroups.push
@@ -1964,6 +2008,6 @@ unsafe def run : MetaM Output := do
            skips := ← skips.get, state, links, input, unitNames, ruleNames, linkNames, trace
            families := rings.map (·.family), nAtoms
            locals := locals.map fun l => { l with entries := #[], units := #[], copies := #[] }
-           ringRuleNames, ringCopies }
+           ringRuleNames, ringCopies, mpForward }
 
 end ComputeClosure

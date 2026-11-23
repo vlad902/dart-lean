@@ -30,17 +30,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_164 : MP_10 P_164 := MP_10_of_isMulCommutative P_164 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000164`).
-
-`PROP_000164` ("maximal valuation ring") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_164.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_164 : MP_8 P_164 := MP_8_of_isMulCommutative P_164 fun ⟨h, _⟩ ↦ h
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000164`).
 
 **Gill 1971, Lemma 2 (maximal case): a localization of a maximal valuation ring is a maximal

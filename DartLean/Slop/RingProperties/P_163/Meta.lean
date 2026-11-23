@@ -79,11 +79,6 @@ theorem MP_6_P_163 : MP_6.{u} P_163 := by
   let _ : ∀ i, StarRing (R i) := fun i => Classical.choice (h i)
   exact ⟨inferInstance⟩
 
-/-- **Finite products.**  DART-unrecorded (`METAPROP_000005` has no record for `PROP_000163`) —
-immediate from the stronger `MP_6_P_163`. -/
-@[dart_metaproperty]
-theorem MP_5_P_163 : MP_5.{u} P_163 := MP_5_of_MP_6 MP_6_P_163
-
 /-! ### Matrix rings (`MP_2`) — **TRUE** -/
 
 /-- **Matrix rings.**  DART-unrecorded (`METAPROP_000002` has no record for `PROP_000163`).

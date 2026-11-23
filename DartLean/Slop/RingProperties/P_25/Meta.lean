@@ -86,17 +86,6 @@ theorem MP_7_P_25 : MP_7 P_25 := by
   intro R _ e idem hR
   exact ⟨MP_7_P_24 idem hR.1, (MP_7_P_50 idem (T_102 hR)).1⟩
 
-/-- **The full-idempotent corner.** Derived from the unconditional `MP_7_P_25` via the generic
-`MP_8_of_MP_7` bridge. -/
-@[dart_metaproperty]
-theorem MP_8_P_25 : MP_8 P_25 := MP_8_of_MP_7 MP_7_P_25
-
-/-- **Morita invariance of semiperfectness.** Free from `MP_2_P_25`/`MP_8_P_25` via
-`DartLean.Morita`'s generic `MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita
-equivalent to `R` is a full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_25 : MP_1 P_25 := MP_1_of_MP_2_and_MP_8 MP_2_P_25 MP_8_P_25
-
 /-! ### Products (`MP_5` true, `MP_6` false)
 
 DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000025`).

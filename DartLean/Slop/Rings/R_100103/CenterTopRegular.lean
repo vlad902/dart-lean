@@ -322,7 +322,7 @@ theorem P_31_of_isLocalRing {A : Type u} [CommRing A] [IsLocalRing A] : P_31 A :
   exact vnr_of_ringEquiv'
     (Ideal.quotEquivOfEq (IsLocalRing.ringJacobson_eq_maximalIdeal A)).symm h
 
-/-- An arbitrary product of top regular rings is top regular (this is `MP_6_P_31`, re-proved
+/-- An arbitrary product of top regular rings is top regular (this is `MP_6 P_31`, proved
 here to keep this file independent of `P_31/Meta.lean`, which imports it). -/
 theorem P_31_pi {ι : Type*} (A : ι → Type u) [∀ i, Ring (A i)] (h : ∀ i, P_31 (A i)) :
     P_31 (∀ i, A i) := by

@@ -22,9 +22,6 @@ Peirce-decomposition converse of `MP_7_P_53`, proved in `DartLean/Slop/Regular/W
 via the generic `MP_5_of_MP_6` bridge), `MP_7`/`MP_8` (corner rings `eRe`, the full-idempotent case
 via the generic `MP_8_of_MP_7` bridge).
 
-* `MP_6_P_53` is a direct elementwise argument: apply weak-cleanness of each factor and assemble
-  the idempotent/unit/remainder witnesses componentwise (mirroring `isClean_pi` in
-  `DartLean/Slop/Regular/StableRange.lean`).
 * `MP_7_P_53` holds for an **arbitrary** idempotent (no fullness needed) and is J. Šter, *Corner
   rings of a clean ring need not be clean*, Comm. Algebra 40 (2012), 1595–1604, Proposition
   3.3(ii), transcribed. Unlike `P_13`/`P_27` (both closed by the elementary "extend by `1 - e`,
@@ -48,25 +45,6 @@ theorem MP_2_P_53 : MP_2 P_53 := by
   dsimp [MP_2, RingProperty.left]
   intro R _ n hn hR
   exact P53.weaklyClean_matrix hR n hn
-
-/-- **Arbitrary products of weakly clean rings are weakly clean.** Apply weak-cleanness of each
-factor and assemble the idempotent/unit/remainder witnesses componentwise. -/
-@[dart_metaproperty]
-theorem MP_6_P_53 : MP_6 P_53 := by
-  dsimp [MP_6, RingProperty.left]
-  intro ι _ R _ hR a
-  choose e u r he hu ha using fun i => hR i (a i)
-  have hidem : IsIdempotentElem e := by funext i; exact (he i).eq
-  have hex : ∀ i, ∃ v : R i, u i * v = 1 ∧ v * u i = 1 := by
-    intro i
-    obtain ⟨U, hU⟩ := hu i
-    exact ⟨((U⁻¹ : (R i)ˣ) : R i), by rw [← hU]; exact U.mul_inv, by rw [← hU]; exact U.inv_mul⟩
-  choose v hv1 hv2 using hex
-  have hunit : IsUnit u := ⟨⟨u, v, by funext i; exact hv1 i, by funext i; exact hv2 i⟩, rfl⟩
-  exact ⟨e, u, r, hidem, hunit, by funext i; exact ha i⟩
-
-@[dart_metaproperty]
-theorem MP_5_P_53 : MP_5 P_53 := MP_5_of_MP_6 MP_6_P_53
 
 /-- **The corner `eRe` for an arbitrary idempotent `e`** (no fullness needed): a corner of a
 weakly clean ring is weakly clean.
@@ -116,39 +94,6 @@ theorem MP_7_P_53 : MP_7 P_53 := by
 `MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
 @[dart_metaproperty]
 theorem MP_8_P_53 : MP_8 P_53 := MP_8_of_MP_7 MP_7_P_53
-
-/-- **Morita invariance.** Derived from `MP_2_P_53`/`MP_8_P_53` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`) — matching Šter's own remark that Proposition
-2.5/3.3 "in particular implies that the weakly clean property is Morita invariant". -/
-@[dart_metaproperty]
-theorem MP_1_P_53 : MP_1 P_53 := MP_1_of_MP_2_and_MP_8 MP_2_P_53 MP_8_P_53
-
-/-! ## Quotients (`MP_4`) -/
-
-/-- **Quotients of a weakly clean ring are weakly clean.**  DART-unrecorded (`METAPROP_000004`
-has no record for `PROP_000053`).
-
-Šter's defining condition is **purely positive and equational**: for each `a` there exist `e, u,
-r` with `e` idempotent, `u` a unit, and `a - e - u = (1 - e) * r * a`.  Every ingredient is
-preserved by an arbitrary ring hom — `IsIdempotentElem.map`, `IsUnit.map`, and the ring
-operations — so it suffices to lift `a` along the surjection and push the whole witness triple
-forward.  (Contrast `not_MP_9_P_53` (`P_53/MetaRefutations.lean`): localization is *not* a
-surjection onto `T = R[1/x]`… it is, but there `R = k⟦x,y⟧` is weakly clean and `T` is not *because it is a
-domain*, so no lift exists in the first place — `MP_9`'s structure map `R → T` is **not**
-surjective, which is exactly why `MP_4` and `MP_9` split here.)
-
-Neither `I ≠ ⊤` nor `Nontrivial` is used: the argument is valid for every surjective ring hom,
-the zero ring included. -/
-@[dart_metaproperty]
-theorem MP_4_P_53 : MP_4 P_53 := by
-  dsimp [MP_4, P_53, RingProperty.left]
-  intro R _ I _ hR a
-  obtain ⟨x, rfl⟩ := I.ringCon.mk'_surjective a
-  obtain ⟨e, u, r, he, hu, hx⟩ := hR x
-  refine ⟨I.ringCon.mk' e, I.ringCon.mk' u, I.ringCon.mk' r, he.map _, hu.map _, ?_⟩
-  have := congrArg I.ringCon.mk' hx
-  simpa only [map_sub, map_mul, map_one] using this
 
 /-! ### Power series rings (`MP_14`) — **TRUE**
 

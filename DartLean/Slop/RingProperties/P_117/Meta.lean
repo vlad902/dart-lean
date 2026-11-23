@@ -28,17 +28,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_117 : MP_10 P_117 := MP_10_of_isMulCommutative P_117 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000117`).
-
-`PROP_000117` ("Cohen-Macaulay") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_117.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_117 : MP_8 P_117 := MP_8_of_isMulCommutative P_117 fun ⟨h, _⟩ ↦ h
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000117`), proved here as the prerequisite for `MP_7_P_117` below.
 
 "A localization of a Cohen–Macaulay ring is Cohen–Macaulay" — Bruns–Herzog,
@@ -162,31 +151,6 @@ theorem MP_12_P_117 : MP_12 P_117 := by
   have _ : IsNoetherianRing R := hnoeth
   have _ : IsCohenMacaulayRing R := hCM
   exact ⟨inferInstance, inferInstance, Polynomial.isCM_of_isCM R⟩
-
-/-- **Power series rings — TRUE.**  DART-unrecorded (`METAPROP_000014` has no record for
-`PROP_000117`).
-
-`R` Noetherian Cohen–Macaulay `⟹` `R⟦X⟧` Noetherian Cohen–Macaulay, with no extra hypotheses
-(Matsumura, *Commutative Ring Theory*, Thm. 23.3; Bruns–Herzog, *Cohen–Macaulay Rings*, Thm. 2.1.9).
-See `DartLean.PowerSeries.isCohenMacaulayRing_of_isCohenMacaulayRing`
-(`DartLean/Slop/PowerSeries/PowerSeriesCohenMacaulay.lean`).
-
-Neither a general flat-local criterion nor the description of the maximal ideals of `R⟦X⟧` as
-`(𝔪, X)` is needed: as for `MP_14_P_116` (regular) and `MP_14_P_121` (Gorenstein), it suffices to check the
-*maximal* ideals of `R⟦X⟧` (`isCohenMacaulayRing_iff`, PR #26218), and every maximal ideal `M` of
-`R⟦X⟧` merely *contains* `X`; for such an `M`, `R⟦X⟧_M ⧸ (X)` is the localization of `R` at
-`𝔭 = constantCoeff(M)` and `X` is a nonzerodivisor, so only the *regular-element* form of the
-ascent is used — `quotient_span_regular_isCohenMacaulay_iff_isCohenMacaulay` (PR #26218,
-Bruns–Herzog Thm. 2.1.3), which is already available. -/
-@[dart_metaproperty]
-theorem MP_14_P_117 : MP_14 P_117 := by
-  dsimp [MP_14, P_117, RingProperty.left]
-  intro R _ h
-  obtain ⟨hcomm, hnoeth, hCM⟩ := h
-  let _ : CommRing R := IsMulCommutative.instCommRing
-  have _ : IsNoetherianRing R := hnoeth
-  have _ : IsCohenMacaulayRing R := hCM
-  exact ⟨inferInstance, inferInstance, PowerSeries.isCohenMacaulayRing_of_isCohenMacaulayRing R⟩
 
 /-- **`MP_13` (adic completion) is TRUE for `P_117` (Cohen–Macaulay).**  DART-unrecorded.
 `R̂_I` is Noetherian and flat over `R`; every maximal `M ⊆ R̂_I` is `𝔪 R̂_I` for a maximal

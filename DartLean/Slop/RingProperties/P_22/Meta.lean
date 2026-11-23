@@ -20,21 +20,12 @@ universe u
 (`METAPROP_000007` has no record for `PROP_000022`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_22` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_22 : MP_7 P_22 := by
   dsimp [MP_7, P_22, RingProperty.left]
   intro R _ e he h q hq
   exact (Corner.isNilpotent_coe_iff he).1 (h q.val ((mem_corner_jacobson_iff he).1 hq))
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000022`).
-
-`J(eRe) = e J(R) e` (`mem_corner_jacobson_iff`, `DartLean/Slop/Radicals/JacobsonIdempotent.lean`), so an
-element of `J(eRe)` is an element of `J(R)`, hence nilpotent in `R` — and nilpotence in the corner
-is the same statement as nilpotence in `R` (`Corner.isNilpotent_coe_iff`).  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_22 : MP_8 P_22 := MP_8_of_MP_7 MP_7_P_22
 
 /-! ## Products (`MP_5`/`MP_6`) — `MP_5` **TRUE**, `MP_6` **FALSE**
 

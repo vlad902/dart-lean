@@ -309,10 +309,6 @@ theorem MP_4_P_51 : MP_4 P_51 := by
   rw [hid r', map_zero] at key
   exact key.symm
 
-/-- **The center.** A free specialization of `MP_3_P_51` via the generic `MP_10_of_MP_3` bridge. -/
-@[dart_metaproperty]
-theorem MP_10_P_51 : MP_10 P_51 := MP_10_of_MP_3 MP_3_P_51
-
 /-- **Finite products.** Standard PI theory (see e.g. Rowen, *Polynomial Identities in Ring
 Theory*): give each factor `R i` its own block `Set.range (emb i)` of variable indices inside a
 single `Fin N`, push its witness identity `P i` into `FreeIntAlgebra N` along that block, and
@@ -387,7 +383,7 @@ is trivial.
 
 Classical: Rowen, *Polynomial Identities in Ring Theory*, Academic Press 1980, §1.1 (PI-ness
 passes to subrings — and `Mₙ(R)` is PI when `R` is, by Regev's theorem, so the *full* Morita
-invariance `MP_1` also holds: `MP_2_P_51`/`MP_1_P_51` below). -/
+invariance `MP_1` also holds: `MP_2_P_51` below). -/
 
 section Corner
 
@@ -450,10 +446,6 @@ theorem MP_7_P_51 : MP_7 P_51 := by
   change (evalPI r P).val = 0
   rw [P51.evalPI_val he r P, hid, mul_zero, zero_mul]
 
-/-- **The full-idempotent corner**, a free specialization of `MP_7_P_51`. -/
-@[dart_metaproperty]
-theorem MP_8_P_51 : MP_8 P_51 := MP_8_of_MP_7 MP_7_P_51
-
 /-! ### Localizations (`MP_9`) -/
 
 open MonoidAlgebra in
@@ -478,7 +470,7 @@ theorem P_51_of_isMulCommutative (R : Type*) [Ring R] (hc : IsMulCommutative R) 
 
 Degenerate but real, and the extreme case of the *commutative shadow* test: `MP_9` only ever
 evaluates a property on **commutative** rings, and every commutative ring satisfies the identity
-`x₀x₁ - x₁x₀`, so the hypothesis on `R` is not used at all.  (Contrast `MP_7_P_51`/`MP_8_P_51` in
+`x₀x₁ - x₁x₀`, so the hypothesis on `R` is not used at all.  (Contrast `MP_7_P_51` in
 this same file, which are genuine: a corner of a noncommutative PI ring is PI by a real argument.)
 Rowen, *Polynomial Identities in Ring Theory*, §1.1. -/
 @[dart_metaproperty]
@@ -494,7 +486,7 @@ satisfying a polynomial identity holds for every commutative ring (P_51_of_isMul
 the three DART-unrecorded pairs at once. -/
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000051`).  Degenerate, exactly as `MP_9_P_51`/`MP_10_P_51`:
+for `PROP_000051`).  Degenerate, exactly as `MP_9_P_51`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -556,12 +548,6 @@ passes to any *central* extension.  Both halves live in `DartLean/Slop/PI/PIMult
 ring satisfying an identity satisfies the same identity.  Note that `not_MP_6_P_51` (arbitrary
 products) is no obstruction: that refutation needs a family of *unbounded* PI degree, whereas here
 every "factor" satisfies the one fixed multilinear `f`. -/
-
-/-- **Polynomial rings.**  DART-unrecorded (`METAPROP_000012` has no record for `PROP_000051`) —
-proved via multilinearization, see the note above and
-`DartLean/Slop/PI/PIMultilinearization.lean`. -/
-@[dart_metaproperty]
-theorem MP_12_P_51 : MP_12 P_51 := fun {_} _ h => P51.P_51_polynomial h
 
 /-- **Formal power series.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000051`) —
 proved via multilinearization, see the note above and
@@ -737,7 +723,7 @@ theorem not_P_51_UTProd : ¬ P_51 UpperTri.UTProd.{u} := by
 
 /-! ### Matrix rings and Morita invariance (`MP_2`/`MP_1`) — both TRUE, **proved**
 
-DART-unrecorded (`METAPROP_000001`/`METAPROP_000002` have no record for `PROP_000051`); proved (`MP_2_P_51`, `MP_1_P_51` below).
+DART-unrecorded (`METAPROP_000001`/`METAPROP_000002` have no record for `PROP_000051`); proved (`MP_2_P_51` below; `MP_1` follows).
 
 **Route: Regev's counting argument, run over `ℤ`** (A. Regev, *Existence of identities in `A ⊗ B`*,
 Israel J. Math. **11** (1972) 131–152; Giambruno–Zaicev, *Polynomial Identities and Asymptotic
@@ -762,7 +748,7 @@ which is monic because every word of a multilinear polynomial has the same lengt
 (`P51.Regev.exists_primitive`, `P51.Regev.exists_identity_one`).  The PI structure theory
 (Kaplansky, Amitsur embedding, McConnell–Robson 13.4.8) is not needed.
 
-`MP_1` then follows from `MP_1_of_MP_2_and_MP_8` and `MP_8_P_51`. -/
+`MP_1` then follows from `MP_1_of_MP_2_and_MP_8` and `MP_8 P_51` (from `MP_7_P_51`). -/
 
 /-- **`MP_2` for `P_51`, on commutative input** — `Mₙ(R)` is a PI ring for every commutative `R`.
 The general case is `MP_2_P_51` below. -/
@@ -774,9 +760,5 @@ theorem MP_2_P_51_of_comm {R : Type u} [CommRing R] (n : ℕ) :
 `ℤ`; see `DartLean/Slop/PI/PIMatrixRegev.lean`. -/
 @[dart_metaproperty]
 theorem MP_2_P_51 : MP_2 P_51 := fun {_} _ n _ h => P51.Regev.P_51_matrix_of_P_51 h n
-
-/-- **Morita invariance**, from `MP_2_P_51` and `MP_8_P_51`. -/
-@[dart_metaproperty]
-theorem MP_1_P_51 : MP_1 P_51 := MP_1_of_MP_2_and_MP_8 MP_2_P_51 MP_8_P_51
 
 end DartLean

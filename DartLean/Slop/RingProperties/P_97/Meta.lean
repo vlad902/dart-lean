@@ -17,7 +17,7 @@ universe u
 (`METAPROP_000007` has no record for `PROP_000097`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_97` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_97 : MP_7 P_97 := by
   dsimp [MP_7, P_97, RingProperty.left]
@@ -28,17 +28,6 @@ theorem MP_7_P_97 : MP_7 P_97 := by
   refine ⟨n, Subtype.ext ?_⟩
   rw [Corner.val_ofFn_succ_prod he f n, hn]
   rfl
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000097`).
-
-Left T-nilpotence of `J(R)` passes to `J(eRe)` for an arbitrary idempotent: a sequence in `J(eRe)`
-is a sequence in `J(R)` (`mem_corner_jacobson_iff`), some initial product of it vanishes in `R`,
-and `Corner.val_ofFn_succ_prod` says the corner's product of a *nonempty* index range has that same
-value.  This is literally the second half of `MP_7_P_82` (perfect rings), reused verbatim.
-(The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_97 : MP_8 P_97 := MP_8_of_MP_7 MP_7_P_97
 
 /-! ## Products (`MP_5`/`MP_6`) — `MP_5` **TRUE**, `MP_6` **FALSE**
 
@@ -89,15 +78,6 @@ theorem MP_2_P_97 : MP_2 P_97 := by
   refine MatrixTNilpotent.tNilpotent_matrix h A fun i => ?_
   have := hA i
   rwa [ring_jacobson_matrix] at this
-
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000097`).
-
-Free from `MP_2_P_97` and `MP_8_P_97` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_97 : MP_1 P_97 := MP_1_of_MP_2_and_MP_8 MP_2_P_97 MP_8_P_97
 
 /-! ### Polynomial rings (`MP_12`) — **TRUE**, Amitsur + König
 

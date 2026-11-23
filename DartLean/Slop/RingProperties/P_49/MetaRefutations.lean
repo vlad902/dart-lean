@@ -125,7 +125,7 @@ says precisely: *`N` nil ⟹ `Mₙ(N)` nil*, for every ideal `N` arising as a ni
 
 **And `MP_1` is the same question.**  `MP_1 P_49 → MP_2 P_49` by the generic bridge `MP_2_of_MP_1`
 (`DartLean/RingMetaProperty.lean`), and `MP_2 P_49 → MP_1 P_49` by `MP_1_of_MP_2_and_MP_8`
-together with the already-proved `MP_8_P_49` above.  So
+together with `MP_8 P_49` (from `MP_7_P_49` via `MP_8_of_MP_7`).  So
 `MP_1 P_49 ↔ MP_2 P_49 ↔ Köthe's conjecture`.
 
 **Contrast with the neighbours.**  `P_47`/`P_48` (`I₀`, semipotent) *are* matrix-stable, and so are

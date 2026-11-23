@@ -30,17 +30,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_159 : MP_10 P_159 := MP_10_of_isMulCommutative P_159 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000159`).
-
-`PROP_000159` ("arithmetical") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_159.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_159 : MP_8 P_159 := MP_8_of_isMulCommutative P_159 fun ⟨h, _⟩ ↦ h
-
 /-- **Localization.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000159`).
 
 A localization of an arithmetical ring is arithmetical.  With DART's *second* (equivalent)
@@ -129,53 +118,6 @@ theorem MP_11_P_159 : MP_11 P_159 :=
       obtain ⟨_, hdist⟩ := @H m hm
       exact Arithmetical.total_of_isLocalRing hdist
 
-/-! ## Products (`MP_5`/`MP_6`) -/
-
-/-- **Arbitrary products — TRUE.**  DART-unrecorded (`METAPROP_000006` has no record for
-`PROP_000159`).
-
-An arbitrary product of arithmetical rings is arithmetical, with *no* hypothesis on the index type
-(neither `Finite` nor `Nonempty` is used — the empty product, the zero ring, is arithmetical too).
-
-The proof goes through the **elementwise criterion** `1 ∈ ((a) : b) + ((b) : a)`
-(`DartLean/Slop/Distributive/ArithmeticalCriterion.lean`, `distrib_iff_arithCriterion`): distributivity of the
-ideal lattice is equivalent to
-
-> for all `a b` there exist `s t u v` with `s + t = 1`, `s * b = u * a` and `t * a = v * b`,
-
-which is a `∀∃` statement whose every equation is checked coordinatewise, so it lifts to `∏ᵢ Rᵢ`
-by classical choice (`arithCriterion_pi`).  C. U. Jensen, *Arithmetical rings*, Acta Math. Acad.
-Sci. Hungar. **17** (1966), 115–123.
-
-This is exactly where the criterion earns its keep.  The direct ideal-lattice argument would want
-`Ideal (∀ i, R i) ≃o ∀ i, Ideal (R i)` (`PiIdeal.piIdealOrderIso`,
-`DartLean/Slop/Products/PiIdealLattice.lean`), which is **false** for an infinite index type; and DART's own
-localization definition would want control of the localizations of `∏ᵢ Rᵢ` at its non-principal
-(ultrafilter) primes, which the criterion sidesteps entirely.
-
-`PROP_000159` is `commutative_only`, so the `IsMulCommutative` witness that
-`SymmetricRingProperty.ofCommRingProperty` wraps around the predicate is supplied by
-`PiSpec.isMulCommutative_pi`. -/
-@[dart_metaproperty]
-theorem MP_6_P_159 : MP_6.{u} P_159 := by
-  classical
-  dsimp [MP_6, P_159, RingProperty.left]
-  intro ι _ R _ h
-  choose hcomm h using h
-  let : ∀ i, CommRing (R i) := fun i => @IsMulCommutative.instCommRing (R i) _ (hcomm i)
-  refine ⟨PiSpec.isMulCommutative_pi hcomm, ?_⟩
-  refine fun I J K => distrib_of_arithCriterion ?_ I J K
-  intro a b
-  choose s t u v hst hsb hta using fun i => arithCriterion_of_distrib (h i) (a i) (b i)
-  exact ⟨s, t, u, v, funext hst, funext hsb, funext hta⟩
-
-/-- **Finite products — TRUE.**  DART-unrecorded (`METAPROP_000005` has no record for
-`PROP_000159`).
-
-Immediate from `MP_6_P_159` via `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_159 : MP_5.{u} P_159 := MP_5_of_MP_6 MP_6_P_159
-
 /-! ### Quotients (`MP_4`) -/
 
 /-- `Ideal.comap` along a **surjective** ring homomorphism preserves `⊔`.  (Mathlib only has the
@@ -203,36 +145,6 @@ theorem ideal_distrib_of_surjective {R S : Type u} [CommRing R] [CommRing S]
   apply Ideal.comap_injective_of_surjective f hf
   simp only [Ideal.comap_inf, ideal_comap_sup_of_surjective f hf]
   exact h _ _ _
-
-/-- **Quotients (`MP_4`) — TRUE.**  DART-unrecorded (`METAPROP_000004` has no record for
-`PROP_000159`).
-
-A quotient of an arithmetical ring is arithmetical.  With this repo's definition of
-`PROP_000159` — DART's own second, equivalent description, "the ideal lattice is distributive" —
-this is pure lattice theory: `Ideal (R ⧸ A)` embeds into `Ideal R` as the sublattice of ideals
-above `A`, via `Ideal.comap`, which is injective and preserves `⊓` and `⊔`
-(`ideal_distrib_of_surjective`).  A sublattice of a distributive lattice is distributive.
-
-Cross-check against DART's *first* description ("`R` localized at each maximal ideal is
-uniserial", Jensen's theorem — `distrib_iff_forall_localization_total` in
-`DartLean/Slop/Distributive/Arithmetical.lean`): the maximal ideals of `R ⧸ A` are the maximal ideals of `R`
-containing `A`, and `(R ⧸ A)_{𝔪/A} ≃ R_𝔪 ⧸ A R_𝔪`, a quotient of a uniserial ring, hence
-uniserial — so the two descriptions agree on this metaproperty too.
-
-`MP_4`'s properness hypothesis `A ≠ ⊤` is not needed: the zero ring has a one-element ideal
-lattice.  (C. U. Jensen, *Arithmetical rings*, Acta Math. Acad. Sci. Hungar. **17** (1966)
-115–123.) -/
-@[dart_metaproperty]
-theorem MP_4_P_159 : MP_4 P_159 := by
-  dsimp [MP_4, RingProperty.left]
-  intro R _ A _ h
-  obtain ⟨hcomm, hd⟩ := h
-  let _ : CommRing R := IsMulCommutative.instCommRing
-  have hcommQ : IsMulCommutative A.ringCon.Quotient :=
-    A.ringCon.mk'_surjective.isMulCommutative
-  refine ⟨hcommQ, ?_⟩
-  let _ : CommRing A.ringCon.Quotient := IsMulCommutative.instCommRing
-  exact ideal_distrib_of_surjective A.ringCon.mk' A.ringCon.mk'_surjective hd
 
 section MP16
 

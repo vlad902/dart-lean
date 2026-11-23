@@ -71,11 +71,6 @@ theorem MP_7_P_170 : MP_7 P_170 := by
   rw [heq]
   exact hmem
 
-/-- **`MP_8` for `PROP_000170` (linearly compact)** — DART-unrecorded.  Free
-specialization of the fullness-free `MP_7_P_170`. -/
-@[dart_metaproperty]
-theorem MP_8_P_170 : MP_8 P_170 := MP_8_of_MP_7 MP_7_P_170
-
 /-! ### Finite products (`MP_5`) — **TRUE**
 
 DART-unrecorded (`METAPROP_000005` has no record for `PROP_000170`).
@@ -253,7 +248,7 @@ whole content is:
   `IsLinearlyCompact.of_restrictScalars`.
 
 `MP_1` is then free from the repo's generic bridge `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/
-Morita.lean`) together with the already-proved `MP_8_P_170`: Morita equivalence factors as
+Morita.lean`) together with `MP_8 P_170` (from `MP_7_P_170` via `MP_8_of_MP_7`): Morita equivalence factors as
 "pass to a matrix ring, then cut by a full idempotent", and `P_170` survives both moves.
 
 Note this is consistent with the finite/infinite split: `MP_5_P_170` (finite products) is
@@ -269,11 +264,6 @@ theorem MP_2_P_170 : MP_2.{u} P_170 := by
   dsimp [MP_2, P_170, RingProperty.left]
   intro R _ n _ hR
   exact IsLinearlyCompact.matrixSelf hR n
-
-/-- **`MP_1` for `PROP_000170` (linearly compact)** — DART-unrecorded.  Linear
-compactness is a Morita invariant; free from `MP_2_P_170` and `MP_8_P_170`. -/
-@[dart_metaproperty]
-theorem MP_1_P_170 : MP_1.{u} P_170 := MP_1_of_MP_2_and_MP_8 MP_2_P_170 MP_8_P_170
 
 /-! ### Quotients (`MP_4`) — **TRUE**
 

@@ -33,17 +33,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_121 : MP_10 P_121 := MP_10_of_isMulCommutative P_121 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000121`).
-
-`PROP_000121` ("Gorenstein") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_121.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_121 : MP_8 P_121 := MP_8_of_isMulCommutative P_121 fun ⟨h, _⟩ ↦ h
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000121`).
 
 "A localization of a Gorenstein ring is Gorenstein" — Bass, *On the ubiquity of Gorenstein rings*
@@ -168,33 +157,6 @@ theorem MP_12_P_121 : MP_12 P_121 := by
   have _ : IsNoetherianRing R := hnoeth
   have _ : IsGorensteinRing R := hG
   exact ⟨inferInstance, inferInstance, Polynomial.isGorensteinRing_of_isGorensteinRing R⟩
-
-/-- **Power series rings — TRUE.**  DART-unrecorded (`METAPROP_000014` has no record for
-`PROP_000121`).
-
-`R` Noetherian Gorenstein `⟹` `R⟦X⟧` Noetherian Gorenstein, with no extra hypotheses:
-"If `A` is Gorenstein then so are `A[X]` and `A[[X]]`" — H. Matsumura, *Commutative Ring Theory*,
-Cambridge Stud. Adv. Math. 8 (1986), **Theorem 23.5, p. 181**.  Matsumura's proof is the fibre
-argument (every maximal `M ⊇ X`, fibre `κ(𝔭)⟦X⟧` regular, then Thm. 23.4).  See `DartLean.PowerSeries.isGorensteinRing_of_isGorensteinRing`
-(`DartLean/Slop/PowerSeries/PowerSeriesGorenstein.lean`).
-
-The *general* flat-local criterion (Matsumura Thm. 23.4) is not needed.  As for `MP_14_P_116` (regular), it suffices to check the *maximal* ideals of `R⟦X⟧`
-(`isGorensteinRing_iff`, PR #32035), and every maximal ideal `M` of `R⟦X⟧` contains `X`; for such
-an `M`, `R⟦X⟧_M ⧸ (X)` is the localization of `R` at `𝔭 = constantCoeff(M)` and `X` is a
-nonzerodivisor, so only the *regular-element* form of the ascent is used —
-`isGorensteinLocalRing_of_quotient_span_singleton` (`DartLean/Slop/CommutativeAlgebra/GorensteinQuotient.lean`,
-Bruns–Herzog Prop. 3.1.19(b)), which is Rees' change-of-rings theorem for injective dimension and
-*is* available in Mathlib as `injectiveDimension_quotSMulTop_succ_eq_injectiveDimension`
-(PR #32098). -/
-@[dart_metaproperty]
-theorem MP_14_P_121 : MP_14 P_121 := by
-  dsimp [MP_14, P_121, RingProperty.left]
-  intro R _ h
-  obtain ⟨hcomm, hnoeth, hG⟩ := h
-  let _ : CommRing R := IsMulCommutative.instCommRing
-  have _ : IsNoetherianRing R := hnoeth
-  have _ : IsGorensteinRing R := hG
-  exact ⟨inferInstance, inferInstance, PowerSeries.isGorensteinRing_of_isGorensteinRing R⟩
 
 /-- **`MP_13` (adic completion) is TRUE for `P_121` (Gorenstein).**  DART-unrecorded.  `R̂_I` is
 Noetherian and flat over `R`; every maximal `M ⊆ R̂_I` is `𝔪 R̂_I` for a maximal `𝔪 ⊇ I`, and

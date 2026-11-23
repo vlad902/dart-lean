@@ -23,7 +23,7 @@ or not), with `MP_8` following for free via the generic `MP_8_of_MP_7` bridge �
 already used for `P_20`/`P_24` (`DartLean/Slop/RingProperties/{P_20,P_24}/Meta.lean`), whose
 `Artinian (R ⧸ J(R))` half is reused here verbatim as `MP_7_P_24`.
 
-## `MP_7_P_82` / `MP_8_P_82`
+## `MP_7_P_82`
 
 `P_82`'s predicate is literally the conjunction of `P_24` ("semilocal", `Artinian (R ⧸ J(R))`) and
 `P_97` ("T-nilpotent radical") inlined (see `P_82/Def.lean`'s docstring). Each half transports to
@@ -90,17 +90,6 @@ theorem MP_7_P_82 : MP_7 P_82 := by
     refine ⟨n, Subtype.ext ?_⟩
     rw [Corner.val_ofFn_succ_prod idem f n, hn]
     rfl
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_82` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_82 : MP_8 P_82 := MP_8_of_MP_7 MP_7_P_82
-
-/-- **Morita invariance.** Free from `MP_2_P_82`/`MP_8_P_82` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_82 : MP_1 P_82 := MP_1_of_MP_2_and_MP_8 MP_2_P_82 MP_8_P_82
 
 /-! ### Localizations (`MP_9`) -/
 

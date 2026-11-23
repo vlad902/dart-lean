@@ -69,17 +69,6 @@ theorem MP_7_P_11 : MP_7 P_11 := by
       Corner.val_mul idem a, Corner.mul_val idem a] at h0
   exact Subtype.ext (hR a.val key)
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_11` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_11 : MP_8 P_11 := MP_8_of_MP_7 MP_7_P_11
-
-/-- **Morita invariance.** Free from `MP_2_P_11`/`MP_8_P_11` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_11 : MP_1 P_11 := MP_1_of_MP_2_and_MP_8 MP_2_P_11 MP_8_P_11
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000011`).
 
 **The center of a semiprime ring is reduced**, hence semiprime.  Given central `a` with
@@ -189,11 +178,6 @@ theorem MP_6_P_11 : MP_6.{u} P_11 := by
   refine h i (a i) fun r => ?_
   have := congrFun (ha (Pi.single i r)) i
   simpa using this
-
-/-- **Finite products.**  The special case of `MP_6_P_11` via the generic bridge `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_11 : MP_5.{u} P_11 := MP_5_of_MP_6 MP_6_P_11
-
 
 /-! ### Polynomial rings (`MP_12`) and power series rings (`MP_14`) — both **TRUE**
 

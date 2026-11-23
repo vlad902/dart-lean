@@ -55,17 +55,6 @@ theorem MP_7_P_5 : MP_7 P_5 := by
     isSemisimpleRing_mulOpposite_iff.mpr this
   exact (Corner.equivEndOp idem).symm.isSemisimpleRing
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_5` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_5 : MP_8 P_5 := MP_8_of_MP_7 MP_7_P_5
-
-/-- **Morita invariance.** Free from `MP_2_P_5`/`MP_8_P_5` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_5 : MP_1 P_5 := MP_1_of_MP_2_and_MP_8 MP_2_P_5 MP_8_P_5
-
 @[dart_metaproperty]
 theorem MP_10_P_5 : MP_10 P_5 := by
   dsimp [MP_10, P_5, RingProperty.left]

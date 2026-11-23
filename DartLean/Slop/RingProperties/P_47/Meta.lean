@@ -21,8 +21,6 @@ generic `MP_8_of_MP_7` bridge from the stronger unconditional `MP_7`).
 * `MP_4_P_47` is a one-liner from `IsExchange.surjective` (`DartLean/Slop/Regular/StableRange.lean`),
   already proved there for arbitrary surjective ring homs — no fullness/properness of the ideal is
   ever used, matching what `MP_4`'s own hypothesis (`I ≠ ⊤`) allows.
-* `MP_6_P_47` is a direct elementwise argument: apply the exchange condition of each factor and
-  assemble the witnesses componentwise.
 * `MP_7_P_47` is Nicholson's Proposition 1.10 (*Lifting idempotents and exchange rings*, Trans.
   Amer. Math. Soc. **229** (1977), 269–278, p. 272): *if `R` is suitable then `eRe` is suitable,
   for any idempotent `e`* — no fullness of `e` needed. The proof follows Nicholson exactly: for
@@ -31,7 +29,7 @@ generic `MP_8_of_MP_7` bridge from the stronger unconditional `MP_7`).
   `f - x = y*(x - x*x)`; then `f*e = f` (since `x*e = x`), so `g := e*f` is idempotent and lies in
   `eRe`, and `g - x = (e*y*e)*(x - x*x)` witnesses suitability of `x` *in* `eRe`.
 
-`MP_1_P_47`/`MP_2_P_47` (Morita invariance, matrix rings) are **DART-unrecorded bonus facts**:
+`MP_1 P_47`/`MP_2_P_47` (Morita invariance, matrix rings) are **DART-unrecorded bonus facts**:
 DART's `metaproperties.yaml` has no entry at all for `PROP_000047` under `METAPROP_000001` or
 `METAPROP_000002` (neither `true` nor `false`), so they match no `has_metaproperty: true` record
 and should not be counted against DART's denominator. Both are true
@@ -49,25 +47,6 @@ theorem MP_4_P_47 : MP_4 P_47 := by
   intro R _ I _ hR
   have hex : IsExchange R := hR
   exact IsExchange.surjective hex I.ringCon.mk' I.ringCon.mk'_surjective
-
-/-- **Arbitrary products of exchange rings are exchange.** Apply the exchange condition
-componentwise (using choice to pick witnesses for every factor at once) and assemble the results;
-`IsIdempotentElem`/sum equalities on a Pi ring are pointwise definitionally, so `funext` reduces
-each conjunct to the per-factor witness directly. -/
-@[dart_metaproperty]
-theorem MP_6_P_47 : MP_6 P_47 := by
-  dsimp [MP_6, RingProperty.left]
-  intro ι _ R _ hR α β hαβ
-  have hR' : ∀ i, IsExchange (R i) := fun i => hR i
-  have hαβ' : ∀ i, α i + β i = 1 := fun i => congrFun hαβ i
-  choose r s hr hs hrs using fun i => hR' i (α i) (β i) (hαβ' i)
-  refine ⟨r, s, ?_, ?_, ?_⟩
-  · funext i; exact hr i
-  · funext i; exact hs i
-  · funext i; exact hrs i
-
-@[dart_metaproperty]
-theorem MP_5_P_47 : MP_5 P_47 := MP_5_of_MP_6 MP_6_P_47
 
 /-- **The corner `eRe` for an arbitrary idempotent** (Nicholson, Prop. 1.10, p. 272: "If `R` is
 suitable the ring `eRe` is suitable"). No fullness hypothesis on `e` is needed.
@@ -120,11 +99,6 @@ theorem MP_7_P_47 : MP_7 P_47 := by
     _ = e * (y * (x - x * x)) := by rw [hy]
     _ = e * y * e * (x - x * x) := hkey.symm
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_47` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_47 : MP_8 P_47 := MP_8_of_MP_7 MP_7_P_47
-
 /-- **Matrix rings** (`MP_2`), *not recorded by DART*.
 
 `Mₙ(R)` is an exchange ring whenever `R` is (Nicholson, op. cit., Corollary 2.6, which he states
@@ -144,12 +118,6 @@ theorem MP_2_P_47 : MP_2 P_47 := by
   dsimp [MP_2, RingProperty.left]
   intro R _ n hn hR
   exact IsExchange.matrix (R := R) hR n hn
-
-/-- **Morita invariance** (`MP_1`), *not recorded by DART*: the generic `MP_1_of_MP_2_and_MP_8`
-bridge (`DartLean/Slop/Matrix/Morita.lean`) turns matrix-stability plus full-corner-stability into Morita
-invariance, and both inputs are proved above. -/
-@[dart_metaproperty]
-theorem MP_1_P_47 : MP_1 P_47 := MP_1_of_MP_2_and_MP_8 MP_2_P_47 MP_8_P_47
 
 /-! ### Power series rings (`MP_14`) — **TRUE**
 

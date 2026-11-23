@@ -70,11 +70,6 @@ theorem MP_7_P_88 : MP_7 P_88 := by
     ⟨⟨F, hinj⟩, fun {a b} => hlt b a⟩
   exact RelEmbedding.wellFounded' embed
 
-/-- **`MP_8` for `P_88`**: immediate from `MP_7_P_88`, since a full idempotent is in particular an
-idempotent.  DART-unrecorded (`METAPROP_000008` has no entry for `PROP_000088`). -/
-@[dart_metaproperty]
-theorem MP_8_P_88 : MP_8 P_88 := MP_8_of_MP_7 MP_7_P_88
-
 /-! ### Products (`MP_5` true, `MP_6` false)
 
 DART-unrecorded (neither `METAPROP_000005` nor `METAPROP_000006` has a record for `PROP_000088`).

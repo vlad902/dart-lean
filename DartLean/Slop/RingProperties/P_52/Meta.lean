@@ -34,25 +34,6 @@ theorem MP_2_P_52 : MP_2 P_52 := by
   have hclean : IsClean R := hR
   exact hclean.matrix n hn
 
-/-- **Quotients of clean rings are clean.** A one-liner from `IsClean.surjective`, which holds for
-an arbitrary surjective ring hom — `MP_4`'s hypothesis `I ≠ ⊤` is never used. -/
-@[dart_metaproperty]
-theorem MP_4_P_52 : MP_4 P_52 := by
-  dsimp [MP_4, P_52, RingProperty.left]
-  intro R _ I _ hR
-  have hcl : IsClean R := hR
-  exact hcl.surjective I.ringCon.mk' I.ringCon.mk'_surjective
-
-/-- **Arbitrary products of clean rings are clean.** `isClean_pi`, proved componentwise. -/
-@[dart_metaproperty]
-theorem MP_6_P_52 : MP_6 P_52 := by
-  dsimp [MP_6, P_52, RingProperty.left]
-  intro ι _ R _ hR
-  exact isClean_pi hR
-
-@[dart_metaproperty]
-theorem MP_5_P_52 : MP_5 P_52 := MP_5_of_MP_6 MP_6_P_52
-
 /-! ### Power series rings (`MP_14`) — **TRUE**
 
 DART-unrecorded (`METAPROP_000014` has no record for `PROP_000052`).

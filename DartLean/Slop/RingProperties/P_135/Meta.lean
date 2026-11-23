@@ -27,17 +27,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_135 : MP_10 P_135 := MP_10_of_isMulCommutative P_135 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000135`).
-
-`PROP_000135` ("quasi-excellent") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_135.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_135 : MP_8 P_135 := MP_8_of_isMulCommutative P_135 fun ⟨h, _⟩ ↦ h
-
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000135`).
 
 `PROP_000135` is *defined* in DART as "Grothendieck and J-2", and `P_135` formalizes it as exactly
@@ -59,7 +48,7 @@ theorem MP_9_P_135 : MP_9 P_135 := by
 
 /-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000135`).
 
-`MP_8_P_135` is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0` is
+`MP_8 P_135` is vacuous (a full central idempotent is `1`); `MP_7` drops fullness, so `e = 0` is
 allowed and the corner may be the zero ring — on which `PROP_000135` holds vacuously, so the
 `CornerZero.lean` refutation does not apply and there is real content.
 

@@ -81,7 +81,7 @@ about a `CommRing A`.  See `DartLean.MP_15_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
 theorem MP_15_P_1 : MP_15 P_1 := MP_15_of_forall_isMulCommutative P_1 (fun _ _ hc => hc)
 
-/-- **Power series rings.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000001`).  Exactly as cheap as `MP_12_P_1`: the Cauchy product
+/-- **Power series rings.**  DART-unrecorded (`METAPROP_000014` has no record for `PROP_000001`).  Exactly as cheap as polynomial rings (`MP_12`): the Cauchy product
 `coeff n (f * g) = Σ_{i+j=n} f_i g_j` is symmetric in `f` and `g` once the coefficient ring is
 commutative, which is what Mathlib's `PowerSeries.instCommRing` records. -/
 @[dart_metaproperty]

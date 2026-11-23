@@ -57,11 +57,6 @@ theorem MP_6_P_42 : MP_6 P_42 := by
   exact (MulEquivClass.isDedekindFiniteMonoid_iff
     (Matrix.piRingEquiv (β := R) (n := Fin n))).mpr inferInstance
 
-/-- **Finite products.** A free specialization of `MP_6_P_42` via the generic `MP_5_of_MP_6`
-bridge. -/
-@[dart_metaproperty]
-theorem MP_5_P_42 : MP_5 P_42 := MP_5_of_MP_6 MP_6_P_42
-
 /-- **Power series rings.** Montgomery's theorem, formalized in
 `DartLean/Slop/Regular/StablyFinite.lean`'s `isStablyFiniteRing_powerSeries` (see the file docstring
 there for the proof sketch and citation). -/
@@ -70,29 +65,6 @@ theorem MP_14_P_42 : MP_14 P_42 := by
   dsimp [MP_14, P_42, RingProperty.left]
   intro R _ h
   exact isStablyFiniteRing_powerSeries
-
-/-- **Polynomial rings.** A free corollary of `MP_14_P_42`: `Polynomial.coeToPowerSeries.ringHom :
-R[X] →+* R⟦X⟧` is injective (`Polynomial.coe_injective`), so `IsStablyFiniteRing.of_injective`
-pulls stable finiteness of `R⟦X⟧` back to `R[X]`. -/
-@[dart_metaproperty]
-theorem MP_12_P_42 : MP_12 P_42 := by
-  dsimp [MP_12, P_42, RingProperty.left]
-  intro R _ h
-  have hps : IsStablyFiniteRing (PowerSeries R) := MP_14_P_42 h
-  exact IsStablyFiniteRing.of_injective Polynomial.coeToPowerSeries.ringHom
-    (Polynomial.coe_injective R)
-
-/-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000042`).
-
-Free: Mathlib's `IsStablyFiniteRing` is inherited by every subsemiring
-(`Mathlib/Data/Matrix/Mul.lean`, the `SubsemiringClass` instance), and `Subring.center R` is one.
-(So `MP_3` — arbitrary subrings — holds too, and `MP_10` is its specialisation.) -/
-@[dart_metaproperty]
-theorem MP_10_P_42 : MP_10 P_42 := by
-  dsimp [MP_10, P_42, RingProperty.left]
-  intro R _ h
-  have := h
-  infer_instance
 
 /-! ## `MP_7`/`MP_8`: corners
 
@@ -129,12 +101,6 @@ theorem MP_7_P_42 : MP_7 P_42 := by
   exact (MulEquivClass.isDedekindFiniteMonoid_iff (Corner.matrixDiagCornerEquiv he n)).mpr
     inferInstance
 
-/-- **`MP_8` for `PROP_000042` (stably finite)** — DART-unrecorded.  Free from
-the stronger `MP_7_P_42` via the generic bridge. -/
-@[dart_metaproperty]
-theorem MP_8_P_42 : MP_8 P_42 := MP_8_of_MP_7 MP_7_P_42
-
-
 /-! ### Localizations (`MP_9`) -/
 
 /-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000042`).
@@ -170,7 +136,7 @@ theorem P_42_of_isMulCommutative (R : Type u) [Ring R] (hc : IsMulCommutative R)
   exact (inferInstance : IsStablyFiniteRing R)
 
 /-- **Descent from the localizations at primes.**  DART-unrecorded (`METAPROP_000011` has no record
-for `PROP_000042`).  Degenerate, exactly as `MP_9_P_42`/`MP_10_P_42`:
+for `PROP_000042`).  Degenerate, exactly as `MP_9_P_42`:
 `MP_11`'s conclusion is about a `CommRing`, and every commutative ring has the property.
 See `DartLean.MP_11_of_forall_isMulCommutative`. -/
 @[dart_metaproperty]
@@ -185,38 +151,15 @@ See `DartLean.MP_15_of_forall_isMulCommutative`. -/
 theorem MP_15_P_42 : MP_15 P_42 :=
   MP_15_of_forall_isMulCommutative P_42 P_42_of_isMulCommutative
 
-/-! ### Morita invariance (`MP_1`) — TRUE
-
-**DART-unrecorded (`METAPROP_000001` has no record for `PROP_000042`).** -/
-
-/-- **`MP_1` for `PROP_000042` (stably finite)** — DART-unrecorded.
-
-Stable finiteness is a **Morita invariant**, and here it is free: `MP_1 ↔ MP_2 ∧ MP_8`
-(`MP_1_of_MP_2_and_MP_8`, `DartLean/Slop/Matrix/Morita.lean`), and both legs are already proved above —
-`MP_2_P_42` (Mathlib's own `Matrix I I R` instance) and `MP_8_P_42` (a fortiori from `MP_7_P_42`,
-whose corner argument does not even use fullness).
-
-This is exactly the classical statement.  Direct finiteness (`IsDedekindFiniteMonoid`, DART's
-`PROP_000041`) is *not* Morita invariant — that is precisely why "stably finite" exists as a
-separate property — but stable finiteness is, being by definition the intersection of direct
-finiteness over all matrix rings.  See K. R. Goodearl, *von Neumann Regular Rings*, 2nd ed.,
-Krieger 1991, Ch. 5, and T. Y. Lam, *Lectures on Modules and Rings*, GTM **189**, §1B with
-Exercise 1.18 (direct finiteness is not Morita invariant). -/
-@[dart_metaproperty]
-theorem MP_1_P_42 : MP_1 P_42 := MP_1_of_MP_2_and_MP_8 MP_2_P_42 MP_8_P_42
-
 /-! ### Subrings (`MP_3`) — **TRUE**, and quotients (`MP_4`) — **FALSE** -/
 
 /-- **Subrings** (`MP_3`).  DART-unrecorded (`METAPROP_000003` has no record for `PROP_000042`).
 
-Free, and already used above to get `MP_10_P_42`: Mathlib's `IsStablyFiniteRing` is inherited by
+Free: Mathlib's `IsStablyFiniteRing` is inherited by
 every subsemiring (the low-priority `SubsemiringClass` instance in `Mathlib/Data/Matrix/Mul.lean`,
 itself an instance of `IsStablyFiniteRing.of_injective` along `S ↪ R`), and a `Subring R` is one.
 Concretely: `Mₙ(S) ↪ Mₙ(R)` entrywise, and `A B = 1` in `Mₙ(S)` is the same equation in `Mₙ(R)`,
-where it reverses.
-
-(`MP_10_P_42` is the specialisation to `S = Z(R)`; it was already proved above, so the generic
-`MP_10_of_MP_3` bridge adds nothing new here.) -/
+where it reverses. -/
 @[dart_metaproperty]
 theorem MP_3_P_42 : MP_3 P_42 := by
   dsimp [MP_3, P_42, RingProperty.left]

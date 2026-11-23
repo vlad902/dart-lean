@@ -84,7 +84,7 @@ every ideal `N` that arises as a nil Jacobson radical.
 
 **And `MP_1` is the same question.**  `MP_1 P_22 → MP_2 P_22` by the generic bridge
 `MP_2_of_MP_1` (`DartLean/RingMetaProperty.lean`), and `MP_2 P_22 → MP_1 P_22` by
-`MP_1_of_MP_2_and_MP_8` together with the already-proved `MP_8_P_22` above.  So
+`MP_1_of_MP_2_and_MP_8` together with `MP_8 P_22` (from `MP_7_P_22` via `MP_8_of_MP_7`).  So
 `MP_1 P_22 ↔ MP_2 P_22 ↔ Köthe's conjecture`.
 
 **Contrast with the neighbours.**  `P_21` ("nilpotent radical") and `P_97` ("T-nilpotent radical")

@@ -20,9 +20,6 @@ DART records `MP_1` (Morita), `MP_2` (matrix rings — Vaserstein's `sr(Mₙ(R))
 via the generic `MP_5_of_MP_6` bridge), `MP_7`/`MP_8` (corner rings `eRe`, the full-idempotent case
 via the generic `MP_8_of_MP_7` bridge from the stronger unconditional `MP_7`).
 
-* `MP_6_P_27` is a direct elementwise argument: apply the stable-range-1 condition of each factor
-  and assemble the correcting coefficients and unit witnesses componentwise (mirroring
-  `isClean_pi`/`isUnitRegular_pi` in `DartLean/Slop/Regular/StableRange.lean`).
 * `MP_7_P_27` (**any** idempotent `e`, no fullness needed) is an elementary "extend by the identity
   outside the corner" argument: given `ξ * α + β = 1` in `eRe`, apply stable range 1 of `R` to
   `(ξ + f) * (α + f) + β = 1` (`f := 1 - e`) to get a unit `U` of `R` with
@@ -40,35 +37,13 @@ Funct. Anal. Appl. **5** (1971), 102–110, Theorem 3), proved in
 `DartLean/Slop/Regular/StableRangeMatrix.lean` by following Vaserstein's own reduction to his
 Theorem 3′ (the stable range condition for rectangular unimodular matrices).  Unlike `MP_7`/`MP_8`
 (corners) there is no elementwise argument: the proof is an induction on the rank of the free left
-module `Rᵏ`, each step splitting off a free rank-one summand.  Since `MP_8_P_27` is also proved,
-`MP_1_P_27` (Morita invariance) now follows too. -/
+module `Rᵏ`, each step splitting off a free rank-one summand.  Since `MP_8 P_27` also holds
+(from `MP_7_P_27`), `MP_1 P_27` (Morita invariance) follows too. -/
 @[dart_metaproperty]
 theorem MP_2_P_27 : MP_2 P_27 := by
   dsimp [MP_2, RingProperty.left]
   intro R _ n _ hR
   exact VasersteinMatrix.isStableRange1_matrix hR n
-
-/-- **Arbitrary products of stable-range-1 rings have stable range 1.** Apply the hypothesis
-componentwise to get correcting coefficients `y i`, then assemble the resulting unit witnesses into
-a single `IsUnit` of the product (mirroring `isClean_pi`/`isUnitRegular_pi`). -/
-@[dart_metaproperty]
-theorem MP_6_P_27 : MP_6 P_27 := by
-  dsimp [MP_6, RingProperty.left]
-  intro ι _ R _ hR α β ξ hξαβ
-  have hR' : ∀ i, IsStableRange1 (R i) := fun i => hR i
-  have hξαβ' : ∀ i, ξ i * α i + β i = 1 := fun i => congrFun hξαβ i
-  choose y hy using fun i => hR' i (α i) (β i) (ξ i) (hξαβ' i)
-  have hex : ∀ i, ∃ v : R i, (α i + y i * β i) * v = 1 ∧ v * (α i + y i * β i) = 1 := by
-    intro i
-    obtain ⟨U, hU⟩ := hy i
-    exact ⟨((U⁻¹ : (R i)ˣ) : R i), by rw [← hU]; exact U.mul_inv, by rw [← hU]; exact U.inv_mul⟩
-  choose v hv1 hv2 using hex
-  refine ⟨y, ⟨⟨α + y * β, v, ?_, ?_⟩, rfl⟩⟩
-  · funext i; exact hv1 i
-  · funext i; exact hv2 i
-
-@[dart_metaproperty]
-theorem MP_5_P_27 : MP_5 P_27 := MP_5_of_MP_6 MP_6_P_27
 
 /-- **Quotients of stable-range-1 rings have stable range 1** — `sr(R ⧸ I) ≤ sr(R)`, the `sr = 1`
 case of Vaserstein, *Stable rank of rings and dimensionality of topological spaces*, Funct. Anal.
@@ -204,19 +179,6 @@ theorem MP_7_P_27 : MP_7 P_27 := by
       _ = e * (α.val + f + y * β.val) * e := by noncomm_ring
   rw [hkey]
   exact hcorner_unit he U hUf
-
-/-- **The full-idempotent corner.** Free specialization of `MP_7_P_27` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_27 : MP_8 P_27 := MP_8_of_MP_7 MP_7_P_27
-
-/-- **Morita invariance.** Derived from `MP_2_P_27`/`MP_8_P_27` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). Stable range 1 is a genuine Morita invariant
-(Ara, *Extensions of exchange rings*, J. Algebra 197 (1997), §1). -/
-@[dart_metaproperty]
-theorem MP_1_P_27 : MP_1 P_27 := MP_1_of_MP_2_and_MP_8 MP_2_P_27 MP_8_P_27
-
 
 /-! ### Power series rings (`MP_14`) — **TRUE**
 

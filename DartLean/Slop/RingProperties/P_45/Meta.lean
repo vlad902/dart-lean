@@ -27,7 +27,7 @@ theorem MP_4_P_45 : MP_4 P_45 := by
 (`METAPROP_000007` has no record for `PROP_000045`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_45` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_45 : MP_7 P_45 := by
   dsimp [MP_7, P_45, RingProperty.left]
@@ -43,15 +43,6 @@ theorem MP_7_P_45 : MP_7 P_45 := by
   calc q.val ^ n = q.val ^ n * e := h2.symm
     _ = q.val ^ (n + 1) * y * e := by rw [hy]
     _ = q.val ^ (n + 1) * (e * y * e) := by rw [← mul_assoc, ← mul_assoc, h1]
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000045`).
-
-If `q.1 ^ n = q.1 ^ (n+1) * y` in `R`, then `e * y * e` works in the corner: powers of a corner
-element are corner elements, so they absorb `e` on either side, and
-`q.1 ^ (n+1) * (e * y * e) = (q.1 ^ (n+1) * y) * e = q.1 ^ n * e = q.1 ^ n`.  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_45 : MP_8 P_45 := MP_8_of_MP_7 MP_7_P_45
 
 /-- **The centre of a strongly π-regular ring is strongly π-regular.**  DART-unrecorded
 (`METAPROP_000010` has no record for `PROP_000045`).

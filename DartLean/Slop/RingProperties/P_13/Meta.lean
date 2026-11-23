@@ -21,8 +21,6 @@ stronger unconditional `MP_7`).
 * `MP_4_P_13` is a one-liner from the new `IsUnitRegular.surjective`
   (`DartLean/Slop/Regular/StableRange.lean`), proved for an arbitrary surjective ring hom — `MP_4`'s
   hypothesis `I ≠ ⊤` is never used.
-* `MP_6_P_13` reuses the already-proved `isUnitRegular_pi` (`DartLean/Slop/Regular/StableRange.lean`)
-  directly.
 * `MP_7_P_13` (**any** idempotent `e`, no fullness needed) is T. Y. Lam and W. Murray, *Unit
   regular elements in corner rings*, Bull. Hong Kong Math. Soc. 1 (1997), 61–65, Corollary (of
   their Theorem, via the equivalence `(1) ⟺ (2)` there): given `a ∈ eRe`, extend to
@@ -76,17 +74,6 @@ theorem MP_4_P_13 : MP_4 P_13 := by
   intro R _ I _ hR
   have hur : IsUnitRegular R := hR
   exact hur.surjective I.ringCon.mk' I.ringCon.mk'_surjective
-
-/-- **Arbitrary products of unit-regular rings are unit regular.** `isUnitRegular_pi`, proved
-componentwise. -/
-@[dart_metaproperty]
-theorem MP_6_P_13 : MP_6 P_13 := by
-  dsimp [MP_6, RingProperty.left]
-  intro ι _ R _ hR
-  exact isUnitRegular_pi hR
-
-@[dart_metaproperty]
-theorem MP_5_P_13 : MP_5 P_13 := MP_5_of_MP_6 MP_6_P_13
 
 /-- **The corner `eRe` for an arbitrary idempotent `e`** (no fullness needed): a corner of a
 unit-regular ring is unit regular (Lam–Murray, 1997).
@@ -212,17 +199,6 @@ theorem MP_7_P_13 : MP_7 P_13 := by
       ⟨v', (Subsemigroup.mem_corner_iff he).mpr hv'_mem⟩,
       Subtype.ext hu'v', Subtype.ext hv'u'⟩, ?_⟩
   exact Subtype.ext hau'a.symm
-
-/-- **The full-idempotent corner.** Free specialization of `MP_7_P_13` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_13 : MP_8 P_13 := MP_8_of_MP_7 MP_7_P_13
-
-/-- **Unit regularity is a Morita invariant.** A free consequence of `MP_2_P_13`/`MP_8_P_13` via
-`DartLean.Morita`'s generic `MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33): every ring Morita
-equivalent to `R` is a full idempotent corner `e Mₙ(R) e`. -/
-@[dart_metaproperty]
-theorem MP_1_P_13 : MP_1 P_13 := MP_1_of_MP_2_and_MP_8 MP_2_P_13 MP_8_P_13
 
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000013`).
 

@@ -145,20 +145,6 @@ theorem MP_2_P_14 : MP_2 P_14 := by
   obtain ⟨X, hX⟩ := exists_gen_inverse hR n n A
   exact ⟨X, hX.symm⟩
 
-/-- **Arbitrary products.** Given `x : ∀ i, R i`, choice picks a witness `y i` for each factor's
-regularity of `x i`; `y := fun i ↦ y i` witnesses regularity of `x` since `∀ i, R i`'s ring
-operations are pointwise, so `x = x * y * x` reduces to the per-factor equalities by `funext`. No
-finiteness needed. -/
-@[dart_metaproperty]
-theorem MP_6_P_14 : MP_6 P_14 := by
-  dsimp [MP_6, P_14, RingProperty.left, IsVonNeumannRegular]
-  intro ι _ R _ hR x
-  choose y hy using fun i ↦ hR i (x i)
-  exact ⟨y, funext hy⟩
-
-@[dart_metaproperty]
-theorem MP_5_P_14 : MP_5 P_14 := MP_5_of_MP_6 MP_6_P_14
-
 /-- **The corner `eRe` for an arbitrary idempotent.** `Corner.isVonNeumannRegular`, proved earlier
 for `T_574`/`P_14`'s own theory, is exactly this fact with *no* fullness hypothesis on `e`.
 
@@ -169,19 +155,6 @@ theorem MP_7_P_14 : MP_7 P_14 := by
   dsimp [MP_7, P_14, RingProperty.left]
   intro R _ e idem hR
   exact Corner.isVonNeumannRegular idem hR
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_14` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_14 : MP_8 P_14 := MP_8_of_MP_7 MP_7_P_14
-
-/-- **Morita invariance.** Von Neumann regularity is classically a Morita invariant (regularity is
-equivalent to every module being flat, and flatness transfers along a Morita equivalence — Lam,
-*A First Course in Noncommutative Rings*, Ch. 18; Goodearl, *Von Neumann Regular Rings*, Ch. 1).
-Here it is obtained instead from `MP_2_P_14`/`MP_8_P_14` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33). -/
-@[dart_metaproperty]
-theorem MP_1_P_14 : MP_1 P_14 := MP_1_of_MP_2_and_MP_8 MP_2_P_14 MP_8_P_14
 
 /-- **Quotients.** Regularity transports along any surjective ring hom: given `x` in the
 quotient, lift a preimage `r` along the surjective quotient map `I.ringCon.mk'`, and push a weak

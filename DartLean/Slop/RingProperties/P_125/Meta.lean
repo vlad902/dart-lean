@@ -74,17 +74,6 @@ For a commutative ring `Subring.center R = ⊤ ≃+* R` (`centerRingEquivOfComm`
 @[dart_metaproperty]
 theorem MP_10_P_125 : MP_10 P_125 := MP_10_of_isMulCommutative P_125 fun ⟨h, _⟩ ↦ h
 
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000125`).
-
-`PROP_000125` ("Jacobson") is `commutative_only: true` in DART, and this repo formalizes it via
-`SymmetricRingProperty.ofCommRingProperty`: `ofCommRingProperty` existentially quantifies an `IsMulCommutative R` witness inside
-`toPred`, so `P_125.left R` already forces `R`
-commutative.  Every idempotent of a commutative ring is central, and a *full* central idempotent
-is forced to be `1` (`eq_one_of_full_of_central`), so the only corner `MP_8` can ask about is
-`1·R·1 ≃+* R` itself.  See `DartLean.MP_8_of_isMulCommutative`. -/
-@[dart_metaproperty]
-theorem MP_8_P_125 : MP_8 P_125 := MP_8_of_isMulCommutative P_125 fun ⟨h, _⟩ ↦ h
-
 /-- **Arbitrary corners.**  DART-unrecorded (`METAPROP_000007` has no record for `PROP_000125`).
 
 Unlike `MP_8`, `MP_7` is *not* vacuous here: it allows non-full idempotents, in particular

@@ -49,11 +49,6 @@ theorem MP_3_P_90 : MP_3 P_90 := by
   rw [hX (n + 1)]
   exact hmem2
 
-/-- Bridge from `MP_3_P_90`: `MP_10` (center) requires nothing beyond the generic
-`MP_10_of_MP_3` derivation, since the center of a ring is a subring. -/
-@[dart_metaproperty]
-theorem MP_10_P_90 : MP_10 P_90 := MP_10_of_MP_3 MP_3_P_90
-
 /-- **Corners (`METAPROP_000007`/`METAPROP_000008`).**  DART-unrecorded (neither
 `METAPROP_000007` nor `METAPROP_000008` has a record for `PROP_000090`).  The exact descending mirror of `MP_7_P_89`, and like it the *stronger* `MP_7`:
 **no fullness is used**, an arbitrary corner `eRe` inherits DCC on left annihilators.
@@ -100,10 +95,6 @@ theorem MP_7_P_90 : MP_7 P_90 := by
   change a ∈ (leftAnnihilator (X (n + 1)) : Set he.Corner)
   rw [← heq]
   exact hmem
-
-/-- `MP_8` (full-idempotent corners) for `P_90`, free from the stronger `MP_7_P_90`. -/
-@[dart_metaproperty]
-theorem MP_8_P_90 : MP_8 P_90 := MP_8_of_MP_7 MP_7_P_90
 
 /-! ### Localizations (`MP_9`) -/
 

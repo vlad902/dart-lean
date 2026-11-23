@@ -20,13 +20,12 @@ recombine into `(P ∧ Q).left _`. This file carries out that generic argument b
 DART's positive `MP_<k>` facts for `PROP_000019`, reusing `P_64`'s and `P_80`'s own `Meta.lean`
 files rather than reproving anything:
 
-* `MP_5_P_19` and `MP_8_P_19` are **entirely free**: both `MP_5_P_64`/`MP_8_P_64` (Noetherian) and
-  `MP_5_P_80`/`MP_8_P_80` (self-injective) are already proved, so combining them is a two-line `⟨_, _⟩`.
+* `MP_5_P_19` is **entirely free**: both `MP_5_P_64` (Noetherian) and `MP_5_P_80`
+  (self-injective) are already proved, so combining them is a two-line `⟨_, _⟩`.
 * `MP_1_P_19` follows from `MP_1_P_80` (Morita invariance of self-injectivity) and
   `MP_1_P_64` (see `P_64/Meta.lean`: Noetherian-ness passes
   to matrix rings directly via Mathlib's `IsNoetherianRing.of_finite` instance, then
-  `DartLean.Slop.Matrix.Morita`'s `MP_1_of_MP_2_and_MP_8` bridge); `MP_2_P_19` is the generic
-  `MP_2_of_MP_1` bridge from it. -/
+  `DartLean.Slop.Matrix.Morita`'s `MP_1_of_MP_2_and_MP_8` bridge). -/
 
 /-- **Morita invariance.** Combines `MP_1_P_64` and `MP_1_P_80` pointwise. -/
 @[dart_metaproperty]
@@ -35,22 +34,12 @@ theorem MP_1_P_19 : MP_1 P_19 := by
   intro R S _ _ equiv hR
   exact ⟨MP_1_P_64 equiv hR.1, MP_1_P_80 equiv hR.2⟩
 
-@[dart_metaproperty]
-theorem MP_2_P_19 : MP_2 P_19 := MP_2_of_MP_1 MP_1_P_19
-
 /-- **Finite products.** Combines `MP_5_P_64` and `MP_5_P_80` pointwise. -/
 @[dart_metaproperty]
 theorem MP_5_P_19 : MP_5 P_19 := by
   dsimp [MP_5, P_19, RingProperty.left] at *
   intro ι _ _ R _ hR
   exact ⟨MP_5_P_64 R (fun i => (hR i).1), MP_5_P_80 R (fun i => (hR i).2)⟩
-
-/-- **The full-idempotent corner.** Combines `MP_8_P_64` and `MP_8_P_80` pointwise. -/
-@[dart_metaproperty]
-theorem MP_8_P_19 : MP_8 P_19 := by
-  dsimp [MP_8, P_19, RingProperty.left] at *
-  intro R _ e idem hfull hR
-  exact ⟨MP_8_P_64 idem hfull hR.1, MP_8_P_80 idem hfull hR.2⟩
 
 /-! ### Localizations (`MP_9`) -/
 

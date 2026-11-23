@@ -40,7 +40,7 @@ its two fullness-free halves:
   summand lies in `M ∩ eRe ≤ K''` and whose second lies in `K''` because `K''` is a left ideal
   of `eRe`.  Hence `K ≤ K''`, i.e. `K'' = K`.
 
-Since no fullness is used, `MP_8_P_176` follows via `MP_8_of_MP_7`.  Classical context:
+Since no fullness is used, `MP_8 P_176` follows via `MP_8_of_MP_7`.  Classical context:
 semi-Noetherian ("every nonzero submodule has a maximal submodule", the dual of semi-Artinian)
 is a Morita-invariant condition — Năstăsescu–Van Oystaeyen, *Dimensions of Ring Theory*, Ch. 4 —
 but none of that theory is needed here. -/
@@ -95,11 +95,6 @@ theorem MP_7_P_176 : MP_7 P_176 := by
     exact K''.add_mem (h1 hmem1) (K''.mul_mem_left _ hqK'')
 
 
-/-- **Full corners (`MP_8`).**  DART-unrecorded (`METAPROP_000008` has no record for
-`PROP_000176`) — free from `MP_7_P_176`, since the corner argument never uses fullness. -/
-@[dart_metaproperty]
-theorem MP_8_P_176 : MP_8 P_176 := MP_8_of_MP_7 MP_7_P_176
-
 /-! ### Products (`MP_6`, and hence `MP_5`) — **TRUE**
 
 DART-unrecorded (neither `METAPROP_000005` nor `METAPROP_000006` has a record for `PROP_000176`).
@@ -124,10 +119,6 @@ theorem MP_6_P_176 : MP_6.{u} P_176 := by
   by_contra hc
   push Not at hc
   exact hx (by funext i; simpa using hc i)
-
-/-- **Finite products.**  Free from `MP_6_P_176` via the generic bridge `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_176 : MP_5.{u} P_176 := MP_5_of_MP_6 MP_6_P_176
 
 /-! ### Matrix rings (`MP_2`) and Morita invariance (`MP_1`) — **TRUE**
 
@@ -161,17 +152,6 @@ theorem MP_2_P_176 : MP_2.{u} P_176 := by
     P_176.well_defined (Corner.matrixCornerEquiv i₀).symm hR
   exact HasMaximalBelow.of_orderIso (Corner.matrixIdealPiOrderIso i₀).symm
     (hasMaximalBelow_pi n hC)
-
-/-- **`MP_1` for `PROP_000176` (semi-Noetherian)**: semi-Noetherianity is a Morita invariant.
-DART-unrecorded (`METAPROP_000001` has no record for `PROP_000176`).
-
-Free from `MP_2_P_176` and `MP_8_P_176` via the generic bridge `MP_1_of_MP_2_and_MP_8`
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is a full idempotent corner of some
-`Mₙ(R)`.  The classical statement is that `P_176` is a property of the module category (every
-nonzero submodule of the regular module has a maximal submodule, i.e. `_R R` has a Loewy-type
-filtration from the top) — Năstăsescu–Van Oystaeyen, *Dimensions of Ring Theory*, Ch. 4. -/
-@[dart_metaproperty]
-theorem MP_1_P_176 : MP_1.{u} P_176 := MP_1_of_MP_2_and_MP_8 MP_2_P_176 MP_8_P_176
 
 open Polynomial PowerSeries
 

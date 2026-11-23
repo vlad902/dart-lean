@@ -134,7 +134,7 @@ adjoint pair `J ↦ push J`, `I ↦ e I e`, which is all this argument uses. -/
 
 /-- **`MP_7` for `P_16` (fully semiprime), for an *arbitrary* idempotent.** DART records nothing
 for `METAPROP_000007`/`PROP_000016`; this is the
-stronger, fullness-free statement, so `MP_8_P_16` follows for free.
+stronger, fullness-free statement, so `MP_8 P_16` follows for free.
 
 Given a proper two-sided ideal `J` of `eRe` and `a ∈ eRe` with `a (eRe) a ⊆ J`, push `J` forward
 to the proper two-sided ideal `push J` of `R` (`Corner.push`); then `a R a ⊆ push J` by
@@ -149,11 +149,6 @@ theorem MP_7_P_16 : MP_7 P_16 := by
   refine Corner.mem_of_val_mem_push idem ?_
   refine (semiprime_quotient_iff _).mp (hR _ (Corner.push_ne_top idem hJ)) a.val ?_
   exact fun r => Corner.mem_push_of_corner_mul idem ha r
-
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_16` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_16 : MP_8 P_16 := MP_8_of_MP_7 MP_7_P_16
 
 /-! ### Localizations (`MP_9`) -/
 
@@ -436,17 +431,6 @@ theorem MP_2_P_16 : MP_2 P_16 := by
   refine (semiprime_quotient_iff _).mpr fun A hA ↦ ?_
   exact MatrixPrimeIdeal.semiprime_matrix I
     ((semiprime_quotient_iff I).mp (hR I (hprop hJ))) A hA
-
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000016`).
-
-Free from `MP_2_P_16` and `MP_8_P_16` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`.  Conceptually this is the ideal-lattice invariance of Morita equivalence — being
-fully semiprime is a condition on the two-sided ideal lattice together with the multiplication,
-and both survive. -/
-@[dart_metaproperty]
-theorem MP_1_P_16 : MP_1 P_16 := MP_1_of_MP_2_and_MP_8 MP_2_P_16 MP_8_P_16
 
 /-! ### `MP_13` (adic completion) is **TRUE** for `P_16` -/
 

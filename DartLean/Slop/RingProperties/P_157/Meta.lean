@@ -159,11 +159,6 @@ theorem MP_7_P_157 : MP_7 P_157 := by
   rw [hea, heb] at hfin
   exact hfin
 
-/-- **`MP_8` for `PROP_000157` (UGP)** — DART-unrecorded.  Free specialization of
-the fullness-free `MP_7_P_157`. -/
-@[dart_metaproperty]
-theorem MP_8_P_157 : MP_8 P_157 := MP_8_of_MP_7 MP_7_P_157
-
 /-! ### Products (`MP_5`/`MP_6`) — **TRUE, and true for arbitrary products**
 
 DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000157`). -/

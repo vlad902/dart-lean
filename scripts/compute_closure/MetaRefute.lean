@@ -1,6 +1,7 @@
 import Lean
 import DartLean.Attributes
 import compute_closure.Elab
+import compute_closure.MetaImplications
 
 /-!
 # Meta-property refutations from the closure
@@ -17,9 +18,15 @@ generated commutative algebras): a quotient of `B`, and `B[X]`, are finitely gen
 `relation` reason as the `MP_4`/`MP_12` one.
 
 Refutations then spread backwards along the implications between meta-properties in
-`mpImplications` (`MP_16 P → MP_4 P` turns `¬ MP_4 P` into `¬ MP_16 P`; an implication with two
-hypotheses refutes one of them when the other is a tagged `@[dart_metaproperty]`). Each entry is
-checked against its lemma's statement at the start of a run.
+`mpImplications` (`MetaImplications.lean`; `MP_16 P → MP_4 P` turns `¬ MP_4 P` into
+`¬ MP_16 P`; an implication with two hypotheses refutes one of them when the other holds). Each
+entry is checked against its lemma's statement (`checkImplications`).
+
+The same implications run forwards: the meta-properties that hold are the tagged
+`@[dart_metaproperty]` ones and those they give (`forwardMPs`), which `ComputeClosure.run` adds as
+the kernel-checked theorems `DartClosure.mpForward.*` and puts into the closure's input. They are
+what a backwards step may use as its other hypotheses, and a refutation of one of them is a
+contradiction. `derivableMPs` picks the tagged ones the others give, all deletable together.
 
 The search is computed; each refutation it finds is then kernel-checked (see "Kernel checks"
 below), so a refutation trusts only the closure's evaluated lookups. A refutation the kernel
@@ -29,22 +36,6 @@ rejects stops the run.
 open Lean Meta DartLean DartLean.Closure
 
 namespace ComputeClosure
-
-/-- The implications between meta-properties that refutations spread along: the lemma, the `k` of
-each hypothesis `MP_<k> P` in order, and the `k` of its conclusion. Only implications with no
-hypothesis beyond meta-properties of the same `P`. -/
-def mpImplications : List (Name × List Nat × Nat) :=
-  [(`DartLean.MP_2_of_MP_1, [1], 2),
-   (`DartLean.MP_8_of_MP_1, [1], 8),
-   (`DartLean.MP_5_of_MP_6, [6], 5),
-   (`DartLean.MP_8_of_MP_7, [7], 8),
-   (`DartLean.MP_10_of_MP_3, [3], 10),
-   (`DartLean.MP_4_of_MP_16, [16], 4),
-   (`DartLean.MP_6_of_MP_16, [16], 6),
-   (`DartLean.MP_5_of_MP_16, [16], 5),
-   (`DartLean.MP_1_of_MP_2_and_MP_8, [2, 8], 1),
-   (`DartLean.MP_12_of_MP_14_of_MP_3, [14, 3], 12),
-   (`DartLean.MP_14_of_MP_12_of_MP_13, [12, 13], 14)]
 
 /-- Fails unless every lemma of `mpImplications` states the implication its entry claims. -/
 def checkImplications : MetaM Unit := do
@@ -63,10 +54,6 @@ def mpNumOfKind : RelKind → Nat
   | .localization => 9 | .polynomial => 12 | .powerSeries => 14
   | .completion => 13 | .center => 10
 
-/-- The `k` of a meta-property `DartLean.MP_<k>`. -/
-def mpNumOf? (mp : Name) : Option Nat :=
-  (lastStr mp).dropPrefix? "MP_" |>.bind (·.toString.toNat?)
-
 /-- Why the closure refutes a meta-property of a property. -/
 inductive MPReason where
   /-- The relation `decl` relates ring `lacks` to ring `has` (in the meta-property's direction),
@@ -76,11 +63,8 @@ inductive MPReason where
   | relation (decl : Name) (has lacks : Nat) (right : Bool) (kind : RelKind) (viaHas : Bool)
       (pf : Expr)
   /-- `lemma` proves `MP_<hyps…> P → MP_<via> P`; `¬ MP_<via> P` (the conclusion) is known and
-  the other hypotheses are tagged, so the remaining hypothesis fails. -/
+  the other hypotheses hold (tagged, or derived forwards), so the remaining hypothesis fails. -/
   | implication (lemma : Name) (via : Nat)
-
-/-- A meta-property `k` of property `m`. -/
-abbrev MPKey := Nat × Nat
 
 /-- The refutations the links give: for each, the first link and side found. `comm` is the
 property index of `P_1` (commutative), if any. -/
@@ -103,7 +87,7 @@ def relationRefutations (links : Array (Link × Name × Expr)) (state : DartLean
   return out
 
 /-- Spreads the refutations `known` (with reasons) and `others` (without) backwards along
-`mpImplications`, given the tagged meta-properties `holds`. Returns `known` with every new
+`mpImplications`, given the meta-properties `holds` (tagged or derived). Returns `known` with every new
 refutation added. -/
 def spreadRefutations (known : Std.HashMap MPKey MPReason) (others : Std.HashSet MPKey)
     (holds : Std.HashSet MPKey) (nProps : Nat) : Std.HashMap MPKey MPReason := Id.run do
@@ -129,13 +113,15 @@ structure MPRefutations where
   derived : Array (MPKey × MPReason)
   /-- The stated refutations the links and implications give without any stated refutation. -/
   redundant : Array Name
-  /-- Derived refutations of a tagged `MP_<k> P`. -/
+  /-- Derived refutations of a tagged or forward-derived `MP_<k> P`. -/
   contradictions : Array (MPKey × MPReason)
 
 /-- The meta-property refutations from the closure's output `state`, its `links`, and the
-`@[dart_metaproperty]` declarations of the environment. -/
+`@[dart_metaproperty]` declarations of the environment, with `forward` the meta-properties the
+tagged ones give (`Output.mpForward`). -/
 def computeRefutations (env : Environment) (propNames : Array Name) (links : Array (Link × Name × Expr))
-    (state : DartLean.Closure.State) : MPRefutations := Id.run do
+    (state : DartLean.Closure.State) (forward : Array (MPKey × Name × List Nat)) :
+    MPRefutations := Id.run do
   let nProps := propNames.size
   let propIdx : NameMap Nat :=
     (propNames.foldl (init := (({} : NameMap Nat), 0)) fun (m, i) p => (m.insert p i, i + 1)).1
@@ -144,6 +130,7 @@ def computeRefutations (env : Environment) (propNames : Array Name) (links : Arr
   for e in dartMetaPropertyExtension.getState env do
     let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
     if e.holds then holds := holds.insert (k, m) else stated := stated.insert (k, m) e.name
+  for (key, _) in forward do holds := holds.insert key
   let statedKeys : Std.HashSet MPKey := stated.fold (init := {}) fun s key _ => s.insert key
   let fromLinks := relationRefutations links state nProps (propIdx.find? `DartLean.P_1)
   -- without any stated refutation: which stated ones the closure would give anyway
@@ -176,6 +163,33 @@ def MPRefutations.entryJson (ringNames propNames : Array Name) (key : MPKey) (r 
     ("source", toJson "closure"),
     ("reason", reason)]
 
+/-- A meta-property the tagged ones give (`Output.mpForward`) as a `metaproperties` entry of the
+closure's JSON output: `implied_by` the `k` of each hypothesis of `lemma`. -/
+def forwardEntryJson (propNames : Array Name) (entry : MPKey × Name × List Nat) : Json :=
+  let ((k, m), lem, hyps) := entry
+  Json.mkObj [
+    ("metaprop", toJson s!"DartLean.MP_{k}"),
+    ("prop", toJson propNames[m]!.toString),
+    ("holds", toJson true),
+    ("source", toJson "closure"),
+    ("reason", Json.mkObj [
+      ("implied_by", toJson hyps),
+      ("lemma", toJson lem.toString)])]
+
+/-- The tagged meta-properties that the closure gives without them, all deletable together
+(`derivableMPs`): each declaration, sorted by name. -/
+def derivableMetaProperties (env : Environment) (propNames : Array Name) :
+    Array DartLean.DartMetaPropertyEntry := Id.run do
+  let propIdx : NameMap Nat :=
+    (propNames.foldl (init := (({} : NameMap Nat), 0)) fun (m, i) p => (m.insert p i, i + 1)).1
+  let mut holds : Array (MPKey × DartLean.DartMetaPropertyEntry) := #[]
+  for e in dartMetaPropertyExtension.getState env do
+    let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
+    if e.holds then holds := holds.push ((k, m), e)
+  let keys : Std.HashSet MPKey := (derivableMPs (holds.map (·.1))).foldl (·.insert ·) {}
+  return ((holds.filter fun (key, _) => keys.contains key).map (·.2)).qsort
+    (·.name.toString < ·.name.toString)
+
 /-! ### Kernel checks
 
 Each refutation is checked by the kernel, step by step:
@@ -187,7 +201,8 @@ Each refutation is checked by the kernel, step by step:
   a commutative ring) has a third, that `has` is commutative (`Tables.not_MP_15_of_relHas`/
   `not_MP_15_of_relLacks`);
 * an implication refutation `¬ MP_h P` as `DartClosure.mpStep.MP_h.P : ¬ MP_c P → ¬ MP_h P`, from
-  the implication lemma and the tagged `MP_j P` it needs. -/
+  the implication lemma and the `MP_j P` it needs: tagged, or the derived theorem
+  `DartClosure.mpForward.MP_j.P` (`ComputeClosure.run` has kernel-checked it and its axioms). -/
 
 /-- `¬ MP_k.{0} P`. -/
 def notMPE (k : Nat) (P : Expr) : MetaM Expr := do
@@ -207,7 +222,8 @@ def someMemberE (ringName : Name) (family : Bool) : MetaM Expr := do
 `ringNames` are indexed like the tables' rings; `fuel` is the closure's. Run after
 `ComputeClosure.run`, which has checked the axioms of `DartClosure.sound`. -/
 def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames : Array Name)
-    (derived : Array (MPKey × MPReason)) (fuel : Nat) : MetaM Unit := do
+    (derived : Array (MPKey × MPReason)) (forward : Array (MPKey × Name × List Nat)) (fuel : Nat) :
+    MetaM Unit := do
   let env ← getEnv
   let mut tagged : Std.HashMap MPKey Name := {}
   let propIdx : NameMap Nat :=
@@ -215,6 +231,8 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
   for e in dartMetaPropertyExtension.getState env do
     let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
     if e.holds then tagged := tagged.insert (k, m) e.name
+  for ((k, m), _) in forward do
+    tagged := tagged.insert (k, m) (mpForwardName k propNames[m]!)
   -- constants known to use only `stdAxioms`; `DartClosure.sound` covers what it is built from
   let clean : NameSet := [`DartClosure.sound, `DartClosure.valid, `DartClosure.input,
     `DartClosure.tables].foldl NameSet.insert {}
@@ -269,7 +287,7 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
             for j in hyps do
               if j == k then args := args.push hh
               else
-                let some t := tagged.get? (j, m) | throwError "MP_{j} {propNames[m]!} is not tagged"
+                let some t := tagged.get? (j, m) | throwError "MP_{j} {propNames[m]!} has no proof"
                 args := args.push (← instZero t)
             let body := mkApp hc (mkAppN lemE args)
             pure (← mkForallFVars #[hc] target, ← mkLambdaFVars #[hc, hh] body)

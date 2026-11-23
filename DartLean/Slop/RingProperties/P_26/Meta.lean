@@ -119,11 +119,6 @@ theorem MP_7_P_26 : MP_7 P_26 := by
   refine (mem_corner_jacobson_iff idem).mpr ?_
   exact Ideal.Quotient.eq.mp hmkb
 
-/-- **The full-idempotent corner.** A free specialization of `MP_7_P_26` via the generic
-`MP_8_of_MP_7` bridge: fullness of `e` is simply not needed. -/
-@[dart_metaproperty]
-theorem MP_8_P_26 : MP_8 P_26 := MP_8_of_MP_7 MP_7_P_26
-
 end CornerLift
 
 /-! ### Products (`MP_6`, hence `MP_5`) — **TRUE, even for arbitrary products**
@@ -150,12 +145,6 @@ theorem MP_6_P_26 : MP_6.{u} P_26 := by
   refine φ.injective (funext fun i => ?_)
   rw [hφ, PiIdeal.piQuotJacobsonEquiv_mk]
   exact hfe i
-
-/-- **Finite products — TRUE**, free from `MP_6_P_26` via the generic bridge `MP_5_of_MP_6`. -/
-@[dart_metaproperty]
-theorem MP_5_P_26 : MP_5.{u} P_26 := MP_5_of_MP_6 MP_6_P_26
-
-
 
 /-! ### Power series rings (`MP_14`) — **TRUE**
 

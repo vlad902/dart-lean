@@ -21,7 +21,7 @@ namespace DartLean
 (`METAPROP_000007` has no record for `PROP_000049`).
 
 The full-corner proof below never touches the fullness hypothesis, so it proves the
-stronger `MP_7` verbatim; `MP_8_P_49` is now a specialization of it via `MP_8_of_MP_7`. -/
+stronger `MP_7` verbatim; `MP_8` is a specialization of it via `MP_8_of_MP_7`. -/
 @[dart_metaproperty]
 theorem MP_7_P_49 : MP_7 P_49 := by
   dsimp [MP_7, P_49, RingProperty.left]
@@ -29,16 +29,6 @@ theorem MP_7_P_49 : MP_7 P_49 := by
   obtain ⟨h48, hnil⟩ := h
   refine ⟨MP_7_P_48 he h48, fun q hq ↦ ?_⟩
   exact (Corner.isNilpotent_coe_iff he).1 (hnil q.val ((mem_corner_jacobson_iff he).1 hq))
-
-/-- **Full corners.**  DART-unrecorded (`METAPROP_000008` has no record for `PROP_000049`).
-
-`P_49` is `P_48` (semipotent) together with "`J(R)` is nil".  The first conjunct is `MP_7_P_48`
-(`DartLean/Slop/RingProperties/P_48/Meta.lean`), the second is the `P_22` argument:
-`J(eRe) = e J(R) e` (`mem_corner_jacobson_iff`) and nilpotence in the corner is nilpotence in `R`
-(`Corner.isNilpotent_coe_iff`).  (The fullness hypothesis is not used: the argument works for *every* idempotent, so the
-stronger `MP_7` also holds for this property.) -/
-@[dart_metaproperty]
-theorem MP_8_P_49 : MP_8 P_49 := MP_8_of_MP_7 MP_7_P_49
 
 /-! ### Localizations (`MP_9`) — **REFUTED**
 

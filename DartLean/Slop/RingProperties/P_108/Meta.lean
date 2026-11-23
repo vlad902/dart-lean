@@ -65,8 +65,4 @@ theorem MP_6_P_108 : MP_6.{u} P_108 := by
   rw [PiExt.range_descend]
   exact Ideal.FG.map hfg (Pi.evalRingHom R i)
 
-/-- **`MP_5` is TRUE for `P_108`**, a free specialization of `MP_6_P_108`. -/
-@[dart_metaproperty]
-theorem MP_5_P_108 : MP_5.{u} P_108 := MP_5_of_MP_6 MP_6_P_108
-
 end DartLean
