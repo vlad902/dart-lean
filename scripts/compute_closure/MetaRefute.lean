@@ -22,7 +22,8 @@ hypotheses refutes one of them when the other is a tagged `@[dart_metaproperty]`
 checked against its lemma's statement at the start of a run.
 
 The search is computed; each refutation it finds is then kernel-checked (see "Kernel checks"
-below), so a refutation trusts only the closure's evaluated lookups.
+below), so a refutation trusts only the closure's evaluated lookups. A refutation the kernel
+rejects stops the run.
 -/
 
 open Lean Meta DartLean DartLean.Closure
@@ -201,18 +202,12 @@ def someMemberE (ringName : Name) (family : Bool) : MetaM Expr := do
   let ne ← synthInstance (← mkAppM ``Nonempty #[P])
   return mkApp2 (mkConst ``ULift.up [1, s]) P (← mkAppM ``Classical.choice #[ne])
 
-/-- How many refutations the kernel accepted, which ones, and which it rejected (with the
-error). -/
-structure CheckResult where
-  checked : Nat := 0
-  accepted : Std.HashSet MPKey := {}
-  rejected : Array (String × String) := #[]
-
 /-- Kernel-checks the derived refutations `derived` (see above), and that each uses no axiom outside
-`stdAxioms`. `families` and `ringNames` are indexed like the tables' rings; `fuel` is the closure's.
-Run after `ComputeClosure.run`, which has checked the axioms of `DartClosure.sound`. -/
+`stdAxioms`; fails with the kernel's error (or the axioms) on the first that isn't. `families` and
+`ringNames` are indexed like the tables' rings; `fuel` is the closure's. Run after
+`ComputeClosure.run`, which has checked the axioms of `DartClosure.sound`. -/
 def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames : Array Name)
-    (derived : Array (MPKey × MPReason)) (fuel : Nat) : MetaM CheckResult := do
+    (derived : Array (MPKey × MPReason)) (fuel : Nat) : MetaM Unit := do
   let env ← getEnv
   let mut tagged : Std.HashMap MPKey Name := {}
   let propIdx : NameMap Nat :=
@@ -220,7 +215,6 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
   for e in dartMetaPropertyExtension.getState env do
     let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
     if e.holds then tagged := tagged.insert (k, m) e.name
-  let mut res : CheckResult := {}
   -- constants known to use only `stdAxioms`; `DartClosure.sound` covers what it is built from
   let mut clean : NameSet := [`DartClosure.sound, `DartClosure.valid, `DartClosure.input,
     `DartClosure.tables].foldl NameSet.insert {}
@@ -279,17 +273,13 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
             let body := mkApp hc (mkAppN lemE args)
             pure (← mkForallFVars #[hc] target, ← mkLambdaFVars #[hc, hh] body)
     if let some err ← tryThm name ty val then
-      res := { res with rejected := res.rejected.push (name.toString, err) }
-      continue
+      throwError "the kernel rejected the meta-property refutation {name}: {err}"
     let mut bad := #[]
     for c in ty.getUsedConstants ++ val.getUsedConstants do
       if clean.contains c then continue
       let b ← badAxioms c
       if b.isEmpty then clean := clean.insert c else bad := bad ++ b
-    if bad.isEmpty then
-      res := { res with checked := res.checked + 1, accepted := res.accepted.insert (k, m) }
-    else
-      res := { res with rejected := res.rejected.push (name.toString, s!"uses the axioms {bad}") }
-  return res
+    unless bad.isEmpty do
+      throwError "the meta-property refutation {name} uses the axioms {bad}"
 
 end ComputeClosure

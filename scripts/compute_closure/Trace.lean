@@ -4,10 +4,11 @@ import DartLean.Slop.Closure.Clause
 # Why the closure decides each fact
 
 A copy of `DartLean.Closure.closure` (`DartLean/Slop/Closure/Clause.lean`) that also records, for
-each property fact, the step that decided it: a unit, a schema fired at the fact's ring, or a link
-fired for the fact's property and side. It visits units, links and schemas in the same order as
-`DartLean.Closure.pass`, so it decides the same facts with the same values; `export_results --closure`
-checks that it does and fails otherwise.
+each property fact, the step that decided it: a unit, a schema fired at the fact's ring, a ring
+schema (of the fact's ring), or a link fired for the fact's property and side. It visits units,
+links, schemas and ring schemas in the same order as `DartLean.Closure.pass`, so it decides the
+same facts with the same values; `export_results --closure` checks that it does and fails
+otherwise.
 
 Nothing here is verified: it only explains output that `DartClosure.sound` covers. Each step's
 premises were decided before the step fired, so following them always ends at units.
@@ -19,11 +20,13 @@ open DartLean.Closure
 
 /-- The step that decided a property fact. Group and item indices are into the closure's
 `Input`: `unit g` is a unit of `inp.units[g]`, `schema g i` is `inp.schemas[g][i]` at the fact's
-ring (its other literals are false there), `link g i` is `inp.links[g][i]` for the fact's property
-and side (the link's source has the value it moves). -/
+ring (its other literals are false there), `ringSchema g i` is `inp.ringSchemas[g][i]` (a schema of
+the fact's ring), `link g i` is `inp.links[g][i]` for the fact's property and side (the link's
+source has the value it moves). -/
 inductive Why where
   | unit (g : Nat)
   | schema (g i : Nat)
+  | ringSchema (g i : Nat)
   | link (g i : Nat)
   deriving Inhabited, Repr
 
@@ -57,19 +60,23 @@ structure Indexed where
   mps : List (RelKind × Nat)
   links : List (List (Link × Nat) × Nat)
   schemas : List (List (Schema × Nat) × Nat)
+  ringSchemas : List (List ((Nat × Schema) × Nat) × Nat)
 
 def Indexed.of (inp : Input) : Indexed where
   mps := inp.mps.flatten
   links := inp.links.zipIdx.map fun (g, gi) => (g.zipIdx, gi)
   schemas := inp.schemas.zipIdx.map fun (g, gi) => (g.zipIdx, gi)
+  ringSchemas := inp.ringSchemas.zipIdx.map fun (g, gi) => (g.zipIdx, gi)
 
 /-- `DartLean.Closure.pass`, recording steps. -/
 def pass (inp : Input) (ix : Indexed) (st : TState) : TState :=
   let st := ix.links.foldl (fun st (g, gi) =>
     g.foldl (fun st (lk, i) => stepLink ix.mps (.link gi i) st lk) st) st
-  (List.range inp.nRings).foldl (fun st n =>
+  let st := (List.range inp.nRings).foldl (fun st n =>
     ix.schemas.foldl (fun st (g, gi) =>
       g.foldl (fun st (s, i) => stepSchema (.schema gi i) st n s) st) st) st
+  ix.ringSchemas.foldl (fun st (g, gi) =>
+    g.foldl (fun st ((n, s), i) => stepSchema (.ringSchema gi i) st n s) st) st
 
 /-- `DartLean.Closure.initState`, recording each unit's group. -/
 def initState (inp : Input) : TState :=

@@ -11,9 +11,10 @@ public import Std.Data.HashMap.Lemmas
 For any interpretation of the closure's data in which its input is valid, every property fact
 `closure` outputs holds (`DartLean.Closure.closure_sound`). An interpretation gives each ring `n` a
 type of members (a single ring has one, a family one per parameter); a property fact with value
-`v` holds when every member has the property iff `v = true`. Nothing here is about rings: see
-`DartLean.Closure.Tables.closure_has_left` and its siblings in `DartLean.Slop.Closure.Model` for the
-statement about real rings and `RingProperty`s.
+`v` holds when every member satisfies the atom iff `v = true`. A schema must hold at every member
+of every ring, a ring schema `(n, s)` only at the members of ring `n`. Nothing here is about
+rings: see `DartLean.Closure.Tables.closure_has_left` and its siblings in
+`DartLean.Slop.Closure.Model` for the statement about real rings and `RingProperty`s.
 -/
 
 namespace DartLean.Closure
@@ -39,9 +40,13 @@ def Holds (f : PropertyFact) (v : Bool) : Prop :=
 def LitSat (n : Nat) (p : I.Member n) (l : SLit) : Prop :=
   I.sat n p l.prop l.right ↔ l.pos = true
 
+/-- Schema `s` holds at every member of ring `n`. -/
+def RingSchemaValid (n : Nat) (s : Schema) : Prop :=
+  ∀ p : I.Member n, ∃ l ∈ s, I.LitSat n p l
+
 /-- Schema `s` holds at every member of every ring. -/
 def SchemaValid (s : Schema) : Prop :=
-  ∀ n (p : I.Member n), ∃ l ∈ s, I.LitSat n p l
+  ∀ n, I.RingSchemaValid n s
 
 /-- Link `lk` is sound for every property with its kind's meta-property. -/
 def LinkValid (lk : Link) : Prop :=
@@ -53,10 +58,11 @@ def Inv (st : State) : Prop :=
 
 end Interp
 
-/-- Every unit, schema, link and meta-property of `inp` is valid. -/
+/-- Every unit, schema, ring schema, link and meta-property of `inp` is valid. -/
 structure Input.Valid (I : Interp.{u}) (inp : Input) : Prop where
   units : ∀ g ∈ inp.units, ∀ u ∈ g, I.Holds u.1 u.2
   schemas : ∀ g ∈ inp.schemas, ∀ s ∈ g, I.SchemaValid s
+  ringSchemas : ∀ g ∈ inp.ringSchemas, ∀ x ∈ g, I.RingSchemaValid x.1 x.2
   links : ∀ g ∈ inp.links, ∀ lk ∈ g, I.LinkValid lk
   mps : ∀ g ∈ inp.mps, ∀ km ∈ g, I.mp km.1 km.2
 
@@ -85,14 +91,14 @@ theorem Interp.Inv.insert {st : State} (hst : I.Inv st) {f : PropertyFact} {v : 
     exact hf
   · exact hst f' v' h
 
-theorem Interp.Inv.stepSchema {st : State} (hst : I.Inv st) (n : Nat) {s : Schema}
-    (hs : I.SchemaValid s) : I.Inv (Closure.stepSchema st n s) := by
+theorem Interp.Inv.stepSchema {st : State} (hst : I.Inv st) {n : Nat} {s : Schema}
+    (hs : I.RingSchemaValid n s) : I.Inv (Closure.stepSchema st n s) := by
   unfold Closure.stepSchema
   split
   · next u heq =>
     split
     · refine hst.insert fun p => ?_
-      obtain ⟨l, hl, hsat⟩ := hs n p
+      obtain ⟨l, hl, hsat⟩ := hs p
       by_cases hf : litVal st n l = some false
       · exfalso
         unfold litVal at hf
@@ -136,9 +142,11 @@ theorem Interp.Inv.pass {inp : Input} (hv : inp.Valid I) {st : State} (hst : I.I
     obtain ⟨g, hg, hkg⟩ := List.mem_flatten.1 hkm
     exact hv.mps g hg km hkg
   unfold Closure.pass
+  refine foldl_inv I.Inv _ _ _ (fun st g hg h => ?_) ?_
+  · exact foldl_inv I.Inv _ _ _ (fun st x hx h => h.stepSchema (hv.ringSchemas g hg x hx)) h
   refine foldl_inv I.Inv _ _ _ (fun st n _ h => ?_) ?_
   · exact foldl_inv I.Inv _ _ _ (fun st g hg h =>
-      foldl_inv I.Inv _ _ _ (fun st s hs h => h.stepSchema n (hv.schemas g hg s hs)) h) h
+      foldl_inv I.Inv _ _ _ (fun st s hs h => h.stepSchema (hv.schemas g hg s hs n)) h) h
   · exact foldl_inv I.Inv _ _ _ (fun st g hg h =>
       foldl_inv I.Inv _ _ _ (fun st lk hlk h => h.stepLink hmps (hv.links g hg lk hlk)) h) hst
 

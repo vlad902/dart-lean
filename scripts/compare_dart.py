@@ -17,8 +17,7 @@ under `dart_data/db/ringapp`, then prints:
   has no entry for;
 * rule atoms (DART's or our LOG rows') with a side code DART's engine never produces, so the rule
   never fires;
-* closure failures: declarations it left out, and meta-property refutations the kernel rejected or
-  that contradict a tagged meta-property;
+* closure findings: meta-property refutations that contradict a tagged meta-property;
 * Lean theorems named for a DART rule that doesn't exist or that DART has switched off, and our
   LOG rows marked inactive;
 * rule rows whose `readable` text isn't their encoding in DART's wording;
@@ -523,16 +522,9 @@ def compare(lean, dart: Dart, rep: Report):
         sides = ("left", "right") if e["side"] == "unspecified" else (e["side"],)
         for side in sides:
             facts[(num(e["ring"]), num(e["prop"]), side)].append(e)
-    for x in lean["closure"]["skipped"]:
-        if not x["by_design"]:
-            rep.add("❌ closure: left out (kernel rejection or failed value label)",
-                    f"{x['decl']}: {x['reason']}")
     for x in lean["closure"].get("metaproperty_contradictions", []):
         rep.add("❌ closure: meta-property refutations contradicting a tagged meta-property",
                 f"{x['metaprop']} {x['prop']}: {json.dumps(x['reason'])}")
-    for x in lean["closure"].get("rejected_metaproperties", []):
-        rep.add("❌ closure: meta-property refutations the kernel rejected",
-                f"{x['decl']}: {x['reason']}")
     for (n, m, side), (v, reason) in sorted(dart.cells.items()):
         es = facts.get((n, m, side))
         cell = f"R_{n} P_{m} {side}"

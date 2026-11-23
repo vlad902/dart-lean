@@ -21,10 +21,19 @@ declarations into the validity facts `DartLean.Closure.closure_sound` needs:
   (`Tables.ruleSchemas_valid`); symmetric properties and anti-automorphic rings (`P_162`, which
   commutative rings have) give the rules `Tables.rule_symm` and `Tables.rule_anti`, and a property
   whose definition includes commutativity gives `Tables.rule_comm`;
-* a ring relation gives links (`Tables.linkValid_has`, `Tables.linkValid_lacks`).
+* a ring relation gives links (`Tables.linkValid_has`, `Tables.linkValid_lacks`);
+* a statement `E → S → S'` about the members of one ring gives a ring schema
+  (`Tables.ringSchema_imp₂`, or `Tables.ringSchema_imp` for `S → S'`).
 
 Besides properties, the tables hold *value statements* (`Tables.val`), such as
 `ringClassicalKrullDim R = 1`, read through `valSide`: on the right, the statement about `Rᵐᵒᵖ`.
+A value statement is about every ring. A statement about one ring's members, such as
+`(Ring.jacobson R_216 : Set R_216) = ↑R_216.m` or, for a family, `Cardinal.mk (R_10 prm) =
+↑prm.p ^ prm.k`, is a *local* statement of that ring (`RingEntry.locals`): atom `T.nAtoms + j` at
+ring `n` is ring `n`'s local statement `j` (`Tables.loc`), whatever the side. Rules are about every
+ring, so their formulas must stay below `T.nAtoms` (`Fml.atomsBelow`, checked by evaluation);
+local statements enter only through ring schemas (`Tables.ringSchema_imp`, `ringSchema_imp₂`) and
+units.
 
 Everything lives at universe 0: a family `R_n` is read at `R_n.Param.{0}`.
 -/
@@ -45,16 +54,18 @@ def BTree.get {α : Type u} (d : α) : BTree α → Nat → α
   | .node l x r, c => if c = 1 then x else if c % 2 = 0 then l.get d (c / 2) else r.get d (c / 2)
 
 /-- A ring of the closure's tables: a family of nontrivial rings over `Param`. A single ring has
-`Param = PUnit`; a family `R_n` has `Param = ULift R_n.Param`. -/
+`Param = PUnit`; a family `R_n` has `Param = ULift R_n.Param`. `locals` holds the ring's local
+statements, each about a member: entry `j` of the data is code `j + 1` of the tree. -/
 structure RingEntry where
   Param : Type 1
   carrier : Param → Type
   [ring : ∀ p, Ring (carrier p)]
   [nontrivial : ∀ p, Nontrivial (carrier p)]
+  locals : BTree (Param → Prop) := .leaf
 
 attribute [instance] RingEntry.ring RingEntry.nontrivial
 
-instance : Inhabited RingEntry := ⟨⟨PUnit, fun _ => ℤ⟩⟩
+instance : Inhabited RingEntry := ⟨{ Param := PUnit, carrier := fun _ => ℤ }⟩
 
 instance : Inhabited RingProperty.{0} := ⟨⟨fun _ _ => True, fun _ h => h⟩⟩
 
@@ -179,12 +190,14 @@ theorem MoritaEqTo.relSem_symm {A B : Type} [Ring A] [Ring B] (h : RelSem .morit
   MoritaEqTo.symm h
 
 /-- The closure's tables: entry `n` of the data is code `n + 1` of the trees. Atom `m` is property
-`m` when `m < nProps`, and value statement `m - nProps` otherwise. -/
+`m` when `m < nProps`, value statement `m - nProps` when `m < nProps + nVals` (`nAtoms`), and
+otherwise the ring's local statement `m - nAtoms`. -/
 structure Tables where
   rings : BTree RingEntry
   props : BTree RingProperty.{0}
   nProps : Nat
   vals : BTree Pred
+  nVals : Nat
 
 namespace Tables
 
@@ -199,30 +212,49 @@ def prop (m : Nat) : RingProperty.{0} := T.props.get default (m + 1)
 /-- Value statement `k`. -/
 def val (k : Nat) : Pred := T.vals.get default (k + 1)
 
-/-- Atom `m` on side `right` at the ring `R`. -/
+/-- The number of atoms that mean the same at every ring: properties and value statements. -/
+def nAtoms : Nat := T.nProps + T.nVals
+
+/-- Ring `n`'s local statement `j`, about its member `p`; `False` where there is none. -/
+def loc (n j : Nat) (p : (T.ring n).Param) : Prop :=
+  (T.ring n).locals.get (fun _ => False) (j + 1) p
+
+/-- Atom `m` (below `nAtoms`) on side `right` at the ring `R`. -/
 def atom (m : Nat) (right : Bool) (R : Type) [Ring R] : Prop :=
   if m < T.nProps then sideOf right (T.prop m) R else valSide right (T.val (m - T.nProps)) R
 
-/-- The closure's data read through the tables. -/
+/-- The closure's data read through the tables: an atom below `nAtoms` at the member's ring, a
+local atom by the member's ring's local statement, ignoring the side. -/
 def interp : Interp.{1} where
   Member n := (T.ring n).Param
-  sat n p m r := T.atom m r ((T.ring n).carrier p)
+  sat n p m r :=
+    if m < T.nAtoms then T.atom m r ((T.ring n).carrier p) else T.loc n (m - T.nAtoms) p
   mp k m := m < T.nProps ∧ MPsem k (T.prop m)
 
 variable {T} in
 theorem atom_prop {m : Nat} (hm : m < T.nProps) (r : Bool) (R : Type) [Ring R] :
     T.atom m r R = sideOf r (T.prop m) R := by simp [atom, hm]
 
+variable {T} in
+theorem sat_of_lt {n m : Nat} (hm : m < T.nAtoms) (p : (T.ring n).Param) (r : Bool) :
+    T.interp.sat n p m r = T.atom m r ((T.ring n).carrier p) := by
+  simp [interp, hm]
+
+variable {T} in
+theorem sat_prop {n m : Nat} (hm : m < T.nProps) (p : (T.ring n).Param) (r : Bool) :
+    T.interp.sat n p m r = sideOf r (T.prop m) ((T.ring n).carrier p) := by
+  rw [sat_of_lt (Nat.lt_of_lt_of_le hm (Nat.le_add_right _ _)), atom_prop hm]
+
 /-! ### Units -/
 
 variable {T}
 
 theorem holds_true {n m : Nat} {r : Bool}
-    (h : ∀ p, T.atom m r ((T.ring n).carrier p)) : T.interp.Holds ⟨n, m, r⟩ true :=
+    (h : ∀ p, T.interp.sat n p m r) : T.interp.Holds ⟨n, m, r⟩ true :=
   fun p => iff_of_true (h p) rfl
 
 theorem holds_false {n m : Nat} {r : Bool}
-    (h : ∀ p, ¬ T.atom m r ((T.ring n).carrier p)) : T.interp.Holds ⟨n, m, r⟩ false :=
+    (h : ∀ p, ¬ T.interp.sat n p m r) : T.interp.Holds ⟨n, m, r⟩ false :=
   fun p => iff_of_false (h p) Bool.false_ne_true
 
 /-! ### Rules -/
@@ -361,17 +393,93 @@ theorem rule_swap {inv : List Nat} (hinv : T.OpOpInv inv) {H C : Fml} {iff : Boo
     exact (den_swap hinv R C hC).2 (h' ((den_swap hinv R H hH).1 hH'))
   · exact (den_swap hinv R H hH).trans (h'.trans (den_swap hinv R C hC).symm)
 
-theorem schemaValid_of {s : Schema}
-    (h : ∀ (R : Type) [Ring R] [Nontrivial R], T.ClauseSat R s) : T.interp.SchemaValid s :=
-  fun n p => @h ((T.ring n).carrier p) ((T.ring n).ring p) ((T.ring n).nontrivial p)
+theorem atomsBelow_swap (N : Nat) : ∀ f : Fml, f.swap.atomsBelow N = f.atomsBelow N
+  | .atom _ _ => rfl
+  | .not f => atomsBelow_swap N f
+  | .and f g => by simp only [Fml.swap, Fml.atomsBelow, atomsBelow_swap N f, atomsBelow_swap N g]
+  | .or f g => by simp only [Fml.swap, Fml.atomsBelow, atomsBelow_swap N f, atomsBelow_swap N g]
 
-theorem impSchemas_valid {H C : Fml} (h : T.Rule H C false) :
-    ∀ s ∈ impSchemas H C, T.interp.SchemaValid s :=
-  fun s hs => schemaValid_of fun R _ _ => impSchemas_sound (h R) s hs
+theorem clauseProd_below {N : Nat} {A B : List Schema} (hA : ∀ c ∈ A, ∀ l ∈ c, l.prop < N)
+    (hB : ∀ c ∈ B, ∀ l ∈ c, l.prop < N) : ∀ c ∈ clauseProd A B, ∀ l ∈ c, l.prop < N := by
+  intro c hc
+  obtain ⟨a, ha, hc⟩ := List.mem_flatMap.1 hc
+  obtain ⟨b, hb, rfl⟩ := List.mem_map.1 hc
+  intro l hl
+  rcases List.mem_append.1 hl with hl | hl
+  exacts [hA a ha l hl, hB b hb l hl]
 
-/-- **A rule's schemas are valid**, with its left/right mirror. -/
+theorem clauses_below {N : Nat} :
+    ∀ (f : Fml) (b : Bool), f.atomsBelow N = true → ∀ c ∈ f.clauses b, ∀ l ∈ c, l.prop < N
+  | .atom m r, b, h => by
+    intro c hc l hl
+    simp only [Fml.clauses, List.mem_singleton] at hc
+    subst hc
+    rw [List.mem_singleton] at hl
+    subst hl
+    simpa [Fml.atomsBelow] using h
+  | .not f, b, h => clauses_below f (!b) h
+  | .and f g, true, h => by
+    simp only [Fml.atomsBelow, Bool.and_eq_true] at h
+    intro c hc
+    rcases List.mem_append.1 hc with hc | hc
+    exacts [clauses_below f true h.1 c hc, clauses_below g true h.2 c hc]
+  | .and f g, false, h => by
+    simp only [Fml.atomsBelow, Bool.and_eq_true] at h
+    exact clauseProd_below (clauses_below f false h.1) (clauses_below g false h.2)
+  | .or f g, true, h => by
+    simp only [Fml.atomsBelow, Bool.and_eq_true] at h
+    exact clauseProd_below (clauses_below f true h.1) (clauses_below g true h.2)
+  | .or f g, false, h => by
+    simp only [Fml.atomsBelow, Bool.and_eq_true] at h
+    intro c hc
+    rcases List.mem_append.1 hc with hc | hc
+    exacts [clauses_below f false h.1 c hc, clauses_below g false h.2 c hc]
+
+theorem impSchemas_below {N : Nat} {H C : Fml} (hH : H.atomsBelow N = true)
+    (hC : C.atomsBelow N = true) : ∀ s ∈ impSchemas H C, ∀ l ∈ s, l.prop < N :=
+  clauses_below (.or (.not H) C) true (by simp [Fml.atomsBelow, hH, hC])
+
+/-- A rule whose formulas stay below `N` has schemas whose literals do. -/
+theorem ruleSchemas_below {N nProps : Nat} {inv : List Nat} {H C : Fml} {iff : Bool}
+    (hb : (H.atomsBelow N && C.atomsBelow N) = true) :
+    ∀ s ∈ ruleSchemas nProps inv H C iff, ∀ l ∈ s, l.prop < N := by
+  obtain ⟨hH, hC⟩ := Bool.and_eq_true_iff.mp hb
+  have hH' : H.swap.atomsBelow N = true := (atomsBelow_swap N H).trans hH
+  have hC' : C.swap.atomsBelow N = true := (atomsBelow_swap N C).trans hC
+  intro s hs
+  simp only [ruleSchemas, List.mem_append] at hs
+  rcases hs with (hs | hs) | hs
+  · exact impSchemas_below hH hC s hs
+  · split at hs
+    · exact impSchemas_below hH' hC' s hs
+    · simp at hs
+  · split at hs
+    · simp only [List.mem_append] at hs
+      rcases hs with hs | hs
+      · exact impSchemas_below hC hH s hs
+      · split at hs
+        · exact impSchemas_below hC' hH' s hs
+        · simp at hs
+    · simp at hs
+
+theorem schemaValid_of {s : Schema} (hb : ∀ l ∈ s, l.prop < T.nAtoms)
+    (h : ∀ (R : Type) [Ring R] [Nontrivial R], T.ClauseSat R s) : T.interp.SchemaValid s := by
+  intro n (p : (T.ring n).Param)
+  obtain ⟨l, hl, hs⟩ := @h ((T.ring n).carrier p) ((T.ring n).ring p) ((T.ring n).nontrivial p)
+  refine ⟨l, hl, ?_⟩
+  change T.interp.sat n p l.prop l.right ↔ _
+  rw [sat_of_lt (hb l hl)]
+  exact hs
+
+/-- **A rule's schemas are valid**, with its left/right mirror, when its formulas mention no local
+atom. -/
 theorem ruleSchemas_valid {inv : List Nat} (hinv : T.OpOpInv inv) {H C : Fml} {iff : Bool}
+    (hb : (H.atomsBelow T.nAtoms && C.atomsBelow T.nAtoms) = true)
     (h : T.Rule H C iff) : ∀ s ∈ ruleSchemas T.nProps inv H C iff, T.interp.SchemaValid s := by
+  intro s hs
+  refine schemaValid_of (ruleSchemas_below hb s hs) fun R _ _ => ?_
+  revert s
+  suffices ∀ s ∈ ruleSchemas T.nProps inv H C iff, T.ClauseSat R s from this
   have imp : ∀ {H C : Fml} {iff : Bool}, T.Rule H C iff → T.Rule H C false := by
     intro H C iff h R _ _
     cases iff
@@ -385,21 +493,21 @@ theorem ruleSchemas_valid {inv : List Nat} (hinv : T.OpOpInv inv) {H C : Fml} {i
   · obtain ⟨hH, hC⟩ := Bool.and_eq_true_iff.mp hm
     simp only [hm, ↓reduceIte] at hs
     rcases hs with (hs | hs) | hs
-    · exact impSchemas_valid (imp h) s hs
-    · exact impSchemas_valid (imp (rule_swap hinv hH hC h)) s hs
+    · exact impSchemas_sound (imp h R) s hs
+    · exact impSchemas_sound (imp (rule_swap hinv hH hC h) R) s hs
     · cases iff
       · simp at hs
       · simp only [↓reduceIte, List.mem_append] at hs
         rcases hs with hs | hs
-        · exact impSchemas_valid (rev h) s hs
-        · exact impSchemas_valid (rev (rule_swap hinv hH hC h)) s hs
+        · exact impSchemas_sound (rev h R) s hs
+        · exact impSchemas_sound (rev (rule_swap hinv hH hC h) R) s hs
   · simp only [hm, Bool.false_eq_true, ↓reduceIte, List.not_mem_nil, or_false] at hs
     rcases hs with hs | hs
-    · exact impSchemas_valid (imp h) s hs
+    · exact impSchemas_sound (imp h R) s hs
     · cases iff
       · simp at hs
       · simp only [↓reduceIte, List.mem_append, List.not_mem_nil, or_false] at hs
-        exact impSchemas_valid (rev h) s hs
+        exact impSchemas_sound (rev h R) s hs
 
 /-- A symmetric property holds on the left iff on the right. -/
 theorem rule_symm {m : Nat} (hm : m < T.nProps) (P : SymmetricRingProperty.{0})
@@ -439,16 +547,16 @@ theorem schemaValid_antiMerge {iA : Nat} (hiA : iA < T.nProps)
     by_cases hlp : l.prop < T.nProps
     · simp only [hlp, ↓reduceIte]
       refine Iff.trans ?_ hsat
-      change T.atom l.prop false _ ↔ T.atom l.prop l.right _
-      rw [atom_prop hlp, atom_prop hlp]
+      change T.interp.sat n p l.prop false ↔ T.interp.sat n p l.prop l.right
+      rw [sat_prop hlp, sat_prop hlp]
       cases l.right
       · exact Iff.rfl
       · exact T_100094 _ hc
     · simp only [hlp, ↓reduceIte]
       exact hsat
   · refine ⟨⟨iA, false, false⟩, List.mem_cons_self, iff_of_false ?_ Bool.false_ne_true⟩
-    change ¬ T.atom iA false _
-    rw [atom_prop hiA, sideOf, hA]
+    change ¬ T.interp.sat n p iA false
+    rw [sat_prop hiA, sideOf, hA]
     exact hc
 
 theorem withAnti_valid {iA : Nat} (hiA : iA < T.nProps) (hA : T.prop iA = (P_162 : RingProperty))
@@ -481,12 +589,11 @@ theorem linkValid_has {k : RelKind} {a b : Nat} (h : T.RelHas k a b) :
     T.interp.LinkValid ⟨b, a, k, true⟩ := by
   intro m ⟨hm', hm⟩ r hb (p : (T.ring a).Param)
   obtain ⟨q, hq⟩ := h p
-  have hb' := (hb q).2 rfl
-  change T.atom m r _ at hb'
-  rw [atom_prop hm'] at hb'
+  have hb' : T.interp.sat b q m r := (hb q).2 rfl
+  rw [sat_prop hm'] at hb'
   refine iff_of_true ?_ rfl
-  change T.atom m r _
-  rw [atom_prop hm']
+  change T.interp.sat a p m r
+  rw [sat_prop hm']
   exact hq.transfer hm r hb'
 
 /-- "Lacks" moves from `a` to `b`. -/
@@ -495,12 +602,39 @@ theorem linkValid_lacks {k : RelKind} {a b : Nat} (h : T.RelLacks k a b) :
   intro m ⟨hm', hm⟩ r ha (q : (T.ring b).Param)
   obtain ⟨p, hp⟩ := h q
   refine iff_of_false (fun hq => ?_) Bool.false_ne_true
-  change T.atom m r _ at hq
-  rw [atom_prop hm'] at hq
+  change T.interp.sat b q m r at hq
+  rw [sat_prop hm'] at hq
   refine Bool.false_ne_true ((ha p).1 ?_)
-  change T.atom m r _
-  rw [atom_prop hm']
+  change T.interp.sat a p m r
+  rw [sat_prop hm']
   exact hp.transfer hm r hq
+
+/-! ### Ring schemas
+
+A ring schema holds at the members of one ring; for a copy of a local value it is `¬ E ∨ ¬ S ∨ S'`
+(or `¬ S ∨ S'`), from a proof that `E` and `S` give `S'` at every member. -/
+
+/-- The ring schema `¬ a ∨ b` at ring `n`. -/
+theorem ringSchema_imp {n a b : Nat} {ra rb : Bool}
+    (h : ∀ p : (T.ring n).Param, T.interp.sat n p a ra → T.interp.sat n p b rb) :
+    T.interp.RingSchemaValid n [⟨a, ra, false⟩, ⟨b, rb, true⟩] := by
+  intro (p : (T.ring n).Param)
+  by_cases ha : T.interp.sat n p a ra
+  · exact ⟨_, List.mem_cons_of_mem _ List.mem_cons_self, iff_of_true (h p ha) rfl⟩
+  · exact ⟨_, List.mem_cons_self, iff_of_false ha Bool.false_ne_true⟩
+
+/-- The ring schema `¬ a ∨ ¬ b ∨ c` at ring `n`. -/
+theorem ringSchema_imp₂ {n a b c : Nat} {ra rb rc : Bool}
+    (h : ∀ p : (T.ring n).Param, T.interp.sat n p a ra → T.interp.sat n p b rb →
+      T.interp.sat n p c rc) :
+    T.interp.RingSchemaValid n [⟨a, ra, false⟩, ⟨b, rb, false⟩, ⟨c, rc, true⟩] := by
+  intro (p : (T.ring n).Param)
+  by_cases ha : T.interp.sat n p a ra
+  · by_cases hb : T.interp.sat n p b rb
+    · exact ⟨_, List.mem_cons_of_mem _ (List.mem_cons_of_mem _ List.mem_cons_self),
+        iff_of_true (h p ha hb) rfl⟩
+    · exact ⟨_, List.mem_cons_of_mem _ List.mem_cons_self, iff_of_false hb Bool.false_ne_true⟩
+  · exact ⟨_, List.mem_cons_self, iff_of_false ha Bool.false_ne_true⟩
 
 theorem relHas_symm {a b : Nat} (h : T.RelLacks .morita a b) : T.RelHas .morita b a :=
   fun q => (h q).imp fun _ hp => MoritaEqTo.relSem_symm hp
@@ -512,48 +646,42 @@ theorem relLacks_symm {a b : Nat} (h : T.RelHas .morita a b) : T.RelLacks .morit
 
 `DartLean.Closure.closure_sound` read through `Tables.interp`: what the closure decides about ring
 `n` and atom `m` holds of every member `p` of ring `n`, a ring `(T.ring n).carrier p`. For a
-property (`m < T.nProps`) that is `(T.prop m).left`/`.right`; for a value statement, `T.val`. -/
+property (`m < T.nProps`) that is `(T.prop m).left`/`.right`; for a value statement, `T.val`; for
+a local atom, ring `n`'s local statement. -/
 
 theorem closure_has {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat} {r : Bool}
     (h : (closure inp fuel)[(⟨n, m, r⟩ : PropertyFact)]? = some true)
-    (p : (T.ring n).Param) : T.atom m r ((T.ring n).carrier p) :=
+    (p : (T.ring n).Param) : T.interp.sat n p m r :=
   (closure_sound hv fuel _ _ h p).2 rfl
 
 theorem closure_lacks {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat} {r : Bool}
     (h : (closure inp fuel)[(⟨n, m, r⟩ : PropertyFact)]? = some false)
-    (p : (T.ring n).Param) : ¬ T.atom m r ((T.ring n).carrier p) :=
+    (p : (T.ring n).Param) : ¬ T.interp.sat n p m r :=
   fun hp => Bool.false_ne_true ((closure_sound hv fuel _ _ h p).1 hp)
 
 theorem closure_has_left {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat}
     (hm : m < T.nProps) (h : (closure inp fuel)[(⟨n, m, false⟩ : PropertyFact)]? = some true)
     (p : (T.ring n).Param) : (T.prop m).left ((T.ring n).carrier p) := by
   have := closure_has hv fuel h p
-  rwa [atom_prop hm] at this
+  rwa [sat_prop hm] at this
 
 theorem closure_has_right {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat}
     (hm : m < T.nProps) (h : (closure inp fuel)[(⟨n, m, true⟩ : PropertyFact)]? = some true)
     (p : (T.ring n).Param) : (T.prop m).right ((T.ring n).carrier p) := by
   have := closure_has hv fuel h p
-  rwa [atom_prop hm] at this
+  rwa [sat_prop hm] at this
 
 theorem closure_lacks_left {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat}
     (hm : m < T.nProps) (h : (closure inp fuel)[(⟨n, m, false⟩ : PropertyFact)]? = some false)
     (p : (T.ring n).Param) : ¬ (T.prop m).left ((T.ring n).carrier p) := by
   have := closure_lacks hv fuel h p
-  rwa [atom_prop hm] at this
+  rwa [sat_prop hm] at this
 
 theorem closure_lacks_right {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n m : Nat}
     (hm : m < T.nProps) (h : (closure inp fuel)[(⟨n, m, true⟩ : PropertyFact)]? = some false)
     (p : (T.ring n).Param) : ¬ (T.prop m).right ((T.ring n).carrier p) := by
   have := closure_lacks hv fuel h p
-  rwa [atom_prop hm] at this
-
-/-- A value statement the closure decides holds of the ring (`r = false`) or its opposite. -/
-theorem closure_val {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {n k : Nat} {r : Bool}
-    (h : (closure inp fuel)[(⟨n, T.nProps + k, r⟩ : PropertyFact)]? = some true)
-    (p : (T.ring n).Param) : valSide r (T.val k) ((T.ring n).carrier p) := by
-  have := closure_has hv fuel h p
-  simpa [atom] using this
+  rwa [sat_prop hm] at this
 
 /-! ### Meta-property refutations
 
@@ -570,7 +698,7 @@ theorem not_MPsem_of_relHas {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat)
   obtain ⟨q, hq⟩ := h p
   have hb' := closure_has hv fuel hb q
   have ha' := closure_lacks hv fuel ha p
-  rw [atom_prop hm] at hb' ha'
+  rw [sat_prop hm] at hb' ha'
   exact ha' (hq.transfer hP r hb')
 
 theorem not_MPsem_of_relLacks {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat) {k : RelKind}
@@ -581,7 +709,7 @@ theorem not_MPsem_of_relLacks {inp : Input} (hv : inp.Valid T.interp) (fuel : Na
   obtain ⟨p, hp⟩ := h q
   have hb' := closure_has hv fuel hb q
   have ha' := closure_lacks hv fuel ha p
-  rw [atom_prop hm] at hb' ha'
+  rw [sat_prop hm] at hb' ha'
   exact ha' (hp.transfer hP r hb')
 
 /-- `MP_15` from an image or polynomial relation over a commutative ring `b` (its `P_1` lookup,
@@ -597,8 +725,8 @@ theorem not_MP_15_of_relHas {inp : Input} (hv : inp.Valid T.interp) (fuel : Nat)
   have hc' := closure_has hv fuel hc q
   have hb' := closure_has hv fuel hb q
   have ha' := closure_lacks hv fuel ha p
-  rw [atom_prop h₁, hP₁] at hc'
-  rw [atom_prop hm] at hb' ha'
+  rw [sat_prop h₁, hP₁] at hc'
+  rw [sat_prop hm] at hb' ha'
   exact RelSem.not_MP_15 hk hq hc' r hb' ha'
 
 /-- `not_MP_15_of_relHas` for a "lacks" link. -/
@@ -613,8 +741,8 @@ theorem not_MP_15_of_relLacks {inp : Input} (hv : inp.Valid T.interp) (fuel : Na
   have hc' := closure_has hv fuel hc q
   have hb' := closure_has hv fuel hb q
   have ha' := closure_lacks hv fuel ha p
-  rw [atom_prop h₁, hP₁] at hc'
-  rw [atom_prop hm] at hb' ha'
+  rw [sat_prop h₁, hP₁] at hc'
+  rw [sat_prop hm] at hb' ha'
   exact RelSem.not_MP_15 hk hp hc' r hb' ha'
 
 end Tables

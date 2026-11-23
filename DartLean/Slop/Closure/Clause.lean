@@ -9,16 +9,21 @@ public import Std.Data.HashMap.Basic
 
 The data and the algorithm behind `scripts/export_results.lean`, independent of any ring or
 property. A *property fact* `⟨n, m, right⟩` says that ring `n` has (or, with value `false`, lacks)
-property `m` on the right (`right = true`) or on the left; ring and property numbers are indices
-into the tables of `DartLean.Slop.Closure.Model`. Numbers from the table's `nProps` on stand for
-subset/dimension values ("`ringClassicalKrullDim R = 1`") rather than ring properties.
+atom `m` on the right (`right = true`) or on the left; ring and atom numbers are indices into the
+tables of `DartLean.Slop.Closure.Model`. Atoms below the table's `nProps` are ring properties; the
+next `nVals` are subset/dimension values that read the same for every ring
+(`ringClassicalKrullDim R = 1`); atoms from `nProps + nVals` on are *local*: ring `n`'s own
+statements about its members (`Ring.jacobson R_216 = R_216.m`), so the same number means
+something different at each ring.
 
-The closure is unit propagation over three kinds of input:
+The closure is unit propagation over four kinds of input:
 
 * **units**: known property facts;
-* **schemas**: clauses (disjunctions of literals) that hold for every ring;
+* **schemas**: clauses (disjunctions of literals) that hold for every ring, over properties and
+  ring-uniform values only;
+* **ring schemas**: clauses that hold at one ring, which may mention that ring's local atoms;
 * **links**: transfers along ring relations, firing for every property with a proved
-  meta-property of the relation's kind.
+  meta-property of the relation's kind (local atoms have none, so links never move them).
 
 `DartLean.Slop.Closure.Sound` proves that every property fact the closure outputs holds.
 -/
@@ -64,12 +69,14 @@ structure Link where
   deriving Repr
 
 /-- The closure's input. Each list is split into groups, one per source declaration (or per ring
-for units), so that its proof of validity can be checked in pieces. `mps` lists the pairs
-`(kind, m)` such that property `m` has the meta-property of `kind`. -/
+for units and ring schemas), so that its proof of validity can be checked in pieces. A ring schema
+`(n, s)` holds at ring `n`. `mps` lists the pairs `(kind, m)` such that property `m` has the
+meta-property of `kind`. -/
 structure Input where
   nRings : Nat
   units : List (List (PropertyFact × Bool))
   schemas : List (List Schema)
+  ringSchemas : List (List (Nat × Schema))
   links : List (List Link)
   mps : List (List (RelKind × Nat))
 
@@ -98,6 +105,13 @@ def Fml.swap : Fml → Fml
 /-- Every clause `a ++ b` for `a ∈ A`, `b ∈ B`: the conjunctive normal form of a disjunction. -/
 def clauseProd (A B : List Schema) : List Schema :=
   A.flatMap fun a => B.map (a ++ ·)
+
+/-- Whether every atom of `f` is below `N`: a rule's formulas mention no local atom. -/
+def Fml.atomsBelow (N : Nat) : Fml → Bool
+  | .atom m _ => decide (m < N)
+  | .not f => f.atomsBelow N
+  | .and f g => f.atomsBelow N && g.atomsBelow N
+  | .or f g => f.atomsBelow N && g.atomsBelow N
 
 /-- Clauses whose conjunction is `f` (if `pos`) or `¬ f` (otherwise). -/
 def Fml.clauses : Bool → Fml → List Schema
@@ -168,12 +182,13 @@ def stepLink (mps : List (RelKind × Nat)) (st : State) (lk : Link) : State :=
   mps.foldl (fun st km =>
     if km.1 = lk.kind then stepLinkAt (stepLinkAt st lk km.2 false) lk km.2 true else st) st
 
-/-- One pass: every link, then every schema at every ring. -/
+/-- One pass: every link, then every schema at every ring, then every ring schema at its ring. -/
 def pass (inp : Input) (st : State) : State :=
   let mps := inp.mps.flatten
   let st := inp.links.foldl (fun st g => g.foldl (stepLink mps) st) st
-  (List.range inp.nRings).foldl (fun st n =>
+  let st := (List.range inp.nRings).foldl (fun st n =>
     inp.schemas.foldl (fun st g => g.foldl (fun st s => stepSchema st n s) st) st) st
+  inp.ringSchemas.foldl (fun st g => g.foldl (fun st x => stepSchema st x.1 x.2) st) st
 
 /-- The units, keeping the first value given for a property fact. -/
 def initState (inp : Input) : State :=

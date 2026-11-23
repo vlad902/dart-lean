@@ -8,8 +8,8 @@ import compute_closure.Trace
 
 Reads the `@[dart_*]` declarations of an environment that imports `DartLean`, and adds:
 
-* `DartClosure.tables`: the rings, properties and value statements, as binary trees
-  (`DartLean.Closure.Tables`);
+* `DartClosure.tables`: the rings (with their local statements), properties and value statements,
+  as binary trees (`DartLean.Closure.Tables`);
 * `DartClosure.input`: the closure's input (`DartLean.Closure.Input`);
 * `DartClosure.sound`: every property fact of `closure DartClosure.input fuel` holds,
   an instance of `DartLean.Closure.closure_sound`.
@@ -18,25 +18,34 @@ Reads the `@[dart_*]` declarations of an environment that imports `DartLean`, an
 (`ringClassicalKrullDim R = 1`, `Ring.jacobson R = ⊥`), each a closed `fun R [Ring R] => …`. A fact
 whose value doesn't mention the ring and matches none gets its own, from a statement with the same
 head or `dimLhsTemplates` (`plainTemplates`); so does a theorem's statement about `Rᵐᵒᵖ`, read on
-the right, so that one statement never gets two atoms. Besides the theorems, they get rules telling two values of one subset or
-dimension apart (`exclusionTactic`), copying values across a theorem's equation between two
-subsets or dimensions (`copyTactic`), and moving a value between the two sides: a side-free
-subset's (`sideFreeSubsets`), and a dimension's (DART's symmetric dimensions, and any dimension on
-an anti-automorphic ring, `P_162`: `opEqTerms`; the same lemmas show a dimension reads the same on
-`R` and `Rᵐᵒᵖᵐᵒᵖ`, so a rule with a dimension on the right gets its mirror too). Every property's two sides agree on an
-anti-automorphic ring too (`rule_anti`); commutative rings are covered through the tagged
-`T_497` and `T_496` (commutative ⟹ involutive ⟹ anti-automorphic). A property whose definition
-includes commutativity implies `P_1` (`commTactic`, `rule_comm`). Those proofs come from tactics
-run here; a rule whose tactic fails is just left out. Values that depend on a family's parameter
-(`↑prm.n`) stay out of the closure: a value statement is about every ring.
+the right, so that one statement never gets two atoms. Besides the theorems, they get rules telling
+two values of one subset or dimension apart (`exclusionTactic`), and rules copying values along the
+*equations* (`equations`): a theorem's equation between two subsets or dimensions (`f R = g R`,
+either side possibly about `Rᵐᵒᵖ`), a side-free subset's `op ⁻¹' f Rᵐᵒᵖ = f R`
+(`sideFreeSubsets`), a symmetric dimension's `f Rᵐᵒᵖ = f R`, and any dimension's on an
+anti-automorphic ring, `P_162` (`opEqTerms`; the same lemmas show a dimension reads the same on
+`R` and `Rᵐᵒᵖᵐᵒᵖ`, so a rule with a dimension on the right gets its mirror too). The copies run to
+a fixpoint, registering the value statements they reach (see "Uniform values" below). Every
+property's two sides agree on an anti-automorphic ring too (`rule_anti`); commutative rings are
+covered through the tagged `T_497` and `T_496` (commutative ⟹ involutive ⟹ anti-automorphic). A
+property whose definition includes commutativity implies `P_1` (`commTactic`, `rule_comm`). Those
+proofs come from tactics run here; a rule whose tactic fails is just left out.
+
+A value that mentions the ring (`R_216.m`) or a family's parameter (`↑prm.n`) has no value
+statement, since a value statement is about every ring: it is a *local* statement of its ring, a
+unit there, copied along the same equations by ring schemas (see "Local values" below,
+`ringLocals`).
 
 Every proof is checked by the kernel as it is added (`tryThm`), and `DartClosure.sound` may use no
 axiom beyond `propext`, `Classical.choice` and `Quot.sound`. The kernel also checks that each
-index of the tables holds the ring, property or value statement the output names for it, and each
-value statement's label is checked against its shape (see "Labels" below). A declaration whose proof the kernel rejects
-is skipped and reported, which can only remove property facts from the output. Proofs are grouped
-one theorem per ring (units), per declaration (rules, relations) and per relation kind
-(meta-properties): checking one proof of everything is several times slower.
+index of the tables holds the ring, property, value statement or local statement the output names
+for it, and each label is checked against its statement's shape (see "Labels" below). Any
+rejection stops the run with the kernel's error, naming the declaration (or the item of a group);
+so does a rule whose formulas mention a local atom. Proofs are grouped one theorem per ring (units,
+ring schemas), per declaration (rules, relations) and per relation kind (meta-properties): checking
+one proof of everything is several times slower. The only declarations left out are those the
+closure doesn't cover (`Skip`): theorems it can't read as a rule, and relations of a kind with no
+`RelKind`.
 
 The theory (`DartLean.Slop.Closure.Model`, `Sound`) is referred to by name: it is only loaded at
 run time, with the rest of `DartLean`.
@@ -55,12 +64,11 @@ def instZero (c : Name) : MetaM Expr := do
   let ci ← getConstInfo c
   return mkConst c (ci.levelParams.map fun _ => Level.zero)
 
-/-- A declaration left out of the closure, and why. `byDesign` marks theorems the closure doesn't
-cover (subset/dimension atoms, unsupported relation types); the rest are kernel rejections. -/
+/-- A declaration the closure doesn't cover, and why: a theorem it can't read as a rule, or a
+relation of a kind it has no `RelKind` for. -/
 structure Skip where
   decl : String
   reason : String
-  byDesign : Bool
 
 /-! ### Terms -/
 
@@ -147,23 +155,18 @@ def stdAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 def badAxioms (c : Name) : CoreM (Array Name) :=
   return (← collectAxioms c).filter (!stdAxioms.contains ·)
 
-/-- Adds the theorem `name : ∀ x ∈ [xs], P x` for the items whose proof the kernel accepts,
-returning the list and the theorem. Items whose proof is rejected are skipped; a batch is first
-tried whole, and only split up if that fails. -/
-def checkedGroup (name : Name) (α P : Expr) (items : Array (Expr × Expr × String))
-    (skips : IO.Ref (Array Skip)) : CoreM (Expr × Expr) := do
+/-- Adds the theorem `name : ∀ x ∈ [xs], P x`, returning the list and the theorem. If the kernel
+rejects it, fails with the first item whose proof the kernel rejects (by its label) and the
+kernel's error. -/
+def checkedGroup (name : Name) (α P : Expr) (items : Array (Expr × Expr × String)) :
+    CoreM (Expr × Expr) := do
   let (l, pf) := mkForallMem α P (items.toList.map fun (x, px, _) => (x, px))
-  if (← tryThm name (memStmt α P l) pf).isNone then return (l, mkConst name)
-  let mut ok := #[]
+  let some err ← tryThm name (memStmt α P l) pf | return (l, mkConst name)
   for h : i in [0:items.size] do
     let (x, px, label) := items[i]
-    match ← tryThm (name.appendIndexAfter i) (mkApp P x).headBeta px with
-    | none => ok := ok.push (x, px)
-    | some err => skips.modify (·.push ⟨label, err, false⟩)
-  let (l, pf) := mkForallMem α P ok.toList
-  if let some err ← tryThm name (memStmt α P l) pf then
-    throwError "group {name} rejected after dropping bad items: {err}"
-  return (l, mkConst name)
+    if let some e ← tryThm ((name ++ `item).appendIndexAfter i) (mkApp P x).headBeta px then
+      throwError "the kernel rejected {label} (in {name}): {e}"
+  throwError "the kernel rejected {name}: {err}"
 
 /-! ### Tables -/
 
@@ -179,8 +182,16 @@ def paramOf (ring : Name) : MetaM (Expr × Level) := do
   let .sort l ← whnf (← inferType P) | throwError "{ring}.Param is not a type"
   return (P, l.dec.getD Level.zero)
 
-/-- `RingEntry` for the ring `r` at universe 0, the carrier given as a function of the parameter. -/
-def ringEntry (r : DartRingEntry) : MetaM Expr := do
+/-- The tree holding `xs[c - 1]` at code `c` (see `DartLean.Closure.BTree`). -/
+partial def buildTree (α : Expr) (u : Level) (xs : Array Expr) (d acc : Nat) : Expr :=
+  let c := 2 ^ d + acc
+  if c > xs.size then mkApp (thy "BTree.leaf" [u]) α
+  else mkApp4 (thy "BTree.node" [u]) α (buildTree α u xs (d + 1) acc) xs[c - 1]!
+    (buildTree α u xs (d + 1) (acc + 2 ^ d))
+
+/-- `RingEntry` for the ring `r` at universe 0, the carrier given as a function of the parameter,
+with the local statements `locals` (each `fun p => …`). -/
+def ringEntry (r : DartRingEntry) (locals : Array Expr) : MetaM Expr := do
   let c ← instZero r.name
   let (U, body) ← if r.family then do
       let (P, s) ← paramOf r.name
@@ -191,8 +202,9 @@ def ringEntry (r : DartRingEntry) : MetaM Expr := do
     let car ← ringCarrier (body p)
     let ring ← synthInstance (← mkAppM `Ring #[car])
     let nt ← synthInstance (← mkAppM `Nontrivial #[car])
+    let predTy := mkForall `p .default U (mkSort Level.zero)
     return mkAppN (thy "RingEntry.mk") #[U, ← mkLambdaFVars #[p] car, ← mkLambdaFVars #[p] ring,
-      ← mkLambdaFVars #[p] nt]
+      ← mkLambdaFVars #[p] nt, buildTree predTy 1 locals 0 0]
 
 /-- Property `name` as a `RingProperty.{0}`, as the tables hold it. -/
 def propAsRP (name : Name) : MetaM Expr := do
@@ -200,13 +212,6 @@ def propAsRP (name : Name) : MetaM Expr := do
   let ty ← whnfR (← inferType c)
   return if ty.isAppOf `DartLean.SymmetricRingProperty then
     mkApp (mkConst `DartLean.SymmetricRingProperty.toRingProperty [0]) c else c
-
-/-- The tree holding `xs[c - 1]` at code `c` (see `DartLean.Closure.BTree`). -/
-partial def buildTree (α : Expr) (u : Level) (xs : Array Expr) (d acc : Nat) : Expr :=
-  let c := 2 ^ d + acc
-  if c > xs.size then mkApp (thy "BTree.leaf" [u]) α
-  else mkApp4 (thy "BTree.node" [u]) α (buildTree α u xs (d + 1) acc) xs[c - 1]!
-    (buildTree α u xs (d + 1) (acc + 2 ^ d))
 
 /-! ### Rule statements -/
 
@@ -248,6 +253,11 @@ partial def parseFml (propIdx : NameMap Nat) (nProps : Nat)
       return mkApp2 (mkConst ``Fml.atom) (natE (nProps + k)) (boolE r)
     throwThe String s!"not a ring-property or subset/dimension statement: {← ppExpr e}"
   go e |>.run
+
+/-- The atom numbers of the formula `f` (a `Fml` term), `none` for one that isn't a numeral. -/
+partial def fmlAtoms (f : Expr) : Array (Option Nat) :=
+  if f.isAppOfArity ``Fml.atom 2 then #[(f.getArg! 0).nat? <|> (f.getArg! 0).rawNatLit?]
+  else f.getAppArgs.foldl (· ++ fmlAtoms ·) #[]
 
 /-- The rule proved by the ring theorem `T`: its hypothesis, conclusion, whether it is an `↔`, and
 its proof as a `Tables.Rule`. -/
@@ -345,7 +355,7 @@ def dimLhsTemplates : List (Name × String) :=
   dartFactSpecs.filterMap fun s =>
     if s.isDimension && !s.op then s.lhsTemplate.map (s.heads.head!, ·) else none
 
-/-- Elaborates the term `t`, with no metavariables left. -/
+/-- Elaborates the term `t`, with every universe it leaves open at `0` and no metavariables left. -/
 def elabClosed (t : String) : MetaM (Option Expr) := do
   let .ok stx := Parser.runParserCategory (← getEnv) `term t | return none
   let withMap (ctx : Core.Context) : Core.Context :=
@@ -356,6 +366,9 @@ def elabClosed (t : String) : MetaM (Option Expr) := do
       let e ← Elab.Term.elabTerm stx none
       Elab.Term.synthesizeSyntheticMVarsNoPostponing
       instantiateMVars e
+    -- a universe the term leaves open (`globalDimension.{v} R`'s modules) is `0`, like every
+    -- universe of the closure
+    let e := e.replaceLevel fun l => if l.isMVar then some Level.zero else none
     if e.hasMVar then return none
     return some e
   catch _ => return none
@@ -471,20 +484,6 @@ def commTactic : String :=
 
 /-- Closes a goal that two sets (or subsets) are equal by computation, e.g. `op ⁻¹' ↑⊥ = ↑⊥`. -/
 def setEqCloser : String := "first | rfl | (simp; done) | (ext; simp; done) | (simp; ext; simp; done)"
-
-/-- `copyTactic`'s steps once `hE` and `hq` are in scope. -/
-def copyBody (toLeft onOp : Bool) : String :=
-  let er := if toLeft then "hE" else "← hE"
-  let pre := if onOp then "← (Set.preimage_injective.mpr MulOpposite.op_surjective).eq_iff, " else ""
-  s!"first | (rw [{pre}{er}, hq] <;> {setEqCloser}) | \
-    (rw [← SetLike.coe_set_eq, {pre}{er}, hq] <;> {setEqCloser})"
-
-/-- How a value of one side of an equation `hE : f R = g R` between two subsets or dimensions
-(`hq : f R = v`) gives one of the other (`g R = w`, the goal): `toLeft` when the goal is about `f`.
-A goal about the right-side subset `f Rᵐᵒᵖ` (`onOp`, `f R` being `op ⁻¹' f Rᵐᵒᵖ`) is first moved
-into `R` along `op ⁻¹'`. -/
-def copyTactic (toLeft onOp : Bool) : String :=
-  "(intro R _ _ h; obtain ⟨hE, hq⟩ := h; " ++ copyBody toLeft onOp ++ ")"
 
 /-- For each dimension, terms proving `f Rᵐᵒᵖ = f R`: for every ring (DART's symmetric
 dimensions), and for an anti-automorphic ring (the others, through an anti-automorphism
@@ -643,17 +642,18 @@ def relProof (rings : Array DartRingEntry) (e : DartRingRelationEntry) (k : RelK
 
 /-! ### Labels
 
-The output names a ring, property or value statement by its index into `DartClosure.tables`;
-`DartClosure.sound` is about the index. These checks tie each index to what the output prints for
-it: the kernel checks `tables.prop m = P_<…>` and the ring and value statement at each index by
-`rfl` (`checkLabels`), and `valueLabelOK` checks that a value statement says what its `head` and
-`value` print. -/
+The output names a ring, property, value statement or local statement by its index into
+`DartClosure.tables`; `DartClosure.sound` is about the index. These checks tie each index to what
+the output prints for it: the kernel checks `tables.prop m = P_<…>` and the ring, value statement
+and local statement at each index by `rfl` (`checkLabels`), and `valueLabelError?` checks that a
+value statement says what its `head` and `value` print, as `ringLocals` checks for each local
+statement (`lhsIs`). Any failure stops the run. -/
 
 /-- Has the kernel check, by `rfl`, that index `m` of the tables is the property `propNames[m]`,
 index `n` is the ring `rings[n]` (its parameter type and carrier), and index `k` is the value
 statement `vals[k]`, as theorems under `pfx`. Fails on any mismatch. -/
 def checkLabels (rings : Array DartRingEntry) (propNames : Array Name) (vals : Array ValPred)
-    (pfx : Name := `DartClosure.label) : MetaM Unit := do
+    (locals : Array (Array Expr)) (pfx : Name := `DartClosure.label) : MetaM Unit := do
   let check (name : Name) (α lhs rhs : Expr) (u : Level) : MetaM Unit := do
     let ty := mkApp3 (mkConst ``Eq [u]) α lhs rhs
     if let some err ← tryThm name ty (mkApp2 (mkConst ``Eq.refl [u]) α rhs) then
@@ -681,27 +681,42 @@ def checkLabels (rings : Array DartRingEntry) (propNames : Array Name) (vals : A
   for h : k in [0:vals.size] do
     check ((pfx ++ `val).appendIndexAfter k) predTy
       (mkApp2 (thy "Tables.val") tablesE (natE k)) vals[k].pred 2
+  for h : n in [0:locals.size] do
+    let locTy := mkForall `p .default (paramE n) (mkSort Level.zero)
+    for h' : j in [0:locals[n].size] do
+      check ((pfx ++ `loc).appendIndexAfter n |>.appendIndexAfter j) locTy
+        (mkApp3 (thy "Tables.loc") tablesE (natE n) (natE j)) locals[n][j] 2
 
-/-- Whether the value statement `q`, unless it is an equation between two heads, says what its
-label prints: its left side is `head` applied to the ring (`Rᵐᵒᵖ` if `aboutOp`) and nothing else,
-up to coercions to a set, with every universe at `0`, and its right side prints as `value`. -/
-def valueLabelOK (q : ValPred) : MetaM Bool := do
-  if q.isEq then return true
+/-- Whether `lhs` is `head` applied to `target` and nothing else, up to coercions to a set, with
+every universe at `0`. -/
+def lhsIs (lhs target : Expr) (head : Name) : MetaM Bool := do
+  let mut lhs := lhs
+  while lhs.getAppFn.isConstOf `SetLike.coe do lhs := lhs.appArg!
+  let .const h lvls := lhs.getAppFn | return false
+  unless h == head && lvls.all (· == Level.zero) do return false
+  let fi ← getFunInfo lhs.getAppFn
+  let args := lhs.getAppArgs
+  for h : i in [0:args.size] do
+    let explicit := if h : i < fi.paramInfo.size then fi.paramInfo[i].isExplicit else true
+    if explicit then
+      unless ← isDefEq args[i] target do return false
+  return true
+
+/-- Why the value statement `q`, unless it is an equation between two heads, doesn't say what its
+label prints, if it doesn't: its left side must be `head` applied to the ring (`Rᵐᵒᵖ` if
+`aboutOp`) and nothing else, up to coercions to a set, with every universe at `0`, and its right
+side must print as `value`. -/
+def valueLabelError? (q : ValPred) : MetaM (Option String) := do
+  if q.isEq then return none
   lambdaTelescope q.pred fun xs body => do
-    let some R := xs[0]? | return false
-    let some (_, lhs, rhs) := body.eq? | return false
+    let some R := xs[0]? | return some "it is not a statement about a ring"
+    let some (_, lhs, rhs) := body.eq? | return some "it is not an equation"
     let target := if q.aboutOp then mkApp (mkConst `MulOpposite [0]) R else R
-    let mut lhs := lhs
-    while lhs.getAppFn.isConstOf `SetLike.coe do lhs := lhs.appArg!
-    let .const head lvls := lhs.getAppFn | return false
-    unless head == q.head && lvls.all (· == Level.zero) do return false
-    let fi ← getFunInfo lhs.getAppFn
-    let args := lhs.getAppArgs
-    for h : i in [0:args.size] do
-      let explicit := if h : i < fi.paramInfo.size then fi.paramInfo[i].isExplicit else true
-      if explicit then
-        unless ← isDefEq args[i] target do return false
-    return toString (← ppExpr rhs) == q.value
+    unless ← lhsIs lhs target q.head do
+      return some s!"its left side {← ppExpr lhs} is not {q.head} applied to {← ppExpr target}"
+    let printed := toString (← ppExpr rhs)
+    unless printed == q.value do return some s!"its value prints as {printed}"
+    return none
 
 /-- The head of each side of a value statement and whether that side is about `Rᵐᵒᵖ`: for
 `head R = v`, only the left; for an equation `f R = g R` between two heads, both
@@ -719,6 +734,594 @@ def valueSides (q : ValPred) : MetaM ValueSides :=
     let side (e : Expr) := (findHead? e).map (·, mentionsOp R e)
     return ⟨side lhs, if q.isEq then side rhs else none⟩
 
+/-! ### Local values
+
+A subset/dimension value that mentions the ring (`R_216.m`, `{x : R_49 | x.fst = 0}`) or a
+family's parameter (`↑prm.n`) has no value statement; it is a *local* statement of its ring
+(`DartLean.Closure.RingEntry.locals`), about the ring's member, in a canonical form: for a subset,
+`(head S : Set S) = V` with `S` the ring or its opposite; for a dimension, the head's
+`DartFactSpec.lhsTemplate` at `S`, `= v`. A *cell* is the head with whether `S` is the opposite.
+
+Each `@[dart_ring_fact]` stating such a value is a unit of its ring. Each local value is copied
+across every *equation* that could hold at the ring, each copy a ring schema `¬ E ∨ ¬ (f = V) ∨
+(g = V')` (`Tables.ringSchema_imp₂`; `¬ (f = V) ∨ (g = V')` when `E` holds for every ring,
+`Tables.ringSchema_imp`), until no new local value comes up:
+
+* an equation atom `f R = g R`, read on the left (about the ring) or the right (about its
+  opposite), whichever way the closure decides it;
+* a side-free subset's `op ⁻¹' f Rᵐᵒᵖ = f R` (`sideFreeSubsets`) and a symmetric dimension's
+  `f Rᵐᵒᵖ = f R` (`opEqTerms`), for every ring;
+* any other dimension's `f Rᵐᵒᵖ = f R`, with `E` the ring's `P_162` atom (anti-automorphic).
+
+A copy across `op ⁻¹' f Rᵐᵒᵖ = g R` takes `V` to `MulOpposite.op '' V` (and back to
+`MulOpposite.op ⁻¹' V`), removing `op '' (op ⁻¹' W)` and `op ⁻¹' (op '' W)` (`simplify`). Each
+direction of each equation is one kernel-checked lemma about every ring, `∀ R V, E R → f R = V →
+g R = V'` (`DartClosure.copyStep.*`, proved by `stepTactic`; the symmetries are
+`DartClosure.sideMove.*` and `DartClosure.sideMoveAnti.*`), which each ring schema instantiates
+(`copySteps`, which the value statements' copies share, see "Uniform values"). A lemma whose proof
+the kernel rejects stops the run. -/
+
+/-- A subset or dimension of the ring (`op = false`) or of its opposite. -/
+structure Cell where
+  head : Name
+  op : Bool
+  deriving BEq, Hashable, Inhabited, Repr
+
+/-- The canonical left side of each head's statements, `fun (R : Type) [Ring R] => …`, and whether
+it is a dimension: `(head R : Set R)` for a subset (the maximal ideal, which needs an
+`IsLocalRing` instance, has none), `DartFactSpec.lhsTemplate` for a dimension. -/
+def templates : MetaM (Array (Name × Expr × Bool)) := do
+  let mut out := #[]
+  for s in dartFactSpecs do
+    for h in s.heads do
+      if out.any (·.1 == h) then continue
+      let t := if s.isDimension then s.lhsTemplate.getD "" else
+        s!"fun (R : Type) [Ring R] => ({h} R : Set R)"
+      if let some e ← elabClosed t then out := out.push (h, e, s.isDimension)
+  return out
+
+/-- What makes an equation hold at a ring. -/
+inductive Premise where
+  /-- The equation is value statement `k`, an atom of the closure. -/
+  | atom (k : Nat)
+  /-- `pf : ∀ R [Ring R], E R`. -/
+  | always (pf : Expr)
+  /-- `pf : ∀ R [Ring R], Nonempty (R ≃+* Rᵐᵒᵖ) → E R`, used where the closure decides `P_162`. -/
+  | anti (pf : Expr)
+  deriving Inhabited
+
+/-- One side of an equation: its head, and whether it is about `Rᵐᵒᵖ`. -/
+structure Side where
+  head : Name
+  op : Bool
+  deriving Inhabited
+
+/-- An equation `fun R [Ring R] => a R = b R` between two subsets or dimensions, with the lemma for
+each direction it copies values in that the kernel accepted (`toLeft`: from `b` to `a`). -/
+structure VEq where
+  pred : Expr
+  lhs : Side
+  rhs : Side
+  premise : Premise
+  label : String
+  steps : Array (Bool × Name) := #[]
+  deriving Inhabited
+
+/-- How `stepLemma`'s lemmas are proved, with `hE : a = b` and `hq : f R = V` substituted. -/
+def stepTactic : String :=
+  "(intro R _ V hE hq; subst hq; first | exact hE | exact hE.symm | (rw [hE]; done) | \
+    (rw [← hE]; done) | (rw [hE, Set.image_preimage_eq _ MulOpposite.op_surjective]; done) | \
+    (rw [← hE, Set.image_preimage_eq _ MulOpposite.op_surjective]; done) | \
+    (rw [hE]; " ++ setEqCloser ++ ") | (rw [← hE]; " ++ setEqCloser ++ "))"
+
+/-- Closes `∀ R [Ring R], W = V` for two sets that are equal by computation, possibly across
+`MulOpposite.op` (`op '' Set.univ = Set.univ`): `setEqCloser`, or after turning `op ''` into
+`unop ⁻¹'`. -/
+def opSetCloser : String :=
+  "(intro R _; first | (" ++ setEqCloser ++ ") | (rw [Set.image_eq_preimage_of_inverse \
+    MulOpposite.unop_op MulOpposite.op_unop]; " ++ setEqCloser ++ "))"
+
+/-- `@MulOpposite.op R`. -/
+def opFn (R : Expr) : Expr := mkApp (mkConst `MulOpposite.op [0]) R
+
+/-- The side of a value statement `e` about `R`, if its head has a template. -/
+def sideOf? (tmpls : Array (Name × Expr × Bool)) (R e : Expr) : Option Side := do
+  let h ← findHead? e
+  guard (tmpls.any (·.1 == h))
+  return ⟨h, mentionsOp R e⟩
+
+/-- The cell a side reads at a ring: on the right, a statement about `Rᵐᵒᵖ`; none for a side
+already about `Rᵐᵒᵖ` read on the right. -/
+def Side.cellAt (s : Side) (right : Bool) : Option Cell :=
+  if right then (if s.op then none else some ⟨s.head, true⟩) else some ⟨s.head, s.op⟩
+
+/-- The canonical left side of `cell` at the ring `X` (`Xop` its opposite). -/
+def canonLhs (tmpls : Array (Name × Expr × Bool)) (cell : Cell) (X inst Xop instOp : Expr) :
+    Option Expr := do
+  let (_, t, _) ← tmpls.find? (·.1 == cell.head)
+  return t.beta (if cell.op then #[Xop, instOp] else #[X, inst])
+
+/-- The lemma `∀ R [Ring R] V, E R → src R = V → dst R = V'` for copying along `E` towards its
+left side (`toLeft`) or its right side, added as `name` if `stepTactic` proves it. Fails if the
+kernel rejects the proof. -/
+def stepLemma (tmpls : Array (Name × Expr × Bool)) (E : VEq) (toLeft : Bool) (name : Name) :
+    MetaM Bool := do
+  let (src, dst) := if toLeft then (E.rhs, E.lhs) else (E.lhs, E.rhs)
+  let some (_, _, isDim) := tmpls.find? (·.1 == src.head) | return false
+  let goal? ← withLocalDeclD `R (mkSort Level.one) fun R =>
+    withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst => do
+      let (Rop, instOp) ← ringOp R
+      let (some cS, some cD) := (canonLhs tmpls ⟨src.head, src.op⟩ R inst Rop instOp,
+        canonLhs tmpls ⟨dst.head, dst.op⟩ R inst Rop instOp) | return none
+      withLocalDeclD `V (← inferType cS) fun V => do
+        let V' ← if isDim then pure V else match src.op, dst.op with
+          | false, true => mkAppM `Set.image #[opFn R, V]
+          | true, false => mkAppM `Set.preimage #[opFn R, V]
+          | _, _ => pure V
+        unless ← isDefEq (← inferType cD) (← inferType V') do return none
+        let body ← mkArrow (E.pred.beta #[R, inst]) (← mkArrow (← mkEq cS V) (← mkEq cD V'))
+        return some (← mkForallFVars #[R, inst, V] body)
+  let some goal := goal? | return false
+  let some pf ← proveByTactic goal stepTactic | return false
+  if let some err ← tryThm name goal pf then
+    throwError "the kernel rejected the copy lemma {name} ({E.label}): {err}"
+  return true
+
+/-- The equations: the closure's equation atoms, then the side-free subsets' and the dimensions'
+symmetries, each with its kernel-checked copy lemmas. -/
+def equations (tmpls : Array (Name × Expr × Bool)) (vals : Array ValPred) :
+    MetaM (Array VEq) := do
+  let mut out := #[]
+  for h : k in [0:vals.size] do
+    let q := vals[k]
+    unless q.isEq && !q.aboutOp do continue
+    let sides? ← lambdaTelescope q.pred fun xs body => do
+      let some (_, a, b) := body.eq? | return none
+      return (sideOf? tmpls xs[0]! a).bind fun l => (sideOf? tmpls xs[0]! b).map (l, ·)
+    let some (l, r) := sides? | continue
+    out := out.push { pred := q.pred, lhs := l, rhs := r, premise := .atom k,
+                      label := s!"{q.head} = {q.value}" }
+  -- `∀ R [Ring R], stmt R`, or with `Nonempty (R ≃+* Rᵐᵒᵖ)` first if `anti`, by `tac`
+  let lemma (name : Name) (pred : Expr) (anti : Bool) (tac : String) : MetaM (Option Expr) := do
+    let goal ← withLocalDeclD `R (mkSort Level.one) fun R =>
+      withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst => do
+        let (Rop, _) ← ringOp R
+        let body := pred.beta #[R, inst]
+        let body ← if anti then
+            mkArrow (← mkAppM ``Nonempty #[← mkAppOptM `RingEquiv #[R, Rop, none, none, none, none]])
+              body
+          else pure body
+        mkForallFVars #[R, inst] body
+    let some pf ← proveByTactic goal tac | return none
+    if let some err ← tryThm name goal pf then throwError "the kernel rejected {name}: {err}"
+    return some (mkConst name)
+  -- `fun R [Ring R] => lhs (Rᵐᵒᵖ) = lhs R` (through `op ⁻¹'` for a subset)
+  let symPred (head : Name) : MetaM (Option Expr) := do
+    let some (_, t, isDim) := tmpls.find? (·.1 == head) | return none
+    withLocalDeclD `R (mkSort Level.one) fun R =>
+      withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst => do
+        let (Rop, instOp) ← ringOp R
+        let a := t.beta #[Rop, instOp]
+        let a ← if isDim then pure a else mkAppM `Set.preimage #[opFn R, a]
+        mkLambdaFVars #[R, inst] (← mkEq a (t.beta #[R, inst]))
+  for (head, _, pfStr) in sideFreeSubsets do
+    let some pred ← symPred head | continue
+    let some pf ← lemma (`DartClosure.sideMove ++ head) pred false s!"(intro R _; exact ({pfStr}))"
+      | continue
+    out := out.push { pred, lhs := ⟨head, true⟩, rhs := ⟨head, false⟩, premise := .always pf,
+                      label := s!"{head} is side-free" }
+  for (head, symTerms, antiTerms) in opEqTerms do
+    let some pred ← symPred head | continue
+    unless symTerms.isEmpty do
+      if let some pf ← lemma (`DartClosure.sideMove ++ head) pred false
+          (firstExact "intro R _; " symTerms id) then
+        out := out.push { pred, lhs := ⟨head, true⟩, rhs := ⟨head, false⟩, premise := .always pf,
+                          label := s!"{head} is symmetric" }
+    unless antiTerms.isEmpty do
+      if let some pf ← lemma (`DartClosure.sideMoveAnti ++ head) pred true
+          (firstExact "intro R _ h; obtain ⟨φ⟩ := h; " antiTerms id) then
+        out := out.push { pred, lhs := ⟨head, true⟩, rhs := ⟨head, false⟩, premise := .anti pf,
+                          label := s!"{head} on an anti-automorphic ring" }
+  -- each direction's lemma
+  let mut res := #[]
+  for h : i in [0:out.size] do
+    let mut E := out[i]
+    for toLeft in [false, true] do
+      let name := (`DartClosure.copyStep).appendIndexAfter i |>.appendIndexAfter toLeft.toNat
+      if ← stepLemma tmpls E toLeft name then E := { E with steps := E.steps.push (toLeft, name) }
+    res := res.push E
+  return res
+
+/-- `value` as `@[dart_ring_fact]` prints it, in the namespace `DartLean`. -/
+def ppValue (e : Expr) : MetaM String :=
+  let ns : Name := `DartLean
+  let inNs (c : Core.Context) : Core.Context :=
+    { c with currNamespace := ns, openDecls := [OpenDecl.simple ns []] }
+  -- as the lakefile's `leanOptions` set it
+  withOptions (·.setBool `pp.unicode.fun true) <| withTheReader Core.Context inNs do
+    return toString (← ppExpr e)
+
+/-- The canonical form `lhs = V` of the statement `e` with proof `pf`, about the ring `X` or its
+opposite: its cell, `V`, `V` printed, and the proof. -/
+def toCanon (tmpls : Array (Name × Expr × Bool)) (X inst Xop instOp : Expr) (e pf : Expr) :
+    MetaM (Option (Cell × Expr × String × Expr)) := do
+  let some (_, lhs, rhs) := e.eq? | return none
+  let some head := findHead? lhs | return none
+  if mentionsOp Xop lhs then return none
+  let cell : Cell := ⟨head, mentionsOp X lhs⟩
+  let some canon := canonLhs tmpls cell X inst Xop instOp | return none
+  let (V, pf) ← if ← isDefEq (← inferType lhs) (← inferType canon) then pure (rhs, pf) else do
+      -- an ideal: its set of elements
+      let V ← mkAppM `SetLike.coe #[rhs]
+      let f ← withLocalDeclD `x (← inferType rhs) fun x => do
+        mkLambdaFVars #[x] (← mkAppM `SetLike.coe #[x])
+      pure (V, ← mkCongrArg f (← mkExpectedTypeHint pf e))
+  unless ← isDefEq (← mkEq canon V) (← inferType pf) do return none
+  return some (cell, V, ← ppValue V, pf)
+
+/-- `pf : lhs = V'` with `op '' (op ⁻¹' W)` or `op ⁻¹' (op '' W)` for `V'`, as `lhs = W`. -/
+def simplify (X : Expr) (V pf : Expr) : MetaM (Expr × Expr) := do
+  if V.isAppOfArity `Set.image 4 && (V.getArg! 3).isAppOfArity `Set.preimage 4 then
+    let W := (V.getArg! 3).getArg! 3
+    let surj ← mkAppOptM `MulOpposite.op_surjective #[X]
+    return (W, ← mkEqTrans pf (← mkAppM `Set.image_preimage_eq #[W, surj]))
+  if V.isAppOfArity `Set.preimage 4 && (V.getArg! 3).isAppOfArity `Set.image 4 then
+    let W := (V.getArg! 3).getArg! 3
+    let inj ← mkAppOptM `MulOpposite.op_injective #[X]
+    return (W, ← mkEqTrans pf (← mkAppM `Set.preimage_image_eq #[W, inj]))
+  return (V, pf)
+
+/-- The DART cell `cell` is, if any. -/
+def specOf? (cell : Cell) : Option DartFactSpec :=
+  dartFactSpecs.find? fun s => s.op == cell.op && s.heads.contains cell.head
+
+/-- A local statement of a ring: its cell and its value as printed. -/
+structure LocalAtom where
+  cell : Cell
+  str : String
+  deriving Inhabited
+
+/-- What a copy needs besides its source: an equation atom on a side, nothing, or `P_162`. -/
+inductive CopyPremise where
+  | atom (k : Nat) (right : Bool)
+  | always
+  | anti
+  deriving Inhabited, BEq, Hashable
+
+/-- A copy of a canonical value along one direction of an equation, read on one side of the ring:
+its premise, the cell copied to and the value there (`simplify`d), the premise's statement at the
+ring if it has one, and the proof `fun hE hs => pf` (`fun hs => pf` without a premise statement),
+with `hs : lhs = V` and `pf : dstLhs = W`. -/
+structure CopyOut where
+  premise : CopyPremise
+  dst : Cell
+  W : Expr
+  premTy : Option Expr
+  pf : Expr
+  label : String
+  deriving Inhabited
+
+/-- The copies of the canonical value `lhs = V` of `cell` at the ring `X` (`Xop` its opposite, with
+instances `inst` and `instOp`) along each direction of each equation of `eqs` that has a copy
+lemma, on each side of `X` the equation can be read on. -/
+def copySteps (tmpls : Array (Name × Expr × Bool)) (eqs : Array VEq) (X inst Xop instOp : Expr)
+    (cell : Cell) (V : Expr) : MetaM (Array CopyOut) := do
+  let some lhs := canonLhs tmpls cell X inst Xop instOp | throwError "no template for {cell.head}"
+  let srcTy ← mkEq lhs V
+  let mut out := #[]
+  for E in eqs do
+    for r in [false, true] do
+      let premise : Option CopyPremise := match E.premise with
+        | .atom k => some (.atom k r)
+        | .always _ => if r then none else some .always
+        | .anti _ => if r then none else some .anti
+      let some prem := premise | continue
+      for (toLeft, step) in E.steps do
+        let (src, dst) := if toLeft then (E.rhs, E.lhs) else (E.lhs, E.rhs)
+        let (some sc, some dc) := (src.cellAt r, dst.cellAt r) | continue
+        unless sc == cell do continue
+        let (R', inst') := if r then (Xop, instOp) else (X, inst)
+        let ty ← instantiateForall (← inferType (mkConst step)) #[R', inst', V]
+        let some (_, _, V') := ty.bindingBody!.bindingBody!.eq? | continue
+        -- the premise's statement at the ring, if any
+        let eTy? : Option Expr ← match E.premise with
+          | .atom _ => pure (some (E.pred.beta #[R', inst']))
+          | .always _ => pure none
+          | .anti _ => pure (some (← mkAppM ``Nonempty
+              #[← mkAppOptM `RingEquiv #[X, Xop, none, none, none, none]]))
+        let pfOf (hE hs : Expr) : MetaM (Expr × Expr) := do
+          let hE := match E.premise with
+            | .atom _ => hE
+            | .always pf => mkApp2 pf X inst
+            | .anti pf => mkApp3 pf X inst hE
+          simplify X V' (mkAppN (mkConst step) #[R', inst', V, hE, hs])
+        let (W, pf) ← withLocalDeclD `hs srcTy fun hs => do
+          match eTy? with
+          | some eTy => withLocalDeclD `hE eTy fun hE => do
+              let (W, pf) ← pfOf hE hs
+              return (W, ← mkLambdaFVars #[hE, hs] pf)
+          | none => do
+              let (W, pf) ← pfOf hs hs
+              return (W, ← mkLambdaFVars #[hs] pf)
+        out := out.push { premise := prem, dst := dc, W, premTy := eTy?, pf
+                          label := E.label ++ if r then " (on the right)" else "" }
+  return out
+
+/-- A copy of local value `src` to local value `dst` of one ring, along the equation `label`. -/
+structure LocalCopy where
+  premise : CopyPremise
+  src : Nat
+  dst : Nat
+  label : String
+  deriving Inhabited
+
+/-- A `@[dart_ring_fact]` of a ring, as a start of the copies: its cell and canonical value, and
+its local atom if it is ring-specific. -/
+structure StartFact where
+  name : Name
+  cell : Cell
+  str : String
+  atom : Option Nat
+  deriving Inhabited
+
+/-- Ring `n`'s local statements and how they come about, with the terms the tables and the
+closure's input need. -/
+structure RingLocals where
+  atoms : Array LocalAtom := #[]
+  /-- `fun p : Param => stmt`, for `RingEntry.locals`. -/
+  entries : Array Expr := #[]
+  /-- The ring's `@[dart_ring_fact]`s, in order, that have a canonical form. -/
+  starts : Array StartFact := #[]
+  /-- The ring-specific facts: the local atom and `∀ p, stmt p`'s proof. -/
+  units : Array (Name × Nat × Expr) := #[]
+  /-- The copies, with the proof `∀ p, E p → src p → dst p` (or `∀ p, src p → dst p`). -/
+  copies : Array (LocalCopy × Expr) := #[]
+  deriving Inhabited
+
+/-- At most this many local statements per ring; more means the copies don't terminate. -/
+def maxLocals : Nat := 2000
+
+/-- Ring `ring`'s local statements: from `facts` (the ring's `@[dart_ring_fact]`s, each with
+whether it is ring-specific), copied along `eqs` (`copySteps`) until no new value comes up. -/
+def ringLocals (tmpls : Array (Name × Expr × Bool)) (eqs : Array VEq) (ring : DartRingEntry)
+    (facts : Array (Name × Bool)) : MetaM RingLocals := do
+  let c ← instZero ring.name
+  let (P, s) ← if ring.family then paramOf ring.name else pure (mkConst ``PUnit [2], Level.zero)
+  let U := if ring.family then mkApp (mkConst ``ULift [1, s]) P else mkConst ``PUnit [2]
+  withLocalDeclD `prm P fun prm => do
+  let X ← ringCarrier (if ring.family then mkApp c prm else c)
+  let inst ← synthInstance (mkApp (mkConst `Ring [0]) X)
+  let (Xop, instOp) ← ringOp X
+  -- `e`, about `prm`, as a function of a member `p : U`
+  let close (e : Expr) : MetaM Expr := withLocalDeclD `p U fun p => do
+    let e := if ring.family then e.replaceFVar prm (mkApp2 (mkConst ``ULift.down [1, s]) P p) else e
+    mkLambdaFVars #[p] e
+  let mut out : RingLocals := {}
+  let mut values : Array Expr := #[]
+  -- by cell, value and the value printed (`Expr` equality ignores binder names, printing doesn't)
+  let mut index : Std.HashMap (Cell × Expr × String) Nat := {}
+  -- the facts
+  for (name, specific) in facts do
+    let fc ← instZero name
+    let (e, pf) ← if ring.family then pure (← instantiateForall (← inferType fc) #[prm], mkApp fc prm)
+      else pure (← inferType fc, fc)
+    let some (cell, V, str, pf) ← toCanon tmpls X inst Xop instOp e pf | continue
+    let mut atom := none
+    if specific then
+      let j ← match index[(cell, V, str)]? with
+        | some j => pure j
+        | none => do
+          let some lhs := canonLhs tmpls cell X inst Xop instOp | continue
+          unless ← lhsIs lhs (if cell.op then Xop else X) cell.head do
+            throwError "{ring.name}: the local statement of {name} doesn't match its label"
+          let j := out.atoms.size
+          out := { out with atoms := out.atoms.push ⟨cell, str⟩,
+                            entries := out.entries.push (← close (← mkEq lhs V)) }
+          values := values.push V
+          index := index.insert (cell, V, str) j
+          pure j
+      out := { out with units := out.units.push (name, j, ← close pf) }
+      atom := some j
+    out := { out with starts := out.starts.push ⟨name, cell, str, atom⟩ }
+  -- the copies, to a fixpoint
+  let mut i := 0
+  while i < out.atoms.size do
+    for cp in ← copySteps tmpls eqs X inst Xop instOp out.atoms[i]!.cell values[i]! do
+      let wStr ← ppValue cp.W
+      let j ← match index[(cp.dst, cp.W, wStr)]? with
+        | some j => pure j
+        | none => do
+          let some dLhs := canonLhs tmpls cp.dst X inst Xop instOp
+            | throwError "{ring.name}: no template for {cp.dst.head}"
+          unless ← lhsIs dLhs (if cp.dst.op then Xop else X) cp.dst.head do
+            throwError "{ring.name}: a local statement about {cp.dst.head} doesn't match its label"
+          let j := out.atoms.size
+          if j ≥ maxLocals then throwError "{ring.name}: more than {maxLocals} local values"
+          out := { out with atoms := out.atoms.push ⟨cp.dst, wStr⟩,
+                            entries := out.entries.push (← close (← mkEq dLhs cp.W)) }
+          values := values.push cp.W
+          index := index.insert (cp.dst, cp.W, wStr) j
+          pure j
+      out := { out with copies := out.copies.push (⟨cp.premise, i, j, cp.label⟩, ← close cp.pf) }
+    i := i + 1
+  return out
+
+/-! ### Uniform values
+
+The value statements are copied along the same equations, by the same lemmas (`copySteps`), at a
+ring `R` standing for every ring. A *reading* `(k, r)` is value statement `k` on side `r` (the
+right only for a statement about `R`), with its canonical cell and value at `R` (`toCanon`). A copy
+of a reading to the value `W` on cell `c` lands on every reading of `c` whose value equals `W`: the
+same up to `isDefEq` (for a dimension, also printed the same), or, for a subset, by `opSetCloser`
+(`op '' ↑⊥ = ↑⊥`, `↑⊥ = {0}`, `op '' Set.univ = Set.univ`). It also registers a new value
+statement, unless a reading of `c` prints the same: the source statement's value at `R` with `c`'s
+head (`head R = I` when the value is an ideal's set and some statement about `head` has that form),
+read on `c`'s side, when its reading equals `W` as above. A value that stays an ideal's set on a
+head stated as a set (`nilpotents R = ↑⊥`) is registered only if the copy lands nowhere else. New
+statements are read and copied in turn, until nothing new comes up; more than `maxVals` value
+statements stops the run. Each copy is a rule `E ∧ S → S'` (`S → S'` along a symmetry,
+`P_162 ∧ S → S'` along a dimension's anti-automorphic side move), proved from the copy lemma. -/
+
+/-- A copy between the readings `src` and `dst` (`(k, r)`) of two value statements, with the proof
+`∀ R [Ring R] [Nontrivial R], E ∧ S → S'` (`S → S'` without a premise statement). -/
+structure UniformCopy where
+  premise : CopyPremise
+  src : Nat × Bool
+  dst : Nat × Bool
+  pf : Expr
+  label : String
+  deriving Inhabited
+
+/-- At most this many value statements; more means the uniform copies don't terminate. -/
+def maxVals : Nat := 1000
+
+/-- A proof of the value statement `e` (`lhs = v`) from `pf`, a proof of its canonical form
+(`toCanon`): `e` itself, or for an ideal `↑lhs = ↑v`. -/
+def fromCanon (e pf : Expr) : MetaM Expr := do
+  let some (_, lhs, rhs) := e.eq? | throwError "not an equation: {e}"
+  if ← isDefEq (← inferType pf) e then return ← mkExpectedTypeHint pf e
+  let iff ← mkAppOptM `SetLike.coe_set_eq #[none, none, none, lhs, rhs]
+  mkExpectedTypeHint (← mkAppM ``Iff.mp #[iff, pf]) e
+
+/-- What `uniformCopies` found. -/
+structure UniformResult where
+  copies : Array UniformCopy
+  /-- The rounds of new value statements: statements registered from copies of the first ones are
+  round 1, from copies of those round 2, and so on. -/
+  rounds : Nat
+  /-- The copies that land on no reading and register none (listed with `CLOSURE_DEBUG`). -/
+  dropped : Nat
+
+/-- The uniform copies along `eqs`, to a fixpoint, registering the new value statements in `reg`
+(see "Uniform values" above). -/
+def uniformCopies (tmpls : Array (Name × Expr × Bool)) (eqs : Array VEq) (reg : Registry) :
+    MetaM UniformResult :=
+  withLocalDeclD `R (mkSort Level.one) fun R =>
+  withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst =>
+  withLocalDecl `nt .instImplicit (mkApp (mkConst `Nontrivial [0]) R) fun nt => do
+    let (Rop, instOp) ← ringOp R
+    let onSide (pred : Expr) (r : Bool) : Expr := pred.beta (if r then #[Rop, instOp] else #[R, inst])
+    -- the canonical cell and value of `pred` read on side `r`
+    let canonOf (pred : Expr) (aboutOp r : Bool) : MetaM (Option (Cell × Expr)) := do
+      if aboutOp && r then return none
+      let e := onSide pred r
+      withLocalDeclD `h e fun h => do
+        return (← toCanon tmpls R inst Rop instOp e h).map fun (c, V, _, _) => (c, V)
+    let isDim (cell : Cell) : Bool := (tmpls.find? (·.1 == cell.head)).any (·.2.2)
+    -- a proof of `W = V` for two values of `cell`, if they are equal (see above)
+    let mut eqCache : Std.HashMap (Expr × Expr) (Option Expr) := {}
+    let equal (cell : Cell) (W V : Expr) : MetaM (Option Expr) := do
+      if isDim cell then
+        unless (← ppValue W) == (← ppValue V) && (← isDefEq W V) do return none
+        return some (← mkExpectedTypeHint (← mkEqRefl W) (← mkEq W V))
+      if ← isDefEq W V then return some (← mkExpectedTypeHint (← mkEqRefl W) (← mkEq W V))
+      let goal ← mkForallFVars #[R, inst] (← mkEq W V)
+      return (← proveByTactic goal opSetCloser).map (mkApp2 · R inst)
+    -- the readings of each cell: statement, side, value
+    let mut byCell : Std.HashMap Cell (Array (Nat × Bool × Expr)) := {}
+    -- the readings to copy, with the round their statement came up in
+    let mut queue : Array (Nat × Bool × Cell × Expr × Nat) := #[]
+    let mut nRead := 0
+    let mut round := 0
+    let mut rounds := 0
+    let mut dropped := 0
+    let mut copies : Array UniformCopy := #[]
+    let mut seen : Std.HashSet (CopyPremise × (Nat × Bool) × (Nat × Bool)) := {}
+    let mut i := 0
+    while true do
+      -- read the statements not read yet
+      while nRead < (← reg.get).size do
+        let q := (← reg.get)[nRead]!
+        unless q.isEq do
+          for r in [false, true] do
+            if let some (c, V) ← canonOf q.pred q.aboutOp r then
+              byCell := byCell.insert c ((byCell.getD c #[]).push (nRead, r, V))
+              queue := queue.push (nRead, r, c, V, round)
+        nRead := nRead + 1
+      let some (k, r, cell, V, rd) := queue[i]? | break
+      i := i + 1
+      rounds := max rounds rd
+      round := rd + 1
+      let q := (← reg.get)[k]!
+      for cp in ← copySteps tmpls eqs R inst Rop instOp cell V do
+        let mut targets : Array (Nat × Bool × Expr) := #[]
+        for (k', r', V') in byCell.getD cp.dst #[] do
+          let key := (cp.W, V')
+          let pf? ← match eqCache[key]? with
+            | some pf? => pure pf?
+            | none => do
+              let pf? ← equal cp.dst cp.W V'
+              eqCache := eqCache.insert key pf?
+              pure pf?
+          if let some pf := pf? then targets := targets.push (k', r', pf)
+        -- the source's value at `R` with the target's head, read on the target's side: a new
+        -- value statement unless a reading of the target cell already states it
+        let mut new? : Option (Expr × Expr) := none
+        if let some (_, Vr) ← (if q.aboutOp then pure none else canonOf q.pred false false) then
+          let mut e? : Option Expr := none
+          if Vr.isAppOfArity `SetLike.coe 4 then
+            let I := Vr.appArg!
+            for p in ← reg.get do
+              unless p.head == cp.dst.head && !p.aboutOp && !p.isEq do continue
+              let some (_, lhs, _) := (onSide p.pred false).eq? | continue
+              if ← isDefEq (← inferType lhs) (← inferType I) then
+                e? := some (← mkEq lhs I)
+                break
+          if e?.isNone then
+            if let some lhs := canonLhs tmpls ⟨cp.dst.head, false⟩ R inst Rop instOp then
+              if ← isDefEq (← inferType lhs) (← inferType Vr) then e? := some (← mkEq lhs Vr)
+          if let some e := e? then
+            if let some (c', V'') ← canonOf (← mkLambdaFVars #[R, inst] e) false cp.dst.op then
+              if c' == cp.dst then
+                let str ← ppValue V''
+                let mut stated := false
+                for (_, _, V') in byCell.getD cp.dst #[] do
+                  if (← ppValue V') == str && (← isDefEq V' V'') then stated := true; break
+                -- an ideal's set on a head stated as a set (`↑⊥` for `{0}`) only if nothing else
+                -- states the copy
+                let coerced := (e.getArg! 2).isAppOfArity `SetLike.coe 4
+                unless stated || (coerced && !targets.isEmpty) do
+                  if let some pf ← equal cp.dst cp.W V'' then new? := some (e, pf)
+        if let some (e, pf) := new? then
+          if (← reg.get).size ≥ maxVals then
+            throwError "more than {maxVals} value statements: the uniform copies don't terminate"
+          let k' ← register reg R inst e false
+          targets := targets.push (k', cp.dst.op, pf)
+          -- read it now, so that later copies land on it
+          let p := (← reg.get)[k']!
+          for r' in [false, true] do
+            if let some (c, V) ← canonOf p.pred false r' then
+              byCell := byCell.insert c ((byCell.getD c #[]).push (k', r', V))
+              queue := queue.push (k', r', c, V, round)
+          nRead := k' + 1
+        if targets.isEmpty then
+          dropped := dropped + 1
+          if (← IO.getEnv "CLOSURE_DEBUG").isSome then
+            IO.eprintln s!"  no value statement for the copy of ({k}, {r}) to {cp.dst.head} \
+              (op {cp.dst.op}) along {cp.label}: {← ppValue cp.W}"
+        for (k', r', hEq) in targets do
+          if (k', r') == (k, r) || seen.contains (cp.premise, (k, r), (k', r')) then continue
+          seen := seen.insert (cp.premise, (k, r), (k', r'))
+          let srcE := onSide q.pred r
+          let dstE := onSide (← reg.get)[k']!.pred r'
+          let hTy ← match cp.premTy with
+            | some p => pure (mkAnd p srcE)
+            | none => pure srcE
+          let pf ← withLocalDeclD `h hTy fun hh => do
+            let (hE?, hs) ← match cp.premTy with
+              | some _ => pure (some (← mkAppM ``And.left #[hh]), ← mkAppM ``And.right #[hh])
+              | none => pure (none, hh)
+            let some (_, _, _, hc) ← toCanon tmpls R inst Rop instOp srcE hs
+              | throwError "value statement {k} has no canonical form"
+            let step := match hE? with
+              | some hE => cp.pf.beta #[hE, hc]
+              | none => cp.pf.beta #[hc]
+            let pf ← fromCanon dstE (← mkEqTrans step hEq)
+            mkLambdaFVars #[R, inst, nt, hh] pf
+          copies := copies.push { premise := cp.premise, src := (k, r), dst := (k', r'), pf
+                                  label := cp.label }
+    return { copies, rounds, dropped }
+
 /-! ### Everything -/
 
 /-- What a run produced, for the JSON output. -/
@@ -727,10 +1330,9 @@ structure Output where
   propNames : Array Name
   /-- The value statements, atom `propNames.size + k` being `vals[k]`. -/
   vals : Array ValPred
-  /-- Whether `vals[k]` passed `valueLabelOK`; the output prints no value for one that didn't. -/
-  valOK : Array Bool
   /-- The two sides of each value statement, as `valueSides` reads them. -/
   valSides : Array ValueSides
+  /-- The declarations the closure doesn't cover. -/
   skips : Array Skip
   state : DartLean.Closure.State
   /-- Whether each ring is a family (`R_n.Param`). -/
@@ -748,6 +1350,15 @@ structure Output where
   linkNames : Array Name
   /-- The closure's state with the step that decided each fact; agrees with `state`. -/
   trace : Trace.TState
+  /-- Each value statement's canonical cell and value, read on the left and on the right. -/
+  uniformCanon : Array (Option (Cell × String) × Option (Cell × String))
+  /-- The atoms below this are properties and value statements; local atom `j` is `nAtoms + j`. -/
+  nAtoms : Nat
+  /-- Each ring's local statements and its `@[dart_ring_fact]`s (`atoms`, `starts`). -/
+  locals : Array RingLocals
+  /-- The ring behind each group of `input.ringSchemas`, and each ring schema's copy. -/
+  ringRuleNames : Array Name
+  ringCopies : Array (Array (Nat × LocalCopy))
 
 /-- The number of passes the closure may make; it stops as soon as one changes nothing. -/
 def fuel : Nat := 10000
@@ -764,8 +1375,7 @@ unsafe def run : MetaM Output := do
   let ringIdx : NameMap Nat :=
     (rings.foldl (init := (({} : NameMap Nat), 0)) fun (m, i) r => (m.insert r.name i, i + 1)).1
   let skips ← IO.mkRef (#[] : Array Skip)
-  let skip (decl : Name) (reason : String) (byDesign := false) : MetaM Unit :=
-    skips.modify (·.push ⟨decl.toString, reason, byDesign⟩)
+  let skip (decl : Name) (reason : String) : MetaM Unit := skips.modify (·.push ⟨decl.toString, reason⟩)
   let nProps := props.size
   let nPropsE := mkApp (thy "Tables.nProps") tablesE
   -- `m < tables.nProps`, by evaluation
@@ -783,6 +1393,8 @@ unsafe def run : MetaM Output := do
     parsed := parsed.push (t.name, ← parseTheorem propIdx nProps (lookupVal reg true true) t.name)
   let valueFacts ← extractDartRingFacts
   let mut factAtoms := #[]
+  -- each ring's facts, and whether each is ring-specific (no value statement matches it)
+  let mut ringFacts : Array (Array (Name × Bool)) := rings.map fun _ => #[]
   for f in valueFacts do
     let some n := ringIdx.find? f.ringName | continue
     let factC ← instZero f.name
@@ -798,86 +1410,65 @@ unsafe def run : MetaM Output := do
       let some (k, r) ← lookupFact reg car instC e f.op | return none
       return some (k, r, ← mkLambdaFVars #[p] arg)
     match r? with
-    | some (k, r, lam) => factAtoms := factAtoms.push (n, k, r, lam, f.name)
-    | none => pure ()
-  -- an equation `f R = g R` copies the values of `f` to `g`, and back: a statement `f R = v[R]`
-  -- (`v` may mention the ring) gives `g R = v[R]`, registered if new, by `Eq.trans`; and any
-  -- statement about `f` (also an ideal's `f R = ⊥` against `↑(f R)`, or one about `Rᵐᵒᵖ` against
-  -- `op ⁻¹' f Rᵐᵒᵖ`) gives the statements about `g` that `copyTactic` proves. A copy is
-  -- `(equation, source, its side, target, its side, proof)`.
-  let mut copies : Array (Nat × Nat × Bool × Nat × Bool × Expr) := #[]
-  let nRegistered := (← reg.get).size
-  for h : i in [0:nRegistered] do
-    let E := (← reg.get)[i]!
-    unless E.isEq && !E.aboutOp do continue
-    let (fL, gL) ← lambdaTelescope E.pred fun xs body => do
-      pure (← mkLambdaFVars xs (body.getArg! 1), ← mkLambdaFVars xs (body.getArg! 2))
-    for (src, dst, toLeft) in [(fL, gL, false), (gL, fL, true)] do
-      let info (side : Expr) : MetaM (Option Name × Bool) := lambdaTelescope side fun xs b =>
-        pure (findHead? b, mentionsOp xs[0]! b)
-      let (some srcHead, srcOp) ← info src | continue
-      let (some dstHead, dstOp) ← info dst | continue
-      -- including the statements the other direction registered
-      for h' : k in [0:(← reg.get).size] do
-        let q := (← reg.get)[k]!
-        unless !q.isEq && !q.aboutOp && q.head == srcHead do continue
-        -- the same left side: `g R = v[R]`, registered if new
-        let mut viaEq := none
-        if !srcOp && !dstOp then
-          if ← isDefEq (← lhsOf q.pred) src then
-            let r? ← lambdaTelescope q.pred fun xs body => do
-              let (R, inst) := (xs[0]!, xs[1]!)
-              let d := dst.beta #[R, inst]
-              let v := body.getArg! 2
-              unless ← isDefEq (← inferType v) (← inferType d) do return none
-              let some (t, _) ← lookupVal reg true false R inst (← mkEq d v) | return none
-              let pf ← withLocalDecl `nt .instImplicit (mkApp (mkConst `Nontrivial [0]) R) fun nt => do
-                let hTy := mkAnd (E.pred.beta #[R, inst]) body
-                withLocalDeclD `h hTy fun hh => do
-                  let hE ← mkAppM ``And.left #[hh]
-                  let hv ← mkAppM ``And.right #[hh]
-                  let body ← if toLeft then mkEqTrans hE hv else mkEqTrans (← mkEqSymm hE) hv
-                  mkLambdaFVars #[R, inst, nt, hh] body
-              return some (t, pf)
-            if let some (t, pf) := r? then
-              copies := copies.push (i, k, false, t, false, pf)
-              viaEq := some t
-        -- every other statement about `g` that a tactic proves
-        for h'' : t in [0:(← reg.get).size] do
-          let tq := (← reg.get)[t]!
-          unless !tq.isEq && !tq.aboutOp && tq.head == dstHead && viaEq != some t do continue
-          let goal ← withLocalDeclD `R (mkSort Level.one) fun R =>
-            withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst =>
-            withLocalDecl `nt .instImplicit (mkApp (mkConst `Nontrivial [0]) R) fun nt => do
-              let (Rop, instOp) ← ringOp R
-              let onSide (p : Expr) (op : Bool) := p.beta (if op then #[Rop, instOp] else #[R, inst])
-              mkForallFVars #[R, inst, nt] (mkForall `h .default
-                (mkAnd (E.pred.beta #[R, inst]) (onSide q.pred srcOp)) (onSide tq.pred dstOp))
-          if let some pf ← proveByTactic goal (copyTactic toLeft dstOp) then
-            copies := copies.push (i, k, srcOp, t, dstOp, pf)
+    | some (k, r, lam) =>
+      factAtoms := factAtoms.push (n, k, r, lam, f.name)
+      ringFacts := ringFacts.modify n (·.push (f.name, false))
+    | none => ringFacts := ringFacts.modify n (·.push (f.name, true))
+  progress s!"{(← reg.get).size} value statements registered, {factAtoms.size} subset/dimension \
+    facts read"
+  -- the equations, then the value statements' copies along them, to a fixpoint
+  let tmpls ← templates
+  let eqs ← equations tmpls (← reg.get)
+  let nBefore := (← reg.get).size
+  let uni ← uniformCopies tmpls eqs reg
   let vals ← reg.get
-  progress s!"{vals.size} value statements registered, {factAtoms.size} subset/dimension facts read"
+  progress s!"{eqs.size} equations; {uni.copies.size} value copies, registering \
+    {vals.size - nBefore} value statements in {uni.rounds} rounds ({uni.dropped} copies landing on \
+    no value statement)"
   if (← IO.getEnv "CLOSURE_DEBUG").isSome then
     for q in vals do IO.eprintln s!"  {q.head} aboutOp={q.aboutOp} eq={q.isEq} = {q.value}"
+    for E in eqs do IO.eprintln s!"  equation {E.label}: {E.steps.size} copy lemmas"
+    for u in uni.copies do IO.eprintln s!"  copy {u.src} → {u.dst} along {u.label}"
+  for h : k in [0:vals.size] do
+    if let some err ← valueLabelError? vals[k] then
+      throwError "value statement {k} ({vals[k].head} = {vals[k].value}) doesn't say what its \
+        label prints: {err}"
+  let valSides ← vals.mapM valueSides
+  let nAtoms := nProps + vals.size
+  -- local statements: the ring-specific facts and their copies along the equations
+  let mut locals : Array RingLocals := #[]
+  for h : n in [0:rings.size] do
+    locals := locals.push (← ringLocals tmpls eqs rings[n] ringFacts[n]!)
+  progress s!"{locals.foldl (· + ·.atoms.size) 0} local values, \
+    {locals.foldl (· + ·.copies.size) 0} copies"
+  -- each value statement's canonical cell and value, read on the left and on the right
+  let uniformCanon ← vals.mapM fun q => do
+    if q.isEq then return (none, none)
+    withLocalDeclD `R (mkSort Level.one) fun R =>
+    withLocalDecl `inst .instImplicit (mkApp (mkConst `Ring [0]) R) fun inst => do
+      let (Rop, instOp) ← ringOp R
+      let read (r : Bool) : MetaM (Option (Cell × String)) := do
+        if q.aboutOp && r then return none
+        let e := q.pred.beta (if r then #[Rop, instOp] else #[R, inst])
+        withLocalDeclD `h e fun h => do
+          return (← toCanon tmpls R inst Rop instOp e h).map fun (c, _, str, _) => (c, str)
+      return (← read false, ← read true)
   -- tables
   let rpTy := mkConst `DartLean.RingProperty [0]
   let predTy := thy "Pred"
   let propExprs ← props.mapM fun p => do
     let c ← instZero p.name
     return if p.symmetric then mkApp (mkConst `DartLean.SymmetricRingProperty.toRingProperty [0]) c else c
-  let ringExprs ← rings.mapM ringEntry
-  let tablesVal := mkApp4 (thy "Tables.mk") (buildTree (thy "RingEntry") 2 ringExprs 0 0)
-    (buildTree rpTy 1 propExprs 0 0) (natE nProps) (buildTree predTy 1 (vals.map (·.pred)) 0 0)
+  let mut ringExprs := #[]
+  for h : n in [0:rings.size] do
+    ringExprs := ringExprs.push (← ringEntry rings[n] locals[n]!.entries)
+  let tablesVal := mkAppN (thy "Tables.mk") #[buildTree (thy "RingEntry") 2 ringExprs 0 0,
+    buildTree rpTy 1 propExprs 0 0, natE nProps, buildTree predTy 1 (vals.map (·.pred)) 0 0,
+    natE vals.size]
   addDecl (.defnDecl (mkDefinitionValEx `DartClosure.tables [] (thy "Tables") tablesVal .abbrev
     .safe [`DartClosure.tables]))
   progress "tables built"
-  checkLabels rings (props.map (·.name)) vals
-  let valOK ← vals.mapM valueLabelOK
-  let valSides ← vals.mapM valueSides
-  for h : k in [0:vals.size] do
-    unless valOK[k]! do
-      skip (.mkSimple s!"value statement {k}") s!"its label ({vals[k].head} = {vals[k].value}) \
-        doesn't match its statement; none of its values are printed"
+  checkLabels rings (props.map (·.name)) vals (locals.map (·.entries))
   progress "labels checked"
   -- units, one group per ring
   let pfTy := mkConst ``PropertyFact
@@ -891,7 +1482,7 @@ unsafe def run : MetaM Output := do
   let mut unitItems : Array (Array (Expr × Expr × String)) := rings.map fun _ => #[]
   for f in facts do
     let (some m, some n) := (propIdx.find? f.propName, ringIdx.find? f.ringName)
-      | skip f.name "unknown ring or property"
+      | throwError "{f.name}: unknown ring or property"
     let r := f.side matches .right
     let factC ← instZero f.name
     let lam ← withLocalDeclD `p (paramE n) fun p => do
@@ -908,6 +1499,12 @@ unsafe def run : MetaM Output := do
     unitItems := unitItems.modify n (·.push (mkProdE pfTy boolTy (pfE n (nProps + k) r) (boolE true),
       mkApp5 (thy "Tables.holds_true") tablesE (natE n) (natE (nProps + k)) (boolE r) lam,
       name.toString))
+  for h : n in [0:rings.size] do
+    for (name, j, lam) in locals[n]!.units do
+      unitItems := unitItems.modify n (·.push
+        (mkProdE pfTy boolTy (pfE n (nAtoms + j) false) (boolE true),
+          mkApp5 (thy "Tables.holds_true") tablesE (natE n) (natE (nAtoms + j)) (boolE false) lam,
+          name.toString))
   -- a commutative ring has `P_1`
   for h : n in [0:rings.size] do
     unless rings[n].commutative do continue
@@ -926,7 +1523,7 @@ unsafe def run : MetaM Output := do
   let mut unitGroups := #[]
   let unitNames := rings.map (·.name)
   for h : n in [0:rings.size] do
-    let (l, pf) ← checkedGroup (`DartClosure.units ++ rings[n].name) pairTy unitP unitItems[n]! skips
+    let (l, pf) ← checkedGroup (`DartClosure.units ++ rings[n].name) pairTy unitP unitItems[n]!
     unitGroups := unitGroups.push (l, pf)
   progress "units checked"
   -- rules: theorems, symmetric properties, anti-automorphic rings, value exclusions and copies
@@ -971,42 +1568,47 @@ unsafe def run : MetaM Output := do
   -- Every group `ruleGroup` returns is pushed onto `schemaGroups`, so `ruleNames` lines up with it.
   let ruleNames ← IO.mkRef (#[] : Array Name)
   let ruleGroup (name : Name) (H C : Expr) (iff : Bool) (pf : Expr) (anti := false) :
-      MetaM (Option (Expr × Expr)) := do
+      MetaM (Expr × Expr) := do
+    -- a rule is about every ring: its formulas mention no local atom
+    for m? in fmlAtoms H ++ fmlAtoms C do
+      let some m := m? | throwError "rule {name}: an atom that isn't a numeral"
+      unless m < nAtoms do
+        throwError "rule {name} mentions atom {m}, a ring's local atom (those start at {nAtoms}); \
+          a rule is about every ring, so its formulas must stay below {nAtoms}"
     let ruleTy := mkApp4 (thy "Tables.Rule") tablesE H C (boolE iff)
     if let some err ← tryThm name ruleTy pf then
-      skip name err
-      return none
+      throwError "the kernel rejected the rule {name}: {err}"
     ruleNames.modify (·.push name)
     let ss := mkApp5 (mkConst ``ruleSchemas) (natE nProps) invE H C (boolE iff)
+    -- the formulas mention no local atom, by evaluation
+    let hb := mkApp2 (mkConst ``Eq.refl [1]) (mkConst ``Bool) (mkConst ``Bool.true)
     let ssPf := mkAppN (thy "Tables.ruleSchemas_valid")
-      #[tablesE, invE, mkConst `DartClosure.opOp_inv, H, C, boolE iff, mkConst name]
+      #[tablesE, invE, mkConst `DartClosure.opOp_inv, H, C, boolE iff, hb, mkConst name]
     if anti then
-      return some (mkApp3 (mkConst ``withAnti) (natE iA) (natE nProps) ss,
+      return (mkApp3 (mkConst ``withAnti) (natE iA) (natE nProps) ss,
         mkAppN (thy "Tables.withAnti_valid") #[tablesE, natE iA, ltPf iA,
           mkConst `DartClosure.P_162_eq, ss, ssPf])
-    return some (ss, ssPf)
+    return (ss, ssPf)
   let mut schemaGroups := #[]
   for (t, res) in parsed do
     match res with
-    | .error err => skip t err (byDesign := true)
+    | .error err => skip t err
     | .ok (H, C, iff, pf) =>
-      if let some g ← ruleGroup (`DartClosure.rule ++ t) H C iff pf (anti := true) then
-        schemaGroups := schemaGroups.push g
+      schemaGroups := schemaGroups.push (← ruleGroup (`DartClosure.rule ++ t) H C iff pf (anti := true))
   let atomE (m : Nat) (r : Bool) := mkApp2 (mkConst ``Fml.atom) (natE m) (boolE r)
   for h : m in [0:props.size] do
     let reflE := mkApp2 (mkConst ``Eq.refl [2]) rpTy (propE m)
     if props[m].symmetric then
       let pf := mkAppN (thy "Tables.rule_symm") #[tablesE, natE m, ltPf m, ← instZero props[m].name, reflE]
-      if let some g ← ruleGroup (`DartClosure.symm ++ props[m].name) (atomE m false) (atomE m true)
-          true pf then
-        schemaGroups := schemaGroups.push g
+      schemaGroups := schemaGroups.push
+        (← ruleGroup (`DartClosure.symm ++ props[m].name) (atomE m false) (atomE m true) true pf)
   for h : m in [0:props.size] do
     unless props[m].symmetric do
       let pf := mkAppN (thy "Tables.rule_anti")
         #[tablesE, natE iA, ltPf iA, mkConst `DartClosure.P_162_eq, natE m, ltPf m]
       let H := mkApp2 (mkConst ``Fml.and) (atomE iA false) (atomE m false)
-      if let some g ← ruleGroup (`DartClosure.anti ++ props[m].name) H (atomE m true) false pf then
-        schemaGroups := schemaGroups.push g
+      schemaGroups := schemaGroups.push
+        (← ruleGroup (`DartClosure.anti ++ props[m].name) H (atomE m true) false pf)
   -- a property whose definition includes commutativity implies `P_1` (`ofCommRingProperty`, ...)
   for h : m in [0:props.size] do
     if m == i₁ then continue
@@ -1019,9 +1621,8 @@ unsafe def run : MetaM Output := do
     let reflE := mkApp2 (mkConst ``Eq.refl [2]) rpTy (propE m)
     let pf := mkAppN (thy "Tables.rule_comm") #[tablesE, natE m, natE i₁, ltPf m, ltPf i₁, P, reflE,
       mkConst `DartClosure.P_1_eq, hc]
-    if let some g ← ruleGroup (`DartClosure.comm ++ props[m].name) (atomE m false) (atomE i₁ false)
-        false pf then
-      schemaGroups := schemaGroups.push g
+    schemaGroups := schemaGroups.push
+      (← ruleGroup (`DartClosure.comm ++ props[m].name) (atomE m false) (atomE i₁ false) false pf)
   -- two values of one subset/dimension exclude each other, when a tactic can tell them apart
   let ringBinders (k : Expr → Expr → Expr → MetaM Expr) : MetaM Expr :=
     withLocalDeclD `R (mkSort Level.one) fun R =>
@@ -1040,69 +1641,58 @@ unsafe def run : MetaM Output := do
       let some pf ← proveByTactic goal exclusionTactic | continue
       let H := atomE (nProps + i) false
       let C := mkApp (mkConst ``Fml.not) (atomE (nProps + j) false)
-      if let some g ← ruleGroup ((`DartClosure.excl).appendIndexAfter i |>.appendIndexAfter j) H C
-          false pf then
-        schemaGroups := schemaGroups.push g
-        excl := excl + 1
-  -- `f R = g R` and `f R = v` give `g R = v`, and back
-  for (e, src, srcR, dst, dstR, pf) in copies do
-    let H := mkApp2 (mkConst ``Fml.and) (atomE (nProps + e) false) (atomE (nProps + src) srcR)
-    -- the sides tell apart the two directions of an equation with one head on both sides
-    let name := (`DartClosure.copy).appendIndexAfter e |>.appendIndexAfter src
-      |>.appendIndexAfter dst |>.appendIndexAfter (2 * srcR.toNat + dstR.toNat)
-    if let some g ← ruleGroup name H (atomE (nProps + dst) dstR) false pf then
-      schemaGroups := schemaGroups.push g
-  -- a symmetric dimension has the same value on both sides, and so has any on an anti-automorphic
-  -- ring
-  let mut symm := 0
-  for h : k in [0:vals.size] do
-    let q := vals[k]
-    unless !q.isEq && !q.aboutOp do continue
-    let some (_, symTerms, antiTerms) := opEqTerms.find? (·.1 == q.head) | continue
-    let A := atomE (nProps + k) false
-    let B := atomE (nProps + k) true
-    unless symTerms.isEmpty do
-      let goal ← ringBinders fun R inst _ => do
-        let (Rop, instOp) ← ringOp R
-        pure (mkIff (q.pred.beta #[R, inst]) (q.pred.beta #[Rop, instOp]))
-      let tac := firstExact "intro R _ _; " symTerms fun t =>
-        s!"⟨fun h => Eq.trans ({t}) h, fun h => Eq.trans ({t}).symm h⟩"
-      if let some pf ← proveByTactic goal tac then
-        if let some g ← ruleGroup ((`DartClosure.valSymm).appendIndexAfter k) A B true pf then
-          schemaGroups := schemaGroups.push g
-          symm := symm + 1
-    for (fwd, H, C) in (if antiTerms.isEmpty then [] else [(true, A, B), (false, B, A)]) do
-      let goal ← ringBinders fun R inst _ => do
-        let (Rop, instOp) ← ringOp R
-        let (src, dst) := if fwd then (q.pred.beta #[R, inst], q.pred.beta #[Rop, instOp])
-          else (q.pred.beta #[Rop, instOp], q.pred.beta #[R, inst])
-        let anti ← mkAppM ``Nonempty #[← mkAppOptM `RingEquiv #[R, Rop, none, none, none, none]]
-        pure (mkForall `h .default (mkAnd anti src) dst)
-      let tac := firstExact "intro R _ _ h; obtain ⟨⟨φ⟩, h⟩ := h; " antiTerms fun t =>
-        if fwd then s!"Eq.trans ({t}) h" else s!"Eq.trans ({t}).symm h"
-      if let some pf ← proveByTactic goal tac then
-        let H' := mkApp2 (mkConst ``Fml.and) (atomE iA false) H
-        if let some g ← ruleGroup ((`DartClosure.valAnti).appendIndexAfter k |>.appendIndexAfter
-            (if fwd then 0 else 1)) H' C false pf then
-          schemaGroups := schemaGroups.push g
-          symm := symm + 1
-  -- a side-free subset has the same value on both sides
-  for h : k in [0:vals.size] do
-    let q := vals[k]
-    unless !q.isEq && !q.aboutOp do continue
-    let some (_, opEq, opEqPf) := sideFreeSubsets.find? (·.1 == q.head) | continue
-    let goal ← ringBinders fun R inst _ => do
-      let (Rop, instOp) ← ringOp R
-      pure (mkIff (q.pred.beta #[R, inst]) (q.pred.beta #[Rop, instOp]))
-    let tac := s!"(intro R _ _; have hE : {opEq} := ({opEqPf}); \
-      exact ⟨fun hq => (by {copyBody true true}), fun hq => (by {copyBody false false})⟩)"
-    if let some pf ← proveByTactic goal tac then
-      if let some g ← ruleGroup ((`DartClosure.valSymm).appendIndexAfter k)
-          (atomE (nProps + k) false) (atomE (nProps + k) true) true pf then
-        schemaGroups := schemaGroups.push g
-        symm := symm + 1
-  progress s!"{excl} value exclusions, {copies.size} value copies, {symm} value symmetries"
+      schemaGroups := schemaGroups.push
+        (← ruleGroup ((`DartClosure.excl).appendIndexAfter i |>.appendIndexAfter j) H C false pf)
+      excl := excl + 1
+  -- the value statements' copies along the equations, the symmetries included
+  for h : c in [0:uni.copies.size] do
+    let u := uni.copies[c]
+    let S := atomE (nProps + u.src.1) u.src.2
+    let (kind, H) := match u.premise with
+      | .atom k r => ("copy", mkApp2 (mkConst ``Fml.and) (atomE (nProps + k) r) S)
+      | .always => ("valSymm", S)
+      | .anti => ("valAnti", mkApp2 (mkConst ``Fml.and) (atomE iA false) S)
+    let name := (`DartClosure ++ .mkSimple kind).appendIndexAfter c
+    schemaGroups := schemaGroups.push
+      (← ruleGroup name H (atomE (nProps + u.dst.1) u.dst.2) false u.pf)
+  progress s!"{excl} value exclusions, {uni.copies.size} value copies"
   progress "rules checked"
+  -- ring schemas: the copies of local values, one group per ring
+  let slitE (m : Nat) (r pos : Bool) : Expr :=
+    mkApp3 (mkConst ``SLit.mk) (natE m) (boolE r) (boolE pos)
+  let slitTy := mkConst ``SLit
+  let schemaTy := mkApp (mkConst ``List [0]) slitTy
+  let rsTy := mkApp2 (mkConst ``Prod [0, 0]) natTy schemaTy
+  let rsP : Expr := .lam `x rsTy (mkApp3 (thy "Interp.RingSchemaValid" [1]) interpE
+    (mkApp3 (mkConst ``Prod.fst [0, 0]) natTy schemaTy (.bvar 0))
+    (mkApp3 (mkConst ``Prod.snd [0, 0]) natTy schemaTy (.bvar 0))) .default
+  let mut ringSchemaGroups := #[]
+  let mut ringRuleNames : Array Name := #[]
+  let mut ringCopies : Array (Array (Nat × LocalCopy)) := #[]
+  for h : n in [0:rings.size] do
+    let cps := locals[n]!.copies
+    if cps.isEmpty then continue
+    let items ← cps.mapM fun (c, hpf) => do
+      let src := slitE (nAtoms + c.src) false false
+      let dst := slitE (nAtoms + c.dst) false true
+      let (lits, pf) := match c.premise with
+        | .always => ([src, dst], mkAppN (thy "Tables.ringSchema_imp")
+            #[tablesE, natE n, natE (nAtoms + c.src), natE (nAtoms + c.dst), boolE false,
+              boolE false, hpf])
+        | .atom k r => ([slitE (nProps + k) r false, src, dst],
+            mkAppN (thy "Tables.ringSchema_imp₂") #[tablesE, natE n, natE (nProps + k),
+              natE (nAtoms + c.src), natE (nAtoms + c.dst), boolE r, boolE false, boolE false, hpf])
+        | .anti => ([slitE iA false false, src, dst], mkAppN (thy "Tables.ringSchema_imp₂")
+            #[tablesE, natE n, natE iA, natE (nAtoms + c.src), natE (nAtoms + c.dst),
+              boolE false, boolE false, boolE false, hpf])
+      let schema := lits.foldr (fun l acc => mkApp3 (mkConst ``List.cons [0]) slitTy l acc)
+        (mkApp (mkConst ``List.nil [0]) slitTy)
+      return (mkProdE natTy schemaTy (natE n) schema, pf, s!"{rings[n].name}: copy along {c.label}")
+    ringSchemaGroups := ringSchemaGroups.push
+      (← checkedGroup (`DartClosure.ringRules ++ rings[n].name) rsTy rsP items)
+    ringRuleNames := ringRuleNames.push rings[n].name
+    ringCopies := ringCopies.push (cps.map fun (c, _) => (n, c))
+  progress s!"{ringCopies.foldl (· + ·.size) 0} ring schemas checked"
   -- relations
   let linkTy := mkConst ``Link
   let linkP : Expr := .lam `lk linkTy (mkApp2 (thy "Interp.LinkValid" [1]) interpE (.bvar 0)) .default
@@ -1111,18 +1701,16 @@ unsafe def run : MetaM Output := do
   let mut links : Array (Link × Name × Expr) := #[]
   for e in ← extractDartRingRelations do
     let some k := relKindOf e.relationType
-      | skip e.name s!"the closure has no relation kind for {e.relationType}" (byDesign := true)
+      | skip e.name s!"the closure has no relation kind for {e.relationType}"
     let (some a, some b) := (ringIdx.find? e.first, ringIdx.find? e.second)
-      | skip e.name "unknown ring"
+      | throwError "{e.name}: unknown ring"
     let kE := relKindE k
     let try1 (name : Name) (has : Bool) : MetaM (Option Expr) := do
       let ty := mkAppN (thy (if has then "Tables.RelHas" else "Tables.RelLacks")) #[tablesE, kE, natE a, natE b]
-      let pf? ← try pure (some (← relProof rings e k a b has))
-        catch err => skip name (← err.toMessageData.toString); pure none
-      let some pf := pf? | return none
+      let pf ← try relProof rings e k a b has
+        catch err => throwError "{name}: can't build the relation's proof: {err.toMessageData}"
       if let some err ← tryThm name ty pf then
-        skip name err
-        return none
+        throwError "the kernel rejected {name}: {err}"
       return some (mkConst name)
     let hasPf ← if !(e.firstSide matches .member) then try1 (`DartClosure.relHas ++ e.name) true
       else pure none
@@ -1142,22 +1730,19 @@ unsafe def run : MetaM Output := do
         items := items.push (linkE a b k true, mkAppN (thy "Tables.linkValid_has")
           (ba.push (mkAppN (thy "Tables.relHas_symm") #[tablesE, natE a, natE b, h])), e.name.toString)
     if items.isEmpty then continue
-    let nSkips := (← skips.get).size
-    linkGroups := linkGroups.push (← checkedGroup (`DartClosure.links ++ e.name) linkTy linkP items skips)
+    linkGroups := linkGroups.push (← checkedGroup (`DartClosure.links ++ e.name) linkTy linkP items)
     linkNames := linkNames.push e.name
-    -- the links of a relation the kernel accepted whole (one rejected link drops them all here)
-    if (← skips.get).size == nSkips then
-      let mk (src dst : Nat) (v : Bool) : Link := { src, dst, kind := k, value := v }
-      if let some h := hasPf then
-        links := links.push (mk b a true, e.name, h)
-        if k == .morita then
-          links := links.push (mk b a false, e.name,
-            mkAppN (thy "Tables.relLacks_symm") #[tablesE, natE a, natE b, h])
-      if let some h := lacksPf then
-        links := links.push (mk a b false, e.name, h)
-        if k == .morita then
-          links := links.push (mk a b true, e.name,
-            mkAppN (thy "Tables.relHas_symm") #[tablesE, natE a, natE b, h])
+    let mk (src dst : Nat) (v : Bool) : Link := { src, dst, kind := k, value := v }
+    if let some h := hasPf then
+      links := links.push (mk b a true, e.name, h)
+      if k == .morita then
+        links := links.push (mk b a false, e.name,
+          mkAppN (thy "Tables.relLacks_symm") #[tablesE, natE a, natE b, h])
+    if let some h := lacksPf then
+      links := links.push (mk a b false, e.name, h)
+      if k == .morita then
+        links := links.push (mk a b true, e.name,
+          mkAppN (thy "Tables.relHas_symm") #[tablesE, natE a, natE b, h])
   progress "relations checked"
   -- meta-properties, one group per relation kind
   let kindTy := mkConst ``RelKind
@@ -1181,7 +1766,7 @@ unsafe def run : MetaM Output := do
   let mut mpGroups := #[]
   for h : i in [0:kinds.size] do
     mpGroups := mpGroups.push
-      (← checkedGroup ((`DartClosure.mps).appendIndexAfter i) kmTy mpP mpItems[i]! skips)
+      (← checkedGroup ((`DartClosure.mps).appendIndexAfter i) kmTy mpP mpItems[i]!)
   progress "meta-properties checked"
   -- the input, its validity, and soundness
   let outer (α P : Expr) (groups : Array (Expr × Expr)) : Expr × Expr :=
@@ -1191,14 +1776,16 @@ unsafe def run : MetaM Output := do
   let schemaTy := mkApp (mkConst ``List [0]) (mkConst ``SLit)
   let schemaP : Expr := .lam `s schemaTy (mkApp2 (thy "Interp.SchemaValid" [1]) interpE (.bvar 0)) .default
   let (schemasL, schemasPf) := outer schemaTy schemaP schemaGroups
+  let (ringSchemasL, ringSchemasPf) := outer rsTy rsP ringSchemaGroups
   let (linksL, linksPf) := outer linkTy linkP linkGroups
   let (mpsL, mpsPf) := outer kmTy mpP mpGroups
-  let inputVal := mkAppN (mkConst ``Input.mk) #[natE rings.size, unitsL, schemasL, linksL, mpsL]
+  let inputVal := mkAppN (mkConst ``Input.mk)
+    #[natE rings.size, unitsL, schemasL, ringSchemasL, linksL, mpsL]
   addAndCompile (.defnDecl (mkDefinitionValEx `DartClosure.input [] (mkConst ``Input) inputVal
     .abbrev .safe [`DartClosure.input]))
   let inputC := mkConst `DartClosure.input
   let valid := mkAppN (mkConst `DartLean.Closure.Input.Valid.mk [1])
-    #[interpE, inputC, unitsPf, schemasPf, linksPf, mpsPf]
+    #[interpE, inputC, unitsPf, schemasPf, ringSchemasPf, linksPf, mpsPf]
   if let some err ← tryThm `DartClosure.valid (← inferType valid) valid then
     throwError "DartClosure.valid rejected: {err}"
   let soundPf := mkAppN (mkConst `DartLean.Closure.closure_sound [1])
@@ -1207,13 +1794,14 @@ unsafe def run : MetaM Output := do
     throwError "DartClosure.sound rejected: {err}"
   let bad ← badAxioms `DartClosure.sound
   unless bad.isEmpty do throwError "DartClosure.sound uses the axioms {bad}"
-  progress "DartClosure.sound checked"
+  progress s!"DartClosure.sound checked, axioms {← collectAxioms `DartClosure.sound}"
   let state ← evalExpr DartLean.Closure.State (mkConst ``DartLean.Closure.State) (mkApp2 (mkConst ``closure) inputC (natE fuel))
   -- the same closure, recording why each fact is decided
   let input ← evalExpr Input (mkConst ``Input) inputC
   let ruleNames ← ruleNames.get
   unless input.schemas.length == ruleNames.size && input.links.length == linkNames.size &&
-      input.units.length == unitNames.size do
+      input.units.length == unitNames.size && input.ringSchemas.length == ringCopies.size &&
+      (input.ringSchemas.zip ringCopies.toList).all (fun (g, c) => g.length == c.size) do
     throwError "group names don't line up with the closure's input"
   let trace := Trace.closure input fuel
   unless Trace.agrees trace state do
@@ -1221,8 +1809,10 @@ unsafe def run : MetaM Output := do
   progress "closure traced"
   return { ringNames := rings.map (·.name)
            propNames := props.map (·.name)
-           vals, valOK, valSides
+           vals, valSides, uniformCanon
            skips := ← skips.get, state, links, input, unitNames, ruleNames, linkNames, trace
-           families := rings.map (·.family) }
+           families := rings.map (·.family), nAtoms
+           locals := locals.map fun l => { l with entries := #[], units := #[], copies := #[] }
+           ringRuleNames, ringCopies }
 
 end ComputeClosure

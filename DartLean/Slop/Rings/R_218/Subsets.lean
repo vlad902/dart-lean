@@ -4,11 +4,6 @@ public import DartLean.Slop.Rings.R_218.Def
 public import DartLean.Ring
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2Radical
-public import DartLean.Slop.MonoidAlgebra.GroupAlgebraStar
-public import DartLean.Slop.QuasiFrobenius.FrobeniusAlgebra
-public import DartLean.Slop.Framework.StarChirality
-public import DartLean.Slop.RingTheorems.T_100450
-public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 
@@ -98,38 +93,5 @@ theorem R_218_socle_op_eq :
     Ring.socle R_218ᵐᵒᵖ = Ideal.span
       ({MulOpposite.op (GroupAlgebraNorm.normElt (ZMod 2) (DihedralGroup 4))} : Set R_218ᵐᵒᵖ) :=
   GroupAlgebraF2.socle_op_eq_span_normElt (DihedralGroup 4)
-
-/-- `𝔽₂[D₄]` is left self-injective (a finite group algebra is quasi-Frobenius). -/
-private theorem R_218_P_80_left : P_80.left R_218 :=
-  (GroupAlgebraFrobenius.P_19_monoidAlgebra (ZMod 2) (DihedralGroup 4)).2
-
-/-- `𝔽₂[D₄]` is right self-injective (transport by the involution `g ↦ g⁻¹`). -/
-private theorem R_218_P_80_right : P_80.right R_218 :=
-  RingProperty.right_of_starRing (GroupAlgebraStar.starRing (ZMod 2) (DihedralGroup 4))
-    R_218_P_80_left
-
-/-- DART's `SUBSET_000006` for `RING_000218`: the left singular ideal is the augmentation ideal,
-the elements of even weight.  `𝔽₂[D₄]` is left self-injective, so its singular ideal is its
-Jacobson radical (Utumi, `T_100450_of_P_80_left`). -/
-@[dart_ring_fact]
-theorem R_218_singularIdeal_eq :
-    (singularIdeal R_218 : Set R_218) = { x : R_218 | x.coeff.sum (fun _ c => c) = 0 } := by
-  rw [← T_100450_of_P_80_left R_218_P_80_left, R_218_jacobson_eq]
-
-/-- DART's `SUBSET_000005` for `RING_000218`: the right singular ideal is the augmentation ideal
-(`𝔽₂[D₄]` is right self-injective, `T_100450_of_P_80_right`). -/
-@[dart_ring_fact]
-theorem R_218_singularIdeal_op_eq :
-    (singularIdeal R_218ᵐᵒᵖ : Set R_218ᵐᵒᵖ) =
-      MulOpposite.op '' { x : R_218 | x.coeff.sum (fun _ c => c) = 0 } := by
-  rw [← R_218_jacobson_eq, T_100450_of_P_80_right R_218_P_80_right,
-    Set.image_preimage_eq _ MulOpposite.op_surjective]
-
-/-- DART's `SUBSET_000011` for `RING_000218`: the prime radical of the finite ring `𝔽₂[D₄]` is its
-Jacobson radical, the augmentation ideal. -/
-@[dart_ring_fact]
-theorem R_218_primeRadical_eq :
-    (primeRadical R_218 : Set R_218) = { x : R_218 | x.coeff.sum (fun _ c => c) = 0 } := by
-  rw [primeRadical_eq_jacobson_of_finite, R_218_jacobson_eq]
 
 end DartLean
