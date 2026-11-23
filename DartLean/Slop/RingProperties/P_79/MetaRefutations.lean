@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.RingProperties.P_79.LocalizationBooleanFinFPF
 public import DartLean.Slop.Rings.R_100082.Properties
 public import DartLean.Slop.Rings.R_100188.Def
@@ -34,14 +33,6 @@ fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is q
 theorem not_MP_7_P_79.{u} : ¬ MP_7.{u} P_79 :=
   R_217_cornerOf_nakA.not_MP_7 (P_79.ulift_iff.mpr NakayamaCycle.P_79_left_nakA)
     (fun h => not_P_79_left_R_217 (P_79.ulift_iff.mp h))
-
-/-- `PROP_000079` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_79.{u} : ¬ MP_10.{u} P_79 :=
-  R_100015.not_MP_10_of_R_25 (P_79.ulift_iff.mpr P_79_left_R_25)
-    (fun h => R_100015.not_P_79_C (P_79.ulift_iff.mp h))
 
 /-- `PROP_000079` (FPF) does not pass to localizations (`METAPROP_000009`). DART-unrecorded.
 Witness: `B = ∏_{ℕ × ℕ} 𝔽₂` is commutative self-injective, hence FPF (`T_344`), while its

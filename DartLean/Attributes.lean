@@ -1164,7 +1164,8 @@ def dartRelationTypes : List (Name × String) :=
    ("MatrixRingOf", "MATRIX_RING_OF"), ("PolynomialRingOf", "POLYNOMIAL_RING_OF"),
    ("PowerSeriesOf", "POWER_SERIES_OF"), ("LocalizationOf", "LOCALIZATION_OF"),
    ("RingOfQuotientsOf", "RING_OF_QUOTIENTS_OF"), ("FgAlgebraOver", "FG_ALGEBRA_OVER"),
-   ("CompletionOf", "COMPLETION_OF")].map fun (n, t) => (qualName ["DartLean", n], t)
+   ("CompletionOf", "COMPLETION_OF"),
+   ("CenterOf", "CENTER_OF")].map fun (n, t) => (qualName ["DartLean", n], t)
 
 /-- How one side of a `@[dart_ring_rel]` statement refers to its ring. -/
 inductive DartRelationSide where

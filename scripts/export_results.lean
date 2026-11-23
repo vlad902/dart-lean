@@ -90,6 +90,7 @@ private def relKindStr : RelKind → String
   | .morita => "morita" | .matrix => "matrix" | .subring => "subring" | .image => "image"
   | .corner => "corner" | .fullCorner => "full_corner" | .localization => "localization"
   | .polynomial => "polynomial" | .powerSeries => "power_series" | .completion => "completion"
+  | .center => "center"
 
 /-- Why the closure decides each fact (`ComputeClosure.Trace`), by index: `rings[i]`, `atoms[m]`
 (a property, or a subset/dimension value statement from `nProps` on; a value statement's `dart`

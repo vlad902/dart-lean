@@ -1,10 +1,11 @@
 module
 
+public import DartLean.Slop.RingTheorems.T_157
 public import DartLean.Slop.Rings.R_16.Properties
 public import DartLean.Slop.Rings.R_23.Properties
+public import DartLean.Slop.Rings.R_100155.TwistedTrivialExtensionWitness
 public import DartLean.Slop.Rings.R_100200.QuadrantCrossWitness
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Localization.LocalizationBooleanFin
 public import DartLean.Slop.RingProperties.P_110.UTPolyNotCS
 public import DartLean.Slop.Rings.R_52.EvConstBooleanWitness
@@ -21,14 +22,6 @@ DaRT `has_metaproperty: false` rows whose witness relation involves a family rin
 (parametrized `R_<m> prm`), instantiated at a concrete / nonempty parameter. -/
 
 namespace DartLean
-
-/-- `PROP_000110` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_110.{u} : ¬ MP_10.{u} P_110 :=
-  R_100015.not_MP_10_of_R_25 (P_110.ulift_iff.mpr P_110_left_R_25)
-    (fun h => R_100015.not_P_110_C (P_110.ulift_iff.mp h))
 
 /-- DaRT-unrecorded: `PROP_000110` does not satisfy `METAPROP_000009` (localization).
 `B = ∏_{ℕ×ℕ} 𝔽₂` is CS (self-injective); its localization at the indicators of cofinite sets is

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_98.Def
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Products.PiCentralIdempotent
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Products.PiBooleanProducts
@@ -20,14 +19,6 @@ public import Mathlib.Topology.MetricSpace.Bounded
 /-! # Hand-written refutations for `P_98` -/
 
 namespace DartLean
-
-/-- `PROP_000098` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_98.{u} : ¬ MP_10.{u} P_98 :=
-  R_100015.not_MP_10_of_R_25 (P_98.ulift_iff.mpr P_98_left_R_25)
-    (fun h => R_100015.not_P_98_C (P_98.ulift_iff.mp h))
 
 section
 

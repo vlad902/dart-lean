@@ -23,7 +23,7 @@ file proves
 
 Pairs covered: `(MP_1, MoritaEqTo)`, `(MP_2, MatrixRingOf)`, `(MP_3, SubringOf)`, `(MP_4, ImageOf)`,
 `(MP_7, CornerOf)`, `(MP_8, FullCornerOf)`, `(MP_9, LocalizationOf)`, `(MP_12, PolynomialRingOf)`,
-`(MP_14, PowerSeriesOf)`.
+`(MP_14, PowerSeriesOf)`, `(MP_10, CenterOf)`.
 
 `MoritaEqTo.ulift` / `MoritaEqTo.op` go through Morita I (`Morita.exists_fullIdempotent_corner_equiv`)
 and Morita II (`Corner.corner_isMoritaEquivalent`): `B ≅ e Mₙ(A) e` with `e` full, and full corners
@@ -502,6 +502,42 @@ theorem not_MP_14_right {P : RingProperty.{max v w}} {A B : Type v} [Ring A] [Ri
   fun hP => hA (h.ulift.op.left_of_MP_14 hP hB)
 
 end PowerSeriesOf
+
+/-! ## `CenterOf` / `MP_10` -/
+
+namespace CenterOf
+
+theorem congr {A A' : Type*} {B B' : Type*} [Ring A] [Ring A'] [Ring B] [Ring B']
+    (h : CenterOf A B) (φA : A ≃+* A') (φB : B ≃+* B') : CenterOf A' B' := by
+  obtain ⟨e⟩ := h
+  exact ⟨(φA.symm.trans e).trans (Subring.centerCongr φB)⟩
+
+theorem ulift {A B : Type v} [Ring A] [Ring B] (h : CenterOf A B) :
+    CenterOf (ULift.{w} A) (ULift.{w} B) :=
+  h.congr ULift.ringEquiv.symm ULift.ringEquiv.symm
+
+/-- The center is commutative, so `Z(B)ᵐᵒᵖ ≅ Z(B) ≅ Z(Bᵐᵒᵖ)`. -/
+theorem op {A B : Type*} [Ring A] [Ring B] (h : CenterOf A B) : CenterOf Aᵐᵒᵖ Bᵐᵒᵖ := by
+  obtain ⟨e⟩ := h
+  exact ⟨(RingEquiv.op e).trans <| (RingEquiv.toOpposite (Subring.center B)).symm.trans
+    Subring.centerToMulOpposite⟩
+
+theorem left_of_MP_10 {P : RingProperty.{u}} (hP : MP_10.{u} P) {A B : Type u} [Ring A] [Ring B]
+    (h : CenterOf A B) (hB : P.left B) : P.left A := by
+  obtain ⟨e⟩ := h
+  exact P.well_defined e.symm (hP hB)
+
+theorem not_MP_10 {P : RingProperty.{max v w}} {A B : Type v} [Ring A] [Ring B]
+    (h : CenterOf A B) (hB : P.left (ULift.{w} B)) (hA : ¬ P.left (ULift.{w} A)) :
+    ¬ MP_10.{max v w} P :=
+  fun hP => hA (h.ulift.left_of_MP_10 hP hB)
+
+theorem not_MP_10_right {P : RingProperty.{max v w}} {A B : Type v} [Ring A] [Ring B]
+    (h : CenterOf A B) (hB : P.right (ULift.{w} B)) (hA : ¬ P.right (ULift.{w} A)) :
+    ¬ MP_10.{max v w} P :=
+  fun hP => hA (h.ulift.op.left_of_MP_10 hP hB)
+
+end CenterOf
 
 /-! ## Intended use
 

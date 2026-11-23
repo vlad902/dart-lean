@@ -28,11 +28,11 @@ The meanings follow RingApp's `RingRelation.RelationType` labels (`ringapp/model
 "is Morita equivalent to", `CORNER_OF` "is a corner ring of", `FULL_CORNER_OF` "is a full corner
 ring of", `MATRIX_RING_OF` "is a matrix ring of", `POLYNOMIAL_RING_OF` "is the polynomial ring
 of", `POWER_SERIES_OF` "is the power series ring of", `LOCALIZATION_OF` "is a localization of",
-`RING_OF_QUOTIENTS_OF` "is the full ring of quotients of". RingApp has four further types that
-DaRT's table does not use yet. Two are defined here, for this repository's own relations
-(`RR_1000nn`): `FG_ALGEBRA_OVER` "is a finitely generated algebra over" and `COMPLETION_OF` "is
-the completion of". The other two, `CENTER_OF` "is the center of" (the range of `MP_10`) and
-`INTEGRAL_CLOSURE_OF` "is the integral closure of", have no predicate here.
+`RING_OF_QUOTIENTS_OF` "is the full ring of quotients of", `CENTER_OF` "is the center of".
+RingApp has three further types that DaRT's table does not use yet. Two are defined here, for
+this repository's own relations (`RR_1000nn`): `FG_ALGEBRA_OVER` "is a finitely generated algebra
+over" and `COMPLETION_OF` "is the completion of". The third, `INTEGRAL_CLOSURE_OF` "is the
+integral closure of", has no predicate here.
 -/
 
 @[expose] public section
@@ -84,6 +84,10 @@ def LocalizationOf (A : Type u) (B : Type v) [Ring A] [CommRing B] : Prop :=
 ring `B`, i.e. `A ≅ B[(nonzerodivisors)⁻¹]`. -/
 def RingOfQuotientsOf (A : Type u) (B : Type v) [Ring A] [CommRing B] : Prop :=
   Nonempty (A ≃+* FractionRing B)
+
+/-- DaRT `CENTER_OF` ("is the center of", the range of `MP_10`): `A ≅ Z(B)`. -/
+def CenterOf (A : Type u) (B : Type v) [Ring A] [Ring B] : Prop :=
+  Nonempty (A ≃+* Subring.center B)
 
 /-- DaRT `FG_ALGEBRA_OVER` ("is a finitely generated algebra over", commutative rings only, the
 range of `MP_15`): `A` is a finitely generated `B`-algebra for some `B`-algebra structure. Not

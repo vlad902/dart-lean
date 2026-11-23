@@ -334,7 +334,7 @@ const REL_WORDS = {
   POLYNOMIAL_RING_OF: "a polynomial ring over", MATRIX_RING_OF: "a matrix ring over",
   CORNER_OF: "a corner ring of", FULL_CORNER_OF: "a full corner ring of", COMPLETION_OF: "a completion of",
   LOCALIZATION_OF: "a localization of", POWER_SERIES_OF: "a power series ring over",
-  RING_OF_QUOTIENTS_OF: "a ring of quotients of",
+  RING_OF_QUOTIENTS_OF: "a ring of quotients of", CENTER_OF: "the center of",
 };
 
 const rrLink = rr => `<a class="rr" href="${srcUrl(D.rels[rr][5])}" target="_blank" title="Lean source">${esc(rr)}</a>`;
@@ -394,7 +394,7 @@ function propertyPage(n) {
 
 // Meta-property moving properties along each kind of relation link.
 const KIND_MP = {morita: 1, matrix: 2, subring: 3, image: 4, corner: 7, full_corner: 8,
-  localization: 9, polynomial: 12, completion: 13, power_series: 14};
+  localization: 9, center: 10, polynomial: 12, completion: 13, power_series: 14};
 
 let WHY = {}, PROP_ATOM = null, THM = null;
 

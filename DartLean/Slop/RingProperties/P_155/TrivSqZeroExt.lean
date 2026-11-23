@@ -10,26 +10,17 @@ public import Mathlib.LinearAlgebra.Dual.Lemmas
 /-! # Armendariz for trivial extensions of fields
 
 `K ⋉ V` (`TrivSqZeroExt K V`, `K` a field, `V` a `K`-vector space with the same action on both
-sides) is Armendariz (`PROP_000155`): if `fg = 0` and some coefficient of `g` has nonzero
-`K`-part, then reducing to `K[t]` kills the `K`-parts of `f`, and then each functional
-`λ : V → K` sees `Σ λ(fᵢ.snd) tⁱ · Σ (gⱼ.fst) tʲ = 0` in `K[t]`, so `f = 0`
+sides) is Armendariz (`PROP_000155`, `P_155_trivSqZeroExt`): if `fg = 0` and some coefficient of
+`g` has nonzero `K`-part, then reducing to `K[t]` kills the `K`-parts of `f`, and then each
+functional `λ : V → K` sees `Σ λ(fᵢ.snd) tⁱ · Σ (gⱼ.fst) tʲ = 0` in `K[t]`, so `f = 0`
 (`McCoy.coeff_vanish_twisted`).  Symmetrically for `f`; and if both lie in `0 ⋉ V` every product
-of coefficients vanishes.  Also: Armendariz passes to subrings (`P_155_of_injective'`). -/
+of coefficients vanishes. -/
 
 namespace DartLean
 
-namespace R_23
+namespace TrivSqZeroExtArmendariz
 
 open Polynomial
-
-/-- **Armendariz passes to subrings** (any rings; the codomain need not be commutative). -/
-theorem P_155_of_injective' {A B : Type*} [Ring A] [Ring B] (φ : A →+* B)
-    (hφ : Function.Injective φ) (h : P_155 B) : P_155 A := by
-  intro f g hfg i j
-  have hmap : f.map φ * g.map φ = 0 := by rw [← Polynomial.map_mul, hfg, Polynomial.map_zero]
-  have := h _ _ hmap i j
-  rw [coeff_map, coeff_map, ← map_mul] at this
-  exact hφ (this.trans (map_zero φ).symm)
 
 variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module Kᵐᵒᵖ V]
   [IsCentralScalar K V]
@@ -67,6 +58,12 @@ theorem eq_zero_of_mul_eq_zero {f g : Polynomial (TrivSqZeroExt K V)} (hfg : f *
   exact ((Module.forall_dual_apply_eq_zero_iff K _).mp fun l => hsnd l i).trans
     TrivSqZeroExt.snd_zero.symm
 
+end TrivSqZeroExtArmendariz
+
+variable {K V : Type*} [Field K] [AddCommGroup V] [Module K V] [Module Kᵐᵒᵖ V]
+  [IsCentralScalar K V]
+
+open Polynomial TrivSqZeroExtArmendariz in
 /-- **`K ⋉ V` is Armendariz** for a field `K`. -/
 theorem P_155_trivSqZeroExt : P_155 (TrivSqZeroExt K V) := by
   intro f g hfg i j
@@ -81,7 +78,5 @@ theorem P_155_trivSqZeroExt : P_155 (TrivSqZeroExt K V) := by
   refine TrivSqZeroExt.ext ?_ ?_
   · simp [TrivSqZeroExt.fst_mul, hf i]
   · simp [TrivSqZeroExt.snd_mul, hf i, hg j]
-
-end R_23
 
 end DartLean

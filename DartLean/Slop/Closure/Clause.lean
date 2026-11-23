@@ -50,7 +50,7 @@ def SLit.fact (l : SLit) (n : Nat) : PropertyFact := ⟨n, l.prop, l.right⟩
 /-- The kinds of ring relation, one per meta-property that moves properties along it. -/
 inductive RelKind where
   | morita | matrix | subring | image | corner | fullCorner | localization | polynomial
-  | powerSeries | completion
+  | powerSeries | completion | center
   deriving DecidableEq, Repr
 
 /-- A transfer along a ring relation of kind `kind`: for every property with that kind's

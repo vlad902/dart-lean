@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.RingTheorems.T_25
 public import DartLean.Slop.NCAdicCompletion.QuasiFrobenius
 public import DartLean.Slop.RingProperties.P_18.Def
@@ -17,14 +16,6 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 /-! # Hand-written refutations for `P_18` -/
 
 namespace DartLean
-
-/-- `PROP_000018` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_18.{u} : ¬ MP_10.{u} P_18 :=
-  R_100015.not_MP_10_of_R_25 (P_18.ulift_iff.mpr P_18_R_25)
-    (fun h => R_100015.not_P_18_C (P_18.ulift_iff.mp h))
 
 /-- `𝔽₂` is Frobenius: it is quasi-Frobenius and commutative, so
 `P18.P_18_of_P_19_of_commRing` applies. -/

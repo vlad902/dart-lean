@@ -5,7 +5,6 @@ public import DartLean.Slop.RingRelations.MatrixPatterns
 public import DartLean.Slop.Rings.R_100114.Properties
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Localization.LocalizationBooleanFin
 public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.PowerSeries.PowerSeriesInjective
@@ -41,14 +40,6 @@ fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is q
 theorem not_MP_7_P_92.{u} : ¬ MP_7.{u} P_92 :=
   R_217_cornerOf_nakA.not_MP_7 (P_92.ulift_iff.mpr NakayamaCycle.P_92_left_nakA)
     (fun h => not_P_92_left_R_217 (P_92.ulift_iff.mp h))
-
-/-- `PROP_000092` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_92.{u} : ¬ MP_10.{u} P_92 :=
-  R_100015.not_MP_10_of_R_25 (P_92.ulift_iff.mpr P_92_left_R_25)
-    (fun h => R_100015.not_P_92_C (P_92.ulift_iff.mp h))
 
 /-- DaRT-unrecorded: `PROP_000092` does not satisfy `METAPROP_000009` (localization).
 `B = ∏_{ℕ×ℕ} 𝔽₂` is continuous (self-injective, `T_89`); its localization at the indicators of cofinite sets is

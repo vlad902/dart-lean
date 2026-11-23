@@ -20,7 +20,7 @@ section
 @[dart_ring_property]
 theorem P_43_R_23 : P_43 R_23 := by
   dsimp [P_43]
-  exact Finite.of_equiv _ coordEquiv_23
+  infer_instance
 
 end
 

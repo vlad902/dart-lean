@@ -95,6 +95,7 @@ def relKindE : RelKind → Expr
   | .polynomial => mkConst ``RelKind.polynomial
   | .powerSeries => mkConst ``RelKind.powerSeries
   | .completion => mkConst ``RelKind.completion
+  | .center => mkConst ``RelKind.center
 
 def linkE (src dst : Nat) (k : RelKind) (v : Bool) : Expr :=
   mkApp4 (mkConst ``Link.mk) (natE src) (natE dst) (relKindE k) (boolE v)
@@ -552,6 +553,7 @@ def relKindOf : String → Option RelKind
   | "POLYNOMIAL_RING_OF" => some .polynomial
   | "POWER_SERIES_OF" => some .powerSeries
   | "COMPLETION_OF" => some .completion
+  | "CENTER_OF" => some .center
   | _ => none
 
 /-- The relation kind whose meta-property is `MP_<k>`. -/
@@ -567,6 +569,7 @@ def mpKindOf (mp : Name) : Option RelKind :=
   | "MP_12" => some .polynomial
   | "MP_14" => some .powerSeries
   | "MP_13" => some .completion
+  | "MP_10" => some .center
   | _ => none
 
 /-- `RelSem k (ring a at member pa) (ring b at member pb)`. -/
@@ -1164,7 +1167,7 @@ unsafe def run : MetaM Output := do
     (mkApp3 (mkConst ``Prod.fst [0, 0]) kindTy natTy (.bvar 0))
     (mkApp3 (mkConst ``Prod.snd [0, 0]) kindTy natTy (.bvar 0))) .default
   let kinds : Array RelKind := #[.morita, .matrix, .subring, .image, .corner, .fullCorner,
-    .localization, .polynomial, .powerSeries, .completion]
+    .localization, .polynomial, .powerSeries, .completion, .center]
   let mut mpItems : Array (Array (Expr × Expr × String)) := kinds.map fun _ => #[]
   for e in ← extractDartMetaProperties do
     unless e.holds do continue

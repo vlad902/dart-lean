@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraNormOpposite
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraNorm
+public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2Radical
 public import DartLean.Slop.Rings.R_25.Properties
 public import DartLean.Ring
 public import DartLean.Slop.RingTheorems.T_100448
@@ -92,19 +93,12 @@ theorem R_25_units_eq :
 
 `R·N = {0, N}` is a minimal left ideal (`GroupAlgebraNorm.isAtom_span_normElt`: `x·N = ε(x)·N`
 and `𝔽₂` has only the scalars `0, 1`), so it lies inside the socle; and the socle of `𝔽₂[Q₈]` is
-itself simple (`P_98_left_R_25`), so the two coincide. -/
+itself simple (local + quasi-Frobenius), so the two coincide
+(`GroupAlgebraF2.socle_eq_span_normElt`). -/
 @[dart_ring_fact]
 theorem R_25_socle_eq :
-    Ring.socle R_25 = Ideal.span ({GroupAlgebraNorm.normElt (ZMod 2) (QuaternionGroup 2)} : Set R_25) := by
-  have hatom : IsAtom (Ideal.span
-      ({GroupAlgebraNorm.normElt (ZMod 2) (QuaternionGroup 2)} : Set R_25)) := by
-    refine GroupAlgebraNorm.isAtom_span_normElt (k := ZMod 2) (G := QuaternionGroup 2) fun c => ?_
-    have hc : c = 0 ∨ c = 1 := by revert c; decide
-    rcases hc with h | h
-    · exact Or.inl (by rw [h, zero_smul])
-    · exact Or.inr (by rw [h, one_smul])
-  have hsoc : IsAtom (Ring.socle R_25) := isSimpleModule_iff_isAtom.mp P_98_left_R_25
-  exact ((hsoc.le_iff.mp (le_socle_of_isAtom hatom)).resolve_left hatom.1).symm
+    Ring.socle R_25 = Ideal.span ({GroupAlgebraNorm.normElt (ZMod 2) (QuaternionGroup 2)} : Set R_25) :=
+  GroupAlgebraF2.socle_eq_span_normElt (QuaternionGroup 2)
 
 /-! # DART's `SUBSET_000007` (right socle) for `RING_000025` = `𝔽₂[Q₈]`
 

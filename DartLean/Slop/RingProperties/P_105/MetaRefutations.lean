@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.Rings.R_100173.Def
 public import DartLean.Slop.Rings.R_100086.Def
 public import DartLean.Slop.Matrix.CornerZero
@@ -18,14 +17,6 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 /-! # Hand-written refutations for `P_105` -/
 
 namespace DartLean
-
-/-- `PROP_000105` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_105.{u} : ¬ MP_10.{u} P_105 :=
-  R_100015.not_MP_10_of_R_25 (P_105.ulift_iff.mpr P_105_left_R_25)
-    (fun h => R_100015.not_P_105_C (P_105.ulift_iff.mp h))
 
 /-- `PROP_000105` (uniform) is **not** preserved by localization (`METAPROP_000009`):
 `R = A ⋉ M` with `A = ℤ ×_{𝔽₂} ℤ` and `M` the two Prüfer `2`-groups amalgamated along their

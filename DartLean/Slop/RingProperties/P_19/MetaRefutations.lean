@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_19.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_217.Properties
-public import DartLean.Slop.Rings.R_100015.Def
 public import DartLean.Slop.RingProperties.P_19.Meta
 public import DartLean.Slop.RingTheorems.T_25
 public import DartLean.Slop.NCAdicCompletion.QuasiFrobenius
@@ -25,14 +24,6 @@ fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is q
 theorem not_MP_7_P_19.{u} : ¬ MP_7.{u} P_19 :=
   R_217_cornerOf_nakA.not_MP_7 (P_19.ulift_iff.mpr NakayamaCycle.P_19_nakA)
     (fun h => not_P_19_R_217 (P_19.ulift_iff.mp h))
-
-/-- `PROP_000019` is not inherited by centres (`METAPROP_000010`): `𝔽₂[Q₈] = R_25` has it,
-but its centre (local, `𝔪² = 0`, with the two independent minimal ideals spanned by the class
-sums `a + a³` and `x + xa²`) does not.  See `DartLean/Slop/Rings/R_100015/Def.lean`. -/
-@[dart_metaproperty]
-theorem not_MP_10_P_19.{u} : ¬ MP_10.{u} P_19 :=
-  R_100015.not_MP_10_of_R_25 (P_19.ulift_iff.mpr P_19_R_25)
-    (fun h => R_100015.not_P_19_C (P_19.ulift_iff.mp h))
 
 /-- **`MP_6` is FALSE for `P_19`.**  Only the Noetherian conjunct fails; see `MP_6_P_80`. -/
 @[dart_metaproperty]

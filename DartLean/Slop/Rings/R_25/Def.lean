@@ -10,6 +10,7 @@ public import Mathlib.Tactic.NoncommRing
 public import DartLean.Attributes
 public import Mathlib.RingTheory.LocalRing.Defs
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraCoeff
+public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
 
 @[expose] public section
 
@@ -43,12 +44,11 @@ noncomputable instance : Fintype R_25 := by
 maximal ideal is the (nilpotent) augmentation ideal — the kernel of the ring hom
 `ε : F₂[Q₈] → F₂` sending every group element to `1`.
 
-The proof below is completely elementary and avoids the usual induction on `|G|`.  Write
-`z := a 2` for the central involution of `Q₈` and `τ := 1 + z ∈ F₂[Q₈]`.  Then `τ` is central and
-`τ² = 0`.  Since `Q₈/⟨z⟩` is abelian, `gh` and `hg` differ by a factor of `z` for all `g h : Q₈`,
-so `xy + yx ∈ τ · F₂[Q₈]` for all `x y`; and since `g² ∈ {1, z}` for every `g : Q₈`, an induction
-over `F₂[Q₈]` gives `x² = ε(x) • 1 + τ · w` for some `w`.  Hence `ε x = 0` implies
-`x⁴ = (τw)² = τ²w² = 0`, i.e. the augmentation ideal is nil, and everything else follows. -/
+`Q₈` has the central involution `z := a 2`, every square lies in `{1, z}` and `Q₈/⟨z⟩` is
+abelian, so this is an instance of `GroupAlgebraF2`
+(`DartLean/Slop/MonoidAlgebra/GroupAlgebraF2CentralInvolution.lean`), which proves it with
+`τ := 1 + z` (central, `τ² = 0`): `x² ≡ ε(x)` modulo `τ`, so `ε x = 0 ⟹ x⁴ = 0`.  The
+declarations below restate that file's results under their `R_25.Aux` names. -/
 
 namespace R_25.Aux
 
@@ -65,190 +65,73 @@ lemma mul_self_cases : ∀ g : QuaternionGroup 2, g * g = 1 ∨ g * g = z := by 
 
 lemma mul_comm_cases : ∀ g h : QuaternionGroup 2, h * g = g * h ∨ h * g = g * h * z := by decide
 
+/-- `Q₈` with its central involution `z`. -/
+def data : GroupAlgebraF2.CentralInvolutionData (QuaternionGroup 2) :=
+  ⟨z, z_mul_comm, z_mul_z, mul_self_cases, mul_comm_cases⟩
+
 /-- Notation for the group algebra underlying `R_25`. -/
 abbrev A : Type := MonoidAlgebra (ZMod 2) (QuaternionGroup 2)
 
-lemma add_self (x : A) : x + x = 0 := by
-  have h : ((2 : ℕ) : ZMod 2) • x = (2 : ℕ) • x := Nat.cast_smul_eq_nsmul _ _ _
-  have h2 : ((2 : ℕ) : ZMod 2) = 0 := by decide
-  rw [h2, zero_smul, two_nsmul] at h
-  exact h.symm
+lemma add_self (x : A) : x + x = 0 := GroupAlgebraF2.add_self x
 
-/-- The central square-zero element `1 + z` of `F₂[Q₈]`. -/
+/-- The central square-zero element `1 + z` of `F₂[Q₈]` (`= GroupAlgebraF2.τ data`). -/
 noncomputable def τ : A := 1 + single z 1
 
-lemma τ_commute (x : A) : Commute τ x :=
-  (Commute.one_left x).add_left
-    (single_commute (fun m' => z_mul_comm m') (fun _ => Commute.all _ _) x)
+lemma τ_commute (x : A) : Commute τ x := GroupAlgebraF2.τ_commute data x
 
-lemma τ_mul_τ : τ * τ = 0 := by
-  have hs : (single z 1 : A) * single z 1 = 1 := by
-    rw [single_mul_single, z_mul_z, mul_one]; rfl
-  have : τ * τ = (1 + single z 1) + (1 + single z (1 : ZMod 2)) := by
-    simp only [τ, add_mul, mul_add, one_mul, mul_one, hs]
-    abel
-  rw [this, add_self]
+lemma τ_mul_τ : τ * τ = 0 := GroupAlgebraF2.τ_mul_τ data
 
 /-- `divτ w` says that `w` is a multiple of `τ`. -/
 def divτ (w : A) : Prop := ∃ v, w = τ * v
 
-lemma divτ_zero : divτ 0 := ⟨0, (mul_zero _).symm⟩
+lemma divτ_zero : divτ 0 := GroupAlgebraF2.divτ_zero data
 
-lemma divτ_add {w₁ w₂ : A} (h₁ : divτ w₁) (h₂ : divτ w₂) : divτ (w₁ + w₂) := by
-  obtain ⟨v₁, rfl⟩ := h₁
-  obtain ⟨v₂, rfl⟩ := h₂
-  exact ⟨v₁ + v₂, (mul_add ..).symm⟩
+lemma divτ_add {w₁ w₂ : A} (h₁ : divτ w₁) (h₂ : divτ w₂) : divτ (w₁ + w₂) :=
+  GroupAlgebraF2.divτ_add data h₁ h₂
 
-lemma divτ_smul (r : ZMod 2) {w : A} (h : divτ w) : divτ (r • w) := by
-  obtain ⟨v, rfl⟩ := h
-  exact ⟨r • v, (mul_smul_comm ..).symm⟩
-
-private lemma divτ_of_mul_add_mul (m : QuaternionGroup 2) (y : A) :
-    divτ (of (ZMod 2) (QuaternionGroup 2) m * y + y * of (ZMod 2) (QuaternionGroup 2) m) := by
-  induction y using MonoidAlgebra.induction_on with
-  | of n =>
-      simp only [of_apply, single_mul_single, mul_one]
-      rcases mul_comm_cases m n with h | h
-      · rw [h, add_self]; exact divτ_zero
-      · refine ⟨single (m * n) 1, ?_⟩
-        rw [h, (τ_commute _).eq, τ, mul_add, mul_one, single_mul_single, mul_one]
-  | add y₁ y₂ h₁ h₂ =>
-      have e : of (ZMod 2) (QuaternionGroup 2) m * (y₁ + y₂) +
-          (y₁ + y₂) * of (ZMod 2) (QuaternionGroup 2) m =
-          (of (ZMod 2) (QuaternionGroup 2) m * y₁ + y₁ * of (ZMod 2) (QuaternionGroup 2) m) +
-          (of (ZMod 2) (QuaternionGroup 2) m * y₂ + y₂ *
-            of (ZMod 2) (QuaternionGroup 2) m) := by
-        noncomm_ring
-      rw [e]; exact divτ_add h₁ h₂
-  | smul r y h =>
-      have e : of (ZMod 2) (QuaternionGroup 2) m * (r • y) +
-          (r • y) * of (ZMod 2) (QuaternionGroup 2) m =
-          r • (of (ZMod 2) (QuaternionGroup 2) m * y +
-            y * of (ZMod 2) (QuaternionGroup 2) m) := by
-        rw [mul_smul_comm, smul_mul_assoc, smul_add]
-      rw [e]; exact divτ_smul r h
+lemma divτ_smul (r : ZMod 2) {w : A} (h : divτ w) : divτ (r • w) :=
+  GroupAlgebraF2.divτ_smul data r h
 
 /-- `Q₈` is abelian modulo its centre, so `xy + yx` is always a multiple of `τ = 1 + z`. -/
-lemma divτ_mul_add_mul (x y : A) : divτ (x * y + y * x) := by
-  induction x using MonoidAlgebra.induction_on with
-  | of m => exact divτ_of_mul_add_mul m y
-  | add x₁ x₂ h₁ h₂ =>
-      have e : (x₁ + x₂) * y + y * (x₁ + x₂) = (x₁ * y + y * x₁) + (x₂ * y + y * x₂) := by
-        noncomm_ring
-      rw [e]; exact divτ_add h₁ h₂
-  | smul r x h =>
-      have e : (r • x) * y + y * (r • x) = r • (x * y + y * x) := by
-        rw [mul_smul_comm, smul_mul_assoc, smul_add]
-      rw [e]; exact divτ_smul r h
+lemma divτ_mul_add_mul (x y : A) : divτ (x * y + y * x) :=
+  GroupAlgebraF2.divτ_mul_add_mul data x y
 
-/-- The augmentation map `ε : F₂[Q₈] → F₂`. -/
+/-- The augmentation map `ε : F₂[Q₈] → F₂` (`= GroupAlgebraF2.aug`). -/
 noncomputable def aug : A →ₐ[ZMod 2] ZMod 2 :=
   MonoidAlgebra.lift (ZMod 2) (ZMod 2) (QuaternionGroup 2) 1
 
-lemma aug_apply (x : A) : aug x = x.coeff.sum fun _ c => c := by
-  simp [aug, MonoidAlgebra.lift_apply']
+lemma aug_apply (x : A) : aug x = x.coeff.sum fun _ c => c := GroupAlgebraF2.aug_apply x
 
 @[simp] lemma aug_single (m : QuaternionGroup 2) (c : ZMod 2) :
-    aug (single m c : A) = c := by simp [aug]
+    aug (single m c : A) = c := GroupAlgebraF2.aug_single m c
 
-lemma sq_mul_self : ∀ r : ZMod 2, r * r = r := by decide
+lemma sq_mul_self : ∀ r : ZMod 2, r * r = r := GroupAlgebraF2.sq_mul_self
 
-/-- Modulo `τ · F₂[Q₈]`, squaring is the augmentation: this is the Frobenius on the commutative
-quotient `F₂[Q₈/⟨z⟩] = F₂[C₂ × C₂]`, whose group has exponent `2`. -/
-lemma sq_eq (x : A) : ∃ w, x * x = aug x • (1 : A) + τ * w := by
-  induction x using MonoidAlgebra.induction_on with
-  | of m =>
-      rcases mul_self_cases m with h | h
-      · refine ⟨0, ?_⟩
-        rw [of_apply, single_mul_single, mul_one, h, aug_single, mul_zero, add_zero, one_smul]
-        rfl
-      · refine ⟨1, ?_⟩
-        rw [of_apply, single_mul_single, mul_one, h, aug_single, mul_one, one_smul, τ, ← add_assoc,
-          add_self, zero_add]
-  | add x y hx hy =>
-      obtain ⟨w₁, h₁⟩ := hx
-      obtain ⟨w₂, h₂⟩ := hy
-      obtain ⟨w₃, h₃⟩ := divτ_mul_add_mul x y
-      refine ⟨w₁ + w₂ + w₃, ?_⟩
-      have e : (x + y) * (x + y) = x * x + y * y + (x * y + y * x) := by noncomm_ring
-      rw [e, h₁, h₂, h₃, map_add, add_smul, mul_add, mul_add]
-      abel
-  | smul r x hx =>
-      obtain ⟨w, h⟩ := hx
-      refine ⟨r • w, ?_⟩
-      rw [smul_mul_assoc, mul_smul_comm, smul_smul, sq_mul_self, h, map_smul, smul_add, smul_smul,
-        mul_smul_comm, smul_eq_mul]
+/-- Modulo `τ · F₂[Q₈]`, squaring is the augmentation. -/
+lemma sq_eq (x : A) : ∃ w, x * x = aug x • (1 : A) + τ * w := GroupAlgebraF2.sq_eq data x
 
-lemma pow_four_eq_zero {x : A} (h : aug x = 0) : x ^ 4 = 0 := by
-  obtain ⟨w, hw⟩ := sq_eq x
-  rw [h, zero_smul, zero_add] at hw
-  have h4 : x ^ 4 = (x * x) * (x * x) := by
-    rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, pow_two, pow_two]
-  have hcomm : (τ * w) * (τ * w) = (τ * τ) * (w * w) := by
-    calc (τ * w) * (τ * w) = τ * ((w * τ) * w) := by simp only [mul_assoc]
-      _ = τ * ((τ * w) * w) := by rw [(τ_commute w).eq]
-      _ = (τ * τ) * (w * w) := by simp only [mul_assoc]
-  rw [h4, hw, hcomm, τ_mul_τ, zero_mul]
+lemma pow_four_eq_zero {x : A} (h : aug x = 0) : x ^ 4 = 0 :=
+  GroupAlgebraF2.pow_four_eq_zero data h
 
-lemma isNilpotent_iff_aug (x : A) : IsNilpotent x ↔ aug x = 0 := by
-  refine ⟨fun ⟨n, hn⟩ => ?_, fun h => ⟨4, pow_four_eq_zero h⟩⟩
-  have hp : aug x ^ n = 0 := by rw [← map_pow, hn, map_zero]
-  rcases Nat.eq_zero_or_pos n with rfl | hn'
-  · simp at hp
-  · exact (pow_eq_zero_iff hn'.ne').mp hp
+lemma isNilpotent_iff_aug (x : A) : IsNilpotent x ↔ aug x = 0 :=
+  GroupAlgebraF2.isNilpotent_iff_aug data x
 
-lemma isUnit_iff_aug (x : A) : IsUnit x ↔ aug x ≠ 0 := by
-  constructor
-  · intro hx h0
-    have : IsUnit (aug x) := hx.map aug
-    rw [h0] at this
-    exact not_isUnit_zero this
-  · intro h
-    have h1 : aug (x + 1) = 0 := by
-      have : aug x = 1 := by
-        revert h; generalize aug x = r; revert r; decide
-      rw [map_add, map_one, this]
-      decide
-    have hnil : IsNilpotent (x + 1) := (isNilpotent_iff_aug _).2 h1
-    have : (1 : A) + (x + 1) = x := by rw [← add_assoc, add_comm (1 : A) x, add_assoc, add_self,
-      add_zero]
-    exact this ▸ hnil.isUnit_one_add
+lemma isUnit_iff_aug (x : A) : IsUnit x ↔ aug x ≠ 0 := GroupAlgebraF2.isUnit_iff_aug data x
 
-instance instIsLocalRing : IsLocalRing A where
-  isUnit_or_isUnit_of_add_one {a b} hab := by
-    have h : aug a + aug b = 1 := by rw [← map_add, hab, map_one]
-    rw [isUnit_iff_aug, isUnit_iff_aug]
-    revert h; generalize aug a = r; generalize aug b = s; revert r s; decide
+instance instIsLocalRing : IsLocalRing A := GroupAlgebraF2.isLocalRing data
 
 /-- The augmentation ideal of `F₂[Q₈]`. -/
 noncomputable def augIdeal : Ideal A := RingHom.ker (aug : A →+* ZMod 2)
 
 lemma mem_augIdeal {x : A} : x ∈ augIdeal ↔ aug x = 0 := RingHom.mem_ker
 
-lemma augIdeal_isMaximal : augIdeal.IsMaximal := by
-  rw [Ideal.isMaximal_def]
-  refine ⟨fun h => ?_, fun J hJ => ?_⟩
-  · have h1 : (1 : A) ∈ augIdeal := h ▸ Submodule.mem_top
-    rw [mem_augIdeal, map_one] at h1
-    exact one_ne_zero h1
-  · obtain ⟨x, hxJ, hxK⟩ := IsConcreteLE.exists_of_lt hJ
-    exact Ideal.eq_top_of_isUnit_mem J hxJ ((isUnit_iff_aug x).2 fun h => hxK (mem_augIdeal.2 h))
+lemma augIdeal_isMaximal : augIdeal.IsMaximal := GroupAlgebraF2.augIdeal_isMaximal data
 
 /-- Every maximal ideal of `F₂[Q₈]` is the augmentation ideal. -/
-lemma eq_augIdeal_of_isMaximal (J : Ideal A) (hJ : J.IsMaximal) : J = augIdeal := by
-  have hJle : J ≤ augIdeal := fun y hy => by
-    rw [mem_augIdeal]
-    by_contra h
-    exact hJ.out.1 (Ideal.eq_top_of_isUnit_mem J hy ((isUnit_iff_aug y).2 h))
-  rcases hJle.lt_or_eq with h | h
-  · exact absurd (hJ.out.2 augIdeal h) augIdeal_isMaximal.out.1
-  · exact h
+lemma eq_augIdeal_of_isMaximal (J : Ideal A) (hJ : J.IsMaximal) : J = augIdeal :=
+  GroupAlgebraF2.eq_augIdeal_of_isMaximal data J hJ
 
-lemma jacobson_eq_augIdeal : Ring.jacobson A = augIdeal := by
-  have := augIdeal_isMaximal
-  refine le_antisymm (Ring.jacobson_le_of_isMaximal augIdeal) ?_
-  rw [Ring.jacobson_eq_sInf_isMaximal]
-  exact le_sInf fun J hJ => (eq_augIdeal_of_isMaximal J hJ).ge
+lemma jacobson_eq_augIdeal : Ring.jacobson A = augIdeal := GroupAlgebraF2.jacobson_eq_augIdeal data
 
 end R_25.Aux
 

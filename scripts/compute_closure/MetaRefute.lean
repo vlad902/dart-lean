@@ -60,7 +60,7 @@ def checkImplications : MetaM Unit := do
 def mpNumOfKind : RelKind → Nat
   | .morita => 1 | .matrix => 2 | .subring => 3 | .image => 4 | .corner => 7 | .fullCorner => 8
   | .localization => 9 | .polynomial => 12 | .powerSeries => 14
-  | .completion => 13
+  | .completion => 13 | .center => 10
 
 /-- The `k` of a meta-property `DartLean.MP_<k>`. -/
 def mpNumOf? (mp : Name) : Option Nat :=

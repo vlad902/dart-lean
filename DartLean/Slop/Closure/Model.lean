@@ -92,6 +92,7 @@ def MPsem : RelKind → RingProperty.{0} → Prop
   | .polynomial, P => MP_12.{0} P
   | .powerSeries, P => MP_14.{0} P
   | .completion, P => MP_13.{0} P
+  | .center, P => MP_10.{0} P
 
 /-- `A` is related to `B` by a relation of kind `k`. A localization needs `B` commutative, with `B`'s ring
 structure the one coming from that commutative ring. -/
@@ -107,6 +108,7 @@ def RelSem (k : RelKind) (A B : Type) [Ring A] [iB : Ring B] : Prop :=
   | .polynomial => PolynomialRingOf A B
   | .powerSeries => PowerSeriesOf A B
   | .completion => CompletionOf A B
+  | .center => CenterOf A B
 
 /-- A property with the meta-property of `k` moves from `B` to `A` along a relation of kind `k`,
 on either side. -/
@@ -138,6 +140,8 @@ theorem RelSem.transfer {k : RelKind} {P : RingProperty.{0}} {A B : Type} [Ring 
   · exact PowerSeriesOf.left_of_MP_14 hP h.op
   · exact CompletionOf.left_of_MP_13 hP h
   · exact CompletionOf.right_of_MP_13 hP h
+  · exact CenterOf.left_of_MP_10 hP h
+  · exact CenterOf.left_of_MP_10 hP h.op
 
 /-- An image of a commutative ring `B`, or a ring isomorphic to `B[X]`, is a finitely generated
 commutative `B`-algebra, so one lacking `P` while `B` has it (on the same side) refutes `MP_15`. -/
