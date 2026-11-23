@@ -18,6 +18,9 @@ public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Rings.R_19.Uniform
 public import DartLean.Slop.Modules.Semihereditary
 public import DartLean.Slop.RingProperties.P_88.Def
+public import DartLean.RingProperties.P_162.Def
+public import DartLean.Slop.RingProperties.P_163.Def
+public import DartLean.Slop.RingTheorems.T_496
 
 @[expose] public section
 
@@ -532,5 +535,18 @@ theorem P_178_R_19 : P_178 R_19 := by
       exact J.mul_mem_right _ _ hxJ
 
 end
+
+/-- `R_19` is right but not left Noetherian, so it has no anti-automorphism
+(`P_162.left_iff_right`). Untagged: the closure derives it; the `P_162` metaproperty refutation
+cites it. -/
+theorem not_P_162_R_19 : ¬ P_162 R_19 := fun h =>
+  not_P_64_left_R_19 ((P_162.left_iff_right P_64 h).mpr P_64_right_R_19)
+
+/-- `R_19` has no involution (`T_496`). Untagged: the closure derives it; the `P_163`
+metaproperty refutation cites it. -/
+theorem not_P_163_R_19 : ¬ P_163 R_19 := by
+  have t0 := T_496 (R := R_19)
+  have := not_P_162_R_19
+  tauto
 
 end DartLean

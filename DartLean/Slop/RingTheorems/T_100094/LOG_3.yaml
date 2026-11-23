@@ -1,8 +1,0 @@
-active: true
-citation:
-- CITE
-concs: ring_deduced("has",3,70)
-hyps: ring_deduced("has",0,162) AND ring_deduced("has",2,70)
-readable: ring is anti-automorphic AND ring is hereditary on the left ===> ring is hereditary on the right
-symmetric: false
-variety: 0

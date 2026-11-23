@@ -2166,7 +2166,6 @@ public import DartLean.Slop.RingTheorems.T_100083.LinearCompactCogenerator
 public import DartLean.Slop.RingTheorems.T_100087
 public import DartLean.Slop.RingTheorems.T_100089
 public import DartLean.Slop.RingTheorems.T_100090
-public import DartLean.Slop.RingTheorems.T_100094
 public import DartLean.Slop.RingTheorems.T_100095
 public import DartLean.Slop.RingTheorems.T_100097
 public import DartLean.Slop.RingTheorems.T_100097.FiniteLocalSocle
@@ -4823,7 +4822,6 @@ public import DartLean.Slop.Rings.R_19.Def
 public import DartLean.Slop.Rings.R_19.Dimension
 public import DartLean.Slop.Rings.R_19.P_110
 public import DartLean.Slop.Rings.R_19.P_21
-public import DartLean.Slop.Rings.R_19.P_generated
 public import DartLean.Slop.Rings.R_19.Properties
 public import DartLean.Slop.Rings.R_19.RightHereditary
 public import DartLean.Slop.Rings.R_19.Socle

@@ -7,7 +7,6 @@ public import DartLean.Slop.Rings.R_80.Corner
 public import DartLean.Slop.Endomorphism.EndModFiniteRankNotMax
 public import DartLean.Slop.RingProperties.P_148.Meta
 public import DartLean.Slop.RingTheorems.T_496
-public import DartLean.Slop.RingTheorems.T_100094
 public import DartLean.Slop.RingProperties.P_16.Def
 public import DartLean.Slop.Socle.MaxRingSemiArtinian
 public import DartLean.Slop.RingProperties.P_177.Meta

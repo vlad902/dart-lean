@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.Rings.R_19.P_generated
+public import DartLean.Slop.Rings.R_19.Properties
 public import DartLean.RingProperties.P_162.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_100017.Properties

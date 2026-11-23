@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_162.Def
-public import DartLean.Slop.RingTheorems.T_100094
 public import DartLean.Slop.Closure.Sound
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Completion.CompletionRelation
@@ -517,13 +516,13 @@ theorem rule_symm {m : Nat} (hm : m < T.nProps) (P : SymmetricRingProperty.{0})
   exact SymmetricRingProperty.symmetric_iff R P
 
 /-- On an anti-automorphic ring (property `iA = P_162`) every property's left and right sides
-agree (`T_100094`). -/
+agree (`P_162.left_iff_right`). -/
 theorem rule_anti {iA : Nat} (hiA : iA < T.nProps) (hA : T.prop iA = (P_162 : RingProperty))
     {m : Nat} (hm : m < T.nProps) :
     T.Rule (.and (.atom iA false) (.atom m false)) (.atom m true) false := by
   intro R _ _ h
   simp only [den, atom_prop hiA, atom_prop hm, sideOf, hA] at h ⊢
-  exact (T_100094 _ h.1).mp h.2
+  exact (P_162.left_iff_right _ h.1).mp h.2
 
 /-- A property whose definition includes commutativity (`P_1`, index `i₁`) implies it, e.g. every
 `SymmetricRingProperty.ofCommRingProperty`. -/
@@ -551,7 +550,7 @@ theorem schemaValid_antiMerge {iA : Nat} (hiA : iA < T.nProps)
       rw [sat_prop hlp, sat_prop hlp]
       cases l.right
       · exact Iff.rfl
-      · exact T_100094 _ hc
+      · exact P_162.left_iff_right _ hc
     · simp only [hlp, ↓reduceIte]
       exact hsat
   · refine ⟨⟨iA, false, false⟩, List.mem_cons_self, iff_of_false ?_ Bool.false_ne_true⟩

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_19.P_generated
+public import DartLean.Slop.Rings.R_19.Properties
 public import DartLean.Slop.Rings.R_100017.Properties
 public import DartLean.Slop.Rings.R_100018.Properties
 public import DartLean.Slop.NCAdicCompletion.Triangular
