@@ -15,12 +15,6 @@ namespace DartLean
 theorem R_125_mem_jacobson_iff (x : R_125) : x ∈ Ring.jacobson R_125 ↔ R_125RingEquiv x ∈ R_44.J := by
   rw [mem_jacobson_iff_of_ringEquiv R_125RingEquiv x, ← SetLike.mem_coe, R_44_jacobson_eq]
 
-/-- `Ring.jacobson R_125` as a set (`R_125_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_125_jacobson_eq :
-    (Ring.jacobson R_125 : Set R_125) = {x : R_125 | R_125RingEquiv x ∈ R_44.J} :=
-  Set.ext fun y => R_125_mem_jacobson_iff (x := y)
-
 /-- `R_125 ≅ R_44`, and the units of `R_44` are the elements outside `J`. -/
 theorem R_125_mem_units_iff (x : R_125) : x ∈ units R_125 ↔ R_125RingEquiv x ∉ R_44.J := by
   change IsUnit x ↔ _
@@ -84,10 +78,10 @@ instance R_125_isLocalRing : IsLocalRing R_125 :=
   P_23.well_defined R_125RingEquiv.symm P_23_R_44
 
 /-- **`SUBSET_000010` for `RING_000125`**: the unique maximal left ideal (the nonunits) is the
-Jacobson radical (`T_100031`), `R_125_jacobson_eq`. -/
+Jacobson radical (`T_100031`), `R_125_mem_jacobson_iff`. -/
 @[dart_ring_fact]
 theorem R_125_maximalIdeal_eq :
     (IsLocalRing.nonunitsIdeal R_125 : Set R_125) = {x : R_125 | R_125RingEquiv x ∈ R_44.J} := by
-  rw [← IsLocalRing.jacobson_eq_nonunitsIdeal]; exact R_125_jacobson_eq
+  rw [← IsLocalRing.jacobson_eq_nonunitsIdeal]; exact Set.ext fun y => R_125_mem_jacobson_iff (x := y)
 
 end DartLean

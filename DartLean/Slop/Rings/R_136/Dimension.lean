@@ -143,11 +143,6 @@ theorem ringKrullDim_eq (n : ℕ) : ringKrullDim (holomorphicGerms n) = n := by
 
 end R_136
 
-/-- **`DIM_000001` for `RING_000136`**: the Krull dimension of `O_n` is `n`. -/
-@[dart_ring_fact]
-theorem R_136_krullDim_eq (prm : R_136.Param) : ringClassicalKrullDim (R_136 prm) = prm.n :=
-  (ringClassicalKrullDim_eq_ringKrullDim _).trans (R_136.ringKrullDim_eq prm.n)
-
 /-- `RING_000136`: the Krull dimension of `O_n` is at least `n` (DaRT records `= n`). -/
 theorem R_136_natCast_le_ringKrullDim (prm : R_136.Param) :
     (prm.n : WithBot ℕ∞) ≤ ringKrullDim (R_136 prm) :=

@@ -92,9 +92,10 @@ private def ringPropertyEntryToJson (root : String) (extra : List (String × Jso
     ("holds", toJson e.holds)
   ] ++ extra
 
-/-- A `@[dart_ring_fact]` entry, with `extra` fields appended. -/
+/-- A `@[dart_ring_fact]` entry, with `extra` fields appended; its value is `value e.name` when
+that is given. -/
 private def ringFactEntryToJson (root : String) (extra : List (String × Json))
-    (e : DartLean.DartRingFactEntry) : Json :=
+    (value : Name → Option String) (e : DartLean.DartRingFactEntry) : Json :=
   Json.mkObj <| [
     ("name", toJson e.name.toString),
     ("file", toJson (relativeFilename root e.filename)),
@@ -103,7 +104,7 @@ private def ringFactEntryToJson (root : String) (extra : List (String × Json))
     ("kind", toJson (if e.isDimension then "dimension" else "subset")),
     ("id", toJson e.dartId),
     ("op", toJson e.op),
-    ("value", toJson e.value)
+    ("value", toJson ((value e.name).getD e.value))
   ] ++ extra
 
 private def dartRelationSideToJson : DartLean.DartRelationSide → Json
@@ -131,9 +132,12 @@ namespace ExportAttributes
 
 /-- The `@[dart_*]` declarations of `env`, as the fields of `export_results`'s JSON object, each
 sorted by name. `extra` is appended to every `metaproperties`, `ring_properties` and `ring_facts`
-entry, and `moreMetaProperties`/`moreRingProperties`/`moreRingFacts` to those lists. -/
+entry, and `moreMetaProperties`/`moreRingProperties`/`moreRingFacts` to those lists. A
+`ring_facts` entry's value is `factValue` of its name when that is given, else the value the
+attribute printed. -/
 def exportFields (env : Environment) (root : String) (extra : List (String × Json) := [])
-    (moreRingProperties moreRingFacts moreMetaProperties : Array Json := #[]) :
+    (moreRingProperties moreRingFacts moreMetaProperties : Array Json := #[])
+    (factValue : Name → Option String := fun _ => none) :
     List (String × Json) :=
   [("properties", Json.arr ((sortByName (·.name) (DartLean.dartPropertyExtension.getState env)).map
       (propertyEntryToJson root))),
@@ -146,7 +150,7 @@ def exportFields (env : Environment) (root : String) (extra : List (String × Js
    ("ring_properties", Json.arr ((sortByName (·.name) (DartLean.dartRingPropertyExtension.getState env)).map
       (ringPropertyEntryToJson root extra) ++ moreRingProperties)),
    ("ring_facts", Json.arr ((sortByName (·.name) (DartLean.dartRingFactExtension.getState env)).map
-      (ringFactEntryToJson root extra) ++ moreRingFacts)),
+      (ringFactEntryToJson root extra factValue) ++ moreRingFacts)),
    ("ring_relations", Json.arr ((sortByName (·.name) (DartLean.dartRingRelationExtension.getState env)).map
       (ringRelationEntryToJson root)))]
 

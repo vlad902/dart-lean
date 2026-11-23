@@ -205,13 +205,6 @@ theorem R_97_singularIdeal_op_eq :
     subst hxu
     exact isEssential_leftAnnihilator_op_of_mem_U_97 hx
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_97_nilpotents_eq :
-    nilpotents (R_97) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := R_69 × ℤ_[2]) (M := TriBimod R_69 ℤ_[2] Zpinf)
-
 /-- **Idempotents** of the triangular ring: `[[0,0],[0,0]]`, `[[1,0],[0,1]]` (with vanishing
 off-diagonal entry), and the matrices `[[1,n],[0,0]]`, `[[0,n],[0,1]]` with arbitrary `n`. -/
 theorem R_97_mem_idempotents_iff (x : R_97) :

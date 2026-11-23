@@ -28,35 +28,6 @@ Both inclusions are short:
 Note this cannot be run through "nil ⟹ prime radical": a nil ideal need only lie in the *upper*
 nilradical.  What is used is nilpotence of `J_195`, not nilness. -/
 
-/-- Every element of `J_195` is strongly nilpotent at depth `2`. -/
-theorem snil_two_of_mem_J_195 {x : R_195} (hx : x ∈ J_195) : SNil x 2 := by
-  intro r r'
-  change (x * r * x) * r' * (x * r * x) = 0
-  have h1 : x * r * x ∈ J_195 := J_195_mul_mem_left (x * r) hx
-  have h2 : r * x * r' ∈ J_195 := J_195_mul_mem_right r' (J_195_mul_mem_left r hx)
-  have key : x * (r * x * r') * (x * r * x) = 0 := J_195_mul_mul_eq_zero hx h2 h1
-  calc (x * r * x) * r' * (x * r * x)
-      = x * (r * x * r') * (x * r * x) := by noncomm_ring
-    _ = 0 := key
-
-/-- **DART's `SUBSET_000011` for `RING_000195`**: the prime radical is the set of strictly upper
-triangular elements. -/
-@[dart_ring_fact]
-theorem R_195_primeRadical_eq : (primeRadical R_195 : Set R_195) = J_195 := by
-  ext x
-  simp only [SetLike.mem_coe]
-  constructor
-  · intro hx
-    rw [mem_J_195_iff]
-    have ha := mem_primeRadical.mp hx _ (isPrimeIdeal_ker πa)
-    have hw := mem_primeRadical.mp hx _ (isPrimeIdeal_ker πw)
-    have hu := mem_primeRadical.mp hx _ (isPrimeIdeal_ker πu)
-    have hz := mem_primeRadical.mp hx _ (isPrimeIdeal_ker πz)
-    exact ⟨(TwoSidedIdeal.mem_ker (f := πa)).mp ha, (TwoSidedIdeal.mem_ker (f := πu)).mp hu,
-      (TwoSidedIdeal.mem_ker (f := πw)).mp hw, (TwoSidedIdeal.mem_ker (f := πz)).mp hz⟩
-  · intro hx
-    exact mem_primeRadical.mpr fun P hP => mem_of_snil hP 2 x (snil_two_of_mem_J_195 hx)
-
 /-- **`SUBSET_000001` for `RING_000195`**: the Jacobson radical is the set of strictly
 upper triangular elements.
 

@@ -51,14 +51,6 @@ end R_169
 
 open R_169
 
-/-- **Jacobson radical** (`SUB_1`) of `RING_000169`: the minimal ideal `ℚγ = ker F`. -/
-@[dart_ring_fact]
-theorem R_169_jacobson_eq : Ring.jacobson R_169 = Ideal.span ({γ_R169} : Set R_169) := by
-  refine le_antisymm (fun x hx => mem_span_γ_of_mem_jacobson hx) fun x hx => ?_
-  rw [Ring.mem_jacobson_iff]
-  intro y
-  exact (isNilpotent_of_mem_span (Ideal.mul_mem_right y _ hx)).isUnit_add_one
-
 /-- **Nilpotents** (`SUB_3`) of `RING_000169`: the minimal ideal `ℚγ`. -/
 @[dart_ring_fact]
 theorem R_169_nilpotents_eq :

@@ -33,7 +33,8 @@ theorem R_40_exists_ne_zero_not_isUnit (prm : R_40.Param.{u}) :
     exact one_ne_zero (α := prm.k) (congrArg TrivSqZeroExt.snd h)
   have hnil : IsNilpotent (SkewSquareZero.pair 0 1 : R_40 prm) := by
     have : (SkewSquareZero.pair 0 1 : R_40 prm) ∈ nilpotents (R_40 prm) := by
-      rw [R_40_nilpotents_eq]; simp
+      rw [show nilpotents (R_40 prm) = {z | TrivSqZeroExt.fst z = 0} from
+        SkewSquareZero.nilpotents_dual (k := R_40A prm)]; simp
     exact this
   exact exists_ne_zero_not_isUnit_of_isNilpotent hnil hne
 

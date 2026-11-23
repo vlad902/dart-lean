@@ -14,18 +14,6 @@ public import DartLean.Slop.Rings.R_30.P_21
 
 namespace DartLean
 
-/-- The same subset as an equality of sets. -/
-@[dart_ring_fact]
-theorem R_30_jacobson_eq :
-    (Ring.jacobson R_30 : Set R_30) = {x | ∃ q : ZMod 2, x = R_30.mk 0 0 q} :=
-  Set.ext fun _ => R_30_mem_jacobson_iff_mk
-
-/-- The prime radical of `R_30`: its Jacobson radical, which is nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_30_primeRadical_eq :
-    (primeRadical R_30 : Set R_30) = {x | ∃ q : ZMod 2, x = R_30.mk 0 0 q} :=
-  (T_100448 P_21_R_30).symm.trans R_30_jacobson_eq
-
 /-- **DART's `SUBSET_000008` for `RING_000030`**: the left socle is `[[0, ℤ/(2)], [0, 0]]`, which
 for this ring is exactly the Jacobson radical. -/
 @[dart_ring_fact]
@@ -38,7 +26,7 @@ theorem R_30_socle_eq : Ring.socle R_30 = Ring.jacobson R_30 := by
 theorem R_30_socle_set_eq :
     (Ring.socle R_30 : Set R_30) = {x | ∃ q : ZMod 2, x = R_30.mk 0 0 q} := by
   rw [R_30_socle_eq]
-  exact R_30_jacobson_eq
+  exact Set.ext fun _ => R_30_mem_jacobson_iff_mk
 
 /-- **DART's `SUBSET_000007` for `RING_000030`**: the right socle is `[[0, ℤ/(2)], [0, ℤ/(2)]]`,
 i.e. the set of matrices whose `ℤ`-entry vanishes. -/

@@ -85,11 +85,6 @@ theorem R_42_jacobson_eq (prm : R_42.Param.{u}) :
   rw [not_ne_iff]
   exact (R_42.mem_span_xElt_yElt_iff (k := prm.k) z).symm
 
-/-- **Nilpotents** of Lam's ring `k[[x]] ⊕ k[[x]]·y`: the elements with zero `k[[x]]`-coordinate. -/
-@[dart_ring_fact]
-theorem R_42_nilpotents_eq (prm : R_42.Param.{u}) :
-    nilpotents (R_42 prm) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := PowerSeries prm.k) (M := R_42.Tail prm.k)
 
 /-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
 diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/

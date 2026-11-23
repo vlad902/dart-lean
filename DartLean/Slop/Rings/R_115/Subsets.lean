@@ -12,13 +12,6 @@ public import DartLean.Slop.Socle.SocleSingularConstructions
 
 namespace DartLean
 
-/-- **Nilpotents** of `RING_000115`: the elements with zero `S`-coordinate. -/
-@[dart_ring_fact]
-theorem R_115_nilpotents_eq (prm : R_115.Param.{u}) :
-    nilpotents (R_115 prm) = {x | TrivSqZeroExt.fst x = 0} := by
-  have : NoZeroDivisors (R_115.Series prm) :=
-    R_115.noZeroDivisors_series prm
-  exact nilpotents_trivSqZeroExt_of_isReduced (R := R_115.Series prm) (M := R_115.Cogen prm)
 
 /-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
 diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/

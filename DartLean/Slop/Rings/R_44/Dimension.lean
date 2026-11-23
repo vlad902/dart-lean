@@ -15,8 +15,8 @@ namespace R_44
 
 /-- **`S` is the only prime two-sided ideal of `R_44`.**
 
-`⊇`: the prime radical is the intersection of all primes, and `R_44_primeRadical_eq` computes it
-to be `S`, so `S ≤ P`.
+`⊇`: the prime radical is the intersection of all primes, and it contains `S` (a nilpotent
+filtration argument, `mem_primeRadical_of_filtration`), so `S ≤ P`.
 
 `⊆`: `R_44` is local with `S` as its set of nonunits (`isUnit_iff`), so a prime `P` — being
 proper — cannot contain any element outside `S`: such an element is a unit, and a two-sided ideal
@@ -31,7 +31,11 @@ theorem eq_Jideal_of_isPrimeIdeal {P : TwoSidedIdeal R_44} (hP : IsPrimeIdeal P)
     rwa [← hv, ← Units.val_mul, inv_mul_cancel, Units.val_one] at this
   · rw [mem_Jideal] at hx
     have hmem : x ∈ primeRadical R_44 := by
-      rw [← SetLike.mem_coe, R_44_primeRadical_eq]; exact hx
+      obtain ⟨hx1, N, hN⟩ := mem_J_iff.mp hx
+      refine mem_primeRadical_of_filtration (A := Layer N) (M := N)
+        (fun k l a ha r b hb => layer_mul N k l a ha r b hb)
+        (fun m hm a ha => layer_eq_zero N hm ha) ?_
+      exact ⟨fun m => map_Vlt_le_pred hx1 m, hN⟩
     exact mem_primeRadical.mp hmem P hP
 
 end R_44

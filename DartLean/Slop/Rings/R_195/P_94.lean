@@ -12,7 +12,7 @@ namespace DartLean
 DART records this cell as **mixed**: `has_on_left = false`, `has_on_right = true`.  Both facts are
 proved here by *completely explicit* eight-parameter computation with `e195`, without appeal to
 Goldie's theorem (`R_195` is not semiprime — its prime radical `J_195` is nonzero, see
-`R_195_primeRadical_eq` — so the semiprime-Goldie route of `DartLean/Slop/ChainConditions/Goldie.lean` does not
+`R_195_jacobson_eq` (the prime radical equals `J(R_195)`) — so the semiprime-Goldie route of `DartLean/Slop/ChainConditions/Goldie.lean` does not
 apply here at all).
 
 ### The regularity criterion

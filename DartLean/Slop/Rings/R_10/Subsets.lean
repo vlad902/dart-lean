@@ -46,15 +46,6 @@ theorem R_10_units_eq (prm : R_10.Param) : units (R_10 prm) = {x | ¬ prm.p ∣ 
   ext x
   exact isUnit_zmod_pow_iff prm.prime (by have := prm.one_lt_k; omega) x
 
-@[dart_ring_fact]
-theorem R_10_zeroDivisors_eq (prm : R_10.Param) :
-    zeroDivisors (R_10 prm) = {x | prm.p ∣ (x : ZMod (prm.p ^ prm.k)).val} := by
-  have : NeZero (prm.p ^ prm.k) := ⟨pow_ne_zero _ prm.prime.ne_zero⟩
-  have : Finite (R_10 prm) := inferInstanceAs (Finite (ZMod (prm.p ^ prm.k)))
-  rw [zeroDivisors_eq_compl_units_of_finite, R_10_units_eq]
-  ext x
-  exact not_not
-
 theorem R_10_finite (prm : R_10.Param) : Finite (R_10 prm) := by
   have : NeZero (prm.p ^ prm.k) := ⟨pow_ne_zero _ prm.prime.ne_zero⟩
   exact inferInstanceAs (Finite (ZMod (prm.p ^ prm.k)))

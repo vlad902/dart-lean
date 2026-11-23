@@ -64,13 +64,6 @@ theorem R_185_mem_jacobson_iff {s : R_185} :
     s ∈ Ring.jacobson R_185 ↔ alphaHom s = 0 ∧ deltaHom s = 0 := by
   rw [← SetLike.mem_coe, R_185_jacobson_eq]; rfl
 
-open R_185 in
-/-- **`SUBSET_000011` for `RING_000185`: the prime radical is `N`** (Artinian, so `P(R) = J(R)`). -/
-@[dart_ring_fact]
-theorem R_185_primeRadical_eq :
-    (primeRadical R_185 : Set R_185) = {s | alphaHom s = 0 ∧ deltaHom s = 0} := by
-  have : IsArtinianRing R_185 := P_63_left_R_185
-  rw [primeRadical_eq_jacobson_of_isNilpotent IsSemiprimaryRing.isNilpotent, R_185_jacobson_eq]
 
 open R_185 in
 /-- **`SUBSET_000003` for `RING_000185`: the nilpotents are `N`.** -/

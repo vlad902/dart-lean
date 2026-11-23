@@ -12,13 +12,6 @@ public import DartLean.Slop.Rings.R_126.Properties
 
 namespace DartLean
 
-/-- **Nilpotents** of the triangular ring `[[ℤ, S/M], [0, S]]` (`S` the Weyl algebra): the
-matrices with vanishing diagonal, since the diagonal `ℤ × S` is reduced. -/
-@[dart_ring_fact]
-theorem R_126_nilpotents_eq (prm : R_126.Param) :
-    nilpotents (R_126 prm) = {x | TrivSqZeroExt.fst x = 0} := by
-  have : IsDomain R_66 := R_66_isDomain
-  exact nilpotents_trivSqZeroExt_of_isReduced (R := ℤ × R_66) (M := R_126N prm)
 
 /-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
 diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/

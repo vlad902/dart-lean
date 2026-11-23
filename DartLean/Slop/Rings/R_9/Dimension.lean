@@ -35,13 +35,6 @@ theorem R_9_length_eq (prm : R_9.Param) :
     simp
   rw [hlen, Finset.sum_const, nsmul_eq_mul, mul_one, Finset.card_univ, Fintype.card_coe, hcard]
 
-/-- **DART's recorded right composition length `Ω(n)` for `RING_000009`**: `R_9` is commutative,
-so this transports from the left. -/
-@[dart_ring_fact]
-theorem R_9_length_op_eq (prm : R_9.Param) :
-    Module.length (R_9 prm)ᵐᵒᵖ (R_9 prm)ᵐᵒᵖ = ArithmeticFunction.cardFactors prm.n := by
-  rw [length_op_eq_length, R_9_length_eq]
-
 /-! # `DIM_000006` (uniform dimension) for `RING_000009`
 
 `R_9` (ℤ/(n), n squarefree with at least two prime factors) is semisimple, so its uniform dimension on each side is its composition length

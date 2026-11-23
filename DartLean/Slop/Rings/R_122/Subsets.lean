@@ -32,12 +32,6 @@ theorem R_122_mem_jacobson_iff (x : R_122) :
     exact this
   rw [h, Ideal.mem_span_singleton]
 
-/-- `Ring.jacobson R_122` as a set (`R_122_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_122_jacobson_eq :
-    (Ring.jacobson R_122 : Set R_122) = {x : R_122 | (2 : ℤ_[2]) ∣ TrivSqZeroExt.fst x} :=
-  Set.ext fun y => R_122_mem_jacobson_iff (x := y)
-
 /-- The maximal ideal of `ℤ_2 ⋉ ℤ(2^∞)`. -/
 @[dart_ring_fact]
 theorem R_122_maximalIdeal_eq :

@@ -29,26 +29,8 @@ theorem R_157_mem_jacobson_iff (x : R_157) :
   rw [mem_jacobson_iff, rho_eq_zero_iff]
 
 open R_157.Rad in
-/-- `Ring.jacobson R_157` as a set (`R_157_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_157_jacobson_eq :
-    (Ring.jacobson R_157 : Set R_157) = {x : R_157 | augA x = 0 ∧ psiA x = 0} :=
-  Set.ext fun y => R_157_mem_jacobson_iff (x := y)
-
 open R_157.Rad in
-/-- **Prime radical** of `𝔽₂[S₄]`: equal to the Jacobson radical (a finite ring), i.e. `ker ρ`. -/
-theorem R_157_mem_primeRadical_iff (x : R_157) :
-    x ∈ primeRadical R_157 ↔ augA x = 0 ∧ psiA x = 0 := by
-  rw [← SetLike.mem_coe, primeRadical_eq_jacobson_of_finite, SetLike.mem_coe,
-    R_157_mem_jacobson_iff]
-
 open R_157.Rad in
-/-- `primeRadical R_157` as a set (`R_157_mem_primeRadical_iff`). -/
-@[dart_ring_fact]
-theorem R_157_primeRadical_eq :
-    (primeRadical R_157 : Set R_157) = {x : R_157 | augA x = 0 ∧ psiA x = 0} :=
-  Set.ext fun y => R_157_mem_primeRadical_iff (x := y)
-
 open R_157.Rad in
 /-- **Units** of `𝔽₂[S₄]`: the elements of odd augmentation whose image in `M₂(𝔽₂)` is
 invertible (units lift modulo the nilpotent ideal `J = ker ρ`). -/

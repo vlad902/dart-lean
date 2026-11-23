@@ -14,16 +14,12 @@ namespace DartLean
 
 namespace R_22
 
-/-- The prime radical of `R_22`: its Jacobson radical, which is nilpotent (`T_100448`). -/
-@[dart_ring_fact]
-theorem R_22_primeRadical_eq :
-    (primeRadical R_22 : Set R_22) = (Ideal.span ({y} : Set R_22) : Set R_22) :=
-  (T_100448 P_21_R_22).symm.trans (congrArg SetLike.coe R_22_jacobson_eq)
 
 /-- The nilpotents of `R_22`: its prime radical, `R_22` being 2-primal (`T_100030`). -/
 @[dart_ring_fact]
 theorem R_22_nilpotents_eq : nilpotents R_22 = (Ideal.span ({y} : Set R_22) : Set R_22) :=
-  (T_100030 P_34_R_22).symm.trans R_22_primeRadical_eq
+  (T_100030 P_34_R_22).symm.trans
+    ((T_100448 P_21_R_22).symm.trans (congrArg SetLike.coe R_22_jacobson_eq))
 
 end R_22
 

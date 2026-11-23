@@ -35,15 +35,6 @@ theorem R_29_units_eq :
   refine TrivSqZeroExt.isUnit_iff_isUnit_fst.trans (Prod.isUnit_iff.trans ?_)
   rw [ZMod4_isUnit_iff, ZMod4_isUnit_iff]
 
-@[dart_ring_fact]
-theorem R_29_nilpotents_eq :
-    nilpotents R_29 = {x | x.fst.1.val % 2 = 0 ∧ x.fst.2.val % 2 = 0} := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq]
-  rw [TrivSqZeroExt.isNilpotent_iff_fst, isNilpotent_iff_pow_card_eq_zero]
-  have hc : Nat.card (ZMod 4 × ZMod 4) = 16 := by simp
-  have : ∀ p : ZMod 4 × ZMod 4, p ^ 16 = 0 ↔ p.1.val % 2 = 0 ∧ p.2.val % 2 = 0 := by decide
-  rw [hc]; exact this _
 
 @[dart_ring_fact]
 theorem R_29_zeroDivisors_eq :

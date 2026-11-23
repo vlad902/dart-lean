@@ -10,12 +10,6 @@ public import DartLean.Slop.Idealization.SkewSquareZeroSocle
 
 namespace DartLean
 
-/-- **Nilpotents** of `k ⋉ k` (`(x, y)(x', y') = (xx', s(x)y' + yx')`): the pairs with `x = 0`. -/
-@[dart_ring_fact]
-theorem R_40_nilpotents_eq (prm : R_40.Param) :
-    nilpotents (R_40 prm) = {z | TrivSqZeroExt.fst z = 0} :=
-  SkewSquareZero.nilpotents_dual (k := R_40A prm)
-
 local instance (prm : R_40.Param.{u}) : IsLocalRing (R_40 prm) := P_23_R_40 prm
 
 /-- **The Jacobson radical** of `k ⋉ k`: the pairs with `x = 0`. -/
@@ -69,7 +63,8 @@ theorem R_40_mem_zeroDivisors_iff (prm : R_40.Param.{u}) (z : R_40 prm) :
     z ∈ zeroDivisors (R_40 prm) ↔ TrivSqZeroExt.fst z = 0 := by
   have h : ∀ x : R_40 prm, ¬ IsUnit x → IsNilpotent x := fun x hx => by
     have : x ∈ nilpotents (R_40 prm) := by
-      rw [R_40_nilpotents_eq]
+      rw [show nilpotents (R_40 prm) = {z | TrivSqZeroExt.fst z = 0} from
+        SkewSquareZero.nilpotents_dual (k := R_40A prm)]
       exact not_not.mp fun h => hx ((R_40_mem_units_iff prm x).mpr h)
     exact this
   rw [zeroDivisors_eq_compl_units_of_nonunits_nilpotent h, Set.mem_compl_iff,

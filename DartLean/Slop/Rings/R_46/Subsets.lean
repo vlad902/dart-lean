@@ -31,13 +31,6 @@ noncomputable def R_46quotJacobsonEquiv :
 @[simp] theorem R_46quotJacobsonEquiv_mk (x : R_46) :
     R_46quotJacobsonEquiv (Ideal.Quotient.mk (Ring.jacobson R_46) x) = R_46top x := rfl
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_46_nilpotents_eq :
-    nilpotents (R_46) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ZMod 2 × R_69) (M := TriBimod (ZMod 2) R_69 R_46N)
-
 /-- **Idempotents** of the triangular ring: `[[0,0],[0,0]]`, `[[1,0],[0,1]]` (with vanishing
 off-diagonal entry), and the matrices `[[1,n],[0,0]]`, `[[0,n],[0,1]]` with arbitrary `n`. -/
 theorem R_46_mem_idempotents_iff (x : R_46) :

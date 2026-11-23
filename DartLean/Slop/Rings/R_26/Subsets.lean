@@ -29,21 +29,13 @@ theorem R_26_mem_jacobson_iff (x : R_26) : x ∈ Ring.jacobson R_26 ↔
   · calc (1 - y * x) * (1 + y * x) = 1 - (y * x) * (y * x) := by noncomm_ring
       _ = 1 := by rw [hzz, sub_zero]
 
-/-- `Ring.jacobson R_26` as a set (`R_26_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_26_jacobson_eq :
-    (Ring.jacobson R_26 : Set R_26) =
-      {x : R_26 | (x : Unitization ℤ R_26T).fst = 0 ∧ R_26T.eps (x : Unitization ℤ R_26T).snd = 0}
-        :=
-  Set.ext fun y => R_26_mem_jacobson_iff (x := y)
-
 /-- The prime radical of `R_26`: its Jacobson radical, which is nilpotent (`T_100448`). -/
 @[dart_ring_fact]
 theorem R_26_primeRadical_eq :
     (primeRadical R_26 : Set R_26) =
       {x : R_26 | (x : Unitization ℤ R_26T).fst = 0 ∧
         R_26T.eps (x : Unitization ℤ R_26T).snd = 0} :=
-  (T_100448 P_21_R_26).symm.trans R_26_jacobson_eq
+  (T_100448 P_21_R_26).symm.trans (Set.ext fun y => R_26_mem_jacobson_iff (x := y))
 
 /-- The units of `D(ℤ, F₂[S])`: the `ℤ`-coordinate is `±1` and the `F₂[S]`-coordinate has
 augmentation `0`.  (`R_26 ↠ ℤ × F₂`, `(n, u) ↦ (n, n + ε u)`, has kernel `J(R_26)`.) -/

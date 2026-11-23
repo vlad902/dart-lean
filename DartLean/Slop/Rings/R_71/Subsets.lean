@@ -100,26 +100,6 @@ theorem R_71_maximalIdeal_eq :
     exact X_pow_three_mem_I_71 i
   exact not_isUnit_zero (h0 ▸ hu.pow 3)
 
-/-- **Nilpotents** of `RING_000071`: the image of the augmentation ideal `(Xᵢ)`. -/
-@[dart_ring_fact]
-theorem R_71_nilpotents_eq :
-    nilpotents R_71 = ((show Ideal R_71 from Ideal.map (Ideal.Quotient.mk I_71) M_71) : Set R_71) := by
-  rw [nilpotents_eq_maximalIdeal_of_isUnit_or_isNilpotent R_71_isUnit_or_isNilpotent,
-    R_71_maximalIdeal_eq]
-
-/-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
-@[dart_ring_fact]
-theorem R_71_primeRadical_eq :
-    (primeRadical R_71 : Set R_71) =
-      ((show Ideal R_71 from Ideal.map (Ideal.Quotient.mk I_71) M_71) : Set R_71) := by
-  rw [primeRadical_eq_nilpotents_of_commRing, R_71_nilpotents_eq]
-
-/-- **The Jacobson radical of `RING_000071`** is its maximal ideal, the image of `M_71 = (Xᵢ)`. -/
-@[dart_ring_fact]
-theorem R_71_jacobson_eq : Ring.jacobson R_71 = Ideal.map (Ideal.Quotient.mk I_71) M_71 := by
-  rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
-  exact R_71_maximalIdeal_eq
-
 theorem R_71_mem_units_iff (x : R_71) : x ∈ units R_71 ↔ ev_71 x ≠ 0 :=
   isUnit_iff_ne_zero_of_jacobson_le_ker ev_71 fun _ hx => R_71_ev_eq_zero_of_mem_jacobson hx
 
@@ -137,30 +117,18 @@ theorem R_71_mem_zeroDivisors_iff (x : R_71) : x ∈ zeroDivisors R_71 ↔ ev_71
   change ¬ x ∈ units R_71 ↔ _
   rw [R_71_mem_units_iff, not_not]
 
-/-- `zeroDivisors R_71` as a set (`R_71_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_71_zeroDivisors_eq :
-    (zeroDivisors R_71 : Set R_71) = {x : R_71 | ev_71 x = 0} :=
-  Set.ext fun y => R_71_mem_zeroDivisors_iff (x := y)
-
 /-- **The singular ideal** of `RING_000071` is `ker ev_71`: `R_71` is uniform, so `ann(x)` is
 essential exactly when it is nonzero. -/
 theorem R_71_mem_singularIdeal_iff (x : R_71) : x ∈ singularIdeal R_71 ↔ ev_71 x = 0 := by
   rw [mem_singularIdeal_iff_mem_zeroDivisors_of_uniform (fun _ _ hI hJ => R_71_uniform hI hJ),
     R_71_mem_zeroDivisors_iff]
 
-/-- `singularIdeal R_71` as a set (`R_71_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_71_singularIdeal_eq :
-    (singularIdeal R_71 : Set R_71) = {x : R_71 | ev_71 x = 0} :=
-  Set.ext fun y => R_71_mem_singularIdeal_iff (x := y)
-
 /-- The right singular ideal of the commutative ring `R_71`, read off the left one
-(`R_71_singularIdeal_eq`). -/
+(`R_71_mem_singularIdeal_iff`). -/
 @[dart_ring_fact]
 theorem R_71_singularIdeal_op_eq :
     (singularIdeal R_71ᵐᵒᵖ : Set R_71ᵐᵒᵖ) = MulOpposite.op '' {x : R_71 | ev_71 x = 0} :=
-  coe_singularIdeal_op_eq _ (R_71_singularIdeal_eq)
+  coe_singularIdeal_op_eq _ (Set.ext fun y => R_71_mem_singularIdeal_iff (x := y))
 
 /-- The socle of `R_71` (`socle_R_71`). -/
 @[dart_ring_fact]

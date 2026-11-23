@@ -399,6 +399,8 @@ unsafe def exportClosure : IO UInt32 := do
   let ctx : Core.Context := { fileName := "<export_results>", fileMap := default, options := opts,
                               maxHeartbeats := 0, maxRecDepth := 1000000 }
   let (out, cstate, _) ← ComputeClosure.run.toIO ctx { env }
+  -- each stated value printed as the closure prints the values it derives
+  let (factValues, _) ← ComputeClosure.statedValues.run'.toIO ctx { env }
   discard <| ComputeClosure.checkImplications.toIO ctx { env }
   -- the property facts a `@[dart_ring_property]` declaration states (a symmetric one, both sides)
   let mut stated : Std.HashSet (Name × Name × Bool) := {}
@@ -423,7 +425,8 @@ unsafe def exportClosure : IO UInt32 := do
   -- the subset/dimension values the closure decides, unless a `@[dart_ring_fact]` states them
   let mut statedFacts : Std.HashSet (Name × Bool × Nat × Bool × String) := {}
   for e in DartLean.dartRingFactExtension.getState env do
-    statedFacts := statedFacts.insert (e.ringName, e.isDimension, e.dartId, e.op, e.value)
+    statedFacts := statedFacts.insert (e.ringName, e.isDimension, e.dartId, e.op,
+      (factValues.find? e.name).getD e.value)
   let derivedFacts := facts.filterMap fun (f, v) => do
     guard (f.prop ≥ nProps && f.prop < out.nAtoms && v)
     let q := out.vals[f.prop - nProps]!
@@ -452,7 +455,7 @@ unsafe def exportClosure : IO UInt32 := do
   let entry := fun ((key, r) : ComputeClosure.MPKey × ComputeClosure.MPReason) =>
     ComputeClosure.MPRefutations.entryJson out.ringNames out.propNames key r
   let fields := ExportAttributes.exportFields env root [("source", toJson "direct")] derived
-    derivedFacts (mpr.derived.map entry)
+    derivedFacts (mpr.derived.map entry) factValues.find?
   IO.println (Json.mkObj (fields ++ [("closure", Json.mkObj [
     ("theorem", toJson "DartClosure.sound"),
     ("skipped", Json.arr skipJson),

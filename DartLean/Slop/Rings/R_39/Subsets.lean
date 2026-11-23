@@ -11,15 +11,6 @@ section
 
 variable {prm : R_39.Param}
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_39_nilpotents_eq (prm : R_39.Param) :
-    nilpotents ((R_39 prm)) = {x | TrivSqZeroExt.fst x = 0} := by
-  have : (I_39 prm).IsMaximal := I_39_isMaximal
-  have : IsDomain (A_39 prm) := Ideal.Quotient.isDomain (I_39 prm)
-  exact nilpotents_trivSqZeroExt_of_isReduced (R := (A_39 prm) × S_39) (M := TriBimod (A_39 prm) S_39 (R_39N prm))
-
 /-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
 diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/
 theorem R_39_mem_primeRadical_iff (x : (R_39 prm)) :

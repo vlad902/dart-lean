@@ -17,9 +17,6 @@ This is immediate from `PROP_000009`: `R_148` is a **prime ring** (`P_9_R_148`),
 itself a prime two-sided ideal and the intersection of all prime ideals is `⊥`
 (`primeRadical_eq_bot_of_P_9`). -/
 
-@[dart_ring_fact]
-theorem R_148_primeRadical_eq : primeRadical R_148 = ⊥ :=
-  primeRadical_eq_bot_of_P_9 P_9_R_148
 
 /-- **Nilpotents** of `R_148 = T[Y; σ]` (Ram): the skew polynomials with zero constant term all
 of whose coefficients lie in the augmentation ideal of `T`, i.e. `ker aug ∩ ker coeff₀`. -/

@@ -228,13 +228,6 @@ theorem R_24_units_eq : units R_24 = {x | R_24.aug x ≠ 0} := by
   rw [RingHom.coe_coe, hx] at this
   exact not_isUnit_zero this
 
-/-- **Zero divisors** (`SUBSET_000009`): the non-units, i.e. the elements with augmentation `0`. -/
-@[dart_ring_fact]
-theorem R_24_zeroDivisors_eq : zeroDivisors R_24 = {x | R_24.aug x = 0} := by
-  rw [zeroDivisors_eq_compl_units_of_finite, R_24_units_eq]
-  ext x
-  simp only [Set.mem_compl_iff, Set.mem_ofPred_eq, ne_eq, not_not]
-
 instance R_24_instIsLocalRing : IsLocalRing R_24 := R_24_isLocalRing
 
 /-- **Maximal ideal** (`SUBSET_000010`): the unique maximal (left) ideal is the set of

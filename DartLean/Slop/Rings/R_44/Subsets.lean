@@ -117,21 +117,6 @@ noncomputable def Jideal : TwoSidedIdeal R_44 :=
 @[simp] theorem mem_Jideal {x : R_44} : x ∈ Jideal ↔ x ∈ J := by
   rw [Jideal, TwoSidedIdeal.mem_mk']
 
-/-- **`S` is a prime two-sided ideal**: its complement is the unit group (`isUnit_iff`), so if
-`a, b ∉ S` then `a * 1 * b` is a unit and hence not in `S`. -/
-theorem isPrimeIdeal_Jideal : IsPrimeIdeal Jideal := by
-  refine ⟨fun htop => ?_, fun a b hab => ?_⟩
-  · have h1 : (1 : R_44) ∈ Jideal := htop ▸ TwoSidedIdeal.mem_top (x := (1 : R_44))
-    exact (isUnit_iff.mp isUnit_one) (mem_Jideal.mp h1)
-  · by_contra hcon
-    push Not at hcon
-    obtain ⟨ha, hb⟩ := hcon
-    have hua : IsUnit a := isUnit_iff.mpr fun h => ha (mem_Jideal.mpr h)
-    have hub : IsUnit b := isUnit_iff.mpr fun h => hb (mem_Jideal.mpr h)
-    have h1 := hab 1
-    rw [mul_one] at h1
-    exact (isUnit_iff.mp (hua.mul hub)) (mem_Jideal.mp h1)
-
 /-! ### The filtration -/
 
 /-- Every element of `R = ℚ·1 + S` preserves each `Vₘ`. -/
@@ -192,20 +177,6 @@ theorem layer_eq_zero (N : ℕ) {m : ℕ} (hm : N ≤ m) {y : R_44} (hy : y ∈ 
 
 /-! ### The prime radical -/
 
-/-- **DART's `SUBSET_000011` for `RING_000044`**: the prime radical is `S`. -/
-@[dart_ring_fact]
-theorem R_44_primeRadical_eq : (primeRadical R_44 : Set R_44) = J := by
-  ext x
-  simp only [SetLike.mem_coe]
-  constructor
-  · intro hx
-    exact mem_Jideal.mp (mem_primeRadical.mp hx Jideal isPrimeIdeal_Jideal)
-  · intro hx
-    obtain ⟨hx1, N, hN⟩ := mem_J_iff.mp hx
-    refine mem_primeRadical_of_filtration (A := Layer N) (M := N)
-      (fun k l a ha r b hb => layer_mul N k l a ha r b hb)
-      (fun m hm a ha => layer_eq_zero N hm ha) ?_
-    exact ⟨fun m => map_Vlt_le_pred hx1 m, hN⟩
 
 /-! ### The unique maximal ideal (`SUBSET_000010`)
 

@@ -24,8 +24,8 @@ DART records `is_commutative = false` (`R_19_not_forall_mul_comm`), cardinality 
 `CommSemiring`, is not statable anyway), and five subsets.  Two of the five — the left and right
 singular ideals — DART itself records as *derived* ("`Logic (rings) 487/488: has Left/Right
 singular ideal {0} <=== ring is nonsingular on the left/right`"), so, as for `RING_000206`, they
-are not restated here.  The Jacobson radical `[[0, ℚ], [0, 0]]` is `R_19_jacobson_eq` /
-`R_19_mem_jacobson_iff_mk`.
+are not restated here.  The Jacobson radical `[[0, ℚ], [0, 0]]` is `R_19_mem_jacobson_iff_mk`
+(equivalently the nilpotents, `R_19_nilpotents_eq`).
 -/
 
 /-- The off-diagonal entry of `RING_000019`: `ℚ`, as a `(ℤ, ℚ)`-bimodule. -/

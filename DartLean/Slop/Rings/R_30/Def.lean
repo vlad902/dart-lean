@@ -23,7 +23,7 @@ DART records `is_commutative = false` (`R_30_not_forall_mul_comm`), cardinality 
 `CommSemiring`, is not statable anyway), and four subsets.  One of the four — the right singular
 ideal — DART itself records as *derived* ("`Logic (rings) 488: has Right singular ideal {0} <===
 ring is nonsingular on the right`"), so it is not restated here.  The Jacobson radical
-`[[0, ℤ/(2)], [0, 0]]` is `R_30_jacobson_eq` / `R_30_mem_jacobson_iff_mk`.
+`[[0, ℤ/(2)], [0, 0]]` is `R_30_mem_jacobson_iff_mk`.
 -/
 
 /-- The off-diagonal entry of `RING_000030`: `ℤ/(2)`, as a `(ℤ, ℤ/(2))`-bimodule. -/

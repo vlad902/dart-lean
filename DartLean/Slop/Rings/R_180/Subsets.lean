@@ -10,11 +10,6 @@ open Quaternion
 
 namespace DartLean
 
-@[dart_ring_fact]
-theorem R_180_units_eq : units R_180 = {x : R_180 | x ≠ 0} := by
-  dsimp [units, R_180]
-  ext x
-  exact isUnit_iff_ne_zero
 
 instance R_180_isLocalRing : IsLocalRing R_180 := isLocalRing_of_divisionRing R_180
 

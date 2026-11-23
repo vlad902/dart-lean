@@ -83,21 +83,6 @@ theorem R_114_jacobson_eq : Ring.jacobson R_114 = RingHom.ker R_114.eps := by
 theorem R_114_isNilpotent_jacobson : IsNilpotent (Ring.jacobson R_114) :=
   ⟨4, by rw [R_114_jacobson_eq, R_114.pow_four_eq_bot le_rfl]; rfl⟩
 
-/-- The nilpotents of `R_114` are `ker ε`: a nilpotent maps to a nilpotent of the field `𝔽₂`, and
-every `x ∈ ker ε` has `x ^ 4 ∈ (ker ε) ^ 4 = ⊥`. -/
-@[dart_ring_fact]
-theorem R_114_nilpotents_eq : nilpotents R_114 = (RingHom.ker R_114.eps : Set R_114) := by
-  ext x
-  constructor
-  · rintro ⟨n, hn⟩
-    have : IsNilpotent (R_114.eps x) := ⟨n, by rw [← map_pow, hn, map_zero]⟩
-    exact RingHom.mem_ker.mpr this.eq_zero
-  · intro hx
-    refine ⟨4, ?_⟩
-    have h := Ideal.pow_mem_pow (show x ∈ RingHom.ker R_114.eps from hx) 4
-    rw [R_114.pow_four_eq_bot le_rfl] at h
-    simpa using h
-
 theorem R_114_mem_units_iff (x : R_114) : x ∈ units R_114 ↔ R_114.eps x ≠ 0 :=
   have : IsLocalRing R_114 := P_23_R_114
   isUnit_iff_ne_zero_of_jacobson_le_ker (R_114.eps : R_114 →+* ZMod 2) fun x hx => by

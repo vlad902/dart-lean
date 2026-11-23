@@ -48,13 +48,6 @@ theorem R_53_mem_jacobson_iff (prm : R_53.Param) (x : R_53 prm) :
   rw [Ring.jacobson_eq_nilradical_of_krullDimLE_zero, mem_nilradical]
   exact R_53_mem_nilpotents_iff prm x
 
-/-- `Ring.jacobson (R_53 prm)` as a set (`R_53_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_53_jacobson_eq (prm : R_53.Param) :
-    (Ring.jacobson (R_53 prm) : Set (R_53 prm)) =
-      {x : R_53 prm | ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) x} :=
-  Set.ext fun y => R_53_mem_jacobson_iff (x := y)
-
 /-- The radical `rad n = ∏_{q ∣ n} q` of the modulus. -/
 def R_53_rad (prm : R_53.Param) : ℕ := prm.n.primeFactors.prod id
 
@@ -171,20 +164,13 @@ theorem R_53_mem_singularIdeal_iff (prm : R_53.Param) (z : R_53 prm) :
     rw [hu, hy, ht]
     exact ⟨u * y, by ring⟩
 
-/-- `singularIdeal (R_53 prm)` as a set (`R_53_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_53_singularIdeal_eq (prm : R_53.Param) :
-    (singularIdeal (R_53 prm) : Set (R_53 prm)) =
-      {z : R_53 prm | ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) z} :=
-  Set.ext fun y => R_53_mem_singularIdeal_iff (z := y)
-
 /-- The right singular ideal of the commutative ring `R_53`, read off the left one
-(`R_53_singularIdeal_eq`). -/
+(`R_53_mem_singularIdeal_iff`). -/
 @[dart_ring_fact]
 theorem R_53_singularIdeal_op_eq (prm : R_53.Param) :
     (singularIdeal (R_53 prm)ᵐᵒᵖ : Set (R_53 prm)ᵐᵒᵖ) = MulOpposite.op ''
       {z : R_53 prm | ∀ q : ℕ, q.Prime → q ∣ prm.n → q ∣ ZMod.val (n := prm.n) z} :=
-  coe_singularIdeal_op_eq _ (R_53_singularIdeal_eq prm)
+  coe_singularIdeal_op_eq _ (Set.ext fun y => R_53_mem_singularIdeal_iff (z := y))
 
 /-- **Idempotents** of `ℤ/(n)`: the residues `x` with `x ≡ 0 (mod d)` and `x ≡ 1 (mod n/d)` for
 some divisor `d` of `n` (Chinese remainder theorem). -/

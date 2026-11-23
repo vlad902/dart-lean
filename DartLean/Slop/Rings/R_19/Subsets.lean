@@ -13,11 +13,6 @@ public import DartLean.Slop.Rings.R_19.P_21
 
 namespace DartLean
 
-/-- The same subset as an equality of sets. -/
-@[dart_ring_fact]
-theorem R_19_jacobson_eq : (Ring.jacobson R_19 : Set R_19) = {x | ∃ q : ℚ, x = R_19.mk 0 0 q} :=
-  Set.ext fun _ => R_19_mem_jacobson_iff_mk
-
 /-- **DART's `SUBSET_000007` for `RING_000019`**: the right socle is `[[0, ℚ], [0, ℚ]]`, i.e. the
 set of matrices whose `ℤ`-entry vanishes. -/
 @[dart_ring_fact]

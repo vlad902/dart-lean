@@ -14,13 +14,6 @@ open Quaternion
 
 namespace DartLean
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_87_nilpotents_eq :
-    nilpotents (R_87) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℂ × ℍ[ℝ]) (M := TriBimod ℂ ℍ[ℝ] R_87N)
-
 /-- **Idempotents** of the triangular ring: `[[0,0],[0,0]]`, `[[1,0],[0,1]]` (with vanishing
 off-diagonal entry), and the matrices `[[1,n],[0,0]]`, `[[0,n],[0,1]]` with arbitrary `n`. -/
 theorem R_87_mem_idempotents_iff (x : R_87) :

@@ -28,7 +28,7 @@ subsets: the left and right singular ideals are `{0}` (derived by the closure fr
 `Triangular.isLeftNonsingular_op` for a triangular ring over two division rings.
 
 Also here, for the property files: the Jacobson radical is the square-zero ideal of off-diagonal
-entries (`R_217_jacobson_eq`, `R_217_isNilpotent_jacobson`), so `R_217` is not semiprimitive but
+entries (`R_217_mem_jacobson_iff`, `R_217_isNilpotent_jacobson`), so `R_217` is not semiprimitive but
 has nilpotent radical.
 -/
 
@@ -142,20 +142,6 @@ theorem R_217_mem_jacobson_iff {x : R_217} : x ∈ Ring.jacobson R_217 ↔ x.fst
   have h : x ∈ Ring.jacobson R_217 ↔ TrivSqZeroExt.fst x ∈ Ring.jacobson (ZMod 2 × ZMod 2) :=
     TrivSqZeroExt.mem_jacobson_iff
   rw [h, R_217_jacobson_diag_eq_bot, Ideal.mem_bot]
-
-/-- The Jacobson radical of `R_217` is `[[0, 𝔽_2], [0, 0]]`. -/
-theorem R_217_mem_jacobson_iff_mk {x : R_217} :
-    x ∈ Ring.jacobson R_217 ↔ ∃ q : ZMod 2, x = R_217.mk 0 0 q := by
-  rw [R_217_mem_jacobson_iff]
-  constructor
-  · intro h
-    refine ⟨x.entry, ?_⟩
-    conv_lhs => rw [← R_217.mk_fst_entry x]
-    rw [h]
-    rfl
-  · rintro ⟨q, rfl⟩
-    rw [R_217.fst_mk]
-    rfl
 
 theorem R_217_jacobson_ne_bot : Ring.jacobson R_217 ≠ ⊥ :=
   Triangular.jacobson_ne_bot (A := ZMod 2) (B := ZMod 2) (N := R_217N)

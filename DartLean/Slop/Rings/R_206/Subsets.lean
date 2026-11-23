@@ -56,13 +56,6 @@ theorem R_206_socle_op_eq : Ring.socle R_206ᵐᵒᵖ = ⊥ := by
   obtain ⟨φ, hφ⟩ := R_206.exists_intHom_ne_zero b.unop fun h => hb (MulOpposite.unop_injective h)
   exact ⟨φ.comp (MulOpposite.opAddEquiv.symm : R_206ᵐᵒᵖ ≃+ R_206).toAddMonoidHom, hφ⟩
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_206_nilpotents_eq :
-    nilpotents (R_206) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℤ × ℤ) (M := R_206N)
-
 @[dart_ring_fact]
 theorem R_206_units_eq :
     units R_206 = {x | ((TrivSqZeroExt.fst x).1 = 1 ∨ (TrivSqZeroExt.fst x).1 = -1) ∧

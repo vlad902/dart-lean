@@ -47,30 +47,13 @@ theorem R_50_mul_mul_eq_zero {x y z : R_50} (hx : ev_50 x = 0) (hy : ev_50 y = 0
   rw [← map_mul, ← map_mul]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hmem
 
-/-- **Nilpotents** of `ℝ[x,y,z]/(x²,y²,xz,yz,z²-xy)`: the kernel of the evaluation at `0`. -/
-@[dart_ring_fact]
-theorem R_50_nilpotents_eq : nilpotents R_50 = (RingHom.ker ev_50 : Set R_50) := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq, SetLike.mem_coe, RingHom.mem_ker]
-  constructor
-  · rintro ⟨n, hn⟩
-    have : ev_50 x ^ n = 0 := by rw [← map_pow, hn, map_zero]
-    exact pow_eq_zero_iff'.mp this |>.1
-  · exact R_50_isNilpotent_of_ev_eq_zero
-
-/-- `R_50` is left Artinian, so its zero divisors are exactly its non-units. -/
-@[dart_ring_fact]
-theorem R_50_zeroDivisors_eq : zeroDivisors R_50 = (units R_50)ᶜ := by
-  have : IsArtinianRing R_50 := P_63_left_R_50
-  exact zeroDivisors_eq_compl_units_of_artinian
-
 /-- `J(R_50) = ker ev_50`, the maximal ideal `(x, y, z)`. -/
 @[dart_ring_fact]
 theorem R_50_jacobson_eq : Ring.jacobson R_50 = RingHom.ker ev_50 :=
   jacobson_eq_ker_of_isNilpotent ev_50 ev_50_surjective (le_antisymm (Ring.jacobson_le_of_isMaximal ⊥) bot_le)
     (fun x hx => by
       have : x ∈ nilpotents R_50 := by
-        rw [R_50_nilpotents_eq]; exact RingHom.mem_ker.mpr hx
+        exact R_50_isNilpotent_of_ev_eq_zero (RingHom.mem_ker.mp hx)
       exact this)
 
 /-- The maximal ideal of `R_50` is `ker ev_50 = (x, y, z)`. -/

@@ -158,12 +158,6 @@ theorem R_56_units_eq :
     (units (R_56 prm) : Set (R_56 prm)) = {x : R_56 prm | IsUnit (TrivSqZeroExt.fst x : S prm)} :=
   Set.ext fun y => R_56_mem_units_iff (x := y)
 
-/-- **`SUB_3` (nilpotents) for `RING_000056`**: `0 ⊕ D`, as `S` is a domain. -/
-@[dart_ring_fact]
-theorem R_56_nilpotents_eq :
-    nilpotents (R_56 prm) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := S prm) (M := prm.D)
-
 /-- **`SUB_11` (prime radical) for `RING_000056`**: `0 ⊕ D`. -/
 theorem R_56_mem_primeRadical_iff (x : R_56 prm) :
     x ∈ primeRadical (R_56 prm) ↔ TrivSqZeroExt.fst x = 0 :=

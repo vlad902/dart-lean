@@ -30,7 +30,7 @@ theorem R_204_idempotents_eq :
 
 /-! ### The other subsets of `M₂(R_169)`
 
-Write `N = ℚγ = ker F` for the square-zero minimal ideal of `R_169` (`R_169_jacobson_eq` etc.).
+Write `N = ℚγ = ker F` for the square-zero minimal ideal of `R_169` (`R_169_nilpotents_eq` etc.).
 Everything is entrywise in `N` except units (determinant a unit), nilpotents (trace and
 determinant in `N`) and zero divisors (determinant with zero constant term). -/
 
@@ -51,7 +51,12 @@ theorem R_204_mem_jacobson_iff (x : R_204) :
     x ∈ Ring.jacobson R_204 ↔
       ∀ i j, (x : Matrix (Fin 2) (Fin 2) R_169) i j ∈ Ideal.span ({γ_R169} : Set R_169) := by
   change x ∈ Ring.jacobson (Matrix (Fin 2) (Fin 2) R_169) ↔ _
-  rw [ring_jacobson_matrix, Ideal.mem_matrix, R_169_jacobson_eq]
+  have hJ : Ring.jacobson R_169 = Ideal.span ({γ_R169} : Set R_169) := by
+    refine le_antisymm (fun x hx => mem_span_γ_of_mem_jacobson hx) fun x hx => ?_
+    rw [Ring.mem_jacobson_iff]
+    intro y
+    exact (isNilpotent_of_mem_span (Ideal.mul_mem_right y _ hx)).isUnit_add_one
+  rw [ring_jacobson_matrix, Ideal.mem_matrix, hJ]
 
 /-- **Units** (`SUB_2`) of `RING_000204`: the determinant is a unit of `R_169`, i.e. `F (det x)`
 is a nonzero rational constant. -/

@@ -23,12 +23,6 @@ theorem R_178_mem_nilpotents_iff (x : R_178) :
   · intro h
     exact ⟨2, by rw [pow_two]; exact R_178_mul_eq_zero x x h h⟩
 
-/-- `R_178` is left Artinian, so its zero divisors are exactly its non-units. -/
-@[dart_ring_fact]
-theorem R_178_zeroDivisors_eq : zeroDivisors R_178 = (units R_178)ᶜ := by
-  have : IsArtinianRing R_178 := P_63_left_R_178
-  exact zeroDivisors_eq_compl_units_of_artinian
-
 /-- **The prime radical** (`SUBSET_000011`): the nilpotent elements. -/
 theorem R_178_mem_primeRadical_iff (x : R_178) :
     x ∈ primeRadical R_178 ↔ (x : TruncatedWittVector 2 2 F₂tbar).coeff 0 = 0 := by

@@ -35,32 +35,6 @@ theorem R_23_units_eq : units R_23 = {x : R_23 | ev_23 x = 1} :=
   Set.ext R_23_isUnit_iff
 
 @[dart_ring_fact]
-theorem R_23_nilpotents_eq : nilpotents R_23 = {x : R_23 | ev_23 x = 0} :=
-  Set.ext (MvPolynomialSqZero.isNilpotent_iff_ev_eq_zero (σ := Fin 2) (k := ZMod 2))
-
-/-- The prime radical of `R_23`: its nilpotents, `R_23` being 2-primal (`T_100030`). -/
-@[dart_ring_fact]
-theorem R_23_primeRadical_eq : (primeRadical R_23 : Set R_23) = {x : R_23 | ev_23 x = 0} :=
-  (T_100030 P_34_R_23).trans R_23_nilpotents_eq
-
-@[dart_ring_fact]
-theorem R_23_zeroDivisors_eq : zeroDivisors R_23 = {x : R_23 | ev_23 x = 0} := by
-  ext x
-  simp only [zeroDivisors, Set.mem_ofPred_eq]
-  constructor
-  · intro hx
-    by_contra h
-    exact hx ((R_23_isUnit_iff x).mpr (DartLean.NielsenACCP.zmod2_eq_one h)).mem_nonZeroDivisors
-  · intro hx hmem
-    have hx0 : x = 0 := (mem_nonZeroDivisors_iff.mp hmem).1 x (mul_eq_zero_of_ev_eq_zero hx hx)
-    exact one_ne_zero ((mem_nonZeroDivisors_iff.mp hmem).2 1 (by rw [hx0, mul_zero]))
-
-/-- The Jacobson radical of `𝔽₂[x, y]/(x, y)²` is its (unique) maximal ideal `(x, y)/(x, y)²`. -/
-@[dart_ring_fact]
-theorem R_23_jacobson_eq : Ring.jacobson R_23 = RingHom.ker ev_23 :=
-  MvPolynomialSqZero.jacobson_eq (σ := Fin 2) (k := ZMod 2)
-
-@[dart_ring_fact]
 theorem R_23_maximalIdeal_eq : IsLocalRing.maximalIdeal R_23 = RingHom.ker ev_23 :=
   MvPolynomialSqZero.maximalIdeal_eq (σ := Fin 2) (k := ZMod 2)
 
@@ -121,18 +95,6 @@ theorem notMem_singularIdeal_of_ev_ne_zero {u : R_23} (hu : ev_23 u ≠ 0) :
   rw [hbot] at hess
   exact hess ⊤ (by simp) (by simp)
 
-/-- **DART's `SUBSET_000005` / `SUBSET_000006` for `RING_000023`**: the (left = right) singular
-ideal is the maximal ideal, the "even weight" elements. -/
-@[dart_ring_fact]
-theorem R_23_singularIdeal_eq :
-    (singularIdeal R_23 : Set R_23) = (m_23 : Set R_23) := by
-  ext u
-  constructor
-  · intro hu
-    by_contra h
-    exact notMem_singularIdeal_of_ev_ne_zero (fun hev => h (mem_m_23.mpr hev)) hu
-  · exact fun hu => mem_singularIdeal_of_mem_m_23 hu
-
 /-! ### The right-hand cells (`SUBSET_000005` / `SUBSET_000007`)
 
 `R_23` is commutative, so `op : R_23 → R_23ᵐᵒᵖ` is a ring isomorphism and both right-hand cells
@@ -143,6 +105,8 @@ are the `op`-image of the left-hand ones (`DartLean/Slop/Socle/SubsetsOpposite.l
 @[dart_ring_fact]
 theorem R_23_singularIdeal_op_eq :
     (singularIdeal R_23ᵐᵒᵖ : Set R_23ᵐᵒᵖ) = MulOpposite.op '' (m_23 : Set R_23) :=
-  coe_singularIdeal_op_eq _ R_23_singularIdeal_eq
+  coe_singularIdeal_op_eq _ (Set.ext fun _ => ⟨fun hu => by_contra fun h =>
+    notMem_singularIdeal_of_ev_ne_zero (fun hev => h (mem_m_23.mpr hev)) hu,
+    fun hu => mem_singularIdeal_of_mem_m_23 hu⟩)
 
 end DartLean

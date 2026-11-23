@@ -72,20 +72,6 @@ theorem R_94_nilpotents_eq : nilpotents R_94 = (RingHom.ker φ_94 : Set R_94) :=
 theorem R_94_units_eq : units R_94 = (IsLocalRing.maximalIdeal R_94 : Set R_94)ᶜ :=
   units_eq_compl_maximalIdeal R_94
 
-@[dart_ring_fact]
-theorem R_94_zeroDivisors_eq : zeroDivisors R_94 = (RingHom.ker φ_94 : Set R_94) := by
-  have h : zeroDivisors R_94 = (units R_94)ᶜ :=
-    zeroDivisors_eq_compl_units_of_nonunits_nilpotent fun x hx =>
-      isNilpotent_of_φ_94_eq_zero (by_contra fun h0 => hx (isUnit_of_φ_94_ne_zero h0))
-  rw [h]
-  ext x
-  simp only [Set.mem_compl_iff, units, Set.mem_ofPred_eq, SetLike.mem_coe, RingHom.mem_ker]
-  constructor
-  · intro hx
-    by_contra h0
-    exact hx (isUnit_of_φ_94_ne_zero h0)
-  · intro h0 hu
-    exact (hu.map φ_94).ne_zero h0
 
 /-- **The socle** of `RING_000094`: the annihilator of the maximal ideal `(x₁, x₂, …)`.  (`R_94`
 is local, so `R_94/J ≅ ℚ` is semisimple and `soc R = r(J)`.) -/
@@ -108,18 +94,13 @@ theorem R_94_mem_socle_iff (z : R_94) :
     | add a b _ _ ha hb => rw [add_mul, ha, hb, add_zero]
     | smul r a _ ha => rw [smul_eq_mul, mul_assoc, ha, mul_zero]
 
-/-- `Ring.socle R_94` as a set (`R_94_mem_socle_iff`). -/
-@[dart_ring_fact]
-theorem R_94_socle_eq :
-    (Ring.socle R_94 : Set R_94) = {z : R_94 | ∀ i : ℕ, π_94 (X i) * z = 0} :=
-  Set.ext fun y => R_94_mem_socle_iff (z := y)
 
-/-- The right socle of the commutative ring `R_94`, read off the left one (`R_94_socle_eq`). -/
+/-- The right socle of the commutative ring `R_94`, read off the left one (`R_94_mem_socle_iff`). -/
 @[dart_ring_fact]
 theorem R_94_socle_op_eq :
     (Ring.socle R_94ᵐᵒᵖ : Set R_94ᵐᵒᵖ) = MulOpposite.op '' {z : R_94 | ∀ i : ℕ, π_94 (X i) * z = 0}
       :=
-  coe_socle_op_eq _ (R_94_socle_eq)
+  coe_socle_op_eq _ (Set.ext fun y => R_94_mem_socle_iff (z := y))
 
 /-- **The singular ideal** of `RING_000094` is its (nil) maximal ideal `ker φ_94`: nilpotent
 elements of a commutative ring are singular, and units are not. -/
@@ -131,17 +112,12 @@ theorem R_94_mem_singularIdeal_iff (z : R_94) : z ∈ singularIdeal R_94 ↔ φ_
   · intro h
     exact mem_singularIdeal_of_isNilpotent (isNilpotent_of_φ_94_eq_zero h)
 
-/-- `singularIdeal R_94` as a set (`R_94_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_94_singularIdeal_eq :
-    (singularIdeal R_94 : Set R_94) = {z : R_94 | φ_94 z = 0} :=
-  Set.ext fun y => R_94_mem_singularIdeal_iff (z := y)
 
 /-- The right singular ideal of the commutative ring `R_94`, read off the left one
-(`R_94_singularIdeal_eq`). -/
+(`R_94_mem_singularIdeal_iff`). -/
 @[dart_ring_fact]
 theorem R_94_singularIdeal_op_eq :
     (singularIdeal R_94ᵐᵒᵖ : Set R_94ᵐᵒᵖ) = MulOpposite.op '' {z : R_94 | φ_94 z = 0} :=
-  coe_singularIdeal_op_eq _ (R_94_singularIdeal_eq)
+  coe_singularIdeal_op_eq _ (Set.ext fun y => R_94_mem_singularIdeal_iff (z := y))
 
 end DartLean

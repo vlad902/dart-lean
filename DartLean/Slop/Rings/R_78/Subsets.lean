@@ -114,14 +114,6 @@ theorem R_78_mem_jacobson_iff (x : (R_78 prm)) : x ∈ Ring.jacobson (R_78 prm) 
   refine (TrivSqZeroExt.mem_jacobson_iff (R := Q_78 × (D_78 prm))).trans ?_
   rw [R_78_jacobson_diag_eq_bot, Ideal.mem_bot]
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_78_nilpotents_eq (prm : R_78.Param) :
-    nilpotents ((R_78 prm)) = {x | TrivSqZeroExt.fst x = 0} := by
-  have : (I_39 prm).IsMaximal := I_39_isMaximal
-  have : IsDomain (A_39 prm) := Ideal.Quotient.isDomain (I_39 prm)
-  exact nilpotents_trivSqZeroExt_of_isReduced (R := Q_78 × (D_78 prm)) (M := TriBimod Q_78 (D_78 prm) (R_78N prm))
 
 /-- **The prime radical** (`SUBSET_000011`): the elements with vanishing diagonal, since the
 diagonal is reduced and the off-diagonal part is a nilpotent ideal. -/

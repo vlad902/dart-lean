@@ -17,6 +17,7 @@ namespace DartLean
 /-- The global dimension of `R_136`: its Krull dimension, `R_136` being regular (`T_100053`). -/
 @[dart_ring_fact]
 theorem R_136_globalDimension_eq (prm : R_136.Param) : globalDimension.{0} (R_136 prm) = prm.n :=
-  (T_100053 (P_116_R_136 prm)).1.trans (R_136_krullDim_eq prm)
+  (T_100053 (P_116_R_136 prm)).1.trans
+    ((ringClassicalKrullDim_eq_ringKrullDim _).trans (R_136.ringKrullDim_eq prm.n))
 
 end DartLean

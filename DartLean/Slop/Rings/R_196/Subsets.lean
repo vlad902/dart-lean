@@ -39,18 +39,12 @@ theorem R_196_units_eq (prm : R_196.Param.{u}) :
         FreeField.R196.A8 c} :=
   Set.ext fun y => R_196_mem_units_iff (x := y)
 
-/-- **Nilpotents** of the trivial extension `F ⋉ D/W` over the free algebra `F` (a domain): the
-elements with zero `F`-component. -/
-@[dart_ring_fact]
-theorem R_196_nilpotents_eq (prm : R_196.Param.{u}) :
-    nilpotents (R_196 prm) = {x | TrivSqZeroExt.fst (x : R_196.T prm) = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := FreeField.R196.A8) (M := R_196.M prm)
-
 /-- The prime radical of `R_196`: its nilpotents, `R_196` being 2-primal (`T_100030`). -/
 @[dart_ring_fact]
 theorem R_196_primeRadical_eq (prm : R_196.Param.{u}) :
     (primeRadical (R_196 prm) : Set (R_196 prm)) = {x | TrivSqZeroExt.fst (x : R_196.T prm) = 0} :=
-  (T_100030 (P_34_R_196 prm)).trans (R_196_nilpotents_eq prm)
+  (T_100030 (P_34_R_196 prm)).trans
+    (nilpotents_trivSqZeroExt_of_isReduced (R := FreeField.R196.A8) (M := R_196.M prm))
 
 /-! ## Zero divisors and the singular ideals (`SUB_9`, `SUB_6`, `SUB_5`)
 

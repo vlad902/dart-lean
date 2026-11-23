@@ -42,19 +42,6 @@ theorem R_159_units_eq :
     (units R_159 : Set R_159) = {x : R_159 | ε159 x ≠ 0} :=
   Set.ext fun y => R_159_mem_units_iff (x := y)
 
-/-- **Zero divisors** of the Grassmann algebra: every non-unit is nilpotent, so the zero divisors
-are the elements with zero scalar part. -/
-@[dart_ring_fact]
-theorem R_159_zeroDivisors_eq : zeroDivisors R_159 = {x | ε159 x = 0} := by
-  have h : ∀ x : R_159, ¬ IsUnit x → IsNilpotent x := fun x hx => by
-    have : x ∈ nilpotents R_159 := by
-      rw [R_159_nilpotents_eq]
-      exact not_not.mp fun h => hx ((R_159_mem_units_iff x).mpr h)
-    exact this
-  rw [zeroDivisors_eq_compl_units_of_nonunits_nilpotent h]
-  ext x
-  rw [Set.mem_compl_iff, Set.mem_ofPred_eq]
-  exact (not_congr (R_159_mem_units_iff x)).trans not_not
 
 /-! ### The singular ideals (`SUB_5`, `SUB_6`)
 

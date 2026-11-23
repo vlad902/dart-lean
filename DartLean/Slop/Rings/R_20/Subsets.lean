@@ -12,13 +12,6 @@ public import DartLean.Slop.Products.IdempotentsPi
 
 namespace DartLean
 
-/-- **Nilpotents** of the triangular ring: the matrices with vanishing diagonal (strictly upper
-triangular), since the diagonal is reduced. -/
-@[dart_ring_fact]
-theorem R_20_nilpotents_eq :
-    nilpotents (R_20) = {x | TrivSqZeroExt.fst x = 0} :=
-  nilpotents_trivSqZeroExt_of_isReduced (R := ℚ × R_17) (M := TriBimod ℚ R_17 R_17)
-
 /-- **Idempotents** of the triangular ring: `[[0,0],[0,0]]`, `[[1,0],[0,1]]` (with vanishing
 off-diagonal entry), and the matrices `[[1,n],[0,0]]`, `[[0,n],[0,1]]` with arbitrary `n`. -/
 theorem R_20_mem_idempotents_iff (x : R_20) :

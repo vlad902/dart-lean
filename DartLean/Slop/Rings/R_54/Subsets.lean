@@ -36,12 +36,6 @@ theorem R_54_mem_jacobson_iff (z : R_54) :
   rw [IsLocalRing.ringJacobson_eq_maximalIdeal, DartLean.R_69_maximalIdeal_eq,
     Ideal.mem_span_singleton]
 
-/-- `Ring.jacobson R_54` as a set (`R_54_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_54_jacobson_eq :
-    (Ring.jacobson R_54 : Set R_54) = {z : R_54 | (2 : R_69) ∣ z.fst} :=
-  Set.ext fun y => R_54_mem_jacobson_iff (z := y)
-
 /-- **Nilpotents** of Clark's trivial extension: the elements with zero `ℤ_(2)`-coordinate. -/
 @[dart_ring_fact]
 theorem R_54_nilpotents_eq : nilpotents R_54 = {x | TrivSqZeroExt.fst x = 0} :=
@@ -63,33 +57,17 @@ theorem R_54_isLeast : ∀ I : Ideal R_54, I ≠ ⊥ →
     Ideal.span ({(inr R_54.half : TrivSqZeroExt R_69 Zpinf)} : Set (TrivSqZeroExt R_69 Zpinf)) ≤ I :=
   isLeast_of_isAtom_of_chain R_54.chain R_54.isAtom_span_half
 
-/-- **`SUB_8`**: the socle of Clark's ring is the minimum nonzero ideal `(0, [1/2])`. -/
-@[dart_ring_fact]
-theorem R_54_socle_eq :
-    Ring.socle R_54 = Ideal.span ({(inr R_54.half : TrivSqZeroExt R_69 Zpinf)} :
-      Set (TrivSqZeroExt R_69 Zpinf)) :=
-  socle_eq_of_isLeast _ (by rw [Ne, Ideal.span_singleton_eq_bot]; exact R_54.inr_half_ne_zero)
-    R_54_isLeast
-
-/-- The right socle of the commutative ring `R_54`, read off the left one (`R_54_socle_eq`). -/
+/-- The right socle of the commutative ring `R_54`, read off the left one. -/
 @[dart_ring_fact]
 theorem R_54_socle_op_eq :
     (Ring.socle R_54ᵐᵒᵖ : Set R_54ᵐᵒᵖ) = MulOpposite.op ''
       ((Ideal.span ({(inr R_54.half : TrivSqZeroExt R_69 Zpinf)} :
         Set (TrivSqZeroExt R_69 Zpinf)) : Ideal R_54) : Set R_54) :=
-  coe_socle_op_eq _ (congrArg SetLike.coe (R_54_socle_eq))
-
-/-- **`SUB_6`**: the singular ideal of Clark's ring is its Jacobson radical `{x | 2 ∣ x.fst}`. -/
-@[dart_ring_fact]
-theorem R_54_singularIdeal_eq :
-    (singularIdeal R_54 : Set R_54) = {x | (2 : R_69) ∣ TrivSqZeroExt.fst x} := by
-  ext z
-  change z ∈ singularIdeal (TrivSqZeroExt R_69 Zpinf) ↔ (2 : R_69) ∣ TrivSqZeroExt.fst z
-  rw [mem_singularIdeal_iff_of_isLeast R_54.inr_half_ne_zero R_54_isLeast, mul_comm,
-    R_54.mul_inr', ← R_54.smul_half_eq_zero_iff]
-  constructor
-  · intro h; simpa using congrArg TrivSqZeroExt.snd h
-  · intro h; rw [h]; rfl
+  coe_socle_op_eq _ (congrArg SetLike.coe
+    (show Ring.socle R_54 = Ideal.span ({(inr R_54.half : TrivSqZeroExt R_69 Zpinf)} :
+        Set (TrivSqZeroExt R_69 Zpinf)) from
+      socle_eq_of_isLeast _ (by rw [Ne, Ideal.span_singleton_eq_bot]; exact R_54.inr_half_ne_zero)
+        R_54_isLeast))
 
 /-- **Zero divisors** of Clark's ring: the maximal ideal `{x | 2 ∣ x.fst}`.  If `2 ∣ a`, then `a`
 kills `[1/2] ≠ 0`; a unit kills nothing. -/

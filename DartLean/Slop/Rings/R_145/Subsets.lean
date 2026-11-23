@@ -115,13 +115,6 @@ theorem R_145_mem_zeroDivisors_iff (x : R_145 prm) :
         mul_inv_cancel₀ hq0]
       exact Subalgebra.one_mem _
 
-/-- `zeroDivisors (R_145 prm)` as a set (`R_145_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_145_zeroDivisors_eq :
-    (zeroDivisors (R_145 prm) : Set (R_145 prm)) =
-      {x : R_145 prm | TrivSqZeroExt.fst x ∈ M144 prm} :=
-  Set.ext fun y => R_145_mem_zeroDivisors_iff (x := y)
-
 /-- An element `a` of `R_144` kills a nonzero element of `Q/S_ℳ` exactly when `a ∈ ℳ`. -/
 theorem R_145_exists_smul_eq_zero_iff (a : R_144 prm) :
     (∃ m : Mod145 prm, m ≠ 0 ∧ a • m = 0) ↔ a ∈ M144 prm := by
@@ -210,18 +203,11 @@ theorem R_145_mem_singularIdeal_iff (x : R_145 prm) :
         change (TrivSqZeroExt.inr w : T) * (show T from y) * (show T from x) = 0
         rw [hmul, hw, hmul, hn, TrivSqZeroExt.inr_zero]
 
-/-- `singularIdeal (R_145 prm)` as a set (`R_145_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_145_singularIdeal_eq :
-    (singularIdeal (R_145 prm) : Set (R_145 prm)) =
-      {x : R_145 prm | TrivSqZeroExt.fst x ∈ M144 prm} :=
-  Set.ext fun y => R_145_mem_singularIdeal_iff (x := y)
-
 /-- The right singular ideal of the commutative ring `R_145`, read off the left one. -/
 @[dart_ring_fact]
 theorem R_145_singularIdeal_op_eq :
     (singularIdeal (R_145 prm)ᵐᵒᵖ : Set (R_145 prm)ᵐᵒᵖ) =
       MulOpposite.op '' {x : R_145 prm | TrivSqZeroExt.fst x ∈ M144 prm} :=
-  coe_singularIdeal_op_eq _ R_145_singularIdeal_eq
+  coe_singularIdeal_op_eq _ (Set.ext fun y => R_145_mem_singularIdeal_iff (x := y))
 
 end DartLean

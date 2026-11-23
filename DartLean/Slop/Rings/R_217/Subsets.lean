@@ -8,12 +8,6 @@ public import DartLean.Slop.Rings.R_217.Properties
 
 namespace DartLean
 
-/-- The same subset as an equality of sets. -/
-@[dart_ring_fact]
-theorem R_217_jacobson_eq :
-    (Ring.jacobson R_217 : Set R_217) = {x | ∃ q : ZMod 2, x = R_217.mk 0 0 q} :=
-  Set.ext fun _ => R_217_mem_jacobson_iff_mk
-
 /-! ### Elementwise subsets of `T_2(𝔽₂)`
 
 An element is `[[a, n], [0, b]] = R_217.mk a b n`; the diagonal `x.fst = (a, b)` controls
@@ -26,15 +20,6 @@ theorem R_217_units_eq : units R_217 = {x | x.fst.1 = 1 ∧ x.fst.2 = 1} := by
   refine TrivSqZeroExt.isUnit_iff_isUnit_fst.trans (Prod.isUnit_iff.trans ?_)
   have : ∀ a : ZMod 2, IsUnit a ↔ a = 1 := by decide
   rw [this, this]
-
-@[dart_ring_fact]
-theorem R_217_nilpotents_eq : nilpotents R_217 = {x | x.fst = 0} := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq]
-  rw [TrivSqZeroExt.isNilpotent_iff_fst, isNilpotent_iff_pow_card_eq_zero]
-  have hc : Nat.card (ZMod 2 × ZMod 2) = 4 := by simp
-  have : ∀ p : ZMod 2 × ZMod 2, p ^ 4 = 0 ↔ p = 0 := by decide
-  rw [hc]; exact this _
 
 @[dart_ring_fact]
 theorem R_217_zeroDivisors_eq :
@@ -60,7 +45,13 @@ theorem R_217_idempotents_eq :
 (`R_217` is 2-primal, so it is the set of nilpotents). -/
 @[dart_ring_fact]
 theorem R_217_primeRadical_eq : (primeRadical R_217 : Set R_217) = {x | x.fst = 0} := by
-  rw [DartLean.T_100030 P_34_R_217, R_217_nilpotents_eq]
+  rw [DartLean.T_100030 P_34_R_217]
+  ext x
+  simp only [nilpotents, Set.mem_ofPred_eq]
+  rw [TrivSqZeroExt.isNilpotent_iff_fst, isNilpotent_iff_pow_card_eq_zero]
+  have hc : Nat.card (ZMod 2 × ZMod 2) = 4 := by simp
+  have : ∀ p : ZMod 2 × ZMod 2, p ^ 4 = 0 ↔ p = 0 := by decide
+  rw [hc]; exact this _
 
 theorem R_217_mem_jacobson_op_iff {j : R_217ᵐᵒᵖ} :
     j ∈ Ring.jacobson R_217ᵐᵒᵖ ↔ j.unop.fst = 0 := by

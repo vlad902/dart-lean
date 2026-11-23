@@ -124,46 +124,6 @@ theorem R_179_socle_op_eq :
 
 /-! ### The Jacobson radical of `RING_000179` -/
 
-/-- The Jacobson radical of `ℤ/2ⁿ⁺¹` is `(2)`. -/
-theorem jacobson_zmod_two_pow (i : ℕ) :
-    Ring.jacobson (ZMod (2 ^ (i + 1))) = Ideal.span {(2 : ZMod (2 ^ (i + 1)))} := by
-  apply le_antisymm
-  · intro x hx
-    rw [Ideal.mem_span_singleton]
-    have hu := (TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hx) (-1)
-    set f : ZMod (2 ^ (i + 1)) →+* ZMod 2 :=
-      ZMod.castHom (dvd_pow_self 2 (Nat.succ_ne_zero i)) (ZMod 2) with hf
-    have hfu := hu.map f
-    have hx0 : f x = 0 := by
-      simp only [map_add, map_one, map_mul, map_neg] at hfu
-      generalize f x = a at hfu ⊢
-      fin_cases a
-      · rfl
-      · exfalso
-        revert hfu
-        decide
-    have hv : ((x.val : ℕ) : ZMod 2) = 0 := by
-      rw [← hx0, hf]
-      conv_rhs => rw [← ZMod.natCast_zmod_val x]
-      simp
-    rw [ZMod.natCast_eq_zero_iff] at hv
-    obtain ⟨k, hk⟩ := hv
-    refine ⟨(k : ZMod (2 ^ (i + 1))), ?_⟩
-    rw [← ZMod.natCast_zmod_val x, hk]
-    push_cast
-    rfl
-  · rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact PiNilIndex.mem_jacobson_of_isNilpotent ⟨i + 1, two_pow_succ_eq_zero i⟩
-
-/-- **`SUBSET_000001` (Jacobson radical) for `RING_000179`**: `J(∏ᵢ ℤ/2ⁱ) = ∏ᵢ (2)`, the tuples
-of even residues. -/
-@[dart_ring_fact]
-theorem R_179_jacobson_eq :
-    Ring.jacobson R_179 = Ideal.pi (fun i : ℕ => Ideal.span {(2 : ZMod (2 ^ (i + 1)))}) := by
-  rw [show Ring.jacobson R_179 = Ring.jacobson (∀ i : ℕ, ZMod (2 ^ (i + 1))) from rfl,
-    PiIdeal.jacobson_pi]
-  exact congrArg Ideal.pi (funext jacobson_zmod_two_pow)
-
 end R_179
 
 /-- The idempotents of `ℤ/2^{i+1}` are `0` and `1` (it is a local ring). -/

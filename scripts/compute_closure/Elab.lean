@@ -932,14 +932,69 @@ def equations (tmpls : Array (Name × Expr × Bool)) (vals : Array ValPred) :
     res := res.push E
   return res
 
-/-- `value` as `@[dart_ring_fact]` prints it, in the namespace `DartLean`. -/
-def ppValue (e : Expr) : MetaM String :=
-  let ns : Name := `DartLean
+/-- The ring namespace `DartLean.R_<n>` that `n` is, or is inside. -/
+def ringNamespace? : Name → Option Name
+  | n@(.str `DartLean s) => match s.splitOn "_" with
+    | ["R", k] => if k.length > 0 && k.all Char.isDigit then some n else none
+    | _ => none
+  | .str p _ => ringNamespace? p
+  | _ => none
+
+/-- Each ring namespace with the namespaces inside it that hold a declaration, computed once. -/
+initialize ringNamespacesRef : IO.Ref (Option (NameMap NameSet)) ← IO.mkRef none
+
+def ringNamespaces : MetaM (NameMap NameSet) := do
+  if let some m ← ringNamespacesRef.get then return m
+  let m : NameMap NameSet := (← getEnv).constants.fold (init := {}) fun acc n _ =>
+    let ns := n.getPrefix
+    match ringNamespace? ns with
+    | some r => acc.insert r (((acc.find? r).getD {}).insert ns)
+    | none => acc
+  ringNamespacesRef.set (some m)
+  return m
+
+/-- The namespaces `ppValue` opens besides `DartLean` (`withRingNamespaces`). -/
+initialize valueOpensRef : IO.Ref (List OpenDecl) ← IO.mkRef []
+
+/-- Runs `k` with `ppValue` opening the namespace of the ring `ring` and those inside it. -/
+def withRingNamespaces {α : Type} (ring : Name) (k : MetaM α) : MetaM α := do
+  let nss := ((← ringNamespaces).find? ring).getD {}
+  let saved ← valueOpensRef.get
+  valueOpensRef.set (nss.toList.map (OpenDecl.simple · []))
+  try k finally valueOpensRef.set saved
+
+/-- Namespaces `ppValue` always opens, with their scoped notation (`ℵ₀`, `𝔠`, `#`, `R[X]`, …): the
+ones ring files open most. A name they make ambiguous stays qualified. -/
+def valueOpenNamespaces : List Name :=
+  [`Cardinal, `MulOpposite, `Polynomial, `MvPolynomial, `PowerSeries, `TrivSqZeroExt]
+
+/-- `value` printed as on the site: in the namespace `DartLean`, with `valueOpenNamespaces` and the
+current ring's namespaces open (`withRingNamespaces`), so that a stated value and one the closure
+derives print alike however the stating file was set up. -/
+def ppValue (e : Expr) : MetaM String := do
+  let ds := (`DartLean :: valueOpenNamespaces).map (OpenDecl.simple · []) ++ (← valueOpensRef.get)
   let inNs (c : Core.Context) : Core.Context :=
-    { c with currNamespace := ns, openDecls := [OpenDecl.simple ns []] }
-  -- as the lakefile's `leanOptions` set it
-  withOptions (·.setBool `pp.unicode.fun true) <| withTheReader Core.Context inNs do
-    return toString (← ppExpr e)
+    { c with currNamespace := `DartLean, openDecls := ds }
+  -- the scoped notation only while printing, so no scoped instance or simp lemma reaches the closure
+  withoutModifyingEnv do
+    for ns in valueOpenNamespaces do activateScoped ns
+    -- as the lakefile's `leanOptions` set it
+    withOptions (·.setBool `pp.unicode.fun true) <| withTheReader Core.Context inNs do
+      return toString (← ppExpr e)
+
+/-- The value the `@[dart_ring_fact]` declaration `name` states, printed by `ppValue`
+(`fallback` if its statement is not an equation). -/
+def statedValue (name : Name) (fallback : String) : MetaM String := do
+  forallTelescope (← getConstInfo name).type fun _ body => do
+    let some (_, _, rhs) := body.eq? | return fallback
+    ppValue rhs
+
+/-- `statedValue` of every `@[dart_ring_fact]` declaration. -/
+def statedValues : MetaM (NameMap String) := do
+  let mut m : NameMap String := {}
+  for e in dartRingFactExtension.getState (← getEnv) do
+    m := m.insert e.name (← withRingNamespaces e.ringName (statedValue e.name e.value))
+  return m
 
 /-- The canonical form `lhs = V` of the statement `e` with proof `pf`, about the ring `X` or its
 opposite: its cell, `V`, `V` printed, and the proof. -/
@@ -1438,7 +1493,8 @@ unsafe def run : MetaM Output := do
   -- local statements: the ring-specific facts and their copies along the equations
   let mut locals : Array RingLocals := #[]
   for h : n in [0:rings.size] do
-    locals := locals.push (← ringLocals tmpls eqs rings[n] ringFacts[n]!)
+    locals := locals.push (← withRingNamespaces rings[n].name <|
+      ringLocals tmpls eqs rings[n] ringFacts[n]!)
   progress s!"{locals.foldl (· + ·.atoms.size) 0} local values, \
     {locals.foldl (· + ·.copies.size) 0} copies"
   -- each value statement's canonical cell and value, read on the left and on the right

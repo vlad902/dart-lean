@@ -23,21 +23,18 @@ theorem R_98_card_eq (prm : R_98.Param) : Cardinal.mk (R_98 prm) = Cardinal.alep
     exact Infinite.of_injective MvPolynomial.C (MvPolynomial.C_injective _ _)
   exact Cardinal.mk_eq_aleph0 _
 
-/-- **DART `DIM_000001` for `RING_000098` is `n`**: `ℚ` is Noetherian (a field), so
+/-- The global dimension of `R_98` is `n`: `R_98` is regular (`T_100053`), so it equals the
+(classical) Krull dimension, and `ℚ` is Noetherian (a field), so
 `MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite` gives `dim ℚ[x_1,…,x_n] = dim ℚ + n = n`
 (`ringKrullDim_eq_zero_of_field`). -/
 @[dart_ring_fact]
-theorem R_98_krullDim_eq (prm : R_98.Param) : ringClassicalKrullDim (R_98 prm) = (prm.n : ℕ∞) := by
-  rw [ringClassicalKrullDim_eq_ringKrullDim]
-  unfold R_98
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite (R := ℚ) (ι := Fin prm.n),
-    ringKrullDim_eq_zero_of_field ℚ, zero_add, Nat.card_eq_fintype_card, Fintype.card_fin]
-  norm_cast
-
-/-- The global dimension of `R_98`: its Krull dimension, `R_98` being regular (`T_100053`). -/
-@[dart_ring_fact]
 theorem R_98_globalDimension_eq (prm : R_98.Param) :
     globalDimension.{0} (R_98 prm) = (prm.n : ℕ∞) :=
-  (T_100053 (P_116_R_98 prm)).1.trans (R_98_krullDim_eq prm)
+  (T_100053 (P_116_R_98 prm)).1.trans (by
+    rw [ringClassicalKrullDim_eq_ringKrullDim]
+    unfold R_98
+    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing_of_finite (R := ℚ) (ι := Fin prm.n),
+      ringKrullDim_eq_zero_of_field ℚ, zero_add, Nat.card_eq_fintype_card, Fintype.card_fin]
+    norm_cast)
 
 end DartLean

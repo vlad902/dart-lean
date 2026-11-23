@@ -96,12 +96,6 @@ theorem R_146_mem_nilpotents_iff (prm : R_146.Param) (x : R_146 prm) :
     exact R_146.ker_piS_le_nilradical prm (RingHom.mem_ker.mpr hx)
 
 open R_146.Torch R_146 in
-/-- `nilpotents (R_146 prm)` as a set (`R_146_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_146_nilpotents_eq (prm : R_146.Param) :
-    (nilpotents (R_146 prm) : Set (R_146 prm)) = {x : R_146 prm | pi146 prm x = 0} :=
-  Set.ext fun y => R_146_mem_nilpotents_iff (x := y)
-
 open R_146 in
 /-- **Prime radical** of Facchini's torch ring: the nilradical, i.e. `P = ker π`. -/
 theorem R_146_mem_primeRadical_iff (prm : R_146.Param) (x : R_146 prm) :
@@ -117,39 +111,7 @@ theorem R_146_primeRadical_eq (prm : R_146.Param) :
   Set.ext fun y => R_146_mem_primeRadical_iff (x := y)
 
 open R_146.Torch R_146 in
-/-- **Zero divisors** of Facchini's torch ring: the `x` with `v₁(π x) < 1`, i.e. the preimage of
-the maximal ideal `M₁ ∩ S` of `S`.  Such an `x` kills `ν(1)`; conversely if `v₁(π x) = 1` then
-`x · y = 0` forces `π y = 0`, `y = ν(z)` and `z ∈ M₁`. -/
-theorem R_146_mem_zeroDivisors_iff (prm : R_146.Param) (x : R_146 prm) :
-    x ∈ zeroDivisors (R_146 prm) ↔ prm.V₁.valuation ((pi146 prm x : R_146.S prm) : F₂tbar) < 1 := by
-  rw [mem_zeroDivisors_iff_exists_ne_zero]
-  constructor
-  · rintro ⟨y, hy0, hyx⟩
-    by_contra hc
-    have h1 := le_antisymm (val₁_le_one prm x) (not_lt.mp hc)
-    have hx0 : pi146 prm x ≠ 0 := fun h0 => by
-      rw [h0] at h1; simp at h1
-    have hpy : pi146 prm y = 0 := by
-      have := congrArg (pi146 prm) hyx
-      rw [map_mul, map_zero] at this
-      exact (mul_eq_zero.mp this).resolve_right hx0
-    obtain ⟨z, rfl⟩ := exists_nu_of_piS_eq_zero hpy
-    rw [mul_comm, mul_nu, nu_eq_zero_iff, R_146.mem_M, map_mul, map_pow, h1, one_pow,
-      one_mul] at hyx
-    exact hy0 ((nu_eq_zero_iff z).2 hyx)
-  · intro h
-    refine ⟨nu146 prm 1, R_146.nu_one_ne_zero prm, ?_⟩
-    rw [mul_comm]
-    exact (mul_nu_one_eq_zero_iff prm x).2 h
-
 open R_146.Torch R_146 in
-/-- `zeroDivisors (R_146 prm)` as a set (`R_146_mem_zeroDivisors_iff`). -/
-@[dart_ring_fact]
-theorem R_146_zeroDivisors_eq (prm : R_146.Param) :
-    (zeroDivisors (R_146 prm) : Set (R_146 prm)) =
-      {x : R_146 prm | prm.V₁.valuation ((pi146 prm x : R_146.S prm) : F₂tbar) < 1} :=
-  Set.ext fun y => R_146_mem_zeroDivisors_iff (x := y)
-
 open R_146.Torch R_146 in
 /-- **Singular ideal** of Facchini's torch ring: equal to the zero divisors, `v₁(π x) < 1`.  Every
 nonzero ideal contains `ν(1)`, so an annihilator is essential iff it contains `ν(1)`. -/
@@ -173,21 +135,14 @@ theorem R_146_mem_singularIdeal_iff (prm : R_146.Param) (x : R_146 prm) :
     exact R_146.nu_one_ne_zero prm this
 
 open R_146.Torch R_146 in
-/-- `singularIdeal (R_146 prm)` as a set (`R_146_mem_singularIdeal_iff`). -/
-@[dart_ring_fact]
-theorem R_146_singularIdeal_eq (prm : R_146.Param) :
-    (singularIdeal (R_146 prm) : Set (R_146 prm)) =
-      {x : R_146 prm | prm.V₁.valuation ((pi146 prm x : R_146.S prm) : F₂tbar) < 1} :=
-  Set.ext fun y => R_146_mem_singularIdeal_iff (x := y)
-
 open R_146.Torch R_146.Pair R_146 in
 /-- The right singular ideal of the commutative ring `R_146`, read off the left one
-(`R_146_singularIdeal_eq`). -/
+(`R_146_mem_singularIdeal_iff`). -/
 @[dart_ring_fact]
 theorem R_146_singularIdeal_op_eq (prm : R_146.Param) :
     (singularIdeal (R_146 prm)ᵐᵒᵖ : Set (R_146 prm)ᵐᵒᵖ) = MulOpposite.op ''
       {x : R_146 prm | prm.V₁.valuation ((pi146 prm x : R_146.S prm) : F₂tbar) < 1} :=
-  coe_singularIdeal_op_eq _ (R_146_singularIdeal_eq prm)
+  coe_singularIdeal_op_eq _ (Set.ext fun y => R_146_mem_singularIdeal_iff (x := y))
 
 open R_146.Torch R_146.Pair R_146 in
 /-- **Jacobson radical** of Facchini's torch ring: the `x` with `π x` in both maximal ideals
@@ -277,19 +232,12 @@ theorem R_146_mem_socle_iff (prm : R_146.Param) (x : R_146 prm) :
     exact hsy
 
 open R_146.Torch R_146 in
-/-- `Ring.socle (R_146 prm)` as a set (`R_146_mem_socle_iff`). -/
-@[dart_ring_fact]
-theorem R_146_socle_eq (prm : R_146.Param) :
-    (Ring.socle (R_146 prm) : Set (R_146 prm)) =
-      {x : R_146 prm | ∃ y : F₂tbar, prm.V₁.valuation y ≤ 1 ∧ x = nu146 prm y} :=
-  Set.ext fun y => R_146_mem_socle_iff (x := y)
-
 open R_146.Torch R_146.Pair R_146 in
-/-- The right socle of the commutative ring `R_146`, read off the left one (`R_146_socle_eq`). -/
+/-- The right socle of the commutative ring `R_146`, read off the left one (`R_146_mem_socle_iff`). -/
 @[dart_ring_fact]
 theorem R_146_socle_op_eq (prm : R_146.Param) :
     (Ring.socle (R_146 prm)ᵐᵒᵖ : Set (R_146 prm)ᵐᵒᵖ) = MulOpposite.op ''
       {x : R_146 prm | ∃ y : F₂tbar, prm.V₁.valuation y ≤ 1 ∧ x = nu146 prm y} :=
-  coe_socle_op_eq _ (R_146_socle_eq prm)
+  coe_socle_op_eq _ (Set.ext fun y => R_146_mem_socle_iff (x := y))
 
 end DartLean

@@ -52,27 +52,25 @@ theorem R_164_units_eq : units R_164 = {x | (TrivSqZeroExt.fst x).val % 2 = 1} :
   exact (R_164_isUnit_iff x).trans (DartLean.ZMod8_isUnit_iff _)
 
 /-- **Jacobson radical** (`R_164` is local): the elements with even constant term. -/
-@[dart_ring_fact]
-theorem R_164_jacobson_eq :
-    (Ring.jacobson R_164 : Set R_164) = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
-  ext x
-  rw [SetLike.mem_coe, IsLocalRing.ringJacobson_eq_maximalIdeal, IsLocalRing.mem_maximalIdeal,
-    mem_nonunits_iff]
-  have := Set.ext_iff.mp R_164_units_eq x
-  simp only [units, Set.mem_ofPred_eq] at this ⊢
-  rw [this]
-  omega
-
 theorem R_164_mem_jacobson_iff (x : R_164) :
     x ∈ Ring.jacobson R_164 ↔ (TrivSqZeroExt.fst x).val % 2 = 0 := by
-  simpa using Set.ext_iff.mp R_164_jacobson_eq x
+  have h : (Ring.jacobson R_164 : Set R_164) = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
+    ext x
+    rw [SetLike.mem_coe, IsLocalRing.ringJacobson_eq_maximalIdeal, IsLocalRing.mem_maximalIdeal,
+      mem_nonunits_iff]
+    have := Set.ext_iff.mp R_164_units_eq x
+    simp only [units, Set.mem_ofPred_eq] at this ⊢
+    rw [this]
+    omega
+  simpa using Set.ext_iff.mp h x
 
 /-- **The maximal ideal** (`SUBSET_000010`): the elements with even constant term. -/
 @[dart_ring_fact]
 theorem R_164_maximalIdeal_eq :
     (IsLocalRing.maximalIdeal R_164 : Set R_164) = {x | (TrivSqZeroExt.fst x).val % 2 = 0} := by
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
-  exact R_164_jacobson_eq
+  ext x
+  simpa using R_164_mem_jacobson_iff x
 
 /-- **The singular ideal** (`SUBSET_000006`): the elements with even constant term, i.e. `J`. -/
 @[dart_ring_fact]

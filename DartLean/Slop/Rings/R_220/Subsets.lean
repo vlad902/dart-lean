@@ -26,17 +26,6 @@ instance : IsReduced R_220 :=
     rw [map_pow, map_zero] at this
     exact IsNilpotent.eq_zero ⟨k, this⟩⟩
 
-/-- DART's `SUBSET_000011` (prime radical) for `RING_000220`: `{0}`; its elements are nilpotent
-and `R_220` is reduced. -/
-@[dart_ring_fact]
-theorem R_220_primeRadical_eq : primeRadical R_220 = ⊥ := by
-  ext x
-  refine ⟨fun hx ↦ ?_, fun hx ↦ ?_⟩
-  · have : x = 0 := (isNilpotent_of_mem_primeRadical hx).eq_zero
-    rw [this]; exact zero_mem _
-  · have : x = 0 := by simpa using hx
-    rw [this]; exact zero_mem _
-
 /-- DART's `SUBSET_000009` (zero divisors) for `RING_000220`: `x` is a zero divisor iff its ghost
 coordinates vanish on a nonempty admissible set `U` (`n ∈ U ⟹ n pⁱ ∈ U` for all large primes `p`,
 all `i ≥ 1`). Admissible sets are exactly the ghost supports of elements

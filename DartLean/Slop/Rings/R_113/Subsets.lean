@@ -88,44 +88,6 @@ theorem mem_of_isPrimeIdeal_of_cube {R : Type*} [Ring R] {P : TwoSidedIdeal R}
 
 end R_113
 
-/-- **`SUB_1` for `RING_000113`**: `J(R_113) = ker Q`, `Q = f₀ + x(f₁ + f₂) : R_113 ↠ F₂[x]`. -/
-theorem R_113_mem_jacobson_iff (x : R_113) :
-    x ∈ Ring.jacobson R_113 ↔ qq (coordEquiv x) = 0 := by
-  rw [← coord_mem_jacobson_iff, TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left,
-    TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left]
-  constructor
-  · intro h y
-    have := (h (coordEquiv.symm y)).map coordEquiv.toRingEquiv.toRingHom
-    simpa using this
-  · intro h y
-    have := (h (coordEquiv y)).map coordEquiv.symm.toRingEquiv.toRingHom
-    simpa using this
-
-/-- `Ring.jacobson R_113` as a set (`R_113_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_113_jacobson_eq :
-    (Ring.jacobson R_113 : Set R_113) = {x : R_113 | qq (coordEquiv x) = 0} :=
-  Set.ext fun y => R_113_mem_jacobson_iff (x := y)
-
-/-- **`SUB_3` for `RING_000113`**: the nilpotents are `ker Q` (each cubes to `0`). -/
-theorem R_113_mem_nilpotents_iff (x : R_113) :
-    x ∈ nilpotents R_113 ↔ qq (coordEquiv x) = 0 := by
-  rw [mem_nilpotents_iff_of_ringEquiv coordEquiv.toRingEquiv]
-  change IsNilpotent (coordEquiv x) ↔ _
-  constructor
-  · intro h
-    have := h.map qqHom
-    exact this.eq_zero
-  · intro h
-    have h0 := f0_eq_zero_of_qq h
-    exact ⟨3, by rw [pow_succ, pow_two]; exact mul_mul_eq_zero h h0 h0⟩
-
-/-- `nilpotents R_113` as a set (`R_113_mem_nilpotents_iff`). -/
-@[dart_ring_fact]
-theorem R_113_nilpotents_eq :
-    (nilpotents R_113 : Set R_113) = {x : R_113 | qq (coordEquiv x) = 0} :=
-  Set.ext fun y => R_113_mem_nilpotents_iff (x := y)
-
 /-- **`SUB_11` for `RING_000113`**: the prime radical is `ker Q`, a nilpotent ideal whose quotient
 `F₂[x]` is a domain. -/
 theorem R_113_mem_primeRadical_iff (x : R_113) :
