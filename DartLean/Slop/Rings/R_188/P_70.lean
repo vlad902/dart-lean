@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Rings.R_188.P_74
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Rings.R_188.MaxQuotient
+public import DartLean.Slop.Framework.AntiAutomorphic
 
 @[expose] public section
 

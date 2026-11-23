@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_36.Def
 public import DartLean.Slop.RingProperties.P_166.Meta
 public import DartLean.Slop.Rings.R_36.IntCoeff

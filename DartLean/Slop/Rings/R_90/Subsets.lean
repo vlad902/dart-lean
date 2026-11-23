@@ -3,9 +3,8 @@ module
 public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Rings.R_90.Def
 public import DartLean.Slop.Rings.R_90.P_157
-public import DartLean.Slop.Radicals.JacobsonKerNil
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Rings.R_198.Def
+public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 

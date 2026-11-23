@@ -5,7 +5,6 @@ public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Excellence.LocalizationExcellent
 public import DartLean.Slop.RingProperties.P_150.Def
 public import DartLean.RingProperties.P_65.Def
-public import DartLean.RingProperties.P_76.Def
 
 @[expose] public section
 

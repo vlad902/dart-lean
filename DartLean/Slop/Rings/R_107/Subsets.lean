@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_107.Def
-public import DartLean.Ring
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient
 

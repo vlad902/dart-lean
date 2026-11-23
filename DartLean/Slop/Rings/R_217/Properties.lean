@@ -14,7 +14,6 @@ public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.RingProperties.P_19.Def
 public import DartLean.Slop.Triangular.TriangularCommCorners
 public import DartLean.Slop.Rings.R_217.Def
-public import DartLean.RingProperties.P_43.Def
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.Rings.R_217.Ideals

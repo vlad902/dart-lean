@@ -4,13 +4,11 @@ public import DartLean.Slop.RingProperties.P_22.Def
 public import DartLean.Slop.Rings.R_190.MatrixNil
 public import DartLean.Slop.Rings.R_190.Subsets
 public import DartLean.Slop.Rings.R_191.Def
-public import DartLean.Slop.RingProperties.P_25.Meta
-public import DartLean.Slop.RingTheorems.T_96
-public import DartLean.Slop.Radicals.RadicalShape
 public import DartLean.Slop.RingProperties.P_46.Def
 public import DartLean.Slop.Rings.R_191.P_45
 public import DartLean.Slop.Rings.R_191.ZModel
 public import DartLean.Slop.Rings.R_190.P_95
+public import DartLean.Slop.Radicals.MatrixJacobson
 
 @[expose] public section
 

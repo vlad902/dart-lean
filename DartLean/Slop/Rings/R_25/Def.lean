@@ -1,14 +1,8 @@
 module
 
-public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.Finsupp.Fintype
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
-public import Mathlib.RingTheory.Jacobson.Radical
-public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.Tactic.NoncommRing
 public import DartLean.Attributes
-public import Mathlib.RingTheory.LocalRing.Defs
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraCoeff
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_136.P_generated
 public import DartLean.Slop.RingTheorems.T_100053
-public import DartLean.Slop.RingTheorems.T_100462
 
 @[expose] public section
 

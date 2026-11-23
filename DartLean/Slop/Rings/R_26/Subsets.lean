@@ -3,24 +3,8 @@ module
 public import DartLean.Slop.Rings.R_26.Iso
 public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
-public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.RingProperties.P_33.Def
-public import DartLean.Slop.RingProperties.P_34.Def
-public import DartLean.Slop.RingProperties.P_86.Def
-public import DartLean.Slop.RingProperties.P_89.Def
-public import DartLean.Slop.RingProperties.P_90.Def
-public import DartLean.Slop.RingProperties.P_96.Def
-public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.RingTheorems.T_10
-public import DartLean.Slop.RingTheorems.T_100078
-public import DartLean.Slop.RingTheorems.T_100258
-public import DartLean.Slop.RingTheorems.T_100406
-public import DartLean.Slop.RingTheorems.T_116
-public import DartLean.Slop.RingTheorems.T_120
-public import DartLean.Slop.RingTheorems.T_150
-public import DartLean.Slop.RingTheorems.T_153
-public import DartLean.Slop.Rings.R_26.Def
 public import DartLean.Slop.Rings.R_26.Properties
+public import DartLean.Slop.RingTheorems.T_100448
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.Rings.R_190.NormalForm
-public import DartLean.Slop.Rings.R_190.Opposite
 
 @[expose] public section
 

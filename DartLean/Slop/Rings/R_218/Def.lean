@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Data.Finsupp.Fintype
 public import Mathlib.GroupTheory.SpecificGroups.Dihedral
 public import DartLean.Attributes

@@ -4,8 +4,7 @@ public import DartLean.Slop.RingProperties.P_139.Def
 public import DartLean.Slop.CommutativeAlgebra.IntegralClosureTower
 public import DartLean.Slop.Rings.R_127.P_119
 public import DartLean.Slop.Rings.R_127.OrderS
-import Mathlib.Tactic.ENatToNat
-import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
+import DartLean.Slop.Rings.R_127.P_129
 
 @[expose] public section
 

@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Regular.EndVonNeumannRegular
 public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.Rings.R_15.Def
-public import DartLean.Slop.Socle.MarkovMaxPI
-public import DartLean.Slop.Rings.R_58.P_148
 public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.Regular.CleanContinuous
 public import DartLean.Slop.Rings.R_15.SelfInjective

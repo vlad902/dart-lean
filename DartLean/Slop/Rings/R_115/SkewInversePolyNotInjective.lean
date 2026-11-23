@@ -1,7 +1,10 @@
 module
 
 public import DartLean.Slop.Rings.R_115.SkewInversePolynomials
-public import Mathlib.Algebra.Module.Injective
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.Tactic.NormNum.Abs
+public import Mathlib.Tactic.NormNum.DivMod
+public import Mathlib.Tactic.NormNum.OfScientific
 
 @[expose] public section
 

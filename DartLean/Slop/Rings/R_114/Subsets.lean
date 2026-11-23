@@ -4,8 +4,8 @@ public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_114.NormalForm
 public import DartLean.Slop.Socle.SubsetsOpposite
-public import DartLean.Slop.RingTheorems.T_100448
 public import Mathlib.Tactic.ENatToNat
+public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 

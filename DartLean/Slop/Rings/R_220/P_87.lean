@@ -2,7 +2,8 @@ module
 
 public import DartLean.Slop.Divisibility.ChainRingBezout
 public import DartLean.Slop.Rings.R_220.ImageZ2
-public import DartLean.Slop.Rings.R_220.Properties
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 @[expose] public section
 

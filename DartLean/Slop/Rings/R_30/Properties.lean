@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.Rings.R_26.P_110
 public import DartLean.Slop.Rings.R_26.P_144
 public import DartLean.Slop.Rings.R_26.P_157
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.Rings.R_30.Def
 public import DartLean.Slop.Rings.R_26.P_79
 

@@ -8,9 +8,6 @@ public import DartLean.Slop.Rings.R_96.PrimeCases
 public import DartLean.Slop.CommutativeAlgebra.IntJacobson
 public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.RingProperties.P_139.Meta
-public import DartLean.Slop.Rings.R_96.Subsets
-public import DartLean.Slop.Radicals.JacobsonBotProperties
-public import DartLean.Slop.RingTheorems.T_130
 public import DartLean.RingProperties.P_67.Def
 
 @[expose] public section

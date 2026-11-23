@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_30.P_156
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.Rings.R_26.Def
 public import Mathlib.Algebra.Field.ZMod
-public import DartLean.RingProperties.P_24.Def
 public import DartLean.Slop.Rings.R_30.P_27
 public import DartLean.Slop.Rings.R_30.P_38
 public import DartLean.Slop.Rings.R_30.P_51

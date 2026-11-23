@@ -2,11 +2,8 @@ module
 
 public import DartLean.Slop.Matrix.MatrixFullIdempotent
 public import DartLean.Slop.Rings.R_203.Def
-public import DartLean.Slop.Rings.R_202.P_149
 public import DartLean.Slop.RingProperties.P_158.Def
 public import DartLean.Slop.Rings.R_203.P_158Reduction
-public import DartLean.Slop.RingTheorems.T_470
-public import DartLean.Slop.RingTheorems.T_471
 
 @[expose] public section
 

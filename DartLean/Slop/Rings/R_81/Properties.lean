@@ -17,7 +17,6 @@ public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.ChainConditions.OrthogonalIdempotentsNotNoetherian
 public import DartLean.RingProperties.P_70.Def
-public import DartLean.Slop.Regular.RegularCountablyGenerated
 public import DartLean.Slop.Framework.CountabilityTools
 
 @[expose] public section

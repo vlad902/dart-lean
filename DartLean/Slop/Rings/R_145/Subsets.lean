@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_145.Def
 public import DartLean.Slop.Rings.R_144.Subsets
 public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Rings.R_145.Mod
 public import DartLean.Slop.Socle.SubsetsOpposite
 

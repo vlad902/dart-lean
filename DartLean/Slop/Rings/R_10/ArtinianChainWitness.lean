@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.RingProperties.P_165.Def
 public import DartLean.Slop.RingProperties.P_173.Meta
 public import DartLean.Slop.RingTheorems.T_507
-public import DartLean.Slop.RingProperties.P_168.Def
-public import DartLean.Slop.Rings.R_10.Properties
+public import DartLean.Slop.Distributive.PreValuationDistributive
+public import DartLean.Slop.Rings.R_10.Def
 
 @[expose] public section
 

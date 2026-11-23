@@ -8,8 +8,6 @@ public import DartLean.Slop.RingProperties.P_138.Def
 public import DartLean.Slop.Rings.R_33.Subsets
 public import DartLean.Slop.Excellence.DenseSingularLocus
 public import DartLean.Slop.CommutativeAlgebra.SquareRootDomains
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Framework.CountabilityTools
 public import Mathlib.LinearAlgebra.FreeModule.IdealQuotient
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.RingProperties.P_68.Def

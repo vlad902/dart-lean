@@ -6,7 +6,6 @@ public import DartLean.Slop.Rings.R_142.P_177
 public import DartLean.Slop.Rings.R_143.Radical
 public import DartLean.Slop.RingProperties.P_177.Meta
 public import DartLean.Slop.RingProperties.P_21.Def
-public import DartLean.Slop.RingTheorems.T_100448
 public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.Rings.R_142.P_9

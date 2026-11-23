@@ -4,9 +4,9 @@ public import DartLean.Ring
 public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Rings.R_196.FreeProductCoords
-public import DartLean.Slop.RingTheorems.T_100448
 public import DartLean.Slop.Rings.R_196.P_generated
 public import DartLean.Slop.Rings.R_196.Socle
+public import DartLean.Slop.RingTheorems.T_100030
 
 @[expose] public section
 

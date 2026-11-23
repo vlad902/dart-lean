@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_137.Def
 public import DartLean.Slop.Rings.R_131.IntegralClosure
 public import DartLean.Slop.Excellence.DenseSingularLocus
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.RingProperties.P_43.Def
 public import Mathlib.Algebra.CharZero.Infinite
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_8.Def

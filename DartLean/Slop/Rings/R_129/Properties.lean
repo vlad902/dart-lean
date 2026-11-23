@@ -1,7 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_115.Def
-public import DartLean.Slop.Rings.R_129.Basic
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_129.Def
 public import Mathlib.Data.Nat.Choose.Multinomial

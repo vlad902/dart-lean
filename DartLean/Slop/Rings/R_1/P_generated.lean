@@ -2,32 +2,17 @@ module
 
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.RingProperties.P_37.Def
-public import DartLean.RingProperties.P_64.Def
-public import DartLean.RingProperties.P_68.Def
-public import DartLean.RingProperties.P_70.Def
-public import DartLean.RingProperties.P_71.Def
 public import DartLean.RingProperties.P_8.Def
 public import DartLean.Rings.R_1.Def
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_50.Def
-public import DartLean.Slop.RingProperties.P_72.Def
-public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingTheorems.T_102
-public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_132
-public import DartLean.Slop.RingTheorems.T_204
-public import DartLean.Slop.RingTheorems.T_263
-public import DartLean.Slop.RingTheorems.T_267
 public import DartLean.Slop.RingTheorems.T_293
-public import DartLean.Slop.RingTheorems.T_462
-public import DartLean.Slop.RingTheorems.T_591
-public import DartLean.Slop.RingTheorems.T_600
-public import DartLean.Slop.RingTheorems.T_601
 public import DartLean.Slop.RingTheorems.T_63
 public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.Rings.R_1.P_124
 public import DartLean.Slop.Rings.R_1.P_31
-public import DartLean.Slop.Rings.R_1.P_65
 public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section

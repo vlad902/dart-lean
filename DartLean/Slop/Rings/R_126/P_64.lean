@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
 public import DartLean.Slop.Modules.SimpleModuleSurjectiveScalars
-public import DartLean.Slop.Idealization.TrivSqZeroExtNoetherian
 public import DartLean.Slop.Idealization.TrivialExtension
 public import DartLean.Slop.Rings.R_126.Def
 public import DartLean.Slop.Rings.R_66.Noetherian

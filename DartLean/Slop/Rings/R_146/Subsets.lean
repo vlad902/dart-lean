@@ -6,7 +6,6 @@ public import DartLean.Slop.Rings.R_146.Inter
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Socle.Socle
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section

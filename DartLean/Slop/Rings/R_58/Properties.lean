@@ -10,14 +10,14 @@ public import DartLean.RingProperties.P_3.Def
 public import DartLean.RingProperties.P_41.Def
 public import DartLean.Slop.Rings.R_15.Split
 public import DartLean.RingProperties.P_44.Def
-public import DartLean.RingProperties.P_5.Def
-public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.Rings.R_58.Lift
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Endomorphism.AlmostDisjointProjections
 public import DartLean.Slop.Annihilators.HereditaryBaerOrthFinite
 public import DartLean.Slop.Regular.OreIBN
+public import DartLean.Slop.Dimension.BooleanIdempotentsNotHereditary
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

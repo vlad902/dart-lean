@@ -2,21 +2,22 @@ module
 
 public import DartLean.RingProperties.P_114.Def
 public import DartLean.Slop.Rings.R_167.Def
-public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Excellence.MvPolynomialInfiniteN2
 public import DartLean.Slop.Excellence.PolynomialN2
-public import DartLean.Slop.RingProperties.P_139.Def
-public import DartLean.Slop.Rings.R_128.NotJapanese
 public import DartLean.Slop.Excellence.DenseSingularLocus
 public import DartLean.Slop.RingProperties.P_166.Def
 public import Mathlib.Algebra.Field.ZMod
-public import DartLean.Slop.RingRelations.RR_19
-public import DartLean.Slop.Rings.R_168.Properties
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.RingProperties.P_87.Def
 public import TauCeti.RingTheory.Coherent.MvPolynomial
-public import DartLean.Slop.Rings.R_128.P_149
 public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Logic.Equiv.PartialEquiv
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

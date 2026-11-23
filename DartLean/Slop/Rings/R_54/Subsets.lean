@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_54.Socle
 public import DartLean.Slop.Radicals.NilpotentsLemmas
-public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Rings.R_54.Properties
 public import DartLean.Slop.Socle.SubsetsOpposite
 

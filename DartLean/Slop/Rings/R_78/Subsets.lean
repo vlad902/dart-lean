@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_78.Def
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Rings.R_78.Properties
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularJacobson
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.Rings.R_57.Subsets

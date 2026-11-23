@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_44.P_155
 public import DartLean.Slop.Rings.R_44.P_156
 public import DartLean.Slop.Rings.R_44.P_82
 public import DartLean.Slop.RingTheorems.T_120
-public import DartLean.Slop.RingProperties.P_99.Def
 
 @[expose] public section
 

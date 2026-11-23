@@ -1,12 +1,17 @@
 module
 
-public import DartLean.Slop.Excellence.IntExcellent
-public import DartLean.Slop.Excellence.LocalizationExcellent
 public import DartLean.Slop.Rings.R_55.Def
 public import DartLean.Slop.CommutativeAlgebra.GoldmanDimension
 public import DartLean.Slop.Rings.R_55.Jacobson
 public import DartLean.Slop.Radicals.SemilocalRefutations
 public import DartLean.Slop.RingProperties.P_25.Def
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

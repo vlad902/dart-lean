@@ -1,13 +1,11 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_49.Def
 public import DartLean.Slop.Excellence.ArtinianNotJ0
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_49.Dimension
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Distributive.PreValuationDistributive
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_197.Def
 public import DartLean.Slop.Rings.R_196.Basic
-public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.Rings.R_197.FstMatrix
 public import DartLean.Slop.Matrix.CompressibleRules
 public import DartLean.Slop.Distributive.McCoyRules
@@ -10,7 +9,6 @@ public import DartLean.Slop.RingProperties.P_33.Def
 public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.RingProperties.P_39.Def
 public import DartLean.RingProperties.P_40.Def
-public import DartLean.Slop.Rings.R_196.P_generated
 public import DartLean.Slop.ChainConditions.FirPanACC
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.RingProperties.P_98.Def

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_151.Ultra
-public import DartLean.Slop.Rings.R_151.Properties
 public import DartLean.Slop.FPF.PiPIDFPF
 public import DartLean.Slop.Framework.ProdRingProperty
 public import DartLean.Slop.RingProperties.P_79.Meta

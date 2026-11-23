@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_216.Basic
 public import DartLean.Ring
 public import DartLean.Slop.Polynomial.MvPolynomialSqZeroDims
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

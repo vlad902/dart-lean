@@ -7,10 +7,12 @@ public import DartLean.Slop.Excellence.PolynomialN2Descent
 public import DartLean.Slop.Rings.R_210.P_138
 public import DartLean.Slop.Rings.R_167.Properties
 public import DartLean.Slop.RingProperties.P_27.Def
-public import DartLean.Slop.RingProperties.P_6.Def
-public import DartLean.Slop.Rings.R_198.Def
-public import DartLean.RingProperties.P_8.Def
 public import DartLean.Slop.Rings.R_210.P_87
+public import DartLean.RingProperties.P_125.Def
+public import DartLean.Slop.RingTheorems.T_321
+public import DartLean.Slop.RingTheorems.T_341
+public import Mathlib.RingTheory.PicardGroup
+public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
 @[expose] public section
 

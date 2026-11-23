@@ -13,7 +13,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.RingTheorems.T_581
-public import DartLean.Slop.Radicals.SemilocalRefutations
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.Idealization.TrivialExtensionBezout
 

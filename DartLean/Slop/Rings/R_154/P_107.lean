@@ -1,8 +1,12 @@
 module
 
-public import DartLean.Slop.Injectivity.SimpleInjectiveRules
-public import DartLean.Slop.Rings.R_154.Socle
-public import DartLean.Slop.Triangular.TriangularSocle
+public import DartLean.Slop.Divisibility.GaussianApprox
+public import DartLean.Slop.Rings.R_154.Structure
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

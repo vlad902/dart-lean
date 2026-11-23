@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Triangular.TriangularRefutations
 public import DartLean.Slop.Rings.R_97.Def
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Rings.R_97.Dimension
 public import DartLean.RingProperties.P_162.Def
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.RingProperties.P_34.Def
@@ -14,6 +12,7 @@ public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Rings.R_97.PuninskiSocle
 import DartLean.Slop.Rings.R_46.Top
+public import DartLean.Slop.Rings.R_69.Dimension
 
 @[expose] public section
 

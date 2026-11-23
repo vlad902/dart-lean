@@ -6,9 +6,11 @@ public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.RingProperties.P_34.Meta
 public import DartLean.RingProperties.P_40.Def
-public import DartLean.Slop.RingProperties.P_51.Meta
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.RingProperties.P_77.Def
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

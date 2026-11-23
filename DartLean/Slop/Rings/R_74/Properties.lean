@@ -1,12 +1,10 @@
 module
 
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_74.Def
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Rat.Encodable
 public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
@@ -14,8 +12,6 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.RingProperties.P_65.Def
 public import DartLean.Slop.Rings.R_74.Euclidean
-public import DartLean.Slop.Rings.R_74.P_163
-public import DartLean.Slop.Framework.StarChirality
 
 @[expose] public section
 

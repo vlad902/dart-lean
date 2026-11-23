@@ -1,9 +1,9 @@
 module
 
 public import DartLean.Slop.RingProperties.P_148.Def
-public import DartLean.Slop.Rings.R_66.Opposite
 public import Mathlib.Algebra.Polynomial.Inductions
 public import Mathlib.Tactic.NoncommRing
+public import DartLean.Slop.Rings.R_66.Def
 
 @[expose] public section
 

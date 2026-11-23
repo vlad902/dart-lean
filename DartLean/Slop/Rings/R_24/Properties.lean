@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_178.Def
 import DartLean.Slop.Rings.R_24.Subsets
 public import DartLean.RingProperties.P_36.Def
 public import Mathlib.LinearAlgebra.Matrix.Block
-public import DartLean.RingProperties.P_43.Def
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.RingProperties.P_84.Def
 public import Mathlib.Data.Nat.Totient

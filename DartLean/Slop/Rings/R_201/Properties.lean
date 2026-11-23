@@ -1,15 +1,12 @@
 module
 
-public import DartLean.Slop.Socle.MaxRingCentralRegular
 public import DartLean.Slop.Rings.R_201.Def
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_199.Properties
 public import DartLean.Slop.RingProperties.P_158.Def
 public import DartLean.Slop.Polynomial.OjangurenSridharan
 public import DartLean.Slop.Polynomial.MatrixPolynomial
 public import DartLean.Slop.RingProperties.P_72.Def
 public import Mathlib.LinearAlgebra.Matrix.Notation
-public import DartLean.Slop.RingProperties.P_79.Meta
 
 @[expose] public section
 

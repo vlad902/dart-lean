@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_190.RightA
-public import DartLean.Slop.Rings.R_190.Opposite
 public import DartLean.Slop.RingProperties.P_87.Def
 
 @[expose] public section

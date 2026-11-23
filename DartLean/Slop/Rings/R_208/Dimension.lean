@@ -5,6 +5,7 @@ public import DartLean.Slop.Dimension.GlobalDimNonReduced
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Algebra.MvPolynomial.Cardinal
 public import DartLean.Slop.Rings.R_208.Properties
+public import Mathlib.RingTheory.KrullDimension.Polynomial
 
 @[expose] public section
 

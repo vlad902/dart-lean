@@ -1,10 +1,8 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_128.Def
 public import DartLean.Slop.RingProperties.P_137.Def
 public import DartLean.Slop.Rings.R_128.NotJapanese
-public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 

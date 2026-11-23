@@ -1,8 +1,11 @@
 module
 
-public import DartLean.Slop.Rings.R_40.Subsets
 public import DartLean.Slop.Rings.R_40.Def
 public import DartLean.Slop.Dimension.GlobalDimNonReduced
+public import DartLean.Slop.Idealization.SkewSquareZeroNilpotents
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

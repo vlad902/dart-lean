@@ -2,13 +2,14 @@ module
 
 public import DartLean.RingProperties.P_114.Def
 public import DartLean.Slop.Rings.R_207.Def
-public import DartLean.RingProperties.P_116.Def
-public import DartLean.RingProperties.P_125.Def
-public import DartLean.Slop.RingProperties.P_136.Def
-public import DartLean.Slop.Excellence.FieldExcellent
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_166.Def
-public import DartLean.Slop.Regular.StableRangeRefutations
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Tactic.ENatToNat
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

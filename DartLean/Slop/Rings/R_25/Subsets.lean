@@ -1,13 +1,9 @@
 module
 
-public import DartLean.Slop.MonoidAlgebra.GroupAlgebraNormOpposite
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraNorm
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2Radical
 public import DartLean.Slop.Rings.R_25.Properties
 public import DartLean.Ring
-public import DartLean.Slop.RingTheorems.T_100448
-public import DartLean.RingTheorems.T_8
-public import DartLean.Slop.RingTheorems.T_93
 
 @[expose] public section
 

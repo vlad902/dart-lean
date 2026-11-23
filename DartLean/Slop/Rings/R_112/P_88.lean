@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.ChainConditions.FirPanACC
 public import DartLean.Slop.Rings.R_112.FreeAlgebraBridge
 public import DartLean.Slop.RingProperties.P_88.Def
-public import DartLean.Slop.Rings.R_112.Op
 
 @[expose] public section
 

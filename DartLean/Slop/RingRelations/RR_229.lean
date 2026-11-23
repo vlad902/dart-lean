@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Slop.Rings.R_23.Def
-public import DartLean.Slop.Rings.R_216.Basic
+public import DartLean.Slop.Rings.R_216.Def
 
 @[expose] public section
 

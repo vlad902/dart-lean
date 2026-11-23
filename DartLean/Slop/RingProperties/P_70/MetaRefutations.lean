@@ -16,6 +16,12 @@ public import Mathlib.RingTheory.Henselian
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.Completion.AdicCompletionEngines
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Algebra.Module.StablyFree.Basic
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.Smooth.Flat
+public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 @[expose] public section
 

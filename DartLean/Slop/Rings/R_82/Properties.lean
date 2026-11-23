@@ -9,7 +9,6 @@ public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_81.Properties
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_38.Def
-public import DartLean.Slop.Regular.Vaserstein
 public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.Rings.R_82.GoodearlBergmanUnits
 

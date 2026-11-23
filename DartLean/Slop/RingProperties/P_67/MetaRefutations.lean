@@ -15,6 +15,7 @@ public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.RingTheory.Henselian
 public import DartLean.Slop.Rings.R_100161.Def
+public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 @[expose] public section
 

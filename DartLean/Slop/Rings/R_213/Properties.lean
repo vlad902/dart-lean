@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.Rings.R_213.Basic
-public import DartLean.Slop.RingProperties.P_118.Def
 public import DartLean.Slop.Rings.R_212.Properties
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Completion.CountableMaximal

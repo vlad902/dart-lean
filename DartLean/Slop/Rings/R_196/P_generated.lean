@@ -3,12 +3,10 @@ module
 public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.RingProperties.P_97.Def
 public import DartLean.Slop.RingTheorems.T_100691
-public import DartLean.Slop.RingTheorems.T_108
 public import DartLean.Slop.RingTheorems.T_150
 public import DartLean.Slop.Rings.R_196.Def
 public import DartLean.Slop.Rings.R_196.P_21
 public import DartLean.Slop.Rings.R_196.P_33
-public import DartLean.Slop.Rings.R_196.P_42
 
 @[expose] public section
 

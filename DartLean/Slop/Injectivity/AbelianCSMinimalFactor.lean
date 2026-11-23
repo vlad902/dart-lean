@@ -1,22 +1,14 @@
 module
 
-public import DartLean.Slop.Matrix.CornerMetaProperty
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.Annihilators.FiniteLocalRing
-public import DartLean.Slop.RingTheorems.T_180
 public import DartLean.Slop.NewMetaProperties.MP_100001
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.RingProperties.P_32.Meta
-public import DartLean.Slop.RingProperties.P_88.Meta
-public import DartLean.Slop.RingProperties.P_176.Meta
-public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.Slop.RingTheorems.T_77
 public import DartLean.Slop.RingTheorems.T_91
 public import DartLean.Slop.RingTheorems.T_95
 public import DartLean.Slop.RingTheorems.T_100
-public import DartLean.Slop.RingTheorems.T_105
 public import DartLean.Slop.RingTheorems.T_133
 public import DartLean.Slop.RingTheorems.T_137
 public import DartLean.Slop.RingTheorems.T_159
@@ -24,8 +16,6 @@ public import DartLean.Slop.RingTheorems.T_160
 public import DartLean.Slop.RingTheorems.T_252
 public import DartLean.Slop.RingTheorems.T_476
 public import DartLean.Slop.RingTheorems.T_575
-public import DartLean.Slop.RingTheorems.T_100363
-public import DartLean.Slop.RingTheorems.T_100586
 public import DartLean.Slop.RingTheorems.T_100596
 public import DartLean.Slop.RingTheorems.T_100706
 public import DartLean.Slop.RingTheorems.T_100973

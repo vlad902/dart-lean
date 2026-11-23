@@ -1,10 +1,7 @@
 module
 
 public import DartLean.RingProperties.P_84.Def
-public import DartLean.Slop.RingProperties.P_98.Def
-public import DartLean.Slop.RingProperties.P_99.Def
-public import DartLean.Slop.RingProperties.P_100.Def
-public import DartLean.Slop.RingProperties.P_101.Def
+public import DartLean.Slop.Socle.Socle
 
 @[expose] public section
 

@@ -2,26 +2,13 @@ module
 
 public import DartLean.RingProperties.P_113.Def
 public import DartLean.Rings.R_1.Def
-public import DartLean.Slop.RingTheorems.T_286
-public import DartLean.Slop.RingTheorems.T_321
-public import DartLean.Slop.RingTheorems.T_307
 public import DartLean.Slop.Rings.R_1.P_generated
-public import DartLean.Slop.RingTheorems.T_298
-public import DartLean.Slop.RingTheorems.T_284
-public import DartLean.Slop.Excellence.IntExcellent
-public import DartLean.Slop.RingTheorems.T_410
-public import DartLean.Slop.RingTheorems.T_357
-public import DartLean.Slop.RingTheorems.T_358
-public import DartLean.Slop.RingTheorems.T_348
-public import DartLean.Slop.RingTheorems.T_368
 public import DartLean.Slop.RingProperties.P_146.Def
-public import DartLean.Slop.RingProperties.P_15.Def
-public import DartLean.Slop.Radicals.JacobsonBotProperties
 public import DartLean.Slop.Regular.StableRangeRefutations
-public import DartLean.Slop.RingTheorems.T_130
 public import DartLean.Slop.RingTheorems.T_271
 public import DartLean.Slop.RingTheorems.T_134
 public import DartLean.Slop.RingTheorems.T_476
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

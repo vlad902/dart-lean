@@ -2,22 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_11.Def
 public import DartLean.Slop.Matrix.MatrixColumnLength
-public import DartLean.RingProperties.P_20.Def
-public import DartLean.RingProperties.P_5.Def
-public import DartLean.RingProperties.P_63.Def
-public import DartLean.RingTheorems.T_109
-public import DartLean.RingTheorems.T_8
-public import DartLean.Slop.RingProperties.P_100.Def
-public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.RingProperties.P_177.Def
-public import DartLean.Slop.RingProperties.P_82.Def
-public import DartLean.Slop.RingTheorems.T_156
-public import DartLean.Slop.RingTheorems.T_551
-public import DartLean.Slop.RingTheorems.T_552
-public import DartLean.Slop.RingTheorems.T_572
-public import DartLean.Slop.RingTheorems.T_94
-public import DartLean.Slop.Rings.R_11.Properties
-public import DartLean.Slop.RingTheorems.T_545
 
 @[expose] public section
 

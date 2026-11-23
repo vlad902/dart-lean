@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_144.Localization
 public import DartLean.Slop.Rings.R_145.Def
+public import DartLean.Slop.Valuation.Torch
 
 @[expose] public section
 

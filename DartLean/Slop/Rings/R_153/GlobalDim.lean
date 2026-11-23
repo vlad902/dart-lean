@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_153.P_154
 public import DartLean.Slop.Rings.R_154.Properties
-public import DartLean.RingProperties.P_70.Def
 public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section

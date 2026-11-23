@@ -1,13 +1,7 @@
 module
 
 public import DartLean.RingProperties.P_116.Def
-public import DartLean.RingProperties.P_64.Def
-public import DartLean.Slop.RingProperties.P_117.Def
-public import DartLean.Slop.RingProperties.P_121.Def
-public import DartLean.Slop.RingTheorems.T_308
-public import DartLean.Slop.RingTheorems.T_317
 public import DartLean.Slop.RingTheorems.T_318
-public import DartLean.Slop.RingTheorems.T_352
 public import DartLean.Slop.Rings.R_136.Def
 public import DartLean.Slop.Rings.R_136.Properties
 

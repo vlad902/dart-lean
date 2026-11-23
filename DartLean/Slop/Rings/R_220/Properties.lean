@@ -4,8 +4,6 @@ public import DartLean.Slop.RingProperties.P_118.Def
 public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.RingProperties.P_131.Def
 public import DartLean.Slop.RingProperties.P_142.Def
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Rings.R_220.Dimension
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.RingProperties.P_6.Def
@@ -13,6 +11,12 @@ public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_88.Def
 public import Mathlib.Data.Nat.Squarefree
 public import DartLean.Slop.RingProperties.P_89.Def
+public import DartLean.Slop.Rings.R_220.Spectrum
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Tactic.ENatToNat
+public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

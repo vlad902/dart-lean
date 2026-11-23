@@ -13,6 +13,9 @@ public import DartLean.Slop.Divisibility.ChainRingBezout
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.Rings.R_148.PowerTwoChain
 public import DartLean.Slop.RingProperties.P_167.Countable
+public import DartLean.Slop.Regular.StableRangeRefutations
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 @[expose] public section
 

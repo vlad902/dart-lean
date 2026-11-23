@@ -1,8 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_59.MonoidAlgebraLengthACCP
-public import DartLean.Slop.Framework.StarChirality
-public import DartLean.Slop.Rings.R_59.P_163
+public import DartLean.Slop.Rings.R_59.Def
 
 @[expose] public section
 

@@ -1,7 +1,5 @@
 module
 
-public import DartLean.Slop.Divisibility.BezoutDistributive
-public import DartLean.Slop.RingProperties.P_104.Def
 public import DartLean.Slop.Rings.R_154.P_67
 
 @[expose] public section

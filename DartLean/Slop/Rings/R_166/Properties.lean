@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.Rings.R_165.Properties
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.Rings.R_166.Grading
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraNoetherianCoherent

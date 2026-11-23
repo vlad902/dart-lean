@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_214.ZeroDivisors
 public import DartLean.Slop.Annihilators.CommAlgebraSubsets
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

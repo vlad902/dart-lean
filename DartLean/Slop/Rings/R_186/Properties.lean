@@ -4,11 +4,7 @@ public import DartLean.RingProperties.P_114.Def
 public import DartLean.Slop.Rings.R_186.Def
 public import DartLean.RingProperties.P_116.Def
 public import DartLean.Slop.Excellence.FieldExcellentP136
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingProperties.P_27.Meta
-public import DartLean.Slop.Rings.R_7.Properties
-public import DartLean.Slop.RingProperties.P_6.Def
+public import DartLean.Slop.Rings.R_7.Def
 
 @[expose] public section
 

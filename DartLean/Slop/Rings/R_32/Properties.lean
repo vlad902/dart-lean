@@ -1,9 +1,17 @@
 module
 
 public import DartLean.Slop.Rings.R_32.Def
-public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Regular.StableRangeRefutations
 public import DartLean.RingProperties.P_64.Def
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

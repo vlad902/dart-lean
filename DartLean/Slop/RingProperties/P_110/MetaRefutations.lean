@@ -13,6 +13,7 @@ public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.Completion.AdicCompletionEngines
 public import DartLean.Slop.Matrix.CornerZero
 public import DartLean.Slop.RingProperties.P_106.Meta
+public import Mathlib.Algebra.Order.Ring.Star
 
 @[expose] public section
 

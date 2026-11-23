@@ -13,8 +13,6 @@ public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
-public import DartLean.RingProperties.P_43.Def
-public import DartLean.RingProperties.P_63.Def
 public import DartLean.Slop.Distributive.SerialAnnihilator
 
 @[expose] public section

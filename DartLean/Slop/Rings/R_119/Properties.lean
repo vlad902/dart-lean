@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.Endomorphism.ScalarPlusFiniteRank
 public import DartLean.Slop.Rings.R_119.Subsets
-public import DartLean.RingProperties.P_149.Def
-public import Mathlib.Data.Finsupp.Encodable
 public import DartLean.RingProperties.P_41.Def
 public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.Regular.OreIBN

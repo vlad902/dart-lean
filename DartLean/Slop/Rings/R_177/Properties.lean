@@ -1,10 +1,8 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_177.Def
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.RingProperties.P_101.Meta
-public import DartLean.RingProperties.P_5.Def
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_80.Meta
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective

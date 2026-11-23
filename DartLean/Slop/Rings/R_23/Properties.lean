@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_23.Elements
 public import DartLean.Slop.Rings.R_23.Subsets
 public import DartLean.Slop.RingTheorems.T_458
-public import DartLean.RingProperties.P_43.Def
 
 @[expose] public section
 

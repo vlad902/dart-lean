@@ -11,6 +11,7 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.RingProperties.P_24.Meta
+public import Mathlib.RingTheory.PicardGroup
 
 @[expose] public section
 

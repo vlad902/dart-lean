@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_145.Mod
 public import DartLean.Slop.Idealization.TorchTrivialExtension
+public import DartLean.Slop.Rings.R_144.Maximal
 
 @[expose] public section
 

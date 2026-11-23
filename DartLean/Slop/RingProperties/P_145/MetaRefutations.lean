@@ -10,6 +10,9 @@ public import DartLean.Slop.Divisibility.FieldDomainProperties
 public import DartLean.Slop.Rings.R_55.Properties
 public import DartLean.Slop.Matrix.CornerZero
 public import Mathlib.Data.EReal.Inv
+public import Mathlib.RingTheory.PowerSeries.Ideal
+public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
+public import TauCeti.RingTheory.Nagata
 
 @[expose] public section
 

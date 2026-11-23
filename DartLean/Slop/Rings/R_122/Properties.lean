@@ -5,8 +5,6 @@ public import DartLean.Slop.Rings.R_122.P_78
 public import DartLean.Slop.Distributive.PreValuationDistributive
 public import DartLean.Slop.Idealization.NilKernelTransfer
 public import DartLean.Slop.Rings.R_84.P_generated
-public import DartLean.Slop.RingTheorems.T_84
-public import DartLean.Slop.RingTheorems.T_90
 public import DartLean.Slop.RingProperties.P_98.Def
 
 @[expose] public section

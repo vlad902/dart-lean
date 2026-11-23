@@ -4,7 +4,6 @@ public import DartLean.Slop.Socle.IdempotentSplitting
 public import DartLean.Slop.Rings.R_126.Basic
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.RingProperties.P_144.Def
-public import DartLean.Slop.Socle.MaxRingCentralRegular
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_66.Properties
 public import DartLean.Slop.RingProperties.P_176.Def

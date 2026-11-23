@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_115.SkewInversePolyNotInjective
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.Algebra.Module.Injective
 
 @[expose] public section
 

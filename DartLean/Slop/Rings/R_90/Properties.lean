@@ -3,11 +3,8 @@ module
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.Injectivity.PIRSimpleInjective
 public import DartLean.Slop.Rings.R_90.Elements
-public import DartLean.RingProperties.P_125.Def
-public import DartLean.Slop.Excellence.FieldExcellentP136
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.Excellence.NotJ2Constructions
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Regular.StableRangeRefutations
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Rings.R_90.Subsets

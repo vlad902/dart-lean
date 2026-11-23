@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_56.Basic
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.Rings.R_56.JacobsonKernel
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularJacobson
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Idealization.TrivialExtension

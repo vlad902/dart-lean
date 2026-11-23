@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.Rings.R_143.Properties
 public import DartLean.Slop.Socle.R93Tensor
+public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 

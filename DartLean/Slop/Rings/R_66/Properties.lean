@@ -6,7 +6,6 @@ public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.RingProperties.P_3.Def
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.Rings.R_66.MatrixPrincipal
 public import DartLean.RingProperties.P_67.Def

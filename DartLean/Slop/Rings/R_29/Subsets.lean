@@ -2,7 +2,9 @@ module
 
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Rings.R_29.Def
-public import DartLean.Slop.Rings.R_29.Properties
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

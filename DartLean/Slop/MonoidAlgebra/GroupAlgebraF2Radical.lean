@@ -1,12 +1,10 @@
 module
 
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
-public import Mathlib.Data.Finsupp.Fintype
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraNormOpposite
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.QuasiFrobenius.FrobeniusAlgebra
-public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
 
 @[expose] public section
 

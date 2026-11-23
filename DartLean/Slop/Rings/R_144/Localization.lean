@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.Rings.R_144.Maximal
 public import DartLean.Slop.Rings.R_144.Spectrum
-public import DartLean.Slop.Valuation.FGCStructure
+public import Mathlib.CategoryTheory.Category.Init
+public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

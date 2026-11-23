@@ -8,6 +8,7 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.ChainDomainCountableIdeal
 public import DartLean.Slop.Dimension.ClassicalKrullChain
 public import Mathlib.Analysis.Complex.Cardinality
+public import DartLean.Slop.Rings.R_153.Anti
 
 @[expose] public section
 

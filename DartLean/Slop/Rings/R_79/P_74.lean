@@ -2,7 +2,16 @@ module
 
 public import DartLean.Slop.Radicals.PrimitiveFixedVector
 public import DartLean.Slop.Rings.R_79.Words
-public import DartLean.Slop.Rings.R_79.Properties
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.Logic.Equiv.PartialEquiv
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
+public import TauCeti.LinearAlgebra.End.Basic
 
 @[expose] public section
 

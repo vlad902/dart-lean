@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_46.Top
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularIdempotents
 public import DartLean.Slop.Triangular.TriangularZeroDivisors
 public import DartLean.Slop.Framework.UnitsConstructions

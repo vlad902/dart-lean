@@ -11,13 +11,13 @@ public import DartLean.Slop.Rings.R_56.Def
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.RingProperties.P_63.Def
-public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.Rings.R_56.SOpNoetherian
 public import DartLean.Slop.Rings.R_56.RescoTensor
 public import DartLean.Slop.Idealization.JohnsTrivialExtension
 public import DartLean.Slop.PI.ExistentiallyClosedConjugacy
 public import DartLean.Slop.RingProperties.P_91.Def
-public import DartLean.Slop.Rings.R_56.Subsets
+public import DartLean.Slop.Rings.R_56.Basic
+public import DartLean.Slop.Rings.R_56.JacobsonKernel
 
 @[expose] public section
 

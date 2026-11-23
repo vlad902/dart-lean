@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_148.Def
 public import DartLean.Slop.Rings.R_121.P_37
-public import DartLean.Slop.Rings.R_121.Properties
 public import DartLean.Slop.Socle.SkewGroupMaxTransfer
 public import Mathlib.RingTheory.Binomial
 

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Slop.Rings.R_25.Def
 public import DartLean.Slop.Rings.R_216.Basic
-public import Mathlib.RingTheory.Ideal.Operations
 
 @[expose] public section
 

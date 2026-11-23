@@ -2,9 +2,13 @@ module
 
 public import DartLean.Slop.Rings.R_76.Def
 public import DartLean.RingProperties.P_113.Def
-public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Regular.StableRangeRefutations
 public import Mathlib.Algebra.Ring.IsFormallyReal
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

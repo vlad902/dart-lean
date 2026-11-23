@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Socle.DuoSocleMirror
+public import DartLean.Slop.RingProperties.P_99.Def
 
 @[expose] public section
 

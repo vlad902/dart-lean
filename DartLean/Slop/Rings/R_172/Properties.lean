@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Rings.R_171.P_144
 public import DartLean.Slop.RingProperties.P_67.Meta
 public import DartLean.Slop.Rings.R_172.P_163
-public import DartLean.Slop.RingProperties.P_70.Meta
-public import DartLean.Slop.RingProperties.P_74.Meta
 
 @[expose] public section
 

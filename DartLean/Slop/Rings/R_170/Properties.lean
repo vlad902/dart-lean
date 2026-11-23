@@ -1,12 +1,12 @@
 module
 
-public import DartLean.Slop.RingProperties.P_144.Def
 public import DartLean.Slop.Rings.R_170.Def
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_38.Def
-public import DartLean.RingProperties.P_43.Def
 public import DartLean.Slop.Rings.R_170.Subsets
-public import DartLean.Slop.Triangular.TriangularCommCorners
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

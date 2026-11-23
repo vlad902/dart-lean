@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_73.CoeffRing
-public import DartLean.Slop.Socle.MaxRingCentralRegular
-public import DartLean.Slop.OreExtension.SkewPolynomialConstantCoeff
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingTheorems.T_420
 public import DartLean.Slop.Rings.R_21.Properties

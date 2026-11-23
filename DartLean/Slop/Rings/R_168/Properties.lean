@@ -7,17 +7,13 @@ public import DartLean.Slop.Rings.R_168.Lim
 public import DartLean.Slop.CommutativeAlgebra.IntJacobson
 public import DartLean.Slop.RingProperties.P_141.Def
 public import DartLean.Slop.Excellence.NotJ2Constructions
-public import DartLean.Slop.RingProperties.P_27.Meta
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingRelations.RR_213
-public import DartLean.Slop.Rings.R_1.Properties
 public import DartLean.Slop.RingProperties.P_39.Def
-public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Modules.PrincipalProjective
 public import DartLean.Slop.Socle.SocleZeroCells
+public import DartLean.Slop.Excellence.IntExcellent
 
 @[expose] public section
 

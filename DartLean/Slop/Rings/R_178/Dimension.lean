@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_178.Subsets
 public import DartLean.Slop.Socle.LoewyLocal
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Rings.R_146.Vamos
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_216.Def
-public import Mathlib.SetTheory.Cardinal.Finite
 
 @[expose] public section
 

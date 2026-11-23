@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_71.P_21
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import DartLean.Slop.Annihilators.CommAlgebraSubsets
 public import DartLean.Slop.Rings.R_71.Structure

@@ -5,9 +5,8 @@ public import DartLean.Slop.Rings.R_9.Def
 public import Mathlib.Tactic.LinearCombination
 public import DartLean.RingProperties.P_3.Def
 public import DartLean.RingProperties.P_43.Def
-public import DartLean.RingProperties.P_5.Def
-public import DartLean.Slop.Rings.R_9.CRT
 public import DartLean.RingProperties.P_10.Def
+public import Mathlib.RingTheory.ZMod
 
 @[expose] public section
 

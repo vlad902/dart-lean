@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.RingProperties.P_37.Def
 public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.Rings.R_112.Properties
-public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.Rings.R_163.Words
 public import DartLean.Slop.RingProperties.P_90.Def

@@ -1,10 +1,12 @@
 module
 
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_85.Def
-public import DartLean.Slop.Rings.R_85.Dimension
 public import DartLean.Slop.Fields.OrderedFieldProperties
 public import DartLean.RingProperties.P_60.Def
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

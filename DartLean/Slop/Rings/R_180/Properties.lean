@@ -1,12 +1,10 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_180.Def
 public import DartLean.RingProperties.P_149.Def
 public import Mathlib.Data.Rat.Encodable
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.RingProperties.P_63.Def
-public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 

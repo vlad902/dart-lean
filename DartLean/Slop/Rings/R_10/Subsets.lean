@@ -3,15 +3,11 @@ module
 public import DartLean.Slop.Rings.R_10.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Radicals.FiniteRingData
-public import DartLean.Slop.Socle.SubsetsOpposite
-public import DartLean.Slop.RingProperties.P_104.Def
-public import DartLean.Slop.RingProperties.P_155.Def
-public import DartLean.Slop.RingProperties.P_34.Def
-public import DartLean.Slop.RingProperties.P_51.Def
-public import DartLean.Slop.RingTheorems.T_100403
-public import DartLean.Slop.RingTheorems.T_100851
-public import DartLean.Slop.RingTheorems.T_209
-public import DartLean.Slop.Rings.R_10.Properties
+public import DartLean.Slop.Distributive.PreValuationDistributive
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

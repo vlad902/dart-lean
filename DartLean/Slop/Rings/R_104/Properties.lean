@@ -10,7 +10,6 @@ public import DartLean.Slop.Products.PiPowerSeriesDomainNotJ1
 public import DartLean.Slop.RingProperties.P_142.Meta
 public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingTheorems.T_562
-public import DartLean.Slop.RingProperties.P_39.Def
 public import DartLean.Slop.RingProperties.P_50.Meta
 public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.RingTheorems.T_102

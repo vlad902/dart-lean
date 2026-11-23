@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_97.PuninskiSocle
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularIdempotents
 public import DartLean.Slop.Triangular.TriangularJacobson
 public import DartLean.Slop.Triangular.TriangularZeroDivisors

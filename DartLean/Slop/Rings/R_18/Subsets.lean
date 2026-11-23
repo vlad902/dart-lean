@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_18.Def
-public import DartLean.Ring
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic

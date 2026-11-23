@@ -2,16 +2,14 @@ module
 
 public import DartLean.Slop.Polynomial.MvPolynomialSpanX
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.Ideal.Maps
-public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
-public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.RingTheory.KrullDimension.Basic
-public import Mathlib.RingTheory.KrullDimension.Zero
-public import Mathlib.RingTheory.LocalRing.Basic
-public import Mathlib.Algebra.BigOperators.Pi
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
+public import Mathlib.Algebra.EuclideanDomain.Field
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.Rings.R_74.Euclidean
 public import DartLean.Slop.Rings.R_74.Subsets
-public import DartLean.Slop.Framework.StarChirality
 public import Mathlib.Data.Nat.Prime.Defs
 
 @[expose] public section

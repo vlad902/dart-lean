@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_159.Def
 public import Mathlib.LinearAlgebra.ExteriorAlgebra.Basis
 public import Mathlib.RingTheory.LocalRing.Basic
 
-public import DartLean.RingProperties.P_162.Def
 import Mathlib.Algebra.Algebra.Rat
 import Mathlib.Data.Rat.Floor
 import Mathlib.Tactic.Continuity

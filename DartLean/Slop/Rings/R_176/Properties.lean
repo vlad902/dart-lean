@@ -11,7 +11,6 @@ public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.RingProperties.P_33.Def
 public import DartLean.Slop.Rings.R_176.Shift
 public import DartLean.Slop.RingProperties.P_38.Def
-public import DartLean.Slop.PI.AbstractMatrixUnitPI
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.Regular.StableRange
 public import DartLean.Slop.Triangular.TriangularCommCorners

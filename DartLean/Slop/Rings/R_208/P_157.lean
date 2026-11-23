@@ -1,8 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_208.Components
-public import DartLean.Slop.Rings.R_208.Properties
 public import DartLean.Slop.RingProperties.P_157.Meta
+public import Mathlib.Algebra.MvPolynomial.Nilpotent
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

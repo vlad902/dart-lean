@@ -11,12 +11,12 @@ public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraStar
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_178.Def
-public import DartLean.Slop.Regular.StableRangeRefutations
 public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.RingProperties.P_89.Def
-public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_94.Def
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.Order.Interval.Set.Infinite
+public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

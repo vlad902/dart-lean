@@ -1110,7 +1110,6 @@ public import DartLean.Slop.Polynomial.MvPolynomialEvalKernel
 public import DartLean.Slop.Polynomial.MvPolynomialFinTwoPolyEquiv
 public import DartLean.Slop.Polynomial.MvPolynomialIntImage
 public import DartLean.Slop.Polynomial.MvPolynomialLowDegree
-public import DartLean.Slop.Polynomial.MvPolynomialNotNoetherian
 public import DartLean.Slop.Polynomial.MvPolynomialSpanX
 public import DartLean.Slop.Polynomial.MvPolynomialSqZero
 public import DartLean.Slop.Polynomial.MvPolynomialSqZeroDims
@@ -4687,7 +4686,6 @@ public import DartLean.Slop.Rings.R_172.P_94
 public import DartLean.Slop.Rings.R_172.Properties
 public import DartLean.Slop.Rings.R_173.Def
 public import DartLean.Slop.Rings.R_173.Dimension
-public import DartLean.Slop.Rings.R_173.MatrixUnits
 public import DartLean.Slop.Rings.R_173.P_13
 public import DartLean.Slop.Rings.R_173.Properties
 public import DartLean.Slop.Rings.R_173.Subsets

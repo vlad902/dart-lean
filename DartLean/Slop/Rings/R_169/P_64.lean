@@ -1,7 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_64.Def
-public import DartLean.Slop.Polynomial.MvPolynomialNotNoetherian
 public import DartLean.Slop.Rings.R_169.Def
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.Nat.Totient

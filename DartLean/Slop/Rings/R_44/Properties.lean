@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_44.Subsets
 public import DartLean.Slop.ChainConditions.SemiNoetherianLocalSeparated
-public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.RingProperties.P_24.Def
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.Rings.R_44.MatrixUnits

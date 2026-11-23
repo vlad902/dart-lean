@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFSemiprimeOre
-public import Mathlib.RingTheory.Length
-public import Mathlib.RingTheory.FiniteLength
 
 @[expose] public section
 

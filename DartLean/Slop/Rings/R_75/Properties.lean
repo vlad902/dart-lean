@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Rings.R_75.Def
 public import DartLean.RingProperties.P_64.Def
 public import Mathlib.Algebra.EuclideanDomain.Int
-public import DartLean.RingProperties.P_8.Def
 
 @[expose] public section
 

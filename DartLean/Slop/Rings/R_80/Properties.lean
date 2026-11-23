@@ -6,17 +6,17 @@ public import DartLean.Slop.Matrix.CompressiblePrimeMinimal
 public import DartLean.Slop.Rings.R_80.Corner
 public import DartLean.Slop.Endomorphism.EndModFiniteRankNotMax
 public import DartLean.Slop.RingProperties.P_148.Meta
-public import DartLean.Slop.RingTheorems.T_496
 public import DartLean.Slop.RingProperties.P_16.Def
-public import DartLean.Slop.Socle.MaxRingSemiArtinian
-public import DartLean.Slop.RingProperties.P_177.Meta
-public import DartLean.RingProperties.P_41.Def
 public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.Regular.CleanMatrix
 public import DartLean.Slop.EventuallyToeplitz.EndClean
 public import DartLean.Slop.Divisibility.CuntzPairBezout
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_9.Def
+public import DartLean.Slop.Socle.MarkovMaxPI
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

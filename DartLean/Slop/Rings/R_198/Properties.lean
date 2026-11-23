@@ -1,14 +1,16 @@
 module
 
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_198.Def
-public import Mathlib.Analysis.Real.Cardinality
 public import DartLean.Slop.Regular.StableRangeRefutations
 public import DartLean.RingProperties.P_65.Def
 public import DartLean.Slop.OreExtension.SkewPolynomialPID
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Dimension.GlobalDimPID
 public import DartLean.RingProperties.P_84.Def
+public import Mathlib.Algebra.Order.Module.Field
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

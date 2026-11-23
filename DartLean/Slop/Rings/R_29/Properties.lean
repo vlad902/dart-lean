@@ -6,10 +6,6 @@ public import DartLean.Slop.Triangular.TriangularCommCorners
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.RingProperties.P_43.Def
-public import DartLean.RingProperties.P_63.Def
-public import DartLean.Slop.Framework.AntiAutomorphic
-public import DartLean.Slop.RingTheorems.T_496
-public import DartLean.Slop.Rings.R_29.P_163
 public import DartLean.Slop.RingProperties.P_95.Meta
 public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.Matrix.CompressibleInjective

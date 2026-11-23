@@ -3,14 +3,10 @@ module
 public import DartLean.Slop.Socle.MinIdealSocle
 public import DartLean.Slop.Rings.R_51.Structure
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.RingTheorems.T_517
 public import DartLean.RingProperties.P_173.Def
 public import DartLean.Slop.Radicals.RadicalShape
-public import DartLean.Slop.RingTheorems.T_231
-public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.Divisibility.ChainRingBezout
-public import DartLean.Slop.RingProperties.P_90.Def
 
 @[expose] public section
 

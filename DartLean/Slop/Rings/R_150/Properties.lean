@@ -3,9 +3,11 @@ module
 public import DartLean.Slop.Rings.R_150.Def
 public import DartLean.Slop.Rings.R_105.Subsets
 public import DartLean.Slop.Framework.ProdRingProperty
-public import DartLean.Slop.RingProperties.P_116.Meta
 public import DartLean.Slop.Completion.LinearCompactComplete
 public import DartLean.Slop.RingProperties.P_170.Meta
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
 @[expose] public section
 

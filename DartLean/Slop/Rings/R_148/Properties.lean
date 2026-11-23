@@ -11,7 +11,6 @@ public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
-public import DartLean.RingProperties.P_43.Def
 
 @[expose] public section
 

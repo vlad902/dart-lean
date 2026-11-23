@@ -1,8 +1,6 @@
 module
 
-public import DartLean.RingProperties.P_111.Def
 public import DartLean.Slop.Rings.R_34.Def
-public import DartLean.Slop.CommutativeAlgebra.QuadraticOrder
 public import Mathlib.Tactic.NormNum.Prime
 
 @[expose] public section

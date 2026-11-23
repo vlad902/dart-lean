@@ -9,6 +9,8 @@ public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_132
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingTheorems.T_102
+public import Mathlib.Algebra.MvPolynomial.Division
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

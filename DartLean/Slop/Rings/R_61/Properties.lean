@@ -3,11 +3,15 @@ module
 public import DartLean.RingProperties.P_116.Def
 public import DartLean.Slop.Localization.LocalizationAtPrimeTransfer
 public import DartLean.Slop.Rings.R_61.Def
-public import DartLean.Slop.Excellence.LocalizationExcellent
 public import DartLean.Slop.Completion.AlmostMaximalDomain
 public import DartLean.Slop.RingProperties.P_174.Def
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Regular.StableRange
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.RegularLocalRing.Polynomial
+public import TauCeti.RingTheory.Nagata
+public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
 @[expose] public section
 

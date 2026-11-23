@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_78.Def
 public import DartLean.Slop.Rings.R_115.Def
 public import DartLean.Slop.Rings.R_115.SkewInversePolyInjective
-public import DartLean.Slop.Idealization.TrivSqZeroExtInjective
 public import DartLean.Slop.Idealization.TrivSqZeroExtSelfInjective
 
 @[expose] public section

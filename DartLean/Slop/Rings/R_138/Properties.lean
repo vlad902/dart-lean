@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_119.Def
 public import DartLean.Slop.Rings.R_138.Zeta
-public import DartLean.RingProperties.P_140.Def
 public import DartLean.Slop.Rings.R_138.Nagata032E
 public import DartLean.Slop.Excellence.NagataTheorem
 public import DartLean.Slop.Completion.AlmostMaximalDomain

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.Excellence.NotJ2Constructions
 public import DartLean.Slop.Rings.R_149.KillX

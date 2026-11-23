@@ -1,11 +1,10 @@
 module
 
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_4.Def
-public import DartLean.Slop.Rings.R_4.Dimension
 public import DartLean.RingProperties.P_55.Def
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import DartLean.RingProperties.P_60.Def
+public import Mathlib.CategoryTheory.Category.Init
 
 @[expose] public section
 

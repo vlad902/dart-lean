@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_152.Def
 public import DartLean.Slop.Rings.R_52.Def
 public import DartLean.Slop.Products.PiIndicatorBaer
 public import Mathlib.Algebra.Field.ZMod

@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Idealization.NilKernelTransfer
 public import DartLean.Slop.Rings.R_167.Properties
 public import DartLean.Slop.Rings.R_169.Structure
+public import Mathlib.Analysis.Normed.Field.Lemmas
 
 @[expose] public section
 

@@ -1,12 +1,10 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_53.Def
 public import DartLean.RingProperties.P_10.Def
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Rings.R_53.ZModNotLocalTwoPrimes
 public import DartLean.RingProperties.P_43.Def
-public import DartLean.RingProperties.P_66.Def
 
 @[expose] public section
 

@@ -1,10 +1,8 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_164.Def
 public import DartLean.Slop.Distributive.PreValuationDistributive
 public import Mathlib.Algebra.QuadraticAlgebra.Defs
-public import DartLean.RingProperties.P_43.Def
 
 @[expose] public section
 

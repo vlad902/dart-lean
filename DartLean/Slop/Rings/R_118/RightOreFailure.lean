@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_118.Param
 public import DartLean.Slop.OreExtension.OrePolyRightOre
-public import Mathlib.RingTheory.Noetherian.Defs
 
 @[expose] public section
 

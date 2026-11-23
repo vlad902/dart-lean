@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Matrix.MatrixTwoConnected
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.Rings.R_169.Structure
 public import DartLean.Slop.Rings.R_204.Def

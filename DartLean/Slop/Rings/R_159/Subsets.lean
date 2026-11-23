@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_159.Properties
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_159.NormalForm
 public import DartLean.Slop.Radicals.JacobsonKerNil

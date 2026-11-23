@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_105.Def
-public import DartLean.Slop.Rings.R_159.NormalForm
-public import DartLean.Slop.Framework.AntiAutomorphic
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Framework.CountabilityTools
 public import DartLean.Slop.RingProperties.P_163.Def
@@ -14,7 +12,6 @@ public import DartLean.Slop.RingProperties.P_22.Def
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.PI.ExteriorSupercommutative
-public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.PI.PICommutatorCentral
 public import DartLean.Slop.Rings.R_159.Coherent
 public import DartLean.Slop.Modules.NCColonCoherence

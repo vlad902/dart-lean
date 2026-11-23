@@ -2,13 +2,7 @@ module
 
 public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Rings.R_170.P_19
-public import DartLean.Slop.RingTheorems.T_100448
-public import DartLean.RingProperties.P_63.Def
-public import DartLean.RingTheorems.T_8
-public import DartLean.Slop.RingProperties.P_21.Def
-public import DartLean.Slop.RingTheorems.T_93
-public import DartLean.Slop.Rings.R_170.Def
-public import DartLean.Slop.Rings.R_170.P_63
+public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 

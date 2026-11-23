@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_25.Def
 public import DartLean.Slop.Rings.R_25.Subsets
-public import DartLean.Slop.Dimension.FiniteRingComputations
-public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2Radical
 
 @[expose] public section

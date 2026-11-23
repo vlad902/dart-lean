@@ -1,23 +1,18 @@
 module
 
 public import DartLean.Slop.Rings.R_98.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Data.Finsupp.Encodable
 public import DartLean.Slop.RingTheorems.T_100053
-public import DartLean.Slop.RingTheorems.T_100462
-public import DartLean.RingProperties.P_64.Def
-public import DartLean.Slop.RingProperties.P_117.Def
-public import DartLean.Slop.RingProperties.P_121.Def
-public import DartLean.Slop.RingProperties.P_122.Def
-public import DartLean.Slop.RingProperties.P_130.Def
-public import DartLean.Slop.RingTheorems.T_283
-public import DartLean.Slop.RingTheorems.T_286
-public import DartLean.Slop.RingTheorems.T_308
-public import DartLean.Slop.RingTheorems.T_328
-public import DartLean.Slop.RingTheorems.T_352
-public import DartLean.Slop.RingTheorems.T_394
-public import DartLean.Slop.Rings.R_98.P_114
 public import DartLean.Slop.Rings.R_98.P_116
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Data.Rat.Encodable
+public import Mathlib.RingTheory.KrullDimension.Polynomial
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import TauCeti.RingTheory.CohenMacaulay.Ring
 
 @[expose] public section
 

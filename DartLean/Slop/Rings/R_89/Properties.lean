@@ -1,10 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_89.Def
-public import DartLean.Slop.Excellence.FieldExcellentP136
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Framework.CountabilityTools
 public import DartLean.RingProperties.P_64.Def
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

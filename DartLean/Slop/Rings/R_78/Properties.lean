@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_39.OpIsoR78
 public import DartLean.Slop.Rings.R_39.Properties
 public import DartLean.Slop.RingProperties.P_21.Def
-public import DartLean.Slop.Triangular.TriangularExtra
 public import DartLean.Slop.RingProperties.P_38.Def
 
 @[expose] public section

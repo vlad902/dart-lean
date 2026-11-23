@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.Divisibility.GaussianApprox
-public import DartLean.Slop.Rings.R_154.Anti
 public import DartLean.Slop.Rings.R_154.Structure
 
 @[expose] public section

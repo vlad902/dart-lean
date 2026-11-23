@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.RingProperties.P_176.Def
-public import DartLean.Slop.Rings.R_181.Properties
+public import DartLean.Slop.Rings.R_181.Jacobson
+public import Mathlib.CategoryTheory.Category.Init
 
 @[expose] public section
 

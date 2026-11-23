@@ -1,10 +1,10 @@
 module
 
 public import DartLean.Slop.Radicals.PrimitiveRing
-public import DartLean.Slop.Framework.StarChirality
 public import DartLean.Slop.MonoidAlgebra.MonoidAlgebraLengthGraded
-public import DartLean.Slop.Rings.R_59.P_163
 public import Mathlib.Algebra.MonoidAlgebra.Support
+public import DartLean.Slop.Rings.R_59.Def
+public import Mathlib.Algebra.MonoidAlgebra.Basic
 
 @[expose] public section
 

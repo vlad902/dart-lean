@@ -1,9 +1,7 @@
 module
 
-public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.Rings.R_191.Def
 public import DartLean.Slop.Rings.R_191.Lemma3Words
-public import DartLean.Slop.Regular.AraStableRange
 
 @[expose] public section
 

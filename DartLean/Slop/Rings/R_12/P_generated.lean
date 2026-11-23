@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_20.Def
 public import DartLean.RingProperties.P_4.Def
 public import DartLean.RingProperties.P_41.Def
 public import DartLean.RingProperties.P_42.Def
-public import DartLean.RingProperties.P_5.Def
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.RingTheorems.T_107
 public import DartLean.Slop.RingProperties.P_100.Def
@@ -25,7 +24,6 @@ public import DartLean.Slop.RingTheorems.T_100820
 public import DartLean.Slop.RingTheorems.T_100828
 public import DartLean.Slop.RingTheorems.T_100831
 public import DartLean.Slop.RingTheorems.T_100883
-public import DartLean.Slop.RingTheorems.T_189
 public import DartLean.Slop.RingTheorems.T_206
 public import DartLean.Slop.RingTheorems.T_207
 public import DartLean.Slop.RingTheorems.T_262

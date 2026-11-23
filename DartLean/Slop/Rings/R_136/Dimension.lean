@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_136.Hadamard
 public import DartLean.Slop.Rings.R_136.Noetherian
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import Mathlib.Analysis.Complex.Cardinality
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 @[expose] public section
 

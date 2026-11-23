@@ -6,19 +6,15 @@ public import DartLean.Slop.CommutativeAlgebra.IntJacobson
 public import DartLean.Slop.CommutativeAlgebra.PrimeQuotientCover
 public import DartLean.Slop.Rings.R_221.Primes
 public import DartLean.Slop.Excellence.ExcellenceRulesBasic
-public import DartLean.Slop.RingProperties.P_27.Meta
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Rings.R_1.Properties
-public import DartLean.Slop.RingRelations.RR_226
 public import DartLean.Slop.RingProperties.P_39.Def
 public import DartLean.Slop.Rings.R_221.Idempotents
 public import DartLean.Slop.RingProperties.P_48.Def
-public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.Rings.R_221.Coord
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Modules.ProjectiveIdealRegular
 public import DartLean.Slop.Products.PiIndicatorBaer
+public import DartLean.Slop.Excellence.IntExcellent
 
 @[expose] public section
 

@@ -1,29 +1,13 @@
 module
 
-public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.RingTheorems.T_87
-public import DartLean.Slop.RingTheorems.T_270
-public import DartLean.Slop.RingTheorems.T_201
-public import DartLean.Slop.RingTheorems.T_159
-public import DartLean.Slop.RingTheorems.T_91
-public import DartLean.Slop.RingTheorems.T_138
-public import DartLean.Slop.RingTheorems.T_157
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Rings.R_25.Def
-public import DartLean.Slop.RingTheorems.T_586
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
 public import DartLean.Slop.QuasiFrobenius.FrobeniusAlgebra
-public import DartLean.RingProperties.P_23.Def
 public import DartLean.RingProperties.P_35.Def
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraReversible
 public import DartLean.Slop.Rings.R_25.Duo
 public import DartLean.RingProperties.P_36.Def
-public import DartLean.RingProperties.P_43.Def
-public import DartLean.RingProperties.P_63.Def
-public import DartLean.Slop.RingTheorems.T_256
-public import DartLean.Slop.RingTheorems.T_80
-public import DartLean.Slop.RingTheorems.T_89
-public import DartLean.Slop.RingTheorems.T_160
 
 @[expose] public section
 

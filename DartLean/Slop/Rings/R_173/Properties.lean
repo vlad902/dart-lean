@@ -2,21 +2,17 @@ module
 
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.Endomorphism.ScalarPlusFiniteRank
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_173.Def
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Inv
-public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.Endomorphism.EndFinsuppTranspose
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Endomorphism.EndDiagonalIdempotents
-public import DartLean.Slop.Rings.R_173.MatrixUnits
 public import DartLean.Slop.RingTheorems.T_189
 public import DartLean.Slop.RingTheorems.T_593
-public import DartLean.Slop.RingRelations.RR_142
 
 @[expose] public section
 

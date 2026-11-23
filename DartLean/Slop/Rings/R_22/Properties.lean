@@ -13,7 +13,6 @@ public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.Triangular.TriangularCommCorners
 public import DartLean.Slop.RingProperties.P_51.Def
 public import DartLean.RingProperties.P_64.Def
-public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_85.Def

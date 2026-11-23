@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_23.Def
 public import DartLean.Slop.Polynomial.MvPolynomialSqZeroDims
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
 
 @[expose] public section
 

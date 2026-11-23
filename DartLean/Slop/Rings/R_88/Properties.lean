@@ -5,11 +5,11 @@ public import DartLean.Slop.Rings.R_88.Def
 public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Rings.R_88.JacobsonRingGeneric
 public import DartLean.Slop.Rings.R_167.Properties
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Rings.R_88.Dimension
-public import DartLean.Slop.RingRelations.RR_194
-public import DartLean.Slop.Rings.R_202.Properties
 public import DartLean.Slop.RingProperties.P_87.Def
+public import Mathlib.MeasureTheory.Covering.Besicovitch
+public import Mathlib.RingTheory.Henselian
+public import TauCeti.RingTheory.CohenMacaulay.Ring
+public import TauCeti.RingTheory.RegularLocalRing.ProjectiveDimension
 
 @[expose] public section
 

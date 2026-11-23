@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Rings.R_121.GlobalDim
 public import DartLean.Slop.Injectivity.PCIDuality
 public import DartLean.Ring
+public import DartLean.Slop.Rings.R_121.Properties
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.Rings.R_195.Basics
-public import Mathlib.RingTheory.Polynomial.Opposites
 
 @[expose] public section
 

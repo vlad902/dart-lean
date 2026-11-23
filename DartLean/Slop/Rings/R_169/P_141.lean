@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_169.P_142
+public import DartLean.Slop.Excellence.NotJ2Constructions
 
 @[expose] public section
 

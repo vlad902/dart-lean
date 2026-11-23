@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.Rings.R_199.Def
 public import Mathlib.LinearAlgebra.Matrix.Notation
 public import DartLean.RingProperties.P_149.Def
@@ -8,7 +7,6 @@ public import DartLean.Slop.Rings.R_3.Properties
 public import DartLean.Slop.RingProperties.P_158.Def
 public import DartLean.Slop.Matrix.ICMatrixPID
 public import DartLean.Slop.Rings.R_198.Properties
-public import DartLean.Slop.Framework.ProdRingProperty
 public import DartLean.Slop.RingProperties.P_70.Meta
 
 @[expose] public section

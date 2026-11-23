@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Socle.SocleZeroCells
 public import DartLean.Slop.Rings.R_206.Def
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Radicals.FiniteRingData
 import DartLean.Slop.Rings.R_206.P_72
 

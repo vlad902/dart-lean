@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Modules.CoherentFiniteExtension
-public import DartLean.Slop.Rings.R_112.Op
+public import DartLean.Slop.Rings.R_112.Def
 
 @[expose] public section
 

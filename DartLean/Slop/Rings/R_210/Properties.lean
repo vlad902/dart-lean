@@ -2,12 +2,10 @@ module
 
 public import DartLean.RingProperties.P_123.Def
 public import DartLean.Slop.RingProperties.P_124.Def
-public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Rings.R_210.Maps
 public import DartLean.Slop.Dimension.CatenaryChainBound
 public import DartLean.Slop.RingProperties.P_131.Def
 public import DartLean.Slop.Rings.R_210.Chains
-public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.RingProperties.P_166.Def
 public import DartLean.RingProperties.P_23.Def
 public import Mathlib.RingTheory.LocalRing.NonLocalRing
@@ -15,6 +13,7 @@ public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.Polynomial.PolynomialRingNegatives
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.RingProperties.P_88.Def
+public import Mathlib.RingTheory.RegularLocalRing.Defs
 
 @[expose] public section
 

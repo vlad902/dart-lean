@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_206.Def
 public import DartLean.Slop.RingProperties.P_156.Def
-public import DartLean.Slop.Framework.StarChirality
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_178.Def

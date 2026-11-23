@@ -1,8 +1,7 @@
 module
 
-public import DartLean.Slop.RingProperties.P_74.Def
-public import DartLean.Slop.Rings.R_75.Def
-public import DartLean.Slop.Framework.StarChirality
+public import Mathlib.Algebra.Quaternion
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 @[expose] public section
 

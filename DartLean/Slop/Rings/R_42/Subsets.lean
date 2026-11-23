@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularJacobson
 public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.Rings.R_42.Def

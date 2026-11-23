@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.KrullDimension.Polynomial
 public import DartLean.Slop.Rings.R_201.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.KrullDimension.Field
+public import TauCeti.RingTheory.Coherent.Basic
 
 @[expose] public section
 

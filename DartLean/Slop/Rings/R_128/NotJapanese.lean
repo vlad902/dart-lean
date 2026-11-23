@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.CommutativeAlgebra.IntegralClosureTower
 public import DartLean.Slop.Rings.R_128.P_64
-public import DartLean.Slop.RingProperties.P_138.Def
 
 @[expose] public section
 

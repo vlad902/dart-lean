@@ -7,14 +7,12 @@ public import DartLean.Slop.RingProperties.P_118.Def
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.Excellence.NotJ2Constructions
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingProperties.P_27.Meta
-public import DartLean.Slop.Rings.R_7.Properties
 public import DartLean.Slop.RingProperties.P_39.Def
 public import DartLean.Slop.Rings.R_208.Subsets
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingProperties.P_83.Def
+public import DartLean.Slop.Rings.R_7.Def
 
 @[expose] public section
 

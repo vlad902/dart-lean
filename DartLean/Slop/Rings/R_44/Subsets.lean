@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Radicals.LocalRingBasic
-public import DartLean.Slop.Radicals.PrimeRadical
 public import DartLean.Slop.Rings.R_44.P_23
 public import DartLean.Slop.Rings.R_44.LeftSocle
 public import DartLean.Slop.Socle.SocleSingularConstructions

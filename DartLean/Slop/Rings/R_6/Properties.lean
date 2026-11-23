@@ -1,12 +1,9 @@
 module
 
-public import DartLean.RingProperties.P_114.Def
 public import DartLean.Rings.R_6.Def
-public import DartLean.RingProperties.P_116.Def
-public import DartLean.RingProperties.P_125.Def
-public import DartLean.Slop.CommutativeAlgebra.IntJacobson
-public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.RingProperties.P_166.Meta
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

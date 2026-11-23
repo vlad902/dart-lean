@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_162.Def
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Framework.StarRingOfAntiHom
 public import DartLean.Slop.Rings.R_163.P_156

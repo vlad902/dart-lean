@@ -8,7 +8,6 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.Socle.LoewyLength
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
 
 @[expose] public section
 

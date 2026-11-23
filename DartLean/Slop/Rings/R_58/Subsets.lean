@@ -5,6 +5,7 @@ public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Rings.R_58.AntiAutIndex
 public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import TauCeti.RingTheory.CohenMacaulay.Ring
 
 @[expose] public section
 

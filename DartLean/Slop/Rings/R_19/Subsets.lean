@@ -6,8 +6,7 @@ public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Triangular.TriangularIdempotents
 public import DartLean.Slop.Triangular.TriangularZeroDivisors
 public import DartLean.Slop.Products.IdempotentsPi
-public import DartLean.Slop.RingTheorems.T_100448
-public import DartLean.Slop.Rings.R_19.P_21
+public import Mathlib.CategoryTheory.Category.Init
 
 @[expose] public section
 

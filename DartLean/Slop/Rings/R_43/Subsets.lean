@@ -2,10 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_43.Def
 public import DartLean.Slop.Rings.R_43.Socle
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Radicals.FiniteRingData
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

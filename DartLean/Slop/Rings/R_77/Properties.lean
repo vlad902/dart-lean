@@ -3,13 +3,14 @@ module
 public import DartLean.Slop.Rings.R_77.Def
 public import DartLean.Slop.CommutativeAlgebra.QuadraticOrder
 public import DartLean.RingProperties.P_114.Def
-public import DartLean.Slop.Excellence.IntExcellent
 public import DartLean.Slop.Regular.StableRangeRefutations
-public import DartLean.RingProperties.P_70.Def
-public import DartLean.Slop.RingTheorems.T_267
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_168.Def
 public import DartLean.Slop.Valuation.AlmostMaximal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

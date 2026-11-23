@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Rings.R_12.Def
 public import DartLean.Slop.Matrix.MatrixColumnLength
 public import Mathlib.Data.Rat.Encodable
-public import DartLean.Slop.Rings.R_12.P_generated
-public import DartLean.Slop.RingTheorems.T_545
 
 @[expose] public section
 

@@ -1,14 +1,13 @@
 module
 
 public import DartLean.Slop.RingProperties.P_110.Def
-public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.Rings.R_46.Subsets
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.Rings.R_46.Socle
 public import DartLean.Slop.RingProperties.P_83.Def
+public import DartLean.Slop.Rings.R_46.Regular
 
 @[expose] public section
 

@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.FrobeniusAlgebra
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
-public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.RingTheorems.T_270
-public import Mathlib.RingTheory.Artinian.Algebra
 
 @[expose] public section
 

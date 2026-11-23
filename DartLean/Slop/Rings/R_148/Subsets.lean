@@ -1,7 +1,5 @@
 module
 
-public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Rings.R_148.P_9
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_148.P_156
 

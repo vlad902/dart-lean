@@ -6,7 +6,12 @@ public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Rings.R_126.Uniform
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
-public import DartLean.Slop.Rings.R_126.Properties
+public import DartLean.Slop.Rings.R_126.Basic
+public import DartLean.Slop.Rings.R_66.Subsets
+public import DartLean.Slop.Triangular.TriangularZeroDivisors
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

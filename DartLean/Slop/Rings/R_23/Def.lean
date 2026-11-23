@@ -2,8 +2,9 @@ module
 
 public import DartLean.Slop.Polynomial.MvPolynomialSqZero
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.LinearAlgebra.Pi
 public import DartLean.Attributes
+public import Mathlib.RingTheory.Polynomial.Basic
+public import Mathlib.RingTheory.SimpleModule.Basic
 
 @[expose] public section
 

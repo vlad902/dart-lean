@@ -6,7 +6,6 @@ public import Mathlib.Topology.ContinuousMap.Units
 public import DartLean.Slop.Products.IdempotentsPi
 public import Mathlib.Topology.Algebra.Indicator
 public import DartLean.Slop.Socle.ModuleSocle
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

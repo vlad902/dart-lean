@@ -13,11 +13,11 @@ public import Mathlib.RingTheory.DedekindDomain.Basic
 public import Mathlib.RingTheory.KrullDimension.NonZeroDivisors
 public import DartLean.RingProperties.P_35.Def
 public import DartLean.Slop.PI.PICommutatorSquare
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.Divisibility.BezoutCoherent
 public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.Rings.R_153.Properties
+public import DartLean.Slop.Rings.R_154.Anti
 
 @[expose] public section
 

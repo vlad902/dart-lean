@@ -7,6 +7,7 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Rings.R_32.P_118
 public import DartLean.Slop.RingTheorems.T_100114
+public import TauCeti.RingTheory.KrullDimension.Integral
 
 @[expose] public section
 

@@ -4,25 +4,10 @@ public import DartLean.Slop.Rings.R_125.Def
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Idealization.SkewSquareZeroJacobson
 public import DartLean.Slop.Socle.SubsetsOpposite
-public import DartLean.Slop.RingProperties.P_156.Def
-public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.RingProperties.P_25.Def
-public import DartLean.Slop.RingProperties.P_33.Def
-public import DartLean.Slop.RingProperties.P_45.Def
-public import DartLean.Slop.RingProperties.P_47.Def
-public import DartLean.Slop.RingProperties.P_50.Def
-public import DartLean.Slop.RingProperties.P_82.Def
-public import DartLean.Slop.RingProperties.P_96.Def
-public import DartLean.Slop.RingTheorems.T_100405
-public import DartLean.Slop.RingTheorems.T_100406
-public import DartLean.Slop.RingTheorems.T_100470
-public import DartLean.Slop.RingTheorems.T_100691
-public import DartLean.Slop.RingTheorems.T_102
-public import DartLean.Slop.RingTheorems.T_105
-public import DartLean.Slop.RingTheorems.T_106
-public import DartLean.Slop.RingTheorems.T_131
-public import DartLean.Slop.RingTheorems.T_391
-public import DartLean.Slop.Rings.R_125.Properties
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

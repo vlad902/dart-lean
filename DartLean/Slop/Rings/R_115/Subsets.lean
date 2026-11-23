@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_115.Def
-public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Rings.R_115.DischingerMullerRing
 public import DartLean.Slop.Triangular.TriangularJacobson
 public import DartLean.Slop.PowerSeries.TrivExtFamilySubsets

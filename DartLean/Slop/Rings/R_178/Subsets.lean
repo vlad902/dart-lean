@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_178.Def
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Rings.R_178.Properties
 public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section

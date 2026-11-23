@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Radicals.PrimeRadical
 public import DartLean.Slop.Rings.R_220.ZeroDivisors
 public meta import Lean.Meta.Tactic.NormCast
 public import Mathlib.Algebra.Order.Field.Power

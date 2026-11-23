@@ -4,7 +4,6 @@ public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_51.Structure
 public import DartLean.Slop.Radicals.NilpotentsLemmas
 public import DartLean.Slop.Annihilators.CommAlgebraSubsets
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Socle.MinIdealSocle
 
 @[expose] public section

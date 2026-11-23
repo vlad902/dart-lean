@@ -7,6 +7,7 @@ public import DartLean.Slop.Rings.R_169.P_98
 public import DartLean.Slop.Matrix.SkewMatrixSubsets
 public import DartLean.Slop.Matrix.MatrixTwoConnected
 public import DartLean.Slop.Radicals.MatrixJacobson
+public import DartLean.Slop.Rings.R_169.P_21
 
 @[expose] public section
 

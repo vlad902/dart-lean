@@ -5,13 +5,7 @@ public import DartLean.Slop.Framework.ProdRingProperty
 public import DartLean.Slop.RingProperties.P_142.Meta
 public import DartLean.Slop.Valuation.FGCProd
 public import DartLean.Slop.Rings.R_145.P_generated
-public import DartLean.Slop.Completion.LinearCompactProd
-public import DartLean.Slop.Completion.AlmostMaximalDomain
-public import DartLean.Slop.RingProperties.P_170.Meta
-public import DartLean.Slop.Rings.R_145.Def
 public import DartLean.Slop.RingProperties.P_175.Def
-public import DartLean.Slop.Products.PiFactor
-public import DartLean.Slop.RingTheorems.T_100360
 public import DartLean.Slop.RingProperties.P_87.Meta
 public import DartLean.Slop.Rings.R_145.P_87
 

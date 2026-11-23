@@ -2,12 +2,15 @@ module
 
 public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Rings.R_91.Def
-public import DartLean.Slop.RingProperties.P_136.Def
-public import DartLean.Slop.Excellence.FieldExcellent
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.RingProperties.P_70.Def
-public import DartLean.Slop.RingTheorems.T_267
-public import DartLean.Slop.Rings.R_91.P_111
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.Etale.Basic
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.RingTheory.KrullDimension.Zero
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 
 @[expose] public section
 

@@ -13,7 +13,6 @@ public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.RingProperties.P_17.Def
 public import DartLean.Slop.Rings.R_174.Pairing
 public import DartLean.Slop.Rings.R_174.P_generated
-public import DartLean.RingProperties.P_41.Def
 public import DartLean.Slop.Rings.R_119.Def
 public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.Rings.R_174.Exchange

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_74.Def
-public import DartLean.Slop.Framework.AntiAutomorphic
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraStar
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import Mathlib.Data.Finsupp.Encodable
@@ -14,6 +13,7 @@ public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
+public import DartLean.RingProperties.P_162.Def
 
 @[expose] public section
 

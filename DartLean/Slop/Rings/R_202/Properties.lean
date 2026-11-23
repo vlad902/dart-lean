@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.Excellence.FieldExcellentP136
 public import DartLean.Slop.Rings.R_202.Def
 public import DartLean.Slop.RingProperties.P_166.Meta
-public import DartLean.Slop.Rings.R_203.Properties
-public import DartLean.Slop.RingProperties.P_27.Meta
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingRelations.RR_196
+public import Mathlib.MeasureTheory.Covering.Besicovitch
 
 @[expose] public section
 

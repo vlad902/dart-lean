@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Rings.R_12.Dimension
-public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Rings.R_12.Def
 public import DartLean.RingProperties.P_2.Def
 

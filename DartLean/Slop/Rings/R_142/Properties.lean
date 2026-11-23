@@ -4,9 +4,10 @@ public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.Rings.R_142.Structure
 public import DartLean.Slop.Rings.R_93.ScalarFR
 public import DartLean.Slop.Endomorphism.ScalarPlusFiniteRank
-public import DartLean.Slop.Rings.R_142.MaxChain
 public import DartLean.Slop.RingProperties.P_16.Def
-public import DartLean.Slop.Rings.R_143.P_45
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section
 

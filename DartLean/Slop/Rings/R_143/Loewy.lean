@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Socle.LoewyModuleOps
 public import DartLean.Slop.Socle.R93Tensor
+public import DartLean.Slop.Rings.R_143.Def
 
 @[expose] public section
 

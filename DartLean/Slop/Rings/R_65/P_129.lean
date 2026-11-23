@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_129.Def
 public import DartLean.Slop.Rings.R_89.P_121
 public import DartLean.Slop.Rings.R_65.Def
+public import Mathlib.RingTheory.Henselian
 
 @[expose] public section
 

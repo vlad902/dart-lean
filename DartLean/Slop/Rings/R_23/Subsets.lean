@@ -4,15 +4,12 @@ public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Rings.R_23.Elements
 public import DartLean.Ring
-public import DartLean.Slop.RingTheorems.T_100030
-public import DartLean.Slop.RingProperties.P_34.Def
-public import DartLean.Slop.RingProperties.P_51.Def
-public import DartLean.Slop.RingTheorems.T_100851
-public import DartLean.Slop.RingTheorems.T_209
 public import DartLean.Slop.Rings.R_23.Def
-public import DartLean.Slop.Rings.R_23.P_1
-public import DartLean.Slop.Rings.R_23.P_155
 public import DartLean.Slop.Polynomial.MvPolynomialSqZeroDims
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

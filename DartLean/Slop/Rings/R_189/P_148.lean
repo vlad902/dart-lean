@@ -1,8 +1,12 @@
 module
 
 public import DartLean.Slop.Rings.R_189.CombModule
-public import DartLean.Slop.Rings.R_189.Properties
 public import DartLean.Slop.RingProperties.P_148.Def
+public import Mathlib.Algebra.Order.Module.Field
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

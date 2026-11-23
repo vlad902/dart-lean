@@ -2,13 +2,13 @@ module
 
 public import DartLean.Slop.RingProperties.P_144.Def
 public import DartLean.Slop.Rings.R_87.Def
-public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Rings.R_87.Dimension
 public import DartLean.Slop.Triangular.TriangularCornerReflect
 public import DartLean.Slop.PI.PIModuleFinite
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.PI.KaplanskyFull
 public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.Triangular.TriangularSerial
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

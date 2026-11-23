@@ -5,6 +5,7 @@ public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Rings.R_29.Subsets
 public import DartLean.Slop.Dimension.FiniteRingComputations
 public import DartLean.Slop.ChainConditions.CompositionLengthTriangular
+public import Mathlib.Algebra.Order.Ring.Star
 
 @[expose] public section
 

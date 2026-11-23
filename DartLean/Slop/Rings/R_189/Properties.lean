@@ -9,7 +9,6 @@ public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.Regular.ArtinianStronglyPiRegular
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Rings.R_189.Hereditary
-public import DartLean.Slop.Framework.AntiAutomorphic
 public import DartLean.Slop.Rings.R_189.CohnPathPrimitive
 public import DartLean.Slop.Rings.R_189.CSP
 

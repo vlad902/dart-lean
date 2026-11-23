@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_190.Opposite
 public import DartLean.Slop.Rings.R_190.Subsets
 public import DartLean.Slop.ChainConditions.SemiNoetherianLocalSeparated
 public import DartLean.Slop.RingProperties.P_178.MetaRefutations
-public import DartLean.Slop.RingProperties.P_45.Def
 
 @[expose] public section
 

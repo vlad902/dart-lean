@@ -1,19 +1,11 @@
 module
 
-public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.RingProperties.P_33.Def
-public import DartLean.Slop.RingProperties.P_34.Def
-public import DartLean.Slop.RingProperties.P_86.Def
-public import DartLean.Slop.RingProperties.P_96.Def
-public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.RingTheorems.T_10
-public import DartLean.Slop.RingTheorems.T_100270
-public import DartLean.Slop.RingTheorems.T_100406
-public import DartLean.Slop.RingTheorems.T_150
-public import DartLean.Slop.RingTheorems.T_153
 public import DartLean.Slop.Rings.R_134.Def
-public import DartLean.Slop.Rings.R_134.Properties
 public import DartLean.Slop.RingTheorems.T_100448
+public import DartLean.Slop.Rings.R_134.Subsets
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

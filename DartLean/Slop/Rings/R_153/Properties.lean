@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_153.Def
-public import DartLean.Slop.Rings.R_153.Anti
 public import DartLean.Slop.Completion.GaussDigits
 public import DartLean.Slop.PI.PIStandardIdentity
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.PI.KaplanskyFull
+public import DartLean.Slop.Rings.R_153.P_163
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.Rings.R_75.Def
-public import DartLean.Slop.Framework.StarChirality
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.LinearCombination
 
