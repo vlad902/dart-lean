@@ -27,8 +27,9 @@ a third of the ring properties have been thoroughly human-reviewed and almost no
 
 The formalization found a number of errors and improvements in the database that you can see [here](https://github.com/rschwiebert/dart_data/issues?q=is%3Aissue+author%3Avlad902). This includes a number of previously-unknown errors in the literature.
 
-The `docs/definition_deviations.md` is an (LLM-generated) list tracking differences in the formalization from the
-upstream database. `docs/errata.md` is an (LLM-generated) list tracking errors in the literature encountered
+There is an (LLM-generated) [document](docs/definition_deviations.md) tracking differences in the formalization from the
+strict wording of the definitions in the upstream database.
+There is also an (LLM-generated) [errata](docs/errata.md) list tracking errors in the literature encountered
 during the formalization.
 
 Note that due to [this issue](https://github.com/rschwiebert/dart_data/issues/196), one property is not currently
