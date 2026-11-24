@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,1)
+hyps: ring_deduced("has",0,133)
+readable: ring is Grothendieck ===> ring is commutative
+symmetric: true
+variety: 0

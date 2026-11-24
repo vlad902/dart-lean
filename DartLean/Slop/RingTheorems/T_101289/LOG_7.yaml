@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,1)
+hyps: ring_deduced("has",0,131)
+readable: ring is catenary ===> ring is commutative
+symmetric: true
+variety: 0

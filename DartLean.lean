@@ -3219,6 +3219,7 @@ public import DartLean.Slop.RingTheorems.T_101281
 public import DartLean.Slop.RingTheorems.T_101282
 public import DartLean.Slop.RingTheorems.T_101283
 public import DartLean.Slop.RingTheorems.T_101284
+public import DartLean.Slop.RingTheorems.T_101289
 public import DartLean.Slop.RingTheorems.T_102
 public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_104
