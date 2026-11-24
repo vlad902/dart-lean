@@ -145,6 +145,8 @@ Fails unless `Elab.async` is off: with it on, `addDecl` returns before the kerne
 declaration and a rejection would go unnoticed. As a second guard, an accepted theorem must be in
 the kernel's environment (`Environment.checked`). -/
 def tryThm (name : Name) (type value : Expr) : CoreM (Option String) := do
+  if debug.skipKernelTC.get (← getOptions) then
+    throwError "tryThm needs kernel type checking enabled"
   if Elab.async.get (← getOptions) then
     throwError "tryThm needs `Elab.async` off, so that `addDecl` reports kernel errors"
   try
@@ -185,6 +187,8 @@ partial def axiomsMemo (c : Name) : StateRefT (NameMap NameSet) CoreM NameSet :=
 against the current environment, then each one it accepts is added without a second check (it is
 the declaration the kernel just accepted, in the same environment). -/
 def tryThms (thms : Array (Name × Expr × Expr)) : CoreM (Array (Option String)) := do
+  if debug.skipKernelTC.get (← getOptions) then
+    throwError "tryThms needs kernel type checking enabled"
   if Elab.async.get (← getOptions) then
     throwError "tryThms needs `Elab.async` off, so that `addDecl` reports kernel errors"
   let opts ← getOptions
@@ -1529,6 +1533,34 @@ def mpForwardName (k : Nat) (prop : Name) : Name :=
 /-- The number of passes the closure may make; it stops as soon as one changes nothing. -/
 def fuel : Nat := 10000
 
+/-- The closure keeps its first assignment. Reject a state that visibly conflicts with an input
+or that still has work after the fuel budget. -/
+def checkState (inp : Input) (st : DartLean.Closure.State) (rings units rules ringRules links : Array Name) :
+    CoreM Unit := do
+  for (group, g) in inp.units.zipIdx do
+    for (f, v) in group do
+      unless st[f]? == some v do
+        throwError "closure unit conflict in {units[g]!}: {repr f} should be {v}"
+  let checkSchema (n : Nat) (s : Schema) (name : Name) : CoreM Unit := do
+    if s.all (fun l => DartLean.Closure.litVal st n l == some false) then
+      throwError "closure schema conflict at {rings[n]!} in {name}: {repr s}"
+  for n in [0:inp.nRings] do
+    for (group, g) in inp.schemas.zipIdx do
+      for s in group do checkSchema n s rules[g]!
+  for (group, g) in inp.ringSchemas.zipIdx do
+    for (n, s) in group do checkSchema n s ringRules[g]!
+  let mps := inp.mps.flatten
+  for (group, g) in inp.links.zipIdx do
+    for lk in group do
+      for (kind, m) in mps do
+        if kind == lk.kind then
+          for r in [false, true] do
+            if st[(⟨lk.src, m, r⟩ : PropertyFact)]? == some lk.value &&
+                st[(⟨lk.dst, m, r⟩ : PropertyFact)]? == some !lk.value then
+              throwError "closure link conflict in {links[g]!} at {rings[lk.dst]!} (atom {m}, right={r})"
+  unless (DartLean.Closure.pass inp st).size == st.size do
+    throwError "closure ran out of fuel before reaching a fixed point"
+
 /-- Adds the tables, the input and `DartClosure.sound`, and evaluates the closure. -/
 unsafe def run : MetaM Output := do
   let t0 ← IO.monoMsNow
@@ -1995,9 +2027,11 @@ unsafe def run : MetaM Output := do
   let input ← evalExpr Input (mkConst ``Input) inputC
   let ruleNames ← ruleNames.get
   unless input.schemas.length == ruleNames.size && input.links.length == linkNames.size &&
-      input.units.length == unitNames.size && input.ringSchemas.length == ringCopies.size &&
+      input.units.length == unitNames.size && input.ringSchemas.length == ringRuleNames.size &&
+      input.ringSchemas.length == ringCopies.size &&
       (input.ringSchemas.zip ringCopies.toList).all (fun (g, c) => g.length == c.size) do
     throwError "group names don't line up with the closure's input"
+  checkState input state (rings.map (·.name)) unitNames ruleNames ringRuleNames linkNames
   let trace := Trace.closure input fuel
   unless Trace.agrees trace state do
     throwError "the traced closure disagrees with DartLean.Closure.closure"

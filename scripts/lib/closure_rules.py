@@ -34,6 +34,7 @@ class RuleBase:
         for g, r in enumerate(p["rules"]):
             for s in r["schemas"]:  # repeated literals count once (`stepSchema`'s "up to repeats")
                 self.clauses.append((g, list(dict.fromkeys(((a, bool(rt)), bool(pos)) for a, rt, pos in s))))
+        self.empty = {g for g, lits in self.clauses if not lits}
         self.thm_set = {g for g, n in enumerate(self.rules) if n.startswith("rule.")}
         self.watch = {}
         for ci, (_, lits) in enumerate(self.clauses):
@@ -41,9 +42,14 @@ class RuleBase:
                 self.watch.setdefault(v, []).append(ci)
         # the closure's ring table: ring -> {var: value}
         self.rings = p["rings"]
+        if "inhabited_rings" not in p:
+            raise ValueError("Closure export lacks inhabited_rings. Regenerate closure.json with "
+                             "lake exe export_results --closure.")
+        witnessed = set(p["inhabited_rings"])
         self.table = {}
         for row in p["facts"]:
-            self.table.setdefault(row[0], {})[(row[1], bool(row[2]))] = bool(row[3])
+            if self.rings[row[0]] in witnessed:
+                self.table.setdefault(row[0], {})[(row[1], bool(row[2]))] = bool(row[3])
 
     def propagate(self, units, skip=frozenset()):
         """None if consistent, else the set of rule indices behind the conflict."""
@@ -70,6 +76,8 @@ class RuleBase:
                     stack.extend(u for u, _ in self.clauses[ci][1] if u != v)
             return rules
 
+        if unmatched := self.empty.difference(skip):
+            return {min(unmatched)}
         for v, b in units:
             if not assign(v, b, None):
                 return used([v])

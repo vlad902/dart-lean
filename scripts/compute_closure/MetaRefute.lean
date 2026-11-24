@@ -65,6 +65,8 @@ inductive MPReason where
   /-- `lemma` proves `MP_<hyps…> P → MP_<via> P`; `¬ MP_<via> P` (the conclusion) is known and
   the other hypotheses hold (tagged, or derived forwards), so the remaining hypothesis fails. -/
   | implication (lemma : Name) (via : Nat)
+  /-- A tagged refutation contradicts a positive meta-property. -/
+  | stated (decl : Name)
 
 /-- The refutations the links give: for each, the first link and side found. `comm` is the
 property index of `P_1` (commutative), if any. -/
@@ -120,7 +122,8 @@ structure MPRefutations where
 `@[dart_metaproperty]` declarations of the environment, with `forward` the meta-properties the
 tagged ones give (`Output.mpForward`). -/
 def computeRefutations (env : Environment) (propNames : Array Name) (links : Array (Link × Name × Expr))
-    (state : DartLean.Closure.State) (forward : Array (MPKey × Name × List Nat)) :
+    (state : DartLean.Closure.State) (forward : Array (MPKey × Name × List Nat))
+    (checkedNegatives : Std.HashSet Name) :
     MPRefutations := Id.run do
   let nProps := propNames.size
   let propIdx : NameMap Nat :=
@@ -129,7 +132,8 @@ def computeRefutations (env : Environment) (propNames : Array Name) (links : Arr
   let mut stated : Std.HashMap MPKey Name := {}
   for e in dartMetaPropertyExtension.getState env do
     let (some k, some m) := (mpNumOf? e.metaPropName, propIdx.find? e.propName) | continue
-    if e.holds then holds := holds.insert (k, m) else stated := stated.insert (k, m) e.name
+    if e.holds then holds := holds.insert (k, m)
+    else if checkedNegatives.contains e.name then stated := stated.insert (k, m) e.name
   for (key, _) in forward do holds := holds.insert key
   let statedKeys : Std.HashSet MPKey := stated.fold (init := {}) fun s key _ => s.insert key
   let fromLinks := relationRefutations links state nProps (propIdx.find? `DartLean.P_1)
@@ -139,9 +143,10 @@ def computeRefutations (env : Environment) (propNames : Array Name) (links : Arr
   let all := spreadRefutations fromLinks statedKeys holds nProps
   let derived := all.toArray.filter fun (key, _) => !statedKeys.contains key
   let lt (a b : MPKey × MPReason) := a.1.2 < b.1.2 || (a.1.2 == b.1.2 && a.1.1 < b.1.1)
+  let contradictions := stated.fold (fun acc key name => acc.insertIfNew key (.stated name)) all
   return { derived := derived.qsort lt
            redundant := redundant.qsort (·.toString < ·.toString)
-           contradictions := (all.toArray.filter fun (key, _) => holds.contains key).qsort lt }
+           contradictions := (contradictions.toArray.filter fun (key, _) => holds.contains key).qsort lt }
 
 /-- A derived refutation as a `metaproperties` entry of the closure's JSON output. -/
 def MPRefutations.entryJson (ringNames propNames : Array Name) (key : MPKey) (r : MPReason) :
@@ -153,6 +158,7 @@ def MPRefutations.entryJson (ringNames propNames : Array Name) (key : MPKey) (r 
         ("has", toJson ringNames[has]!.toString),
         ("lacks", toJson ringNames[lacks]!.toString),
         ("side", toJson (if right then "right" else "left"))]
+    | .stated decl => Json.mkObj [("declaration", toJson decl.toString)]
     | .implication lem via => Json.mkObj [
         ("lemma", toJson lem.toString),
         ("via", toJson (mpName via))]
@@ -210,12 +216,60 @@ def notMPE (k : Nat) (P : Expr) : MetaM Expr := do
     | throwError "can't elaborate ¬ MP_{k}"
   return f.beta #[P]
 
+/-- A negative tag can be a seed only if its proof applies at the closure's universe. -/
+def checkedNegativeTags (propNames : Array Name) : MetaM (Std.HashSet Name) := do
+  let mut names := {}
+  for e in ← extractDartMetaProperties do
+    if e.holds then continue
+    unless propNames.contains e.propName do
+      IO.eprintln s!"  skipped refutation {e.name}: {e.propName} has no closure atom"
+      continue
+    let some k := mpNumOf? e.metaPropName
+      | IO.eprintln s!"  skipped refutation {e.name}: unsupported meta-property {e.metaPropName}"
+        continue
+    let target ← notMPE k (← propAsRP e.propName)
+    unless ← isDefEq (← inferType (← instZero e.name)) target do
+      IO.eprintln s!"  skipped refutation {e.name}: its proof does not match the statement at universe 0"
+      continue
+    let bad := (← collectAxioms e.name).filter (!stdAxioms.contains ·)
+    unless bad.isEmpty do
+      IO.eprintln s!"  skipped refutation {e.name}: unsupported axioms {bad}"
+      continue
+    names := names.insert e.name
+  return names
+
 /-- Some member of ring `n`. -/
 def someMemberE (ringName : Name) (family : Bool) : MetaM Expr := do
   unless family do return mkConst ``PUnit.unit [2]
   let (P, s) ← paramOf ringName
   let ne ← synthInstance (← mkAppM ``Nonempty #[P])
   return mkApp2 (mkConst ``ULift.up [1, s]) P (← mkAppM ``Classical.choice #[ne])
+
+/-- Ring names eligible as counterexamples. A family's universal facts require a member. -/
+def inhabitedRings (ringNames : Array Name) (families : Array Bool) : MetaM (Array String) := do
+  let mut out := #[]
+  let mut memo : NameMap NameSet := {}
+  for h : n in [0:ringNames.size] do
+    let ring := ringNames[n]
+    if families[n]! then
+      let (P, u) ← paramOf ring
+      let some ne ← synthInstance? (← mkAppM ``Nonempty #[P])
+        | IO.eprintln s!"  skipped counterexample witness for {ring}: no Nonempty instance at universe 0"
+          continue
+      let type ← mkAppM ``Nonempty #[paramE n]
+      let member := mkApp2 (mkConst ``ULift.up [1, u]) P (← mkAppM ``Classical.choice #[ne])
+      let value ← mkAppOptM ``Nonempty.intro #[some (paramE n), some member]
+      let name := (`DartClosure.inhabited).appendIndexAfter n
+      if let some err ← tryThm name type value then
+        throwError "the kernel rejected the witness for {ring}: {err}"
+      let (axs, memo') ← (axiomsMemo name).run memo
+      memo := memo'
+      let bad := axs.toArray.filter (!stdAxioms.contains ·)
+      unless bad.isEmpty do
+        IO.eprintln s!"  skipped counterexample witness for {ring}: unsupported axioms {bad}"
+        continue
+    out := out.push ring.toString
+  return out
 
 /-- Kernel-checks the derived refutations `derived` (see above), and that each uses no axiom outside
 `stdAxioms`; fails with the kernel's error (or the axioms) on the first that isn't. `families` and
@@ -274,6 +328,7 @@ def checkRefutations (ringNames : Array Name) (families : Array Bool) (propNames
           let ty ← mkForallFVars hs target
           let val ← mkLambdaFVars hs (mkApp (mkAppN app hs) mem)
           pure (ty, val)
+      | .stated decl => pure (target, ← instZero decl)
       | .implication lem c => do
         let ci ← getConstInfo lem
         let lemE := mkApp (mkConst lem (ci.levelParams.map fun _ => Level.zero)) P

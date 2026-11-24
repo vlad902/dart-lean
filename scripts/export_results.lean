@@ -47,8 +47,8 @@ implications give from the property's other tagged ones (`derivable_metaproperti
 their source and the equations copied along (`ring_values`), the other values the closure gives
 those cells (`alternative_values`: `ring`, the cell, the chosen `value`, the `other` value, and the
 `from`/`via` of each, the other's as the trace derived it), ring-specific `@[dart_ring_fact]`s
-derivable from the ring's other values (`derivable_ring_facts`; `same`: the copy prints as the
-stated value), and `provenance`: the step that decided each fact (`provenanceJson`), from an
+derivable from the ring's other values (`derivable_ring_facts`; the copy reaches the
+original local atom), and `provenance`: the step that decided each fact (`provenanceJson`), from an
 unverified copy of the closure (`scripts/compute_closure/Trace.lean`) that must decide exactly the
 same facts.
 
@@ -70,8 +70,8 @@ kernel-checked:
   statement's shape by `ComputeClosure.valueLabelError?`, also ordinary code; a local statement's
   label is checked as it is made (`ComputeClosure.ringLocals`);
 * which of a cell's true local values is printed in `ring_facts` (all of them hold), and
-  `derivable_ring_facts`, which replays the ring schemas without some units (sound, since local
-  atoms never feed a rule, a link or another ring);
+  `derivable_ring_facts`, which follows enabled copy edges from the remaining facts to the
+  original local atom;
 * `provenance`, from an unverified copy of the closure that must decide the same facts.
 
 Each meta-property refutation is a kernel-checked theorem, using only the three axioms above,
@@ -304,27 +304,46 @@ def localValues (out : Output) : Except IO.Error LocalValues := do
       res := { res with alternatives := res.alternatives.push (Json.mkObj (cellJson ring spec ++
         [("value", toJson K.str), ("other", toJson a.str), ("from", toJson #[K.origin, origin]),
          ("via", toJson #[K.via, via])])) }
-    -- the ring-specific facts the ring's other values give: each alone, and greedily, those whose
-    -- copy prints the same first, each given by the values left after the ones listed before it
+    -- A replacement must prove the original atom. In particular, reaching the same cell
+    -- or printing the same value is insufficient evidence.
     let cands := (List.range L.starts.size).filter fun i =>
       L.starts[i]!.atom.isSome && (specOf? L.starts[i]!.cell).isSome
-    let copyOf (drop : List Nat) (i : Nat) : Option Cand :=
-      let rest := ((List.range starts.size).filter (!drop.contains ·)).map (starts[·]!)
-      (saturate L.atoms bySrc rest.toArray).1[L.starts[i]!.cell]?
-    for i in cands do
-      if (copyOf [i] i).isSome then res := { res with alone := res.alone + 1 }
+    let copyOf (drop : List Nat) (target : Nat) : Option Cand := Id.run do
+      let mut known : Std.HashMap Nat Cand := {}
+      let mut queue : Array Nat := #[]
+      for i in [0:starts.size] do
+        if drop.contains i then continue
+        let F := starts[i]!.2
+        let some j := F.atom | continue
+        unless known.contains j do
+          known := known.insert j F
+          queue := queue.push j
+      let mut i := 0
+      while i < queue.size do
+        if let some F := known[target]? then return some F
+        let j := queue[i]!
+        let F := known[j]!
+        for cp in bySrc[j]! do
+          unless known.contains cp.dst do
+            known := known.insert cp.dst {
+              atom := some cp.dst
+              str := L.atoms[cp.dst]!.str
+              origin := F.origin
+              via := F.via.push cp.label }
+            queue := queue.push cp.dst
+        i := i + 1
+      return none
     let mut removed : List Nat := []
-    for same in [true, false] do
-      for i in cands do
-        if removed.contains i then continue
-        let some G := copyOf (i :: removed) i | continue
-        let F := L.starts[i]!
-        if same && G.str != F.str then continue
-        removed := i :: removed
-        let some spec := specOf? F.cell | continue
-        res := { res with derivable := res.derivable.push (Json.mkObj (cellJson ring spec ++ [
-          ("name", toJson F.name.toString), ("value", toJson F.str), ("copied", toJson G.str),
-          ("same", toJson (F.str == G.str)), ("from", toJson G.origin), ("via", toJson G.via)])) }
+    for i in cands do
+      let F := L.starts[i]!
+      let some target := F.atom | continue
+      if (copyOf [i] target).isSome then res := { res with alone := res.alone + 1 }
+      let some G := copyOf (i :: removed) target | continue
+      let some spec := specOf? F.cell | continue
+      removed := i :: removed
+      res := { res with derivable := res.derivable.push (Json.mkObj (cellJson ring spec ++ [
+        ("name", toJson F.name.toString), ("value", toJson F.str), ("copied", toJson G.str),
+        ("from", toJson G.origin), ("via", toJson G.via)])) }
   return res
 
 /-- Why the closure decides each fact (`ComputeClosure.Trace`), by index: `rings[i]`, `atoms[m]`
@@ -337,7 +356,7 @@ at the row's ring) or `["l", g, i]` (link `i` of relation `g`, for the row's ato
 `facts` has the atoms below `atoms`' length; the local atoms' rows (atom `atoms.size + j` is the
 row's ring's local statement `j`, listed in `local_atoms` by ring) are in `local_facts`, with step
 `["u", g]` or `["r", g, i]` (schema `i` of `ring_rules[g]`, a ring's copies). -/
-private def provenanceJson (out : ComputeClosure.Output) : Json :=
+private def provenanceJson (out : ComputeClosure.Output) (inhabitedRings : Array String) : Json :=
   let b (x : Bool) : Json := toJson (if x then 1 else 0)
   -- each side of a value statement as DaRT cells, read on the left and on the right
   let reads : Option (Name × Bool) → Json
@@ -381,6 +400,7 @@ private def provenanceJson (out : ComputeClosure.Output) : Json :=
         Json.arr #[toJson l.prop, b l.right, b l.pos]).toArray).toArray)]
   Json.mkObj [
     ("rings", toJson (out.ringNames.map (·.toString))),
+    ("inhabited_rings", toJson inhabitedRings),
     ("atoms", Json.arr atoms),
     ("units", toJson (out.unitNames.map (·.toString))),
     ("rules", Json.arr rules.toArray),
@@ -459,10 +479,15 @@ unsafe def exportClosure : IO UInt32 := do
   let skipJson := out.skips.map fun s => Json.mkObj [("decl", toJson s.decl), ("reason", toJson s.reason)]
   let root := (← IO.currentDir).toString
   -- meta-property refutations
+  let (checkedNegatives, _, _) ← (ComputeClosure.checkedNegativeTags out.propNames).toIO ctx cstate
   let mpr := ComputeClosure.computeRefutations env out.propNames out.links out.state out.mpForward
+    checkedNegatives
   -- the kernel checks each refutation, in the environment holding `DartClosure.sound`
+  let refutations := mpr.derived ++ mpr.contradictions.filter (fun (key, _) =>
+    !mpr.derived.any (·.1 == key))
   discard <| (ComputeClosure.checkRefutations out.ringNames out.families out.propNames
-    mpr.derived out.mpForward ComputeClosure.fuel).toIO ctx cstate
+    refutations out.mpForward ComputeClosure.fuel).toIO ctx cstate
+  let (inhabitedRings, _, _) ← (ComputeClosure.inhabitedRings out.ringNames out.families).toIO ctx cstate
   let entry := fun ((key, r) : ComputeClosure.MPKey × ComputeClosure.MPReason) =>
     ComputeClosure.MPRefutations.entryJson out.ringNames out.propNames key r
   -- meta-properties the tagged ones give, and tagged ones deletable together
@@ -482,7 +507,7 @@ unsafe def exportClosure : IO UInt32 := do
     ("ring_values", Json.arr lv.values),
     ("alternative_values", Json.arr lv.alternatives),
     ("derivable_ring_facts", Json.arr lv.derivable),
-    ("provenance", provenanceJson out)])])).pretty
+    ("provenance", provenanceJson out inhabitedRings)])])).pretty
   IO.eprintln s!"{facts.size} decided ({derived.size} property facts and {derivedFacts.size} \
     subset/dimension values from the closure alone); {out.skips.size} declarations the closure \
     doesn't cover"
