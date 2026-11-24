@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_28.Def
+public import DartLean.Slop.OreExtension.DiffPolyUniformDimension
+public import DartLean.Slop.RingTheorems.T_571
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic
@@ -23,5 +25,20 @@ theorem R_28_card_eq (prm : R_28.Param.{u}) : Cardinal.mk (R_28 prm) = Cardinal.
   rw [Cardinal.mk_finsupp_lift_of_infinite']
   simp only [Cardinal.mk_nat, Cardinal.lift_aleph0, Cardinal.lift_uzero]
   exact max_eq_right (Cardinal.aleph0_le_mk prm.k)
+
+/-- The left uniform dimension of the differential polynomial ring is that of its
+coefficient ring. The value can be infinite. -/
+@[dart_ring_fact]
+theorem R_28_udim_eq (prm : R_28.Param.{u}) :
+    udim (R_28 prm) (R_28 prm) = udim prm.k prm.k :=
+  DiffPoly.udim_eq_coeff prm.d (T_571_left prm.simple)
+
+/-- The right uniform dimension is the left calculation for the opposite coefficient ring. -/
+@[dart_ring_fact]
+theorem R_28_udim_op_eq (prm : R_28.Param.{u}) :
+    udim (R_28 prm)ᵐᵒᵖ (R_28 prm)ᵐᵒᵖ = udim prm.kᵐᵒᵖ prm.kᵐᵒᵖ := by
+  change udim (DiffPoly prm.d)ᵐᵒᵖ (DiffPoly prm.d)ᵐᵒᵖ = _
+  rw [← udim_ringEquiv (DiffPoly.oppositeEquiv prm.d)]
+  exact DiffPoly.udim_eq_coeff prm.d.op (T_571_left (inferInstance : IsSimpleRing prm.kᵐᵒᵖ))
 
 end DartLean

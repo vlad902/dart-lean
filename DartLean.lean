@@ -125,6 +125,7 @@ public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Annihilators.VonNeumannAWStar
 public import DartLean.Slop.BaerStar.AWStar
 public import DartLean.Slop.BaerStar.Basic
+public import DartLean.Slop.BaerStar.Cardinality
 public import DartLean.Slop.BaerStar.Comparability
 public import DartLean.Slop.BaerStar.Completion
 public import DartLean.Slop.BaerStar.Dimension
@@ -4568,6 +4569,7 @@ public import DartLean.Slop.Rings.R_161.RankCompletionSimple
 public import DartLean.Slop.Rings.R_161.Subsets
 public import DartLean.Slop.Rings.R_161.VonNeumannGeometry
 public import DartLean.Slop.Rings.R_162.BaerStar
+public import DartLean.Slop.Rings.R_162.Cardinality
 public import DartLean.Slop.Rings.R_162.Def
 public import DartLean.Slop.Rings.R_162.Dimension
 public import DartLean.Slop.Rings.R_162.GlobalDim

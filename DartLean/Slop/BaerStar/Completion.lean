@@ -161,9 +161,11 @@ theorem hatRank_star (x : H.Hat) : H.hatRank (star x) = H.hatRank x := by
 
 /-! ### E′4: density -/
 
-/-- **E′4 (a)**: a dense right ideal `J` of `A` contains projections `P` with `D (1 - P) < ε`. -/
-theorem exists_proj_of_isDenseLeftIdeal {J : Submodule Aᵐᵒᵖ Aᵐᵒᵖ} (hJ : IsDenseLeftIdeal J)
-    {ε : ℝ} (hε : 0 < ε) : ∃ P : A, IsStarProjection P ∧ op P ∈ J ∧ H.dim.D (1 - P) < ε := by
+/-- A dense right ideal contains an orthogonal family of nonzero projections with supremum one. -/
+theorem exists_orthogonal_proj_of_isDenseLeftIdeal (H : BaerDimData A) {J : Submodule Aᵐᵒᵖ Aᵐᵒᵖ}
+    (hJ : IsDenseLeftIdeal J) :
+    ∃ M : Set A, (∀ p ∈ M, IsStarProjection p ∧ op p ∈ J ∧ p ≠ 0) ∧
+      M.Pairwise (fun p q => p * q = 0) ∧ IsPSup M 1 := by
   obtain ⟨M, hMG, hMp, hMmax⟩ := exists_maximal_pairwise
     (fun p : A => IsStarProjection p ∧ op p ∈ J ∧ p ≠ 0) (fun p q => p * q = 0)
   have hMproj : ∀ p ∈ M, IsStarProjection p := fun p hp => (hMG p hp).1
@@ -187,6 +189,13 @@ theorem exists_proj_of_isDenseLeftIdeal {J : Submodule Aᵐᵒᵖ Aᵐᵒᵖ} (h
       ⟨(mul_eq_zero_comm (hMproj p hp) hgp).1 (hEg p hp), hEg p hp⟩
     exact hg0 (by rw [← proj_mul_self hgp]; exact hEg g hgM)
   subst hE1
+  exact ⟨M, hMG, hMp, hE⟩
+
+/-- **E′4 (a)**: a dense right ideal `J` of `A` contains projections `P` with `D (1 - P) < ε`. -/
+theorem exists_proj_of_isDenseLeftIdeal {J : Submodule Aᵐᵒᵖ Aᵐᵒᵖ} (hJ : IsDenseLeftIdeal J)
+    {ε : ℝ} (hε : 0 < ε) : ∃ P : A, IsStarProjection P ∧ op P ∈ J ∧ H.dim.D (1 - P) < ε := by
+  obtain ⟨M, hMG, hMp, hE⟩ := H.exists_orthogonal_proj_of_isDenseLeftIdeal hJ
+  have hMproj : ∀ p ∈ M, IsStarProjection p := fun p hp => (hMG p hp).1
   have hsum := H.dim.hasSum_set M 1 hMproj (fun p hp q hq hpq => hMp hp hq hpq) hE
   rw [H.dim.map_one] at hsum
   obtain ⟨s, hs⟩ := (hsum.eventually_const_lt (show 1 - ε < 1 by linarith)).exists
