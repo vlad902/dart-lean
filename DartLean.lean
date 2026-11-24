@@ -4574,6 +4574,8 @@ public import DartLean.Slop.Rings.R_162.GlobalDim
 public import DartLean.Slop.Rings.R_162.Properties
 public import DartLean.Slop.Rings.R_162.RankCompletion
 public import DartLean.Slop.Rings.R_162.Subsets
+public import DartLean.Slop.Rings.R_163.ACCPBuffer
+public import DartLean.Slop.Rings.R_163.ACCPNormal
 public import DartLean.Slop.Rings.R_163.Def
 public import DartLean.Slop.Rings.R_163.Dimension
 public import DartLean.Slop.Rings.R_163.FreeAlgebraF2Krull
@@ -4586,6 +4588,7 @@ public import DartLean.Slop.Rings.R_163.P_178
 public import DartLean.Slop.Rings.R_163.P_27
 public import DartLean.Slop.Rings.R_163.P_74
 public import DartLean.Slop.Rings.R_163.P_87
+public import DartLean.Slop.Rings.R_163.P_88
 public import DartLean.Slop.Rings.R_163.P_94
 public import DartLean.Slop.Rings.R_163.PowerSeries
 public import DartLean.Slop.Rings.R_163.Properties
@@ -4686,12 +4689,15 @@ public import DartLean.Slop.Rings.R_174.Exchange
 public import DartLean.Slop.Rings.R_174.FMIdeal
 public import DartLean.Slop.Rings.R_174.MatrixUnits
 public import DartLean.Slop.Rings.R_174.P_162
+public import DartLean.Slop.Rings.R_174.P_52
 public import DartLean.Slop.Rings.R_174.P_74
 public import DartLean.Slop.Rings.R_174.P_generated
+public import DartLean.Slop.Rings.R_174.PairedChangeOfBasis
 public import DartLean.Slop.Rings.R_174.Pairing
 public import DartLean.Slop.Rings.R_174.Properties
 public import DartLean.Slop.Rings.R_174.Splitting
 public import DartLean.Slop.Rings.R_174.Subsets
+public import DartLean.Slop.Rings.R_174.TwoGood
 public import DartLean.Slop.Rings.R_175.Def
 public import DartLean.Slop.Rings.R_175.Dimension
 public import DartLean.Slop.Rings.R_175.P_113
