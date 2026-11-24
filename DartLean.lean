@@ -4584,6 +4584,7 @@ public import DartLean.Slop.Rings.R_163.FreeAlgebraF2Krull
 public import DartLean.Slop.Rings.R_163.GlobalDim
 public import DartLean.Slop.Rings.R_163.P_148
 public import DartLean.Slop.Rings.R_163.P_156
+public import DartLean.Slop.Rings.R_163.P_157
 public import DartLean.Slop.Rings.R_163.P_16
 public import DartLean.Slop.Rings.R_163.P_163
 public import DartLean.Slop.Rings.R_163.P_178
@@ -4595,6 +4596,11 @@ public import DartLean.Slop.Rings.R_163.P_94
 public import DartLean.Slop.Rings.R_163.PowerSeries
 public import DartLean.Slop.Rings.R_163.Properties
 public import DartLean.Slop.Rings.R_163.Subsets
+public import DartLean.Slop.Rings.R_163.UGPFinite
+public import DartLean.Slop.Rings.R_163.UGPPaths
+public import DartLean.Slop.Rings.R_163.UGPReducedRows
+public import DartLean.Slop.Rings.R_163.UGPSandwich
+public import DartLean.Slop.Rings.R_163.UGPWordRows
 public import DartLean.Slop.Rings.R_163.Words
 public import DartLean.Slop.Rings.R_164.Def
 public import DartLean.Slop.Rings.R_164.Dimension
