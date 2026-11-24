@@ -17,7 +17,7 @@ An entry needs one of the following:
 
 The following are not errata and do not appear here:
 
-- Remarks about what is known), open questions and conjectures.
+- Remarks about what is known, open questions and conjectures.
 - Claims that are only *unproved in the source*.
 - Wrong page numbers, years or journal names, typos and OCR damage.
 
