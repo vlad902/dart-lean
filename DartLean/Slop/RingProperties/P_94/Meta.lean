@@ -42,9 +42,12 @@ See `DartLean.MP_9_of_forall_isMulCommutative`. -/
 theorem MP_9_P_94 : MP_9 P_94 :=
   MP_9_of_forall_isMulCommutative P_94 P_94_of_isMulCommutative
 
-/-! ### Full-idempotent corners (`MP_8`) — **open**
+/-! ### Full-idempotent corners (`MP_8`) — **refuted**
 
-DART-unrecorded (`METAPROP_000008` has no record for `PROP_000094`).  Not attempted in Lean.  DART records `MP_1` (Morita) and
+The triangular Weyl-idealizer witness gives `not_MP_8_P_94` in `MetaRefutations.lean`.
+The matrix ring is left Ore and the full matrix-unit corner fails left Ore.
+
+The historical analysis below preceded the witness. DART records `MP_1` (Morita) and
 `MP_2` (matrix rings) both *false* for `PROP_000094`, but with `relation` pointers and neither a
 citation nor an example, so they give no usable evidence either way about the corner leg.
 
@@ -123,8 +126,7 @@ Unwinding step 2 for `e = E₁₁ ∈ Mₙ(Λ)` turns this into: *if `Mₙ(J)` c
 this as the obstruction in his Example 2.1, Remark (2) (p. 189) — "it is possible for a regular
 element of `M₂(R)` to have entries which are all zero-divisors in `R`" — in the course of stating
 his own open question (the *ascending* direction).  The descending direction asked by `MP_8` is not addressed
-anywhere in that paper, and no other source settling it is known.
-Verdict: **genuinely open**, not merely a hard formalization; both `TRUE` and `FALSE` remain live. -/
+anywhere in that paper, and no other source settling it is known. -/
 
 /-! ### `MP_11`, `MP_15` — both free from commutativity
 

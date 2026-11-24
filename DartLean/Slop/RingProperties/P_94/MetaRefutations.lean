@@ -7,6 +7,8 @@ public import DartLean.Slop.Rings.R_100157.Def
 public import DartLean.Slop.NCAdicCompletion.Triangular
 public import DartLean.Slop.Rings.R_100081.Def
 public import DartLean.Slop.Rings.R_100229.KerrPowerSeriesOreWitness
+public import DartLean.Slop.Rings.R_101678.Def
+public import DartLean.Slop.RingRelations.MatrixPatterns
 
 @[expose] public section
 
@@ -28,6 +30,15 @@ theorem not_MP_7_P_94.{u} : ¬ MP_7.{u} P_94 :=
     (N := R_100157.Mod (FreeAlgebra ℚ (Fin 2)))).not_MP_7
     (P_94.ulift_iff.mpr (R_100157.P_94_left (A := FreeAlgebra ℚ (Fin 2))))
     (fun h => not_P_94_left_R_165 (P_94.ulift_iff.mp h))
+
+/-- The left Ore condition fails to pass to a full corner. The matrix ring of the
+triangular Weyl-idealizer witness is left Ore, while the full matrix-unit corner
+is the non-Ore triangular ring itself. -/
+@[dart_metaproperty]
+theorem not_MP_8_P_94.{u} : ¬ MP_8.{u} P_94 :=
+  (MatrixPatterns.fullCornerOf (B := R_101678.RingType) (n := 2) (by decide)).not_MP_8
+    (P_94.ulift_iff.mpr R_101678.matrix_ore)
+    (fun h => R_101678.not_ore (P_94.ulift_iff.mp h))
 
 /-- **`I`-adic completions — REFUTED** (`METAPROP_000013`, DaRT-unrecorded).  The Ore triangular
 ring `T = [[ℚ⟨x,y⟩, N], [0, ℚ]]` of `not_MP_7_P_94` has the idempotent ideal
