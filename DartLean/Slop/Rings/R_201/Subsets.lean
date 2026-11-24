@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_201.Def
 public import DartLean.Slop.Matrix.QuaternionMatrixSubsets
+public import DartLean.Slop.Rings.R_201.ReducedNorm
 
 @[expose] public section
 
@@ -64,5 +65,21 @@ theorem R_201_idempotents_eq :
       {p : R_201 | ∃ (P Q : Submodule (Quaternion ℝ)[X][X] (Fin 2 → (Quaternion ℝ)[X][X]))
         (h : IsCompl P Q), (R_201_matrixEquiv p).vecMulLinear = P.projection Q h} :=
   Set.ext fun y => R_201_mem_idempotents_iff (p := y)
+
+/-- **Units** of `M₂(ℍ[X])[Y]`: the elements whose image in `M₂(ℍ[X][Y])` has reduced norm
+(`R201Quat.reducedNorm`, the determinant of the splitting representation in `M₄(ℂ[X][Y])`) a
+positive real constant (`R201Quat.isUnit_iff`). -/
+theorem R_201_mem_units_iff (p : R_201) :
+    p ∈ units R_201 ↔
+      ∃ c : ℝ, 0 < c ∧ R201Quat.reducedNorm (R_201_matrixEquiv p) = C (C (c : ℂ)) := by
+  change IsUnit p ↔ _
+  rw [← R201Quat.isUnit_iff, isUnit_map_iff R_201_matrixEquiv]
+
+/-- `units R_201` as a set (`R_201_mem_units_iff`). -/
+@[dart_ring_fact]
+theorem R_201_units_eq :
+    (units R_201 : Set R_201) =
+      {p : R_201 | ∃ c : ℝ, 0 < c ∧ R201Quat.reducedNorm (R_201_matrixEquiv p) = C (C (c : ℂ))} :=
+  Set.ext fun y => R_201_mem_units_iff (p := y)
 
 end DartLean
