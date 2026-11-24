@@ -540,11 +540,22 @@ def compare(lean, dart: Dart, rep: Report):
                         f"{cell}: Lean {holds}, DART {v} ({where}) — DART reason: {reason}")
         else:
             rep.add("⚠️ missing ring properties", f"{cell}: DART {v} — {reason}")
-    blank = sum(1 for k in facts if k in dart.cells and dart.cells[k][0] is None)
-    absent = sum(1 for k in facts if k not in dart.cells)
-    if blank + absent:
-        rep.add_total("ring/property cells Lean decides that DART doesn't", blank + absent,
-                      [f"{blank} DART leaves blank", f"{absent} DART has no entry for"])
+    # DART's convention: a noncommutative ring lacks every commutative-only property, without
+    # an entry for it.
+    def implicit(k):
+        n, m, _ = k
+        return (m in comm_only - {1} and n in dart.rings
+                and not (dart.rings[n] or {}).get("is_commutative")
+                and not any(e["holds"] for e in facts[k]))
+    undecided = [k for k in facts if k not in dart.cells or dart.cells[k][0] is None]
+    conv = sum(1 for k in undecided if implicit(k))
+    blank = sum(1 for k in undecided if k in dart.cells and not implicit(k))
+    absent = len(undecided) - conv - blank
+    if undecided:
+        rep.add_total("ring/property cells Lean decides that DART doesn't", len(undecided),
+                      [f"{blank} DART leaves blank", f"{absent} DART has no entry for",
+                       f"{conv} commutative-only properties failing on noncommutative rings "
+                       "(implicitly false in DART)"])
 
     # Subsets and dimensions: the Lean values of a cell, direct and from the closure. A cell can
     # have several (a ring-specific set and the closure's `⊥`, say); it matches when one of them

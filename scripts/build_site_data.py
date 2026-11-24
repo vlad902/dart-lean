@@ -244,7 +244,11 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
                     "_up_subsets": load(rdir / "subsets.yaml") or {},
                     "_up_dims": load(rdir / "dimensions.yaml") or {}}
 
-    def up_prop(ring, p, side):
+    def up_prop(ring, p, side, holds):
+        # DaRT records nothing for a commutative-only property on a noncommutative ring: its
+        # convention is that the ring lacks it, so such a failure is not new relative to DaRT.
+        if ring["dart"] and not ring["comm"] and props[p]["comm"] and not holds:
+            return 1
         e = ring["_up_props"].get(f"PROP_{int(p):06d}")
         if not e:
             return 0
@@ -259,7 +263,7 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
         sym = props[p]["sym"]
         cell = lambda side: [1 if e["holds"] else 0,
                              files.origin(e) if e["source"] == "direct" else 0,
-                             up_prop(ring, p, side)]
+                             up_prop(ring, p, side, e["holds"])]
         if sym:
             ring["props"].setdefault(p, cell("both"))
         else:
