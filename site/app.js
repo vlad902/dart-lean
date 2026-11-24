@@ -241,7 +241,7 @@ function homePage() {
     <p>This snapshot covers ${fmt(Object.keys(D.rings).length)} rings, ${fmt(Object.keys(D.props).length)} properties
     and ${fmt(D.theorems.length)} theorems.</p>
     ${provenanceTable()}
-    <p class="note">(Each side of a one-sided property or dimension counts separately.)</p>
+    <p class="note">(Each side of a one-sided property or dimension counts separately. Some properties, dimensions, and subsets may depend on the choice of parameter for a given family of rings. More over, some dimensions may be indepdendent of ZFC. Some of these undecided values have been informally decided to be parameter-dependent or ZFC-independent, but this has not yet made it to the formalizaton.)</p>
     <p>See the <a href="${D.meta.github}" target="_blank">source on GitHub</a>.</p>`;
 }
 
