@@ -64,6 +64,9 @@ before assuming something isn't formalized yet.
   to surface, EXCEPT for adding Nontrivial in a ring theorem. DaRT assumes
   non-trivial rings, our formalization doesn't, so it's possible we need to
   add this assumption in some places.
+- Fix build warnings and do not add `set_option`s.
+- A parameter/dimension/subset on a parameterized ring (R_<n> prm) is a claim
+  about every Param value.
 
 ## Side-code convention (DART left/right ↦ `.left`/`.right`)
 
@@ -72,6 +75,9 @@ A DART rule's numeric side code maps **directly** onto `RingProperty.left`/`.rig
 which reading a given `P_<n>` happens to use as its `toPred`. This holds because `.right` is
 *defined* as `toPred Rᵐᵒᵖ`, so unfolding it always reproduces DART's own right-handed wording
 (e.g. `P_63.right R = IsArtinianRing Rᵐᵒᵖ` is literally "right Artinian").
+
+Rule symmetry (symmetric / sym). symmetric: false means the rule engine applies both the written rule and its opposite-ring mirror,
+swapping side codes 2 and 3 in every hypothesis and conclusion. symmetric: true tells the engine to use only the written orientation.
 
 ## Orchestrating parallel subagents
 
