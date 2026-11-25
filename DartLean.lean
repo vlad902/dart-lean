@@ -5014,6 +5014,7 @@ public import DartLean.Slop.Rings.R_191.Subsets
 public import DartLean.Slop.Rings.R_191.ZModel
 public import DartLean.Slop.Rings.R_192.Def
 public import DartLean.Slop.Rings.R_192.Dimension
+public import DartLean.Slop.Rings.R_192.GlobalDim
 public import DartLean.Slop.Rings.R_192.Krull
 public import DartLean.Slop.Rings.R_192.OfFreeInjective
 public import DartLean.Slop.Rings.R_192.Order
