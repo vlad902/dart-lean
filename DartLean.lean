@@ -4393,6 +4393,12 @@ public import DartLean.Slop.Rings.R_132.SamuelPowerSeries
 public import DartLean.Slop.Rings.R_132.Subsets
 public import DartLean.Slop.Rings.R_133.Basis
 public import DartLean.Slop.Rings.R_133.BergmanUnitizedFactor
+public import DartLean.Slop.Rings.R_133.CleanBalance
+public import DartLean.Slop.Rings.R_133.CleanFock
+public import DartLean.Slop.Rings.R_133.CleanFrame
+public import DartLean.Slop.Rings.R_133.CleanMarkedFrame
+public import DartLean.Slop.Rings.R_133.CleanMoments
+public import DartLean.Slop.Rings.R_133.CleanSplit
 public import DartLean.Slop.Rings.R_133.CoeffDerivation
 public import DartLean.Slop.Rings.R_133.Coproduct
 public import DartLean.Slop.Rings.R_133.CoproductWordsCode
@@ -4405,6 +4411,7 @@ public import DartLean.Slop.Rings.R_133.IdempotentSimpleModule
 public import DartLean.Slop.Rings.R_133.Involution
 public import DartLean.Slop.Rings.R_133.MaxRingRank
 public import DartLean.Slop.Rings.R_133.P_44
+public import DartLean.Slop.Rings.R_133.P_52
 public import DartLean.Slop.Rings.R_133.P_94
 public import DartLean.Slop.Rings.R_133.Properties
 public import DartLean.Slop.Rings.R_133.ShiftObstruction
