@@ -176,7 +176,7 @@ theorem isUnit_of_right (hV : P_75.{u}.left B) (hsemi : P_11 Bᵐᵒᵖ)
     (hns : IsLeftNonsingular Bᵐᵒᵖ) (hdim : HasFiniteUniformDimension Bᵐᵒᵖ Bᵐᵒᵖ)
     (hfpf : P_79.{u}.right B) {a : B} (ha : a ∈ nonZeroDivisors B) : IsUnit a := by
   have ha' : MulOpposite.op a ∈ nonZeroDivisors Bᵐᵒᵖ :=
-    DartLean.OreCentralMultiple.op_mem_nonZeroDivisors ha
+    DartLean.op_mem_nonZeroDivisors ha
   obtain ⟨c', hc', hcE⟩ := exists_reg_core hsemi hns hdim hfpf ha'
   -- `L = {x | ∀ t, t x ∈ a B}`, a two-sided ideal containing `unop c'`.
   let L : Ideal B :=
@@ -196,7 +196,7 @@ theorem isUnit_of_right (hV : P_75.{u}.left B) (hsemi : P_11 Bᵐᵒᵖ)
     obtain ⟨b', hb'⟩ := Ideal.mem_span_singleton'.mp (hcE (MulOpposite.op t))
     exact ⟨MulOpposite.unop b', by
       simpa using congrArg MulOpposite.unop hb'.symm⟩
-  have hcreg := DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors hc'
+  have hcreg := DartLean.unop_mem_nonZeroDivisors hc'
   have htop := eq_top_of_vRing hV hLrc hcL (mem_nonZeroDivisors_iff.mp hcreg).2
   have h1 : (1 : B) ∈ L := htop ▸ Submodule.mem_top
   obtain ⟨b, hab⟩ := h1 1

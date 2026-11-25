@@ -1,0 +1,9 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,9) AND ring_deduced("has",4,86) AND ring_deduced("has",2,67) AND ring_deduced("has",3,88)
+  AND ring_deduced("lacks",0,6)
+readable: ring is prime AND ring is Goldie on the left or right AND ring is Bezout on the left
+  AND ring is ACC principal on the right AND ring is not semiprimitive ===> ring is semilocal
+symmetric: false
+variety: 0

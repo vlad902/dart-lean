@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 public import Mathlib.RingTheory.Nilpotent.Basic
 public import TauCeti.RingTheory.Jacobson.Basic
+public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 
 @[expose] public section
 
@@ -307,43 +308,6 @@ theorem exists_isEssential_leftAnnihilator_sub (inj : Module.Injective R R) (a :
   · have hya : y * a = 0 := mem_leftAnnihilator_singleton.mp hy
     rw [mul_sub, hya, ← mul_assoc, ← mul_assoc, hya, zero_mul, zero_mul, sub_zero]
   · rw [mul_sub, ← mul_assoc, ← mul_assoc, hb c hc, sub_self]
-
-/-- Quasi-regularity of the Jacobson radical (any ring): `1 - j` is a unit for `j ∈ J(R)`.
-
-Standard: `1 - j` is left invertible (else it sits in a maximal left ideal, which also contains
-`j`, hence `1`), its left inverse `t = 1 + t*j` is again left invertible, and a left invertible
-element with a left invertible left inverse is a unit.
-
-Mathlib only has this for the commutative `Ideal.jacobson` (`Ring.mem_jacobson_iff`), not for
-`Ring.jacobson`; it lives here because the Utumi arguments below are its only consumers. -/
-theorem isUnit_one_sub_of_mem_jacobson {j : R} (hj : j ∈ Ring.jacobson R) :
-    IsUnit (1 - j) := by
-  have key : ∀ j' ∈ Ring.jacobson R, ∃ t : R, t * (1 - j') = 1 := by
-    intro j' hj'
-    by_cases htop : Ideal.span {(1 : R) - j'} = ⊤
-    · exact Ideal.mem_span_singleton'.mp (htop ▸ Submodule.mem_top)
-    · obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ htop
-      have h1 : (1 : R) - j' ∈ m := hle (Ideal.subset_span rfl)
-      have h2 : j' ∈ m := Ring.jacobson_le_of_isMaximal m hj'
-      have hone : (1 : R) ∈ m := by simpa using m.add_mem h1 h2
-      exact absurd ((Ideal.eq_top_iff_one m).mpr hone) hm.ne_top
-  obtain ⟨t, ht⟩ := key j hj
-  have hjt : -(t * j) ∈ Ring.jacobson R := neg_mem (Ideal.mul_mem_left _ t hj)
-  obtain ⟨s, hs⟩ := key _ hjt
-  have htu : (1 : R) - -(t * j) = t := by
-    have h' : t - t * j = 1 := by rw [← ht, mul_sub, mul_one]
-    rw [sub_neg_eq_add]
-    calc (1 : R) + t * j = (t - t * j) + t * j := by rw [h']
-      _ = t := by abel
-  rw [htu] at hs
-  have hst : s = 1 - j := by
-    calc s = s * 1 := (mul_one s).symm
-      _ = s * (t * (1 - j)) := by rw [ht]
-      _ = s * t * (1 - j) := (mul_assoc s t (1 - j)).symm
-      _ = 1 - j := by rw [hs, one_mul]
-  refine ⟨⟨1 - j, t, ?_, ht⟩, rfl⟩
-  rw [← hst]
-  exact hs
 
 /-- In a left self-injective ring, `1 - z` is right invertible whenever `z` has an essential left
 annihilator: `l(1 - z) ⊓ l(z) = 0` and `l(z)` is essential, so `l(1 - z) = 0`, i.e. right

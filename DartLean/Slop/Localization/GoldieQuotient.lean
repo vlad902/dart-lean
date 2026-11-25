@@ -1,34 +1,38 @@
 module
 
-public import DartLean.Slop.ChainConditions.Goldie
+public import DartLean.Slop.RingTheorems.T_254
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.RingTheory.FiniteLength
 
 @[expose] public section
 
-/-! # Goldie's second theorem: the classical left quotient ring is semisimple
+/-! # Goldie's theorem: the classical left quotient ring is semisimple
 
-`DartLean/Slop/ChainConditions/Goldie.lean` proves the left Ore condition for the regular elements of a
-semiprime left Goldie ring, but stops short of the semisimplicity of the resulting quotient ring
-(see its "What is missing" section).  This file supplies that half, for **left Noetherian** `B`
-(the case needed by the `MP_13 P_66` chain), following Lam, *Lectures on Modules and Rings*
-(GTM 189), (11.13) `(5) ⟹ (1)`, read in the mirror (this repo's left-handed convention).
+`DartLean/Slop/ChainConditions/Goldie.lean` proves the left Ore condition for the regular elements
+of a semiprime left Goldie ring (`T_254`).  This file supplies the other half of Goldie's theorem,
+Lam, *Lectures on Modules and Rings* (GTM 189), (11.13) `(5) ⟹ (1)`, read in the mirror (this
+repo's left-handed convention): the classical left quotient ring is **semisimple**, and **simple**
+when the ring is prime.  No Noetherian hypothesis is needed; the left Noetherian case (used by many
+importers) is a corollary.
 
 Throughout, `B⁰ = nonZeroDivisors B` is the monoid of **regular** (two-sided non-zero-divisor)
 elements and `Q = OreLocalization B⁰ B` is Mathlib's Ore localization, whose fractions `r /ₒ s`
 stand for `s⁻¹ r` — exactly the left Ore condition `oreDenom r s * r = oreNum r s * s` that
 `Goldie.exists_ore` supplies.  All results about `Q` are stated for an *arbitrary*
-`[OreSet (nonZeroDivisors B)]` instance; `GoldieQuotient.oreSet` builds one from semiprimeness.
+`[OreSet (nonZeroDivisors B)]` instance (`GoldieSemiprime.oreSet` and `GoldieQuotient.oreSet`
+build one).
 
 ## The argument
 
 Instead of comparing two fraction representations, everything runs through the description
 "`x ∈ Q` lies in the extension `Q·C` of a left ideal `C` of `B` iff `s x ∈ C` for some regular
 `s`" (`extend`, a left ideal of `Q` by the Ore condition).  Given a left ideal `L` of `Q`, let
-`Λ = L ∩ B` and choose a complement `C` (`Λ ∩ C = 0`, `Λ ⊕ C` essential).  Goldie's theorem puts a
-regular `c = λ + γ` in `Λ ⊕ C`; `c` is a unit of `Q`, so `L + Q·C = Q`.  If `x ∈ L ∩ Q·C` then
-`s x = γ ∈ C` also lies in `L ∩ B = Λ`, so `γ = 0` and `x = 0`.  Thus every left ideal of `Q` is a
-direct summand.
+`Λ = L ∩ B` and choose a complement `C` (`Λ ∩ C = 0`, `Λ ⊕ C` essential).  An essential left ideal
+of a semiprime, left nonsingular ring of finite left uniform dimension contains a regular element
+(`Goldie.exists_mem_nonZeroDivisors_of_isEssential`, Lam (11.14)), say `c = λ + γ`; `c` is a unit
+of `Q`, so `L + Q·C = Q`.  If `x ∈ L ∩ Q·C` then `s x = γ ∈ C` also lies in `L ∩ B = Λ`, so
+`γ = 0` and `x = 0`.  Thus every left ideal of `Q` is a direct summand.  ACC on left annihilators
+enters only through left nonsingularity (Mewborn–Winton, `Goldie.isLeftNonsingular_of_semiprime`).
 
 In the **prime** case, a nonzero two-sided ideal `A` of `Q` contracts to a nonzero two-sided ideal
 of `B`, which is essential as a left ideal (prime ring), hence contains a regular element, a unit
@@ -36,14 +40,17 @@ of `Q`; so `A = Q` and `Q` is simple.
 
 ## Main results
 
-* `GoldieQuotient.oreSet` — the Ore set structure on `nonZeroDivisors B` (semiprime, left
-  Noetherian `B`).
 * `GoldieQuotient.ι` (`= numeratorRingHom`), `GoldieQuotient.ι_injective`, `GoldieQuotient.isUnit_ι`,
   `GoldieQuotient.exists_mul_eq`, `GoldieQuotient.exists_eq_inv_mul` — the embedding `B → Q`,
   regular elements become units, every element is `s⁻¹ r`.
-* `GoldieQuotient.isSemisimpleRing` — **Goldie's second theorem**: `Q` is semisimple.
-* `GoldieQuotient.isArtinianRing` — hence `Q` is left Artinian.
-* `GoldieQuotient.isSimpleRing` — if `B` is moreover prime (and nontrivial), `Q` is simple.
+* `GoldieQuotient.isSemisimpleRing_of_nonsingular` / `isSemisimpleRing_of_goldie` — **Goldie's
+  theorem**: `Q` is semisimple for `B` semiprime and left nonsingular (resp. with ACC on left
+  annihilators) of finite left uniform dimension.
+* `GoldieQuotient.isSimpleRing_of_nonsingular` / `isSimpleRing_of_goldie` — if `B` is moreover
+  prime (and nontrivial), `Q` is simple.
+* Left Noetherian corollaries: `GoldieQuotient.exists_ore_of_isNoetherianRing`,
+  `GoldieQuotient.oreSet`, `GoldieQuotient.isSemisimpleRing`, `GoldieQuotient.isArtinianRing`,
+  `GoldieQuotient.isSimpleRing`.
 * `GoldieQuotient.lift` / `lift_ι` / `lift_unique` / `ringHom_ext` — the universal
   property of `B → Q`.
 -/
@@ -55,32 +62,6 @@ namespace GoldieQuotient
 open OreLocalization
 
 variable {B : Type*} [Ring B]
-
-/-! ### The Ore set -/
-
-/-- The **left Ore condition** for the regular elements of a semiprime left Noetherian ring
-(Goldie's theorem, `Goldie.exists_ore`, with the chain conditions discharged by Noetherianity). -/
-theorem exists_ore_of_isNoetherianRing [IsNoetherianRing B]
-    (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) (r : B) (s : nonZeroDivisors B) :
-    ∃ (u : nonZeroDivisors B) (v : B), (u : B) * r = v * (s : B) := by
-  have hwf : WellFoundedGT (Submodule B B) :=
-    Goldie.wellFoundedGT_submodule_of_isNoetherianRing inferInstance
-  exact Goldie.exists_ore hsemi inferInstance (hasFiniteUniformDimension_of_wellFoundedGT hwf) r s
-
-/-- The **Ore set** structure on the regular elements of a semiprime left Noetherian ring.
-
-`ore_right_cancel` is free (`s` is a non-zero-divisor, take `s' = 1`); the Ore data come from
-`exists_ore_of_isNoetherianRing`. -/
-@[instance_reducible] noncomputable def oreSet [IsNoetherianRing B]
-    (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) : OreSet (nonZeroDivisors B) where
-  ore_right_cancel r₁ r₂ s hs := by
-    refine ⟨1, ?_⟩
-    have hzero : (r₁ - r₂) * (s : B) = 0 := by rw [sub_mul, hs, sub_self]
-    have hr : r₁ = r₂ := sub_eq_zero.mp ((mem_nonZeroDivisors_iff.mp s.property).2 _ hzero)
-    rw [hr]
-  oreNum r s := (exists_ore_of_isNoetherianRing hsemi r s).choose_spec.choose
-  oreDenom r s := (exists_ore_of_isNoetherianRing hsemi r s).choose
-  ore_eq r s := (exists_ore_of_isNoetherianRing hsemi r s).choose_spec.choose_spec
 
 /-! ### Basic facts about `B → Q` -/
 
@@ -162,24 +143,24 @@ theorem ι_mem_extend {C : Ideal B} {c : B} (hc : c ∈ C) : ι c ∈ extend C :
 
 end Basic
 
-/-! ### Goldie's second theorem -/
+/-! ### Goldie's theorem -/
 
 section Goldie
 
-variable [IsNoetherianRing B] [OreSet (nonZeroDivisors B)]
+variable [OreSet (nonZeroDivisors B)]
 
-/-- **Goldie's second theorem** (left Noetherian case; Lam (11.13), `(5) ⟹ (1)`, left-handed):
-the classical left quotient ring `Q = B⁰⁻¹ B` of a **semiprime left Noetherian** ring is
-**semisimple**.
+/-- **Goldie's theorem, nonsingular form** (Lam (11.13), `(3) ⟹ (1)`, left-handed): the
+classical left quotient ring `Q = B⁰⁻¹ B` of a **semiprime, left nonsingular** ring of **finite
+left uniform dimension** is **semisimple**.
 
 Given a left ideal `L` of `Q`, take a complement `C` of `Λ = L ∩ B` in `B` (`Λ ∩ C = 0`,
 `Λ ⊕ C` essential); then `extend C` is a complement of `L`. -/
-theorem isSemisimpleRing (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) :
+theorem isSemisimpleRing_of_nonsingular (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0)
+    (hns : IsLeftNonsingular B) (hdim : HasFiniteUniformDimension B B) :
     IsSemisimpleRing (OreLocalization (nonZeroDivisors B) B) := by
   refine (isSemisimpleModule_iff _ _).mpr ⟨fun L => ?_⟩
   obtain ⟨C, hdisj, hess⟩ := exists_disjoint_sup_essential (Ideal.comap (ι (B := B)) L)
-  obtain ⟨c, hcmem, hcreg⟩ :=
-    Goldie.exists_mem_nonZeroDivisors_of_isEssential_of_isNoetherianRing hsemi inferInstance hess
+  obtain ⟨c, hcmem, hcreg⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential hsemi hns hdim hess
   refine ⟨extend C, ?_, ?_⟩
   · rw [Submodule.disjoint_def]
     rintro x hxL ⟨s, γ, hγ, hx⟩
@@ -196,19 +177,24 @@ theorem isSemisimpleRing (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 
     rw [hag]
     exact isUnit_ι ⟨c, hcreg⟩
 
-/-- The classical left quotient ring of a semiprime left Noetherian ring is **left Artinian**. -/
-theorem isArtinianRing (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) :
-    IsArtinianRing (OreLocalization (nonZeroDivisors B) B) :=
-  have := isSemisimpleRing hsemi
-  inferInstance
+/-- **Goldie's theorem** (Lam (11.13), `(5) ⟹ (1)`, left-handed): the classical left quotient
+ring of a **semiprime left Goldie** ring (ACC on left annihilators, finite left uniform dimension)
+is **semisimple**.  No Noetherian hypothesis. -/
+theorem isSemisimpleRing_of_goldie (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0)
+    (hacc : WellFoundedGT {J : Ideal B // ∃ X : Set B, J = leftAnnihilator X})
+    (hdim : HasFiniteUniformDimension B B) :
+    IsSemisimpleRing (OreLocalization (nonZeroDivisors B) B) :=
+  isSemisimpleRing_of_nonsingular hsemi (Goldie.isLeftNonsingular_of_semiprime hsemi hacc) hdim
 
-/-- **Goldie's second theorem, prime case**: the classical left quotient ring of a (nontrivial)
-**prime left Noetherian** ring is a **simple** ring (hence, being semisimple, `≅ Mₙ(D)`).
+/-- **Goldie's theorem, prime case, nonsingular form**: the classical left quotient ring of a
+(nontrivial) **prime, left nonsingular** ring of finite left uniform dimension is a **simple**
+ring (hence, being semisimple, `≅ Mₙ(D)`).
 
 A nonzero two-sided ideal `A` of `Q` contracts to a nonzero two-sided ideal of `B`, essential as a
 left ideal since `B` is prime; it contains a regular element, a unit of `Q`, so `A = ⊤`. -/
-theorem isSimpleRing [Nontrivial B]
-    (hprime : ∀ a b : B, (∀ r : B, a * r * b = 0) → a = 0 ∨ b = 0) :
+theorem isSimpleRing_of_nonsingular [Nontrivial B]
+    (hprime : ∀ a b : B, (∀ r : B, a * r * b = 0) → a = 0 ∨ b = 0)
+    (hns : IsLeftNonsingular B) (hdim : HasFiniteUniformDimension B B) :
     IsSimpleRing (OreLocalization (nonZeroDivisors B) B) := by
   refine IsSimpleRing.of_eq_bot_or_eq_top fun A => ?_
   by_cases hA : A = ⊥
@@ -236,9 +222,8 @@ theorem isSimpleRing [Nontrivial B]
     rw [hbot, Submodule.mem_bot] at hr
     rw [hr, map_zero] at hrs
     exact hx0 ((isUnit_ι s).mul_right_eq_zero.mp hrs)
-  have hess := Goldie.isEssential_of_prime hprime hIr hI
-  obtain ⟨c, hcI, hcreg⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential_of_isNoetherianRing
-    (Goldie.semiprime_of_prime hprime) inferInstance hess
+  obtain ⟨c, hcI, hcreg⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential
+    (Goldie.semiprime_of_prime hprime) hns hdim (Goldie.isEssential_of_prime hprime hIr hI)
   obtain ⟨u, hu⟩ := isUnit_ι (B := B) ⟨c, hcreg⟩
   have huA : (u : OreLocalization (nonZeroDivisors B) B) ∈ A := by
     rw [hu]; exact (hmemI c).mp hcI
@@ -248,7 +233,65 @@ theorem isSimpleRing [Nontrivial B]
     rw [this]
     exact A.mul_mem_left _ _ huA
 
+/-- **Goldie's theorem, prime case**: the classical left quotient ring of a (nontrivial) **prime
+left Goldie** ring is a **simple** ring. -/
+theorem isSimpleRing_of_goldie [Nontrivial B]
+    (hprime : ∀ a b : B, (∀ r : B, a * r * b = 0) → a = 0 ∨ b = 0)
+    (hacc : WellFoundedGT {J : Ideal B // ∃ X : Set B, J = leftAnnihilator X})
+    (hdim : HasFiniteUniformDimension B B) :
+    IsSimpleRing (OreLocalization (nonZeroDivisors B) B) :=
+  isSimpleRing_of_nonsingular hprime
+    (Goldie.isLeftNonsingular_of_semiprime (Goldie.semiprime_of_prime hprime) hacc) hdim
+
 end Goldie
+
+/-! ### The left Noetherian case
+
+A left Noetherian ring is left Goldie (Lam (11.10)), so all of the above applies. -/
+
+section Noetherian
+
+variable [IsNoetherianRing B]
+
+/-- A **left Noetherian** ring has **finite left uniform dimension**. -/
+theorem hasFiniteUniformDimension_of_isNoetherianRing : HasFiniteUniformDimension B B :=
+  hasFiniteUniformDimension_of_wellFoundedGT
+    (Goldie.wellFoundedGT_submodule_of_isNoetherianRing inferInstance)
+
+/-- The **left Ore condition** for the regular elements of a semiprime left Noetherian ring
+(Goldie's theorem, `Goldie.exists_ore`, with the chain conditions discharged by Noetherianity). -/
+theorem exists_ore_of_isNoetherianRing
+    (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) (r : B) (s : nonZeroDivisors B) :
+    ∃ (u : nonZeroDivisors B) (v : B), (u : B) * r = v * (s : B) :=
+  Goldie.exists_ore hsemi inferInstance hasFiniteUniformDimension_of_isNoetherianRing r s
+
+/-- The **Ore set** structure on the regular elements of a semiprime left Noetherian ring. -/
+@[instance_reducible] noncomputable def oreSet
+    (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) : OreSet (nonZeroDivisors B) :=
+  T_254Aux.oreSetOfExists (exists_ore_of_isNoetherianRing hsemi)
+
+variable [OreSet (nonZeroDivisors B)]
+
+/-- **Goldie's theorem, left Noetherian case**: the classical left quotient ring of a
+**semiprime left Noetherian** ring is **semisimple**. -/
+theorem isSemisimpleRing (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) :
+    IsSemisimpleRing (OreLocalization (nonZeroDivisors B) B) :=
+  isSemisimpleRing_of_goldie hsemi inferInstance hasFiniteUniformDimension_of_isNoetherianRing
+
+/-- The classical left quotient ring of a semiprime left Noetherian ring is **left Artinian**. -/
+theorem isArtinianRing (hsemi : ∀ a : B, (∀ r : B, a * r * a = 0) → a = 0) :
+    IsArtinianRing (OreLocalization (nonZeroDivisors B) B) :=
+  have := isSemisimpleRing hsemi
+  inferInstance
+
+/-- **Goldie's theorem, prime left Noetherian case**: the classical left quotient ring of a
+(nontrivial) **prime left Noetherian** ring is a **simple** ring. -/
+theorem isSimpleRing [Nontrivial B]
+    (hprime : ∀ a b : B, (∀ r : B, a * r * b = 0) → a = 0 ∨ b = 0) :
+    IsSimpleRing (OreLocalization (nonZeroDivisors B) B) :=
+  isSimpleRing_of_goldie hprime inferInstance hasFiniteUniformDimension_of_isNoetherianRing
+
+end Noetherian
 
 /-! ### Universal property -/
 

@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.RingProperties.P_94.Def
 public import Mathlib.Algebra.Group.Center
 
@@ -19,24 +20,6 @@ namespace OreCentralMultiple
 open MulOpposite
 
 variable {R : Type*} [Ring R]
-
-theorem op_mem_nonZeroDivisors {x : R} (hx : x ∈ nonZeroDivisors R) :
-    op x ∈ nonZeroDivisors Rᵐᵒᵖ := by
-  obtain ⟨hL, hR⟩ := Submonoid.mem_inf.mp hx
-  refine Submonoid.mem_inf.mpr ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have : y.unop * x = 0 := by simpa using congrArg unop hy
-    exact unop_injective (by simpa using hR _ this)
-  · have : x * y.unop = 0 := by simpa using congrArg unop hy
-    exact unop_injective (by simpa using hL _ this)
-
-theorem unop_mem_nonZeroDivisors {x : Rᵐᵒᵖ} (hx : x ∈ nonZeroDivisors Rᵐᵒᵖ) :
-    x.unop ∈ nonZeroDivisors R := by
-  obtain ⟨hL, hR⟩ := Submonoid.mem_inf.mp hx
-  refine Submonoid.mem_inf.mpr ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have : op y * x = 0 := unop_injective (by simpa using hy)
-    simpa using congrArg unop (hR _ this)
-  · have : x * op y = 0 := unop_injective (by simpa using hy)
-    simpa using congrArg unop (hL _ this)
 
 /-- **Left Ore from central regular left multiples.** -/
 theorem P_94_left (h : ∀ s ∈ nonZeroDivisors R, ∃ t : R,

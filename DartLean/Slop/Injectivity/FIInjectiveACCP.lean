@@ -35,19 +35,18 @@ namespace FIACCP
 
 variable {S : Type u} [Ring S]
 
-/-- **The tower step.**  If `K` is maximal with `K ∩ S b = 0`, `K v = 0` and `b v = b`, then left
-P-injectivity gives `v = v² y`. -/
-theorem exists_mul_sq_eq (hpi : P_95.left S) {b v : S} {K : Ideal S}
-    (hmax : Maximal (fun K' : Ideal S => Disjoint (Ideal.span {b}) K') K)
-    (hKv : ∀ k ∈ K, k * v = 0) (hbv : b * v = b) : ∃ y, v * v * y = v := by
+/-- **The tower step.**  If `K` is maximal with `K ∩ L = 0`, `K v = 0` and `v` fixes `L`
+(`x v = x` for `x ∈ L`), then `l(v²) = K ⊆ l(v)` and left P-injectivity gives `v = v² y`. -/
+theorem exists_mul_sq_eq (hpi : P_95.left S) {L K : Ideal S} {v : S}
+    (hmax : Maximal (fun K' : Ideal S => Disjoint L K') K)
+    (hKv : ∀ k ∈ K, k * v = 0) (hLv : ∀ x ∈ L, x * v = x) : ∃ y, v * v * y = v := by
   have hle : ∀ y, y * (v * v) = 0 → y ∈ K := by
     intro y hy
-    have hdisj : Disjoint (Ideal.span {b}) (leftAnnihilator {v * v}) := by
+    have hdisj : Disjoint L (leftAnnihilator {v * v}) := by
       rw [Submodule.disjoint_def]
       intro z hz hz2
-      obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hz
       have h1 := mem_leftAnnihilator_singleton.mp hz2
-      rwa [← mul_assoc, mul_assoc r, hbv, mul_assoc r, hbv] at h1
+      rwa [← mul_assoc, hLv z hz, hLv z hz] at h1
     have hK : K ≤ leftAnnihilator {v * v} := fun k hk =>
       mem_leftAnnihilator_singleton.mpr (by rw [← mul_assoc, hKv k hk, zero_mul])
     exact hmax.2 hdisj hK (mem_leftAnnihilator_singleton.mpr hy)
@@ -63,7 +62,9 @@ theorem exists_idem_of_seed (hpi : P_95.left S) (hacc : P_88.left S) {b v₀ : S
   let T := {v : S // (∀ k ∈ K, k * v = 0) ∧ b * v = b}
   have step : ∀ v : T, ∃ w : T, v.val * w.val = v.val := by
     rintro ⟨v, hKv, hbv⟩
-    obtain ⟨y, hy⟩ := exists_mul_sq_eq hpi hmax hKv hbv
+    obtain ⟨y, hy⟩ := exists_mul_sq_eq hpi hmax hKv fun x hx => by
+      obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hx
+      rw [mul_assoc, hbv]
     refine ⟨⟨v * y, fun k hk => by rw [← mul_assoc, hKv k hk, zero_mul], ?_⟩, ?_⟩
     · calc b * (v * y) = b * v * (v * y) := by rw [hbv]
         _ = b * (v * v * y) := by simp only [mul_assoc]

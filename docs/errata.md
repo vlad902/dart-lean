@@ -470,9 +470,11 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
   Dedekind prime ring". The introduction to Chapter 2 (p. 2.2) says the same: "two-sided FPF Noetherian prime rings are
   hereditary, as are Noetherian prime one-sided FPF rings, a result proved in Chapter 4".
 - **Status:** **gap** in the one-sided implication 4.6.1 ⟹ 4.6.2, and likewise in 4.15.1 ⟹ 4.15.2 when FPF is assumed
-  on one side only. One step of the printed proof is unjustified, and no other source known to us proves the
-  statement, so it is open. The two-sided case is proved in the book (3.21, 4.24), and its consequence "hereditary on
-  both sides" is formalized in Lean, sorry-free. The analysis of the defect is informal, independently checked.
+  on one side only. One step of the printed proof is unjustified. A separate proof is verified in Lean as `T_101325` and
+  `T_101325_left`, giving heredity and FPF on both sides. The companion theorem
+  `nonzero_ideal_invertible_of_noetherian_prime_rightFPF` verifies invertibility of every nonzero two-sided
+  ideal in the classical quotient. Faith–Page 1.3B then gives boundedness on both sides (left: `isLeftBounded_of_leftFPF`).
+  The analysis of the printed defect is informal and independently checked.
 - **Definitions:** a ring is right FPF if every finitely generated faithful right module is a generator of mod-`R`
   (Def. 1.1B); left FPF is the same condition for left modules. Below, `R` is a Noetherian prime ring, `Q` is its
   classical quotient ring, and for a nonzero ideal `I` of `R`:
@@ -496,27 +498,23 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
   - *The tools of Chapter 3 do not apply.* 3.21.1 needs FPF on the other side. 3.21.2, 3.23.2 and 3.23.3 need `I` to
     generate both mod-`R` and `R`-mod. The book's own proof of 4.24 obtains Dedekind only "In case the assumptions are
     placed on both sides".
-  - *No later source closes the gap.*
+  - *Literature checked for an independent proof.*
     - T. G. Faticoni, *FPF rings I: The Noetherian case*, Comm. Algebra 13 (1985) 2119–2136, assumes FPF on both sides
       (Thm 1.6, Cor 1.7, Thm 2.4). Its one-sided Cor 2.2 (left Noetherian, right FPF, right order in a QF ring) gives
       only right essential boundedness.
     - The introduction to Chapter 5 of the book (p. 5.1) says "It is not known if one sided FPF and Noetherian is
-      enough to achieve a splitting into a product of Dedekind domains and Quasi Frobenius rings".
+      enough to achieve a splitting into a product of Dedekind domains and Quasi Frobenius rings" (the non-prime case).
     - C. Faith, *Rings and Things and a Fine Array of Twentieth Century Associative Algebra*, AMS 1999, Thm 5.48,
       states the Noetherian splitting without naming a side.
-- **Repair:** assume FPF on both sides, or right FPF together with left boundedness. Without one of these, the
-  one-sided case reduces to the following statement: `M' ≠ R` for every nonzero maximal ideal `M`. A proof would show
-  that every Noetherian prime right FPF ring is left bounded. A counterexample would be a Noetherian prime ring that
-  is bounded on the right and not on the left. Compare K. R. Goodearl and R. B. Warfield, *An Introduction to
-  Noncommutative Noetherian Rings*, 2nd ed., CUP 2004, p. 156: "there are no known examples of noetherian rings which
-  are fully bounded on one side but not on the other".
+- **Repair:** the statement needs no extra hypothesis; replace the printed proof of the one-sided case by the proof
+  of `T_101325`, which gets left boundedness only after heredity and left FPF.
 - **Lean:** all of the following are sorry-free.
-  - `T_100253` (`DartLean/Slop/RingTheorems/T_100253.lean`): a prime ring that is FPF on both sides and Noetherian on
-    both sides is hereditary on both sides. Its docstring records the failed attempt at the one-sided statement.
+  - `T_101325` and `nonzero_ideal_invertible_of_noetherian_prime_rightFPF`
+    (`DartLean/Slop/RingTheorems/T_101325.lean`): the one-sided case, as in the Status above.
+  - `T_100253` (`DartLean/Slop/RingTheorems/T_100253.lean`): the two-sided case, a prime ring that is FPF on both
+    sides and Noetherian on both sides is hereditary on both sides.
   - `DartLean.FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`
-    (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`) is the result behind `T_100253`. The same file proves the
-    one-sided version under left boundedness (`hereditary_of_rightFPF_of_leftBounded`) and under the hypothesis "every
-    nonzero ideal generates `R`-Mod" (`hereditary_of_rightFPF_of_leftGenerator`).
+    (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`) is the result behind `T_100253`.
   - Lenagan's step is in `DartLean/Slop/ChainConditions/InvertibleIdealLenagan.lean`.
 - **Published errata / prior reports:** none known. Faticoni 1985, T. G. Faticoni, *Localization in finite-dimensional
   FPF rings*, Pacific J. Math. 134 (1988) 79–99, and Faith 1999 do not mention the gap.

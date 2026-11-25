@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,109)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,96)
+readable: ring is left FPF and right quasi-duo ===> ring is left quasi-continuous
+symmetric: false
+variety: 0

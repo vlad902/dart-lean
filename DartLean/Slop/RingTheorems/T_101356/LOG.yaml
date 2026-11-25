@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,178)
+hyps: ring_deduced("has",0,30) AND ring_deduced("has",2,91)
+readable: ring is top simple Artinian AND ring is dual on the left ===> ring is subdirectly irreducible
+symmetric: false
+variety: 0

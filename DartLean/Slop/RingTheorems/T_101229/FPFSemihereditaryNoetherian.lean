@@ -542,8 +542,8 @@ theorem P_79_left_of_prime (h9 : P_9 S) (hN : P_64.left S) (hfr : P_79.{u}.right
       ∃ u ∈ nonZeroDivisors S, ∃ v : S, r * u = s * v := by
     intro r s hs
     obtain ⟨u, v, h⟩ := Goldie.exists_ore (R := Sᵐᵒᵖ) (P_11.symmetric h11) h86.2 h86.1 (op r)
-      ⟨op s, DartLean.OreCentralMultiple.op_mem_nonZeroDivisors hs⟩
-    refine ⟨unop (u : Sᵐᵒᵖ), DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors u.property, unop v, ?_⟩
+      ⟨op s, DartLean.op_mem_nonZeroDivisors hs⟩
+    refine ⟨unop (u : Sᵐᵒᵖ), DartLean.unop_mem_nonZeroDivisors u.property, unop v, ?_⟩
     simpa using congrArg unop h
   exact P_79_left_of_criterion h9 hRO
     (fun a ha => exists_mul_mem_of_regular h9 hfr h71 ha)

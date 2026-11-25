@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Divisibility.PIRJohnson
 public import DartLean.Slop.ChainConditions.ReducedRankNilpotent
 public import DartLean.Slop.RingTheorems.T_236
@@ -797,13 +798,6 @@ end Small
 
 section Main
 
-theorem unop_mem_nonZeroDivisors' {B : Type*} [Ring B] {x : Bᵐᵒᵖ}
-    (hx : x ∈ nonZeroDivisors Bᵐᵒᵖ) : unop x ∈ nonZeroDivisors B := by
-  rw [mem_nonZeroDivisors_iff] at hx ⊢
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · exact op_injective (hx.2 _ (unop_injective (by simpa using hy)))
-  · exact op_injective (hx.1 _ (unop_injective (by simpa using hy)))
-
 /-- **Goldie 1962, Theorem C + Corollary** (consequence for the Ore conditions): a ring in which
 every right ideal is principal and which is left Noetherian is a left and right Ore ring. -/
 theorem P_94_left_right_of_rightPIR {R : Type u} [Ring R] (h66 : IsPrincipalIdealRing Rᵐᵒᵖ)
@@ -853,7 +847,7 @@ theorem P_94_left_right_of_rightPIR {R : Type u} [Ring R] (h66 : IsPrincipalIdea
         have : c * unop y ∈ NR := by
           change op (c * unop y) ∈ N; simpa using hy
         exact hc.1 _ this⟩
-    simpa using unop_mem_nonZeroDivisors' (hreg _ hc')
+    simpa using unop_mem_nonZeroDivisors (hreg _ hc')
 
 end Main
 

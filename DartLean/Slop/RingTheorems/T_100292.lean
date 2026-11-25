@@ -1,7 +1,6 @@
 module
 
-public import DartLean.Slop.Localization.GoldieQuotient
-public import DartLean.Slop.RingTheorems.T_254
+public import DartLean.Slop.ChainConditions.GoldieSemiprime
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
@@ -30,53 +29,6 @@ data).  Left annihilators `L` of `R` satisfy `L = R ∩ Q·L`, so `L ↦ Q·L` i
 in `Q`, and `Q`'s finite length bounds it. -/
 
 namespace OreGoldie
-
-theorem op_mem_nonZeroDivisors {R : Type*} [Ring R] {x : R} (hx : x ∈ nonZeroDivisors R) :
-    (op x) ∈ nonZeroDivisors Rᵐᵒᵖ := by
-  obtain ⟨hL, hR⟩ := Submonoid.mem_inf.mp hx
-  refine Submonoid.mem_inf.mpr ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have : y.unop * x = 0 := by simpa using congrArg MulOpposite.unop hy
-    exact MulOpposite.unop_injective (by simpa using hR _ this)
-  · have : x * y.unop = 0 := by simpa using congrArg MulOpposite.unop hy
-    exact MulOpposite.unop_injective (by simpa using hL _ this)
-
-theorem unop_mem_nonZeroDivisors {R : Type*} [Ring R] {x : Rᵐᵒᵖ}
-    (hx : x ∈ nonZeroDivisors Rᵐᵒᵖ) : x.unop ∈ nonZeroDivisors R := by
-  obtain ⟨hL, hR⟩ := Submonoid.mem_inf.mp hx
-  refine Submonoid.mem_inf.mpr ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have : op y * x = 0 := MulOpposite.unop_injective (by simpa using hy)
-    simpa using congrArg MulOpposite.unop (hR _ this)
-  · have : x * op y = 0 := MulOpposite.unop_injective (by simpa using hy)
-    simpa using congrArg MulOpposite.unop (hL _ this)
-
-/-- **Goldie's second theorem, Goldie case**: the classical left quotient ring of a semiprime
-left Goldie ring is semisimple (the argument of `GoldieQuotient.isSemisimpleRing`, with
-`Goldie.exists_mem_nonZeroDivisors_of_isEssential` in place of the Noetherian version). -/
-theorem isSemisimpleRing_of_goldie {B : Type u} [Ring B] [OreSet (nonZeroDivisors B)]
-    (hsemi : P_11 B) (h86 : P_86.left B) :
-    IsSemisimpleRing (OreLocalization (nonZeroDivisors B) B) := by
-  obtain ⟨hdim, hacc⟩ := h86
-  have hns := Goldie.isLeftNonsingular_of_semiprime hsemi hacc
-  refine (isSemisimpleModule_iff _ _).mpr ⟨fun L => ?_⟩
-  obtain ⟨C, hdisj, hess⟩ :=
-    exists_disjoint_sup_essential (Ideal.comap (GoldieQuotient.ι (B := B)) L)
-  obtain ⟨c, hcmem, hcreg⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential hsemi hns hdim hess
-  refine ⟨GoldieQuotient.extend C, ?_, ?_⟩
-  · rw [Submodule.disjoint_def]
-    rintro x hxL ⟨s, γ, hγ, hx⟩
-    have hγL : γ ∈ Ideal.comap (GoldieQuotient.ι (B := B)) L := by
-      rw [Ideal.mem_comap, ← hx]
-      exact Ideal.mul_mem_left L _ hxL
-    have hγ0 : γ = 0 := (Submodule.disjoint_def.mp hdisj) γ hγL hγ
-    rw [hγ0, map_zero] at hx
-    exact (GoldieQuotient.isUnit_ι s).mul_right_eq_zero.mp hx
-  · rw [codisjoint_iff]
-    obtain ⟨a, ha, g, hg, hag⟩ := Submodule.mem_sup.mp hcmem
-    refine Ideal.eq_top_of_isUnit_mem _ (Submodule.mem_sup.mpr
-      ⟨GoldieQuotient.ι a, ha, GoldieQuotient.ι g, GoldieQuotient.ι_mem_extend hg,
-        (map_add GoldieQuotient.ι a g).symm⟩) ?_
-    rw [hag]
-    exact GoldieQuotient.isUnit_ι ⟨c, hcreg⟩
 
 variable {R : Type u} [Ring R]
 
@@ -201,7 +153,7 @@ theorem P_86_left_of_P_94_left (h11 : P_11 R) (h86r : P_86.right R) (h94 : P_94.
   obtain ⟨inst⟩ := h94
   have h11op : P_11 Rᵐᵒᵖ := (SymmetricRingProperty.symmetric_iff R P_11).mp h11
   obtain ⟨instB⟩ : P_94.left Rᵐᵒᵖ := T_254 (R := Rᵐᵒᵖ) ⟨h86r, h11op⟩
-  have := isSemisimpleRing_of_goldie (B := Rᵐᵒᵖ) h11op h86r
+  have := GoldieSemiprime.isSemisimpleRing_oreLocalization (R := Rᵐᵒᵖ) h11op h86r
   let κ : R →+* (OreLocalization (nonZeroDivisors Rᵐᵒᵖ) Rᵐᵒᵖ)ᵐᵒᵖ :=
     (RingHom.op (GoldieQuotient.ι (B := Rᵐᵒᵖ))).comp (RingEquiv.opOp R).toRingHom
   have hκ : ∀ r, κ r = op (GoldieQuotient.ι (op r)) := fun r => rfl

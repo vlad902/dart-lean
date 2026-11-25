@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,25)
+hyps: ring_deduced("has",3,108) AND ring_deduced("has",3,176) AND ring_deduced("has",2,85)
+readable: ring is FI-injective on the right AND ring is semi-Noetherian on the right AND ring
+  is finite uniform dimension on the left ===> ring is semiperfect
+symmetric: false
+variety: 0

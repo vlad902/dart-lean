@@ -19,7 +19,7 @@ reading of that conjunct is already derivable, but its contrapositive
 
 **Citation.** None: this is the project's own argument (probably folklore in the
 Chatters–Hajarnavis circle of results on CS Goldie rings, but no locator is known).  The deep ingredient is Goldie's theorem (semisimple classical
-quotient ring), already in this repo (`OreGoldie.isSemisimpleRing_of_goldie`, `T_254`).
+quotient ring), already in this repo (`GoldieSemiprime.isSemisimpleRing_oreLocalization`, `T_254`).
 
 **Proof** (mirror form `T_101166_left`, `DartLean/Slop/CSContinuous/GoldieCSSymmetry.lean`): `R` semiprime,
 left Goldie, right CS.

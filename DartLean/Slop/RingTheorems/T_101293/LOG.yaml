@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,40)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",2,156) AND ring_deduced("has",3,89)
+readable: ring is Bezout on the left AND ring is McCoy on the left AND ring is ACC annihilator
+  on the right ===> ring is Abelian
+symmetric: false
+variety: 0

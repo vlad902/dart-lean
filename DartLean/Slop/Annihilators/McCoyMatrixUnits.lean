@@ -468,7 +468,7 @@ theorem isReduced_of_P_11_of_P_86_left_of_P_156_right (hsemi : P_11 R) (h86 : P_
   by_contra ha0
   have : OreSet (nonZeroDivisors R) := goldieOreSet hsemi h86
   have hss : IsSemisimpleRing (OreLocalization (nonZeroDivisors R) R) :=
-    OreGoldie.isSemisimpleRing_of_goldie hsemi h86
+    GoldieSemiprime.isSemisimpleRing_oreLocalization hsemi h86
   set ι := (GoldieQuotient.ι : R →+* OreLocalization (nonZeroDivisors R) R) with hιdef
   have hι : Function.Injective ι := GoldieQuotient.ι_injective
   set x := ι a with hxdef

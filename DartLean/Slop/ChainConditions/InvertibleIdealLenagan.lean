@@ -454,11 +454,10 @@ theorem isSemisimpleModule_quotient (P : Ideal R) [P.IsTwoSided] [IsSemisimpleRi
     ← isSemisimpleModule_iff]
   infer_instance
 
-/-- A finitely generated module killed by `M`, with `R ⧸ M` semisimple, is Artinian. -/
-theorem isArtinian_of_annihilated {N : Type*} [AddCommGroup N] [Module R N] [Module.Finite R N]
-    (M : Ideal R) [M.IsTwoSided] [IsSemisimpleRing (R ⧸ M)] (h : ∀ m ∈ M, ∀ x : N, m • x = 0) :
+/-- A finite module killed by an ideal with Artinian quotient is Artinian. -/
+theorem isArtinian_of_annihilated_of_isArtinian_quotient {N : Type*} [AddCommGroup N] [Module R N] [Module.Finite R N]
+    (M : Ideal R) [M.IsTwoSided] [IsArtinian R (R ⧸ M)] (h : ∀ m ∈ M, ∀ x : N, m • x = 0) :
     IsArtinian R N := by
-  have := isSemisimpleModule_quotient M
   obtain ⟨n, f, hf⟩ := Module.Finite.exists_fin' R N
   let g : (Fin n → R ⧸ M) →ₗ[R] N := ∑ i, (M.liftQ (f ∘ₗ LinearMap.single R (fun _ => R) i)
     (fun m hm => by
@@ -477,9 +476,15 @@ theorem isArtinian_of_annihilated {N : Type*} [AddCommGroup N] [Module R N] [Mod
     congr 1
     simp only [LinearMap.single_apply]
     exact Finset.univ_sum_single v
-  have : IsSemisimpleModule R N := IsSemisimpleModule.of_surjective g hg
-  infer_instance
+  exact isArtinian_of_surjective _ g hg
 
+
+/-- A finitely generated module killed by an ideal with semisimple quotient is Artinian. -/
+theorem isArtinian_of_annihilated {N : Type*} [AddCommGroup N] [Module R N] [Module.Finite R N]
+    (M : Ideal R) [M.IsTwoSided] [IsSemisimpleRing (R ⧸ M)] (h : ∀ m ∈ M, ∀ x : N, m • x = 0) :
+    IsArtinian R N := by
+  have := isSemisimpleModule_quotient M
+  exact isArtinian_of_annihilated_of_isArtinian_quotient M h
 
 /-- **Step 4**: `R ⧸ B` is a left Artinian `R`-module for every nonzero ideal `B`. -/
 theorem isArtinian_quotient [IsNoetherianRing R] (hι : Function.Injective ι)
@@ -585,16 +590,17 @@ theorem isPrimeTS_core {J : Ideal R} (hJ : IsCoatom J) : IsPrimeTS (core J) := b
 
 /-- **Base case**: a maximal left ideal containing a nonzero ideal is projective
 (`J ⊕ K ≅ R ⊕ P` with `P` the core of `J`). -/
-theorem projective_of_isCoatom [IsNoetherianRing R] (hι : Function.Injective ι)
-    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
-    (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
+theorem projective_of_isCoatom_of_primeFactors
+    (hsemisimple : ∀ P : Ideal R, ∀ [P.IsTwoSided], IsPrimeTS P → P ≠ ⊥ → P ≠ ⊤ →
+      IsSemisimpleRing (R ⧸ P))
+    (hprojective : ∀ P : Ideal R, P.IsTwoSided → P ≠ ⊥ → Module.Projective R P)
     {J : Ideal R} (hJ : IsCoatom J) {B : Ideal R} [B.IsTwoSided] (hB0 : B ≠ ⊥) (hBJ : B ≤ J) :
     Module.Projective R J := by
   set P := core J
   have hBP : B ≤ P := fun b hb t => hBJ (B.mul_mem_right t hb)
   have hP0 : P ≠ ⊥ := fun h => hB0 (le_bot_iff.mp (h ▸ hBP))
   have hPtop : P ≠ ⊤ := fun h => hJ.1 (top_le_iff.mp (h ▸ core_le J))
-  have := isSemisimpleRing_quotient hι hinv hbdd (isPrimeTS_core hJ) hP0 hPtop
+  have := hsemisimple P (isPrimeTS_core hJ) hP0 hPtop
   have := isSemisimpleModule_quotient P
   obtain ⟨K', hK'⟩ := exists_isCompl (Submodule.map P.mkQ J)
   set K := Submodule.comap P.mkQ K'
@@ -621,7 +627,7 @@ theorem projective_of_isCoatom [IsNoetherianRing R] (hι : Function.Injective ι
     intro r
     obtain ⟨j, hj, k, hk, hjk⟩ := Submodule.mem_sup.mp (hJK ▸ Submodule.mem_top (x := r))
     exact ⟨(⟨j, hj⟩, ⟨k, hk⟩), by simp [f, hjk]⟩
-  have hPproj : Module.Projective R P := projective_of_one_mem hι P (hinv P inferInstance hP0).2
+  have hPproj : Module.Projective R P := hprojective P inferInstance hP0
   let g : P →ₗ[R] LinearMap.ker f :=
     LinearMap.codRestrict _ ((LinearMap.inl R J K ∘ₗ Submodule.inclusion (core_le J)) -
       (LinearMap.inr R J K ∘ₗ Submodule.inclusion hPK)) fun p => by simp [f]
@@ -642,6 +648,17 @@ theorem projective_of_isCoatom [IsNoetherianRing R] (hι : Function.Injective ι
   exact Module.Projective.of_split (LinearMap.inl R J K) (LinearMap.fst R J K)
     (LinearMap.fst_comp_inl R J K)
 
+
+/-- Maximal left ideals above a nonzero two-sided ideal are projective under the
+invertibility and boundedness hypotheses. -/
+theorem projective_of_isCoatom [IsNoetherianRing R] (hι : Function.Injective ι)
+    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
+    (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
+    {J : Ideal R} (hJ : IsCoatom J) {B : Ideal R} [B.IsTwoSided] (hB0 : B ≠ ⊥) (hBJ : B ≤ J) :
+    Module.Projective R J := by
+  exact projective_of_isCoatom_of_primeFactors
+    (fun _ _ hP hP0 hPtop => isSemisimpleRing_quotient hι hinv hbdd hP hP0 hPtop)
+    (fun P hP hP0 => projective_of_one_mem hι P (hinv P hP hP0).2) hJ hB0 hBJ
 
 /-- Over `B` with `R ⧸ B` Artinian, every proper left ideal `I ⊇ B` is covered by some `I₁`. -/
 theorem exists_cover {B I : Ideal R} [IsArtinian R (R ⧸ B)] (hBI : B ≤ I) (hI : I ≠ ⊤) :
@@ -671,14 +688,14 @@ theorem exists_cover {B I : Ideal R} [IsArtinian R (R ⧸ B)] (hBI : B ≤ I) (h
 
 /-- **Step 5**: every left ideal containing a nonzero two-sided ideal is projective
 (Schanuel's lemma along a composition series of `R ⧸ I`). -/
-theorem projective_of_le [IsNoetherianRing R] (hι : Function.Injective ι)
-    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
-    (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
-    {B : Ideal R} [hB2 : B.IsTwoSided] (hB0 : B ≠ ⊥) (I : Ideal R) (hBI : B ≤ I) :
-    Module.Projective R I := by
+theorem projective_of_le_of_primeFactors [IsNoetherianRing R]
+    (hsemisimple : ∀ P : Ideal R, ∀ [P.IsTwoSided], IsPrimeTS P → P ≠ ⊥ → P ≠ ⊤ →
+      IsSemisimpleRing (R ⧸ P))
+    (hprojective : ∀ P : Ideal R, P.IsTwoSided → P ≠ ⊥ → Module.Projective R P)
+    {B : Ideal R} [B.IsTwoSided] [IsArtinian R (R ⧸ B)] (hB0 : B ≠ ⊥)
+    (I : Ideal R) (hBI : B ≤ I) : Module.Projective R I := by
   have hwf : WellFoundedGT (Ideal R) :=
     Goldie.wellFoundedGT_submodule_of_isNoetherianRing inferInstance
-  have := isArtinian_quotient hι hinv hbdd B hB2 hB0
   induction I using WellFoundedGT.induction with
   | _ I ih =>
   by_cases hItop : I = ⊤
@@ -708,7 +725,7 @@ theorem projective_of_le [IsNoetherianRing R] (hι : Function.Injective ι)
       simpa using this
     exact Submodule.eq_top_iff'.mpr fun t => by simpa using J'.mul_mem_left t h2
   have hBJ : B ≤ J := fun b hb => (hmemJ b).mpr (hBI (B.mul_mem_right x hb))
-  have hJproj : Module.Projective R J := projective_of_isCoatom hι hinv hbdd hJcoatom hB0 hBJ
+  have hJproj : Module.Projective R J := projective_of_isCoatom_of_primeFactors hsemisimple hprojective hJcoatom hB0 hBJ
   -- The pullback `E = {(y, r) ∈ I₁ × R | y - r x ∈ I}`.
   let φ : I₁ × R →ₗ[R] R := I₁.subtype ∘ₗ LinearMap.fst R I₁ R -
     LinearMap.mulRight R x ∘ₗ LinearMap.snd R I₁ R
@@ -755,15 +772,33 @@ theorem projective_of_le [IsNoetherianRing R] (hι : Function.Injective ι)
       exact ⟨⟨y, hy⟩, rfl⟩
   exact Module.Projective.of_equiv (LinearEquiv.ofBijective gI hgI).symm
 
+/-- Every left ideal above a nonzero two-sided ideal is projective under the
+invertibility and boundedness hypotheses. -/
+theorem projective_of_le [IsNoetherianRing R] (hι : Function.Injective ι)
+    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
+    (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
+    {B : Ideal R} [hB2 : B.IsTwoSided] (hB0 : B ≠ ⊥) (I : Ideal R) (hBI : B ≤ I) :
+    Module.Projective R I := by
+  have := isArtinian_quotient hι hinv hbdd B hB2 hB0
+  exact projective_of_le_of_primeFactors
+    (fun _ _ hP hP0 hPtop => isSemisimpleRing_quotient hι hinv hbdd hP hP0 hPtop)
+    (fun P hP hP0 => projective_of_one_mem hι P (hinv P hP hP0).2) hB0 I hBI
+
 /-- **Lenagan's theorem** (left-handed, overring form): a left Noetherian, left bounded ring in
 which every nonzero two-sided ideal is invertible in an overring is **left hereditary**. -/
-theorem isLeftHereditary_of_isInvertibleIn [IsNoetherianRing R] (hι : Function.Injective ι)
-    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
+theorem isLeftHereditary_of_primeFactors [IsNoetherianRing R]
+    (hsemisimple : ∀ P : Ideal R, ∀ [P.IsTwoSided], IsPrimeTS P → P ≠ ⊥ → P ≠ ⊤ →
+      IsSemisimpleRing (R ⧸ P))
+    (hprojective : ∀ P : Ideal R, P.IsTwoSided → P ≠ ⊥ → Module.Projective R P)
+    (hartinian : ∀ B : Ideal R, B.IsTwoSided → B ≠ ⊥ → IsArtinian R (R ⧸ B))
     (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
     (L : Ideal R) : Module.Projective R L := by
   obtain ⟨C, hdisj, hess⟩ := exists_disjoint_sup_essential L
   obtain ⟨B, hB2, hB0, hBLC⟩ := hbdd _ hess
-  have hLC : Module.Projective R (L ⊔ C : Ideal R) := projective_of_le hι hinv hbdd hB0 _ hBLC
+  let : B.IsTwoSided := hB2
+  let : IsArtinian R (R ⧸ B) := hartinian B hB2 hB0
+  have hLC : Module.Projective R (L ⊔ C : Ideal R) :=
+    projective_of_le_of_primeFactors hsemisimple hprojective hB0 _ hBLC
   let f : L × C →ₗ[R] R := L.subtype.coprod C.subtype
   have hf : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
@@ -781,6 +816,16 @@ theorem isLeftHereditary_of_isInvertibleIn [IsNoetherianRing R] (hι : Function.
   exact Module.Projective.of_split (LinearMap.inl R L C) (LinearMap.fst R L C)
     (LinearMap.fst_comp_inl R L C)
 
+
+/-- Lenagan's hereditary conclusion from invertibility and left boundedness. -/
+theorem isLeftHereditary_of_isInvertibleIn [IsNoetherianRing R] (hι : Function.Injective ι)
+    (hinv : ∀ I : Ideal R, I.IsTwoSided → I ≠ ⊥ → IsInvertibleIn ι I)
+    (hbdd : ∀ L : Ideal R, IsEssential L → ∃ B : Ideal R, B.IsTwoSided ∧ B ≠ ⊥ ∧ B ≤ L)
+    (L : Ideal R) : Module.Projective R L := by
+  exact isLeftHereditary_of_primeFactors
+    (fun _ _ hP hP0 hPtop => isSemisimpleRing_quotient hι hinv hbdd hP hP0 hPtop)
+    (fun P hP hP0 => projective_of_one_mem hι P (hinv P hP hP0).2)
+    (isArtinian_quotient hι hinv hbdd) hbdd L
 
 end Main
 

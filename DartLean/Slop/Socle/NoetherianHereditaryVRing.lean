@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.Socle.VRingLeftNonsingular
 public import DartLean.Slop.Socle.VRingSimpleInjective
@@ -55,20 +56,6 @@ namespace NoetherianHereditaryVRing
 universe u v
 
 open MulOpposite nonZeroDivisors
-
-theorem op_mem_nonZeroDivisors {R : Type u} [Ring R] {a : R} : op a ∈ Rᵐᵒᵖ⁰ ↔ a ∈ R⁰ := by
-  simp only [mem_nonZeroDivisors_iff]
-  constructor
-  · rintro ⟨h1, h2⟩
-    refine ⟨fun x hx => op_injective (h2 (op x) ?_), fun x hx => op_injective (h1 (op x) ?_)⟩
-    · rw [← op_mul, hx, op_zero]
-    · rw [← op_mul, hx, op_zero]
-  · rintro ⟨h1, h2⟩
-    refine ⟨fun x hx => ?_, fun x hx => ?_⟩
-    · have : x.unop * a = 0 := by simpa using congrArg unop hx
-      simpa using congrArg op (h2 _ this)
-    · have : a * x.unop = 0 := by simpa using congrArg unop hx
-      simpa using congrArg op (h1 _ this)
 
 /-- The **left Ore condition for regular elements**: `R⁰ x ∩ R c ≠ ∅` for regular `c`. -/
 def RegLeftOre (R : Type u) [Ring R] : Prop :=
@@ -204,9 +191,9 @@ theorem Φ_Ψ_le (hι : Function.Injective ι) (hu : ∀ c ∈ R⁰, IsUnit (ι 
   have hι' : Function.Injective (RingHom.op ι) := fun u v h =>
     unop_injective (hι (by simpa using congrArg unop h))
   have hu' : ∀ c ∈ Rᵐᵒᵖ⁰, IsUnit (RingHom.op ι c) := fun c hc =>
-    (hu c.unop (op_mem_nonZeroDivisors.1 hc)).op
+    (hu c.unop (op_mem_nonZeroDivisors_iff.1 hc)).op
   obtain ⟨z, hzK, hz⟩ := exists_mem_eq_of_forall_mul_mem (RingHom.op ι) hu' hore haK
-    (op_mem_nonZeroDivisors.2 ha) (op (ι y.unop)) fun q hq => by
+    (op_mem_nonZeroDivisors_iff.2 ha) (op (ι y.unop)) fun q hq => by
     obtain ⟨x₀, hx₀⟩ := hq (op a) haK
     have hx₀' : ι x₀.unop = q.unop * ι a := by simpa using congrArg unop hx₀
     have key : ∀ k : R, ι x₀.unop * w * ι k = q.unop * ι k := fun k => by
@@ -454,9 +441,9 @@ theorem baer_quotient_of_not_isEssential (hsemi : ∀ a : R, (∀ r : R, a * r *
     intro c hc y hy
     by_cases hy0 : y = 0
     · exact ⟨0, N.zero_mem, by simp [hy0]⟩
-    obtain ⟨s, hs, t, hst⟩ := hoR (op y) (op c) (op_mem_nonZeroDivisors.2 hc)
+    obtain ⟨s, hs, t, hst⟩ := hoR (op y) (op c) (op_mem_nonZeroDivisors_iff.2 hc)
     have hst' : y * s.unop = c * t.unop := by simpa using congrArg unop hst
-    have hs' : s.unop ∈ R⁰ := op_mem_nonZeroDivisors.1 hs
+    have hs' : s.unop ∈ R⁰ := op_mem_nonZeroDivisors_iff.1 hs
     have hys : y * s.unop ≠ 0 := fun h0 => hy0 ((mem_nonZeroDivisors_iff.1 hs').2 y h0)
     obtain ⟨u, hu⟩ := mem_mul_right_of_isSimple hsemi he hNe hy hys
     refine ⟨t.unop * u * e, N.smul_mem _ he, ?_⟩

@@ -28,7 +28,7 @@ project's own Lawrence-style counting argument.  Suppose
    So `S ↦ c_S` is injective `Set ℕ → R`, impossible for countable `R` (Cantor).
 
 The argument only uses `|R| < 2^ℵ₀`; countability is the DaRT-expressible case.  The stronger
-conclusion "stably finite" is open. -/
+conclusion "stably finite" is `T_101344`. -/
 
 variable {R : Type u} [Ring R]
 

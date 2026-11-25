@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,27)
+hyps: ring_deduced("has",0,175) AND ring_deduced("has",2,79)
+readable: ring is ?-ring AND ring is finitely pseudo-Frobenius on the left ===> ring is stable range
+  1
+symmetric: false
+variety: 0

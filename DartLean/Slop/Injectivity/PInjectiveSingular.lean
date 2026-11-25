@@ -146,6 +146,17 @@ theorem mem_jacobson_of_isEssential_leftAnnihilator_pInjective (hpi : P_95.left 
     exact isUnit_one_sub_of_isEssential_pInjective hpi (isEssential_leftAnnihilator_mul hz s)
   exact hm.ne_top (Ideal.eq_top_of_isUnit_mem m hxm hunit)
 
+/-- With left P-injectivity, an element killed by `L` and by a maximal `K` disjoint from `L` has an
+essential left annihilator (it contains `L ⊕ K`), so lies in `J(R)`. -/
+theorem mem_jacobson_of_kills (hpi : P_95.left R) {L K : Ideal R}
+    (hmax : Maximal (fun K' : Ideal R => Disjoint L K') K) {x : R}
+    (hL : ∀ b ∈ L, b * x = 0) (hK : ∀ k ∈ K, k * x = 0) : x ∈ Ring.jacobson R := by
+  refine mem_jacobson_of_isEssential_leftAnnihilator_pInjective hpi ?_
+  refine IsEssential.mono ?_ (isEssential_sup_of_maximal_disjoint hmax)
+  intro y hy
+  obtain ⟨b, hb, k, hk, rfl⟩ := Submodule.mem_sup.mp hy
+  exact mem_leftAnnihilator_singleton.mpr (by simp [add_mul, hL b hb, hK k hk])
+
 /-- **Nicholson–Yousif, Theorem 5.14, p. 100**, mirrored: the left singular ideal of a left
 P-injective ring is its Jacobson radical, `Z(_R R) = J(R)`.
 

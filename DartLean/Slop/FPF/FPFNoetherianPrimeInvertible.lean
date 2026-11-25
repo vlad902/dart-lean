@@ -50,8 +50,8 @@ theorem exists_right_ore [IsNoetherianRing Rᵐᵒᵖ]
     (hsemi : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0) (x : R) {s : R}
     (hs : s ∈ nonZeroDivisors R) : ∃ u ∈ nonZeroDivisors R, ∃ v : R, x * u = s * v := by
   obtain ⟨u, v, h⟩ := GoldieQuotient.exists_ore_of_isNoetherianRing (DartLean.SemiprimePIRBaer.semiprime_op hsemi) (op x)
-    ⟨op s, DartLean.OreCentralMultiple.op_mem_nonZeroDivisors hs⟩
-  refine ⟨(u : Rᵐᵒᵖ).unop, DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors u.property, v.unop, ?_⟩
+    ⟨op s, DartLean.op_mem_nonZeroDivisors hs⟩
+  refine ⟨(u : Rᵐᵒᵖ).unop, DartLean.unop_mem_nonZeroDivisors u.property, v.unop, ?_⟩
   have := congrArg unop h
   simpa using this
 

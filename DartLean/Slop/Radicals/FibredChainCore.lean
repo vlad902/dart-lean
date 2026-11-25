@@ -23,7 +23,9 @@ the Jacobson radical.  The data `FibredChainData R` consist of
 * (F3) *comparability*: for all `a, b` some central idempotent `e` has `b e ∈ aR` and
   `a (1 - e) ∈ bR`;
 * (F4) *fibrewise primeness*: `a R b = 0 ⟹ supp a * supp b = 0`;
-* (F6) *coset compactness*: a totally ordered family of cosets `w i + z i R` has a common point.
+* (F6) *coset compactness*: a totally ordered family of cosets `w i + z i R` with every `z i`
+  full (`supp (z i) = 1`) has a common point.  (Only full directions occur in the proof; the
+  weaker axiom is what a quotient by a "fibrewise" ideal can supply, see T_101316.)
 
 `FibredChain.false_of_full` (the core theorem): with `Nontrivial R`, no `t` with
 `1 + a t b` a unit for all `a, b` (i.e. `t ∈ J(R)`), `t * t = 0` and `supp t = 1` exists.
@@ -75,8 +77,8 @@ structure FibredChainData (R : Type u) [Ring R] where
   compare : ∀ a b : R, ∃ e, IsCI e ∧ (∃ r, b * e = a * r) ∧ ∃ r, a * (1 - e) = b * r
   /-- fibrewise primeness (F4) -/
   prime : ∀ a b : R, (∀ r, a * r * b = 0) → supp a * supp b = 0
-  /-- coset compactness for totally ordered families (F6) -/
-  cosets : ∀ {ι : Type u} (w z : ι → R),
+  /-- coset compactness for totally ordered families with full directions (F6) -/
+  cosets : ∀ {ι : Type u} (w z : ι → R), (∀ i, supp (z i) = 1) →
     (∀ i j, CosetLE (w i) (z i) (w j) (z j) ∨ CosetLE (w j) (z j) (w i) (z i)) →
     ∃ y, ∀ i, ∃ r, y - w i = z i * r
 
@@ -706,7 +708,8 @@ theorem lemmaL (C : Set (PreState D t x)) (hC : ∀ σ ∈ C, σ.IsState)
     (hch : IsChain (fun σ τ : PreState D t x => τ.Le σ) C) (hne : C.Nonempty) :
     ∃ σ : PreState D t x, σ.IsState ∧ ∀ τ ∈ C, σ.Le τ := by
   obtain ⟨σ₀, hσ₀⟩ := hne
-  obtain ⟨y, hy⟩ := D.cosets (ι := C) (fun i => i.val.w) (fun i => i.val.z) fun i j => by
+  obtain ⟨y, hy⟩ := D.cosets (ι := C) (fun i => i.val.w) (fun i => i.val.z)
+    (fun i => i.val.full_z ht2 hxt) fun i j => by
     by_cases hij : i = j
     · subst hij
       exact Or.inl ⟨⟨0, by simp⟩, ⟨1, by simp⟩⟩

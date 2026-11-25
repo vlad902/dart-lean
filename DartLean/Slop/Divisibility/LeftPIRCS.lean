@@ -282,7 +282,7 @@ theorem eq_zero_of_regular_mul {c : B} (hc : Ideal.Quotient.mk W c ∈ nonZeroDi
           (Ideal.Quotient.eq_zero_iff_mem.mp h1)
     obtain ⟨δ, ⟨a, ha, hta⟩, hδ⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential hsemiOp
       (PIRPrimaryOre.isLeftNonsingular_op hprimeA) h85A hTess
-    have hareg : π a ∈ nonZeroDivisors (B ⧸ W) := ha ▸ PIROre.unop_mem_nonZeroDivisors' hδ
+    have hareg : π a ∈ nonZeroDivisors (B ⧸ W) := ha ▸ DartLean.unop_mem_nonZeroDivisors hδ
     exact (PIRPrimaryOre.le_span_and_mul_eq_zero W hW2 hareg).2 t hta
   have hcf : c * f ∈ W :=
     mem_of_forall_mul_eq_zero_left W hprime hW2 hW0 hcs h85 fun p hp => by

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,74)
+hyps: ring_deduced("has",3,148) AND ring_deduced("has",0,9) AND ring_deduced("has",4,86)
+readable: ring is max ring on the right AND ring is prime AND ring is Goldie on the left
+  or right ===> ring is primitive on the right
+symmetric: false
+variety: 0

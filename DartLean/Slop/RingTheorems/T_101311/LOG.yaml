@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,89)
+hyps: ring_deduced("has",2,85) AND ring_deduced("has",3,89) AND ring_deduced("has",3,110)
+readable: finite left uniform dimension and ACC on right annihilators and right CS ===> ACC on left annihilators
+symmetric: false
+variety: 0

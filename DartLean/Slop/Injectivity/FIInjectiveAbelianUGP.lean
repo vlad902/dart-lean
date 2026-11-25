@@ -39,19 +39,6 @@ namespace FIAbelianUGP
 
 variable {R : Type u} [Ring R]
 
-/-- An element killing `K` and `b` from the left, with `K` maximal disjoint from `R b`, lies in
-`J(R)` when `R` is left P-injective. -/
-theorem mem_jacobson_of_kills (hpi : P_95.left R) {b z : R} {K : Ideal R}
-    (hmax : Maximal (fun K' : Ideal R => Disjoint (Ideal.span {b}) K') K)
-    (hbz : b * z = 0) (hKz : ∀ k ∈ K, k * z = 0) : z ∈ Ring.jacobson R := by
-  refine mem_jacobson_of_isEssential_leftAnnihilator_pInjective hpi ?_
-  refine IsEssential.mono ?_ (isEssential_sup_of_maximal_disjoint hmax)
-  intro x hx
-  rw [mem_leftAnnihilator_singleton]
-  obtain ⟨l, hl, k, hk, rfl⟩ := Submodule.mem_sup.mp hx
-  obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hl
-  rw [add_mul, smul_eq_mul, mul_assoc, hbz, mul_zero, hKz k hk, add_zero]
-
 /-- **Core.**  A central idempotent `e` with `b e = b` and `K e = 0` produces the unit. -/
 theorem exists_unit_of_idem (hpi : P_95.left R) (hab : P_40 R) {a b v w e : R} {K : Ideal R}
     (hmax : Maximal (fun K' : Ideal R => Disjoint (Ideal.span {b}) K') K)
@@ -60,8 +47,10 @@ theorem exists_unit_of_idem (hpi : P_95.left R) (hab : P_40 R) {a b v w e : R} {
   have hc : ∀ x, e * x = x * e := hab e he
   set z : R := e * (1 - v * w)
   have hzJ : z ∈ Ring.jacobson R := by
-    refine mem_jacobson_of_kills hpi hmax ?_ fun k hk => ?_
-    · simp only [z, ← mul_assoc, hbe, mul_sub, mul_one]
+    refine mem_jacobson_of_kills hpi hmax (fun x hx => ?_) fun k hk => ?_
+    · obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hx
+      suffices h : b * z = 0 by rw [mul_assoc, h, mul_zero]
+      simp only [z, ← mul_assoc, hbe, mul_sub, mul_one]
       rw [← hv, ← hw, sub_self]
     · simp only [z, ← mul_assoc, hKe k hk, zero_mul]
   set u : R := e * v + (1 - e)
@@ -174,8 +163,9 @@ theorem idem_of_lift (hpi : P_95.left R) (hab : P_40 R) (hlift : P_26 R) {b c : 
     (hcK : ∀ k ∈ K, k * c = 0) (hbc : b * c = b) :
     ∃ e : R, IsIdempotentElem e ∧ b * e = b ∧ ∀ k ∈ K, k * e = 0 := by
   have hJ : c * c - c ∈ Ring.jacobson R := by
-    refine mem_jacobson_of_kills hpi hmax ?_ fun k hk => ?_
-    · rw [mul_sub, ← mul_assoc, hbc, hbc, sub_self]
+    refine mem_jacobson_of_kills hpi hmax (fun x hx => ?_) fun k hk => ?_
+    · obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hx
+      rw [mul_assoc, mul_sub, ← mul_assoc, hbc, hbc, sub_self, mul_zero]
     · rw [mul_sub, ← mul_assoc, hcK k hk, zero_mul, sub_self]
   obtain ⟨e, he, hec⟩ := hlift (Ideal.Quotient.mk (Ring.jacobson R) c) (by
     rw [IsIdempotentElem, ← map_mul, Ideal.Quotient.eq]; exact hJ)

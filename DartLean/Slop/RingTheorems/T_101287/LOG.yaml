@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",3,85)
+readable: ring is Bézout on the left AND ring has finite uniform dimension on the right
+  ===> ring is Ore on the left
+symmetric: false
+variety: 0

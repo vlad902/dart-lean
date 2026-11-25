@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,35) AND ring_deduced("has",2,84) AND ring_deduced("has",2,80)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",3,84) AND ring_deduced("has",3,80)
+readable: reversible and right duo and right self-injective iff reversible and left duo and left self-injective
+symmetric: false
+variety: 1

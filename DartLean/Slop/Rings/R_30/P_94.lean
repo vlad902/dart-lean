@@ -107,12 +107,12 @@ theorem P_94_right_R_30 : P_94.right R_30 := by
   · obtain ⟨r, hr⟩ : ∃ r : R_30, R = MulOpposite.op r := ⟨R.unop, rfl⟩
     obtain ⟨s, hs⟩ : ∃ s : R_30, (S : R_30ᵐᵒᵖ) = MulOpposite.op s := ⟨(S : R_30ᵐᵒᵖ).unop, rfl⟩
     have hsmem : s ∈ nonZeroDivisors R_30 := by
-      have := DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors S.property
+      have := DartLean.unop_mem_nonZeroDivisors S.property
       rwa [hs, MulOpposite.unop_op] at this
     obtain ⟨hσ, hβ⟩ := R_30.nonZeroDivisors_spec hsmem
     refine ⟨MulOpposite.op (R_30.mk r.fst.1 r.fst.2 (r.entry - s.entry * r.fst.2)),
       ⟨MulOpposite.op (R_30.mk s.fst.1 1 0),
-        DartLean.OreCentralMultiple.op_mem_nonZeroDivisors (R_30.mk_mem_nonZeroDivisors hσ)⟩, ?_⟩
+        DartLean.op_mem_nonZeroDivisors (R_30.mk_mem_nonZeroDivisors hσ)⟩, ?_⟩
     rw [hr, hs]
     change MulOpposite.op (R_30.mk s.fst.1 1 0) * MulOpposite.op r
       = MulOpposite.op (R_30.mk r.fst.1 r.fst.2 (r.entry - s.entry * r.fst.2))

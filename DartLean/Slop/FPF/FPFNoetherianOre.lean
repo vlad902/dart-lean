@@ -523,7 +523,7 @@ theorem P_19_of_kasch (h81 : P_81.left R) (h79l : P_79.left R) (h79r : P_79.righ
       (isNoetherianRing_of_ringEquiv R (RingEquiv.opOp R))
   have hart : IsArtinianRing Rᵐᵒᵖ := isArtinianRing_of_forall_isUnit hK hsemi hreg
     fun c hc => by
-      have := (hunit _ (PIROre.unop_mem_nonZeroDivisors' hc)).op
+      have := (hunit _ (DartLean.unop_mem_nonZeroDivisors hc)).op
       simpa using this
   exact T_256.mpr ⟨hart, h79l⟩
 

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",3,67) AND ring_deduced("has",2,86)
+readable: ring is Bezout on the right AND ring is Goldie on the left ===> ring is Ore ring on
+  the left
+symmetric: false
+variety: 0

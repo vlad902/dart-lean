@@ -63,7 +63,7 @@ theorem P_19_of_P_38_of_not_P_11 (h38 : P_38 R) (h11 : ¬ P_11 R) (h79l : P_79.{
           simpa using congrArg MulOpposite.unop hy))⟩
     have h := @OreLocalization.ore_eq _ _ _ instop (MulOpposite.op x) s'
     refine ⟨(@OreLocalization.oreDenom _ _ _ instop (MulOpposite.op x) s' : Rᵐᵒᵖ).unop,
-      PIROre.unop_mem_nonZeroDivisors' (@OreLocalization.oreDenom _ _ _ instop _ s').property,
+      DartLean.unop_mem_nonZeroDivisors (@OreLocalization.oreDenom _ _ _ instop _ s').property,
       (@OreLocalization.oreNum _ _ _ instop (MulOpposite.op x) s').unop, ?_⟩
     simpa [s'] using congrArg MulOpposite.unop h
   have hN := NilRank.hyp_of_semiprime hsemi
@@ -90,7 +90,7 @@ theorem P_19_of_P_38_of_not_P_11 (h38 : P_38 R) (h11 : ¬ P_11 R) (h79l : P_79.{
       (isNoetherianRing_of_ringEquiv R (RingEquiv.opOp R))
   have hart : IsArtinianRing Rᵐᵒᵖ := isArtinianRing_of_forall_isUnit hK' hsemi' hreg'
     fun c hc => by
-      have := (hunit _ (PIROre.unop_mem_nonZeroDivisors' hc)).op
+      have := (hunit _ (DartLean.unop_mem_nonZeroDivisors hc)).op
       simpa using this
   exact T_256.mpr ⟨hart, h79l⟩
 

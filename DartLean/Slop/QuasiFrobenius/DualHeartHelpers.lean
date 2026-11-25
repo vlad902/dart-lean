@@ -11,8 +11,8 @@ namespace DartLean
 
 /-! # The heart of an isotypic socle component in a left dual ring
 
-Shared infrastructure for `T_101139` (Zorn ∧ left dual ⟹ essential right socle) and `T_101140`
-(local ∧ left dual ∧ essential left socle ⟹ subdirectly irreducible).
+Shared infrastructure for `T_101139` (Zorn ∧ left dual ⟹ essential right socle) and `T_101356`
+(top simple Artinian ∧ left dual ⟹ subdirectly irreducible).
 
 Fix a maximal left ideal `M` of a ring `R`, put `V = r(M) = {v | M v = 0}` and let
 `H = R V` be the left ideal it generates (the `R ⧸ M`-isotypic part of the left socle). Every

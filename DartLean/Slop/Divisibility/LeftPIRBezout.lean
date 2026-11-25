@@ -350,7 +350,7 @@ right annihilator `{b | e b = 0}` (`e² = e` in the quotient ring `Q`) as `g R`:
 theorem P_110_left_of_goldie_of_rightRickart (h11 : P_11 R) (h86 : P_86.left R)
     (h86r : P_86.right R) (hrick : IsRightRickartRing R) : P_110.left R := by
   obtain ⟨inst⟩ : P_94.left R := T_254 ⟨h86, h11⟩
-  have := OreGoldie.isSemisimpleRing_of_goldie (B := R) h11 h86
+  have := GoldieSemiprime.isSemisimpleRing_oreLocalization (R := R) h11 h86
   let ι := GoldieQuotient.ι (B := R)
   have hιinj : Function.Injective ι := GoldieQuotient.ι_injective
   have hunit : ∀ t ∈ nonZeroDivisors R, IsUnit (ι t) := fun t ht =>
@@ -362,10 +362,10 @@ theorem P_110_left_of_goldie_of_rightRickart (h11 : P_11 R) (h86 : P_86.left R)
     intro q
     obtain ⟨a, s, h⟩ := GoldieQuotient.exists_mul_eq q
     obtain ⟨s', hs', r', hore⟩ := OreGoldie.exists_ore (R := Rᵐᵒᵖ) (op a)
-      ⟨op (s : R), OreGoldie.op_mem_nonZeroDivisors s.property⟩
+      ⟨op (s : R), DartLean.op_mem_nonZeroDivisors s.property⟩
     have hore' : a * s'.unop = (s : R) * r'.unop := by
       simpa using congrArg unop hore
-    refine ⟨s'.unop, OreGoldie.unop_mem_nonZeroDivisors hs', r'.unop, ?_⟩
+    refine ⟨s'.unop, DartLean.unop_mem_nonZeroDivisors hs', r'.unop, ?_⟩
     apply (GoldieQuotient.isUnit_ι s).mul_right_injective
     change ι (s : R) * (q * ι s'.unop) = ι (s : R) * ι r'.unop
     rw [← mul_assoc, h, ← map_mul, hore', map_mul]

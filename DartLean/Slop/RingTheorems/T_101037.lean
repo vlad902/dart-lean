@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101037.FIInjectiveCountable
+public import DartLean.Slop.Injectivity.FIInjectiveCountable
 
 @[expose] public section
 

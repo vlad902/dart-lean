@@ -34,7 +34,7 @@ theorem P_94_right_of_forall_exists
     (h : ∀ a s : A, s ∈ nonZeroDivisors A → ∃ t ∈ nonZeroDivisors A, ∃ b, a * t = s * b) :
     P_94.right A :=
   PIROre.P_94_left_of_forall_exists fun r s hs => by
-    obtain ⟨t, ht, b, hab⟩ := h r.unop s.unop (PIROre.unop_mem_nonZeroDivisors' hs)
+    obtain ⟨t, ht, b, hab⟩ := h r.unop s.unop (DartLean.unop_mem_nonZeroDivisors hs)
     exact ⟨op t, op_mem_nonZeroDivisors ht, op b, by
       apply unop_injective
       simpa using hab⟩
@@ -45,7 +45,7 @@ theorem exists_of_P_94_right (h : P_94.right A) (a s : A) (hs : s ∈ nonZeroDiv
   obtain ⟨inst⟩ := h
   let S : nonZeroDivisors Aᵐᵒᵖ := ⟨op s, op_mem_nonZeroDivisors hs⟩
   refine ⟨(inst.oreDenom (op a) S : Aᵐᵒᵖ).unop,
-    PIROre.unop_mem_nonZeroDivisors' (inst.oreDenom (op a) S).property, (inst.oreNum (op a) S).unop, ?_⟩
+    DartLean.unop_mem_nonZeroDivisors (inst.oreDenom (op a) S).property, (inst.oreNum (op a) S).unop, ?_⟩
   have := inst.ore_eq (op a) S
   apply op_injective
   simpa [S] using this

@@ -9,9 +9,9 @@ namespace DartLean
 
 open Matrix
 
-variable {n : ℕ} {K : Type*} [Field K]
+variable {n : ℕ} {K : Type*} [DivisionRing K]
 
-/-! # `DIM_000002` for `M_n(K)`, `K` a field: `n` on both sides
+/-! # `DIM_000002` for `M_n(K)`, `K` a division ring: `n` on both sides
 
 `Matrix (Fin n) (Fin n) K` as a left module over itself decomposes, reading a matrix by its
 columns, into `n` copies of the "column module" `V := Fin n → K` carrying matrix-vector
@@ -76,7 +76,7 @@ through the `Matrix`-as-ring-module `SMul` instance), viewed as `Fin n → (Fin 
 `Pi`-module of `n` copies of `instColumnModule`), is `Matrix (Fin n) (Fin n) K`-linear:
 `Φ (A * M) j i = (A * M) i j = ∑ k, A i k * M k j`, exactly `instColumnModule`'s definition of
 `(A • Φ M) j i`, so both sides agree by `rfl`. -/
-def matrixColumnEquiv (n : ℕ) (K : Type*) [Field K] :
+def matrixColumnEquiv (n : ℕ) (K : Type*) [DivisionRing K] :
     Matrix (Fin n) (Fin n) K ≃ₗ[Matrix (Fin n) (Fin n) K] (Fin n → (Fin n → K)) where
   toFun M := fun j i => M i j
   invFun v := Matrix.of fun i j => v j i
@@ -88,8 +88,8 @@ def matrixColumnEquiv (n : ℕ) (K : Type*) [Field K] :
     change (A * M) i j = ∑ k, A i k * M k j
     rw [Matrix.mul_apply]
 
-/-- **`ℓ(M_n(K)) = n`**, `K` a field. -/
-theorem length_matrix_eq_of_field [NeZero n] :
+/-- **`ℓ(M_n(K)) = n`**, `K` a division ring. -/
+theorem length_matrix_eq_of_divisionRing [NeZero n] :
     Module.length (Matrix (Fin n) (Fin n) K) (Matrix (Fin n) (Fin n) K) = n := by
   rw [(matrixColumnEquiv n K).length_eq,
     Module.length_pi_of_fintype (Matrix (Fin n) (Fin n) K) (fun _ : Fin n => (Fin n → K))]
@@ -97,10 +97,15 @@ theorem length_matrix_eq_of_field [NeZero n] :
     (isSimpleModule_matrixModule_pi (n := n) (K := K)))]
   simp
 
-/-- `Mᵀ` is a ring isomorphism `M_n(K) ≃+* M_n(K)ᵐᵒᵖ`, so `ℓ(M_n(K)ᵐᵒᵖ) = ℓ(M_n(K)) = n` too. -/
-theorem length_matrix_op_eq_of_field [NeZero n] :
+alias length_matrix_eq_of_field := length_matrix_eq_of_divisionRing
+
+/-- Transposing and applying the opposite-ring operation entrywise gives the analogous
+length formula on the right. -/
+theorem length_matrix_op_eq_of_divisionRing [NeZero n] :
     Module.length (Matrix (Fin n) (Fin n) K)ᵐᵒᵖ (Matrix (Fin n) (Fin n) K)ᵐᵒᵖ = n := by
-  rw [← length_eq_of_ringEquiv (Matrix.transposeRingEquiv (Fin n) K)]
-  exact length_matrix_eq_of_field
+  rw [← length_eq_of_ringEquiv (RingEquiv.mopMatrix (m := Fin n) (α := K))]
+  exact length_matrix_eq_of_divisionRing
+
+alias length_matrix_op_eq_of_field := length_matrix_op_eq_of_divisionRing
 
 end DartLean

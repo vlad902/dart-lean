@@ -457,17 +457,15 @@ theorem isEssential_of_prime (hprime : ∀ a b : R, (∀ r : R, a * r * b = 0) �
     exact hmem
   exact (hprime a b hkill).elim ha0 hb0
 
-/-- **The left Ore condition for a semiprime left Goldie ring** — Goldie's theorem in the form
-DART's `LOG_000254` asks for (Lam (11.13), `(5) ⟹ (1)`, left-handed).
+/-- **The left Ore condition for a semiprime, left nonsingular ring of finite left uniform
+dimension** (Lam (11.13), `(3) ⟹ (1)`, left-handed).
 
 For `r : R` and a regular `s`, the left ideal `R·s` is essential, hence so is its preimage
 `{x | x * r ∈ R·s}` under right multiplication by `r`, hence that preimage contains a regular
 `u`; unwinding `u * r ∈ R·s` gives `v` with `u * r = v * s`, i.e. `S r ∩ R s ≠ ∅`. -/
-theorem exists_ore (hsemi : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0)
-    (hacc : WellFoundedGT {J : Ideal R // ∃ X : Set R, J = leftAnnihilator X})
-    (hdim : HasFiniteUniformDimension R R) (r : R) (s : nonZeroDivisors R) :
-    ∃ (u : nonZeroDivisors R) (v : R), (u : R) * r = v * (s : R) := by
-  have hns : IsLeftNonsingular R := isLeftNonsingular_of_semiprime hsemi hacc
+theorem exists_ore_of_nonsingular (hsemi : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0)
+    (hns : IsLeftNonsingular R) (hdim : HasFiniteUniformDimension R R) (r : R)
+    (s : nonZeroDivisors R) : ∃ (u : nonZeroDivisors R) (v : R), (u : R) * r = v * (s : R) := by
   have hs : IsEssential (LinearMap.range (LinearMap.mulRight R (s : R))) :=
     isEssential_range_mulRight hdim s.property.2
   have hD : IsEssential (Submodule.comap (LinearMap.mulRight R r)
@@ -475,6 +473,15 @@ theorem exists_ore (hsemi : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0)
   obtain ⟨u, huD, hureg⟩ := exists_mem_nonZeroDivisors_of_isEssential hsemi hns hdim hD
   obtain ⟨v, hv⟩ := Submodule.mem_comap.mp huD
   exact ⟨⟨u, hureg⟩, v, hv.symm⟩
+
+/-- **The left Ore condition for a semiprime left Goldie ring** — Goldie's theorem in the form
+DART's `LOG_000254` asks for (Lam (11.13), `(5) ⟹ (1)`, left-handed): ACC on left annihilators
+enters only through left nonsingularity (`isLeftNonsingular_of_semiprime`). -/
+theorem exists_ore (hsemi : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0)
+    (hacc : WellFoundedGT {J : Ideal R // ∃ X : Set R, J = leftAnnihilator X})
+    (hdim : HasFiniteUniformDimension R R) (r : R) (s : nonZeroDivisors R) :
+    ∃ (u : nonZeroDivisors R) (v : R), (u : R) * r = v * (s : R) :=
+  exists_ore_of_nonsingular hsemi (isLeftNonsingular_of_semiprime hsemi hacc) hdim r s
 
 end Goldie
 

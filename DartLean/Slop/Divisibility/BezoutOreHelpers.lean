@@ -154,7 +154,7 @@ theorem H_of_P_94_right (hore : P_94.right R) (d y : R)
     (hd : d ∈ nonZeroDivisors R) (hyd : y * d ∈ nonZeroDivisors R) (w : R) (hw : y * w = 0) :
     w = 0 := by
   obtain ⟨inst⟩ := hore
-  set D : nonZeroDivisors Rᵐᵒᵖ := ⟨MulOpposite.op d, DartLean.OreCentralMultiple.op_mem_nonZeroDivisors hd⟩
+  set D : nonZeroDivisors Rᵐᵒᵖ := ⟨MulOpposite.op d, DartLean.op_mem_nonZeroDivisors hd⟩
   have he := inst.ore_eq (MulOpposite.op w) D
   set D' := inst.oreDenom (MulOpposite.op w) D
   set N := inst.oreNum (MulOpposite.op w) D
@@ -163,7 +163,7 @@ theorem H_of_P_94_right (hore : P_94.right R) (d y : R)
   have hN : N.unop = 0 := (mem_nonZeroDivisors_iff.mp hyd).1 _ (by
     rw [mul_assoc, ← he', ← mul_assoc, hw, zero_mul])
   rw [hN, mul_zero] at he'
-  exact (mem_nonZeroDivisors_iff.mp (DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors D'.property)).2 w he'
+  exact (mem_nonZeroDivisors_iff.mp (DartLean.unop_mem_nonZeroDivisors D'.property)).2 w he'
 
 /-! ## Left chain rings: regularity of square matrices (T_100921)
 

@@ -14,7 +14,7 @@ It is the cross-side companion of `T_100262` (same-side Goldie and McCoy); toget
 `T_100700_or`: a semiprime left Goldie ring which is McCoy on either side is reduced.
 
 **Proof** (`McCoyMatrix.isReduced_of_P_11_of_P_86_left_of_P_156_right`).  The classical left
-quotient ring `Q` is semisimple (Goldie; `OreGoldie.isSemisimpleRing_of_goldie`).  If `a² = 0 ≠ a`
+quotient ring `Q` is semisimple (Goldie; `GoldieSemiprime.isSemisimpleRing_oreLocalization`).  If `a² = 0 ≠ a`
 in `R`, then `Q a = Q ε` for an idempotent `ε = c a`, and with `s₁ = ε c`, `E = a s₁`,
 `u = (1 - E) s₁` we have `u E = u`, `E u = 0`, `a u = E ≠ 0`.  So `f = (1 - E) + u t`,
 `g = E - u t` satisfy `f g = 0` in `Q[t]` while the coefficients of `f` have no common nonzero

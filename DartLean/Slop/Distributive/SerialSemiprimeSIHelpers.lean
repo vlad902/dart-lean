@@ -254,7 +254,7 @@ noncomputable def chainData {S : Type u} [Ring S] [IsLocalRing S] (hrc : Uniseri
             _ = b * r * a * u := by simp only [mul_assoc]
             _ = 0 := by rw [hba r, zero_mul]
       rcases this with h | h <;> simp [h]
-    cosets := fun {ι} w z hch => by
+    cosets := fun {ι} w z _ hch => by
       have hfin : ∀ s : Finset ι, ∃ x : Sᵐᵒᵖ, ∀ i ∈ s,
           x - MulOpposite.op (w i) ∈ Ideal.span {MulOpposite.op (z i)} := by
         intro s

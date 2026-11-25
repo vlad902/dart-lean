@@ -57,7 +57,8 @@ Write `J = Ring.jacobson R`, so `J` is nilpotent and `R ⧸ J` is semisimple.
    (Eckmann–Schopf, `DartLean.IsInjectiveHull.linearEquiv`), hence have isomorphic tops.  So `φ`
    is injective on isomorphism classes of tops, and the index set is finite, so it is surjective
    (`exists_rel_of_finite`): **every** simple module — every top — is isomorphic to some socle
-   `S i ≤ R`, which is the Kasch condition.
+   `S i ≤ R`, which is the Kasch condition.  Steps 1–4 up to the counting are packaged as
+   `exists_nakayama_data`.
 
 ## Relation to the rest of the `Slop/` layer
 
@@ -480,6 +481,44 @@ theorem exists_isSimpleModule_isEssentialIn (inj : Module.Injective R R) {e : R}
   obtain ⟨S, hSL, hSsimple, hS0⟩ := exists_isSimpleModule_le_of_isSemiprimaryRing hne
   exact ⟨S, hSsimple, isEssentialIn_of_isUniformModule huni hSL hS0⟩
 
+/-- **The Nakayama data of a semiprimary, left self-injective ring.**  A complete family of
+orthogonal idempotents `e i` with simple tops `R ⧸ topKernel R (e i)`, simple essential socles
+`S i ≤ R (e i)`, and a map `ν` with `top (e (ν i)) ≅ S i` that is injective on isomorphism classes
+of tops (`r i j` = "the tops of `e i` and `e j` are isomorphic"). -/
+theorem exists_nakayama_data (inj : Module.Injective R R) :
+    ∃ (n : ℕ) (e : Fin n → R) (S : Fin n → Ideal R) (ν : Fin n → Fin n),
+      CompleteOrthogonalIdempotents e ∧ (∀ i, (topKernel R (e i)).IsMaximal) ∧
+      (∀ i, IsSimpleModule R ↥(S i) ∧ IsEssentialIn (S i) (Ideal.span {e i})) ∧
+      (∀ i, Nonempty ((R ⧸ topKernel R (e (ν i))) ≃ₗ[R] ↥(S i))) ∧
+      ∀ i j, Nonempty ((R ⧸ topKernel R (e (ν i))) ≃ₗ[R] (R ⧸ topKernel R (e (ν j)))) →
+        Nonempty ((R ⧸ topKernel R (e i)) ≃ₗ[R] (R ⧸ topKernel R (e j))) := by
+  classical
+  obtain ⟨n, e, hcomp, hmaxi⟩ := exists_completeOrthogonalIdempotents_isMaximal_topKernel R
+  have hprim : ∀ i, TauCeti.IsPrimitiveIdempotent (e i) := fun i =>
+    isPrimitiveIdempotent_of_isMaximal_topKernel (hcomp.idem i) (hmaxi i)
+  have hLinj : ∀ i, Module.Injective R ↥(Ideal.span {e i} : Ideal R) := fun i =>
+    injective_of_isCompl inj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i))
+  choose S hSsimple hSess using fun i => exists_isSimpleModule_isEssentialIn inj (hprim i)
+  have hφex : ∀ i, ∃ k, Nonempty ((R ⧸ topKernel R (e k)) ≃ₗ[R] ↥(S i)) := by
+    intro i
+    have := hSsimple i
+    exact exists_linearEquiv_quotient_topKernel hcomp hmaxi ↥(S i)
+  choose φ hφ using hφex
+  have htop : ∀ i j,
+      Nonempty (↥(Ideal.span {e i} : Ideal R) ≃ₗ[R] ↥(Ideal.span {e j} : Ideal R)) →
+        Nonempty ((R ⧸ topKernel R (e i)) ≃ₗ[R] (R ⧸ topKernel R (e j))) := by
+    rintro i j ⟨f⟩
+    obtain ⟨u⟩ := nonempty_quotTopKernel_equiv (hcomp.idem i)
+    obtain ⟨v⟩ := nonempty_quotTopKernel_equiv (hcomp.idem j)
+    obtain ⟨w⟩ := nonempty_quotSmulTop_equiv_of_linearEquiv f
+    exact ⟨u.trans (w.trans v.symm)⟩
+  refine ⟨n, e, S, φ, hcomp, hmaxi, fun i => ⟨hSsimple i, hSess i⟩, hφ, ?_⟩
+  rintro i j ⟨f⟩
+  obtain ⟨fi⟩ := hφ i
+  obtain ⟨fj⟩ := hφ j
+  exact htop i j (nonempty_linearEquiv_of_linearEquiv_of_isEssentialIn (hSess i) (hSess j)
+    (hLinj i) (hLinj j) (fi.symm.trans (f.trans fj)))
+
 /-- **The left Kasch condition for a semiprimary, left self-injective ring**: every maximal left
 ideal `m` has a nonzero right annihilator, i.e. every simple left module embeds into `_R R`.
 (A left Artinian ring is semiprimary, so this covers the classical statement; the extra generality
@@ -499,35 +538,11 @@ classes (`exists_rel_of_finite`): every top — that is, every simple module, in
 `R ⧸ m` — is isomorphic to some socle `S i ≤ R`. -/
 theorem exists_ne_zero_forall_mul_eq_zero_of_injective (inj : Module.Injective R R)
     (m : Ideal R) (hm : m.IsMaximal) : ∃ c : R, c ≠ 0 ∧ ∀ x ∈ m, x * c = 0 := by
-  classical
-  obtain ⟨n, e, hcomp, hmaxi⟩ := exists_completeOrthogonalIdempotents_isMaximal_topKernel R
-  have hprim : ∀ i, TauCeti.IsPrimitiveIdempotent (e i) := fun i =>
-    isPrimitiveIdempotent_of_isMaximal_topKernel (hcomp.idem i) (hmaxi i)
-  have hLinj : ∀ i, Module.Injective R ↥(Ideal.span {e i} : Ideal R) := fun i =>
-    injective_of_isCompl inj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i))
-  choose S hSsimple hSess using fun i => exists_isSimpleModule_isEssentialIn inj (hprim i)
-  have hφex : ∀ i, ∃ k, Nonempty ((R ⧸ topKernel R (e k)) ≃ₗ[R] ↥(S i)) := by
-    intro i
-    have := hSsimple i
-    exact exists_linearEquiv_quotient_topKernel hcomp hmaxi ↥(S i)
-  choose φ hφ using hφex
+  obtain ⟨n, e, S, φ, hcomp, hmaxi, -, hφ, hkey⟩ := exists_nakayama_data inj
   set r : Fin n → Fin n → Prop := fun i j =>
     Nonempty ((R ⧸ topKernel R (e i)) ≃ₗ[R] (R ⧸ topKernel R (e j))) with hrdef
   have hr : Equivalence r :=
     ⟨fun i => ⟨LinearEquiv.refl _ _⟩, fun ⟨f⟩ => ⟨f.symm⟩, fun ⟨f⟩ ⟨g⟩ => ⟨f.trans g⟩⟩
-  have htop : ∀ i j,
-      Nonempty (↥(Ideal.span {e i} : Ideal R) ≃ₗ[R] ↥(Ideal.span {e j} : Ideal R)) → r i j := by
-    rintro i j ⟨f⟩
-    obtain ⟨u⟩ := nonempty_quotTopKernel_equiv (hcomp.idem i)
-    obtain ⟨v⟩ := nonempty_quotTopKernel_equiv (hcomp.idem j)
-    obtain ⟨w⟩ := nonempty_quotSmulTop_equiv_of_linearEquiv f
-    exact ⟨u.trans (w.trans v.symm)⟩
-  have hkey : ∀ i j, r (φ i) (φ j) → r i j := by
-    rintro i j ⟨f⟩
-    obtain ⟨fi⟩ := hφ i
-    obtain ⟨fj⟩ := hφ j
-    exact htop i j (nonempty_linearEquiv_of_linearEquiv_of_isEssentialIn (hSess i) (hSess j)
-      (hLinj i) (hLinj j) (fi.symm.trans (f.trans fj)))
   have hmsimple : IsSimpleModule R (R ⧸ m) :=
     isSimpleModule_iff_isCoatom.mpr (Ideal.isMaximal_def.mp hm)
   obtain ⟨k, ⟨fk⟩⟩ := exists_linearEquiv_quotient_topKernel hcomp hmaxi (R ⧸ m)

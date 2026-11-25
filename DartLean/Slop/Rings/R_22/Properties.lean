@@ -789,10 +789,10 @@ theorem not_P_94_right_R_22 : ¬ P_94.right R_22 := by
   intro h
   obtain ⟨-, hore⟩ := OreLocalization.nonempty_oreSet_iff.mp h
   have hs : nf (X + 2) 0 ∈ nonZeroDivisors R_22 := mem_nonZeroDivisors_of_coeff (by simp)
-  obtain ⟨r', s', heq⟩ := hore (op y) ⟨op (nf (X + 2) 0), DartLean.OreCentralMultiple.op_mem_nonZeroDivisors hs⟩
+  obtain ⟨r', s', heq⟩ := hore (op y) ⟨op (nf (X + 2) 0), DartLean.op_mem_nonZeroDivisors hs⟩
   have heq' := congrArg unop heq
   simp only [unop_mul, unop_op] at heq'
-  have hs'mem := DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors s'.property
+  have hs'mem := DartLean.unop_mem_nonZeroDivisors s'.property
   obtain ⟨a, b, hab⟩ := exists_nf (unop (s' : R_22ᵐᵒᵖ))
   obtain ⟨c, d, hcd⟩ := exists_nf (unop r')
   rw [hab, hcd, y_mul_nf, nf_mul, nf_eq_iff] at heq'

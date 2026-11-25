@@ -282,7 +282,7 @@ theorem exists_mul_ne_zero {k : B} (hk : k ∈ W) (hk0 : k ≠ 0) :
   have hdd : d' = op (π d) := by rw [hd]; rfl
   have hkd : k * d = 0 := (hmemE d).mp (hdd ▸ hd'E)
   have hdreg : π d ∈ nonZeroDivisors (B ⧸ W) := by
-    have := PIROre.unop_mem_nonZeroDivisors' hd'reg
+    have := DartLean.unop_mem_nonZeroDivisors hd'reg
     rwa [hdd] at this
   -- right multiplication by `d` is injective on `W`
   let φ : W →ₗ[B] W := (LinearMap.mulRight B d).restrict fun x hx => W.mul_mem_right d hx
@@ -461,10 +461,10 @@ theorem isSemisimpleRing_of_qc [Nontrivial B]
     intro q
     obtain ⟨a, s, h⟩ := GoldieQuotient.exists_mul_eq q
     obtain ⟨s', hs', r', hore⟩ := OreGoldie.exists_ore (R := Bᵐᵒᵖ) (op a)
-      ⟨op (s : B), OreGoldie.op_mem_nonZeroDivisors s.property⟩
+      ⟨op (s : B), DartLean.op_mem_nonZeroDivisors s.property⟩
     have hore' : a * s'.unop = (s : B) * r'.unop := by
       simpa using congrArg unop hore
-    refine ⟨s'.unop, OreGoldie.unop_mem_nonZeroDivisors hs', r'.unop, ?_⟩
+    refine ⟨s'.unop, DartLean.unop_mem_nonZeroDivisors hs', r'.unop, ?_⟩
     apply (GoldieQuotient.isUnit_ι s).mul_right_injective
     change ι (s : B) * (q * ι s'.unop) = ι (s : B) * ι r'.unop
     rw [← mul_assoc, h, ← map_mul, hore', map_mul]

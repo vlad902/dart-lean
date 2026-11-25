@@ -74,7 +74,7 @@ theorem mem_nonZeroDivisors_of_right {c : B} (hc : ∀ x, c * x = 0 → x = 0) :
   have := Goldie.mem_nonZeroDivisors_of_leftAnnihilator_eq_bot (R := Bᵐᵒᵖ) h85B
     (isLeftNonsingular_op hprimeB) (a := op c) fun x hx =>
       unop_injective (hc _ (by simpa using congrArg unop hx))
-  simpa using PIROre.unop_mem_nonZeroDivisors' this
+  simpa using DartLean.unop_mem_nonZeroDivisors this
 
 /-- **Comaximal right Ore relations** in a prime left PIR with finite right uniform dimension:
 for `a` and regular `s` there are `t` regular and `b` with `a t = s b` and `B b + B t = B`. -/
@@ -252,7 +252,7 @@ theorem exists_mul_eq {s : R} (hs : s ∈ nonZeroDivisors R) {p : R} (hp : p ∈
     (isLeftNonsingular_op hprimeB) h85B hI
   obtain ⟨x, hxJ, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ hsurj).mp hyI
   have hd : π (unop x) ∈ nonZeroDivisors (R ⧸ P) := by
-    simpa using PIROre.unop_mem_nonZeroDivisors' hyreg
+    simpa using DartLean.unop_mem_nonZeroDivisors hyreg
   rw [hJ, Submodule.mem_comap] at hxJ
   obtain ⟨z', hz'⟩ := hxJ
   have e1 : s * unop z' = p * unop x := by

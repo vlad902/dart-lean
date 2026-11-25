@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,89)
+hyps: ring_deduced("has",3,64) AND ring_deduced("has",2,85)
+readable: ring is Noetherian on the right AND ring has finite uniform dimension on the left ===>
+  ring is ACC annihilator on the left
+symmetric: false
+variety: 0

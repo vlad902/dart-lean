@@ -38,12 +38,16 @@ open FibredChain
 
 variable {S : Type u} [Ring S]
 
-/-- Elementwise hypotheses for T_100967. -/
-structure Hyp (S : Type u) [Ring S] : Prop where
+/-- Elementwise hypotheses of T_100967 without semiprimeness: idempotents are central,
+Stephenson's criterion, left self-injectivity (shared with T_101316). -/
+structure Hyp0 (S : Type u) [Ring S] : Prop where
   ab : ∀ e : S, IsIdempotentElem e → ∀ r, e * r = r * e
   st : ∀ a b : S, ∃ x, (∃ r, a * x = b * r) ∧ ∃ r, b * (1 - x) = a * r
-  sp : P_11 S
   inj : Module.Injective S S
+
+/-- Elementwise hypotheses for T_100967. -/
+structure Hyp (S : Type u) [Ring S] : Prop extends Hyp0 S where
+  sp : P_11 S
 
 /-- **Baer, elementwise.**  If every finite left relation among the `v i` holds among the `w i`,
 then some `c` has `v i * c = w i` for all `i`. -/
@@ -77,68 +81,12 @@ theorem isJ_of_mem_jacobson {t : S} (ht : t ∈ Ring.jacobson S) : IsJ t := fun 
     Submodule.neg_mem _ (Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ ht))
   simpa [sub_eq_add_neg] using isUnit_one_sub_of_mem_jacobson hm
 
-variable (h : Hyp S)
+section Hyp0
+
+variable (h : Hyp0 S)
 include h
 
 theorem isCI_of_idem {e : S} (he : IsIdempotentElem e) : IsCI e := ⟨he, h.ab e he⟩
-
-/-- The annihilator idempotent of `a`: `a r c = 0` for all `r`, and `k c = k` whenever
-`a R k = 0`. -/
-theorem exists_annIdem (a : S) :
-    ∃ c, (∀ r, a * r * c = 0) ∧ ∀ k, (∀ r, a * r * k = 0) → k * c = k := by
-  classical
-  let ι := S ⊕ {k : S // ∀ r, a * r * k = 0}
-  let v : ι → S := Sum.elim (fun r => a * r) (fun k => k.val)
-  let w : ι → S := Sum.elim (fun _ => 0) (fun k => k.val)
-  obtain ⟨c, hc⟩ := baer_mul h.inj v w fun t ht => by
-    set m := ∑ i ∈ t.support, t i * w i
-    have hmK : ∀ r, a * r * m = 0 := fun r => by
-      rw [Finset.mul_sum]
-      refine Finset.sum_eq_zero fun i _ => ?_
-      rcases i with r' | k
-      · simp [w]
-      · change a * r * (t _ * k.val) = 0
-        rw [← mul_assoc, mul_assoc a r, k.property]
-    have hdiff : m = ∑ i ∈ t.support, t i * (w i - v i) := by
-      simp only [mul_sub, Finset.sum_sub_distrib, ht, sub_zero, m]
-    refine h.sp m fun r => ?_
-    calc m * r * m = ∑ i ∈ t.support, t i * (w i - v i) * r * m := by
-          nth_rewrite 1 [hdiff]
-          rw [Finset.sum_mul, Finset.sum_mul]
-      _ = 0 := Finset.sum_eq_zero fun i _ => by
-          rcases i with r' | k
-          · change t _ * (0 - a * r') * r * m = 0
-            rw [zero_sub, mul_neg, neg_mul, neg_mul, neg_eq_zero, mul_assoc, mul_assoc,
-              show a * r' * (r * m) = a * (r' * r) * m by simp only [mul_assoc], hmK, mul_zero]
-          · change t _ * (k.val - k.val) * r * m = 0
-            rw [sub_self, mul_zero, zero_mul, zero_mul]
-  exact ⟨c, fun r => hc (Sum.inl r), fun k hk => hc (Sum.inr ⟨k, hk⟩)⟩
-
-/-- The annihilator idempotent. -/
-noncomputable def annIdem (a : S) : S := (exists_annIdem h a).choose
-
-theorem annIdem_spec1 (a r : S) : a * r * annIdem h a = 0 := (exists_annIdem h a).choose_spec.1 r
-
-theorem annIdem_spec2 (a : S) {k : S} (hk : ∀ r, a * r * k = 0) : k * annIdem h a = k :=
-  (exists_annIdem h a).choose_spec.2 k hk
-
-theorem annIdem_isCI (a : S) : IsCI (annIdem h a) :=
-  isCI_of_idem h (annIdem_spec2 h a (annIdem_spec1 h a))
-
-theorem mul_one_sub_annIdem (a : S) : a * (1 - annIdem h a) = a := by
-  have := annIdem_spec1 h a 1
-  rw [mul_one] at this
-  rw [mul_sub, mul_one, this, sub_zero]
-
-theorem one_sub_annIdem_le (a e : S) (he : IsCI e) (hae : a * e = a) :
-    (1 - annIdem h a) * e = 1 - annIdem h a := by
-  set c := annIdem h a
-  have hc := annIdem_isCI h a
-  have h1 : (1 - e) * c = 1 - e := annIdem_spec2 h a fun r => by
-    rw [mul_sub, mul_one, mul_assoc a r e, ← he.2 r, ← mul_assoc, hae, sub_self]
-  have h2 : c * (1 - e) = 1 - e := by rw [hc.2]; exact h1
-  calc (1 - c) * e = e - (c - c * (1 - e)) := by noncomm_ring
-    _ = 1 - c := by rw [h2]; abel
 
 /-- `Stephenson + semiregular + abelian ⟹ comparability (F3)`. -/
 theorem compare (a b : S) :
@@ -223,19 +171,82 @@ theorem glue (D : Set S) (hD : ∀ d ∈ D, IsCI d) (hpw : D.Pairwise (fun d d' 
     rw [← (hD _ d.property).2, ← mul_assoc, h0, zero_mul]
   exact ⟨c, fun d hd => by rw [← (hD d hd).2, hc ⟨d, hd⟩]⟩
 
+end Hyp0
+
+variable (h : Hyp S)
+include h
+
+/-- The annihilator idempotent of `a`: `a r c = 0` for all `r`, and `k c = k` whenever
+`a R k = 0`. -/
+theorem exists_annIdem (a : S) :
+    ∃ c, (∀ r, a * r * c = 0) ∧ ∀ k, (∀ r, a * r * k = 0) → k * c = k := by
+  classical
+  let ι := S ⊕ {k : S // ∀ r, a * r * k = 0}
+  let v : ι → S := Sum.elim (fun r => a * r) (fun k => k.val)
+  let w : ι → S := Sum.elim (fun _ => 0) (fun k => k.val)
+  obtain ⟨c, hc⟩ := baer_mul h.inj v w fun t ht => by
+    set m := ∑ i ∈ t.support, t i * w i
+    have hmK : ∀ r, a * r * m = 0 := fun r => by
+      rw [Finset.mul_sum]
+      refine Finset.sum_eq_zero fun i _ => ?_
+      rcases i with r' | k
+      · simp [w]
+      · change a * r * (t _ * k.val) = 0
+        rw [← mul_assoc, mul_assoc a r, k.property]
+    have hdiff : m = ∑ i ∈ t.support, t i * (w i - v i) := by
+      simp only [mul_sub, Finset.sum_sub_distrib, ht, sub_zero, m]
+    refine h.sp m fun r => ?_
+    calc m * r * m = ∑ i ∈ t.support, t i * (w i - v i) * r * m := by
+          nth_rewrite 1 [hdiff]
+          rw [Finset.sum_mul, Finset.sum_mul]
+      _ = 0 := Finset.sum_eq_zero fun i _ => by
+          rcases i with r' | k
+          · change t _ * (0 - a * r') * r * m = 0
+            rw [zero_sub, mul_neg, neg_mul, neg_mul, neg_eq_zero, mul_assoc, mul_assoc,
+              show a * r' * (r * m) = a * (r' * r) * m by simp only [mul_assoc], hmK, mul_zero]
+          · change t _ * (k.val - k.val) * r * m = 0
+            rw [sub_self, mul_zero, zero_mul, zero_mul]
+  exact ⟨c, fun r => hc (Sum.inl r), fun k hk => hc (Sum.inr ⟨k, hk⟩)⟩
+
+/-- The annihilator idempotent. -/
+noncomputable def annIdem (a : S) : S := (exists_annIdem h a).choose
+
+theorem annIdem_spec1 (a r : S) : a * r * annIdem h a = 0 := (exists_annIdem h a).choose_spec.1 r
+
+theorem annIdem_spec2 (a : S) {k : S} (hk : ∀ r, a * r * k = 0) : k * annIdem h a = k :=
+  (exists_annIdem h a).choose_spec.2 k hk
+
+theorem annIdem_isCI (a : S) : IsCI (annIdem h a) :=
+  isCI_of_idem h.toHyp0 (annIdem_spec2 h a (annIdem_spec1 h a))
+
+theorem mul_one_sub_annIdem (a : S) : a * (1 - annIdem h a) = a := by
+  have := annIdem_spec1 h a 1
+  rw [mul_one] at this
+  rw [mul_sub, mul_one, this, sub_zero]
+
+theorem one_sub_annIdem_le (a e : S) (he : IsCI e) (hae : a * e = a) :
+    (1 - annIdem h a) * e = 1 - annIdem h a := by
+  set c := annIdem h a
+  have hc := annIdem_isCI h a
+  have h1 : (1 - e) * c = 1 - e := annIdem_spec2 h a fun r => by
+    rw [mul_sub, mul_one, mul_assoc a r e, ← he.2 r, ← mul_assoc, hae, sub_self]
+  have h2 : c * (1 - e) = 1 - e := by rw [hc.2]; exact h1
+  calc (1 - c) * e = e - (c - c * (1 - e)) := by noncomm_ring
+    _ = 1 - c := by rw [h2]; abel
+
 /-- The fibred chain data of a ring satisfying `Hyp`. -/
 noncomputable def data : FibredChainData S where
   supp a := 1 - annIdem h a
   supp_ci a := (annIdem_isCI h a).one_sub
   mul_supp a := mul_one_sub_annIdem h a
   supp_le a e he hae := one_sub_annIdem_le h a e he hae
-  glue := glue h
-  compare := compare h
+  glue := glue h.toHyp0
+  compare := compare h.toHyp0
   prime a b hab := by
     have hb : b * annIdem h a = b := annIdem_spec2 h a hab
     have h1 := one_sub_annIdem_le h b (annIdem h a) (annIdem_isCI h a) hb
     rw [sub_mul, one_mul, (annIdem_isCI h a).2, h1, sub_self]
-  cosets := cosets h
+  cosets w z _ := cosets h.toHyp0 w z
 
 theorem data_supp (a : S) : (data h).supp a = 1 - annIdem h a := rfl
 
@@ -343,7 +354,7 @@ theorem jacobson_eq_zero (h : Hyp R) {c : R} (hc : c ∈ Ring.jacobson R) : c = 
     have hs := DS.supp_ci T
     have h1 : t * (DS.supp T).val = t := congrArg Subtype.val (DS.mul_supp T)
     have hs1 : IsIdempotentElem (DS.supp T).val := congrArg Subtype.val hs.1
-    have hsc := isCI_of_idem h hs1
+    have hsc := isCI_of_idem h.toHyp0 hs1
     have h2 : D.supp t * (DS.supp T).val = D.supp t := D.supp_le t _ hsc h1
     have h3 : (DS.supp T).val * D.supp t = (DS.supp T).val := Corner.val_mul he _
     apply Subtype.ext
@@ -365,8 +376,8 @@ theorem isVonNeumannRegular (h : Hyp R) : IsVonNeumannRegular R := by
   exact sub_eq_zero.mp (jacobson_eq_zero h this)
 
 open MulOpposite in
-/-- The DaRT hypotheses of T_100967 give `Hyp`. -/
-theorem hyp_of (h104 : P_104.right R) (h11 : P_11 R) (h80 : P_80.left R) : Hyp R where
+/-- Right distributive ∧ left self-injective give `Hyp0`. -/
+theorem hyp0_of (h104 : P_104.right R) (h80 : P_80.left R) : Hyp0 R where
   ab e he r := by
     have := DistributiveHelpers.idem_comm (R := Rᵐᵒᵖ) h104 (e := op e)
       (by change op e * op e = op e; rw [← op_mul, he.eq]) (op r)
@@ -377,8 +388,11 @@ theorem hyp_of (h104 : P_104.right R) (h11 : P_11 R) (h80 : P_80.left R) : Hyp R
     refine ⟨unop α, ⟨unop c, ?_⟩, ⟨unop d, ?_⟩⟩
     · have := congrArg unop h1; simpa using this
     · have := congrArg unop h2; simpa using this
-  sp := h11
   inj := h80
+
+/-- The DaRT hypotheses of T_100967 give `Hyp`. -/
+theorem hyp_of (h104 : P_104.right R) (h11 : P_11 R) (h80 : P_80.left R) : Hyp R :=
+  { hyp0_of h104 h80 with sp := h11 }
 
 end Main
 

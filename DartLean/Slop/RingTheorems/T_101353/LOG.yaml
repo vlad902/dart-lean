@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,80)
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",2,108) AND ring_deduced("lacks",2,105)
+readable: ring is top simple AND ring is FI-injective on the left AND ring is not uniform on the left
+  ===> ring is self-injective on the left
+symmetric: false
+variety: 0

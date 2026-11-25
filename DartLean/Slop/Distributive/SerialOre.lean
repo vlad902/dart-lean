@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Distributive.NoetherianSerial
 public import DartLean.Slop.RingProperties.P_94.Def
 public import Mathlib.GroupTheory.OrderOfElement
@@ -806,20 +807,6 @@ theorem P_94_left_of_forall_exists {R : Type u} [Ring R]
     oreNum := fun r s ↦ r' r s s.property
     oreDenom := fun r s ↦ ⟨s' r s s.property, hs' r s s.property⟩
     ore_eq := fun r s ↦ hr' r s s.property }⟩
-
-theorem op_mem_nonZeroDivisors {R : Type*} [Ring R] {x : R} (hx : x ∈ nonZeroDivisors R) :
-    op x ∈ nonZeroDivisors Rᵐᵒᵖ := by
-  rw [mem_nonZeroDivisors_iff] at hx ⊢
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · exact unop_injective (hx.2 _ (op_injective (by simpa using hy)))
-  · exact unop_injective (hx.1 _ (op_injective (by simpa using hy)))
-
-theorem unop_mem_nonZeroDivisors {R : Type*} [Ring R] {x : Rᵐᵒᵖ}
-    (hx : x ∈ nonZeroDivisors Rᵐᵒᵖ) : unop x ∈ nonZeroDivisors R := by
-  rw [mem_nonZeroDivisors_iff] at hx ⊢
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · exact op_injective (hx.2 _ (unop_injective (by simpa using hy)))
-  · exact op_injective (hx.1 _ (unop_injective (by simpa using hy)))
 
 variable {e : ι → A}
 

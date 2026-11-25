@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94) AND ring_deduced("has",3,94)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",2,96) AND ring_deduced("has",0,47)
+readable: ring is left FPF and left quasi-duo and exchange ===> ring is left and right Ore
+symmetric: false
+variety: 0

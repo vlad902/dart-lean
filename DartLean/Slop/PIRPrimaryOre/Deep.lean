@@ -473,7 +473,7 @@ theorem isUnit_of_mem_nonZeroDivisors {w : B} (hw : W = span {w}) {k : ℕ}
     (P_11.symmetric_iff (B ⧸ W)).mp (Goldie.semiprime_of_prime hprimeA)
   obtain ⟨δ, ⟨a, ha⟩, hδ⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential hsemiOp
     (isLeftNonsingular_op hprimeA) h85A hZess
-  obtain ⟨u, hu⟩ := hρunit _ (PIROre.unop_mem_nonZeroDivisors' hδ)
+  obtain ⟨u, hu⟩ := hρunit _ (DartLean.unop_mem_nonZeroDivisors hδ)
   have h1 : π c₀ * (a * ↑u⁻¹) = 1 := by
     rw [← mul_assoc, ← ha, ← hu, Units.mul_inv]
   exact ⟨⟨_, _, h1, IsDedekindFiniteMonoid.mul_eq_one_symm h1⟩, rfl⟩

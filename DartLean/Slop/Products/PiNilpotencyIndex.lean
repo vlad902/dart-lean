@@ -2,6 +2,7 @@ module
 
 
 public import DartLean.Slop.Products.PiIdealLattice
+public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 import Mathlib.Tactic.Continuity.Init
 import Mathlib.Tactic.Positivity.Finset
 import TauCeti.RingTheory.Jacobson.Basic
@@ -36,7 +37,7 @@ The file has three parts:
   `exists_pow_mul_mul_pow`) — every finite ring is strongly π-regular and π-regular (its
   Jacobson radical is nilpotent by Mathlib's `IsArtinianRing.isNilpotent_jacobson`);
 * **generic radical facts** (`isNilpotent_of_mem`, `mem_jacobson_of_isNilpotent`,
-  `isUnit_one_sub_of_mem_jacobson`, `Ideal.list_prod_mem_pow`);
+  `Ideal.list_prod_mem_pow`);
 * **the family itself** and its two key facts, `twoElt_mem_jacobson` and
   `not_isNilpotent_twoElt`, plus the packaged `pow_ne_pow_mul` used by the two π-regularity
   refutations.
@@ -104,12 +105,6 @@ theorem mem_jacobson_of_isNilpotent {R : Type*} [CommRing R] {x : R} (hx : IsNil
   intro y
   obtain ⟨n, hn⟩ := hx
   exact IsNilpotent.isUnit_one_add ⟨n, by rw [mul_pow, hn, mul_zero]⟩
-
-/-- `1 - z` is a unit whenever `z` lies in the Jacobson radical. -/
-theorem isUnit_one_sub_of_mem_jacobson {R : Type*} [Ring R] {z : R}
-    (hz : z ∈ Ring.jacobson R) : IsUnit (1 - z) := by
-  have h := TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hz (-1)
-  simpa [sub_eq_add_neg] using h
 
 /-- **A nilpotent Jacobson radical is left T-nilpotent** (`P_21 → P_97`): a product of enough
 elements of `J` already lies in a vanishing power of `J`. -/

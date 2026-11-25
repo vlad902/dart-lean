@@ -481,14 +481,14 @@ theorem not_nonempty_oreSet_op_aux {R : Type*} [Ring R] [Nontrivial R] {X X' : R
     (key : ∀ D N : R, X * D = X' * N → D * D = 0) :
     ¬ Nonempty (OreLocalization.OreSet (nonZeroDivisors Rᵐᵒᵖ)) := by
   rintro ⟨inst⟩
-  have hmem : (op X') ∈ nonZeroDivisors Rᵐᵒᵖ := DartLean.OreCentralMultiple.op_mem_nonZeroDivisors hX'
+  have hmem : (op X') ∈ nonZeroDivisors Rᵐᵒᵖ := DartLean.op_mem_nonZeroDivisors hX'
   have hore := inst.ore_eq (op X) ⟨op X', hmem⟩
   set dd := inst.oreDenom (op X) ⟨op X', hmem⟩ with hdd
   set nn := inst.oreNum (op X) ⟨op X', hmem⟩ with hnn
   have h1 : X * (dd : Rᵐᵒᵖ).unop = X' * nn.unop := by
     have := congrArg MulOpposite.unop hore
     simpa using this
-  have h3 := DartLean.OreCentralMultiple.unop_mem_nonZeroDivisors dd.property
+  have h3 := DartLean.unop_mem_nonZeroDivisors dd.property
   have hL : ∀ y : R, (dd : Rᵐᵒᵖ).unop * y = 0 → y = 0 := (Submonoid.mem_inf.mp h3).1
   have h4 : (dd : Rᵐᵒᵖ).unop = 0 := hL _ (key _ _ h1)
   exact one_ne_zero (hL 1 (by rw [h4, zero_mul]))

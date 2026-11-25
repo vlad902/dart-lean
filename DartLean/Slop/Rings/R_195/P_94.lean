@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Rings.R_195.Basics
 
@@ -156,34 +157,6 @@ theorem z_eq_one_of_isRegular {a c w : ℤ} {b d u v z : ZMod 2}
     rw [e195_eq_zero_iff] at h0
     exact one_ne_zero h0.2.2.2.2.2.2.2
   · exact hz1
-
-/-! ### Transporting `nonZeroDivisors` through `MulOpposite` -/
-
-theorem op_mem_nonZeroDivisors {x : R_195} (hx : x ∈ nonZeroDivisors R_195) :
-    MulOpposite.op x ∈ nonZeroDivisors R_195ᵐᵒᵖ := by
-  obtain ⟨hL, hR⟩ := mem_nonZeroDivisors_iff.mp hx
-  rw [mem_nonZeroDivisors_iff]
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have h : y.unop * x = 0 := by
-      have := congrArg MulOpposite.unop hy
-      simpa using this
-    exact MulOpposite.unop_injective (by simpa using hR _ h)
-  · have h : x * y.unop = 0 := by
-      have := congrArg MulOpposite.unop hy
-      simpa using this
-    exact MulOpposite.unop_injective (by simpa using hL _ h)
-
-theorem unop_mem_nonZeroDivisors {x : R_195ᵐᵒᵖ} (hx : x ∈ nonZeroDivisors R_195ᵐᵒᵖ) :
-    x.unop ∈ nonZeroDivisors R_195 := by
-  obtain ⟨hL, hR⟩ := mem_nonZeroDivisors_iff.mp hx
-  rw [mem_nonZeroDivisors_iff]
-  refine ⟨fun y hy => ?_, fun y hy => ?_⟩
-  · have h : MulOpposite.op y * x = 0 := by
-      apply MulOpposite.unop_injective; simpa using hy
-    exact congrArg MulOpposite.unop (hR _ h)
-  · have h : x * MulOpposite.op y = 0 := by
-      apply MulOpposite.unop_injective; simpa using hy
-    exact congrArg MulOpposite.unop (hL _ h)
 
 /-! ### The explicit right-Ore construction -/
 

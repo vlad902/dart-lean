@@ -4,7 +4,7 @@ public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.Distributive.DistributiveGoldieOre
 public import DartLean.Slop.RingTheorems.T_100912
 public import DartLean.Slop.RingTheorems.T_101078
-public import DartLean.Slop.RingProperties.P_36.Meta
+public import DartLean.Slop.RingProperties.P_35.Meta
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.RingProperties.P_94.Meta
 public import DartLean.Slop.RingTheorems.T_101123
@@ -711,12 +711,12 @@ theorem exists_decomposition (hd : P_104.left A) (hfin : {P : Set A | IsMinCP P}
   exact (sub_eq_zero.mp h0).symm
 
 /-- **Assembly.** A left distributive ring with right ACCP, finitely many minimal cp ideals with
-nil intersection, which is symmetric or has finitely many maximal left ideals, has ACC on left
-annihilators, is left Ore and is left coherent. -/
+nil intersection, which is reversible (e.g. symmetric) or has finitely many maximal left ideals,
+has ACC on left annihilators, is left Ore and is left coherent. -/
 theorem P_89_P_94_P_87_left_of_finite (hd : P_104.left A) (h88 : P_88.right A)
     (hfin : {P : Set A | IsMinCP P}.Finite)
     (hnil : ∀ z : A, (∀ P : Set A, IsMinCP P → z ∈ P) → IsNilpotent z)
-    (hkey : P_36 A ∨ {M : Ideal A | M.IsMaximal}.Finite) :
+    (hkey : P_35 A ∨ {M : Ideal A | M.IsMaximal}.Finite) :
     P_89.left A ∧ P_94.left A ∧ P_87.left A := by
   rcases subsingleton_or_nontrivial A with hA | hA
   · refine ⟨fun f hf _ => ⟨0, fun y _ => ?_⟩,
@@ -757,8 +757,8 @@ theorem P_89_P_94_P_87_left_of_finite (hd : P_104.left A) (h88 : P_88.right A)
     rw [this, h2, add_zero]
     exact (hQmin i).1.mul_right _ (hQe i)
   have hkey' : P_35 (hco.idem i).Corner ∨ {M : Ideal (hco.idem i).Corner | M.IsMaximal}.Finite := by
-    rcases hkey with h36 | hmax
-    · exact Or.inl (DartLean.T_178 (MP_7_P_36 (hco.idem i) h36))
+    rcases hkey with h35 | hmax
+    · exact Or.inl (MP_7_P_35 (hco.idem i) h35)
     · refine Or.inr ((hmax.preimage (Ideal.comap_injective_of_surjective π hπsurj).injOn).subset
         fun M hM => ?_)
       have : M.IsMaximal := hM
@@ -778,7 +778,7 @@ ideals has ACC on left annihilators, is left Ore and is left coherent. -/
 theorem P_89_P_94_P_87_left (h36 : P_36 A) (hd : P_104.left A) (h88 : P_88.right A) :
     P_89.left A ∧ P_94.left A ∧ P_87.left A :=
   P_89_P_94_P_87_left_of_finite hd h88 (finite_isMinCP h36 hd h88)
-    (fun _ hz => isNilpotent_of_forall_isMinCP h36 hz) (Or.inl h36)
+    (fun _ hz => isNilpotent_of_forall_isMinCP h36 hz) (Or.inl (DartLean.T_178 h36))
 
 /-! ### The semilocal 2-primal case (T_101126) -/
 

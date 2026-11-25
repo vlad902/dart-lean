@@ -9,13 +9,14 @@ universe u
 
 /-! # Radical arguments for semi-Noetherian (`P_176`) rings
 
-Three elementary consequences of "every nonzero left ideal has a maximal submodule" (Shock's
+Elementary consequences of "every nonzero left ideal has a maximal submodule" (Shock's
 *Max* condition on `R` as a left module over itself), used by `T_100363`, `T_100364`,
 `T_100365`.  The engine is `smul_mem_of_maximal`: if `M` is a maximal submodule of `N` then
 `J(R) • N ≤ M` (the Jacobson radical annihilates the simple module `N ⧸ M`), proved elementwise
 from the left-quasi-regularity characterization `Ideal.mem_jacobson_iff`.
 
 * `jacobson_eq_bot_of_le_mul`: left semi-Noetherian and `J ≤ J * J` ⟹ `J = 0`.
+* `eq_bot_of_le_jacobson_mul`: left semi-Noetherian and `B ≤ J * B` ⟹ `B = 0` (any left ideal `B`).
 * `wellFoundedGT_principal_of_isLocalRing`: local and left semi-Noetherian ⟹ ACC on principal
   left ideals.
 * `isPrincipal_of_le_of_chain`, `isNoetherianRing_of_chain_decomposition`: inside a left ideal
@@ -61,6 +62,16 @@ theorem jacobson_eq_bot_of_le_mul (hP : P_176.left R)
     (h : Ring.jacobson R ≤ Ring.jacobson R * Ring.jacobson R) : Ring.jacobson R = ⊥ := by
   by_contra hJ
   obtain ⟨M, hMN, hne, hmax⟩ := hP _ hJ
+  refine hne (le_antisymm hMN (h.trans (Ideal.mul_le.mpr fun a ha b hb => ?_)))
+  exact smul_mem_of_maximal hMN hmax ha hb
+
+/-- **Nakayama for left semi-Noetherian rings.**  A left ideal `B` with `B ≤ J(R) * B` is zero:
+otherwise `B` has a maximal submodule `M`, and `J(R) * B ≤ M` by `smul_mem_of_maximal`.  No finite
+generation is needed.  At `R := Rᵐᵒᵖ` this is the right-ideal version for `P_176.right R`. -/
+theorem eq_bot_of_le_jacobson_mul (hP : P_176.left R) {B : Ideal R}
+    (h : B ≤ Ring.jacobson R * B) : B = ⊥ := by
+  by_contra hB
+  obtain ⟨M, hMN, hne, hmax⟩ := hP _ hB
   refine hne (le_antisymm hMN (h.trans (Ideal.mul_le.mpr fun a ha b hb => ?_)))
   exact smul_mem_of_maximal hMN hmax ha hb
 

@@ -183,15 +183,16 @@ def IsBlock (x : R) : Prop :=
   IsIdempotentElem x ∧ x ∈ Set.center R ∧ x ≠ 0 ∧
     ∀ c : R, IsIdempotentElem c → c ∈ Set.center R → c * x = 0 ∨ c * x = x
 
-/-- **Block decomposition of a central idempotent in a left Noetherian ring.**  Every central
-idempotent `e` is a finite orthogonal sum of block idempotents lying under `e`. -/
-theorem exists_blocks_le [IsNoetherianRing R] (e : R) (he : IsIdempotentElem e)
-    (hc : e ∈ Set.center R) :
+/-- A map to a left Noetherian ring that detects nonzero idempotents gives a finite
+orthogonal decomposition of each central idempotent into blocks. -/
+theorem exists_blocks_le_of_ringHom {S : Type*} [Ring S] [IsNoetherianRing S]
+    (φ : R →+* S) (hφ : ∀ x, IsIdempotentElem x → φ x = 0 → x = 0)
+    (e : R) (he : IsIdempotentElem e) (hc : e ∈ Set.center R) :
     ∃ s : Finset R, (∀ x ∈ s, IsBlock x ∧ x * e = x) ∧
       (∀ x ∈ s, ∀ y ∈ s, x ≠ y → x * y = 0) ∧ ∑ x ∈ s, x = e := by
   classical
-  have hwf : WellFounded (InvImage (· > ·)
-      (fun e : R => Submodule.span R ({1 - e} : Set R))) :=
+  let measure (e : R) := Submodule.span S ({φ (1 - e)} : Set S)
+  have hwf : WellFounded (InvImage (· > ·) measure) :=
     InvImage.wf _ wellFounded_gt
   induction e using hwf.induction with
   | _ e ih =>
@@ -221,24 +222,24 @@ theorem exists_blocks_le [IsNoetherianRing R] (e : R) (he : IsIdempotentElem e)
   have hgf : g * f = 0 := by rw [cm hgc, hfg]
   have hg0 : g ≠ 0 := fun h => hfe (by rw [hgdef, sub_eq_zero] at h; exact h.symm)
   have hsum : f + g = e := by rw [hgdef]; abel
-  -- `R (1 - e) < R (1 - x)` for `x ∈ {f, g}` (`x e = x`, `x ≠ e`).
-  have hlt : ∀ x : R, x * e = x → x ≠ e →
-      Submodule.span R ({1 - e} : Set R) < Submodule.span R ({1 - x} : Set R) := by
-    intro x hx hxe
+  have hlt : ∀ x : R, IsIdempotentElem x → x * e = x → x ≠ e → measure e < measure x := by
+    intro x hxi hx hxe
     refine lt_of_le_of_ne (Submodule.span_le.mpr ?_) fun heq => ?_
     · rw [Set.singleton_subset_iff, SetLike.mem_coe, Submodule.mem_span_singleton]
-      refine ⟨1 - e, ?_⟩
-      rw [smul_eq_mul, sub_mul, one_mul, mul_sub, mul_one, cm hc x, hx]
-      abel
-    · have hmem : (1 - x) ∈ Submodule.span R ({1 - e} : Set R) :=
-        heq ▸ Submodule.mem_span_singleton_self _
+      refine ⟨φ (1 - e), ?_⟩
+      rw [smul_eq_mul, ← map_mul, mul_sub, mul_one, sub_mul, one_mul, cm hc x, hx, sub_self, sub_zero]
+    · have hmem : φ (1 - x) ∈ measure e := heq ▸ Submodule.mem_span_singleton_self _
       obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hmem
-      have := congrArg (· * e) ha
-      simp only [smul_eq_mul, mul_assoc, sub_mul, one_mul, he.eq, sub_self, mul_zero, hx] at this
-      exact hxe (sub_eq_zero.mp this.symm).symm
-  obtain ⟨sf, hsf1, hsf2, hsf3⟩ := ih f (hlt f hfe' hfe) hfi hfc
+      have ha' := congrArg (· * φ e) ha
+      simp only [smul_eq_mul, mul_assoc, ← map_mul, sub_mul, one_mul, he.eq, sub_self, map_zero,
+        mul_zero, hx] at ha'
+      have hid : IsIdempotentElem (e - x) := by
+        rw [IsIdempotentElem, sub_mul, mul_sub, mul_sub, he.eq, cm hc x, hx, hxi.eq, sub_self,
+          sub_zero]
+      exact hxe (sub_eq_zero.mp (hφ _ hid ha'.symm)).symm
+  obtain ⟨sf, hsf1, hsf2, hsf3⟩ := ih f (hlt f hfi hfe' hfe) hfi hfc
   have hge' : g ≠ e := fun h => hf0 (by rw [h] at hsum; simpa using hsum)
-  obtain ⟨sg, hsg1, hsg2, hsg3⟩ := ih g (hlt g hge hge') hgi hgc
+  obtain ⟨sg, hsg1, hsg2, hsg3⟩ := ih g (hlt g hgi hge hge') hgi hgc
   have hfx : ∀ x ∈ sf, x * g = 0 := fun x hx => by
     rw [← (hsf1 x hx).2, mul_assoc, hfg, mul_zero]
   have hgx : ∀ x ∈ sg, x * f = 0 := fun x hx => by
@@ -255,6 +256,14 @@ theorem exists_blocks_le [IsNoetherianRing R] (e : R) (he : IsIdempotentElem e)
     · rw [← (hsf1 y hy).2, ← cm hfc y, ← mul_assoc, hgx x hx, zero_mul]
     · exact hsg2 x hx y hy hxy
   · rw [Finset.sum_union hdisj, hsf3, hsg3, hsum]
+
+/-- Every central idempotent of a left Noetherian ring is a finite orthogonal sum of blocks. -/
+theorem exists_blocks_le [IsNoetherianRing R] (e : R) (he : IsIdempotentElem e)
+    (hc : e ∈ Set.center R) :
+    ∃ s : Finset R, (∀ x ∈ s, IsBlock x ∧ x * e = x) ∧
+      (∀ x ∈ s, ∀ y ∈ s, x ≠ y → x * y = 0) ∧ ∑ x ∈ s, x = e :=
+  exists_blocks_le_of_ringHom (RingHom.id R) (fun _ _ h => h) e he hc
+
 
 /-- **Left hereditary half of T_100549.** -/
 theorem P_70_left_of_fpf_noetherian_semiprime (hl : P_79.{u}.left R) (hr : P_79.{u}.right R)
