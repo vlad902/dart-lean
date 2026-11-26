@@ -428,6 +428,7 @@ public import DartLean.Slop.Dimension.RingKrullDimAux
 public import DartLean.Slop.Dimension.RingKrullDimProd
 public import DartLean.Slop.Dimension.SelfSyzygy
 public import DartLean.Slop.Dimension.SemihereditaryRightFlat
+public import DartLean.Slop.Dimension.SmallStaffordFlatDim
 public import DartLean.Slop.Dimension.StablyFreeBaseChange
 public import DartLean.Slop.Dimension.TrdegQuotient
 public import DartLean.Slop.Dimension.TwoStepFlatChain
@@ -5083,6 +5084,10 @@ public import DartLean.Slop.Rings.R_196.SquareZeroSocle
 public import DartLean.Slop.Rings.R_196.Subsets
 public import DartLean.Slop.Rings.R_196.Units
 public import DartLean.Slop.Rings.R_196.UnitsV
+public import DartLean.Slop.Rings.R_196.WGDBase
+public import DartLean.Slop.Rings.R_196.WGDFree
+public import DartLean.Slop.Rings.R_196.WGDLoc
+public import DartLean.Slop.Rings.R_196.WeakGlobalDim
 public import DartLean.Slop.Rings.R_197.Def
 public import DartLean.Slop.Rings.R_197.Dimension
 public import DartLean.Slop.Rings.R_197.FstMatrix
@@ -5091,6 +5096,7 @@ public import DartLean.Slop.Rings.R_197.P_94
 public import DartLean.Slop.Rings.R_197.Properties
 public import DartLean.Slop.Rings.R_197.SemifirMatrixIdempotents
 public import DartLean.Slop.Rings.R_197.Subsets
+public import DartLean.Slop.Rings.R_197.WeakGlobalDim
 public import DartLean.Slop.Rings.R_197.ZeroDivisors
 public import DartLean.Slop.Rings.R_198.Def
 public import DartLean.Slop.Rings.R_198.Dimension
@@ -5894,14 +5900,18 @@ public import DartLean.Slop.Rings.R_85.Dimension
 public import DartLean.Slop.Rings.R_85.P_58
 public import DartLean.Slop.Rings.R_85.Properties
 public import DartLean.Slop.Rings.R_85.Subsets
+public import DartLean.Slop.Rings.R_86.Coefficients
 public import DartLean.Slop.Rings.R_86.Def
 public import DartLean.Slop.Rings.R_86.Dimension
+public import DartLean.Slop.Rings.R_86.Grading
+public import DartLean.Slop.Rings.R_86.Involution
 public import DartLean.Slop.Rings.R_86.Model
 public import DartLean.Slop.Rings.R_86.P_144
 public import DartLean.Slop.Rings.R_86.P_163
 public import DartLean.Slop.Rings.R_86.P_87
 public import DartLean.Slop.Rings.R_86.Properties
 public import DartLean.Slop.Rings.R_86.QuatNormDegree
+public import DartLean.Slop.Rings.R_86.Shadow
 public import DartLean.Slop.Rings.R_86.Spec
 public import DartLean.Slop.Rings.R_86.Subsets
 public import DartLean.Slop.Rings.R_86.WeakGlobalDim
