@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Dimension.BooleanIdempotentsNotHereditary
 public import DartLean.Slop.Dimension.GlobalDimensionBounds
+public import DartLean.Slop.Dimension.OsofskyNiceSet
 public import DartLean.Slop.RingTheorems.T_272
 public import DartLean.RingProperties.P_63.Def
 
@@ -48,27 +49,17 @@ theorem two_le_globalDimension_op_of_not_P_70_right (h : ¬ P_70.right R) :
     (2 : WithBot ℕ∞) ≤ globalDimension.{u} Rᵐᵒᵖ :=
   two_le_of_not_le_one fun hle => h ((globalDimension_le_one_iff Rᵐᵒᵖ).mp hle)
 
-/-- The coordinate indicator idempotents `1_S ∈ ∏_ℕ K` form a Boolean family. -/
-private theorem pi_indicator_facts (K : Type u) [Ring K] [Nontrivial K] :
-    (∀ S T : Set ℕ, (S ∩ T).indicator (1 : ℕ → K) = S.indicator 1 * T.indicator 1) ∧
-    (∅ : Set ℕ).indicator (1 : ℕ → K) = 0 ∧ ∀ i, ({i} : Set ℕ).indicator (1 : ℕ → K) ≠ 0 := by
-  classical
-  refine ⟨fun S T => funext fun n => ?_, Set.indicator_empty _, fun i h => ?_⟩
-  · simp only [Set.indicator_apply, Pi.mul_apply, Set.mem_inter_iff, Pi.one_apply]
-    by_cases hS : n ∈ S <;> by_cases hT : n ∈ T <;> simp [hS, hT]
-  · simpa using congrFun h i
-
 /-- **`2 ≤ l.gl.dim (∏_ℕ K)`** for any nontrivial ring `K` (ZFC; Osofsky, `n = 1`). -/
 theorem two_le_globalDimension_pi (K : Type u) [Ring K] [Nontrivial K] :
-    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (ℕ → K) := by
-  obtain ⟨h1, h2, h3⟩ := pi_indicator_facts K
-  exact two_le_globalDimension_of_booleanIdempotents (fun S => S.indicator (1 : ℕ → K)) h1 h2 h3
+    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (ℕ → K) :=
+  two_le_globalDimension_of_booleanIdempotents (piIndicator fun _ ↦ K) (piIndicator_inter _)
+    (piIndicator_empty _) (piIndicator_singleton_ne_zero _)
 
 /-- **`2 ≤ r.gl.dim (∏_ℕ K)`** for any nontrivial ring `K` (ZFC; Osofsky, `n = 1`). -/
 theorem two_le_globalDimension_pi_op (K : Type u) [Ring K] [Nontrivial K] :
-    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (ℕ → K)ᵐᵒᵖ := by
-  obtain ⟨h1, h2, h3⟩ := pi_indicator_facts K
-  exact two_le_globalDimension_op_of_booleanIdempotents (fun S => S.indicator (1 : ℕ → K)) h1 h2 h3
+    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (ℕ → K)ᵐᵒᵖ :=
+  two_le_globalDimension_op_of_booleanIdempotents (piIndicator fun _ ↦ K) (piIndicator_inter _)
+    (piIndicator_empty _) (piIndicator_singleton_ne_zero _)
 
 /-- A left self-injective, non-left-Artinian ring has `2 ≤ l.gl.dim R`: left hereditary + left
 self-injective ⟹ semisimple (`T_272`) ⟹ left Artinian. -/

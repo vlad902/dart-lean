@@ -51,13 +51,16 @@ theorem R_104_weakGlobalDim_eq : weakGlobalDim R_104 = 2 :=
   le_antisymm R_104.weakGlobalDim_le_two R_104.two_le_weakGlobalDim
 
 /-!
-## `R_104 = ∏_ℕ ℚ[[X, Y]]`: `gl.dim ≥ 4` (ZFC)
+## `R_104 = ∏_ℕ ℚ[[X, Y]]`: `gl.dim = alephIndex 𝔠 + 3`
 
 `x = (X)ᵢ` is a non-zero-divisor of `R_104`, `y = (Y)ᵢ` is a non-zero-divisor of `R_104 ⧸ (x)`, and
-`(R_104 ⧸ (x)) ⧸ (y) ≅ ∏_ℕ ℚ` carries the Boolean family of coordinate indicators.  So
-`gl.dim R_104 ≥ 4` by `four_le_globalDimension_of_quotient₂` (Osofsky's Theorem A at `ℵ₁` plus
-Kaplansky's first change of rings, twice).  The exact value `n + 3` (`2^ℵ₀ = ℵₙ`) depends on the
-continuum.
+`(R_104 ⧸ (x)) ⧸ (y) ≅ ∏_ℕ ℚ` carries the Boolean family of coordinate indicators, a nice family of
+size `𝔠` by Osofsky's Prop. 5 (B. L. Osofsky, *Homological dimension and cardinality*, Trans. Amer.
+Math. Soc. 151 (1970) 641–649).  Theorem A there and Kaplansky's Theorem C (twice) give
+`gl.dim R_104 ≥ alephIndex 𝔠 + 3`; Osofsky's upper bound (B. L. Osofsky, *Upper bounds on
+homological dimensions*, Nagoya Math. J. 32 (1968) 315–322, Cor. 1.6) with `w.gl.dim R_104 = 2`
+and `#R_104 = 𝔠` gives equality (`globalDimension_eq_of_quotient₂`).  So the value is `n + 3`
+when `2^ℵ₀ = ℵₙ` and `∞` when `2^ℵ₀ ≥ ℵ_ω`.
 -/
 
 namespace R_104
@@ -127,11 +130,17 @@ theorem e_singleton_ne_zero (i : ℕ) : e {i} ≠ 0 := by
 
 end R_104
 
-open R_104 in
-/-- **`gl.dim (∏_ℕ ℚ[[X, Y]]) ≥ 4`** (ZFC). -/
-theorem four_le_globalDimension_R_104 : (4 : WithBot ℕ∞) ≤ globalDimension.{0} R_104 :=
-  four_le_globalDimension_of_quotient₂ x_mem yq_mem e
-    (fun S T ↦ by simp only [e, ind_inter, map_mul]) (by simp only [e, ind_empty, map_zero])
-    e_singleton_ne_zero
+open R_104 Cardinal in
+/-- **`DIM_000004` (left) for `RING_000104`: `gl.dim (∏_ℕ ℚ[[X, Y]]) = alephIndex 𝔠 + 3`.** -/
+@[dart_ring_fact]
+theorem R_104_globalDimension_eq :
+    globalDimension.{0} R_104 =
+      ((alephIndexENat Cardinal.continuum.{0} + 3 : ℕ∞) : WithBot ℕ∞) := by
+  have he := IsNiceFamily.of_boolean_uLift e (fun S T ↦ by simp only [e, ind_inter, map_mul])
+    (by simp only [e, ind_empty, map_zero]) e_singleton_ne_zero
+  rw [globalDimension_eq_of_quotient₂ x_mem yq_mem he R_104_weakGlobalDim_eq.le
+    (R_104_card_eq.trans mk_uLift_set_nat.symm).le
+    (aleph_one_le_continuum.trans_eq mk_uLift_set_nat.symm), mk_uLift_set_nat, add_assoc]
+  rfl
 
 end DartLean

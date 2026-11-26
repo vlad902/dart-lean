@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Rings.R_177.Def
 public import Mathlib.Data.Rat.Encodable
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
+public import DartLean.Slop.Dimension.OsofskyExact
 
 @[expose] public section
 
@@ -17,24 +17,18 @@ theorem R_177_card_eq : Cardinal.mk R_177 = 𝔠 := by
   rw [Cardinal.mk_arrow]
   simp [Cardinal.aleph0_power_aleph0]
 
-section
+/-! ## `RING_000177` (`∏_ℕ ℚ`): global dimension `alephIndex 𝔠 + 1`
 
-/-! ## `RING_000177` (`∏_ℕ ℚ`): global dimension `≥ 2` on both sides
+B. L. Osofsky, *Homological dimension and cardinality*, Trans. Amer. Math. Soc. 151 (1970)
+641–649, §3.3 (`globalDimension_pi_eq`): a countable product of division rings of cardinality
+`≤ 𝔠` has left global dimension `alephIndexENat 𝔠 + 1`, i.e. `n + 1` when `2^ℵ₀ = ℵₙ` and `∞`
+when `2^ℵ₀ ≥ ℵ_ω`. -/
 
-ZFC lower bound (`two_le_globalDimension_pi`): the coordinate indicators `1_S` form a `Set ℕ`-indexed
-Boolean family of idempotents, so by B. L. Osofsky, *Homological dimension and cardinality*, Trans.
-Amer. Math. Soc. 151 (1970) 641–649, Theorem A at `ℵ₁` (Osofsky's ultrafilter ideal,
-`BooleanIdempotents.not_projective`) some left ideal is not projective.  The exact value is `n + 1`
-when `2^ℵ₀ = ℵₙ` (op. cit. §3.3), so it is independent of ZFC. -/
-
-/-- **`2 ≤ l.gl.dim R_177`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_177 : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_177 :=
-  two_le_globalDimension_pi ℚ
-
-/-- **`2 ≤ r.gl.dim R_177`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_177_op : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_177ᵐᵒᵖ :=
-  two_le_globalDimension_pi_op ℚ
-
-end
+/-- **`DIM_000004` (left) for `RING_000177`: `l.gl.dim R_177 = alephIndex 𝔠 + 1`.** -/
+@[dart_ring_fact]
+theorem R_177_globalDimension_eq :
+    globalDimension.{0} R_177 = ((alephIndexENat Cardinal.continuum.{0} + 1 : ℕ∞) : WithBot ℕ∞) :=
+  globalDimension_pi_eq (fun _ : ℕ ↦ ℚ) fun _ ↦
+    Cardinal.mk_le_aleph0.trans Cardinal.aleph0_le_continuum
 
 end DartLean

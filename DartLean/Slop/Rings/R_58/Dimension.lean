@@ -33,21 +33,4 @@ theorem R_58_card_eq : Cardinal.mk R_58 = Cardinal.continuum := by
   have := Cardinal.mk_le_of_injective hinj
   rwa [show Cardinal.mk (ℕ → Bool) = Cardinal.continuum by simp] at this
 
-/-! ## `RING_000058` (`R_15 / finite rank`): global dimension `≥ 2` on both sides
-
-ZFC lower bound: `R_58` is neither left nor right hereditary (`not_P_70_left_R_58`,
-`not_P_70_right_R_58`, via the Boolean family of block projections and Osofsky's ultrafilter
-ideal).  The exact value is `n + 1` when `2^ℵ₀ = ℵₙ` (B. L. Osofsky, *Homological dimension and
-cardinality*, Trans. Amer. Math. Soc. 151 (1970) 641–649, Theorem A and Prop. 5, plus the upper
-bound of B. L. Osofsky, *Upper bounds on homological dimensions*, Nagoya Math. J. 32 (1968)
-315–322), so it is independent of ZFC. -/
-
-/-- **`2 ≤ l.gl.dim R_58`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_58 : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_58 :=
-  two_le_globalDimension_of_not_P_70_left not_P_70_left_R_58
-
-/-- **`2 ≤ r.gl.dim R_58`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_58_op : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_58ᵐᵒᵖ :=
-  two_le_globalDimension_op_of_not_P_70_right not_P_70_right_R_58
-
 end DartLean

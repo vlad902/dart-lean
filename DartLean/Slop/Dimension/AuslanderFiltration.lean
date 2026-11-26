@@ -1,55 +1,45 @@
 module
 
-public import DartLean.Slop.Dimension.GlobalDimensionBounds
+public import DartLean.Slop.Dimension.ProjectiveDimensionChangeOfRings
+public import DartLean.Slop.Dimension.AlephIndex
 public import DartLean.Slop.Modules.CountablyGeneratedModule
-public import Mathlib.SetTheory.Cardinal.Aleph
 
 @[expose] public section
 
-open CategoryTheory
+open CategoryTheory Cardinal
 
 namespace DartLean
 
-/-! # Auslander's filtration proposition
+/-! # Auslander's filtration lemma and the `ℵ_n`-generated bound
 
 M. Auslander, *On the dimension of modules and algebras III: Global dimension*, Nagoya Math. J.
-**9** (1955) 67–77, Proposition 1, in the form quoted by B. L. Osofsky, *The subscript of `ℵₙ`,
-projective dimension, and the vanishing of `lim←⁽ⁿ⁾`*, Bull. Amer. Math. Soc. **80** (1974) 8–26,
-p. 11:
+**9** (1955) 67–77, as quoted by B. L. Osofsky, *Upper bounds on homological dimensions*, Nagoya
+Math. J. **32** (1968) 315–322, Proposition 0.1 and Corollary 0.3, and by Osofsky, *The subscript
+of `ℵₙ`, projective dimension, and the vanishing of `lim←⁽ⁿ⁾`*, Bull. Amer. Math. Soc. **80**
+(1974) 8–26, pp. 11–12 (also known as Eklof's lemma):
 
-> If `A = ⋃_{i ∈ I} A_i` is a well-ordered ascending union of submodules with
-> `pd (A_i / ⋃_{j < i} A_j) ≤ n` for all `i`, then `pd A ≤ n`.
-
-Equivalently (Eklof's lemma): the class of modules of projective dimension `< n` is closed under
-*transfinite continuous filtrations*.
-
-The form used here fixes the filtration once and for all: a base submodule `B`, a family of
-generators `gen : ι → M` indexed by a well-ordered type, and the continuous chain
-
-```
-filtrationLT B gen j = B + ⟨gen i : i < j⟩   ≤   filtrationLE B gen j = B + ⟨gen i : i ≤ j⟩ ,
-```
-
-whose consecutive quotients are exactly the `filtrationLE / filtrationLT` (together with the base
-`B` itself at the bottom).  Continuity at limit stages is automatic with this indexing, which is
-why the statement below needs no limit hypothesis.
-
-What **is** proved here is the case the applications need, and in `ZFC`:
-
-* `projective_of_wellOrderedChain` (*Step A*) — a module that is the union of a well-ordered chain
-  of submodules, each stage splitting off a **projective** complement over the union of the earlier
-  stages, is the internal direct sum of those complements, hence projective.  This is the
-  transfinite induction, carried out at the level of the submodule lattice.
-* `hasProjectiveDimensionLE_one_of_wellOrderedChain` (*Step B*) — if all the stages `N j` of the
-  chain and all the partial unions `⨆ i < j, N i` are projective, then `pd M ≤ 1`: the kernel of
-  `⨁ j, N j ↠ M` carries a chain (its pieces "supported in `Set.Iic j`") whose consecutive
-  quotients are the `⨆ i < j, N i`, so Step A applies to it.
-* `hasProjectiveDimensionLT_two_of_wellOrderedFiltration_of_projective` — the same in the
-  `filtrationLT/LE` packaging, and from it
-  `hasProjectiveDimensionLT_two_of_countableFiltration(_submodule)`, used for `RING_000142`.
-
-**The general statement** (arbitrary `n`, no projectivity assumption on the stages) **is not
-formalized here**, since nothing in this repo needs it; see the note near the end of this file.
+* `projective_of_wellOrderedChain` (*Step A*): a union of a well-ordered chain of submodules, each
+  stage splitting off a projective complement over the union of the earlier stages, is the
+  internal direct sum of the complements, hence projective.
+* `AuslanderChain.hasProjectiveDimensionLT_iSup_of_chain` (Proposition 0.1): if
+  `N : ι → Submodule R M` is a monotone family over a well-order and every consecutive quotient
+  `chainQuot N j = N j / ⨆ i < j, N i` has `pd < n + 1`, then `pd (⨆ j, N j) < n + 1`.
+  Induction on `n`: the base case is Step A; the step builds the free cover
+  `(Σ j, N j) →₀ R ↠ ⨆ N` whose kernel is filtered by its "supported in `≤ j`" parts, with
+  consecutive quotients the syzygies of the `chainQuot N j`.
+* `AuslanderChain.hasProjectiveDimensionLT_iSup_of_chain_succ` (Corollary 0.3): if all `N j` and
+  all partial unions `⨆ i < j, N i` have `pd < n + 1`, then `pd (⨆ j, N j) < n + 2`.  Its case
+  `n = 0` is `hasProjectiveDimensionLE_one_of_wellOrderedChain`, packaged along a filtration
+  `filtrationLT B gen j = B + ⟨gen i : i < j⟩ ≤ filtrationLE B gen j = B + ⟨gen i : i ≤ j⟩` as
+  `hasProjectiveDimensionLT_two_of_wellOrderedFiltration_of_projective` and
+  `hasProjectiveDimensionLT_two_of_countableFiltration(_submodule)` (used for `RING_000142`).
+* `AuslanderChain.hasProjectiveDimensionLT_span_of_closed` (the cardinal induction behind Osofsky's
+  Theorem 1.3, and Auslander's Corollary 3 in Osofsky 1974, p. 12): given a finitary closure
+  operation `c` (each `c t` countable) and a set `S` such that the span of every countable
+  `c`-closed subset of `S` is projective, the span of every `c`-closed subset of `S` of cardinality
+  `≤ ℵ_ n` has `pd < n + 1`.  With `c = ∅`
+  (`AuslanderChain.hasProjectiveDimensionLT_span_of_mk_le_aleph`): if spans of countable subsets of
+  `S` are projective then spans of `≤ ℵ_ n`-element subsets have `pd ≤ n`.
 -/
 
 universe u
@@ -175,250 +165,7 @@ theorem projective_of_wellOrderedChain (N : ι → Submodule R P)
       (LinearEquiv.ofEq _ _ ((Submodule.iSup_eq_range_dfinsupp_lsum C).symm.trans hsup.symm))
   exact projective_of_linearEquiv (R := R) e
 
-/-- If the image of a submodule `X` under a linear map `f` is projective, then `X` splits as the
-direct sum of `X ⊓ ker f` and a complement isomorphic to `f '' X`. -/
-theorem exists_compl_of_projective_map {P : Type u} [AddCommGroup P] [Module R P]
-    {M' : Type u} [AddCommGroup M'] [Module R M'] (f : P →ₗ[R] M') (X : Submodule R P)
-    (hproj : Module.Projective R (Submodule.map f X)) :
-    ∃ C : Submodule R P, Module.Projective R C ∧
-      Disjoint (X ⊓ LinearMap.ker f) C ∧ (X ⊓ LinearMap.ker f) ⊔ C = X := by
-  have := hproj
-  set Q : Submodule R M' := Submodule.map f X with hQ
-  set g : (X : Type u) →ₗ[R] (Q : Type u) :=
-    (f ∘ₗ X.subtype).codRestrict Q (fun x ↦ Submodule.mem_map_of_mem x.property) with hg
-  have hgcoe : ∀ u : (X : Type u), ((g u : (Q : Type u)) : M') = f (u : P) := fun _ ↦ rfl
-  have hgsurj : Function.Surjective g := by
-    rintro ⟨y, hy⟩
-    obtain ⟨p, hp, rfl⟩ := hy
-    exact ⟨⟨p, hp⟩, rfl⟩
-  obtain ⟨s, hs⟩ := Module.projective_lifting_property g LinearMap.id hgsurj
-  have hgs : ∀ q, g (s q) = q := fun q ↦ LinearMap.congr_fun hs q
-  have hsinj : Function.Injective s := Function.LeftInverse.injective hgs
-  refine ⟨Submodule.map X.subtype (LinearMap.range s), ?_, ?_, ?_⟩
-  · exact projective_of_linearEquiv (R := R)
-      ((LinearEquiv.ofInjective s hsinj).trans
-        (Submodule.equivMapOfInjective X.subtype X.injective_subtype _))
-  · refine Submodule.disjoint_def.mpr fun x hx hx' ↦ ?_
-    obtain ⟨u, hu, rfl⟩ := hx'
-    obtain ⟨q, rfl⟩ := hu
-    have hq : (q : M') = 0 := by
-      rw [← hgs q, hgcoe]
-      exact hx.2
-    have : q = 0 := Subtype.ext hq
-    rw [this, map_zero]
-    rfl
-  · refine le_antisymm (sup_le inf_le_left ?_) fun x hx ↦ ?_
-    · rintro _ ⟨u, -, rfl⟩
-      exact u.property
-    · set u : (X : Type u) := ⟨x, hx⟩ with hu
-      have hw : ((u - s (g u) : (X : Type u)) : P) ∈ X ⊓ LinearMap.ker f := by
-        refine ⟨(u - s (g u)).property, ?_⟩
-        have : g (u - s (g u)) = 0 := by rw [map_sub, hgs]; simp
-        have h2 := hgcoe (u - s (g u))
-        rw [this] at h2
-        exact h2.symm.trans rfl
-      have hv : ((s (g u) : (X : Type u)) : P) ∈ Submodule.map X.subtype (LinearMap.range s) :=
-        ⟨s (g u), ⟨g u, rfl⟩, rfl⟩
-      have : x = ((u - s (g u) : (X : Type u)) : P) + ((s (g u) : (X : Type u)) : P) := by
-        push_cast
-        abel
-      rw [this]
-      exact Submodule.add_mem_sup hw hv
-
 end Chain
-
-/-! ## Step B: from a chain of projectives to projective dimension `≤ 1`
-
-Given a well-ordered chain `N` of *projective* submodules of `M` whose union is `M` and whose
-partial unions `⨆ i < j, N i` are projective as well, the canonical surjection
-`⨁ j, N j ↠ M` has projective kernel (by Step A, applied to the chain of the "supported in
-`Iic j`" pieces of the kernel), so `pd M ≤ 1`.
--/
-
-section StepB
-
-variable {ι : Type u} [LinearOrder ι] [WellFoundedLT ι]
-
-/-- The submodule of `⨁ j, N j` of elements supported in `t`. -/
-def dsSuppOn (N : ι → Submodule R M) (t : Set ι) :
-    Submodule R (DirectSum ι fun j ↦ (N j : Type u)) where
-  carrier := {x | ∀ i ∉ t, x i = 0}
-  zero_mem' := by intro i _; simp
-  add_mem' := by intro a b ha hb i hi; simp [ha i hi, hb i hi]
-  smul_mem' := by intro r a ha i hi; rw [DFinsupp.smul_apply, ha i hi, smul_zero]
-
-omit [LinearOrder ι] [WellFoundedLT ι] in
-theorem mem_suppOn {N : ι → Submodule R M} {t : Set ι}
-    {x : DirectSum ι fun j ↦ (N j : Type u)} : x ∈ dsSuppOn N t ↔ ∀ i ∉ t, x i = 0 := Iff.rfl
-
-omit [LinearOrder ι] [WellFoundedLT ι] in
-theorem suppOn_mono (N : ι → Submodule R M) {t t' : Set ι} (h : t ⊆ t') :
-    dsSuppOn N t ≤ dsSuppOn N t' := fun _ hx i hi ↦ hx i fun h' ↦ hi (h h')
-
-omit [WellFoundedLT ι] in
-/-- A nonzero element supported in `t` is supported in `Set.Iic k` for some `k ∈ t`. -/
-theorem exists_mem_suppOn_Iic {N : ι → Submodule R M} {t : Set ι}
-    {x : DirectSum ι fun j ↦ (N j : Type u)} (hx : x ∈ dsSuppOn N t) (hne : x ≠ 0) :
-    ∃ k ∈ t, x ∈ dsSuppOn N (Set.Iic k) := by
-  classical
-  have hsupp : x.support.Nonempty :=
-    Finset.nonempty_of_ne_empty fun h ↦ hne (DFinsupp.support_eq_empty.mp h)
-  refine ⟨x.support.max' hsupp, ?_, ?_⟩
-  · by_contra hk
-    exact DFinsupp.mem_support_iff.mp (x.support.max'_mem hsupp) (hx _ hk)
-  · intro i hi
-    by_contra hxi
-    exact hi (x.support.le_max' i (DFinsupp.mem_support_iff.mpr hxi))
-
-omit [WellFoundedLT ι] in
-/-- The sum map sends elements supported in `t` into `⨆ i ∈ t, N i`. -/
-theorem map_coeLinearMap_suppOn_le (N : ι → Submodule R M) (t : Set ι) :
-    Submodule.map (DirectSum.coeLinearMap N) (dsSuppOn N t) ≤ ⨆ i ∈ t, N i := by
-  classical
-  rintro _ ⟨x, hx, rfl⟩
-  rw [DirectSum.coeLinearMap_eq_dfinsuppSum, DFinsupp.sum]
-  refine Submodule.sum_mem _ fun i hi ↦ ?_
-  have hit : i ∈ t := by
-    by_contra h
-    exact DFinsupp.mem_support_iff.mp hi (hx i h)
-  have hle : N i ≤ ⨆ i ∈ t, N i := le_iSup₂_of_le i hit le_rfl
-  exact hle (x i).property
-
-variable (N : ι → Submodule R M)
-
-/-- The `j`-th coordinate of the direct sum, viewed inside `M`. -/
-def dsCoord (j : ι) : (DirectSum ι fun k ↦ (N k : Type u)) →ₗ[R] M :=
-  (N j).subtype ∘ₗ DFinsupp.lapply j
-
-omit [LinearOrder ι] [WellFoundedLT ι] in
-@[simp] theorem coord_apply (j : ι) (x : DirectSum ι fun k ↦ (N k : Type u)) :
-    dsCoord N j x = (x j : M) := rfl
-
-/-- The kernel of the sum map, intersected with "supported in `Set.Iic j`". -/
-def kerStage (j : ι) : Submodule R (DirectSum ι fun k ↦ (N k : Type u)) :=
-  LinearMap.ker (DirectSum.coeLinearMap N) ⊓ dsSuppOn N (Set.Iic j)
-
-omit [WellFoundedLT ι] in
-theorem iSup_kerStage :
-    (⨆ j, kerStage N j) = LinearMap.ker (DirectSum.coeLinearMap N) := by
-  refine le_antisymm (iSup_le fun j ↦ inf_le_left) fun x hx ↦ ?_
-  rcases eq_or_ne x 0 with rfl | hne
-  · exact zero_mem _
-  obtain ⟨k, -, hk⟩ :=
-    exists_mem_suppOn_Iic (N := N) (t := Set.univ) (fun i hi ↦ absurd (Set.mem_univ i) hi) hne
-  exact le_iSup (fun j ↦ kerStage N j) k ⟨hx, hk⟩
-
-omit [WellFoundedLT ι] in
-theorem biSup_kerStage (j : ι) :
-    (⨆ i < j, kerStage N i) =
-      LinearMap.ker (DirectSum.coeLinearMap N) ⊓ dsSuppOn N (Set.Iio j) := by
-  refine le_antisymm (iSup₂_le fun i hi ↦ le_inf inf_le_left
-    (inf_le_right.trans (suppOn_mono N fun l hl ↦ lt_of_le_of_lt hl hi))) fun x hx ↦ ?_
-  rcases eq_or_ne x 0 with rfl | hne
-  · exact zero_mem _
-  obtain ⟨k, hk, hk'⟩ := exists_mem_suppOn_Iic hx.2 hne
-  have hle : kerStage N k ≤ ⨆ i < j, kerStage N i := le_iSup₂_of_le k hk le_rfl
-  exact hle ⟨hx.1, hk'⟩
-
-omit [WellFoundedLT ι] in
-theorem mem_kerStage {j : ι} {x : DirectSum ι fun k ↦ (N k : Type u)} :
-    x ∈ kerStage N j ↔ DirectSum.coeLinearMap N x = 0 ∧ ∀ i ∉ Set.Iic j, x i = 0 := Iff.rfl
-
-omit [WellFoundedLT ι] in
-theorem kerStage_inf_ker_coord (j : ι) :
-    kerStage N j ⊓ LinearMap.ker (dsCoord N j) =
-      LinearMap.ker (DirectSum.coeLinearMap N) ⊓ dsSuppOn N (Set.Iio j) := by
-  ext x
-  simp only [Submodule.mem_inf, LinearMap.mem_ker, mem_kerStage, mem_suppOn, coord_apply,
-    Set.mem_Iic, Set.mem_Iio]
-  constructor
-  · rintro ⟨⟨hk, hs⟩, hj⟩
-    refine ⟨hk, fun i hi ↦ ?_⟩
-    rcases eq_or_ne i j with rfl | hij
-    · exact Subtype.ext hj
-    · exact hs i fun h ↦ hi (lt_of_le_of_ne h hij)
-  · rintro ⟨hk, hs⟩
-    exact ⟨⟨hk, fun i hi ↦ hs i fun h ↦ hi h.le⟩, congrArg Subtype.val (hs j (lt_irrefl j))⟩
-
-omit [WellFoundedLT ι] in
-/-- The `j`-th coordinate maps the `j`-th stage of the kernel **onto** the union of the earlier
-stages of the chain. -/
-theorem map_coord_kerStage (hmono : Monotone N) (j : ι) :
-    Submodule.map (dsCoord N j) (kerStage N j) = ⨆ i < j, N i := by
-  classical
-  refine le_antisymm ?_ ?_
-  · rintro _ ⟨x, hx, rfl⟩
-    rw [SetLike.mem_coe, kerStage, Submodule.mem_inf, LinearMap.mem_ker] at hx
-    have hysupp : x - DirectSum.lof R ι (fun k ↦ (N k : Type u)) j (x j) ∈
-        dsSuppOn N (Set.Iio j) := by
-      intro i hi
-      rcases eq_or_ne i j with rfl | hij
-      · rw [DFinsupp.sub_apply, DirectSum.lof_apply, sub_self]
-      · have h1 : x i = 0 := hx.2 i fun h ↦ hi (lt_of_le_of_ne h hij)
-        have h2 : (DirectSum.lof R ι (fun k ↦ (N k : Type u)) j (x j)) i = 0 := by
-          rw [DirectSum.lof_eq_of]; exact DirectSum.of_eq_of_ne _ _ _ hij
-        rw [DFinsupp.sub_apply, h1, h2, sub_zero]
-    have hmem : DirectSum.coeLinearMap N
-        (x - DirectSum.lof R ι (fun k ↦ (N k : Type u)) j (x j)) ∈ ⨆ i < j, N i := by
-      have := map_coeLinearMap_suppOn_le N (Set.Iio j) (Submodule.mem_map_of_mem hysupp)
-      simpa only [Set.mem_Iio] using this
-    rw [map_sub, hx.1, DirectSum.coeLinearMap_lof, zero_sub] at hmem
-    simpa using neg_mem hmem
-  · refine iSup₂_le fun i hij y hy ↦ ?_
-    refine ⟨DirectSum.lof R ι (fun k ↦ (N k : Type u)) j ⟨y, hmono hij.le hy⟩ -
-      DirectSum.lof R ι (fun k ↦ (N k : Type u)) i ⟨y, hy⟩, ⟨?_, ?_⟩, ?_⟩
-    · simp [map_sub, DirectSum.coeLinearMap_lof]
-    · intro l hl
-      have hlj : l ≠ j := fun h ↦ hl (h ▸ le_rfl)
-      have hli : l ≠ i := fun h ↦ hl (h ▸ hij.le)
-      have h1 : (DirectSum.lof R ι (fun k ↦ (N k : Type u)) j ⟨y, hmono hij.le hy⟩) l = 0 := by
-        rw [DirectSum.lof_eq_of]; exact DirectSum.of_eq_of_ne _ _ _ hlj
-      have h2 : (DirectSum.lof R ι (fun k ↦ (N k : Type u)) i ⟨y, hy⟩) l = 0 := by
-        rw [DirectSum.lof_eq_of]; exact DirectSum.of_eq_of_ne _ _ _ hli
-      simp [h1, h2]
-    · have h2 : (DirectSum.lof R ι (fun k ↦ (N k : Type u)) i ⟨y, hy⟩) j = 0 := by
-        rw [DirectSum.lof_eq_of]; exact DirectSum.of_eq_of_ne _ _ _ (ne_of_gt hij)
-      change ((((DirectSum.lof R ι (fun k ↦ (N k : Type u)) j ⟨y, hmono hij.le hy⟩ -
-        DirectSum.lof R ι (fun k ↦ (N k : Type u)) i ⟨y, hy⟩) j) : (N j : Type u)) : M) = y
-      rw [DFinsupp.sub_apply, DirectSum.lof_apply, h2]
-      simp
-
-/-- **The kernel of `⨁ j, N j ↠ M` is projective.** -/
-theorem projective_ker_coeLinearMap (hmono : Monotone N)
-    (hLproj : ∀ j : ι, Module.Projective R (⨆ i < j, N i : Submodule R M)) :
-    Module.Projective R (LinearMap.ker (DirectSum.coeLinearMap N)) := by
-  have hkey := projective_of_wellOrderedChain (kerStage N) ?_
-  · rwa [iSup_kerStage] at hkey
-  · intro j
-    obtain ⟨C, hCproj, hCd, hCsup⟩ :=
-      exists_compl_of_projective_map (dsCoord N j) (kerStage N j)
-        (by rw [map_coord_kerStage N hmono j]; exact hLproj j)
-    rw [kerStage_inf_ker_coord] at hCd hCsup
-    exact ⟨C, hCproj, by rwa [biSup_kerStage], by rwa [biSup_kerStage]⟩
-
-/-- **Auslander's filtration proposition for `pd ≤ 1`.**  A module that is the union of a
-well-ordered chain of projective submodules whose partial unions are projective has projective
-dimension at most `1`. -/
-theorem hasProjectiveDimensionLE_one_of_wellOrderedChain (hmono : Monotone N)
-    (htop : (⨆ j, N j) = ⊤)
-    (hNproj : ∀ j : ι, Module.Projective R (N j))
-    (hLproj : ∀ j : ι, Module.Projective R (⨆ i < j, N i : Submodule R M)) :
-    HasProjectiveDimensionLE (ModuleCat.of R M) 1 := by
-  have : ∀ j : ι, Module.Projective R (N j : Type u) := hNproj
-  have : Module.Projective R (LinearMap.ker (DirectSum.coeLinearMap N)) :=
-    projective_ker_coeLinearMap N hmono hLproj
-  have hsurj : Function.Surjective (DirectSum.coeLinearMap N) :=
-    LinearMap.range_eq_top.mp (by rw [DirectSum.range_coeLinearMap, htop])
-  have hex : Function.Exact (LinearMap.ker (DirectSum.coeLinearMap N)).subtype
-      (DirectSum.coeLinearMap N) := LinearMap.exact_subtype_ker_map _
-  exact hasProjectiveDimensionLE_one_of_exact (R := R)
-    (K := (LinearMap.ker (DirectSum.coeLinearMap N) : Type u))
-    (P := (DirectSum ι fun j ↦ (N j : Type u))) (M := M)
-    (LinearMap.ker (DirectSum.coeLinearMap N)).subtype (DirectSum.coeLinearMap N)
-    hex (LinearMap.ker (DirectSum.coeLinearMap N)).injective_subtype hsurj
-
-end StepB
-
 
 /-- The zero submodule is projective. -/
 theorem projective_bot : Module.Projective R (⊥ : Submodule R M) := by
@@ -427,6 +174,603 @@ theorem projective_bot : Module.Projective R (⊥ : Submodule R M) := by
       ((Submodule.mem_bot R).mp b.property).symm)⟩
   have : Module.Free R ((⊥ : Submodule R M) : Type u) := Module.Free.of_subsingleton R _
   infer_instance
+
+namespace AuslanderChain
+
+open ProjChangeOfRings
+
+/-! ## Proposition 0.1 -/
+
+section Chain
+
+variable {ι : Type u} [LinearOrder ι]
+
+/-- The union of the stages strictly below `j`. -/
+abbrev below {M : Type u} [AddCommGroup M] [Module R M] (N : ι → Submodule R M) (j : ι) :
+    Submodule R M :=
+  ⨆ i < j, N i
+
+/-- The consecutive quotient `N j / ⨆ i < j, N i`. -/
+abbrev chainQuot {M : Type u} [AddCommGroup M] [Module R M] (N : ι → Submodule R M) (j : ι) :
+    Type u :=
+  N j ⧸ (below N j).comap (N j).subtype
+
+theorem below_le {M : Type u} [AddCommGroup M] [Module R M] {N : ι → Submodule R M}
+    (hmono : Monotone N) (j : ι) : below N j ≤ N j :=
+  iSup₂_le fun _ hi ↦ hmono hi.le
+
+/-- **Base case**: a chain with projective consecutive quotients has projective union. -/
+theorem projective_iSup_of_chain [WellFoundedLT ι] {M : Type u} [AddCommGroup M] [Module R M]
+    (N : ι → Submodule R M) (hmono : Monotone N)
+    (hQ : ∀ j, Module.Projective R (chainQuot N j)) :
+    Module.Projective R (⨆ j, N j : Submodule R M) := by
+  refine projective_of_wellOrderedChain N fun j ↦ ?_
+  have := hQ j
+  have hle := below_le hmono j
+  set q := ((below N j).comap (N j).subtype).mkQ with hq
+  obtain ⟨s, hs⟩ := Module.projective_lifting_property q LinearMap.id
+    (Submodule.mkQ_surjective _)
+  have hqs : ∀ y, q (s y) = y := fun y ↦ LinearMap.congr_fun hs y
+  have hsinj : Function.Injective s := Function.LeftInverse.injective hqs
+  set f := (N j).subtype ∘ₗ s with hf
+  have hfinj : Function.Injective f := (N j).injective_subtype.comp hsinj
+  refine ⟨LinearMap.range f, ?_, ?_, ?_⟩
+  · exact projective_of_linearEquiv (R := R) (LinearEquiv.ofInjective f hfinj)
+  · refine Submodule.disjoint_def.mpr fun x hx hx' ↦ ?_
+    obtain ⟨y, rfl⟩ := hx'
+    have h0 : q (s y) = 0 := (Submodule.Quotient.mk_eq_zero _).mpr hx
+    rw [hqs] at h0
+    simp [h0]
+  · refine le_antisymm (sup_le hle ?_) fun x hx ↦ ?_
+    · rintro _ ⟨y, rfl⟩
+      exact (s y).property
+    · set u : (N j : Type u) := ⟨x, hx⟩
+      have h1 : ((u - s (q u) : (N j : Type u)) : M) ∈ below N j := by
+        have h0 : u - s (q u) ∈ LinearMap.ker q :=
+          LinearMap.mem_ker.mpr (by rw [map_sub, hqs, sub_self])
+        rw [hq, Submodule.ker_mkQ] at h0
+        exact h0
+      have h2 : ((s (q u) : (N j : Type u)) : M) ∈ LinearMap.range f := ⟨q u, rfl⟩
+      have : x = ((u - s (q u) : (N j : Type u)) : M) + ((s (q u) : (N j : Type u)) : M) := by
+        push_cast; abel
+      rw [this]
+      exact Submodule.add_mem_sup h1 h2
+
+/-- `Finsupp`'s additive group, stated for `α →₀ R` directly: otherwise matching
+`Finsupp.instAddCommGroup` against `AddCommGroup (α →₀ R)` needs a nested synthesis of
+`AddCommGroup R` that the default `maxSynthPendingDepth` does not allow. -/
+noncomputable local instance {α : Type*} : AddCommGroup (α →₀ R) := Finsupp.instAddCommGroup
+
+section Step
+
+variable {M : Type u} [AddCommGroup M] [Module R M] (N : ι → Submodule R M)
+
+/-- The disjoint union of the stages. -/
+abbrev Gen : Type u := Σ j : ι, (N j : Type u)
+
+/-- The `j`-th stage as a fibre of `Gen N`. -/
+abbrev sm (j : ι) : ↥(N j) → Gen N := fun x ↦ ⟨j, x⟩
+
+omit [LinearOrder ι] in
+theorem sm_injective (j : ι) : Function.Injective (sm N j) :=
+  fun _ _ h ↦ eq_of_heq (Sigma.mk.inj h).2
+
+/-- The free module on the disjoint union of the stages. -/
+abbrev FreeP : Type u := Gen N →₀ R
+
+/-- `(Σ j, N j) →₀ R → M`. -/
+noncomputable def phi : FreeP N →ₗ[R] M :=
+  Finsupp.linearCombination R fun σ : Gen N ↦ (σ.2 : M)
+
+/-- Elements supported over stages `≤ j`. -/
+noncomputable def suppLE (j : ι) : Submodule R (FreeP N) :=
+  Finsupp.supported R R {σ : Gen N | σ.1 ≤ j}
+
+/-- Elements supported over stages `< j`. -/
+noncomputable def suppLT (j : ι) : Submodule R (FreeP N) :=
+  Finsupp.supported R R {σ : Gen N | σ.1 < j}
+
+/-- The kernel stages. -/
+noncomputable def zst (j : ι) : Submodule R (FreeP N) := LinearMap.ker (phi N) ⊓ suppLE N j
+
+/-- Inclusion of the `j`-th fibre. -/
+noncomputable def eps (j : ι) : ((N j : Type u) →₀ R) →ₗ[R] FreeP N :=
+  Finsupp.lmapDomain R R (sm N j)
+
+/-- Restriction to the `j`-th fibre. -/
+noncomputable def theta (j : ι) : FreeP N →ₗ[R] ((N j : Type u) →₀ R) :=
+  Finsupp.lcomapDomain (sm N j) (sm_injective N j)
+
+/-- `x ↦ ∑ xₙ n` on the `j`-th fibre, with values in `N j`. -/
+noncomputable def lc (j : ι) : ((N j : Type u) →₀ R) →ₗ[R] (N j : Type u) :=
+  Finsupp.linearCombination R fun x : (N j : Type u) ↦ x
+
+/-- The syzygy map `(N j →₀ R) → chainQuot N j`. -/
+noncomputable def psi (j : ι) : ((N j : Type u) →₀ R) →ₗ[R] chainQuot N j :=
+  ((below N j).comap (N j).subtype).mkQ ∘ₗ lc N j
+
+theorem mem_suppLE {j : ι} {z : FreeP N} :
+    z ∈ suppLE N j ↔ ∀ σ : Gen N, ¬ σ.1 ≤ j → z σ = 0 :=
+  Finsupp.mem_supported' R z
+
+theorem mem_suppLT {j : ι} {z : FreeP N} :
+    z ∈ suppLT N j ↔ ∀ σ : Gen N, ¬ σ.1 < j → z σ = 0 :=
+  Finsupp.mem_supported' R z
+
+theorem mem_zst {j : ι} {z : FreeP N} : z ∈ zst N j ↔ phi N z = 0 ∧ z ∈ suppLE N j :=
+  Iff.rfl
+
+theorem suppLT_le_suppLE (j : ι) : suppLT N j ≤ suppLE N j := fun _ hz ↦
+  (mem_suppLE N).mpr fun σ hσ ↦ (mem_suppLT N).mp hz σ fun h ↦ hσ h.le
+
+theorem psi_eq_zero_iff {j : ι} {w : ((N j : Type u) →₀ R)} :
+    psi N j w = 0 ↔ ((lc N j w : (N j : Type u)) : M) ∈ below N j := by
+  change Submodule.Quotient.mk _ = 0 ↔ _
+  rw [Submodule.Quotient.mk_eq_zero]
+  rfl
+
+omit [LinearOrder ι] in
+theorem theta_apply (j : ι) (z : FreeP N) (x : (N j : Type u)) :
+    theta N j z x = z ⟨j, x⟩ := rfl
+
+omit [LinearOrder ι] in
+theorem eps_apply (j : ι) (w : ((N j : Type u) →₀ R)) (x : (N j : Type u)) :
+    eps N j w ⟨j, x⟩ = w x :=
+  Finsupp.mapDomain_apply_of_injective (sm_injective N j) w x
+
+omit [LinearOrder ι] in
+theorem eps_apply_of_ne {j i : ι} (h : i ≠ j) (w : ((N j : Type u) →₀ R))
+    (x : (N i : Type u)) : eps N j w ⟨i, x⟩ = 0 := by
+  refine Finsupp.mapDomain_of_notMem_range _ _ ?_
+  rintro ⟨y, hy⟩
+  exact h (congrArg Sigma.fst hy).symm
+
+omit [LinearOrder ι] in
+theorem theta_eps (j : ι) (w : ((N j : Type u) →₀ R)) : theta N j (eps N j w) = w := by
+  refine Finsupp.ext fun x ↦ ?_
+  rw [theta_apply, eps_apply]
+
+theorem theta_eq_zero_of_mem_suppLT {j : ι} {p : FreeP N} (hp : p ∈ suppLT N j) :
+    theta N j p = 0 := by
+  refine Finsupp.ext fun x ↦ ?_
+  rw [theta_apply, Finsupp.coe_zero, Pi.zero_apply]
+  exact (mem_suppLT N).mp hp _ (lt_irrefl j)
+
+theorem eps_mem_suppLE (j : ι) (w : ((N j : Type u) →₀ R)) : eps N j w ∈ suppLE N j := by
+  refine (mem_suppLE N).mpr fun σ hσ ↦ ?_
+  obtain ⟨i, x⟩ := σ
+  exact eps_apply_of_ne N (fun h ↦ hσ (le_of_eq h)) w x
+
+theorem sub_eps_theta_mem_suppLT {j : ι} {z : FreeP N} (hz : z ∈ suppLE N j) :
+    z - eps N j (theta N j z) ∈ suppLT N j := by
+  refine (mem_suppLT N).mpr fun σ hσ ↦ ?_
+  obtain ⟨i, x⟩ := σ
+  change ¬ i < j at hσ
+  rcases eq_or_ne i j with rfl | hij
+  · rw [Finsupp.sub_apply, eps_apply, theta_apply, sub_self]
+  · have h1 : z ⟨i, x⟩ = 0 :=
+      (mem_suppLE N).mp hz _ fun h ↦ hσ (lt_of_le_of_ne h hij)
+    rw [Finsupp.sub_apply, h1, eps_apply_of_ne N hij, sub_zero]
+
+omit [LinearOrder ι] in
+theorem phi_eps (j : ι) (w : ((N j : Type u) →₀ R)) :
+    phi N (eps N j w) = ((lc N j w : (N j : Type u)) : M) := by
+  rw [phi, eps, Finsupp.lmapDomain_apply, Finsupp.linearCombination_mapDomain, lc,
+    ← Submodule.subtype_apply, Finsupp.apply_linearCombination]
+  rfl
+
+theorem map_phi_suppLT (j : ι) : Submodule.map (phi N) (suppLT N j) = below N j := by
+  rw [phi, suppLT, ← Finsupp.span_image_eq_map_linearCombination]
+  refine le_antisymm (Submodule.span_le.mpr ?_) (iSup₂_le fun i hi x hx ↦ ?_)
+  · rintro _ ⟨σ, hσ, rfl⟩
+    exact (le_iSup₂_of_le σ.1 hσ le_rfl : N σ.1 ≤ below N j) σ.2.property
+  · exact Submodule.subset_span ⟨⟨i, ⟨x, hx⟩⟩, hi, rfl⟩
+
+omit [LinearOrder ι] in
+theorem range_phi : LinearMap.range (phi N) = ⨆ j, N j := by
+  rw [phi, Finsupp.range_linearCombination]
+  refine le_antisymm (Submodule.span_le.mpr ?_) (iSup_le fun i x hx ↦ ?_)
+  · rintro _ ⟨σ, rfl⟩
+    exact (le_iSup N σ.1) σ.2.property
+  · exact Submodule.subset_span ⟨⟨i, ⟨x, hx⟩⟩, rfl⟩
+
+/-- A nonzero element of `FreeP N` is supported over `≤ k` for some `k` with `z ⟨k, _⟩ ≠ 0`. -/
+theorem exists_mem_suppLE {z : FreeP N} (hz : z ≠ 0) :
+    ∃ σ : Gen N, z σ ≠ 0 ∧ z ∈ suppLE N σ.1 := by
+  classical
+  have hne : (z.support.image Sigma.fst).Nonempty :=
+    (Finsupp.support_nonempty_iff.mpr hz).image _
+  obtain ⟨σ, hσ, hσk⟩ := Finset.mem_image.mp ((z.support.image Sigma.fst).max'_mem hne)
+  refine ⟨σ, Finsupp.mem_support_iff.mp hσ, (mem_suppLE N).mpr fun τ hτ ↦ ?_⟩
+  by_contra hne'
+  apply hτ
+  rw [hσk]
+  exact Finset.le_max' _ _ (Finset.mem_image_of_mem _ (Finsupp.mem_support_iff.mpr hne'))
+
+theorem zst_mono : Monotone (zst N) := by
+  intro a b hab z hz
+  refine (mem_zst N).mpr ⟨((mem_zst N).mp hz).1, (mem_suppLE N).mpr fun σ hσ ↦ ?_⟩
+  exact (mem_suppLE N).mp ((mem_zst N).mp hz).2 σ fun h ↦ hσ (h.trans hab)
+
+theorem iSup_zst : (⨆ j, zst N j) = LinearMap.ker (phi N) := by
+  refine le_antisymm (iSup_le fun _ ↦ inf_le_left) fun z hz ↦ ?_
+  rcases eq_or_ne z 0 with rfl | hne
+  · exact zero_mem _
+  obtain ⟨σ, -, hσ⟩ := exists_mem_suppLE N hne
+  exact le_iSup (zst N) σ.1 ((mem_zst N).mpr ⟨hz, hσ⟩)
+
+theorem below_zst (j : ι) : below (zst N) j = LinearMap.ker (phi N) ⊓ suppLT N j := by
+  refine le_antisymm (iSup₂_le fun i hi z hz ↦ ?_) fun z hz ↦ ?_
+  · obtain ⟨h1, h2⟩ := (mem_zst N).mp hz
+    exact ⟨h1, (mem_suppLT N).mpr fun σ hσ ↦
+      (mem_suppLE N).mp h2 σ fun h ↦ hσ (lt_of_le_of_lt h hi)⟩
+  rcases eq_or_ne z 0 with rfl | hne
+  · exact zero_mem _
+  obtain ⟨σ, hσs, hσ⟩ := exists_mem_suppLE N hne
+  have hσj : σ.1 < j := by
+    by_contra h
+    exact hσs ((mem_suppLT N).mp hz.2 σ h)
+  exact (le_iSup₂_of_le σ.1 hσj le_rfl : zst N σ.1 ≤ below (zst N) j)
+    ((mem_zst N).mpr ⟨hz.1, hσ⟩)
+
+/-- The `j`-th fibre restriction maps the `j`-th kernel stage into `ker (psi N j)`. -/
+theorem psi_theta_eq_zero {j : ι} {z : FreeP N} (hz : z ∈ zst N j) :
+    psi N j (theta N j z) = 0 := by
+  rw [psi_eq_zero_iff, ← phi_eps, ← map_phi_suppLT N j]
+  obtain ⟨hz1, hz2⟩ := (mem_zst N).mp hz
+  have h := sub_eps_theta_mem_suppLT N hz2
+  refine ⟨-(z - eps N j (theta N j z)), neg_mem h, ?_⟩
+  rw [map_neg, map_sub, hz1]
+  abel
+
+/-- The comparison map `zst N j → ker (psi N j)`. -/
+noncomputable def cmp (j : ι) : (zst N j : Type u) →ₗ[R] (LinearMap.ker (psi N j) : Type u) :=
+  LinearMap.codRestrict _ (theta N j ∘ₗ (zst N j).subtype) fun z ↦ psi_theta_eq_zero N z.property
+
+theorem cmp_apply (j : ι) (z : (zst N j : Type u)) :
+    ((cmp N j z : (LinearMap.ker (psi N j) : Type u)) : ((N j : Type u) →₀ R)) =
+      theta N j z :=
+  rfl
+
+theorem cmp_surjective (j : ι) : Function.Surjective (cmp N j) := by
+  rintro ⟨w, hw⟩
+  have hw' := (psi_eq_zero_iff N).mp (LinearMap.mem_ker.mp hw)
+  rw [← map_phi_suppLT N j] at hw'
+  obtain ⟨p, hp, hpw⟩ := hw'
+  have hmem : eps N j w - p ∈ zst N j := by
+    refine (mem_zst N).mpr ⟨?_, sub_mem (eps_mem_suppLE N j w) (suppLT_le_suppLE N j hp)⟩
+    rw [map_sub, phi_eps, hpw, sub_self]
+  refine ⟨⟨eps N j w - p, hmem⟩, Subtype.ext ?_⟩
+  rw [cmp_apply]
+  change theta N j (eps N j w - p) = w
+  rw [map_sub, theta_eps, theta_eq_zero_of_mem_suppLT N hp, sub_zero]
+
+theorem ker_cmp (j : ι) :
+    LinearMap.ker (cmp N j) = (below (zst N) j).comap (zst N j).subtype := by
+  ext z
+  rw [LinearMap.mem_ker, Submodule.mem_comap, below_zst]
+  obtain ⟨hz1, hz2⟩ := (mem_zst N).mp z.property
+  constructor
+  · intro h
+    have h' : theta N j z = 0 := by rw [← cmp_apply, h]; rfl
+    refine ⟨hz1, ?_⟩
+    have := sub_eps_theta_mem_suppLT N hz2
+    rwa [h', map_zero, sub_zero] at this
+  · intro h
+    exact Subtype.ext ((cmp_apply N j z).trans (theta_eq_zero_of_mem_suppLT N h.2))
+
+/-- The consecutive quotient of the kernel chain is the syzygy `ker (psi N j)`. -/
+noncomputable def chainQuotZstEquiv (j : ι) :
+    chainQuot (zst N) j ≃ₗ[R] (LinearMap.ker (psi N j) : Type u) :=
+  (Submodule.quotEquivOfEq _ _ (ker_cmp N j).symm).trans
+    (LinearMap.quotKerEquivOfSurjective (cmp N j) (cmp_surjective N j))
+
+theorem psi_surjective (j : ι) : Function.Surjective (psi N j) := by
+  intro y
+  obtain ⟨x, rfl⟩ := Submodule.mkQ_surjective _ y
+  refine ⟨Finsupp.single x 1, ?_⟩
+  rw [psi, LinearMap.comp_apply, lc, Finsupp.linearCombination_single, one_smul]
+
+/-- **Inductive step of Proposition 0.1.** -/
+theorem hasProjectiveDimensionLT_iSup_of_chain_step [WellFoundedLT ι] (n : ℕ)
+    (ih : ∀ (M' : Type u) [AddCommGroup M'] [Module R M'] (N' : ι → Submodule R M'),
+      Monotone N' → (∀ j, HasProjectiveDimensionLT (ModuleCat.of R (chainQuot N' j)) (n + 1)) →
+        HasProjectiveDimensionLT (ModuleCat.of R (⨆ j, N' j : Submodule R M')) (n + 1))
+    (hQ : ∀ j, HasProjectiveDimensionLT (ModuleCat.of R (chainQuot N j)) (n + 2)) :
+    HasProjectiveDimensionLT (ModuleCat.of R (⨆ j, N j : Submodule R M)) (n + 2) := by
+  -- the syzygies of the quotients
+  have hW : ∀ j, HasProjectiveDimensionLT (ModuleCat.of R (chainQuot (zst N) j)) (n + 1) := by
+    intro j
+    have h := pd_X₁ (LinearMap.ker (psi N j)).subtype (psi N j) (Submodule.injective_subtype _)
+      (LinearMap.exact_subtype_ker_map (psi N j)) (psi_surjective N j) (n + 1)
+      (pd_of_projective _ n) (hQ j)
+    exact hasProjectiveDimensionLT_of_iso (chainQuotZstEquiv N j).symm.toModuleIso (n + 1)
+  have hZ := ih (FreeP N) (zst N) (zst_mono N) hW
+  rw [iSup_zst] at hZ
+  -- the free cover of the union
+  set Φ' : FreeP N →ₗ[R] (⨆ j, N j : Submodule R M) :=
+    (phi N).codRestrict _ fun z ↦ (range_phi N) ▸ LinearMap.mem_range_self _ z
+  have hker : LinearMap.ker Φ' = LinearMap.ker (phi N) := by
+    ext z
+    simp only [LinearMap.mem_ker, Φ']
+    rw [← Subtype.coe_inj]
+    rfl
+  have hsurj : Function.Surjective Φ' := by
+    rintro ⟨y, hy⟩
+    rw [← range_phi N] at hy
+    obtain ⟨z, rfl⟩ := hy
+    exact ⟨z, rfl⟩
+  have hZ' : HasProjectiveDimensionLT (ModuleCat.of R (LinearMap.ker Φ')) (n + 1) := by
+    rw [hker]; exact hZ
+  exact pd_X₃ (LinearMap.ker Φ').subtype Φ' (Submodule.injective_subtype _)
+    (LinearMap.exact_subtype_ker_map _) hsurj (n + 1) hZ' (pd_of_projective _ (n + 1))
+
+end Step
+
+/-- **Auslander's filtration lemma** (Osofsky 1968, Proposition 0.1): if every consecutive
+quotient `N j / ⨆ i < j, N i` of a well-ordered chain of submodules has `pd < n + 1`, then
+`⨆ j, N j` has `pd < n + 1`. -/
+theorem hasProjectiveDimensionLT_iSup_of_chain [WellFoundedLT ι] (n : ℕ) :
+    ∀ {M : Type u} [AddCommGroup M] [Module R M] (N : ι → Submodule R M), Monotone N →
+      (∀ j, HasProjectiveDimensionLT (ModuleCat.of R (chainQuot N j)) (n + 1)) →
+        HasProjectiveDimensionLT (ModuleCat.of R (⨆ j, N j : Submodule R M)) (n + 1) := by
+  induction n with
+  | zero =>
+    intro M _ _ N hmono hQ
+    have := projective_iSup_of_chain N hmono fun j ↦ projective_of_pd_one (hQ j)
+    exact pd_of_projective _ 0
+  | succ n ih =>
+    intro M _ _ N _ hQ
+    exact hasProjectiveDimensionLT_iSup_of_chain_step N n (fun M' _ _ N' h1 h2 ↦ ih N' h1 h2) hQ
+
+/-- **Osofsky 1968, Corollary 0.3**: if every stage `N j` and every partial union
+`⨆ i < j, N i` of a well-ordered chain has `pd < n + 1`, then `⨆ j, N j` has `pd < n + 2`. -/
+theorem hasProjectiveDimensionLT_iSup_of_chain_succ [WellFoundedLT ι] {M : Type u} [AddCommGroup M] [Module R M]
+    (n : ℕ) (N : ι → Submodule R M) (hmono : Monotone N)
+    (hN : ∀ j, HasProjectiveDimensionLT (ModuleCat.of R (N j)) (n + 1))
+    (hB : ∀ j, HasProjectiveDimensionLT (ModuleCat.of R (below N j)) (n + 1)) :
+    HasProjectiveDimensionLT (ModuleCat.of R (⨆ j, N j : Submodule R M)) (n + 2) := by
+  refine hasProjectiveDimensionLT_iSup_of_chain (n + 1) N hmono fun j ↦ ?_
+  have hle := below_le hmono j
+  have hex : Function.Exact (Submodule.inclusion hle)
+      ((below N j).comap (N j).subtype).mkQ := by
+    rw [LinearMap.exact_iff, Submodule.ker_mkQ, Submodule.range_inclusion]
+  exact pd_X₃ (Submodule.inclusion hle) _ (Submodule.inclusion_injective hle) hex
+    (Submodule.mkQ_surjective _) (n + 1) (hB j)
+    (hasProjectiveDimensionLT_of_ge _ (n + 1) (n + 2) (by omega))
+
+end Chain
+
+/-! ## Finitary closures and the cardinal induction -/
+
+section Closure
+
+variable {M : Type u}
+
+/-- `s` is closed under the finitary operation `c`. -/
+def IsCClosed (c : Finset M → Set M) (s : Set M) : Prop :=
+  ∀ t : Finset M, (t : Set M) ⊆ s → c t ⊆ s
+
+/-- One closure step. -/
+def cStep (c : Finset M → Set M) (s : Set M) : Set M :=
+  s ∪ ⋃ (t : Finset M) (_ : (t : Set M) ⊆ s), c t
+
+/-- Iterated closure steps. -/
+def cIter (c : Finset M → Set M) (s : Set M) : ℕ → Set M
+  | 0 => s
+  | n + 1 => cStep c (cIter c s n)
+
+/-- The `c`-closure of `s`. -/
+def cClosure (c : Finset M → Set M) (s : Set M) : Set M := ⋃ n, cIter c s n
+
+variable (c : Finset M → Set M)
+
+theorem subset_cClosure (s : Set M) : s ⊆ cClosure c s :=
+  Set.subset_iUnion (cIter c s) 0
+
+theorem cIter_mono_right (s : Set M) : Monotone (cIter c s) :=
+  monotone_nat_of_le_succ fun _ ↦ Set.subset_union_left
+
+theorem cStep_mono {s s' : Set M} (h : s ⊆ s') : cStep c s ⊆ cStep c s' :=
+  Set.union_subset_union h (Set.iUnion₂_subset fun t ht ↦
+    Set.subset_iUnion₂_of_subset t (ht.trans h) le_rfl)
+
+theorem cIter_mono_left {s s' : Set M} (h : s ⊆ s') (n : ℕ) : cIter c s n ⊆ cIter c s' n := by
+  induction n with
+  | zero => exact h
+  | succ n ih => exact cStep_mono c ih
+
+theorem cClosure_mono {s s' : Set M} (h : s ⊆ s') : cClosure c s ⊆ cClosure c s' :=
+  Set.iUnion_mono fun n ↦ cIter_mono_left c h n
+
+/-- A finite subset of the union of a monotone sequence of sets lies in one of them. -/
+theorem exists_finset_subset_of_monotone {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
+    [Nonempty ι] {f : ι → Set M} (hf : Monotone f) (t : Finset M)
+    (ht : (t : Set M) ⊆ ⋃ i, f i) : ∃ i, (t : Set M) ⊆ f i := by
+  classical
+  induction t using Finset.induction_on with
+  | empty => exact ⟨Classical.arbitrary ι, by simp⟩
+  | insert a t _ ih =>
+    rw [Finset.coe_insert, Set.insert_subset_iff] at ht
+    obtain ⟨i, hi⟩ := ih ht.2
+    obtain ⟨k, hk⟩ := Set.mem_iUnion.mp ht.1
+    obtain ⟨l, hil, hkl⟩ := directed_of (· ≤ ·) i k
+    exact ⟨l, by
+      rw [Finset.coe_insert, Set.insert_subset_iff]
+      exact ⟨hf hkl hk, hi.trans (hf hil)⟩⟩
+
+theorem isCClosed_cClosure (s : Set M) : IsCClosed c (cClosure c s) := by
+  intro t ht
+  obtain ⟨n, hn⟩ := exists_finset_subset_of_monotone (cIter_mono_right c s) t ht
+  refine subset_trans ?_ (Set.subset_iUnion _ (n + 1))
+  intro x hx
+  exact Or.inr (Set.mem_iUnion₂.mpr ⟨t, hn, hx⟩)
+
+theorem cClosure_subset {s G : Set M} (hsG : s ⊆ G) (hG : IsCClosed c G) : cClosure c s ⊆ G := by
+  refine Set.iUnion_subset fun n ↦ ?_
+  induction n with
+  | zero => exact hsG
+  | succ n ih => exact Set.union_subset ih (Set.iUnion₂_subset fun t ht ↦ hG t (ht.trans ih))
+
+/-- A nonempty directed union of `c`-closed sets is `c`-closed. -/
+theorem isCClosed_iUnion {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonempty ι]
+    {f : ι → Set M} (hf : Monotone f) (hc : ∀ i, IsCClosed c (f i)) :
+    IsCClosed c (⋃ i, f i) := by
+  intro t ht
+  obtain ⟨i, hi⟩ := exists_finset_subset_of_monotone hf t ht
+  exact (hc i t hi).trans (Set.subset_iUnion f i)
+
+theorem mk_finset_le {α : Type u} {κ : Cardinal.{u}} (h : #α ≤ κ) (hκ : ℵ₀ ≤ κ) :
+    #(Finset α) ≤ κ := by
+  rcases finite_or_infinite α with hα | hα
+  · exact (lt_aleph0_of_finite (Finset α)).le.trans hκ
+  · rwa [mk_finset_of_infinite]
+
+theorem mk_cStep_le {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hc : ∀ t, (c t).Countable) {s : Set M}
+    (hs : #s ≤ κ) : #(cStep c s) ≤ κ := by
+  classical
+  have hU : (⋃ (t : Finset M) (_ : (t : Set M) ⊆ s), c t) =
+      ⋃ t : Finset s, c (t.map (Function.Embedding.subtype _)) := by
+    ext x
+    simp only [Set.mem_iUnion]
+    constructor
+    · rintro ⟨t, ht, hx⟩
+      refine ⟨t.subtype (· ∈ s), ?_⟩
+      convert hx
+      ext y
+      simp only [Finset.mem_map, Function.Embedding.coe_subtype]
+      exact ⟨fun ⟨z, hz, hzy⟩ ↦ hzy ▸ Finset.mem_subtype.mp hz,
+        fun hy ↦ ⟨⟨y, ht hy⟩, Finset.mem_subtype.mpr hy, rfl⟩⟩
+    · rintro ⟨t, hx⟩
+      refine ⟨_, ?_, hx⟩
+      intro y hy
+      simp only [Finset.coe_map, Function.Embedding.coe_subtype, Set.mem_image] at hy
+      obtain ⟨z, -, rfl⟩ := hy
+      exact z.property
+  rw [cStep, hU]
+  refine (mk_union_le _ _).trans (add_le_of_le hκ hs ((mk_iUnion_le _).trans ?_))
+  refine mul_le_of_le hκ (mk_finset_le hs hκ) (ciSup_le' fun t ↦ ?_)
+  exact (le_aleph0_iff_set_countable.mpr (hc _)).trans hκ
+
+theorem mk_cClosure_le {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hc : ∀ t, (c t).Countable)
+    {s : Set M} (hs : #s ≤ κ) : #(cClosure c s) ≤ κ := by
+  have hn : ∀ n, #(cIter c s n) ≤ κ := by
+    intro n
+    induction n with
+    | zero => exact hs
+    | succ n ih => exact mk_cStep_le c hκ hc ih
+  have hU : cClosure c s = ⋃ n : ULift.{u} ℕ, cIter c s n.down := by
+    ext x; simp [cClosure]
+  rw [hU]
+  refine (mk_iUnion_le _).trans (mul_le_of_le hκ ?_ (ciSup_le' fun n ↦ hn n.down))
+  simpa using hκ
+
+end Closure
+
+section Cardinal
+
+variable {M : Type u} [AddCommGroup M] [Module R M]
+
+theorem projective_span_empty : Module.Projective R (Submodule.span R (∅ : Set M)) := by
+  rw [Submodule.span_empty]
+  exact projective_bot
+
+/-- **The cardinal induction** (Osofsky 1968, proof of Theorem 1.3; Auslander's Corollary 3 at
+`k = 0`).  Let `c` be a finitary operation with countable values and `S` a set such that the span
+of every countable `c`-closed subset of `S` is projective.  Then the span of every `c`-closed
+subset of `S` of cardinality `≤ ℵ_ n` has projective dimension `≤ n`. -/
+theorem hasProjectiveDimensionLT_span_of_closed (c : Finset M → Set M)
+    (hc : ∀ t, (c t).Countable) (S : Set M)
+    (h0 : ∀ s ⊆ S, s.Countable → IsCClosed c s → Module.Projective R (Submodule.span R s))
+    (n : ℕ) : ∀ s ⊆ S, IsCClosed c s → #s ≤ ℵ_ (n : Ordinal.{u}) →
+      HasProjectiveDimensionLT (ModuleCat.of R (Submodule.span R s)) (n + 1) := by
+  induction n with
+  | zero =>
+    intro s hsS hs hcard
+    have := h0 s hsS (le_aleph0_iff_set_countable.mp (by simpa using hcard)) hs
+    exact pd_of_projective _ 0
+  | succ n ih =>
+    intro s hsS hs hcard
+    rcases s.eq_empty_or_nonempty with rfl | hne
+    · have := projective_span_empty (R := R) (M := M)
+      exact pd_of_projective _ _
+    have hne' : Nonempty s := hne.to_subtype
+    set I := (ℵ_ ((n + 1 : ℕ) : Ordinal.{u})).ord.ToType
+    obtain ⟨f⟩ : Nonempty (s ↪ I) := by
+      rw [← le_def, mk_ord_toType]; exact hcard
+    set g : I → s := Function.invFun f
+    have hg : Function.Surjective g := Function.invFun_surjective f.injective
+    set gen : I → M := fun i ↦ (g i : M)
+    have hgen : ∀ i, gen i ∈ s := fun i ↦ (g i).property
+    have hκ : ℵ₀ ≤ ℵ_ (n : Ordinal.{u}) := aleph0_le_aleph _
+    let A : I → Set M := fun γ ↦ cClosure c (gen '' Set.Iic γ)
+    have hAs : ∀ γ, A γ ⊆ s := fun γ ↦ cClosure_subset c (by
+      rintro _ ⟨i, -, rfl⟩; exact hgen i) hs
+    have hAmono : Monotone A := fun a b hab ↦
+      cClosure_mono c (Set.image_mono (Set.Iic_subset_Iic.mpr hab))
+    have hAcard : ∀ γ, #(A γ) ≤ ℵ_ (n : Ordinal.{u}) := fun γ ↦
+      mk_cClosure_le c hκ hc (mk_image_le.trans (mk_Iic_le_aleph n γ))
+    let N : I → Submodule R M := fun γ ↦ Submodule.span R (A γ)
+    have hNmono : Monotone N := fun a b hab ↦ Submodule.span_mono (hAmono hab)
+    have hN : ∀ γ, HasProjectiveDimensionLT (ModuleCat.of R (N γ)) (n + 1) := fun γ ↦
+      ih (A γ) ((hAs γ).trans hsS) (isCClosed_cClosure c _) (hAcard γ)
+    have hB : ∀ γ, HasProjectiveDimensionLT (ModuleCat.of R (below N γ)) (n + 1) := by
+      intro γ
+      rcases isEmpty_or_nonempty (Set.Iio γ) with he | hne
+      · have hbot : below N γ = ⊥ :=
+          le_antisymm (iSup₂_le fun i hi ↦ (he.false ⟨i, hi⟩).elim) bot_le
+        rw [hbot]
+        have := projective_bot (R := R) (M := M)
+        exact pd_of_projective _ _
+      · let U : Set M := ⋃ β : Set.Iio γ, A β
+        have hU : below N γ = Submodule.span R U := by
+          rw [Submodule.span_iUnion]
+          exact le_antisymm (iSup₂_le fun i hi ↦ le_iSup (fun β : Set.Iio γ ↦ N β) ⟨i, hi⟩)
+            (iSup_le fun β ↦ le_iSup₂_of_le (f := fun i (_ : i < γ) ↦ N i) β.val β.property le_rfl)
+        rw [hU]
+        refine ih U ?_ ?_ ?_
+        · exact (Set.iUnion_subset fun β : Set.Iio γ ↦ hAs β.val).trans hsS
+        · exact isCClosed_iUnion c (fun a b hab ↦ hAmono hab) fun β ↦ isCClosed_cClosure c _
+        · refine (mk_iUnion_le _).trans (mul_le_of_le hκ ?_ (ciSup_le' fun β ↦ hAcard β))
+          have : #(Set.Iio γ) ≤ ℵ_ (n : Ordinal.{u}) := mk_Iio_le_aleph n γ
+          simpa using this
+    have hsup : (⨆ γ, N γ) = Submodule.span R s := by
+      refine le_antisymm (iSup_le fun γ ↦ Submodule.span_mono (hAs γ)) ?_
+      rw [Submodule.span_le]
+      intro x hx
+      obtain ⟨i, hi⟩ := hg ⟨x, hx⟩
+      have hxA : x ∈ A i := subset_cClosure c _ ⟨i, Set.mem_Iic.mpr le_rfl, by simp [gen, hi]⟩
+      exact (le_iSup N i) (Submodule.subset_span hxA)
+    have h := hasProjectiveDimensionLT_iSup_of_chain_succ n N hNmono hN hB
+    rw [hsup] at h
+    exact h
+
+/-- **Auslander's Corollary 3 at `k = 0`**: if the span of every countable subset of `S` is
+projective, the span of every subset of `S` of cardinality `≤ ℵ_ n` has `pd ≤ n`. -/
+theorem hasProjectiveDimensionLT_span_of_mk_le_aleph (S : Set M)
+    (h0 : ∀ s ⊆ S, s.Countable → Module.Projective R (Submodule.span R s)) (n : ℕ) {s : Set M}
+    (hsS : s ⊆ S) (hs : #s ≤ ℵ_ (n : Ordinal.{u})) :
+    HasProjectiveDimensionLT (ModuleCat.of R (Submodule.span R s)) (n + 1) :=
+  hasProjectiveDimensionLT_span_of_closed (fun _ ↦ ∅) (fun _ ↦ Set.countable_empty) S
+    (fun s hs hc _ ↦ h0 s hs hc) n s hsS (fun _ _ ↦ Set.empty_subset _) hs
+
+end Cardinal
+
+end AuslanderChain
+
+/-- **Auslander's filtration proposition for `pd ≤ 1`** (`AuslanderChain`'s Corollary 0.3 at
+`n = 0`).  A module that is the union of a well-ordered chain of projective submodules whose
+partial unions are projective has projective dimension at most `1`. -/
+theorem hasProjectiveDimensionLE_one_of_wellOrderedChain {ι : Type u} [LinearOrder ι]
+    [WellFoundedLT ι] (N : ι → Submodule R M) (hmono : Monotone N) (htop : (⨆ j, N j) = ⊤)
+    (hNproj : ∀ j : ι, Module.Projective R (N j))
+    (hLproj : ∀ j : ι, Module.Projective R (⨆ i < j, N i : Submodule R M)) :
+    HasProjectiveDimensionLE (ModuleCat.of R M) 1 := by
+  have := AuslanderChain.hasProjectiveDimensionLT_iSup_of_chain_succ 0 N hmono
+    (fun j ↦ have := hNproj j; ProjChangeOfRings.pd_of_projective _ 0)
+    (fun j ↦ have := hLproj j; ProjChangeOfRings.pd_of_projective _ 0)
+  exact hasProjectiveDimensionLT_of_iso
+    ((LinearEquiv.ofEq _ _ htop).trans Submodule.topEquiv).toModuleIso 2
 
 section Filtration
 
@@ -516,20 +860,6 @@ theorem hasProjectiveDimensionLT_two_of_wellOrderedFiltration_of_projective
     exact hasProjectiveDimensionLE_one_of_wellOrderedChain (filtrationLE B gen) hmono htop
       hLE hLproj
 
-/-! ### Auslander's filtration proposition, general form — not stated
-
-**Auslander's filtration proposition** (Nagoya Math. J. **9** (1955) 67–77; Osofsky, Bull. Amer.
-Math. Soc. **80** (1974), p. 11), also known as *Eklof's lemma*, says: the projective dimension of
-a module carrying a continuous well-ordered filtration is bounded by the projective dimensions of
-the base and of the consecutive quotients, for arbitrary `n` and with **no** projectivity
-assumption on the filtration stages.
-
-That general statement is deliberately **not formalized here**. Every consumer in this repo only
-ever needs the `n = 2` case under the extra (mild, and in practice automatic) hypothesis that the
-filtration stages themselves are projective — `hasProjectiveDimensionLT_two_of_wellOrderedFiltration_of_projective`
-above, which *is* proved, in `ZFC`. Formalizing the fully general statement would need
-choosing projective covers at each stage and redoing the kernel analysis by induction on `n`; since
-nothing here needs it, it was dropped. -/
 
 /-! ## The `ℵ₁`-generated case over a ring whose countably generated submodules are projective
 

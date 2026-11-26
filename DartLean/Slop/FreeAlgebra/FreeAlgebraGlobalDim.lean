@@ -80,9 +80,9 @@ section Q
 
 variable (X) in
 /-- `Q N = R⟨X⟩ ⊗_R N`, realized as `FreeMonoid X →₀ N`. -/
-def Q (N : Type u) [AddCommGroup N] : Type u := FreeMonoid X →₀ N
+def Q (N : Type*) [AddCommGroup N] : Type _ := FreeMonoid X →₀ N
 
-variable {N : Type u} [AddCommGroup N] [Module R N]
+variable {N : Type*} [AddCommGroup N] [Module R N]
 
 noncomputable instance : AddCommGroup (Q X N) := inferInstanceAs (AddCommGroup (FreeMonoid X →₀ N))
 
@@ -155,7 +155,7 @@ def smulHom {S A : Type*} [Ring S] [AddCommGroup A] [Module S A] (t : S) : A →
 @[simp] theorem smulHom_apply {S A : Type*} [Ring S] [AddCommGroup A] [Module S A] (t : S)
     (a : A) : smulHom t a = t • a := rfl
 
-variable {N' : Type u} [AddCommGroup N'] [Module R N']
+variable {N' : Type*} [AddCommGroup N'] [Module R N']
 
 /-- `Q` on morphisms, additively. -/
 noncomputable def QmapAdd (φ : N →ₗ[R] N') : Q X N →+ Q X N' :=
@@ -235,7 +235,7 @@ end Projective
 
 section Exactness
 
-variable {N₁ N₂ N₃ : Type u} [AddCommGroup N₁] [AddCommGroup N₂] [AddCommGroup N₃]
+variable {N₁ N₂ N₃ : Type*} [AddCommGroup N₁] [AddCommGroup N₂] [AddCommGroup N₃]
 
 theorem finsupp_exact {φ : N₁ →+ N₂} {ψ : N₂ →+ N₃} (h : Function.Exact φ ψ) :
     Function.Exact (Finsupp.mapRange.addMonoidHom φ : (FreeMonoid X →₀ N₁) →+ (FreeMonoid X →₀ N₂))
@@ -289,7 +289,7 @@ end Exactness
 
 section Resolution
 
-variable {M : Type u} [AddCommGroup M] [Module R M] [Module (FreeAlgebra R X) M]
+variable {M : Type*} [AddCommGroup M] [Module R M] [Module (FreeAlgebra R X) M]
   [IsScalarTower R (FreeAlgebra R X) M]
 
 theorem r_smul_eq (r : R) (m : M) : r • m = algebraMap R (FreeAlgebra R X) r • m :=

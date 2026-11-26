@@ -247,15 +247,14 @@ theorem R_151_card_eq : Cardinal.mk R_151 = Cardinal.continuum := by
 section
 
 /-!
-## `R_151 = 𝔸_ℚ`: `gl.dim ≥ 3` (ZFC)
+## `R_151 = 𝔸_ℚ`: the Osofsky data for `gl.dim`
 
 `x = (1; ϖ_v)_v` (a uniformizer at every finite place) is a non-zero-divisor of `𝔸_ℚ`, and
 `𝔸_ℚ / x𝔸_ℚ ≅ ∏_p 𝔽_p / ⊕_p 𝔽_p`.  Partition the finite places into infinitely many infinite
 sets `N_k`; the finite adeles `χ_{⋃_{k ∈ T} N_k}` form a Boolean family whose singletons
 `χ_{N_k}` avoid `x𝔸_ℚ` (a preimage would be `ϖ_v⁻¹`, non-integral, at the infinitely many
-`v ∈ N_k`).  So `gl.dim 𝔸_ℚ ≥ 3` by `three_le_globalDimension_of_family` (Osofsky's Theorem A at
-`ℵ₁` plus Kaplansky's first change of rings).  The exact value `n + 2` (`2^ℵ₀ = ℵₙ`) depends on
-the continuum.
+`v ∈ N_k`).  `GlobalDim.lean` turns this into `gl.dim 𝔸_ℚ = alephIndex 𝔠 + 2`
+(`R_151_globalDimension_eq`).
 -/
 
 open NumberField IsDedekindDomain
@@ -345,12 +344,6 @@ theorem e_singleton_notMem (i : ℕ) : e {i} ∉ Ideal.span {x} := by
   exact absurd hval this.ne
 
 end R_151
-
-open R_151 in
-/-- **`gl.dim 𝔸_ℚ ≥ 3`** (ZFC). -/
-theorem three_le_globalDimension_R_151 : (3 : WithBot ℕ∞) ≤ globalDimension.{0} R_151 := by
-  rw [globalDimension_eq_of_ringEquiv R_151.equiv]
-  exact three_le_globalDimension_of_family x_mem e e_inter e_empty e_singleton_notMem
 
 end
 

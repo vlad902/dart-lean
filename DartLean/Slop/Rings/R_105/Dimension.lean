@@ -164,12 +164,11 @@ end
 section
 
 /-!
-## `R_105 = Ẑ = ∏_p ℤ_p`: `gl.dim ≥ 3` (ZFC)
+## `R_105 = Ẑ = ∏_p ℤ_p`: the Osofsky data for `gl.dim`
 
 `x = (p)_p` is a non-zero-divisor and `Ẑ / xẐ = ∏_p 𝔽_p` carries the Boolean family of coordinate
-indicators.  So `gl.dim Ẑ ≥ 3` by `three_le_globalDimension_of_family` (Osofsky's Theorem A at
-`ℵ₁` plus Kaplansky's first change of rings).  The exact value `n + 2` (`2^ℵ₀ = ℵₙ`) depends on the
-continuum.
+indicators, whose singletons avoid `xẐ`.  `GlobalDim.lean` turns this into
+`gl.dim Ẑ = alephIndex 𝔠 + 2` (`R_105_globalDimension_eq`).
 -/
 
 namespace R_105
@@ -220,12 +219,6 @@ theorem ind_singleton_notMem (i : ℕ) : ind {i} ∉ Ideal.span {xp} := by
   exact PadicInt.p_nonunit (p := (φ i : ℕ)) (IsUnit.of_mul_eq_one_right _ h1)
 
 end R_105
-
-open R_105 in
-/-- **`gl.dim Ẑ ≥ 3`** (ZFC). -/
-theorem three_le_globalDimension_R_105 : (3 : WithBot ℕ∞) ≤ globalDimension.{0} R_105 :=
-  three_le_globalDimension_of_family xp_mem ind ind_inter ind_empty
-    ind_singleton_notMem
 
 end
 

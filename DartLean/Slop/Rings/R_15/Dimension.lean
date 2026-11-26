@@ -161,15 +161,10 @@ end
 
 section
 
-/-! ## `RING_000015` (`End_ℚ(ℚ^(ℕ))`): global dimension `≥ 2` on both sides
+/-! ## `RING_000015` (`End_ℚ(ℚ^(ℕ))`): the coordinate-projection Boolean family
 
-ZFC lower bound: the coordinate projections `proj S` (`S ⊆ ℕ`) form a `Set ℕ`-indexed Boolean
-family of idempotents with `proj {i} ≠ 0`, so by Osofsky's ultrafilter ideal
-(`two_le_globalDimension_of_booleanIdempotents`) neither side is hereditary.  The exact value is
-`n + 1` when `2^ℵ₀ = ℵₙ` (B. L. Osofsky, *Homological dimension and cardinality*, Trans. Amer.
-Math. Soc. 151 (1970) 641–649, abstract; Theorem A with Prop. 5, plus the upper bound of
-B. L. Osofsky, *Upper bounds on homological dimensions*, Nagoya Math. J. 32 (1968) 315–322), so it
-is independent of ZFC. -/
+The coordinate projections `proj S` (`S ⊆ ℕ`) form a `Set ℕ`-indexed Boolean family of idempotents
+with `proj {i} ≠ 0`; `R_15/GlobalDim.lean` turns it into a nice family for the global dimension. -/
 
 namespace R_15
 
@@ -191,16 +186,6 @@ theorem e_single_ne_zero (i : ℕ) : e {i} ≠ 0 := by
   simp [e, proj_apply] at this
 
 end R_15
-
-/-- **`2 ≤ l.gl.dim R_15`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_15 : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_15 :=
-  two_le_globalDimension_of_booleanIdempotents R_15.e R_15.e_inter
-    R_15.e_empty R_15.e_single_ne_zero
-
-/-- **`2 ≤ r.gl.dim R_15`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_15_op : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_15ᵐᵒᵖ :=
-  two_le_globalDimension_op_of_booleanIdempotents R_15.e R_15.e_inter
-    R_15.e_empty R_15.e_single_ne_zero
 
 end
 

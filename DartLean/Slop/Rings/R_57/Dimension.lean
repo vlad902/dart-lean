@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_57.Def
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
+public import DartLean.Slop.Dimension.OsofskyExact
 
 @[expose] public section
 
@@ -22,24 +22,18 @@ theorem R_57_card_eq : Cardinal.mk R_57 = 𝔠 := by
   rw [Cardinal.mk_arrow]
   simp [Cardinal.two_power_aleph0]
 
-section
+/-! ## `RING_000057` (`∏_ℕ 𝔽₂`): global dimension `alephIndex 𝔠 + 1`
 
-/-! ## `RING_000057` (`∏_ℕ 𝔽₂`): global dimension `≥ 2` on both sides
+B. L. Osofsky, *Homological dimension and cardinality*, Trans. Amer. Math. Soc. 151 (1970)
+641–649, §3.3 (`globalDimension_pi_eq`): a countable product of division rings of cardinality
+`≤ 𝔠` has left global dimension `alephIndexENat 𝔠 + 1`, i.e. `n + 1` when `2^ℵ₀ = ℵₙ` and `∞`
+when `2^ℵ₀ ≥ ℵ_ω`. -/
 
-ZFC lower bound (`two_le_globalDimension_pi`): the coordinate indicators `1_S` form a `Set ℕ`-indexed
-Boolean family of idempotents, so by B. L. Osofsky, *Homological dimension and cardinality*, Trans.
-Amer. Math. Soc. 151 (1970) 641–649, Theorem A at `ℵ₁` (Osofsky's ultrafilter ideal,
-`BooleanIdempotents.not_projective`) some left ideal is not projective.  The exact value is `n + 1`
-when `2^ℵ₀ = ℵₙ` (op. cit. §3.3), so it is independent of ZFC. -/
-
-/-- **`2 ≤ l.gl.dim R_57`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_57 : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_57 :=
-  two_le_globalDimension_pi (ZMod 2)
-
-/-- **`2 ≤ r.gl.dim R_57`** (ZFC lower bound; the exact value depends on the continuum). -/
-theorem two_le_globalDimension_R_57_op : (2 : WithBot ℕ∞) ≤ globalDimension.{0} R_57ᵐᵒᵖ :=
-  two_le_globalDimension_pi_op (ZMod 2)
-
-end
+/-- **`DIM_000004` (left) for `RING_000057`: `l.gl.dim R_57 = alephIndex 𝔠 + 1`.** -/
+@[dart_ring_fact]
+theorem R_57_globalDimension_eq :
+    globalDimension.{0} R_57 = ((alephIndexENat Cardinal.continuum.{0} + 1 : ℕ∞) : WithBot ℕ∞) :=
+  globalDimension_pi_eq (fun _ : ℕ ↦ ZMod 2) fun _ ↦
+    Cardinal.mk_le_aleph0.trans Cardinal.aleph0_le_continuum
 
 end DartLean

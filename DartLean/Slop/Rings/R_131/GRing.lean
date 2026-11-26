@@ -266,13 +266,6 @@ theorem exists_W_le_primeCompl (P : Ideal (Localization S_131)) [hP : P.IsPrime]
     have h2 := hwT m hm
     omega
 
-/-- Pinned: `SMul ↥T131sub (Localization.AtPrime P)` is `Algebra.toSMul` on Mathlib's
-`Algebra R (Localization.AtPrime p)` instance, but `SMul` has far too many candidate instances
-for the search to get there within the default `synthInstance` budget, and it is needed on every
-line of the descent below. -/
-noncomputable instance (priority := 10000) smulT131AtPrime (P : Ideal (Localization S_131))
-    [P.IsPrime] : SMul T131sub (Localization.AtPrime P) := Algebra.toSMul
-
 /-- A local localization `L = T[M⁻¹]` of `T` that factors through a G-ring `B = T[W⁻¹]`
 (`W ≤ M`) has geometrically regular formal fibres; stated abstractly to keep instance search
 cheap. -/

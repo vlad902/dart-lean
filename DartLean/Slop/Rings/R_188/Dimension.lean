@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Dimension.ClassicalKrullChain
 public import DartLean.Slop.Rings.R_188.Properties
-public import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
-public import DartLean.Slop.Rings.R_188.P_70
 
 @[expose] public section
 
@@ -205,32 +203,5 @@ theorem R_188_card_eq (prm : R_188.Param.{u}) :
     exact Cardinal.mk_le_of_injective hinj
 
 end
-
-/-! ## `RING_000188`: global dimension `≥ 2` on both sides
-
-The ZFC lower bound, for every value of the parameter: neither side is hereditary
-(`not_P_70_left_R_188`, `not_P_70_right_R_188`; the left ideal `∑_λ ℚG (1 - a_{0λ})` is not
-projective), so both global dimensions are `≥ 2`.
-
-The exact value is `m + 1` where `|Λ| = ℵₘ` (`∞` if `|Λ| ≥ ℵ_ω`): the commuting idempotents
-`(1 + a_{0λ})/2` form a nice set of size `|Λ|` (every product `∏_U e ∏_V (1 - e)` has identity
-coefficient `2^{-|U|-|V|} ≠ 0`), so B. L. Osofsky, *Homological dimension and cardinality*, Trans.
-Amer. Math. Soc. 151 (1970) 641–649, Theorem A gives `≥ m + 1`; the ring is von Neumann regular
-of cardinality `|Λ|` (`DartLean.R_188_card_eq`), so B. L. Osofsky, *Upper bounds on homological dimensions*,
-Nagoya Math. J. 32 (1968) 315–322, Cor. 1.6 gives `≤ m + 1`.  Since `|Λ| > 𝔠 ≥ ℵ₁`, every member
-has `|Λ| ≥ ℵ₂`, so the value is `≥ 3` in ZFC; only the `n = 1` case of Theorem A (`≥ 2`) is
-formalized here. -/
-
-/-- **`2 ≤ l.gl.dim R_188`** for every parameter `Λ` (ZFC; the exact value is `m + 1`,
-`|Λ| = ℵₘ`). -/
-theorem two_le_globalDimension_R_188 (prm : R_188.Param.{u}) :
-    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (R_188 prm) :=
-  two_le_globalDimension_of_not_P_70_left (not_P_70_left_R_188 prm)
-
-/-- **`2 ≤ r.gl.dim R_188`** for every parameter `Λ` (ZFC; the exact value is `m + 1`,
-`|Λ| = ℵₘ`). -/
-theorem two_le_globalDimension_R_188_op (prm : R_188.Param.{u}) :
-    (2 : WithBot ℕ∞) ≤ globalDimension.{u} (R_188 prm)ᵐᵒᵖ :=
-  two_le_globalDimension_op_of_not_P_70_right (not_P_70_right_R_188 prm)
 
 end DartLean
