@@ -6,6 +6,7 @@ public import DartLean.Slop.RingTheorems.T_233
 public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 public import DartLean.Slop.Localization.OreCentralMultiple
 public import DartLean.Slop.ChainConditions.Goldie
+public import DartLean.Slop.RingTheorems.T_100376
 
 @[expose] public section
 
@@ -13,14 +14,15 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101063` — left V ∧ left FPF ∧ orthogonally finite ⟹ semisimple
+/-! # `T_101063` — one-sided V ∧ left FPF ∧ orthogonally finite ⟹ semisimple
 
-The mixed-side companion (left V, right FPF) is `T_101064`.
+"ring is V ring on the left or right AND ring is finitely pseudo-Frobenius on the left AND ring
+is orthogonally finite ===> ring is semisimple".
 
 **Citation.**  No published source is known for the rule as a whole.  The Goldie step is
 Faith–Page Theorem 3.4(1) + Corollary 3.16B (`T_100376`).
 
-**Proof.**  Let `R` be a left V ring, left FPF and orthogonally finite.
+**Proof (left V).**  Let `R` be a left V ring, left FPF and orthogonally finite.
 1. *Semiprime*: a left V ring has `J(R) = 0` (`T_233`).
 2. *Goldie on both sides*: semiprime + left FPF + orthogonally finite (`T_100376_mirror`).  In
    particular `R` is left nonsingular with finite left uniform dimension.
@@ -38,10 +40,21 @@ Faith–Page Theorem 3.4(1) + Corollary 3.16B (`T_100376`).
    element is a unit, so the semiprime left Goldie ring `R` is semisimple
    (`Goldie.isSemisimpleRing_of_forall_isUnit`).
 
-The proof does not need `Q_max(R)` (Faith–Page 3.14A, 3.29; Goodearl 7.20).  Only steps 2–3 use orthogonal finiteness and FPF; what is really used is
-"left V ∧ left FPF ∧ semiprime with no infinite family of orthogonal central idempotents"
-(`T101063.isSemisimpleRing_of_left`).  The mirror (right V,
-right FPF) is `T_101063_right`.
+The proof does not need `Q_max(R)` (Faith–Page 3.14A, 3.29; Goodearl 7.20).  Only steps 2–3 use
+orthogonal finiteness and FPF; what is really used is "left V ∧ left FPF ∧ semiprime with no
+infinite family of orthogonal central idempotents" (`T101063.isSemisimpleRing_of_left`).
+
+**Proof (right V).**  This is `T101063.isSemisimpleRing_of_left_V_right_FPF` applied to `Rᵐᵒᵖ`
+(left V ∧ right FPF ∧ orthogonally finite ⟹ semisimple).  `R` is semiprime (a left V ring has
+`J(R) = 0`, `T_233`), so semiprime + right FPF + orthogonally finite makes it Goldie on both sides
+(`T_100376`, Faith–Page 3.4(1)/3.16B).  The boundedness step runs on the FPF side: for regular
+`a`, the largest two-sided ideal `{x | Rx ⊆ aR}` inside `aR` contains a regular element
+(`T101063.exists_reg_core` applied to `Rᵐᵒᵖ`).  Villamayor's lemma for the left V ring
+(`T101063.eq_top_of_vRing`) makes that ideal all of `R`, so `ab = 1`, and `a (ba - 1) = 0` gives
+`ba = 1` (`T101063.isUnit_of_right`).  Every regular element is a unit, so the semiprime left
+Goldie ring `R` is semisimple.
+
+The mirror (right FPF) is `T_101063_right`.
 -/
 
 namespace T101063
@@ -217,22 +230,42 @@ theorem isSemisimpleRing_of_left (hV : P_75.{u}.left B) (hfpf : P_79.{u}.left B)
   exact Goldie.isSemisimpleRing_of_forall_isUnit hsemi hns hGl.1 fun a ha =>
     isUnit_of_left hV hsemi hns hGl.1 hfpf ha
 
+/-- **Left V ∧ right FPF ∧ orthogonally finite ⟹ semisimple.** -/
+theorem isSemisimpleRing_of_left_V_right_FPF (hV : P_75.{u}.left B) (h79 : P_79.{u}.right B)
+    (h39 : P_39 B) : IsSemisimpleRing B := by
+  have hsemi : P_11 B :=
+    Goldie.semiprime_of_jacobson_eq_bot (T_233Aux.T_233_jacobson_eq_bot_of_vRing hV)
+  have hsemi' : P_11 Bᵐᵒᵖ := (SymmetricRingProperty.symmetric_iff' B P_11).1 hsemi
+  obtain ⟨hGl, hGr⟩ := T_100376 ⟨h79, hsemi, h39⟩
+  have hGr' : P_86.left Bᵐᵒᵖ := (RingProperty.right_iff_left_op B).1 hGr
+  have hns := Goldie.isLeftNonsingular_of_semiprime hsemi hGl.2
+  have hns' := Goldie.isLeftNonsingular_of_semiprime hsemi' hGr'.2
+  exact Goldie.isSemisimpleRing_of_forall_isUnit hsemi hns hGl.1 fun a ha =>
+    isUnit_of_right hV hsemi' hns' hGr'.1 h79 ha
+
 end T101063
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101063** (`2:75 ∧ 2:79 ∧ 0:39 ⟹ 0:5`): *left V ring ∧ left FPF ∧ orthogonally finite ⟹
-semisimple.* -/
+/-- **T_101063** (`4:75 ∧ 2:79 ∧ 0:39 ⟹ 0:5`): *V ring on the left or right ∧ left FPF ∧
+orthogonally finite ⟹ semisimple.* -/
 @[dart_ring_theorem]
-theorem T_101063 : P_75.{u}.left R ∧ P_79.{u}.left R ∧ P_39 R → P_5 R := by
-  rintro ⟨hV, h79, h39⟩
-  exact T101063.isSemisimpleRing_of_left hV h79 (FPFGoldie.noInfCentralOrth_of_P_39 h39)
+theorem T_101063 :
+    (P_75.{u}.left R ∨ P_75.{u}.right R) ∧ P_79.{u}.left R ∧ P_39 R → P_5 R := by
+  rintro ⟨hV | hV, h79, h39⟩
+  · exact T101063.isSemisimpleRing_of_left hV h79 (FPFGoldie.noInfCentralOrth_of_P_39 h39)
+  · have h := T101063.isSemisimpleRing_of_left_V_right_FPF (B := Rᵐᵒᵖ)
+      ((RingProperty.right_iff_left_op R).1 hV) ((RingProperty.left_iff_right_op R).1 h79)
+      ((SymmetricRingProperty.symmetric_iff' R P_39).1 h39)
+    exact (SymmetricRingProperty.symmetric_iff' R P_5).2 h
 
-/-- **T_101063, mirror** (`3:75 ∧ 3:79 ∧ 0:39 ⟹ 0:5`). -/
-theorem T_101063_right : P_75.{u}.right R ∧ P_79.{u}.right R ∧ P_39 R → P_5 R := by
+/-- **T_101063, mirror** (`4:75 ∧ 3:79 ∧ 0:39 ⟹ 0:5`). -/
+theorem T_101063_right :
+    (P_75.{u}.left R ∨ P_75.{u}.right R) ∧ P_79.{u}.right R ∧ P_39 R → P_5 R := by
   rintro ⟨hV, h79, h39⟩
-  have h := T_101063 (R := Rᵐᵒᵖ) ⟨(RingProperty.right_iff_left_op R).1 hV,
-    (RingProperty.right_iff_left_op R).1 h79, (SymmetricRingProperty.symmetric_iff' R P_39).1 h39⟩
+  have h := T_101063 (R := Rᵐᵒᵖ) ⟨hV.symm.imp (RingProperty.right_iff_left_op R).1
+      (RingProperty.left_iff_right_op R).1, (RingProperty.right_iff_left_op R).1 h79,
+    (SymmetricRingProperty.symmetric_iff' R P_39).1 h39⟩
   exact (SymmetricRingProperty.symmetric_iff' R P_5).2 h
 
 end DartLean

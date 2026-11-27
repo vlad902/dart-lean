@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,48)
-hyps: ring_deduced("has",3,108) AND ring_deduced("has",3,176)
-readable: ring is FI-injective on the right AND ring is semi-Noetherian on the right ===> ring
-  is $I_0$
-symmetric: false
-variety: 0

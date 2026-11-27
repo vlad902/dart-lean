@@ -10,9 +10,14 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101181` — semiprime ∧ left FPF ∧ left quasi-duo ⟹ reduced
+/-! # `T_101181` — FPF on either side ∧ semiprime ∧ left quasi-duo ⟹ reduced
 
-The companion row with quasi-duo on the *other* side is `T_101182`.
+DaRT readable: "ring is finitely pseudo-Frobenius on the left or right AND ring is semiprime AND
+ring is quasi-duo on the left ===> ring is reduced".
+
+The left FPF half is proved below for left quasi-duo (`SPFPFQD.isReduced_of_P_96_left`).  The
+right FPF half is the left FPF argument in `Rᵐᵒᵖ`, where left quasi-duo becomes right quasi-duo
+(`SPFPFQD.isReduced_of_P_96_right`); semiprime and reduced are two-sided.
 
 **Literature.**  We searched DaRT's publications and the held FPF literature (Faith–Page, *FPF Ring
 Theory*, LMS LN 88 (1984); W. D. Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984)
@@ -340,7 +345,7 @@ theorem isReduced_of_P_96_left (hsp : P_11 B) (hfpf : P_79.{u}.left B) (h96 : P_
   isReduced_of hsp hfpf (jacK B) (fun _ he hee => eq_zero_of_mem_jacobson (mem_jacK.mp he) hee)
     (lemmaG_left h96)
 
-/-- **Right quasi-duo version** (`T_101182`). -/
+/-- **Right quasi-duo version** (the right FPF half of `T_101181`, applied to `Rᵐᵒᵖ`). -/
 theorem isReduced_of_P_96_right (hsp : P_11 B) (hfpf : P_79.{u}.left B) (h96 : P_96.right B) :
     IsReduced B :=
   isReduced_of hsp hfpf (jacOpK B) (fun e he hee => by
@@ -353,17 +358,15 @@ end SPFPFQD
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101181** (matching `T_101181/LOG.yaml`, `0:11 ∧ 2:79 ∧ 2:96 ⟹ 0:10`): *a semiprime left FPF
-left quasi-duo ring is reduced*. -/
+/-- **T_101181** (matching `T_101181/LOG.yaml`, `4:79 ∧ 0:11 ∧ 2:96 ⟹ 0:10`): *a semiprime left
+quasi-duo ring that is FPF on the left or right is reduced*. -/
 @[dart_ring_theorem]
-theorem T_101181 : P_11 R ∧ P_79.left R ∧ P_96.left R → P_10 R :=
-  fun ⟨hsp, h79, h96⟩ => SPFPFQD.isReduced_of_P_96_left hsp h79 h96
-
-/-- Mirror of `T_101181` (`0:11 ∧ 3:79 ∧ 3:96 ⟹ 0:10`, applied by the engine from
-`symmetric: false`; DaRT-shaped row T_101183). -/
-theorem T_101181_right : P_11 R ∧ P_79.right R ∧ P_96.right R → P_10 R := by
-  rintro ⟨hsp, h79, h96⟩
-  have := T_101181 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff' R P_11).mp hsp, h79, h96⟩
-  exact (SymmetricRingProperty.symmetric_iff' R P_10).mpr this
+theorem T_101181 : (P_79.left R ∨ P_79.right R) ∧ P_11 R ∧ P_96.left R → P_10 R
+  | ⟨.inl h79, hsp, h96⟩ => SPFPFQD.isReduced_of_P_96_left hsp h79 h96
+  | ⟨.inr h79, hsp, h96⟩ =>
+    (SymmetricRingProperty.symmetric_iff' R P_10).mpr
+      (SPFPFQD.isReduced_of_P_96_right (B := Rᵐᵒᵖ)
+        ((SymmetricRingProperty.symmetric_iff' R P_11).mp hsp) h79
+        (RingProperty.right_op_of_left R h96))
 
 end DartLean

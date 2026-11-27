@@ -1,9 +1,0 @@
-active: true
-citation:
-- CITE
-concs: ring_deduced("has",2,65)
-hyps: ring_deduced("has",3,65) AND ring_deduced("has",2,69) AND ring_deduced("lacks",3,74)
-readable: ring is principal ideal domain on the right AND ring is Ore domain on the left AND ring
-  is not primitive on the right ===> ring is principal ideal domain on the left
-symmetric: false
-variety: 0

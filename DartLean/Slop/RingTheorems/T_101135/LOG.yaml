@@ -1,8 +1,8 @@
 active: true
 citation: []
 concs: ring_deduced("has",3,67)
-hyps: ring_deduced("has",0,11) AND ring_deduced("has",0,31) AND ring_deduced("has",3,96) AND ring_deduced("has",3,79)
-readable: ring is semiprime AND ring is top regular AND ring is quasi-duo on the right AND ring
+hyps: ring_deduced("has",4,96) AND ring_deduced("has",0,11) AND ring_deduced("has",0,31) AND ring_deduced("has",3,79)
+readable: ring is quasi-duo on the left or right AND ring is semiprime AND ring is top regular AND ring
   is finitely pseudo-Frobenius on the right ===> ring is Bezout on the right
 symmetric: false
 variety: 0

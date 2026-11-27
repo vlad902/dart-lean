@@ -10,7 +10,10 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101067` — semiprime ∧ right FPF ∧ right co-Hopfian ⟹ von Neumann regular
+/-! # `T_101067` — one-sided FPF ∧ semiprime ∧ right co-Hopfian ⟹ von Neumann regular
+
+"ring is finitely pseudo-Frobenius on the left or right AND ring is semiprime AND ring is
+co-Hopfian on the right ===> ring is von Neumann regular"
 
 **Citation.** W. D. Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (14) (1984)
 1729–1750, Theorem 1.3: for a semiprime right FPF ring `R` the classical left quotient ring exists
@@ -27,8 +30,10 @@ FPF ring `B` with `Q = Qˡ_max(B)`).
    `Q`), so by hypothesis `t` is a unit of `B` and `q = ofRing (c t⁻¹)`.
 3. Hence `ofRing` is a ring isomorphism `B ≃ Q`, and `B` is von Neumann regular.
 
-Only "every regular element is a unit" is used, so either co-Hopfian side suffices; the
-other-side variant T_101068 is `T_101068`, from the same engine.  Dropping semiprimeness is open.
+Only "every regular element is a unit" is used, so either co-Hopfian side suffices: the right-FPF
+half applies the engine to `Rᵐᵒᵖ` (right co-Hopfian ⟹ every element with zero right annihilator
+is a unit), and the left-FPF half applies it to `R` (right co-Hopfian makes an element with zero
+left annihilator in `R` a unit).  Dropping semiprimeness is open.
 -/
 
 namespace SemiprimeFPFCoHopf
@@ -63,18 +68,28 @@ end SemiprimeFPFCoHopf
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101067** (`0:11 ∧ 3:79 ∧ 3:83 ⟹ 0:14`): a semiprime right FPF right co-Hopfian ring is
-von Neumann regular. -/
+/-- **T_101067** (`4:79 ∧ 0:11 ∧ 3:83 ⟹ 0:14`): a semiprime ring that is FPF on the left or right
+and co-Hopfian on the right is von Neumann regular. -/
 @[dart_ring_theorem]
-theorem T_101067 : P_11 R ∧ P_79.{u}.right R ∧ P_83.right R → P_14 R :=
-  fun ⟨h11, h79, h83⟩ =>
-  (SymmetricRingProperty.symmetric_iff' R P_14).2
-    (SemiprimeFPFCoHopf.P_14_of_regular_isUnit (B := Rᵐᵒᵖ)
-      ((SymmetricRingProperty.symmetric_iff' R P_11).1 h11) h79 fun t hl _ => h83 t hl)
+theorem T_101067 :
+    (P_79.{u}.left R ∨ P_79.{u}.right R) ∧ P_11 R ∧ P_83.right R → P_14 R := by
+  rintro ⟨h79 | h79, h11, h83⟩
+  · exact SemiprimeFPFCoHopf.P_14_of_regular_isUnit h11 h79 fun t _ hr =>
+      isUnit_op.mp (h83 (MulOpposite.op t) fun y hy => MulOpposite.unop_injective
+        (hr y.unop (MulOpposite.op_injective (by simpa using hy))))
+  · exact (SymmetricRingProperty.symmetric_iff' R P_14).2
+      (SemiprimeFPFCoHopf.P_14_of_regular_isUnit (B := Rᵐᵒᵖ)
+        ((SymmetricRingProperty.symmetric_iff' R P_11).1 h11) h79 fun t hl _ => h83 t hl)
 
-/-- **T_101067, mirror** (`0:11 ∧ 2:79 ∧ 2:83 ⟹ 0:14`). -/
-theorem T_101067_left : P_11 R ∧ P_79.{u}.left R ∧ P_83.left R → P_14 R :=
-  fun ⟨h11, h79, h83⟩ =>
-    SemiprimeFPFCoHopf.P_14_of_regular_isUnit h11 h79 fun t hl _ => h83 t hl
+/-- **T_101067, mirror** (`4:79 ∧ 0:11 ∧ 2:83 ⟹ 0:14`). -/
+theorem T_101067_left :
+    (P_79.{u}.left R ∨ P_79.{u}.right R) ∧ P_11 R ∧ P_83.left R → P_14 R := by
+  rintro ⟨h79 | h79, h11, h83⟩
+  · exact SemiprimeFPFCoHopf.P_14_of_regular_isUnit h11 h79 fun t hl _ => h83 t hl
+  · exact (SymmetricRingProperty.symmetric_iff' R P_14).2
+      (SemiprimeFPFCoHopf.P_14_of_regular_isUnit (B := Rᵐᵒᵖ)
+        ((SymmetricRingProperty.symmetric_iff' R P_11).1 h11) h79 fun t _ hr =>
+          isUnit_unop.mp (h83 t.unop fun y hy => MulOpposite.op_injective
+            (hr (MulOpposite.op y) (MulOpposite.unop_injective (by simpa using hy)))))
 
 end DartLean

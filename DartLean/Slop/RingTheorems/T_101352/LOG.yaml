@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,10)
-hyps: ring_deduced("has",0,11) AND ring_deduced("has",2,156) AND ring_deduced("has",2,79)
-readable: ring is semiprime AND ring is McCoy on the left AND ring is FPF on the left ===>
-  ring is reduced
-symmetric: false
-variety: 0

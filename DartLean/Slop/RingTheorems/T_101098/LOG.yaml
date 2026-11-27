@@ -1,9 +1,10 @@
 active: true
 citation:
 - CITE
+- CITE_2
 concs: ring_deduced("has",2,65)
-hyps: ring_deduced("has",3,65) AND ring_deduced("has",2,69) AND ring_deduced("lacks",2,74)
-readable: ring is principal ideal domain on the right AND ring is Ore domain on the left AND ring
-  is not primitive on the left ===> ring is principal ideal domain on the left
+hyps: ring_deduced("lacks",1,74) AND ring_deduced("has",3,65) AND ring_deduced("has",2,69)
+readable: ring is not primitive on the left and right AND ring is principal ideal domain on the right
+  AND ring is Ore domain on the left ===> ring is principal ideal domain on the left
 symmetric: false
 variety: 0

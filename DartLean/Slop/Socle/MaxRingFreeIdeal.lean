@@ -38,7 +38,7 @@ the key lemma:
   left (`Rᵐᵒᵖ`: right) module, `R` is nontrivial, and `R` is max on either side, then `R` is simple.
 
 In particular a left or right free ideal ring (fir) that is a left or right max ring is simple
-(T_101120, T_101121 and their mirrors).  Neither the unique-rank (IBN) clause of "fir", nor freeness of
+(T_101120 and its mirror).  Neither the unique-rank (IBN) clause of "fir", nor freeness of
 the one-sided ideals, nor that `R` is a domain is used.  It generalizes `LOG_000392` (principal
 left ideal domain ∧ left max ⟹ simple), whose proof is the case `I = R d` with `d` normal.
 Freeness cannot be weakened to projectivity: a hereditary max domain need not be simple.

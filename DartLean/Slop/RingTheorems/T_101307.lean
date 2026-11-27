@@ -7,12 +7,21 @@ public import DartLean.Slop.RingTheorems.T_106
 
 @[expose] public section
 
-/-! # Left self-injective left perfect rings are semiprimary
+/-! # One-sided self-injective left perfect rings are semiprimary
+
+"ring is self-injective on the left or right AND ring is perfect on the left ===> ring is
+semiprimary".  Both cases reduce to `PerfectSelfInjective.semiprimary_of_perfect`: a left
+self-injective ring that is perfect on either side is semiprimary (for right self-injective `R`,
+apply it to `Rᵐᵒᵖ`, which is then right perfect).
 
 Baer extension makes the quotient by the right annihilator of the finite right Loewy layers
 complete for their annihilator filtration. Ordered T-nilpotence and a nested-coset argument
 give a nilpotent radical in this quotient. The finite right Loewy layers then stabilize,
 and perfectness forces the stable layer to be the whole ring.
+
+Under right perfectness the layers are exhausted by using left self-injectivity to put the left
+socle inside the right socle: if the right layers stabilize at the annihilator of `J^n`, a left
+socle element above this layer annihilates `J^(n+1)` on the right, a contradiction.
 -/
 
 namespace DartLean
@@ -86,13 +95,19 @@ theorem semiprimary_of_perfect {R : Type*} [Ring R] (hsi : P_80.left R)
 
 end PerfectSelfInjective
 
-/-- Left self-injective left perfect rings are semiprimary. -/
+/-- One-sided self-injective left perfect rings are semiprimary. -/
 @[dart_ring_theorem]
-theorem T_101307 {R : Type*} [Ring R] : P_80.left R ∧ P_82.left R → P_20 R :=
-  fun ⟨hsi, hp⟩ => PerfectSelfInjective.semiprimary_of_perfect hsi (Or.inl hp)
+theorem T_101307 {R : Type*} [Ring R] : (P_80.left R ∨ P_80.right R) ∧ P_82.left R → P_20 R
+  | ⟨.inl hsi, hp⟩ => PerfectSelfInjective.semiprimary_of_perfect hsi (Or.inl hp)
+  | ⟨.inr hsi, hp⟩ => (SymmetricRingProperty.symmetric_iff R P_20).mpr
+    (PerfectSelfInjective.semiprimary_of_perfect (R := Rᵐᵒᵖ) hsi
+      (Or.inr ((RingProperty.left_iff_right_op R).mp hp)))
 
-/-- Right self-injective right perfect rings are semiprimary. -/
-theorem T_101307_right {R : Type*} [Ring R] : P_80.right R ∧ P_82.right R → P_20 R :=
-  fun h => (SymmetricRingProperty.symmetric_iff R P_20).mpr (T_101307 (R := Rᵐᵒᵖ) h)
+/-- One-sided self-injective right perfect rings are semiprimary. -/
+theorem T_101307_right {R : Type*} [Ring R] :
+    (P_80.left R ∨ P_80.right R) ∧ P_82.right R → P_20 R :=
+  fun ⟨hsi, hp⟩ => (SymmetricRingProperty.symmetric_iff R P_20).mpr
+    (T_101307 (R := Rᵐᵒᵖ) ⟨hsi.symm.imp (RingProperty.right_iff_left_op R).1
+      (RingProperty.left_iff_right_op R).1, hp⟩)
 
 end DartLean

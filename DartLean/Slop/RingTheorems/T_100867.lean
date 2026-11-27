@@ -19,14 +19,26 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100867` — left Rickart ∧ right co-Hopfian ⟹ `I₀`
+/-! # `T_100867` — one-sided Rickart ∧ right co-Hopfian ⟹ `I₀`
 
-**Proof.**  Elementary; no published source is known, so this is the project's own proof.
-Let `I` be a left ideal with `a ∈ I ∖ J(R)`.  Some `u = 1 + a y` is not a unit.  Right
-co-Hopfian (`r(u) = 0 ⟹ u` a unit) gives `z ≠ 0` with `u z = 0`.  Left Rickart: `l(z) ⊕ p = R`;
-write `1 = g + e` with `g ∈ l(z)`, `e ∈ p`.  Then `e` is an idempotent, `e ≠ 0` (else `1 ∈ l(z)`),
-and `u e = 0` (as `u ∈ l(z)`), so `e = a x` with `x = -y e`.  Finally `f = x e a ∈ R a ⊆ I` is
-idempotent (`f f = x e (a x) e a = f`) and nonzero (`e = e³ = a f x`). -/
+"ring is Rickart on the left or right AND ring is co-Hopfian on the right ===> ring is $I_0$"
+
+Both halves are elementary; no published source is known.
+
+**Left Rickart half.**  Let `I` be a left ideal with `a ∈ I ∖ J(R)`.  Some `u = 1 + a y` is not a
+unit.  Right co-Hopfian (`r(u) = 0 ⟹ u` a unit) gives `z ≠ 0` with `u z = 0`.  Left Rickart:
+`l(z) ⊕ p = R`; write `1 = g + e` with `g ∈ l(z)`, `e ∈ p`.  Then `e` is an idempotent, `e ≠ 0`
+(else `1 ∈ l(z)`), and `u e = 0` (as `u ∈ l(z)`), so `e = a x` with `x = -y e`.  Finally
+`f = x e a ∈ R a ⊆ I` is idempotent (`f f = x e (a x) e a = f`) and nonzero (`e = e³ = a f x`).
+
+**Right Rickart half** (proved left-handed as `RickartCoHopfian.p48`: left Rickart `∧` left
+co-Hopfian `⟹ I₀`, then mirrored).  Let `I` be a left ideal with `a ∈ I ∖ J(R)`.
+
+1. Since `a ∉ J(R)` there is `y` with `b := 1 + y a` not a unit.
+2. Left co-Hopfian (contrapositive): the left annihilator `l(b)` is nonzero.
+3. Left Rickart: `l(b) ⊕ p = R`.  Write `1 = e + f` with `e ∈ l(b)`, `f ∈ p`.  Then `e` is
+   idempotent and `z = z e` for every `z ∈ l(b)`, so `e ≠ 0`.
+4. `e b = 0` gives `e = -(e y) a ∈ R a ⊆ I`. -/
 
 namespace RickartCoHopfian
 
@@ -93,15 +105,67 @@ theorem exists_idem (h72 : P_72.left R) (h83 : P_83.right R) {a : R}
   obtain ⟨hf, hf0⟩ := idem_of_eq_mul hee he0 hax
   exact ⟨_, ⟨-(y * e) * e, rfl⟩, hf, hf0⟩
 
+/-- If a left ideal `K` has a complement and contains a nonzero element, it contains a nonzero
+idempotent `e` with `z * e = z` for all `z ∈ K`. -/
+theorem exists_idempotent_of_isCompl {K p : Submodule R R} (hc : IsCompl K p) {z : R}
+    (hz : z ∈ K) (hz0 : z ≠ 0) : ∃ e ∈ K, IsIdempotentElem e ∧ e ≠ 0 := by
+  have h1 : (1 : R) ∈ K ⊔ p := hc.sup_eq_top ▸ Submodule.mem_top
+  obtain ⟨e, he, f, hf, hef⟩ := Submodule.mem_sup.mp h1
+  -- `x ∈ K` implies `x * f = 0`.
+  have hkill : ∀ x ∈ K, x * f = 0 := by
+    intro x hx
+    have hxf : x * f = x - x * e := by
+      have : f = 1 - e := by rw [← hef]; abel
+      rw [this, mul_sub, mul_one]
+    have hK : x * f ∈ K := hxf ▸ K.sub_mem hx (K.smul_mem x he)
+    have hp : x * f ∈ p := p.smul_mem x hf
+    have : x * f ∈ K ⊓ p := ⟨hK, hp⟩
+    rw [hc.inf_eq_bot] at this
+    simpa using this
+  have hxe : ∀ x ∈ K, x * e = x := by
+    intro x hx
+    have : x = x * e + x * f := by rw [← mul_add, hef, mul_one]
+    rw [hkill x hx, add_zero] at this
+    exact this.symm
+  refine ⟨e, he, hxe e he, ?_⟩
+  rintro rfl
+  exact hz0 (by simpa using (hxe z hz).symm)
+
+/-- **Core of the right-Rickart half of T_100867** (stated left-handed): left Rickart `∧`
+left co-Hopfian `⟹ I₀`. -/
+theorem p48 (h72 : P_72.toPred R) (h83 : P_83.toPred R) : P_48.toPred R := by
+  intro I hI
+  obtain ⟨a, haI, haJ⟩ : ∃ a ∈ I, a ∉ Ring.jacobson R := by
+    by_contra hc
+    push Not at hc
+    exact hI hc
+  rw [TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left] at haJ
+  push Not at haJ
+  obtain ⟨y, hy⟩ := haJ
+  set b := 1 + y * a with hb
+  obtain ⟨z, hzb, hz0⟩ : ∃ z : R, z * b = 0 ∧ z ≠ 0 := by
+    by_contra hc
+    push Not at hc
+    exact hy (h83 b hc)
+  obtain ⟨p, hp⟩ := h72 b
+  obtain ⟨e, he, hee, he0⟩ := exists_idempotent_of_isCompl hp (z := z)
+    (by simpa [LinearMap.mem_ker] using hzb) hz0
+  have heb : e * b = 0 := by simpa [LinearMap.mem_ker] using he
+  refine ⟨e, ?_, hee, he0⟩
+  have : e = -(e * y) * a := by
+    have : e + e * y * a = 0 := by rw [← heb, hb]; noncomm_ring
+    rw [neg_mul, eq_neg_iff_add_eq_zero, this]
+  rw [this]
+  exact I.smul_mem _ haI
+
 end RickartCoHopfian
 
 variable {R : Type u} [Ring R]
 
-/-- **`T_100867`** (DaRT row `2:72 ∧ 3:83 ⟹ 0:48`): a left Rickart, right co-Hopfian ring is
-`I₀` (semipotent). -/
-@[dart_ring_theorem]
-theorem T_100867 : P_72.left R ∧ P_83.right R → P_48 R := by
-  rintro ⟨h72, h83⟩ I hI
+/-- Left Rickart `∧` right co-Hopfian `⟹ I₀`. -/
+theorem i0_of_rickart_left_of_coHopfian_right (h72 : P_72.left R) (h83 : P_83.right R) :
+    P_48 R := by
+  intro I hI
   obtain ⟨a, haI, haJ⟩ : ∃ a ∈ I, a ∉ Ring.jacobson R := by
     by_contra hc
     push Not at hc
@@ -109,9 +173,20 @@ theorem T_100867 : P_72.left R ∧ P_83.right R → P_48 R := by
   obtain ⟨f, ⟨c, rfl⟩, hf, hf0⟩ := RickartCoHopfian.exists_idem h72 h83 haJ
   exact ⟨c * a, I.smul_mem c haI, hf, hf0⟩
 
-/-- The mirror (`3:72 ∧ 2:83 ⟹ 0:48`), applied by the engine since the row is `symmetric: false`. -/
-theorem T_100867_mirror (h72 : P_72.right R) (h83 : P_83.left R) : P_48 R :=
-  (SymmetricRingProperty.symmetric_iff R P_48).mpr
-    (T_100867 (R := Rᵐᵒᵖ) ⟨h72, RingProperty.right_op_of_left R h83⟩)
+/-- **`T_100867`** (DaRT row `4:72 ∧ 3:83 ⟹ 0:48`): a ring that is Rickart on the left or right
+and co-Hopfian on the right is `I₀` (semipotent). -/
+@[dart_ring_theorem]
+theorem T_100867 : (P_72.left R ∨ P_72.right R) ∧ P_83.right R → P_48 R := by
+  rintro ⟨h72 | h72, h83⟩
+  · exact i0_of_rickart_left_of_coHopfian_right h72 h83
+  · exact (SymmetricRingProperty.symmetric_iff R P_48).mpr (RickartCoHopfian.p48 h72 h83)
+
+/-- The mirror (`4:72 ∧ 2:83 ⟹ 0:48`), applied by the engine since the row is `symmetric: false`. -/
+theorem T_100867_mirror (h72 : P_72.left R ∨ P_72.right R) (h83 : P_83.left R) : P_48 R := by
+  rcases h72 with h72 | h72
+  · exact RickartCoHopfian.p48 h72 h83
+  · exact (SymmetricRingProperty.symmetric_iff R P_48).mpr
+      (i0_of_rickart_left_of_coHopfian_right (R := Rᵐᵒᵖ) h72
+        (RingProperty.right_op_of_left R h83))
 
 end DartLean

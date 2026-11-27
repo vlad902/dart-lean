@@ -1,8 +1,8 @@
 active: true
 citation: []
 concs: ring_deduced("has",2,156)
-hyps: ring_deduced("has",2,109) AND ring_deduced("has",2,96)
-readable: ring is quasi-continuous on the left AND ring is quasi-duo on the left ===> ring is McCoy
-  on the left
+hyps: ring_deduced("has",4,96) AND ring_deduced("has",2,109)
+readable: ring is quasi-duo on the left or right AND ring is quasi-continuous on the left ===> ring is
+  McCoy on the left
 symmetric: false
 variety: 0

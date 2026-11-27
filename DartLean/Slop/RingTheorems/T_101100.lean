@@ -32,7 +32,7 @@ theorem T_101100 : P_65.right R ∧ P_69.left R → P_176.{u}.left R := by
   rintro ⟨h65, h69⟩
   by_cases h74 : P_74.{u}.left R
   · exact P_176_of_jacobson_eq_bot (T_67 (Or.inl h74))
-  · obtain ⟨-, hpir⟩ := T_101098 ⟨h65, h69, h74⟩
+  · obtain ⟨-, hpir⟩ := T_101098 ⟨fun h => h74 h.1, h65, h69⟩
     exact T_562 (show IsNoetherianRing R from inferInstance)
 
 end DartLean

@@ -2,8 +2,8 @@ active: true
 citation:
 - CITE
 concs: ring_deduced("has",2,94)
-hyps: ring_deduced("has",0,25) AND ring_deduced("has",3,79)
-readable: ring is semiperfect AND ring is finitely pseudo-Frobenius on the right ===> ring is
+hyps: ring_deduced("has",4,79) AND ring_deduced("has",0,25)
+readable: ring is finitely pseudo-Frobenius on the left or right AND ring is semiperfect ===> ring is
   Ore ring on the left
 symmetric: false
 variety: 0

@@ -12,7 +12,7 @@ universe u
 
 /-! # Left FI-injective semi-Noetherian rings are `I₀`
 
-Engines of `T_101318` and `T_101317`, stated left-handed for a left FI-injective ring.  By
+Engines of the two halves of `T_101317`, stated left-handed for a left FI-injective ring.  By
 `FIIZeroFrame.p48_of_frame` it suffices to show `δ := v - v t v = 0` in a frame
 (`c ≠ 0`, `c v = c`, `v v t = v`, and `y ∈ J` whenever `l(v) ⊆ l(y)` and `c y = 0`).
 
@@ -42,7 +42,8 @@ private theorem geom_comm (v : R) (m : ℕ) :
   rw [Finset.mul_sum, Finset.sum_mul]
   exact Finset.sum_congr rfl fun i _ => (pow_mul_comm' v i).symm
 
-/-- **Engine of `T_101318`**: left FI-injective and left semi-Noetherian ⟹ `I₀`. -/
+/-- **Engine of `T_101317`** (left FI-injective half): left FI-injective and left
+semi-Noetherian ⟹ `I₀`. -/
 theorem p48_of_left_left (hL : P_108.left R) (hS : P_176.left R) : P_48 R := by
   refine FIIZeroFrame.p48_of_frame hL fun c v t _ hcv hvvt hJ => ?_
   have hd : v - v * v ∈ Ring.jacobson R := hJ _
@@ -74,7 +75,8 @@ theorem p48_of_left_left (hL : P_108.left R) (hS : P_176.left R) : P_48 R := by
   rw [hB, SetLike.mem_coe, Ideal.mem_bot, sub_eq_zero] at h0
   exact h0.symm
 
-/-- **Engine of `T_101317`**: left FI-injective and right semi-Noetherian ⟹ `I₀`. -/
+/-- **Engine of `T_101317`** (right FI-injective half, mirrored): left FI-injective and right
+semi-Noetherian ⟹ `I₀`. -/
 theorem p48_of_left_right (hL : P_108.left R) (hS : P_176.right R) : P_48 R := by
   refine FIIZeroFrame.p48_of_frame hL fun c v t _ hcv hvvt hJ => ?_
   set z := v * t with hz

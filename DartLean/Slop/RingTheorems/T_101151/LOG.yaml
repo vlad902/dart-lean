@@ -1,7 +1,8 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,144)
-hyps: ring_deduced("has",2,67) AND ring_deduced("has",0,24) AND ring_deduced("has",2,89)
-readable: ring is Bezout on the left AND ring is semilocal AND ring is ACC annihilator on the left ===> ring is compressible
+hyps: ring_deduced("has",4,67) AND ring_deduced("has",0,24) AND ring_deduced("has",2,89)
+readable: ring is Bezout on the left or right AND ring is semilocal AND ring is ACC annihilator on the
+  left ===> ring is compressible
 symmetric: false
 variety: 0

@@ -1,8 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,20)
-hyps: ring_deduced("has",2,80) AND ring_deduced("has",2,82)
-readable: ring is self-injective on the left AND ring is perfect on the left ===>
-  ring is semiprimary
+hyps: ring_deduced("has",4,80) AND ring_deduced("has",2,82)
+readable: ring is self-injective on the left or right AND ring is perfect on the left ===> ring is semiprimary
 symmetric: false
 variety: 0

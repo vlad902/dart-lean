@@ -457,7 +457,7 @@ theorem P_94_right_of_qd (hqd : P_96.left R ∨ P_96.right R) (hex : P_47 R ∨ 
     (hex.elim (fun h => Or.inl ((SymmetricRingProperty.symmetric_iff' R P_47).mp h))
       (fun h => Or.inr ((SymmetricRingProperty.symmetric_iff' R P_31).mp h))) h79
 
-/-- Candidate rule found while formalizing T_101176: a top regular ring is left quasi-duo iff it is
+/-- Candidate rule found while formalizing T_101175: a top regular ring is left quasi-duo iff it is
 right quasi-duo.  `R ⧸ J(R)` is von Neumann regular; right quasi-duo makes it reduced, hence
 abelian, hence exchange, and Lam–Dugas Thm. 4.6 (`T_100475_quotient`) gives left quasi-duo. -/
 theorem P_96_left_of_P_31_of_P_96_right (h31 : P_31 R) (hqd : P_96.right R) : P_96.left R := by

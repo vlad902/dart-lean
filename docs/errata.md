@@ -960,7 +960,7 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
   - `DartLean/Slop/Counterexamples/Faticoni1987Thm51.lean`, with witness `R` over `ℚ` (`R_101639`,
     `DartLean/Slop/Rings/R_101639/`): `not_faticoni1987_thm51_c'_imp_a`. The same file also refutes the version
     without the note's hypothesis and the left-Kasch reading of Faith–Page Open Question 7.
-  - `T_101173`: semi-perfect ∧ right FPF ⟹ right Ore. `T_100528`: the Ore part of Faticoni 1988, Prop. 4.9.
+  - `T_100528`: semi-perfect ∧ FPF on the left or right ⟹ left Ore (its mirror gives right Ore from right FPF); the Ore part of Faticoni 1988, Prop. 4.9.
   - `T_100980_right`: right FPF ∧ left Kasch ⟹ semilocal. `T_100643_right`: semilocal ∧ right FPF ∧ left Kasch ⟹
     right self-injective.
 - **Published errata / prior reports:** the paper's own note added in proof (p. 314), quoted above. It names only
