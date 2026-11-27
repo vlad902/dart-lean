@@ -1363,3 +1363,66 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   (1) ⟺ (3) fails under the exercise's hypotheses) and `DartLean.R_100266.not_P_147_right_matrix_R_109`, in
   `DartLean/Slop/Rings/R_100266/Def.lean`. A related corrected statement, for Noetherian domains (right PCI ⟺ right hereditary and right V), is `T_100198`.
 - **Published errata / prior reports:** none known.
+
+## H. Tsutsui, *On one-sided ideal structure of rings in which every proper ideal is prime*, JP J. Algebra Number Theory Appl. 64(1) (2025) 1–10 (doi:10.17654/0972555525001), Theorems 6, 7 and 8 (p. 9)
+
+- **Result:** Definitions, p. 8: "A prime ring R is called right bounded if every essential right ideal contains a nonzero
+  two-sided ideal. It is called fully right bounded if every prime image of R is right bounded." P. 9: "A ring R is called
+  strongly prime if every nonzero two-sided ideal of R contains a finitely generated left ideal whose right annihilator is
+  zero." **Thm 6:** "A fully prime right bounded ring R is semiprimitive and every right ideal I of R is idempotent."
+  **Thm 7:** "A right Goldie fully prime right bounded ring R is simple Artinian." **Thm 8:** "Let R be a fully prime right
+  bounded ring. Then R is simple if and only if R is strongly prime." Fully prime (every proper ideal is prime) is
+  `PROP_000017`; right Goldie, simple and simple Artinian are `PROP_000086` (right), `PROP_000003` and `PROP_000004`. Rings
+  have 1. Thm 7 is presented as a generalization of W. D. Blair, H. Tsutsui, *Fully prime rings*, Comm. Algebra 22 (1994)
+  5389–5400, Thm 3.4 (fully prime, right **fully** bounded, right Noetherian ⟹ simple Artinian).
+- **Status:** Thm 7, Thm 8 ("strongly prime ⟹ simple") and the second claim of Thm 6 are **false**. The semiprimitivity
+  claim of Thm 6 is not decided: X is semiprimitive, and the printed proof of that claim also uses the AR-property.
+  Formalized in Lean.
+- **Defect:** p. 8: "By Propositions 3.5.25 and 3.5.38 in Rowen [*Ring Theory* I, 1988], a prime right bounded ring
+  satisfies the right AR-property" (p. 6: an ideal P has the right AR-property if I ∩ P = IP for every right ideal I).
+  Rowen's numbered results are correct: 3.5.25 (p. 406) gives only that a left bounded prime ring is *almost bounded* (an
+  essential submodule of a faithful f.g. module is faithful), and 3.5.38 (p. 413) is a criterion: A has Rowen's AR-property
+  (L ∩ Aⁱ ⊆ AL for some i, the same as Tsutsui's for idempotent A) if AN̄ = 0 for an essential N̄ ≤ M̄ (M̄ f.g.) forces
+  AⁿM̄ = 0; Tsutsui uses the right-hand mirror. To apply it one passes to R/Ann(M̄), over which M̄ is faithful: if that ring
+  is prime and almost bounded then N̄ is faithful over it, so A ⊆ Ann M̄ and AM̄ = 0. Boundedness of R says nothing about
+  these factor rings. Rowen's bridging sentence ("'Almost bounded' implies the AR-property because of the next result",
+  §3.5, p. 413) suppresses this, and read literally (no Noetherian hypothesis is stated) it is false: see **AR-property**
+  below. Thm 6's proof uses the AR-property to get I = I², Thm 7 follows from Thm 6, Thm 4 (right Goldie, right ideals
+  idempotent and ideals linearly ordered ⟹ simple, which is correct) and the remark on p. 9 that a simple right bounded
+  ring is Artinian, and Thm 8's proof uses Thm 6 for aᵢR = (aᵢR)²; the remaining steps of Thm 8 (Tominaga, Math. J. Okayama Univ. 18 (1976), Thm 1) are correct.
+- **Counterexample:** X = Rᵒᵖ, where R is the following ring.
+  - D₁ = ℚ. For n ≥ 1: Bₙ = A₁(Dₙ) = Dₙ[yₙ][zₙ; d/dyₙ], the first Weyl algebra over Dₙ with yₙ, zₙ commuting with Dₙ and
+    zₙyₙ − yₙzₙ = 1; it is a simple Noetherian domain, so it has a quotient division ring Dₙ₊₁ = Frac Bₙ. Put R₀ = ℚ,
+    Rₙ = Rₙ₋₁ ⊕ Iₙ with Iₙ = Bₙyₙ (Rₙ₋₁ ⊆ Dₙ ⊆ Bₙ ⊆ Dₙ₊₁), and R = ⋃ Rₙ. Rₙ is a ring: Iₙ is a left ideal of Bₙ,
+    IₙRₙ₋₁ ⊆ Iₙ because yₙ commutes with Dₙ, and Iₙ ∩ Dₙ = 0 (y-degree).
+  - **Ideals.** If J ≠ 0 is an ideal of Rₙ then IₙJBₙ is a nonzero ideal of the simple ring Bₙ, so J ⊇ IₙJIₙ ⊇ Iₙ. Hence the
+    ideals of R are exactly 0 ⊊ ⋯ ⊊ P₂ ⊊ P₁ ⊊ R with Pⱼ = ⊕_{m≥j} Iₘ and R/Pⱼ ≅ Rⱼ₋₁. R and every Rⱼ are domains, so every
+    proper ideal is prime: **R is fully prime and not simple**, and so is X.
+  - **Absorption.** For 0 ≠ g ∈ Rₙ₋₁, g is a unit of Dₙ ⊆ Bₙ, so Iₙg = Bₙgyₙ = Iₙ. Hence every nonzero left ideal Rg of R
+    (g ∈ R_N) contains I_m for all m > N, so contains P_{N+1}. So any two nonzero left ideals meet: **R is a left Ore domain,
+    hence left Goldie**, and every essential (indeed every nonzero) left ideal contains a nonzero ideal: **R is left
+    bounded**. For X: right Goldie, fully prime, right bounded, a domain (so strongly prime in Tsutsui's sense: Xa has zero
+    right annihilator for a ≠ 0), not simple, so not simple Artinian. This refutes Thm 7 and Thm 8.
+  - **Thm 6.** Let g = y₁ ∈ I₁ ⊆ P₁ and L = Rg (a right ideal of X). Every product of two elements of L is rgsg with
+    rgs ∈ P₁, so L² ⊆ P₁g, and g = pg with p ∈ P₁ would force p = 1 ∈ P₁. So L² ≠ L.
+  - **AR-property.** In X, the right ideal I = Rg has I ∩ P₁ = I but IP₁ = P₁g ∌ g, so Tsutsui's p. 8 sentence is false.
+    Since I₁² = I₁ (B₁ is simple) and the only ideals containing y₁ are P₁ and R, P₁² = P₁, so even Rowen's L ∩ Aⁱ ⊆ AL
+    fails. R is left bounded prime, hence almost bounded by Rowen 3.5.25, so Rowen's p. 413 sentence fails as literally
+    stated.
+  - The proper factor rings R/Pⱼ ≅ Rⱼ₋₁ (j ≥ 2) are not left bounded: R₁ = ℚ + A₁(ℚ)y₁ has ideals 0, I₁, R₁, and its
+    essential left ideal R₁y₁² contains neither I₁ nor R₁. This is exactly the hypothesis the AR-property argument needs.
+- **Repair:** with "fully right bounded" in place of "right bounded", the AR-property holds for a fully prime ring (each
+  R/Ann M̄ is prime and right bounded, hence almost bounded, so Rowen 3.5.38 applies with n = 1), and the proofs of Thms 6–8 go
+  through (informal; independently checked by an LLM referee).
+- **Lean (sorry-free):** `DartLean/Slop/Counterexamples/Tsutsui2025.lean`: `DartLean.not_tsutsui_thm6` (with I
+  idempotent read as `I * I = I` for `I : Ideal Rᵐᵒᵖ`), `DartLean.not_tsutsui_thm7`, `DartLean.not_tsutsui_thm8`, witness
+  `R_101715ᵐᵒᵖ`. Tsutsui's definitions are `DartLean.IsRightBounded` (`DartLean/Slop/Injectivity/BoundedRing.lean`) and
+  `DartLean.IsStronglyPrimeT`. The ring is `DartLean.R_101715` (`DartLean/Slop/Rings/R_101715/`; Lean starts D, B, y, I, P
+  at index 0, so Lean's `P S j` is P_{j+1} above), with A₁ over a division ring in
+  `DartLean/Slop/OreExtension/WeylDivisionRing.lean`.
+- **Published errata / prior reports:** none known.
+
+### Downstream citations
+
+- **H. Tsutsui, *Rings in which every left ideal is idempotent and the set of ideals is linearly ordered*, RIMS workshop
+  report (2025):** Props 4 and 5 restate Thms 7 and 8 without proof. Both are false by the same counterexample.

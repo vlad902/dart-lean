@@ -363,6 +363,7 @@ public import DartLean.Slop.Counterexamples.Issue204.StandardBasis
 public import DartLean.Slop.Counterexamples.Issue204.Words
 public import DartLean.Slop.Counterexamples.Komarnytskyi1997Thm24
 public import DartLean.Slop.Counterexamples.Page1983Cor24
+public import DartLean.Slop.Counterexamples.Tsutsui2025
 public import DartLean.Slop.Dimension.AffineTrdegStep
 public import DartLean.Slop.Dimension.AlephIndex
 public import DartLean.Slop.Dimension.AlephOneBooleanIdeal
@@ -843,6 +844,7 @@ public import DartLean.Slop.Idealization.TrivialExtensionOverInt
 public import DartLean.Slop.Injectivity.AB5Star
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.Injectivity.BabaOshiro
+public import DartLean.Slop.Injectivity.BoundedRing
 public import DartLean.Slop.Injectivity.ChainRingInjectivity
 public import DartLean.Slop.Injectivity.ChattersKhuri
 public import DartLean.Slop.Injectivity.Dieudonne
@@ -1111,6 +1113,7 @@ public import DartLean.Slop.OreExtension.SkewPolynomialRightCoherent
 public import DartLean.Slop.OreExtension.SkewPolynomialRightGlobalDim
 public import DartLean.Slop.OreExtension.SkewPolynomialWeakAlgorithm
 public import DartLean.Slop.OreExtension.WeylAlgebraField
+public import DartLean.Slop.OreExtension.WeylDivisionRing
 public import DartLean.Slop.PI.AbstractMatrixUnitPI
 public import DartLean.Slop.PI.CauchonFBN
 public import DartLean.Slop.PI.CentralLayerCount
@@ -4097,6 +4100,13 @@ public import DartLean.Slop.Rings.R_101639.Tower
 public import DartLean.Slop.Rings.R_101640.PiPeriodicWitness
 public import DartLean.Slop.Rings.R_101665.Def
 public import DartLean.Slop.Rings.R_101665.Properties
+public import DartLean.Slop.Rings.R_101715.Absorption
+public import DartLean.Slop.Rings.R_101715.Def
+public import DartLean.Slop.Rings.R_101715.Ideals
+public import DartLean.Slop.Rings.R_101715.Properties
+public import DartLean.Slop.Rings.R_101715.StepData
+public import DartLean.Slop.Rings.R_101715.Tower
+public import DartLean.Slop.Rings.R_101715.Union
 public import DartLean.Slop.Rings.R_102.Def
 public import DartLean.Slop.Rings.R_102.Properties
 public import DartLean.Slop.Rings.R_102.Subsets
