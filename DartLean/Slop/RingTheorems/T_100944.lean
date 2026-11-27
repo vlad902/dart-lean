@@ -55,11 +55,11 @@ theorem isUniversallyCatenaryRing [IsJacobsonRing R]
 end T100944
 
 /-- **T_100944** (not a DaRT `LOG` id; the proposed row is `T_100944/LOG.yaml`): *"ring is
-commutative AND ring is Jacobson AND ring is ?-ring `===>` ring is universally catenary."*  See the
+Jacobson AND ring is ?-ring `===>` ring is universally catenary."*  See the
 module docstring for the proof (no citation: no published source found). -/
 @[dart_ring_theorem]
-theorem T_100944 {R : Type u} [Ring R] (h : P_1 R ∧ P_125 R ∧ P_175 R) : P_132 R := by
-  obtain ⟨-, ⟨hc, hjac⟩, ⟨_, ⟨_, hdist⟩, ⟨P, _, hPp, hPmin, _, _, hhl⟩, _⟩⟩ := h
+theorem T_100944 {R : Type u} [Ring R] (h : P_125 R ∧ P_175 R) : P_132 R := by
+  obtain ⟨⟨hc, hjac⟩, ⟨_, ⟨_, hdist⟩, ⟨P, _, hPp, hPmin, _, _, hhl⟩, _⟩⟩ := h
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : IsJacobsonRing R := hjac
   exact ⟨hc, T100944.isUniversallyCatenaryRing hdist hPp hPmin hhl.2⟩

@@ -3,8 +3,8 @@ citation:
 - CITE
 - CITE_2
 concs: ring_deduced("has",1,94)
-hyps: ring_deduced("has",3,79) AND ring_deduced("has",0,11) AND ring_deduced("has",3,71)
-readable: ring is finitely pseudo-Frobenius on the right AND ring is semiprime AND ring is
-  semihereditary on the right ===> ring is Ore ring on the left and right
+hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,71)
+readable: ring is finitely pseudo-Frobenius on the right AND ring is semihereditary on the right
+  ===> ring is Ore ring on the left and right
 symmetric: false
 variety: 0

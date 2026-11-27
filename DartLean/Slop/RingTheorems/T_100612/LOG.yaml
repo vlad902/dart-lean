@@ -1,8 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,171)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,92) AND ring_deduced("has",0,174)
-readable: ring is commutative AND ring is continuous on the left AND ring is almost maximal ring
-  ===> ring is maximal ring
+hyps: ring_deduced("has",2,92) AND ring_deduced("has",0,174)
+readable: ring is continuous on the left AND ring is almost maximal ring ===> ring is maximal ring
 symmetric: false
 variety: 0

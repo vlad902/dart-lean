@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100902` — commutative ∧ Cohen–Macaulay ∧ simple socle ⟹ simple-injective
+/-! # `T_100902` — Cohen–Macaulay ∧ simple socle ⟹ simple-injective
 
 **Proof** (`SimpleInjectiveCMPI.P_107_left_of_isCohenMacaulayRing`).  Let `f : T → R` have simple
 image `R s`, so `𝔪 = ann(s)` is maximal.
@@ -31,22 +31,21 @@ commutative the side is immaterial; `T_100902_right` is the mirror.
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100902** (`0:1 ∧ 0:117 ∧ 2:98 ⟹ 2:107`): *commutative ∧ Cohen–Macaulay ∧ simple socle ⟹
-simple-injective.* -/
+/-- **T_100902** (`0:117 ∧ 2:98 ⟹ 2:107`): *ring is Cohen-Macaulay AND ring is simple socle on
+the left ===> ring is simple-injective on the left.* -/
 @[dart_ring_theorem]
-theorem T_100902 : P_1 R ∧ P_117 R ∧ P_98.left R → P_107.left R := by
-  rintro ⟨h1, h117, h98⟩
-  have hc : IsMulCommutative R := h1
+theorem T_100902 : P_117 R ∧ P_98.left R → P_107.left R := by
+  rintro ⟨h117, h98⟩
+  have hc : IsMulCommutative R := h117.1
   let _ : CommRing R := IsMulCommutative.instCommRing
   obtain ⟨_, hrest⟩ := h117
   have : IsNoetherianRing R := hrest.1
   have : IsCohenMacaulayRing R := hrest.2
   exact SimpleInjectiveCMPI.P_107_left_of_isCohenMacaulayRing h98
 
-/-- **T_100902, mirror** (`0:1 ∧ 0:117 ∧ 3:98 ⟹ 3:107`). -/
-theorem T_100902_right : P_1 R ∧ P_117 R ∧ P_98.right R → P_107.right R := by
-  rintro ⟨h1, h117, h98⟩
-  exact T_100902 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff R P_1).mp h1,
-    (SymmetricRingProperty.symmetric_iff R P_117).mp h117, h98⟩
+/-- **T_100902, mirror** (`0:117 ∧ 3:98 ⟹ 3:107`). -/
+theorem T_100902_right : P_117 R ∧ P_98.right R → P_107.right R := by
+  rintro ⟨h117, h98⟩
+  exact T_100902 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff R P_117).mp h117, h98⟩
 
 end DartLean

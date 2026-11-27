@@ -1,10 +1,9 @@
 active: true
 citation:
 - CITE
-concs: ring_deduced("has",3,101) AND ring_deduced("has",3,99) AND ring_deduced("has",1,64)
-hyps: ring_deduced("has",1,63) AND ring_deduced("has",1,64)
-readable: ring is Artinian on the left and right AND ring is Noetherian on the left and right <==> ring
-  is essential socle on the right AND ring is finitely generated socle on the right AND ring is Noetherian
-  on the left and right
+concs: ring_deduced("has",3,101) AND ring_deduced("has",1,64)
+hyps: ring_deduced("has",1,63)
+readable: ring is Artinian on the left and right <==> ring is essential socle on the right AND ring is
+  Noetherian on the left and right
 symmetric: false
 variety: 1

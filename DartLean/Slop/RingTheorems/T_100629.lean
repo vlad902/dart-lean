@@ -13,8 +13,8 @@ namespace DartLean
 
 /-! # `T_100629` — a principally injective almost maximal ring is a maximal ring
 
-Commutativity (`0:1`) is listed because `P_174`/`P_171` are `commutative_only`; it is already
-implied by `P_174`.
+`T_100629/LOG.yaml`: "ring is principally injective on the left AND ring is almost maximal ring
+===> ring is maximal ring".  `P_174` is commutative-only, so `R` is commutative (`T_101289_16`).
 
 **Proof.**
 * *`R` not a domain*: `R` is maximal by `T_100118_gen` (T_100118).
@@ -26,11 +26,11 @@ Faith *Rings and Things*); this project's own proof. -/
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100629** (`0:1 ∧ 2:95 ∧ 0:174 ⟹ 0:171`): *a principally injective almost maximal ring is a
+/-- **T_100629** (`2:95 ∧ 0:174 ⟹ 0:171`): *a principally injective almost maximal ring is a
 maximal ring.* -/
 @[dart_ring_theorem]
-theorem T_100629 : P_1 R ∧ P_95.left R ∧ P_174 R → P_171 R := by
-  rintro ⟨-, h95, h174⟩
+theorem T_100629 : P_95.left R ∧ P_174 R → P_171 R := by
+  rintro ⟨h95, h174⟩
   have hcomm : IsMulCommutative R := h174.fst
   by_cases hdom : P_8 R
   · let : CommRing R := IsMulCommutative.instCommRing
@@ -43,9 +43,9 @@ theorem T_100629 : P_1 R ∧ P_95.left R ∧ P_174 R → P_171 R := by
     exact LinearEquiv.coord_self R R a ha
   · exact T_100118 ⟨h174, hdom⟩
 
-/-- **T_100629, mirror** (`0:1 ∧ 3:95 ∧ 0:174 ⟹ 0:171`). -/
-theorem T_100629_right : P_1 R ∧ P_95.right R ∧ P_174 R → P_171 R := by
-  rintro ⟨h1, h95, h174⟩
-  exact T_100629 ⟨h1, (RingProperty.left_iff_right_of_isMulCommutative h174.fst).mpr h95, h174⟩
+/-- **T_100629, mirror** (`3:95 ∧ 0:174 ⟹ 0:171`). -/
+theorem T_100629_right : P_95.right R ∧ P_174 R → P_171 R := by
+  rintro ⟨h95, h174⟩
+  exact T_100629 ⟨(RingProperty.left_iff_right_of_isMulCommutative h174.fst).mpr h95, h174⟩
 
 end DartLean

@@ -24,7 +24,11 @@ Polynomials*, Math. Surveys Monogr. 48, AMS (1997), Section VII.4, p. 177 (recal
 Goldman ideals; cf. Exercise VII.21(ii) and Kaplansky, *Commutative Rings*): a Noetherian domain
 that is not a field is a G-domain iff it is semilocal of dimension one.
 
-**Statement vs entry:** `T_100323` is the entry's row verbatim.  It is derived from two
+**Statement.** `T_100323` reads: "ring is Goldman domain AND ring is
+Noetherian on the left and right AND ring is not field <==> has Krull dimension (classical) 1 AND
+ring is semilocal AND ring is commutative AND ring is Noetherian on the left and right AND ring is
+domain AND ring is not field".  On the left-hand side, the source's commutative domain hypothesis
+is implied by Goldman domain (`T_372`).  It is derived from two
 generalizations, each its own DaRT row:
 * `T_100323_2` (`LOG_2.yaml`): **Noetherian ∧ Goldman ⟹ semilocal** — no ¬field hypothesis;
 * `T_100323_3` (`LOG_3.yaml`): **commutative domain ∧ semilocal ∧ dim `= 1` ⟹ Goldman** — no
@@ -87,15 +91,17 @@ theorem T_100323_iff (h : P_1 R ∧ (P_64.left R ∧ P_64.right R) ∧ P_8 R ∧
   rw [ringClassicalKrullDim_eq_ringKrullDim]
   exact AlmostDedekindDim.ringKrullDim_eq_one_of_krullDimLE_one hnf
 
-/-- **T_100323** (DaRT row `LOG.yaml`, `variety: 1`, the given conditions repeated on both sides):
-Goldman ∧ commutative ∧ Noetherian (both sides) ∧ domain ∧ not a field ⟺ classical Krull
-dimension `= 1` ∧ semilocal ∧ commutative ∧ Noetherian (both sides) ∧ domain ∧ not a field. -/
+/-- **T_100323** (DaRT row `LOG.yaml`, `variety: 1`): Goldman domain ∧ Noetherian (both sides) ∧
+not a field ⟺ classical Krull dimension `= 1` ∧ semilocal ∧ commutative ∧ Noetherian (both sides)
+∧ domain ∧ not a field. -/
 @[dart_ring_theorem]
 theorem T_100323 :
-    P_145 R ∧ P_1 R ∧ (P_64.left R ∧ P_64.right R) ∧ P_8 R ∧ ¬ P_54 R ↔
+    P_145 R ∧ (P_64.left R ∧ P_64.right R) ∧ ¬ P_54 R ↔
       ringClassicalKrullDim R = 1 ∧ P_24 R ∧ P_1 R ∧ (P_64.left R ∧ P_64.right R) ∧ P_8 R ∧
         ¬ P_54 R :=
-  ⟨fun ⟨h145, hg⟩ => ⟨((T_100323_iff hg).mp h145).1, ((T_100323_iff hg).mp h145).2, hg⟩,
-    fun ⟨hdim, h24, hg⟩ => ⟨(T_100323_iff hg).mpr ⟨hdim, h24⟩, hg⟩⟩
+  ⟨fun ⟨h145, hN, h54⟩ =>
+    have hg := ⟨(T_372 h145).1, hN, (T_372 h145).2, h54⟩
+    ⟨((T_100323_iff hg).mp h145).1, ((T_100323_iff hg).mp h145).2, hg⟩,
+    fun ⟨hdim, h24, hg⟩ => ⟨(T_100323_iff hg).mpr ⟨hdim, h24⟩, hg.2.1, hg.2.2.2⟩⟩
 
 end DartLean

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
-public import DartLean.Slop.RingTheorems.T_100881
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.Distributive.DistributiveHelpers
 public import TauCeti.RingTheory.LocalRing.Residue
@@ -183,7 +182,7 @@ variable {D : Type u} [Ring D] [IsDomain D]
 
 /-- A right Noetherian domain satisfies the right Ore condition. -/
 theorem rightOre_of_noetherian (hN : IsNoetherianRing Dᵐᵒᵖ) : RightOre D := by
-  have h85 : P_85.right D := T100881.P_85_left_of_noetherian hN
+  have h85 : P_85.right D := DistributiveNoetherianDuo.P_85_left_of_noetherian hN
   have hdom' : P_69.right D := T_273.mpr ⟨(inferInstance : IsDomain D), h85⟩
   obtain ⟨-, hore⟩ := hdom'
   intro x y hx hy

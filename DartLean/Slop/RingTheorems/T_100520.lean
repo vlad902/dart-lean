@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100520` — a commutative J-2 ring is orthogonally finite
+/-! # `T_100520` — a J-2 ring is orthogonally finite
 
 **Citation.** None found.  Under the classical reading of J-2 (a *Noetherian* ring all of whose
 finite-type algebras have closed singular locus) the row is immediate, since a Noetherian ring is
@@ -29,9 +29,7 @@ basic open `D(f) ∋ P` contains some `𝔫ₙ = mₙ A ⊉ P` (as `⋂ 𝔫ₙ 
 `A[y] ⧸ (P·y²)` is regular at `(P, y)` (its local ring there is `κ(P)[y]_{(y)}`, a DVR) and
 singular at each `(𝔫ₙ, y)` (`y ≠ 0 = y²`): its regular locus is not open, contradicting J-2.
 
-**Sharpness.**  The proof shows that a J-2 commutative ring has no infinite set of orthogonal
-idempotents; the `PROP_000001` conjunct is kept only because DaRT's `PROP_000134` is
-`commutative_only` (in Lean `P_134` already contains commutativity).  J-2 cannot be weakened to
+**Sharpness.**  Commutativity is implied by J-2 (`P_134` is commutative-only, `T_101289_11`).  J-2 cannot be weakened to
 J-1 (`PROP_000141`): `∏_ℕ 𝔽₂` is J-1 (all local rings are fields) but not orthogonally finite. -/
 
 namespace J2OrthFinite
@@ -117,10 +115,10 @@ theorem not_isJ2_of_orthogonalIdempotents (e : ℕ → R) (he : OrthogonalIdempo
 
 end J2OrthFinite
 
-/-- **T_100520** (DaRT side codes `0 ∧ 0 ⟹ 0`): a commutative J-2 ring is orthogonally finite. -/
+/-- **T_100520** (`T_100520/LOG.yaml`): *"ring is J-2 ===> ring is orthogonally finite"*. -/
 @[dart_ring_theorem]
-theorem T_100520 {R : Type u} [Ring R] (h : P_1 R ∧ P_134 R) : P_39 R := by
-  obtain ⟨-, ⟨hc, hJ⟩⟩ := h
+theorem T_100520 {R : Type u} [Ring R] (h : P_134 R) : P_39 R := by
+  obtain ⟨hc, hJ⟩ := h
   let _ : CommRing R := IsMulCommutative.instCommRing
   rintro ⟨e, he, hne⟩
   exact J2OrthFinite.not_isJ2_of_orthogonalIdempotents e he hne hJ

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_101.Def
@@ -18,7 +17,8 @@ namespace DartLean
 
 /-! # `T_100613` — a CS maximal ring with essential socle is self-injective
 
-Commutativity (`0:1`) is listed because `P_171` is `commutative_only`.
+*"ring is CS on the left AND ring is maximal ring AND ring is essential socle on the left ===>
+ring is self-injective on the left"*; commutativity is implied by maximal ring (`T_522`).
 
 **Strengthening.**  Only the CS half (C1) of *continuous* (`P_92`, side 2) is
 used, so the hypothesis is weakened to *CS* (`P_110`).  The continuous form is `T_100613_P_92`.
@@ -174,24 +174,25 @@ end CSMaximalSocle
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100613** (`0:1 ∧ 2:110 ∧ 0:171 ∧ 2:101 ⟹ 2:80`): *a CS maximal ring with essential socle is
+/-- **T_100613** (`2:110 ∧ 0:171 ∧ 2:101 ⟹ 2:80`): *a CS maximal ring with essential socle is
 self-injective* (strengthened from *continuous* to *CS*). -/
 @[dart_ring_theorem]
-theorem T_100613 : P_1 R ∧ P_110.left R ∧ P_171 R ∧ P_101.left R → P_80.left R := by
-  rintro ⟨-, hcs, ⟨hcomm, hlc⟩, hess⟩
+theorem T_100613 : P_110.left R ∧ P_171 R ∧ P_101.left R → P_80.left R := by
+  rintro ⟨hcs, ⟨hcomm, hlc⟩, hess⟩
   let : CommRing R := IsMulCommutative.instCommRing
   exact CSMaximalSocle.injective ((p170_left_iff_isLinearlyCompact R).mp hlc) hcs hess
 
-/-- **T_100613, mirror** (`0:1 ∧ 3:110 ∧ 0:171 ∧ 3:101 ⟹ 3:80`). -/
-theorem T_100613_right : P_1 R ∧ P_110.right R ∧ P_171 R ∧ P_101.right R → P_80.right R := by
-  rintro ⟨h1, hcs, h171, hess⟩
+/-- **T_100613, mirror** (`3:110 ∧ 0:171 ∧ 3:101 ⟹ 3:80`). -/
+theorem T_100613_right : P_110.right R ∧ P_171 R ∧ P_101.right R → P_80.right R := by
+  rintro ⟨hcs, h171, hess⟩
+  have h1 : IsMulCommutative R := h171.1
   exact (RingProperty.left_iff_right_of_isMulCommutative (P := P_80) h1).mp
-    (T_100613 ⟨h1, (RingProperty.left_iff_right_of_isMulCommutative (P := P_110) h1).mpr hcs, h171,
+    (T_100613 ⟨(RingProperty.left_iff_right_of_isMulCommutative (P := P_110) h1).mpr hcs, h171,
       (RingProperty.left_iff_right_of_isMulCommutative (P := P_101) h1).mpr hess⟩)
 
-/-- **T_100613 with the hypothesis *continuous*** (`0:1 ∧ 2:92 ∧ 0:171 ∧ 2:101 ⟹ 2:80`): continuous ⟹ CS. -/
-theorem T_100613_P_92 : P_1 R ∧ P_92.left R ∧ P_171 R ∧ P_101.left R → P_80.left R := by
-  rintro ⟨h1, ⟨hcs, -⟩, h171, hess⟩
-  exact T_100613 ⟨h1, fun I _ => hcs I, h171, hess⟩
+/-- **T_100613 with the hypothesis *continuous*** (`2:92 ∧ 0:171 ∧ 2:101 ⟹ 2:80`): continuous ⟹ CS. -/
+theorem T_100613_P_92 : P_92.left R ∧ P_171 R ∧ P_101.left R → P_80.left R := by
+  rintro ⟨⟨hcs, -⟩, h171, hess⟩
+  exact T_100613 ⟨fun I _ => hcs I, h171, hess⟩
 
 end DartLean

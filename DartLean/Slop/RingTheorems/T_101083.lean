@@ -7,6 +7,8 @@ public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.RingProperties.P_64.Def
+public import DartLean.Slop.RingTheorems.T_165
+public import DartLean.Slop.RingTheorems.T_101309
 
 @[expose] public section
 
@@ -14,7 +16,11 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101083` — right Noetherian ∧ uniform (both) ∧ left ACC annihilator ⟹ right Ore
+/-! # `T_101083` — right Noetherian ∧ uniform (both) ⟹ right Ore
+
+*"ring is Noetherian on the right AND ring is uniform on the right AND ring is uniform on the left
+===> ring is Ore ring on the right"*.  ACC on left annihilators, used in step 2, is implied by
+right Noetherian ∧ left uniform (`T_101309`, via `T_165`).
 
 **Proof.**  Let `Z = {x | l(x) ≠ 0}` (left zero-divisors).
 1. *`Z` is a two-sided ideal* (left uniform): two nonzero left annihilators meet, and
@@ -165,12 +171,11 @@ open T101083 MulOpposite
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101083**: *right Noetherian ∧ right uniform ∧ left uniform ∧ ACC on left annihilators ⟹
-right Ore.* -/
+/-- **T_101083**: *right Noetherian ∧ right uniform ∧ left uniform ⟹ right Ore.* -/
 @[dart_ring_theorem]
-theorem T_101083 :
-    P_64.right R ∧ P_105.right R ∧ P_105.left R ∧ P_89.left R → P_94.right R := by
-  rintro ⟨hN, hUr, hUl, hacc⟩
+theorem T_101083 : P_64.right R ∧ P_105.right R ∧ P_105.left R → P_94.right R := by
+  rintro ⟨hN, hUr, hUl⟩
+  have hacc : P_89.left R := T_101309 ⟨hN, T_165 hUl⟩
   have : IsNoetherianRing Rᵐᵒᵖ := hN
   have := hUl.1
   -- ACC on right annihilators of `R` = ACC on left annihilators of `Rᵐᵒᵖ`.
@@ -215,11 +220,10 @@ theorem T_101083 :
     · exact unop_injective (h1 _ (by simpa using congrArg unop hz))
 
 /-- The mirror of `T_101083` (DaRT applies it, since the LOG row has `symmetric: false`):
-*left Noetherian ∧ left uniform ∧ right uniform ∧ ACC on right annihilators ⟹ left Ore.* -/
-theorem T_101083_mirror :
-    P_64.left R ∧ P_105.left R ∧ P_105.right R ∧ P_89.right R → P_94.left R :=
-  fun ⟨hN, hUl, hUr, hacc⟩ => (RingProperty.left_iff_right_op R).mpr
+*left Noetherian ∧ left uniform ∧ right uniform ⟹ left Ore.* -/
+theorem T_101083_mirror : P_64.left R ∧ P_105.left R ∧ P_105.right R → P_94.left R :=
+  fun ⟨hN, hUl, hUr⟩ => (RingProperty.left_iff_right_op R).mpr
     (T_101083 (R := Rᵐᵒᵖ) ⟨(RingProperty.left_iff_right_op R).mp hN,
-      (RingProperty.left_iff_right_op R).mp hUl, hUr, hacc⟩)
+      (RingProperty.left_iff_right_op R).mp hUl, hUr⟩)
 
 end DartLean

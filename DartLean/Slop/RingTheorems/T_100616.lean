@@ -13,7 +13,7 @@ open IsLocalRing
 
 namespace DartLean
 
-/-! # `T_100616` — commutative ∧ Cohen–Macaulay ∧ Kasch ⟹ Artinian
+/-! # `T_100616` — Cohen–Macaulay ∧ Kasch ⟹ Artinian
 
 **Proof.**  Let `R` be commutative, Cohen–Macaulay (`P_117`: Noetherian with every `R_p` a
 Cohen–Macaulay local ring) and Kasch.
@@ -85,12 +85,12 @@ end CMKasch
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100616** (matching `T_100616/LOG.yaml`, side codes `0:1 ∧ 0:117 ∧ 2:81 ⟹ 2:63`):
-*commutative ∧ Cohen–Macaulay ∧ Kasch ⟹ Artinian.* -/
+/-- **T_100616** (matching `T_100616/LOG.yaml`, side codes `0:117 ∧ 2:81 ⟹ 2:63`):
+*ring is Cohen-Macaulay AND ring is Kasch on the left ===> ring is Artinian on the left.* -/
 @[dart_ring_theorem]
-theorem T_100616 : P_1 R ∧ P_117 R ∧ P_81.left R → P_63.left R := by
-  rintro ⟨h1, h117, h81⟩
-  have hc : IsMulCommutative R := h1
+theorem T_100616 : P_117 R ∧ P_81.left R → P_63.left R := by
+  rintro ⟨h117, h81⟩
+  have hc : IsMulCommutative R := h117.1
   let _ : CommRing R := IsMulCommutative.instCommRing
   obtain ⟨_, hrest⟩ := h117
   have : IsNoetherianRing R := hrest.1
@@ -99,10 +99,9 @@ theorem T_100616 : P_1 R ∧ P_117 R ∧ P_81.left R → P_63.left R := by
     obtain ⟨k, -, hk⟩ := MinInjKasch.exists_kasch_elem h81 hm
     exact ⟨k, hk⟩
 
-/-- **T_100616, mirror** (side codes `0:1 ∧ 0:117 ∧ 3:81 ⟹ 3:63`). -/
-theorem T_100616_right : P_1 R ∧ P_117 R ∧ P_81.right R → P_63.right R := by
-  rintro ⟨h1, h117, h81⟩
-  exact T_100616 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff R P_1).mp h1,
-    (SymmetricRingProperty.symmetric_iff R P_117).mp h117, h81⟩
+/-- **T_100616, mirror** (side codes `0:117 ∧ 3:81 ⟹ 3:63`). -/
+theorem T_100616_right : P_117 R ∧ P_81.right R → P_63.right R := by
+  rintro ⟨h117, h81⟩
+  exact T_100616 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff R P_117).mp h117, h81⟩
 
 end DartLean

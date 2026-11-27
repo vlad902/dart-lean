@@ -13,9 +13,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100729` — commutative ∧ top regular ∧ J-2 ⟹ semilocal
+/-! # `T_100729` — top regular ∧ J-2 ⟹ semilocal
 
-**Proof.**  Let `R` be commutative and J-2 with `Q = R ⧸ J(R)` von Neumann regular.
+**Proof.**  Let `R` be J-2 (hence commutative, `T_101289_11`) with `Q = R ⧸ J(R)` von Neumann regular.
 
 1. `Q` is a finite-type `R`-algebra, so it is J-2 (`IsJ2.of_finiteType`, Stacks 07QU).
 2. A von Neumann regular commutative ring is zero-dimensional: if `x ∉ P` for a prime `P`, then
@@ -79,12 +79,11 @@ end TopRegularJ2
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100729** (`T_100729/LOG.yaml`): *commutative ∧ top regular ∧ J-2 ⟹ semilocal.* -/
+/-- **T_100729** (`T_100729/LOG.yaml`): *top regular ∧ J-2 ⟹ semilocal.* -/
 @[dart_ring_theorem]
-theorem T_100729 : P_1 R ∧ P_31 R ∧ P_134 R → P_24 R := by
-  rintro ⟨h1, h31, h134⟩
-  obtain ⟨_, hJ2⟩ := h134
-  have hc : IsMulCommutative R := h1
+theorem T_100729 : P_31 R ∧ P_134 R → P_24 R := by
+  rintro ⟨h31, h134⟩
+  obtain ⟨hc, hJ2⟩ := h134
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact DartLean.P_24_of_finite_maximal (TopRegularJ2.finite_setOf_isMaximal hJ2 h31)
 

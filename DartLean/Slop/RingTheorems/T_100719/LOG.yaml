@@ -1,7 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,136)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,150) AND ring_deduced("has",0,133)
-readable: ring is commutative AND ring is Henselian local AND ring is Grothendieck ===> ring is excellent
+hyps: ring_deduced("has",0,150) AND ring_deduced("has",0,133)
+readable: ring is Henselian local AND ring is Grothendieck ===> ring is excellent
 symmetric: true
 variety: 0

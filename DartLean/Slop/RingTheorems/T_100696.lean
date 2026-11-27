@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.Distributive.ArithmeticalCriterion
@@ -12,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100696` — commutative ∧ Kasch ∧ arithmetical ⟹ principally injective
+/-! # `T_100696` — Kasch ∧ arithmetical ⟹ principally injective
 
 **Proof.**  Let `R` be commutative, Kasch and arithmetical.  A map `f : aR → R` is determined by
 `x = f a`, and `y a = 0 ⟹ y x = 0`; it extends to `R` iff `x ∈ aR`.  So it suffices to show
@@ -107,20 +106,21 @@ end KaschArithmetical
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100696** (matching `T_100696/LOG.yaml`, side codes `0:1 ∧ 2:81 ∧ 0:159 ⟹ 2:95`):
-*commutative ∧ Kasch ∧ arithmetical ⟹ principally injective.* -/
+/-- **T_100696** (matching `T_100696/LOG.yaml`, side codes `2:81 ∧ 0:159 ⟹ 2:95`):
+*ring is Kasch on the left AND ring is arithmetical ===> ring is principally injective on the
+left.* -/
 @[dart_ring_theorem]
-theorem T_100696 : P_1 R ∧ P_81.left R ∧ P_159 R → P_95.left R := by
-  rintro ⟨-, h81, hc, h159⟩
+theorem T_100696 : P_81.left R ∧ P_159 R → P_95.left R := by
+  rintro ⟨h81, hc, h159⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact KaschArithmetical.P_95_left (arithCriterion_of_distrib h159) h81
 
-/-- **T_100696, right-handed version** (side codes `0:1 ∧ 3:81 ∧ 0:159 ⟹ 3:95`). -/
-theorem T_100696_right : P_1 R ∧ P_81.right R ∧ P_159 R → P_95.right R := by
-  rintro ⟨h1, h81, h159⟩
-  have hc : IsMulCommutative R := h1
+/-- **T_100696, right-handed version** (side codes `3:81 ∧ 0:159 ⟹ 3:95`). -/
+theorem T_100696_right : P_81.right R ∧ P_159 R → P_95.right R := by
+  rintro ⟨h81, h159⟩
+  have hc : IsMulCommutative R := h159.1
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact P_95.well_defined (RingEquiv.toOpposite R)
-    (T_100696 ⟨h1, P_81.well_defined (RingEquiv.toOpposite R).symm h81, h159⟩)
+    (T_100696 ⟨P_81.well_defined (RingEquiv.toOpposite R).symm h81, h159⟩)
 
 end DartLean

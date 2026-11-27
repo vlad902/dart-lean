@@ -1,8 +1,8 @@
 active: true
 citation: []
-concs: ring_deduced("has",2,63) AND ring_deduced("has",0,28) AND ring_deduced("has",2,77)
-hyps: ring_deduced("has",2,63) AND ring_deduced("has",0,28) AND ring_deduced("has",2,66)
-readable: ring is Artinian on the left AND ring is primary AND ring is principal ideal ring on
-  the left <==> ring is Artinian on the left AND ring is primary AND ring is serial on the left
+concs: ring_deduced("has",0,28) AND ring_deduced("has",2,77)
+hyps: ring_deduced("has",0,28) AND ring_deduced("has",2,66)
+readable: ring is primary AND ring is principal ideal ring on the left <==> ring is primary AND
+  ring is serial on the left
 symmetric: false
 variety: 1

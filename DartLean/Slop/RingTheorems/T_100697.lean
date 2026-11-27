@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.RingProperties.P_103.Def
 public import DartLean.Slop.RingProperties.P_143.Def
@@ -13,7 +12,10 @@ open IsLocalRing
 
 namespace DartLean
 
-/-! # `T_100697` — commutative ∧ complete local ∧ finitely cogenerated ⟹ nilpotent radical
+/-! # `T_100697` — complete local ∧ finitely cogenerated ⟹ nilpotent radical
+
+`T_100697/LOG.yaml`: "ring is finitely cogenerated on the left AND ring is complete local ===> ring
+is nilpotent radical" (complete local is commutative-only, so `R` is commutative).
 
 **Proof.**  Let `(R, 𝔪)` be commutative, complete local and finitely cogenerated.  Completeness
 (indeed already `𝔪`-adic separatedness) gives `⋂ₙ 𝔪ⁿ = 0`.  `P_103` is the lattice form of "finitely
@@ -62,11 +64,11 @@ end CompleteLocalFinCogen
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100697** (matching `T_100697/LOG.yaml`, side codes `0:1 ∧ 2:103 ∧ 0:143 ⟹ 0:21`):
-*commutative ∧ finitely cogenerated ∧ complete local ⟹ nilpotent radical.* -/
+/-- **T_100697** (matching `T_100697/LOG.yaml`, side codes `2:103 ∧ 0:143 ⟹ 0:21`):
+*finitely cogenerated ∧ complete local ⟹ nilpotent radical.* -/
 @[dart_ring_theorem]
-theorem T_100697 : P_1 R ∧ P_103.left R ∧ P_143 R → P_21 R := by
-  rintro ⟨-, h103, hc, hloc, hcomp⟩
+theorem T_100697 : P_103.left R ∧ P_143 R → P_21 R := by
+  rintro ⟨h103, hc, hloc, hcomp⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : IsHausdorff (maximalIdeal R) R := hcomp.toIsHausdorff
   obtain ⟨N, hN⟩ := CompleteLocalFinCogen.exists_maximalIdeal_pow_eq_bot h103
@@ -75,11 +77,11 @@ theorem T_100697 : P_1 R ∧ P_103.left R ∧ P_143 R → P_21 R := by
   rw [← Ideal.jacobson_bot, IsLocalRing.jacobson_eq_maximalIdeal _ bot_ne_top]
   exact hN
 
-/-- **T_100697, right-handed version** (side codes `0:1 ∧ 3:103 ∧ 0:143 ⟹ 0:21`). -/
-theorem T_100697_right : P_1 R ∧ P_103.right R ∧ P_143 R → P_21 R := by
-  rintro ⟨h1, h103, h143⟩
-  have hc : IsMulCommutative R := h1
+/-- **T_100697, right-handed version** (side codes `3:103 ∧ 0:143 ⟹ 0:21`). -/
+theorem T_100697_right : P_103.right R ∧ P_143 R → P_21 R := by
+  rintro ⟨h103, h143⟩
+  have hc : IsMulCommutative R := h143.1
   let _ : CommRing R := IsMulCommutative.instCommRing
-  exact T_100697 ⟨h1, P_103.well_defined (RingEquiv.toOpposite R).symm h103, h143⟩
+  exact T_100697 ⟨P_103.well_defined (RingEquiv.toOpposite R).symm h103, h143⟩
 
 end DartLean

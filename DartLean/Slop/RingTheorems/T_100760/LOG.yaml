@@ -1,7 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,125)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",2,66) AND ring_deduced("has",0,128)
-readable: ring is commutative AND ring is principal ideal ring on the left AND ring is rad-nil ===> ring is Jacobson
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",0,128)
+readable: ring is principal ideal ring on the left AND ring is rad-nil ===> ring is Jacobson
 symmetric: false
 variety: 0

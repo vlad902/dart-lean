@@ -4,6 +4,7 @@ public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.Injectivity.NYTheorem422
 public import DartLean.Slop.RingTheorems.T_417
 public import DartLean.Slop.RingTheorems.T_10
+public import DartLean.Slop.RingTheorems.T_9
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.RingProperties.P_20.Def
@@ -23,7 +24,10 @@ property*, Comm. Algebra 3 (1975), the (single, unnumbered) Theorem, part (b): a
 annihilator left ideals and the left principal extension property (= left P-injective) is left
 Artinian iff its left socle is finitely generated.
 
-Stated exactly as the entry.
+The entry reads "ring is principally injective on the left AND ring is Artinian on the left <==>
+ring is ACC annihilator on the left AND ring is principally injective on the left AND ring is
+finitely generated socle on the left"; on the left-hand side Rutter's ACC hypothesis is implied by
+left Artinian (`T_9`, `T_10`, `T_116`).
 
 Proof of `⟸` (Rutter's argument, elementwise).  `J` is nilpotent
 (`isNilpotent_jacobson_of_pInjective`) and `R` is right Artinian (`T_417_core`), hence
@@ -422,12 +426,9 @@ end RutterPEP
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100296** (Rutter 1975, Theorem (b)): with ACC on left annihilators and left P-injectivity,
-`R` is left Artinian iff its left socle is finitely generated. -/
-@[dart_ring_theorem]
-theorem T_100296 :
-    P_89.left R ∧ P_95.left R ∧ P_63.left R ↔ P_89.left R ∧ P_95.left R ∧ P_99.left R :=
-  and_congr_right_iff.mpr fun h89 => and_congr_right_iff.mpr fun h95 => by
+/-- Rutter's equivalence: with ACC on left annihilators and left P-injectivity, `R` is left
+Artinian iff its left socle is finitely generated. -/
+theorem T_100296_iff (h89 : P_89.left R) (h95 : P_95.left R) : P_63.left R ↔ P_99.left R := by
   constructor
   · intro h63
     have : IsArtinianRing R := h63
@@ -460,9 +461,14 @@ theorem T_100296 :
     have hnoeth : IsNoetherianRing R := RutterPEP.isNoetherianRing_of_leftAnn hJ h89r hSN
     exact (IsSemiprimaryRing.isNoetherian_iff_isArtinian (R := R) (M := R)).mp hnoeth
 
-/-- The mirror of `T_100296` (same theorem on `Rᵐᵒᵖ`); hence `symmetric: false` in the LOG row. -/
-theorem T_100296_mirror (h89 : P_89.right R) (h95 : P_95.right R) :
-    P_63.right R ↔ P_99.right R :=
-  ((and_congr_right_iff.mp (and_congr_right_iff.mp (T_100296 (R := Rᵐᵒᵖ)) h89) h95))
+/-- **T_100296** (Rutter 1975, Theorem (b)): a left P-injective ring is left Artinian iff it has
+ACC on left annihilators and a finitely generated left socle. -/
+@[dart_ring_theorem]
+theorem T_100296 :
+    P_95.left R ∧ P_63.left R ↔ P_89.left R ∧ P_95.left R ∧ P_99.left R :=
+  ⟨fun ⟨h95, h63⟩ =>
+    have h89 : P_89.left R := (T_116_mirror.mp (T_10 (T_9 h63))).1
+    ⟨h89, h95, (T_100296_iff h89 h95).mp h63⟩,
+   fun ⟨h89, h95, h99⟩ => ⟨h95, (T_100296_iff h89 h95).mpr h99⟩⟩
 
 end DartLean

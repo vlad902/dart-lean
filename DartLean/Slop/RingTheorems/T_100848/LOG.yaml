@@ -1,8 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",2,64)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,143) AND ring_deduced("has",2,87) AND ring_deduced("has",2,100)
-readable: ring is commutative AND ring is complete local AND ring is coherent on the left AND ring is
-  nonzero socle on the left ===> ring is Noetherian on the left
+hyps: ring_deduced("has",0,143) AND ring_deduced("has",2,87) AND ring_deduced("has",2,100)
+readable: ring is complete local AND ring is coherent on the left AND ring is nonzero socle on the left ===> ring is Noetherian on the left
 symmetric: false
 variety: 0

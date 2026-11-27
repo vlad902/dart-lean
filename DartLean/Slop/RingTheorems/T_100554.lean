@@ -14,7 +14,7 @@ open IsLocalRing
 
 namespace DartLean
 
-/-! # `T_100554` — a commutative valuation ring is analytically normal or quasi-Frobenius
+/-! # `T_100554` — a valuation ring is analytically normal or quasi-Frobenius
 
 **Proof.**  Elementary, no literature source.  Let `R` be a commutative valuation ring (`P_173`:
 `PreValuationRing`, i.e. divisibility is total; zero divisors allowed).  The zero ring is QF, so
@@ -174,11 +174,11 @@ theorem P_119_or_P_19 [PreValuationRing R] : P_119 R ∨ P_19 R := by
 
 end ValuationRingQF
 
-/-- **T_100554** (matching `T_100554/LOG.yaml`, side codes `0:1 ∧ 0:173 ∧ ¬0:19 ⟹ 0:119`):
-*commutative ∧ valuation ring ∧ ¬quasi-Frobenius ⟹ analytically normal.* -/
+/-- **T_100554** (matching `T_100554/LOG.yaml`, side codes `0:173 ∧ ¬0:19 ⟹ 0:119`):
+*ring is valuation ring AND ring is not quasi-Frobenius ===> ring is analytically normal.* -/
 @[dart_ring_theorem]
-theorem T_100554 {R : Type u} [Ring R] : P_1 R ∧ P_173 R ∧ ¬ P_19 R → P_119 R := by
-  rintro ⟨-, ⟨hc, hv⟩, hqf⟩
+theorem T_100554 {R : Type u} [Ring R] : P_173 R ∧ ¬ P_19 R → P_119 R := by
+  rintro ⟨⟨hc, hv⟩, hqf⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : PreValuationRing R := hv
   rcases ValuationRingQF.P_119_or_P_19 (R := R) with h | h

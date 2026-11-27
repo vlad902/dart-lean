@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100562.DistributiveBezoutHelpers
+public import DartLean.Slop.RingTheorems.T_100282
 
 @[expose] public section
 
@@ -8,7 +9,12 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100562` — distributive (both sides) ∧ right Bezout ⟹ right Ore
+/-! # `T_100562` — left distributive ∧ right Bezout ⟹ right Ore
+
+`T_100562/LOG.yaml`: "ring is distributive on the left AND ring is Bezout on the right ===> ring is
+Ore ring on the right".  Right distributivity, used below, follows: left distributive ⟹ left
+quasi-duo (`T_100232`, mirrored), and right Bezout ∧ left quasi-duo ⟹ right distributive
+(`T_100282`).
 
 **Proof** (this project's own; no literature source found: Tuganbaev, *Semidistributive Modules
 and Rings*, Kluwer 1998, proves the Ore condition for distributive rings only under annihilator
@@ -47,10 +53,13 @@ theorem T_100562_left : P_104.left R ∧ P_104.right R ∧ P_67.left R → P_94.
     obtain ⟨y, hy, e⟩ := hz s hsP
     exact hy (hs.2 y e)
 
-/-- **T_100562** (matching `T_100562/LOG.yaml`, `3:104 ∧ 2:104 ∧ 3:67 ⟹ 3:94`): *a ring that is
-right and left distributive and right Bezout is right Ore.* -/
+/-- **T_100562** (matching `T_100562/LOG.yaml`, `2:104 ∧ 3:67 ⟹ 3:94`): *a left distributive,
+right Bezout ring is right Ore.* -/
 @[dart_ring_theorem]
-theorem T_100562 : P_104.right R ∧ P_104.left R ∧ P_67.right R → P_94.right R :=
-  fun ⟨hr, hl, hb⟩ => T_100562_left (R := Rᵐᵒᵖ) ⟨hr, RingProperty.right_op_of_left R hl, hb⟩
+theorem T_100562 : P_104.left R ∧ P_67.right R → P_94.right R :=
+  fun ⟨hl, hb⟩ =>
+    have hr : P_104.right R :=
+      (T_100282 ⟨hb, DistributiveQuasiDuo.P_96_left_of_P_104_left hl⟩).1
+    T_100562_left (R := Rᵐᵒᵖ) ⟨hr, RingProperty.right_op_of_left R hl, hb⟩
 
 end DartLean

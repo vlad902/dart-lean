@@ -1,7 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,27)
-hyps: ring_deduced("has",0,167) AND ring_deduced("has",0,1)
-readable: ring is torch AND ring is commutative ===> ring is stable range 1
+hyps: ring_deduced("has",0,167)
+readable: ring is torch ===> ring is stable range 1
 symmetric: true
 variety: 0

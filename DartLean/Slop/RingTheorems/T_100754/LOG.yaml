@@ -1,8 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",1,64)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,159) AND ring_deduced("has",0,134)
-readable: ring is commutative AND ring is arithmetical AND ring is J-2 ===> ring is Noetherian
-  on the left and right
+hyps: ring_deduced("has",0,159) AND ring_deduced("has",0,134)
+readable: ring is arithmetical AND ring is J-2 ===> ring is Noetherian on the left and right
 symmetric: true
 variety: 0

@@ -11,7 +11,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100722` — commutative ∧ Jacobson ∧ exchange ⟹ strongly π-regular
+/-! # `T_100722` — Jacobson ∧ exchange ⟹ strongly π-regular
+
+`T_100722/LOG.yaml`: "ring is Jacobson AND ring is exchange ===> ring is strongly $\pi$-regular".
 
 **Proof.**  This project's own argument (the three
 steps are standard facts).
@@ -28,8 +30,7 @@ steps are standard facts).
    (`CXPrime.exists_eq_mul_sq_of_forall_mem_minimalPrimes`), so `x - x²y` is nilpotent; from
    `xᵏ(1 - xy)ᵏ = 0` and `(1 - xy)ᵏ = 1 - xyq` we get `xᵏ = xᵏ⁺¹(yq)`.
 
-**Statement vs. entry.**  Same as the entry (`commutative` is listed explicitly; it is already
-implied by `P_125`).  The converse also holds for commutative rings (strongly π-regular ⟹ Krull
+`P_125` is commutative-only, so `R` is commutative (`T_101289_5`).  The converse also holds for commutative rings (strongly π-regular ⟹ Krull
 dimension `0` ⟹ Jacobson, and strongly π-regular ⟹ exchange) and is not stated here. -/
 
 namespace JacobsonExchange
@@ -105,11 +106,11 @@ end JacobsonExchange
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100722** (matching `T_100722/LOG.yaml`, side codes `0:1 ∧ 0:125 ∧ 0:47 ⟹ 0:45`):
-*commutative ∧ Jacobson ∧ exchange ⟹ strongly π-regular.* -/
+/-- **T_100722** (matching `T_100722/LOG.yaml`, side codes `0:125 ∧ 0:47 ⟹ 0:45`):
+*Jacobson ∧ exchange ⟹ strongly π-regular.* -/
 @[dart_ring_theorem]
-theorem T_100722 : P_1 R ∧ P_125 R ∧ P_47 R → P_45 R := by
-  rintro ⟨_, ⟨hc, hjac⟩, hex⟩
+theorem T_100722 : P_125 R ∧ P_47 R → P_45 R := by
+  rintro ⟨⟨hc, hjac⟩, hex⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : Ring.KrullDimLE 0 R := JacobsonExchange.krullDimLE_zero (A := R) hex
   exact JacobsonExchange.P_45_of_krullDimLE_zero

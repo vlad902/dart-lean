@@ -39,11 +39,12 @@ theorem T_100758_le_one {R : Type u} [Ring R] (h167 : P_167 R) (h128 : P_128 R)
   exact ⟨hc, isJacobsonRing_of_krullDimLE_one (Torch.minimalPrimes_finite htorch)
     fun x hx => (Set.ext_iff.mp hset x).mp hx⟩
 
-/-- **T_100758** (matching `T_100758/LOG.yaml`, side codes `0:1 ∧ 0:167 ∧ 0:128 ∧ DIM_000001 = 1 ⟹
-0:125`): *commutative ∧ torch ∧ rad-nil ∧ Krull dimension (classical) 1 ⟹ Jacobson.* -/
+/-- **T_100758** (matching `T_100758/LOG.yaml`, side codes `0:167 ∧ 0:128 ∧ DIM_000001 = 1 ⟹
+0:125`): *ring is torch AND ring is rad-nil AND has Krull dimension (classical) 1 ===> ring is
+Jacobson.* -/
 @[dart_ring_theorem]
 theorem T_100758 {R : Type u} [Ring R] :
-    P_1 R ∧ P_167 R ∧ P_128 R ∧ ringClassicalKrullDim R = 1 → P_125 R :=
-  fun ⟨_, h167, h128, hdim⟩ => T_100758_le_one h167 h128 hdim.le
+    P_167 R ∧ P_128 R ∧ ringClassicalKrullDim R = 1 → P_125 R :=
+  fun ⟨h167, h128, hdim⟩ => T_100758_le_one h167 h128 hdim.le
 
 end DartLean

@@ -12,9 +12,10 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100660` — commutative ∧ Noetherian ∧ arithmetical ⟹ Gorenstein
+/-! # `T_100660` — Noetherian ∧ arithmetical ⟹ Gorenstein
 
-Arithmetical and Gorenstein are commutative-only, so `commutative` is listed.
+*"ring is Noetherian on the left AND ring is arithmetical ===> ring is Gorenstein"*; commutativity
+is implied by arithmetical (`T_492`).
 
 **Proof.**  Uncited (the rule is the
 composite of two standard facts: a Noetherian chain ring is a principal ideal ring, and a
@@ -119,20 +120,19 @@ end ArithNoetherian
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100660** (matching `T_100660/LOG.yaml`, side codes `0:1 ∧ 2:64 ∧ 0:159 ⟹ 0:121`):
-*commutative ∧ left Noetherian ∧ arithmetical ⟹ Gorenstein.* -/
+/-- **T_100660** (matching `T_100660/LOG.yaml`, side codes `2:64 ∧ 0:159 ⟹ 0:121`):
+*left Noetherian ∧ arithmetical ⟹ Gorenstein.* -/
 @[dart_ring_theorem]
-theorem T_100660 : P_1 R ∧ P_64.left R ∧ P_159 R → P_121 R := by
-  rintro ⟨-, h64, ⟨hc, hd⟩⟩
+theorem T_100660 : P_64.left R ∧ P_159 R → P_121 R := by
+  rintro ⟨h64, ⟨hc, hd⟩⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : IsNoetherianRing R := h64
   exact ⟨hc, this, ArithNoetherian.isGorensteinRing hd⟩
 
-/-- **T_100660, mirror** (side codes `0:1 ∧ 3:64 ∧ 0:159 ⟹ 0:121`). -/
-theorem T_100660_right : P_1 R ∧ P_64.right R ∧ P_159 R → P_121 R := by
-  rintro ⟨h1, h64, h159⟩
+/-- **T_100660, mirror** (side codes `3:64 ∧ 0:159 ⟹ 0:121`). -/
+theorem T_100660_right : P_64.right R ∧ P_159 R → P_121 R := by
+  rintro ⟨h64, h159⟩
   exact (SymmetricRingProperty.symmetric_iff' R P_121).mpr
-    (T_100660 (R := Rᵐᵒᵖ) ⟨P_1.symmetric h1, h64,
-      (SymmetricRingProperty.symmetric_iff' R P_159).mp h159⟩)
+    (T_100660 (R := Rᵐᵒᵖ) ⟨h64, (SymmetricRingProperty.symmetric_iff' R P_159).mp h159⟩)
 
 end DartLean

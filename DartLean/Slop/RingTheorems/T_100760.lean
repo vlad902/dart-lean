@@ -17,6 +17,9 @@ namespace DartLean
 
 /-! # `T_100760` — principal ideal ring ∧ rad-nil ⟹ Jacobson (commutative)
 
+`T_100760/LOG.yaml`: "ring is principal ideal ring on the left AND ring is rad-nil ===> ring is
+Jacobson" (rad-nil is commutative-only, so `R` is commutative, `T_101289_6`).
+
 **Proof.**  This project's own proof (no published source states the rule; the structure theorem for principal ideal rings, Zariski–Samuel, *Commutative
 Algebra* I, Ch. IV §15 Theorem 33, gives another route).  A commutative principal ideal ring is
 Noetherian of dimension `≤ 1`, so it suffices that a commutative ring with finitely many minimal
@@ -38,19 +41,19 @@ theorem isJacobsonRing_of_isNoetherianRing_of_krullDimLE_one {R : Type u} [CommR
     (hJ : ∀ x : R, x ∈ Ring.jacobson R → IsNilpotent x) : IsJacobsonRing R :=
   isJacobsonRing_of_krullDimLE_one (minimalPrimes.finite_of_isNoetherianRing R) hJ
 
-/-- **T_100760** (matching `T_100760/LOG.yaml`, side codes `0:1 ∧ 2:66 ∧ 0:128 ⟹ 0:125`):
-*commutative ∧ principal ideal ring (left) ∧ rad-nil ⟹ Jacobson.* -/
+/-- **T_100760** (matching `T_100760/LOG.yaml`, side codes `2:66 ∧ 0:128 ⟹ 0:125`):
+*principal ideal ring (left) ∧ rad-nil ⟹ Jacobson.* -/
 @[dart_ring_theorem]
-theorem T_100760 {R : Type u} [Ring R] : P_1 R ∧ P_66.left R ∧ P_128 R → P_125 R := by
-  rintro ⟨-, h66, ⟨hc, hset⟩⟩
+theorem T_100760 {R : Type u} [Ring R] : P_66.left R ∧ P_128 R → P_125 R := by
+  rintro ⟨h66, ⟨hc, hset⟩⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : IsPrincipalIdealRing R := h66
   exact ⟨hc, isJacobsonRing_of_isNoetherianRing_of_krullDimLE_one
     fun x hx => (Set.ext_iff.mp hset x).mp hx⟩
 
 /-- **T_100760, generalized row** (matching `T_100760/LOG_2.yaml`, side codes
-`0:1 ∧ 2:64 ∧ 0:128 ∧ DIM_000001 = 1 ⟹ 0:125`): *commutative ∧ Noetherian (left) ∧ rad-nil ∧
-Krull dimension (classical) 1 ⟹ Jacobson.*  Proved for dimension `≤ 1`. -/
+`2:64 ∧ 0:128 ∧ DIM_000001 = 1 ⟹ 0:125`): *Noetherian (left) ∧ rad-nil ∧ Krull dimension
+(classical) 1 ⟹ Jacobson.*  Proved for dimension `≤ 1`. -/
 theorem T_100760_2_le_one {R : Type u} [Ring R] (h64 : P_64.left R) (h128 : P_128 R)
     (hdim : ringClassicalKrullDim R ≤ 1) : P_125 R := by
   obtain ⟨hc, hset⟩ := h128
@@ -61,10 +64,11 @@ theorem T_100760_2_le_one {R : Type u} [Ring R] (h64 : P_64.left R) (h128 : P_12
   exact ⟨hc, isJacobsonRing_of_isNoetherianRing_of_krullDimLE_one
     fun x hx => (Set.ext_iff.mp hset x).mp hx⟩
 
-/-- **T_100760, generalized row** (`T_100760/LOG_2.yaml`). -/
+/-- **T_100760, generalized row** (`T_100760/LOG_2.yaml`): "ring is Noetherian on the left AND
+ring is rad-nil AND has Krull dimension (classical) 1 ===> ring is Jacobson". -/
 @[dart_ring_theorem]
 theorem T_100760_2 {R : Type u} [Ring R] :
-    P_1 R ∧ P_64.left R ∧ P_128 R ∧ ringClassicalKrullDim R = 1 → P_125 R :=
-  fun ⟨_, h64, h128, hdim⟩ => T_100760_2_le_one h64 h128 hdim.le
+    P_64.left R ∧ P_128 R ∧ ringClassicalKrullDim R = 1 → P_125 R :=
+  fun ⟨h64, h128, hdim⟩ => T_100760_2_le_one h64 h128 hdim.le
 
 end DartLean

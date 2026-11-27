@@ -1,9 +1,9 @@
 active: true
 citation: []
 concs: ring_deduced("has",1,80) AND ring_deduced("has",3,78)
-hyps: ring_deduced("has",0,24) AND ring_deduced("has",1,79) AND ring_deduced("has",3,81)
-readable: ring is semilocal AND ring is finitely pseudo-Frobenius on the left and right AND ring
-  is Kasch on the right ===> ring is self-injective on the left and right AND ring is
+hyps: ring_deduced("has",1,79) AND ring_deduced("has",3,81)
+readable: ring is finitely pseudo-Frobenius on the left and right AND ring is Kasch on the right
+  ===> ring is self-injective on the left and right AND ring is
   pseudo-Frobenius on the right
 symmetric: false
 variety: 0

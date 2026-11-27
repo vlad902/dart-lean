@@ -73,8 +73,9 @@ theorem isNoetherianRing_of_coherent_of_socle_ne_bot {R : Type u} [CommRing R] [
 
 end T100848
 
-/-- **`T_100848`**: complete local ∧ coherent (left) ∧ nonzero socle (left) ⟹ Noetherian
-(left).  `P_143` already includes commutativity, so all sides agree. -/
+/-- **`T_100848`**: *ring is complete local AND ring is coherent on the left AND ring is nonzero
+socle on the left ===> ring is Noetherian on the left.*  `P_143` includes commutativity, so all
+sides agree. -/
 @[dart_ring_theorem]
 theorem T_100848 {R : Type u} [Ring R] (h : P_143 R ∧ P_87.left R ∧ P_100.left R) :
     P_64.left R := by

@@ -111,10 +111,11 @@ theorem T_100731_left [Nontrivial R] (hval : P_173 R) (hN : P_64.left R) : P_129
   exact ⟨hcomm, EmbDimOneCI.isCompleteIntersectionLocalRing_of_spanFinrank_le_one
     EmbDimOneCI.spanFinrank_maximalIdeal_le_one⟩
 
-/-- **T_100731** (`T_100731/LOG.yaml`, `0:1 ∧ 0:173 ∧ 1:64 ⟹ 0:129`): a commutative Noetherian
-valuation ring is a local complete intersection.  `Nontrivial R` is DaRT's standing assumption. -/
+/-- **T_100731** (`T_100731/LOG.yaml`, `0:173 ∧ 1:64 ⟹ 0:129`): *ring is valuation ring AND ring
+is Noetherian on the left and right ===> ring is local complete intersection.*  `Nontrivial R` is
+DaRT's standing assumption. -/
 @[dart_ring_theorem]
-theorem T_100731 [Nontrivial R] : P_1 R ∧ P_173 R ∧ P_64.left R ∧ P_64.right R → P_129 R :=
-  fun ⟨_, hval, hN, _⟩ => T_100731_left hval hN
+theorem T_100731 [Nontrivial R] : P_173 R ∧ P_64.left R ∧ P_64.right R → P_129 R :=
+  fun ⟨hval, hN, _⟩ => T_100731_left hval hN
 
 end DartLean

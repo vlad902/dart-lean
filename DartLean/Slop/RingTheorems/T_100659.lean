@@ -9,6 +9,7 @@ public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_42
 public import DartLean.Slop.RingTheorems.T_309
 public import DartLean.Slop.RingTheorems.T_209
+public import DartLean.Slop.RingTheorems.T_101289
 public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 
 @[expose] public section
@@ -17,9 +18,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100659` — commutative ∧ ACC on principal ideals ∧ normal ⟹ Baer ∧ Goldie
+/-! # `T_100659` — ACC on principal ideals ∧ normal ⟹ Baer ∧ Goldie
 
-`normal` (`P_118`) is commutative-only, so `commutative` is listed.
+`normal` (`P_118`) is commutative-only; commutativity is implied by normal (`T_101289_2`).
 
 **Proof.**  Uncited (the closest standard
 fact is "locally a domain with finitely many minimal primes ⟹ finite product of domains",
@@ -43,28 +44,30 @@ of fields is normal, not Goldie).
 
 variable {R : Type u} [Ring R]
 
-/-- Commutative ∧ ACCP ∧ normal ⟹ left Rickart (step 1). -/
-theorem T_100659_rickart : P_1 R ∧ P_88.left R ∧ P_118 R → P_72.left R := by
-  rintro ⟨-, h88, ⟨hc, h118⟩⟩
+/-- ACCP ∧ normal ⟹ left Rickart (step 1). -/
+theorem T_100659_rickart : P_88.left R ∧ P_118 R → P_72.left R := by
+  rintro ⟨h88, ⟨hc, h118⟩⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact LocallyDomainRickart.P_72_left_of_accp (fun m _ => (h118 m).1) h88
 
-/-- **T_100659** (matching `T_100659/LOG.yaml`, side codes `0:1 ∧ 2:88 ∧ 0:118 ⟹ 0:7 ∧ 2:86`):
-*commutative ∧ left ACC on principal ideals ∧ normal ⟹ Baer ∧ left Goldie.* -/
+/-- **T_100659** (matching `T_100659/LOG.yaml`, side codes `2:88 ∧ 0:118 ⟹ 0:7 ∧ 2:86`):
+"ring is ACC principal on the left AND ring is normal ===> ring is Baer AND ring is Goldie on the
+left". -/
 @[dart_ring_theorem]
-theorem T_100659 : P_1 R ∧ P_88.left R ∧ P_118 R → P_7 R ∧ P_86.left R := by
-  rintro ⟨h1, h88, h118⟩
+theorem T_100659 : P_88.left R ∧ P_118 R → P_7 R ∧ P_86.left R := by
+  rintro ⟨h88, h118⟩
+  have h1 : P_1 R := T_101289_2 h118
   have h39 : P_39 R := T_117_of_left h88
-  have h7 : P_7 R := P_7_of_P_39_of_P_72_left h39 (T_100659_rickart ⟨h1, h88, h118⟩)
+  have h7 : P_7 R := P_7_of_P_39_of_P_72_left h39 (T_100659_rickart ⟨h88, h118⟩)
   have h11 : P_11 R := (T_42.mp (T_309 h118)).2
   have h110 : P_110.left R := ((and_congr_right_iff.mp (and_congr_right_iff.mp T_100215 h11) (T_209 h1))).mpr h7
   refine ⟨h7, T_116_mirror.mpr ⟨(T_622 ⟨h39, h7⟩).1, ?_⟩⟩
   exact CSOrthFinite.P_85_left_of_P_110_left h39 h110
 
-/-- **T_100659, mirror** (side codes `0:1 ∧ 3:88 ∧ 0:118 ⟹ 0:7 ∧ 3:86`). -/
-theorem T_100659_right : P_1 R ∧ P_88.right R ∧ P_118 R → P_7 R ∧ P_86.right R := by
-  rintro ⟨h1, h88, h118⟩
-  obtain ⟨h7, h86⟩ := T_100659 (R := Rᵐᵒᵖ) ⟨P_1.symmetric h1, h88, P_118.symmetric h118⟩
+/-- **T_100659, mirror** (side codes `3:88 ∧ 0:118 ⟹ 0:7 ∧ 3:86`). -/
+theorem T_100659_right : P_88.right R ∧ P_118 R → P_7 R ∧ P_86.right R := by
+  rintro ⟨h88, h118⟩
+  obtain ⟨h7, h86⟩ := T_100659 (R := Rᵐᵒᵖ) ⟨h88, P_118.symmetric h118⟩
   exact ⟨(SymmetricRingProperty.symmetric_iff' R P_7).mpr h7, h86⟩
 
 end DartLean

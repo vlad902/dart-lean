@@ -4,6 +4,7 @@ public import DartLean.Slop.Distributive.DistributiveMaxDuo
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 public import DartLean.Slop.Distributive.PIRDistributive
 public import DartLean.Slop.RingProperties.P_96.Def
+public import DartLean.Slop.RingTheorems.T_101077
 
 @[expose] public section
 
@@ -11,7 +12,10 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100838` — right distributive ∧ Noetherian ⟹ left quasi-duo
+/-! # `T_100838` — right distributive ∧ left Noetherian ⟹ left quasi-duo
+
+*"ring is distributive on the right AND ring is Noetherian on the left ===> ring is quasi-duo on
+the left"*; right Noetherian is implied by right distributive ∧ left Noetherian (`T_101077`).
 
 **Source.**  A. A. Tuganbaev, *Semidistributive Modules and Rings*, Kluwer 1998: by Theorem
 9.18(2) a Noetherian right distributive ring is a finite product of Artinian right uniserial rings
@@ -135,15 +139,16 @@ end DistributiveNoetherianQuasiDuo
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100838** (matching `T_100838/LOG.yaml`, side codes `3:104 ∧ 3:64 ∧ 2:64 ⟹ 2:96`):
-*a right distributive ring that is Noetherian on both sides is left quasi-duo.* -/
+/-- **T_100838** (matching `T_100838/LOG.yaml`, side codes `3:104 ∧ 2:64 ⟹ 2:96`):
+*a right distributive left Noetherian ring is left quasi-duo.* -/
 @[dart_ring_theorem]
-theorem T_100838 : P_104.right R ∧ P_64.right R ∧ P_64.left R → P_96.left R :=
-  fun ⟨hd, hNr, hNl⟩ => DistributiveNoetherianQuasiDuo.P_96_left hd hNr hNl
+theorem T_100838 : P_104.right R ∧ P_64.left R → P_96.left R :=
+  fun ⟨hd, hNl⟩ => DistributiveNoetherianQuasiDuo.P_96_left hd (T_101077 ⟨hd, hNl⟩).2 hNl
 
-/-- **T_100838, mirror** (side codes `2:104 ∧ 2:64 ∧ 3:64 ⟹ 3:96`). -/
-theorem T_100838_right : P_104.left R ∧ P_64.left R ∧ P_64.right R → P_96.right R :=
-  fun ⟨hd, hNl, hNr⟩ => DistributiveNoetherianQuasiDuo.P_96_left (R := Rᵐᵒᵖ)
-    ((RingProperty.left_iff_right_op R).mp hd) ((RingProperty.left_iff_right_op R).mp hNl) hNr
+/-- **T_100838, mirror** (side codes `2:104 ∧ 3:64 ⟹ 3:96`). -/
+theorem T_100838_right : P_104.left R ∧ P_64.right R → P_96.right R :=
+  fun ⟨hd, hNr⟩ => DistributiveNoetherianQuasiDuo.P_96_left (R := Rᵐᵒᵖ)
+    ((RingProperty.left_iff_right_op R).mp hd)
+    ((RingProperty.left_iff_right_op R).mp (T_101077_mirror ⟨hd, hNr⟩).2) hNr
 
 end DartLean

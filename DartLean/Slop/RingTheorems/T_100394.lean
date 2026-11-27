@@ -29,11 +29,12 @@ Noetherian and zero-dimensional, i.e. Artinian (`NotJ2.isArtinianRing_of_isJ2_of
 construction the countability of `R` is used only to write each `𝔪R_𝔪` as a countable union of
 finitely generated ideals. -/
 
-/-- **`T_100394`**: commutative ∧ π-regular ∧ countable ∧ J-2 ⟹ Artinian (both sides). -/
+/-- **`T_100394`**: "ring is $\pi$-regular AND ring is countable AND ring is J-2 ===> ring is
+Artinian on the left and right" (J-2 is commutative-only, so `R` is commutative). -/
 @[dart_ring_theorem]
-theorem T_100394 {R : Type u} [Ring R] (h : P_1 R ∧ P_46 R ∧ P_149 R ∧ P_134 R) :
+theorem T_100394 {R : Type u} [Ring R] (h : P_46 R ∧ P_149 R ∧ P_134 R) :
     P_63.left R ∧ P_63.right R := by
-  obtain ⟨hc, hpi, hcount, ⟨_, hJ⟩⟩ := h
+  obtain ⟨hpi, hcount, ⟨hc, hJ⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   have := ExcellenceRulesBasic.krullDimLE_zero_of_piRegular (R := R) hpi

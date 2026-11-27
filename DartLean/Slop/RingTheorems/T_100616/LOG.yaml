@@ -1,8 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",2,63)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,117) AND ring_deduced("has",2,81)
-readable: ring is commutative AND ring is Cohen-Macaulay AND ring is Kasch on the left ===> ring
-  is Artinian on the left
+hyps: ring_deduced("has",0,117) AND ring_deduced("has",2,81)
+readable: ring is Cohen-Macaulay AND ring is Kasch on the left ===> ring is Artinian on the left
 symmetric: false
 variety: 0

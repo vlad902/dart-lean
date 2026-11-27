@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_143.Def
 public import DartLean.Slop.RingProperties.P_97.Def
 public import DartLean.Slop.RingProperties.P_21.Def
@@ -232,12 +231,12 @@ end CompleteTNilpotent
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100655** (matching `T_100655/LOG.yaml`, side codes `0:1 ∧ 0:143 ∧ 2:97 ⟹ 0:21`):
-*commutative ∧ complete local ∧ left T-nilpotent Jacobson radical ⟹ nilpotent Jacobson
+/-- **T_100655** (matching `T_100655/LOG.yaml`, side codes `0:143 ∧ 2:97 ⟹ 0:21`):
+*ring is complete local AND ring is T-nilpotent radical on the left ===> ring is nilpotent
 radical.* -/
 @[dart_ring_theorem]
-theorem T_100655 : P_1 R ∧ P_143 R ∧ P_97.left R → P_21 R := by
-  rintro ⟨-, ⟨hc, hloc, hcomp⟩, h97⟩
+theorem T_100655 : P_143 R ∧ P_97.left R → P_21 R := by
+  rintro ⟨⟨hc, hloc, hcomp⟩, h97⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hJ : Ring.jacobson R = IsLocalRing.maximalIdeal R := IsLocalRing.ringJacobson_eq_maximalIdeal R
   change IsNilpotent (Ring.jacobson R)
@@ -248,11 +247,10 @@ theorem T_100655 : P_1 R ∧ P_143 R ∧ P_97.left R → P_21 R := by
   rw [Fin.prod_ofFn, Fin.prod_univ_eq_prod_range (fun i => f i)] at hn
   exact hn
 
-/-- **T_100655, mirror** (side codes `0:1 ∧ 0:143 ∧ 3:97 ⟹ 0:21`). -/
-theorem T_100655_right : P_1 R ∧ P_143 R ∧ P_97.right R → P_21 R := by
-  rintro ⟨h1, h143, h97⟩
+/-- **T_100655, mirror** (side codes `0:143 ∧ 3:97 ⟹ 0:21`). -/
+theorem T_100655_right : P_143 R ∧ P_97.right R → P_21 R := by
+  rintro ⟨h143, h97⟩
   exact (SymmetricRingProperty.symmetric_iff' R P_21).mpr
-    (T_100655 (R := Rᵐᵒᵖ) ⟨P_1.symmetric h1,
-      (SymmetricRingProperty.symmetric_iff' R P_143).mp h143, h97⟩)
+    (T_100655 (R := Rᵐᵒᵖ) ⟨(SymmetricRingProperty.symmetric_iff' R P_143).mp h143, h97⟩)
 
 end DartLean

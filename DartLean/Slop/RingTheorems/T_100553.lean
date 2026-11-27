@@ -13,7 +13,10 @@ open IsLocalRing
 
 namespace DartLean
 
-/-! # `T_100553` — commutative ∧ semi-Artinian ∧ analytically unramified ⟹ field
+/-! # `T_100553` — semi-Artinian ∧ analytically unramified ⟹ field
+
+**Statement.**  *"ring is semi-Artinian on the right AND ring is analytically unramified ===> ring
+is field"* (`T_100553/LOG.yaml`); commutativity is part of `P_120` (`T_101289_3`).
 
 **Proof.**  Elementary, no literature source.  Let `R` be commutative, semi-Artinian and
 analytically unramified (`P_120`: local with reduced `𝔪`-adic completion `R̂`; no Noetherian
@@ -143,19 +146,19 @@ end SemiArtinianAnalyticallyUnramified
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100553, left-handed version** (side codes `0:1 ∧ 2:177 ∧ 0:120 ⟹ 0:54`). -/
-theorem T_100553_left : P_1 R ∧ P_177.left R ∧ P_120 R → P_54 R := by
-  rintro ⟨-, h177, hc, hloc, hred⟩
+/-- **T_100553, left-handed version** (side codes `2:177 ∧ 0:120 ⟹ 0:54`). -/
+theorem T_100553_left : P_177.left R ∧ P_120 R → P_54 R := by
+  rintro ⟨h177, hc, hloc, hred⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact SemiArtinianAnalyticallyUnramified.isField h177 hred
 
-/-- **T_100553** (matching `T_100553/LOG.yaml`, side codes `0:1 ∧ 3:177 ∧ 0:120 ⟹ 0:54`):
-*commutative ∧ right semi-Artinian ∧ analytically unramified ⟹ field.* -/
+/-- **T_100553** (matching `T_100553/LOG.yaml`, side codes `3:177 ∧ 0:120 ⟹ 0:54`):
+*right semi-Artinian ∧ analytically unramified ⟹ field.* -/
 @[dart_ring_theorem]
-theorem T_100553 : P_1 R ∧ P_177.right R ∧ P_120 R → P_54 R := by
-  rintro ⟨h1, h177, h120⟩
-  have hc : IsMulCommutative R := h1
+theorem T_100553 : P_177.right R ∧ P_120 R → P_54 R := by
+  rintro ⟨h177, h120⟩
+  have hc : IsMulCommutative R := h120.1
   let _ : CommRing R := IsMulCommutative.instCommRing
-  exact T_100553_left ⟨h1, P_177.well_defined (RingEquiv.toOpposite R).symm h177, h120⟩
+  exact T_100553_left ⟨P_177.well_defined (RingEquiv.toOpposite R).symm h177, h120⟩
 
 end DartLean

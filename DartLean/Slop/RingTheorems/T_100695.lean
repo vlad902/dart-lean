@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.RingProperties.P_89.Def
@@ -25,9 +24,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100695` — commutative ∧ FGC ∧ semi-Noetherian ⟹ Goldie, coherent, ACC and DCC on annihilators
+/-! # `T_100695` — FGC ∧ semi-Noetherian ⟹ Goldie, coherent, ACC and DCC on annihilators
 
-**Proof.**  Let `R` be commutative, FGC and semi-Noetherian.
+**Proof.**  Let `R` be FGC (hence commutative, `T_101289_15`) and semi-Noetherian.
 
 1. *Decomposition.*  `R ≅ ∏ᵢ Rᵢ` (finite) with each `Rᵢ = R ⧸ (1 - eᵢ)` an FGC ring with a
    unique minimal prime `Pᵢ` (`IsFGCRing.exists_idempotent_decomposition`: Brandal–Wiegand's
@@ -146,13 +145,13 @@ end FGCSemiNoetherian
 variable {R : Type u} [Ring R]
 
 /-- **T_100695** (matching `T_100695/LOG.yaml`, side codes
-`0:1 ∧ 0:168 ∧ 2:176 ⟹ 2:86 ∧ 3:86 ∧ 2:87 ∧ 3:87 ∧ 2:89 ∧ 3:89 ∧ 2:90 ∧ 3:90`):
-*commutative ∧ FGC ∧ semi-Noetherian ⟹ Goldie, coherent, ACC and DCC on annihilators.* -/
+`0:168 ∧ 2:176 ⟹ 2:86 ∧ 3:86 ∧ 2:87 ∧ 3:87 ∧ 2:89 ∧ 3:89 ∧ 2:90 ∧ 3:90`):
+*FGC ∧ semi-Noetherian ⟹ Goldie, coherent, ACC and DCC on annihilators.* -/
 @[dart_ring_theorem]
-theorem T_100695 : P_1 R ∧ P_168 R ∧ P_176.left R →
+theorem T_100695 : P_168 R ∧ P_176.left R →
     (P_86.left R ∧ P_86.right R) ∧ (P_87.left R ∧ P_87.right R) ∧
       (P_89.left R ∧ P_89.right R) ∧ (P_90.left R ∧ P_90.right R) := by
-  rintro ⟨-, ⟨hc, hfgc⟩, hsn⟩
+  rintro ⟨⟨hc, hfgc⟩, hsn⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   obtain ⟨h86, h87, h89, h90⟩ := FGCSemiNoetherian.conclusions_left hfgc hsn
   exact ⟨⟨h86, P_86.well_defined (RingEquiv.toOpposite R) h86⟩,
@@ -161,12 +160,12 @@ theorem T_100695 : P_1 R ∧ P_168 R ∧ P_176.left R →
     ⟨h90, P_90.well_defined (RingEquiv.toOpposite R) h90⟩⟩
 
 /-- **T_100695, right-handed hypothesis** (side code `3:176`). -/
-theorem T_100695_right : P_1 R ∧ P_168 R ∧ P_176.right R →
+theorem T_100695_right : P_168 R ∧ P_176.right R →
     (P_86.left R ∧ P_86.right R) ∧ (P_87.left R ∧ P_87.right R) ∧
       (P_89.left R ∧ P_89.right R) ∧ (P_90.left R ∧ P_90.right R) := by
-  rintro ⟨h1, h168, hsn⟩
-  have hc : IsMulCommutative R := h1
+  rintro ⟨h168, hsn⟩
+  have hc : IsMulCommutative R := h168.1
   let _ : CommRing R := IsMulCommutative.instCommRing
-  exact T_100695 ⟨h1, h168, P_176.well_defined (RingEquiv.toOpposite R).symm hsn⟩
+  exact T_100695 ⟨h168, P_176.well_defined (RingEquiv.toOpposite R).symm hsn⟩
 
 end DartLean

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.Excellence.ExcellenceRulesBasic
 public import DartLean.Slop.RingProperties.P_141.Def
@@ -18,9 +17,10 @@ open IsLocalRing
 
 namespace DartLean
 
-/-! # `T_100585` — commutative ∧ Noetherian ∧ arithmetical ⟹ J-1 ∧ UGP
+/-! # `T_100585` — Noetherian ∧ arithmetical ⟹ J-1 ∧ UGP
 
-**Proof.**  Let `R` be commutative Noetherian with distributive ideal lattice (`P_159`).  For a
+**Proof.**  Let `R` be Noetherian and arithmetical (`P_159`: commutative, `T_492`, with
+distributive ideal lattice).  For a
 prime `p`, `R_p` is a Noetherian local ring whose ideals form a chain (Jensen; `Arithmetical`).
 
 1. *Key lemma.*  In a Noetherian local chain ring `S`, every non-maximal prime `Q` is `0`: for
@@ -260,19 +260,19 @@ end T100585
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100585**: *commutative ∧ Noetherian ∧ arithmetical ⟹ J-1* (`T_100585/LOG.yaml`). -/
+/-- **T_100585**: *Noetherian ∧ arithmetical ⟹ J-1* (`T_100585/LOG.yaml`). -/
 @[dart_ring_theorem]
-theorem T_100585 : P_1 R ∧ P_64.left R ∧ P_159 R → P_141 R := by
-  rintro ⟨hc, hn, ⟨_, hd⟩⟩
+theorem T_100585 : P_64.left R ∧ P_159 R → P_141 R := by
+  rintro ⟨hn, ⟨hc, hd⟩⟩
   let : CommRing R := @IsMulCommutative.instCommRing R _ hc
   have : IsNoetherianRing R := hn
   exact ⟨hc, T100585.isOpen_regularLocus hd⟩
 
-/-- **T_100585**, second row: *commutative ∧ Noetherian ∧ arithmetical ⟹ UGP (both sides)*
+/-- **T_100585**, second row: *Noetherian ∧ arithmetical ⟹ UGP (both sides)*
 (`T_100585/LOG_2.yaml`). -/
 @[dart_ring_theorem]
-theorem T_100585_2 : P_1 R ∧ P_64.left R ∧ P_159 R → P_157.left R ∧ P_157.right R := by
-  rintro ⟨hc, hn, ⟨_, hd⟩⟩
+theorem T_100585_2 : P_64.left R ∧ P_159 R → P_157.left R ∧ P_157.right R := by
+  rintro ⟨hn, ⟨hc, hd⟩⟩
   let : CommRing R := @IsMulCommutative.instCommRing R _ hc
   have : IsNoetherianRing R := hn
   have h : P_157.left R := T100585.ugp hd

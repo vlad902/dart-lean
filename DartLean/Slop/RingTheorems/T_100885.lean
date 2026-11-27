@@ -2,6 +2,8 @@ module
 
 public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
 public import DartLean.Slop.PI.SemiprimePICononsingular
+public import DartLean.Slop.RingTheorems.T_29
+public import DartLean.Slop.RingTheorems.T_100166
 
 @[expose] public section
 
@@ -9,7 +11,11 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100885` — a Noetherian prime PI right FPF ring is hereditary
+/-! # `T_100885` — a right Noetherian prime PI right FPF ring is hereditary
+
+*"ring is polynomial identity AND ring is prime AND ring is Noetherian on the right AND ring is
+finitely pseudo-Frobenius on the right ===> ring is hereditary on the left AND ring is hereditary
+on the right"*.  Left Noetherian is implied by semiprime ∧ PI ∧ right Noetherian (`T_100166`).
 
 **Source.**  None found (this project's proof).  It is the PI case of the one-sided statement
 "Noetherian prime right FPF ⟹ hereditary" claimed by C. Faith and S. Page, *FPF Ring Theory:
@@ -63,23 +69,22 @@ end PIPrimeBounded
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100885**: PI ∧ prime ∧ Noetherian (both sides) ∧ right FPF ⟹ hereditary (both sides). -/
+/-- **T_100885**: PI ∧ prime ∧ right Noetherian ∧ right FPF ⟹ hereditary (both sides). -/
 @[dart_ring_theorem]
 theorem T_100885 :
-    P_51 R ∧ P_9 R ∧ P_64.left R ∧ P_64.right R ∧ P_79.{u}.right R →
-      P_70.left R ∧ P_70.right R :=
-  fun ⟨h51, h9, hNl, hNr, h79⟩ => PIPrimeBounded.hereditary_of_P_51 h51 h9 hNl hNr h79
+    P_51 R ∧ P_9 R ∧ P_64.right R ∧ P_79.{u}.right R → P_70.left R ∧ P_70.right R :=
+  fun ⟨h51, h9, hNr, h79⟩ => PIPrimeBounded.hereditary_of_P_51 h51 h9
+    (T_100166 ⟨T_29 h9, h51, hNr⟩) hNr h79
 
-/-- Mirror of **T_100885**: PI ∧ prime ∧ Noetherian (both sides) ∧ left FPF ⟹ hereditary. -/
+/-- Mirror of **T_100885**: PI ∧ prime ∧ left Noetherian ∧ left FPF ⟹ hereditary. -/
 theorem T_100885_left :
-    P_51 R ∧ P_9 R ∧ P_64.left R ∧ P_64.right R ∧ P_79.{u}.left R →
-      P_70.left R ∧ P_70.right R := by
-  rintro ⟨h51, h9, hNl, hNr, h79⟩
-  have := PIPrimeBounded.hereditary_of_P_51 (R := Rᵐᵒᵖ)
-    ((SymmetricRingProperty.symmetric_iff' R P_51).mp h51)
-    ((SymmetricRingProperty.symmetric_iff' R P_9).mp h9) hNr
-    ((P_64.well_defined (RingEquiv.opOp R)) hNl)
-    ((P_79.well_defined (RingEquiv.opOp R)) h79)
+    P_51 R ∧ P_9 R ∧ P_64.left R ∧ P_79.{u}.left R → P_70.left R ∧ P_70.right R := by
+  rintro ⟨h51, h9, hNl, h79⟩
+  have := T_100885 (R := Rᵐᵒᵖ)
+    ⟨(SymmetricRingProperty.symmetric_iff' R P_51).mp h51,
+      (SymmetricRingProperty.symmetric_iff' R P_9).mp h9,
+      (P_64.well_defined (RingEquiv.opOp R)) hNl,
+      (P_79.well_defined (RingEquiv.opOp R)) h79⟩
   exact ⟨(P_70.well_defined (RingEquiv.opOp R).symm) this.2, this.1⟩
 
 end DartLean

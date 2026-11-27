@@ -3,6 +3,10 @@ module
 public import DartLean.Slop.RingTheorems.T_100264
 public import DartLean.Slop.RingTheorems.T_100307
 public import DartLean.RingProperties.P_70.Def
+public import DartLean.Slop.RingTheorems.T_101077
+public import DartLean.Slop.RingTheorems.T_263
+public import DartLean.Slop.RingTheorems.T_58
+public import DartLean.Slop.RingTheorems.T_204
 
 @[expose] public section
 
@@ -18,7 +22,8 @@ finite-dimensional ring is left distributive and a finite product of invariant h
 Noetherian domains.
 
 **Strengthening.**  The rule is an equivalence.  The converse (⟸) is this project's proof:
-left distributive + left hereditary ⟹ left duo (`duo_of_distrib_of_hereditary`) ⟹ reduced, so
+left Noetherian (`T_101077`) and left hereditary (`T_263`, `T_204`) follow from the right-hand
+side; left distributive + left hereditary ⟹ left duo (`duo_of_distrib_of_hereditary`) ⟹ reduced, so
 semiprime; Noetherian on both sides gives finite uniform dimension on both sides, so
 `P_104_right_of_findim` (T_100307, left-handed) gives right distributivity, and right Noetherian +
 left distributive gives finite left uniform dimension.
@@ -60,12 +65,6 @@ theorem exists_sep (S T : Finset (Ideal R)) (hS : ∀ I ∈ S, I.IsTwoSided)
       · exact I'.mul_mem_left _ hf2
       · have := hS I' (Finset.mem_insert_of_mem hI')
         exact Ideal.mul_mem_right _ I' (he'2 I' hI')
-
-/-- Left Noetherian ⟹ finite left uniform dimension. -/
-theorem P_85_left_of_noetherian (hN : IsNoetherianRing R) : P_85.left R := by
-  rintro ⟨f, hne, hind⟩
-  have := WellFoundedGT.finite_of_iSupIndep hind hne
-  exact not_finite ℕ
 
 variable [IsReduced R]
 
@@ -172,26 +171,29 @@ end T100881
 variable {R : Type u} [Ring R]
 
 open T100881 in
-/-- **T_100881** (DaRT side codes `0, 3, 3, 2 ⟺ 2, 1, 1`, Tuganbaev 9.16 (1)⟹(2),(6); converse this
-project's): semiprime ∧ right distributive ∧ right Noetherian ∧ finite left uniform dimension ⟺
-left distributive ∧ hereditary (both sides) ∧ Noetherian (both sides). -/
+/-- **T_100881** (`T_100881/LOG.yaml`; Tuganbaev 9.16 (1)⟹(2),(6); converse this project's):
+semiprime ∧ right distributive ∧ right Noetherian ∧ finite left uniform dimension ⟺ left
+distributive ∧ right hereditary ∧ right Noetherian.  Tuganbaev's left Noetherian and left
+hereditary conclusions are implied (`T_101077`, `T_263`, `T_204`). -/
 @[dart_ring_theorem]
 theorem T_100881 :
     P_11 R ∧ P_104.right R ∧ P_64.right R ∧ P_85.left R ↔
-      P_104.left R ∧ (P_70.left R ∧ P_70.right R) ∧ (P_64.left R ∧ P_64.right R) := by
+      P_104.left R ∧ P_70.right R ∧ P_64.right R := by
   constructor
   · rintro ⟨h11, hdr, hNr, hul⟩
     have hdl : P_104.left R := (T_100307.mp ⟨h11, hNr, hdr, hul⟩).2.2.1
     obtain ⟨⟨hduoL, hduoR⟩, hNl, -⟩ := T_100264 ⟨h11, ⟨hdl, hdr⟩, hNr⟩
     have : IsReduced R := DistributiveNoetherianDuo.isReduced_of_noetherian h11 hNl hdl
-    refine ⟨hdl, ⟨P_70_left hNl hdl hdr hduoL, ?_⟩, hNl, hNr⟩
-    exact P_70_left (R := Rᵐᵒᵖ) hNr hdr ((RingProperty.left_iff_right_op R).mp hdl)
-      hduoR
-  · rintro ⟨hdl, ⟨hhl, -⟩, hNl, hNr⟩
+    exact ⟨hdl, P_70_left (R := Rᵐᵒᵖ) hNr hdr ((RingProperty.left_iff_right_op R).mp hdl)
+      hduoR, hNr⟩
+  · rintro ⟨hdl, hhr, hNr⟩
+    have hNl : P_64.left R := (T_101077_mirror ⟨hdl, hNr⟩).2
+    have hur : P_85.right R :=
+      DistributiveNoetherianDuo.P_85_left_of_noetherian (R := Rᵐᵒᵖ) hNr
+    have hhl : P_70.left R := T_204 ⟨hNl, T_263 ⟨.inr hur, T_58 (R := Rᵐᵒᵖ) hhr⟩⟩
     have hduo : P_84.left R := DuoDistributive.duo_of_distrib_of_hereditary hdl hhl
     have : IsReduced R := DuoDistributive.isReduced_of_duo hduo fun a => hhl _
     have h11 : P_11 R := fun a ha => IsReduced.eq_zero a ⟨2, by rw [sq]; simpa using ha 1⟩
-    have hur : P_85.right R := P_85_left_of_noetherian (R := Rᵐᵒᵖ) hNr
     exact ⟨h11, DistributiveNoetherianDuo.P_104_right_of_findim h11 hNl hdl hur, hNr,
       DistributiveNoetherianDuo.P_85_left_of_noetherian_right hNr hdl⟩
 

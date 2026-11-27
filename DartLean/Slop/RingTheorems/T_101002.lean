@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_143.Def
 public import DartLean.Slop.RingProperties.P_174.Def
@@ -105,12 +104,12 @@ theorem isNoetherianRing_of_isAdicComplete [IsLocalRing R] [IsAdicComplete (maxi
 
 end CompleteAlmostMaximal
 
-/-- **`T_101002`**: commutative ∧ complete local ∧ almost maximal ring ⟹ Noetherian
-(both sides). -/
+/-- **`T_101002`**: "ring is complete local AND ring is almost maximal ring ===> ring is
+Noetherian on the left and right" (complete local is commutative-only). -/
 @[dart_ring_theorem]
-theorem T_101002 {R : Type u} [Ring R] (h : P_1 R ∧ P_143 R ∧ P_174 R) :
+theorem T_101002 {R : Type u} [Ring R] (h : P_143 R ∧ P_174 R) :
     P_64.left R ∧ P_64.right R := by
-  obtain ⟨hc, ⟨_, hloc, hcomp⟩, ⟨_, hAM⟩⟩ := h
+  obtain ⟨⟨hc, hloc, hcomp⟩, ⟨_, hAM⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hN : IsNoetherianRing R :=

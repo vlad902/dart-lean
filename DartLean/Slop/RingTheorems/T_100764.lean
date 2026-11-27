@@ -17,7 +17,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100764` — commutative ∧ J-2 ∧ continuous ∧ countable ⟹ Kasch ∧ finitely cogenerated
+/-! # `T_100764` — J-2 ∧ continuous ∧ countable ⟹ Kasch ∧ finitely cogenerated
 
 **Citation.**  None; the proof is this
 project's own.  It combines the NN obstruction to J-2 (`NotJ2.not_isJ2_of_chain`) with the
@@ -401,14 +401,14 @@ theorem P_81_and_P_103 (hcs : IsCSRing R) (hC2 : IsC2Ring R) (horth : P_39 R) (h
 
 end ContJ2
 
-/-- **T_100764** (side codes `0 ∧ 0 ∧ 2 ∧ 0 ⟹ 2 ∧ 2`): *commutative ∧ J-2 ∧ continuous ∧ countable ⟹
-Kasch ∧ finitely cogenerated*. -/
+/-- **T_100764** (side codes `0 ∧ 2 ∧ 0 ⟹ 2 ∧ 2`): "ring is J-2 AND ring is continuous on the left
+AND ring is countable ===> ring is Kasch on the left AND ring is finitely cogenerated on the left". -/
 @[dart_ring_theorem]
 theorem T_100764 {R : Type u} [Ring R] :
-    P_1 R ∧ P_134 R ∧ P_92.left R ∧ P_149 R → P_81.left R ∧ P_103.left R := by
-  rintro ⟨h1, ⟨hc, hJ⟩, h92, h149⟩
+    P_134 R ∧ P_92.left R ∧ P_149 R → P_81.left R ∧ P_103.left R := by
+  rintro ⟨⟨hc, hJ⟩, h92, h149⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
-  have horth : P_39 R := T_100520 ⟨h1, ⟨hc, hJ⟩⟩
+  have horth : P_39 R := T_100520 ⟨hc, hJ⟩
   have : Countable R := h149
   exact ContJ2.P_81_and_P_103 h92.1 h92.2 horth hJ
 

@@ -1,8 +1,8 @@
 active: true
 citation: []
 concs: ring_deduced("has",3,94)
-hyps: ring_deduced("has",3,104) AND ring_deduced("has",2,104) AND ring_deduced("has",3,67)
-readable: ring is distributive on the right AND ring is distributive on the left AND ring is Bezout
-  on the right ===> ring is Ore ring on the right
+hyps: ring_deduced("has",2,104) AND ring_deduced("has",3,67)
+readable: ring is distributive on the left AND ring is Bezout on the right ===> ring is Ore ring
+  on the right
 symmetric: false
 variety: 0

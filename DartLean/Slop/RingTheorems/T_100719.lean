@@ -15,11 +15,11 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100719` — commutative ∧ Henselian local ∧ G-ring ⟹ excellent
+/-! # `T_100719` — Henselian local ∧ G-ring ⟹ excellent
 
 **Proof.**  `A` is a Noetherian Henselian local G-ring.
 
-* *Quasi-excellent*: a semilocal G-ring is J-2 (`T_100099_of_P_133_of_P_24`, formalized).
+* *Quasi-excellent*: a semilocal G-ring is J-2 (`T_100099`, formalized).
 * *Universally catenary*: it suffices that `A ⧸ p` is universally catenary for every minimal
   prime `p` (`isUniversallyCatenaryRing_of_forall_minimalPrimes`).  `D = A ⧸ p` is a Henselian
   local domain with geometrically regular formal fibres, so `D̂` is a domain
@@ -56,14 +56,14 @@ end HenselianGRingUC
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100719** (matching `T_100719/LOG.yaml`, side codes `0:1 ∧ 0:150 ∧ 0:133 ⟹ 0:136`):
-*commutative ∧ Henselian local ∧ G-ring ⟹ excellent.* -/
+/-- **T_100719** (matching `T_100719/LOG.yaml`, side codes `0:150 ∧ 0:133 ⟹ 0:136`):
+*ring is Henselian local AND ring is Grothendieck ===> ring is excellent.* -/
 @[dart_ring_theorem]
-theorem T_100719 : P_1 R ∧ P_150 R ∧ P_133 R → P_136 R := by
-  rintro ⟨_, ⟨hc, hhens⟩, h133⟩
+theorem T_100719 : P_150 R ∧ P_133 R → P_136 R := by
+  rintro ⟨⟨hc, hhens⟩, h133⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have h24 : P_24 R := SemilocalRefute.P_24_of_isLocalRing R
-  obtain ⟨hc', hG, hJ2⟩ := T_100099_of_P_133_of_P_24 ⟨h133, h24⟩
+  obtain ⟨hc', hG, hJ2⟩ := T_100099 ⟨h133, h24⟩
   exact ⟨hc, ⟨hG, hJ2⟩, HenselianGRingUC.isUniversallyCatenaryRing hG⟩
 
 end DartLean

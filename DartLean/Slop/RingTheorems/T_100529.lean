@@ -32,10 +32,10 @@ uniserial and h-local clauses are not. -/
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100529** (DaRT side codes `0 ∧ 0 ⟹ ¬0`): a commutative ?-ring is not J-2. -/
+/-- **T_100529**: *ring is ?-ring ===> ring is not J-2.* -/
 @[dart_ring_theorem]
-theorem T_100529 : P_175 R ∧ P_1 R → ¬ P_134 R := by
-  rintro ⟨⟨hcomm, harith, ⟨P, hP0, hP, hmin, -, -, -⟩, hnl⟩, -⟩ h134
+theorem T_100529 : P_175 R → ¬ P_134 R := by
+  rintro ⟨hcomm, harith, ⟨P, hP0, hP, hmin, -, -, -⟩, hnl⟩ h134
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hJ : IsJ2 R := h134.2
   have hloc := (P_159_iff_commRing R).mp harith

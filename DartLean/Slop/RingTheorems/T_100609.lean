@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.RingTheorems.T_100118
 public import DartLean.Slop.Framework.BooleanWitnessFieldFamily
@@ -13,8 +12,8 @@ namespace DartLean
 
 /-! # `T_100609` — an almost maximal ring with nonzero socle is a maximal ring
 
-Commutativity (`0:1`) is listed because `P_174`/`P_171` are `commutative_only`; it is already
-implied by `P_174`.
+`T_100609/LOG.yaml`: "ring is almost maximal ring AND ring is nonzero socle on the left ===> ring
+is maximal ring".  `P_174` is commutative-only, so `R` is commutative (`T_101289_16`).
 
 **Proof.**
 * *`R` not a domain*: `R` is maximal by `T_100118_gen` (T_100118, Zelinsky's extension argument: for
@@ -49,11 +48,11 @@ theorem isField_of_isDomain_of_socle_ne_bot {A : Type u} [CommRing A] [IsDomain 
   refine ⟨r, mul_left_cancel₀ ha ?_⟩
   linear_combination hr
 
-/-- **T_100609** (`0:1 ∧ 0:174 ∧ 2:100 ⟹ 0:171`): *an almost maximal ring with nonzero socle is a
+/-- **T_100609** (`0:174 ∧ 2:100 ⟹ 0:171`): *an almost maximal ring with nonzero socle is a
 maximal ring.* -/
 @[dart_ring_theorem]
-theorem T_100609 : P_1 R ∧ P_174 R ∧ P_100.left R → P_171 R := by
-  rintro ⟨-, h174, hs⟩
+theorem T_100609 : P_174 R ∧ P_100.left R → P_171 R := by
+  rintro ⟨h174, hs⟩
   have hcomm : IsMulCommutative R := h174.fst
   by_cases hdom : P_8 R
   · let : CommRing R := IsMulCommutative.instCommRing
@@ -61,10 +60,10 @@ theorem T_100609 : P_1 R ∧ P_174 R ∧ P_100.left R → P_171 R := by
     exact P_171_of_isField (isField_of_isDomain_of_socle_ne_bot hs)
   · exact T_100118 ⟨h174, hdom⟩
 
-/-- **T_100609, mirror** (`0:1 ∧ 0:174 ∧ 3:100 ⟹ 0:171`). -/
-theorem T_100609_right : P_1 R ∧ P_174 R ∧ P_100.right R → P_171 R := by
-  rintro ⟨h1, h174, hs⟩
-  exact T_100609 ⟨h1, h174,
+/-- **T_100609, mirror** (`0:174 ∧ 3:100 ⟹ 0:171`). -/
+theorem T_100609_right : P_174 R ∧ P_100.right R → P_171 R := by
+  rintro ⟨h174, hs⟩
+  exact T_100609 ⟨h174,
     (RingProperty.left_iff_right_of_isMulCommutative h174.fst).mpr hs⟩
 
 end DartLean

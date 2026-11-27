@@ -12,7 +12,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100718` — commutative ∧ Noetherian ∧ analytically normal ⟹ universally catenary
+/-! # `T_100718` — Noetherian ∧ analytically normal ⟹ universally catenary
 
 **Proof.**  `A` is a Noetherian local ring whose completion `Â` is a normal ring.  `Â` is local,
 so its localization at its maximal ideal, i.e. `Â` itself, is a normal domain
@@ -23,8 +23,7 @@ Math. 8 (1986), Theorems 31.5 and 31.6(iv); L. J. Ratliff, Jr., *On quasi-unmixe
 the altitude formula, and the chain condition for prime ideals II*, Amer. J. Math. 92 (1970)
 99–144).
 
-**Statement vs. entry.**  Same as the entry; `commutative` is listed explicitly although `P_119`
-already implies it. -/
+Commutativity is part of `P_119`. -/
 
 namespace AnalyticallyNormalUC
 
@@ -42,11 +41,11 @@ end AnalyticallyNormalUC
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100718** (matching `T_100718/LOG.yaml`, side codes `0:1 ∧ 2:64 ∧ 0:119 ⟹ 0:132`):
-*commutative ∧ Noetherian ∧ analytically normal ⟹ universally catenary.* -/
+/-- **T_100718** (matching `T_100718/LOG.yaml`, side codes `2:64 ∧ 0:119 ⟹ 0:132`):
+*Noetherian ∧ analytically normal ⟹ universally catenary.* -/
 @[dart_ring_theorem]
-theorem T_100718 : P_1 R ∧ P_64.left R ∧ P_119 R → P_132 R := by
-  rintro ⟨_, hN, ⟨hc, hloc, hnorm⟩⟩
+theorem T_100718 : P_64.left R ∧ P_119 R → P_132 R := by
+  rintro ⟨hN, ⟨hc, hloc, hnorm⟩⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : IsNoetherianRing R := hN
   exact ⟨hc, AnalyticallyNormalUC.isUniversallyCatenaryRing hnorm⟩

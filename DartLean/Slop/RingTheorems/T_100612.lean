@@ -12,9 +12,6 @@ namespace DartLean
 
 /-! # `T_100612` — a continuous almost maximal ring is a maximal ring
 
-Commutativity (`0:1`) is listed because `P_174`/`P_171` are `commutative_only`; it is already
-implied by `P_174`.
-
 **Proof.**
 * *`R` not a domain*: `R` is maximal by `T_100118_gen` (T_100118).
 * *`R` a domain*: for `a ≠ 0`, `aR ≅ R` (multiplication by the regular element `a`), and `R` is a
@@ -29,11 +26,11 @@ Things*); this project's own proof. -/
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100612** (`0:1 ∧ 2:92 ∧ 0:174 ⟹ 0:171`): *a continuous almost maximal ring is a maximal
+/-- **T_100612** (`2:92 ∧ 0:174 ⟹ 0:171`): *a continuous almost maximal ring is a maximal
 ring.* -/
 @[dart_ring_theorem]
-theorem T_100612 : P_1 R ∧ P_92.left R ∧ P_174 R → P_171 R := by
-  rintro ⟨-, ⟨-, hC2⟩, h174⟩
+theorem T_100612 : P_92.left R ∧ P_174 R → P_171 R := by
+  rintro ⟨⟨-, hC2⟩, h174⟩
   have hcomm : IsMulCommutative R := h174.fst
   by_cases hdom : P_8 R
   · let : CommRing R := IsMulCommutative.instCommRing
@@ -56,9 +53,9 @@ theorem T_100612 : P_1 R ∧ P_92.left R ∧ P_174 R → P_171 R := by
     exact ⟨r, by rw [mul_comm]; exact hr⟩
   · exact T_100118 ⟨h174, hdom⟩
 
-/-- **T_100612, mirror** (`0:1 ∧ 3:92 ∧ 0:174 ⟹ 0:171`). -/
-theorem T_100612_right : P_1 R ∧ P_92.right R ∧ P_174 R → P_171 R := by
-  rintro ⟨h1, h92, h174⟩
-  exact T_100612 ⟨h1, (RingProperty.left_iff_right_of_isMulCommutative h174.fst).mpr h92, h174⟩
+/-- **T_100612, mirror** (`3:92 ∧ 0:174 ⟹ 0:171`). -/
+theorem T_100612_right : P_92.right R ∧ P_174 R → P_171 R := by
+  rintro ⟨h92, h174⟩
+  exact T_100612 ⟨(RingProperty.left_iff_right_of_isMulCommutative h174.fst).mpr h92, h174⟩
 
 end DartLean

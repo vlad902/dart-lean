@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100643
+public import DartLean.Slop.RingTheorems.T_100980
 public import DartLean.Slop.RingTheorems.T_100543
 public import DartLean.Slop.RingTheorems.T_100542
 public import DartLean.Slop.RingTheorems.T_217
@@ -14,11 +15,12 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100645` — semilocal ∧ FPF (both) ∧ right Kasch ⟹ self-injective (both) ∧ right PF
+/-! # `T_100645` — FPF (both) ∧ right Kasch ⟹ self-injective (both) ∧ right PF
 
 **Citation.**  None: this project's own proof.
 
 **Proof.**
+0. `T_100980`: left FPF ∧ right Kasch ⟹ semilocal.
 1. `T_100643`: semilocal ∧ left FPF ∧ right Kasch ⟹ left self-injective.
 2. Utumi (`T_217`, mirrored): left self-injective ∧ semilocal ⟹ semiperfect.
 3. `T_100543`: semiperfect ∧ FPF (both) ⟹ simple-injective (both).
@@ -147,14 +149,15 @@ end KaschFPFSocle
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100645** (side codes `0:24 ∧ 1:79 ∧ 3:81 ⟹ 1:80 ∧ 3:78`): *semilocal ∧ FPF (both sides) ∧
-right Kasch ⟹ self-injective (both sides) ∧ right PF.* -/
+/-- **T_100645** (side codes `1:79 ∧ 3:81 ⟹ 1:80 ∧ 3:78`): *FPF (both sides) ∧ right Kasch ⟹
+self-injective (both sides) ∧ right PF.* -/
 @[dart_ring_theorem]
 theorem T_100645 :
-    P_24 R ∧ (P_79.{u}.left R ∧ P_79.{u}.right R) ∧ P_81.right R →
+    (P_79.{u}.left R ∧ P_79.{u}.right R) ∧ P_81.right R →
       (P_80.left R ∧ P_80.right R) ∧ P_78.right R := by
-  rintro ⟨h24, ⟨hl, hr⟩, hK⟩
-  have hSIl : P_80.left R := T_100643 ⟨h24, hl, hK⟩
+  rintro ⟨⟨hl, hr⟩, hK⟩
+  have h24 : P_24 R := T_100980 ⟨hl, hK⟩
+  have hSIl : P_80.left R := T_100643 ⟨hl, hK⟩
   have h25 : P_25 R := by
     have h25op : P_25 Rᵐᵒᵖ := T_217 (R := Rᵐᵒᵖ)
       ⟨P_80.well_defined (RingEquiv.opOp R) hSIl, P_24.symmetric h24⟩
@@ -165,13 +168,13 @@ theorem T_100645 :
   have hSIr : P_80.right R := T_100542 ⟨h25, hr, h107.2, h101⟩
   exact ⟨⟨hSIl, hSIr⟩, (T_84 (R := Rᵐᵒᵖ)).mpr ⟨hK, hSIr⟩⟩
 
-/-- **T_100645, mirror** (side codes `0:24 ∧ 1:79 ∧ 2:81 ⟹ 1:80 ∧ 2:78`). -/
+/-- **T_100645, mirror** (side codes `1:79 ∧ 2:81 ⟹ 1:80 ∧ 2:78`). -/
 theorem T_100645_left :
-    P_24 R ∧ (P_79.{u}.left R ∧ P_79.{u}.right R) ∧ P_81.left R →
+    (P_79.{u}.left R ∧ P_79.{u}.right R) ∧ P_81.left R →
       (P_80.left R ∧ P_80.right R) ∧ P_78.left R := by
-  rintro ⟨h24, ⟨hl, hr⟩, hK⟩
+  rintro ⟨⟨hl, hr⟩, hK⟩
   obtain ⟨⟨h1, h2⟩, h3⟩ := T_100645 (R := Rᵐᵒᵖ)
-    ⟨P_24.symmetric h24, ⟨hr, P_79.well_defined (RingEquiv.opOp R) hl⟩,
+    ⟨⟨hr, P_79.well_defined (RingEquiv.opOp R) hl⟩,
       P_81.well_defined (RingEquiv.opOp R) hK⟩
   exact ⟨⟨P_80.well_defined (RingEquiv.opOp R).symm h2, h1⟩,
     P_78.well_defined (RingEquiv.opOp R).symm h3⟩

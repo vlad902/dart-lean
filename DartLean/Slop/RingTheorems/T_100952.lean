@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100645
+public import DartLean.Slop.RingTheorems.T_100980
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.RingTheorems.T_100144
@@ -16,14 +17,14 @@ namespace DartLean
 
 open MulOpposite
 
-/-! # `T_100952` — semilocal ∧ left FPF ∧ right Kasch ∧ f.g. right socle ⟹ left PF
+/-! # `T_100952` — left FPF ∧ right Kasch ∧ f.g. right socle ⟹ left PF
 
 **Citation.**  None: this project's own proof.  The closest published statement is the
 mirror of Faticoni 1987 Thm 5.1 (c′)⟹(a), which assumes semiperfect, rests on the flawed Thm 3.3
 and does not argue its last step, so it cannot be cited.
 
 **Proof** (left modules unless said otherwise).
-1. `T_100643` makes `R` left self-injective; Utumi (`T_217`, mirrored) makes it
+1. `R` is semilocal (`T_100980`), `T_100643` makes it left self-injective; Utumi (`T_217`, mirrored) makes it
    semiperfect.  Faith–Page 2.1A (`DartLean.PageFPF.exists_decomposition`): `1 = ∑ εᵢ` with local
    `εᵢ` and uniform `R εᵢ`.
 2. *Boundedness* (`FPFKaschSocleFG.bounded`).  Fix `e = εᵢ` and let `f` be the sum of the `εⱼ` with
@@ -306,38 +307,40 @@ end FPFKaschSocleFG
 
 variable {R : Type u} [Ring R]
 
-/-- Forward direction of **T_100952**: *semilocal ∧ left FPF ∧ right Kasch ∧ f.g. right socle ⟹ left
-PF.* -/
-theorem T_100952_mp : P_24 R ∧ P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R → P_78.left R := by
-  rintro ⟨h24, hFPF, hK, h99⟩
-  have h80 : P_80.left R := T_100643 ⟨h24, hFPF, hK⟩
+/-- Forward direction of **T_100952**: *left FPF ∧ right Kasch ∧ f.g. right socle ⟹ left PF.*
+Semilocal follows from left FPF ∧ right Kasch (`T_100980`). -/
+theorem T_100952_mp : P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R → P_78.left R := by
+  rintro ⟨hFPF, hK, h99⟩
+  have h24 : P_24 R := T_100980 ⟨hFPF, hK⟩
+  have h80 : P_80.left R := T_100643 ⟨hFPF, hK⟩
   have h25 : P_25 R := (SymmetricRingProperty.symmetric_iff R P_25).mpr
     (T_217 (R := Rᵐᵒᵖ) ⟨P_80.well_defined (RingEquiv.opOp R) h80, P_24.symmetric h24⟩)
   exact T_86.mpr ⟨FPFKaschSocleFG.P_101_left h25 hFPF hK h99, h80, h24⟩
 
-/-- Converse of **T_100952**: a left PF ring is semilocal, left FPF (`T_82`), right Kasch and has
-f.g. right socle (Nicholson–Yousif's GPF route, `gpf_left_of_ext`, then `T_212` on `Rᵐᵒᵖ`). -/
-theorem T_100952_mpr : P_78.left R → P_24 R ∧ P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R := by
+/-- Converse of **T_100952**: a left PF ring is left FPF (`T_82`), right Kasch and has f.g. right
+socle (Nicholson–Yousif's GPF route, `gpf_left_of_ext`, then `T_212` on `Rᵐᵒᵖ`). -/
+theorem T_100952_mpr : P_78.left R → P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R := by
   intro h78
   have h25 : P_25 R := T_88 h78
   have h95 : P_95.left R := T_90_mirror h78.1
   obtain ⟨-, h81, -, h103⟩ := gpf_left_of_ext (MinInjKasch.minInjective_of_P_95 h95)
     (fun b k _ hl => (P_95_iff R).1 h95 b k hl) h25 (p101_of_p78 h78)
-  exact ⟨h25.1, T_82 h78, h81, ((T_212 (R := Rᵐᵒᵖ)).mp h103).2⟩
+  exact ⟨T_82 h78, h81, ((T_212 (R := Rᵐᵒᵖ)).mp h103).2⟩
 
-/-- **T_100952** (matching `T_100952/LOG.yaml`, side codes `0:24 ∧ 2:79 ∧ 3:81 ∧ 3:99 ⟺ 2:78`):
-*semilocal ∧ left FPF ∧ right Kasch ∧ f.g. right socle ⟺ left PF.* -/
+/-- **T_100952** (matching `T_100952/LOG.yaml`, side codes `2:79 ∧ 3:81 ∧ 3:99 ⟺ 2:78`):
+*ring is finitely pseudo-Frobenius on the left AND ring is Kasch on the right AND ring is finitely
+generated socle on the right <==> ring is pseudo-Frobenius on the left.* -/
 @[dart_ring_theorem]
-theorem T_100952 : P_24 R ∧ P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R ↔ P_78.left R :=
+theorem T_100952 : P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R ↔ P_78.left R :=
   ⟨T_100952_mp, T_100952_mpr⟩
 
-/-- Mirror of **T_100952**: *semilocal ∧ right FPF ∧ left Kasch ∧ f.g. left socle ⟺ right PF.* -/
+/-- Mirror of **T_100952**: *right FPF ∧ left Kasch ∧ f.g. left socle ⟺ right PF.* -/
 theorem T_100952_right :
-    P_24 R ∧ P_79.{u}.right R ∧ P_81.left R ∧ P_99.left R ↔ P_78.right R := by
+    P_79.{u}.right R ∧ P_81.left R ∧ P_99.left R ↔ P_78.right R := by
   refine Iff.trans ?_ (T_100952 (R := Rᵐᵒᵖ))
-  refine ⟨fun ⟨h24, hFPF, hK, h99⟩ => ⟨P_24.symmetric h24, hFPF,
+  refine ⟨fun ⟨hFPF, hK, h99⟩ => ⟨hFPF,
     P_81.well_defined (RingEquiv.opOp R) hK, P_99.well_defined (RingEquiv.opOp R) h99⟩,
-    fun ⟨h24, hFPF, hK, h99⟩ => ⟨(SymmetricRingProperty.symmetric_iff R P_24).mpr h24, hFPF,
+    fun ⟨hFPF, hK, h99⟩ => ⟨hFPF,
     P_81.well_defined (RingEquiv.opOp R).symm hK, P_99.well_defined (RingEquiv.opOp R).symm h99⟩⟩
 
 end DartLean

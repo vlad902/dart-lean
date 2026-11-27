@@ -14,7 +14,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100677` — commutative ∧ arithmetical ∧ semilocal ∧ catenary ⟹ J-1
+/-! # `T_100677` — arithmetical ∧ semilocal ∧ catenary ⟹ J-1
 
 **Proof.**  No literature source known for the rule; the one non-elementary input is
 Stacks 0AFS (the regular locus is stable under generalization,
@@ -138,11 +138,11 @@ end ArithSemilocalCatenary
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100677** (matching `T_100677/LOG.yaml`, side codes `0:1 ∧ 0:159 ∧ 0:24 ∧ 0:131 ⟹ 0:141`):
-*a commutative arithmetical semilocal catenary ring is J-1.* -/
+/-- **T_100677** (matching `T_100677/LOG.yaml`, side codes `0:159 ∧ 0:24 ∧ 0:131 ⟹ 0:141`):
+*ring is arithmetical AND ring is semilocal AND ring is catenary ===> ring is J-1.* -/
 @[dart_ring_theorem]
-theorem T_100677 : P_1 R ∧ P_159 R ∧ P_24 R ∧ P_131 R → P_141 R := by
-  rintro ⟨-, ⟨hc, h159⟩, h24, ⟨hc', hcat⟩⟩
+theorem T_100677 : P_159 R ∧ P_24 R ∧ P_131 R → P_141 R := by
+  rintro ⟨⟨hc, h159⟩, h24, ⟨hc', hcat⟩⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact ⟨hc, ArithSemilocalCatenary.isOpen_regularLocus h159 h24 hcat⟩
 

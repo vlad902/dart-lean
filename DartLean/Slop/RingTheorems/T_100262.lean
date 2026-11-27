@@ -8,6 +8,7 @@ public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.RingTheorems.T_420
 public import DartLean.Slop.RingTheorems.T_421
+public import DartLean.Slop.RingTheorems.T_42
 
 @[expose] public section
 
@@ -141,14 +142,15 @@ theorem isReduced_of_semiprime_of_goldie_right_of_mcCoy_right (hsemi : P_11 R)
   P_10.symmetric_iff R |>.mpr
     (isReduced_of_semiprime_of_goldie_of_mcCoy (R := Rᵐᵒᵖ) (P_11.symmetric hsemi) hgold h156)
 
-/-- **T_100262, generalized**: for a semiprime right Goldie ring, *right McCoy ⟺ reduced*. -/
+/-- **T_100262, generalized**: "ring is McCoy on the right AND ring is semiprime AND ring is Goldie
+on the right <==> ring is reduced AND ring is Goldie on the right" (a reduced ring is semiprime,
+`T_42`). -/
 @[dart_ring_theorem]
 theorem T_100262 :
-    P_11 R ∧ P_86.right R ∧ P_156.right R ↔ P_11 R ∧ P_86.right R ∧ P_10 R :=
-  and_congr_right_iff.mpr fun hc0_0 => and_congr_right_iff.mpr fun hc0_1 => have hc0 : P_11 R ∧ P_86.right R := ⟨hc0_0, hc0_1⟩
-    (show P_11 R ∧ P_86.right R → (P_156.right R ↔ P_10 R) from fun ⟨hsemi, hgold⟩ =>
-  ⟨isReduced_of_semiprime_of_goldie_right_of_mcCoy_right hsemi hgold,
-    fun h => (T_421 (T_420 h)).2⟩) hc0
+    P_11 R ∧ P_86.right R ∧ P_156.right R ↔ P_86.right R ∧ P_10 R :=
+  ⟨fun ⟨hsemi, hgold, h156⟩ =>
+    ⟨hgold, isReduced_of_semiprime_of_goldie_right_of_mcCoy_right hsemi hgold h156⟩,
+    fun ⟨hgold, h10⟩ => ⟨(T_42.mp h10).2, hgold, (T_421 (T_420 h10)).2⟩⟩
 
 /-- Mirror of `T_100262`: for a semiprime left Goldie ring, *left McCoy ⟺ reduced*. -/
 theorem T_100262_left : P_11 R ∧ P_86.left R → (P_156.left R ↔ P_10 R) := fun ⟨hsemi, hgold⟩ =>
@@ -157,6 +159,7 @@ theorem T_100262_left : P_11 R ∧ P_86.left R → (P_156.left R ↔ P_10 R) := 
 /-- **T_100262** as stated (Huh–Lee–Smoktunowicz, Cor. 13): *for a semiprime right Goldie ring,
 Armendariz ⟺ reduced*. -/
 theorem T_100262_entry : P_11 R ∧ P_86.right R → (P_155 R ↔ P_10 R) := fun h =>
-  ⟨fun h155 => (((and_congr_right_iff.mp (and_congr_right_iff.mp T_100262 h.1) h.2))).mp (T_421 h155).2, T_420⟩
+  ⟨fun h155 => isReduced_of_semiprime_of_goldie_right_of_mcCoy_right h.1 h.2 (T_421 h155).2,
+    T_420⟩
 
 end DartLean

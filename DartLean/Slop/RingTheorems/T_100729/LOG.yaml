@@ -1,7 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,24)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,31) AND ring_deduced("has",0,134)
-readable: ring is commutative AND ring is top regular AND ring is J-2 ===> ring is semilocal
+hyps: ring_deduced("has",0,31) AND ring_deduced("has",0,134)
+readable: ring is top regular AND ring is J-2 ===> ring is semilocal
 symmetric: true
 variety: 0

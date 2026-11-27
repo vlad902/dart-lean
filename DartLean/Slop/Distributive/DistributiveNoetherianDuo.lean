@@ -922,6 +922,12 @@ theorem P_104_right_of_findim (h11 : P_11 R) (hN : P_64.left R) (hd : P_104.left
   exact DistributiveQuasiDuo.P_104_left_of_P_84_left_of_P_104_right (R := Rᵐᵒᵖ) hduo'
     ((RingProperty.left_iff_right_op R).mp hd)
 
+/-- Left Noetherian ⟹ finite left uniform dimension. -/
+theorem P_85_left_of_noetherian (hN : IsNoetherianRing R) : P_85.left R := by
+  rintro ⟨f, hne, hind⟩
+  have := WellFoundedGT.finite_of_iSupIndep hind hne
+  exact not_finite ℕ
+
 /-- **T_100307 (⟸), left distributive half**: right Noetherian + left distributive ⟹ finite left
 uniform dimension (Tuganbaev 5.14(5), `DistributiveUniform`). -/
 theorem P_85_left_of_noetherian_right (hN : P_64.right R) (hd : P_104.left R) : P_85.left R :=

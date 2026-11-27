@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Modules.SemifirProjectiveFree
 public import DartLean.Slop.RingProperties.P_93.Def
+public import DartLean.Slop.RingTheorems.T_139
 public import DartLean.RingProperties.P_70.Def
 
 @[expose] public section
@@ -14,7 +15,9 @@ namespace DartLean
 
 **Citation** (`T_100146/CITE.yaml`): P. M. Cohn, *Free Ideal Rings and Localization in General
 Rings*, Cambridge University Press (2006), Exercise 2.3.9 (p. 123): a semifir is a right fir iff it
-is right hereditary.
+is right hereditary. The entry reads "ring is free ideal ring on the right <==> ring is hereditary
+on the right AND ring is semi free ideal ring"; Cohn's semifir hypothesis on the left is implied
+by being a right fir (`T_139`).
 
 **Proof.** A fir's ideals are free, hence projective. Conversely, over a semifir *every*
 projective module is free (Cohn, op. cit., Theorem 2.3.2), proved in
@@ -37,12 +40,13 @@ theorem T_100146_left (h : P_15 R) : P_93.left R ↔ P_70.left R := by
   · have := h70 I
     exact SemifirProjectiveFree.free_of_projective_of_fg_free h.1 I
 
-/-- **T_100146** (Cohn, *Free Ideal Rings and Localization in General Rings*, Ex. 2.3.9): a semifir
-(`PROP_000015`) is a right fir (`PROP_000093`, right) iff it is right hereditary (`PROP_000070`,
-right). -/
+/-- **T_100146** (Cohn, *Free Ideal Rings and Localization in General Rings*, Ex. 2.3.9): a ring
+is a right fir (`PROP_000093`, right) iff it is a right hereditary (`PROP_000070`, right) semifir
+(`PROP_000015`). -/
 @[dart_ring_theorem]
-theorem T_100146 :
-    P_15 R ∧ P_93.right R ↔ P_15 R ∧ P_70.right R :=
-  and_congr_right_iff.mpr fun h => T_100146_left (R := Rᵐᵒᵖ) (P_15.symmetric h)
+theorem T_100146 : P_93.right R ↔ P_15 R ∧ P_70.right R :=
+  ⟨fun h => have h15 := T_139 (Or.inr h)
+    ⟨h15, (T_100146_left (R := Rᵐᵒᵖ) (P_15.symmetric h15)).mp h⟩,
+   fun ⟨h15, h70⟩ => (T_100146_left (R := Rᵐᵒᵖ) (P_15.symmetric h15)).mpr h70⟩
 
 end DartLean

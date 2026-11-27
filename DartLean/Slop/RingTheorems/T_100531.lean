@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Valuation.TorchUGP
 public import DartLean.Slop.Valuation.FGCStructure
 public import DartLean.Slop.Localization.LocalizationUGPParity
@@ -21,7 +20,8 @@ is a finite product of maximal valuation rings, almost maximal Bézout domains a
 Each factor is UGP: a valuation ring is local, a domain is UGP (`T_578`), and a torch ring is UGP
 (`Torch.ugp`); UGP passes to finite products and along isomorphisms.
 
-`P_168` already carries commutativity, so the `P_1` hypothesis is unused. -/
+`T_100531/LOG.yaml`: "ring is FGC ===> ring is UGP ring on the left and right".  Brandal's FGC
+rings are commutative; `P_168` carries commutativity (`T_101289_15`). -/
 
 namespace T100531
 
@@ -74,10 +74,10 @@ end T100531
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100531**: *FGC ∧ commutative ⟹ UGP (both sides)*. -/
+/-- **T_100531**: *FGC ⟹ UGP (both sides)*. -/
 @[dart_ring_theorem]
-theorem T_100531 : P_168 R ∧ P_1 R → P_157.left R ∧ P_157.right R := by
-  rintro ⟨⟨hc, hfgc⟩, -⟩
+theorem T_100531 : P_168 R → P_157.left R ∧ P_157.right R := by
+  rintro ⟨hc, hfgc⟩
   let : CommRing R := @IsMulCommutative.instCommRing R _ hc
   have h : P_157.left R := T100531.ugp_of_isFGCRing hfgc
   exact ⟨h, RingProperty.right_of_isMulCommutative hc h⟩

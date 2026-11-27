@@ -29,11 +29,11 @@ Only "complete and separated" is used, which is exactly `P_143`.
 J-2 sections, Matsumura and DaRT's publications found no statement for J-2 rings without a
 Noetherian hypothesis (the literal `P_134`); steps 1–2 are this project's. -/
 
-/-- **`T_100755`**: commutative ∧ complete local ∧ J-2 ⟹ Noetherian (both sides). -/
+/-- **`T_100755`**: complete local ∧ J-2 ⟹ Noetherian (both sides). -/
 @[dart_ring_theorem]
-theorem T_100755 {R : Type u} [Ring R] (h : P_1 R ∧ P_143 R ∧ P_134 R) :
+theorem T_100755 {R : Type u} [Ring R] (h : P_143 R ∧ P_134 R) :
     P_64.left R ∧ P_64.right R := by
-  obtain ⟨hc, ⟨_, hloc, hcomp⟩, ⟨_, hJ⟩⟩ := h
+  obtain ⟨⟨hc, hloc, hcomp⟩, ⟨_, hJ⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hN : IsNoetherianRing R := J2Noetherian.isNoetherianRing_of_isJ2_of_isAdicComplete hJ

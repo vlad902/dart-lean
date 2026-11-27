@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100690` — commutative ∧ almost Dedekind domain ∧ ¬Jacobson ⟹ Goldman domain
+/-! # `T_100690` — almost Dedekind domain ∧ ¬Jacobson ⟹ Goldman domain
 
 **Proof.**  The standard G-domain argument; no literature source is known for this exact
 statement, so this is this project's own proof.  A field is Jacobson, so `D` is an almost
@@ -58,11 +58,11 @@ theorem T_100690_of_krullDimLE_one {R : Type u} [CommRing R] [IsDomain R] [Ring.
   AlmostDedekindGoldman.P_145_of_krullDimLE_one_of_not_isJacobsonRing
     fun h => hJ ⟨inferInstance, h⟩
 
-/-- **T_100690** (matching `T_100690/LOG.yaml`, side codes `0:1 ∧ 0:153 ∧ ¬0:125 ⟹ 0:145`):
-*commutative ∧ almost Dedekind domain ∧ ¬Jacobson ⟹ Goldman domain.* -/
+/-- **T_100690** (matching `T_100690/LOG.yaml`, side codes `0:153 ∧ ¬0:125 ⟹ 0:145`):
+"ring is almost Dedekind domain AND ring is not Jacobson ===> ring is Goldman domain". -/
 @[dart_ring_theorem]
-theorem T_100690 {R : Type u} [Ring R] : P_1 R ∧ P_153 R ∧ ¬ P_125 R → P_145 R := by
-  rintro ⟨h1, ⟨hc, hdom, hfield | hloc⟩, hJ⟩
+theorem T_100690 {R : Type u} [Ring R] : P_153 R ∧ ¬ P_125 R → P_145 R := by
+  rintro ⟨⟨hc, hdom, hfield | hloc⟩, hJ⟩
   · exfalso
     let _ : CommRing R := IsMulCommutative.instCommRing
     let _ : Field R := hfield.toField

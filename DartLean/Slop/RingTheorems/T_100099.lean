@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_24.Def
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_135.Def
 public import DartLean.Slop.Excellence.SemilocalGRingJ2
 public import DartLean.Slop.Radicals.SemilocalRefutations
@@ -26,25 +25,21 @@ their targets are J-1 (complete local rings are J-2, Stacks 07PJ); regularity as
 and descends at minimal primes of the fibres, so the singular locus of `A` is a finite union of
 closed sets (`DartLean/Slop/Excellence/FlatRegularLocusDescent.lean`).
 
-**Strengthening.**  `T_100099_of_P_133_of_P_24` drops the commutative and Noetherian hypotheses
-(both are implied by Grothendieck); this is not a new DaRT rule, since DaRT derives them already.
+Matsumura's "Noetherian" is not a hypothesis here: it is part of Grothendieck (`T_465`), as is
+commutativity (`P_133` is commutative-only).
 -/
 
 variable {R : Type u} [Ring R]
 
-/-- The core statement: Grothendieck (G-ring) and semilocal imply quasi-excellent. -/
-theorem T_100099_of_P_133_of_P_24 (h : P_133 R ∧ P_24 R) : P_135 R := by
-  obtain ⟨⟨hcomm, hG⟩, h24⟩ := h
+/-- **T_100099** (`T_100099/LOG.yaml`): *"ring is Grothendieck AND ring is semilocal `===>` ring
+is quasi-excellent."* -/
+@[dart_ring_theorem]
+theorem T_100099 : P_133 R ∧ P_24 R → P_135 R := by
+  rintro ⟨⟨hcomm, hG⟩, h24⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hfin : {m : Ideal R | m.IsMaximal}.Finite := by
     by_contra hinf
     exact SemilocalRefute.not_P_24_of_infinite_maximal hinf h24
   exact ⟨hcomm, hG, isJ2_of_isGrothendieckRing_of_finite_maximal R hG hfin⟩
-
-/-- **T_100099** (`T_100099/LOG.yaml`): *"ring is Grothendieck AND ring is commutative AND ring is
-Noetherian on the left and right AND ring is semilocal `===>` ring is quasi-excellent."* -/
-@[dart_ring_theorem]
-theorem T_100099 : P_133 R ∧ P_1 R ∧ (P_64.left R ∧ P_64.right R) ∧ P_24 R → P_135 R :=
-  fun h ↦ T_100099_of_P_133_of_P_24 ⟨h.1, h.2.2.2⟩
 
 end DartLean

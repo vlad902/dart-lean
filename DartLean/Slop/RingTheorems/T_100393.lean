@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100393` — a commutative max ring that is J-2 is Artinian
+/-! # `T_100393` — a max ring that is J-2 is Artinian
 
 **Source** (extended here, so not the rule's citation): R. M. Hamsher, *Commutative rings over which every module has
 a maximal submodule*, Proc. Amer. Math. Soc. 18 (1967) 1133–1137, Theorem, p. 1135 (a commutative
@@ -34,11 +34,12 @@ argument is not in Hamsher.
 
 No countability is needed (compare `T_100394`).  The statement is exactly the entry. -/
 
-/-- **`T_100393`**: commutative ∧ max ring (left) ∧ J-2 ⟹ Artinian (both sides). -/
+/-- **`T_100393`**: *ring is max ring on the left AND ring is J-2 ===> ring is Artinian on the
+left and right.*  Hamsher's commutativity hypothesis is implied by J-2 (`T_101289_11`). -/
 @[dart_ring_theorem]
-theorem T_100393 {R : Type u} [Ring R] (h : P_1 R ∧ P_148.left R ∧ P_134 R) :
+theorem T_100393 {R : Type u} [Ring R] (h : P_148.left R ∧ P_134 R) :
     P_63.left R ∧ P_63.right R := by
-  obtain ⟨hc, hmax, ⟨_, hJ⟩⟩ := h
+  obtain ⟨hmax, ⟨hc, hJ⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   have := NotJ2.krullDimLE_zero_of_P_148 (R := R) hmax

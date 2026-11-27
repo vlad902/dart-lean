@@ -36,11 +36,12 @@ The statement is exactly the entry; the distributive (L)/(R) forms follow in DaR
 J-2 sections, Matsumura and DaRT's publications found no statement for J-2 rings without a
 Noetherian hypothesis (the literal `P_134`); the rest is this project's. -/
 
-/-- **`T_100754`**: commutative ∧ arithmetical ∧ J-2 ⟹ Noetherian (both sides). -/
+/-- **`T_100754`**: "ring is arithmetical AND ring is J-2 ===> ring is Noetherian on the left and
+right". -/
 @[dart_ring_theorem]
-theorem T_100754 {R : Type u} [Ring R] (h : P_1 R ∧ P_159 R ∧ P_134 R) :
+theorem T_100754 {R : Type u} [Ring R] (h : P_159 R ∧ P_134 R) :
     P_64.left R ∧ P_64.right R := by
-  obtain ⟨hc, ⟨_, hd⟩, ⟨_, hJ⟩⟩ := h
+  obtain ⟨⟨hc, hd⟩, ⟨_, hJ⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hN : IsNoetherianRing R := J2Noetherian.isNoetherianRing_of_isJ2_of_distrib hJ hd

@@ -12,7 +12,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100584` — commutative ∧ arithmetical ∧ catenary ⟹ universally catenary
+/-! # `T_100584` — arithmetical ∧ catenary ⟹ universally catenary
 
 **Proof.**  `R` need not be a domain.
 1. *Locally a chain ring.*  The ideal lattice of `R_q` is distributive
@@ -84,12 +84,12 @@ theorem isUniversallyCatenaryRing
 end T100584
 
 /-- **T_100584** (not a DaRT `LOG` id; the proposed row is `T_100584/LOG.yaml`): *"ring is
-commutative AND ring is arithmetical AND ring is catenary `===>` ring is universally catenary."*
+arithmetical AND ring is catenary `===>` ring is universally catenary."*
 See the module docstring for the proof and literature (no citation: the published theorems are
 for domains). -/
 @[dart_ring_theorem]
-theorem T_100584 {R : Type u} [Ring R] (h : P_1 R ∧ P_159 R ∧ P_131 R) : P_132 R := by
-  obtain ⟨hc, ⟨_, h159⟩, ⟨_, h131⟩⟩ := h
+theorem T_100584 {R : Type u} [Ring R] (h : P_159 R ∧ P_131 R) : P_132 R := by
+  obtain ⟨⟨hc, h159⟩, ⟨_, h131⟩⟩ := h
   have hc' : IsMulCommutative R := hc
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact ⟨hc', T100584.isUniversallyCatenaryRing h159 h131⟩

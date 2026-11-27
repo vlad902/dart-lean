@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.FPF.FPFKaschHelpers
+public import DartLean.Slop.RingTheorems.T_100980
 
 @[expose] public section
 
@@ -8,7 +9,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100643` — semilocal ∧ left FPF ∧ right Kasch ⟹ left self-injective
+/-! # `T_100643` — left FPF ∧ right Kasch ⟹ left self-injective
 
 **Citation.**  None: this project's own proof.  We searched DaRT's publications and the held
 papers (Faith–Page's FPF memoir, Page, Faticoni, Camillo).  The closest published result is the
@@ -16,7 +17,8 @@ mirror of T. G. Faticoni, *Semi-perfect FPF rings and applications*, J. Algebra 
 297–315, Theorem 5.1 (c')⟹(a) (semiperfect ∧ right FPF ∧ left Kasch ⟹ right PF), which assumes
 semiperfect and, by the note added in proof, that right regular elements are regular
 (`docs/errata.md`); it cannot be cited for this rule.  `T_100643_right` is that
-implication's self-injectivity half for semilocal rings, without the extra hypothesis.
+implication's self-injectivity half, without the extra hypothesis; semilocal is implied by
+left FPF ∧ right Kasch (`T_100980`).
 
 **Proof** (`FPFKasch.injective_of_P_81_right`; all steps in `DartLean/Slop/FPF/FPFKaschHelpers.lean`).
 Write `W = l(J)` (the right socle).
@@ -39,15 +41,15 @@ Kasch, not right self-injective) refutes "FPF (R) ∧ Kasch (R) ⟹ self-injecti
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100643** (side codes `0:24 ∧ 2:79 ∧ 3:81 ⟹ 2:80`): *semilocal ∧ left FPF ∧ right Kasch ⟹
-left self-injective.* -/
+/-- **T_100643** (side codes `2:79 ∧ 3:81 ⟹ 2:80`): "ring is finitely pseudo-Frobenius on the left
+AND ring is Kasch on the right ===> ring is self-injective on the left". -/
 @[dart_ring_theorem]
-theorem T_100643 : P_24 R ∧ P_79.{u}.left R ∧ P_81.right R → P_80.left R :=
-  fun ⟨h24, hfpf, hK⟩ => FPFKasch.injective_of_P_81_right hfpf h24 hK
+theorem T_100643 : P_79.{u}.left R ∧ P_81.right R → P_80.left R :=
+  fun ⟨hfpf, hK⟩ => FPFKasch.injective_of_P_81_right hfpf (T_100980 ⟨hfpf, hK⟩) hK
 
-/-- **T_100643, mirror** (side codes `0:24 ∧ 3:79 ∧ 2:81 ⟹ 3:80`). -/
-theorem T_100643_right : P_24 R ∧ P_79.{u}.right R ∧ P_81.left R → P_80.right R :=
-  fun ⟨h24, hfpf, hK⟩ => FPFKasch.injective_of_P_81_right (R := Rᵐᵒᵖ) hfpf
-    (P_24.symmetric h24) (P_81.well_defined (RingEquiv.opOp R) hK)
+/-- **T_100643, mirror** (side codes `3:79 ∧ 2:81 ⟹ 3:80`). -/
+theorem T_100643_right : P_79.{u}.right R ∧ P_81.left R → P_80.right R :=
+  fun ⟨hfpf, hK⟩ => FPFKasch.injective_of_P_81_right (R := Rᵐᵒᵖ) hfpf
+    (P_24.symmetric (T_100980_right ⟨hfpf, hK⟩)) (P_81.well_defined (RingEquiv.opOp R) hK)
 
 end DartLean

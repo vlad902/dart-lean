@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.CSContinuous.CSSimpleInjectiveHelpers
 
 @[expose] public section
@@ -9,7 +8,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100727` — commutative ∧ almost maximal ∧ CS ⟹ simple-injective
+/-! # `T_100727` — almost maximal ∧ CS ⟹ simple-injective
 
 **Proof** (this project's own assembly; a search of DaRT's publications and the literature found
 no source stating the rule).  If the socle is `0`, `R` is simple-injective vacuously.  Otherwise
@@ -24,19 +23,19 @@ no Morita duality are needed.  See `DartLean/Slop/CSContinuous/CSSimpleInjective
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100727** (side codes `0:1 ∧ 2:110 ∧ 0:174 ⟹ 2:107`): *commutative ∧ CS ∧ almost maximal ring
-⟹ simple-injective.* -/
+/-- **T_100727** (side codes `2:110 ∧ 0:174 ⟹ 2:107`): "ring is CS on the left AND ring is almost
+maximal ring ===> ring is simple-injective on the left". -/
 @[dart_ring_theorem]
-theorem T_100727 : P_1 R ∧ P_110.left R ∧ P_174 R → P_107.left R := by
-  rintro ⟨-, hCS, hcomm, h174⟩
+theorem T_100727 : P_110.left R ∧ P_174 R → P_107.left R := by
+  rintro ⟨hCS, hcomm, h174⟩
   let _ : CommRing R := @IsMulCommutative.instCommRing R _ hcomm
   exact CSSimpleInjective.P_107_left_of_almostMaximal h174 hCS
 
-/-- **T_100727, mirror** (`0:1 ∧ 3:110 ∧ 0:174 ⟹ 3:107`). -/
-theorem T_100727_right : P_1 R ∧ P_110.right R ∧ P_174 R → P_107.right R := by
-  rintro ⟨h1, hCS, h174⟩
-  have hc : IsMulCommutative R := h1
-  exact RingProperty.right_of_isMulCommutative hc (T_100727 ⟨h1,
+/-- **T_100727, mirror** (`3:110 ∧ 0:174 ⟹ 3:107`). -/
+theorem T_100727_right : P_110.right R ∧ P_174 R → P_107.right R := by
+  rintro ⟨hCS, h174⟩
+  have hc : IsMulCommutative R := h174.1
+  exact RingProperty.right_of_isMulCommutative hc (T_100727 ⟨
     (RingProperty.left_iff_right_of_isMulCommutative hc).mpr hCS, h174⟩)
 
 end DartLean

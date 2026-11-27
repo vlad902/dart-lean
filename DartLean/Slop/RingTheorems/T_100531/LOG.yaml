@@ -2,7 +2,7 @@ active: true
 citation:
 - CITE
 concs: ring_deduced("has",1,157)
-hyps: ring_deduced("has",0,168) AND ring_deduced("has",0,1)
-readable: ring is FGC AND ring is commutative ===> ring is UGP ring on the left and right
+hyps: ring_deduced("has",0,168)
+readable: ring is FGC ===> ring is UGP ring on the left and right
 symmetric: true
 variety: 0

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingTheorems.T_100533.HLocalStableRange
 
@@ -21,9 +20,7 @@ and `D = R ⧸ P`, an `h`-local Bézout domain.
   `R_{M₀}` is almost maximal.  Hensel's lemma there (`Torch.exists_root_of_isMaximalCongruence`)
   plus the rational root theorem over the Bézout domain `D` give both Hensel forms at `J₀`
   (`HLocalSR.henselCubic_of`, `HLocalSR.henselQuad_of`).  `J₀ ≠ 0` since `R` is not local.
-* `D` has stable range 1 by `HLocalSR.stableRangeOne`.
-
-`P_167` already carries commutativity, so the `P_1` hypothesis is unused. -/
+* `D` has stable range 1 by `HLocalSR.stableRangeOne`. -/
 
 namespace T100533
 
@@ -150,10 +147,10 @@ end T100533
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100533**: *torch ∧ commutative ⟹ stable range 1*. -/
+/-- **T_100533**: "ring is torch ===> ring is stable range 1". -/
 @[dart_ring_theorem]
-theorem T_100533 : P_167 R ∧ P_1 R → P_27 R := by
-  rintro ⟨⟨hc, htorch⟩, -⟩
+theorem T_100533 : P_167 R → P_27 R := by
+  rintro ⟨hc, htorch⟩
   let : CommRing R := @IsMulCommutative.instCommRing R _ hc
   intro a b x hx
   exact T100533.stableRangeOne_of_isTorch htorch a b x hx

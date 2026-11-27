@@ -1,7 +1,7 @@
 active: true
 citation: []
 concs: ring_deduced("has",0,39)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",0,134)
-readable: ring is commutative AND ring is J-2 ===> ring is orthogonally finite
+hyps: ring_deduced("has",0,134)
+readable: ring is J-2 ===> ring is orthogonally finite
 symmetric: true
 variety: 0

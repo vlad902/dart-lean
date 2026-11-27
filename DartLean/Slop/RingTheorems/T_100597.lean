@@ -25,10 +25,11 @@ implication only. -/
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100597** (`0:1 ∧ 0:168 ∧ 0:31 ⟹ 0:24`): *commutative ∧ FGC ∧ top regular ⟹ semilocal.* -/
+/-- **T_100597** (`0:168 ∧ 0:31 ⟹ 0:24`): *ring is FGC AND ring is top regular ===> ring is
+semilocal.* -/
 @[dart_ring_theorem]
-theorem T_100597 : P_1 R ∧ P_168 R ∧ P_31 R → P_24 R := by
-  rintro ⟨-, ⟨hcomm, hfgc⟩, h31⟩
+theorem T_100597 : P_168 R ∧ P_31 R → P_24 R := by
+  rintro ⟨⟨hcomm, hfgc⟩, h31⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   set A := R ⧸ Ring.jacobson R
   have hcommA : IsMulCommutative A :=

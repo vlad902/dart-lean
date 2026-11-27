@@ -46,7 +46,6 @@ theorem P_1_R_145 (prm : R_145.Param) : P_1 (R_145 prm) := by
 
 /-- Derived (LOG_100688). -/
 theorem P_24_R_145 (prm : R_145.Param) : P_24 (R_145 prm) := by
-  have h0 : P_1 (R_145 prm) := P_1_R_145 prm
   have h1 : P_167 (R_145 prm) := P_167_R_145 prm
   have h2 : P_142 (R_145 prm) := P_142_R_145 prm
   have t0 := T_100688 (R := (R_145 prm))

@@ -13,7 +13,7 @@ universe u v w
 
 namespace DartLean
 
-/-! # `T_100716` — commutative ∧ almost maximal ∧ countable ⟹ Cohen–Macaulay
+/-! # `T_100716` — almost maximal ∧ countable ⟹ Cohen–Macaulay
 
 **Proof.**  This project's own argument.
 
@@ -182,11 +182,11 @@ end CountableAlmostMaximal
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100716** (matching `T_100716/LOG.yaml`, side codes `0:1 ∧ 0:174 ∧ 0:149 ⟹ 0:117`):
-*commutative ∧ almost maximal ring ∧ countable ⟹ Cohen–Macaulay.* -/
+/-- **T_100716** (matching `T_100716/LOG.yaml`, side codes `0:174 ∧ 0:149 ⟹ 0:117`):
+"ring is almost maximal ring AND ring is countable ===> ring is Cohen-Macaulay". -/
 @[dart_ring_theorem]
-theorem T_100716 : P_1 R ∧ P_174 R ∧ P_149 R → P_117 R := by
-  rintro ⟨_, ⟨hc, h174⟩, h149⟩
+theorem T_100716 : P_174 R ∧ P_149 R → P_117 R := by
+  rintro ⟨⟨hc, h174⟩, h149⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have : Countable R := h149
   refine ⟨hc, CountableAlmostMaximal.isCohenMacaulayRing fun I hI ↦ ?_⟩

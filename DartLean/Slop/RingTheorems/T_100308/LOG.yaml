@@ -2,10 +2,7 @@ active: true
 citation:
 - CITE
 concs: ring_deduced("has",1,64)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",1,87) AND ring_deduced("has",0,8) AND ring_deduced("has",0,23)
-  AND ring_dim_deduced("1",0,1) AND ring_deduced("has",0,122)
-readable: ring is commutative AND ring is coherent on the left and right AND ring is domain AND ring is
-  local AND has Krull dimension (classical) 1 AND ring is Mori domain ===> ring is Noetherian on the left
-  and right
+hyps: ring_deduced("has",1,87) AND ring_deduced("has",0,23) AND ring_dim_deduced("1",0,1) AND ring_deduced("has",0,122)
+readable: ring is coherent on the left and right AND ring is local AND has Krull dimension (classical) 1 AND ring is Mori domain ===> ring is Noetherian on the left and right
 symmetric: true
 variety: 0
