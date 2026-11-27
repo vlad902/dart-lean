@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100743
+public import DartLean.Slop.RingTheorems.T_100738
 public import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
@@ -19,7 +19,7 @@ fractions of one side).
 For `R` left FPF (`P_79.left`) of finite left uniform dimension (`P_85.left`) with the ACC on right
 annihilators (`P_89.right`), the classical right quotient ring `QuotRing R` (an Ore localization of
 `Rᵐᵒᵖ`, `FaticoniQF.ιQ`; it needs the right Ore instance of `FPFOre.P_94_right_of_P_79_left`) is:
-* a two-sided order (`isOrder_ιQ`, the left fractions coming from `T_100743_left`);
+* a two-sided order (`isOrder_ιQ`, the left fractions coming from `T_100738_mirror`);
 * left self-injective (`injective_quotRing`) and right Noetherian (`isNoetherianRing_op_quotRing`),
   hence semiprimary (`isSemiprimaryRing_quotRing`) and Artinian on both sides
   (`isArtinianRing_quotRing`, `isArtinianRing_op_quotRing`), i.e. QF.
@@ -80,11 +80,11 @@ abbrev QuotRing (R : Type u) [Ring R] [OreLocalization.OreSet (nonZeroDivisors R
   (OreLocalization (nonZeroDivisors Rᵐᵒᵖ) Rᵐᵒᵖ)ᵐᵒᵖ
 
 /-- **`ιQ` is a two-sided order**: right fractions are native; left fractions come from the left
-Ore condition `T_100743_left`. -/
+Ore condition of `T_100738_mirror`. -/
 theorem isOrder_ιQ (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R) :
     IsOrder (ιQ (R := R)) := by
   have hQ := isRightQuot_ιQ (R := R)
-  obtain ⟨inst⟩ : P_94.left R := T_100743_left ⟨h79, h85, h89⟩
+  obtain ⟨inst⟩ : P_94.left R := (T_100738_mirror ⟨h79, h85, h89⟩).1
   refine ⟨hQ.inj, fun q => ?_, fun q => ?_⟩
   · obtain ⟨a, s, hs, h⟩ := hQ.frac q
     exact ⟨a, s, hQ.isUnit s hs, h⟩

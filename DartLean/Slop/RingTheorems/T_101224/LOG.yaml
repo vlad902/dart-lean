@@ -1,8 +1,8 @@
 active: true
 citation: []
-concs: ring_deduced("has",2,79)
+concs: ring_deduced("has",1,79)
 hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,77)
-readable: ring is principal ideal ring on the left AND ring is serial on the right ===>
-  ring is finitely pseudo-Frobenius on the left
+readable: ring is principal ideal ring on the left AND ring is serial on the right ===> ring is finitely
+  pseudo-Frobenius on the left and right
 symmetric: false
 variety: 0

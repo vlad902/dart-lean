@@ -1,8 +1,8 @@
 active: true
 citation: []
-concs: ring_deduced("has",2,110)
+concs: ring_deduced("has",1,110)
 hyps: ring_deduced("has",2,72) AND ring_deduced("has",2,79)
-readable: ring is Rickart on the left AND ring is finitely pseudo-Frobenius on the left ===>
-  ring is CS on the left
+readable: ring is Rickart on the left AND ring is finitely pseudo-Frobenius on the left ===> ring is CS
+  on the left and right
 symmetric: false
 variety: 0

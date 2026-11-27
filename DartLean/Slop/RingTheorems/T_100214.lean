@@ -18,7 +18,8 @@ of Rings and Modules*, Birkhäuser (2013), Corollary 3.3.5: a semiprime PI ring 
 extending (= right CS) iff it is left extending iff it is Baer.
 
 **Statement vs. entry.**  Same as the entry, stated as `P_110.right R ↔ P_7 R` under `P_11 R`,
-`P_51 R`.  The left-handed core `P_110_left_iff_P_7_of_P_11_of_P_51` also gives **`T_100215`**.
+`P_51 R`.  The left-handed core `P_110_left_iff_P_7_of_P_11_of_P_51` is the mirror reading
+(semiprime PI ring is left CS iff Baer).
 
 **Status.**  Left cononsingularity of semiprime PI rings
 (`DartLean.PIRowen.isLeftCononsingular`) is Martindale's Theorem 3, proved in
@@ -35,7 +36,7 @@ and Baer being left–right symmetric):
 
 variable {R : Type u} [Ring R]
 
-/-- Left-handed core of **T_100214**/**T_100215**: a semiprime PI ring is left CS iff it is Baer. -/
+/-- Left-handed core of **T_100214**: a semiprime PI ring is left CS iff it is Baer. -/
 theorem P_110_left_iff_P_7_of_P_11_of_P_51 (h11 : P_11 R) (h51 : P_51 R) :
     P_110.left R ↔ P_7 R :=
   ⟨fun h => P_7_of_P_110_left_of_P_73_left h (T_100188 ⟨h11, h51⟩), fun h =>

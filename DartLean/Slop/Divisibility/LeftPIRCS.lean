@@ -17,7 +17,7 @@ public import DartLean.Slop.RingProperties.P_107.Meta
 
 /-! # Left principal ideal rings that are right CS
 
-Engine of `T_101213`, `T_101215`, `T_101217` and `T_101218`.  Let `R` be a left principal ideal
+Engine of `T_101213`, `T_101215`, `T_101217` and `T_101201`.  Let `R` be a left principal ideal
 ring that is right CS.  By Johnson's decomposition (A. V. Jategaonkar, *Left Principal Ideal
 Rings*, LNM 123, Springer 1970, II.4.1–4.2; `PIRSocleFactor.exists_primary_decomposition`) `R` is
 a finite product of left PIRs `B` with a nilpotent two-sided `W` and `B ⧸ W` prime, and right CS

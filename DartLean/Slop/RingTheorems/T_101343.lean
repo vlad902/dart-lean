@@ -13,7 +13,7 @@ namespace DartLean
 
 **Source** (`T_101343/CITE.yaml`, first step only): T. G. Faticoni, *Localization in finite dimensional FPF rings*, Pacific J. Math. 134
 (1988) 79–99, Thm 4.3, Thm 4.6, Cor 4.7: such an `R` has a QF two-sided classical ring of
-quotients `Q` (formalized, left-handed, in `T_100738`, `T_100743` and `T_100743/FaticoniQF.lean`).
+quotients `Q` (formalized, left-handed, in `T_100738` and `T_100738/FaticoniQF.lean`).
 No published source is known for the second step.
 
 **Proof of the second step** (left-handed core `P_107_left_of_FPF`, mirrored: `R` left FPF, `Q` its QF classical quotient ring,

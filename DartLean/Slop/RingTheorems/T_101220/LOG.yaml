@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,106)
-hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,109)
-readable: ring is principal ideal ring on the left AND ring is quasi-continuous on the right ===>
-  ring is Ikeda-Nakayama on the right
-symmetric: false
-variety: 0

@@ -1,9 +1,10 @@
 active: true
 citation:
 - CITE
-concs: ring_deduced("has",2,94)
+- CITE_2
+concs: ring_deduced("has",1,94)
 hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,85) AND ring_deduced("has",2,89)
 readable: ring is finitely pseudo-Frobenius on the right AND ring is finite uniform dimension on the right
-  AND ring is ACC annihilator on the left ===> ring is Ore ring on the left
+  AND ring is ACC annihilator on the left ===> ring is Ore ring on the left and right
 symmetric: false
 variety: 0

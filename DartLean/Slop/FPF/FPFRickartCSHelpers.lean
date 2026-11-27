@@ -8,7 +8,7 @@ public import DartLean.Slop.RingProperties.P_110.Meta
 
 @[expose] public section
 
-/-! # Left Rickart left FPF rings are CS on both sides (T_101015, T_101023)
+/-! # Left Rickart left FPF rings are CS on both sides (T_101015)
 
 Let `B` be left Rickart (`P_72.left`) and left FPF (`P_79.left`), and `Q = Qˡ_max(B)`.
 
@@ -118,7 +118,7 @@ theorem exists_isCompl_corner (hsp : P_11 B) (hfpf : P_79.{u}.left B) (h72 : P_7
       exact h1.symm
   exact ⟨p, hker ▸ hp⟩
 
-/-- **T_101015, left-handed core**: a left Rickart, left FPF ring is left CS. -/
+/-- **T_101015, left-CS core**: a left Rickart, left FPF ring is left CS. -/
 theorem isCSRing_of_P_72_left_of_P_79_left (h72 : P_72.left B) (hfpf : P_79.{u}.left B) :
     IsCSRing B := by
   have hns : P_73.left B := T_61 h72
@@ -223,7 +223,7 @@ theorem exists_sep (hsp : P_11 B) (hfpf : P_79.{u}.left B) (N : Ideal Bᵐᵒᵖ
   · rw [map_mul, ← hx, mul_assoc, hK k hk, mul_zero, map_zero]
   · rw [map_mul, ← hy, ← mul_assoc, hx, ← map_mul, h0, map_zero]
 
-/-- **T_101023, left-handed core**: a left Rickart, left FPF ring is right CS. -/
+/-- **T_101015, right-CS core**: a left Rickart, left FPF ring is right CS. -/
 theorem isCSRing_op_of_P_72_left_of_P_79_left (h72 : P_72.left B) (hfpf : P_79.{u}.left B) :
     IsCSRing Bᵐᵒᵖ := by
   have hns : P_73.left B := T_61 h72

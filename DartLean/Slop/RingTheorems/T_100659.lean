@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Annihilators.LocallyDomainRickartHelpers
 public import DartLean.Slop.RingTheorems.T_621
 public import DartLean.Slop.RingTheorems.T_622
-public import DartLean.Slop.RingTheorems.T_100215
+public import DartLean.Slop.RingTheorems.T_100214
 public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_42
@@ -34,7 +34,7 @@ Stacks §10.37, with ACCP replacing the finiteness of minimal primes).
 2. *Baer.*  ACCP ⟹ orthogonally finite (`T_117`), and orthogonally finite ∧ Rickart ⟹ Baer
    (Small, `T_621`).
 3. *Goldie.*  Orthogonally finite ∧ Baer ⟹ ACC on annihilators (`T_622`); normal ⟹ reduced ⟹
-   semiprime (`T_309`, `T_42`), commutative ⟹ PI (`T_209`), so Baer ⟹ CS (`T_100215`), and
+   semiprime (`T_309`, `T_42`), commutative ⟹ PI (`T_209`), so Baer ⟹ CS (`T_100214`), and
    orthogonally finite ∧ CS ⟹ finite uniform dimension (`P_85_left_of_P_110_left`).  Goldie is
    ACC on annihilators ∧ finite uniform dimension (`T_116`).
 
@@ -60,7 +60,7 @@ theorem T_100659 : P_88.left R ∧ P_118 R → P_7 R ∧ P_86.left R := by
   have h39 : P_39 R := T_117_of_left h88
   have h7 : P_7 R := P_7_of_P_39_of_P_72_left h39 (T_100659_rickart ⟨h88, h118⟩)
   have h11 : P_11 R := (T_42.mp (T_309 h118)).2
-  have h110 : P_110.left R := ((and_congr_right_iff.mp (and_congr_right_iff.mp T_100215 h11) (T_209 h1))).mpr h7
+  have h110 : P_110.left R := (P_110_left_iff_P_7_of_P_11_of_P_51 h11 (T_209 h1)).mpr h7
   refine ⟨h7, T_116_mirror.mpr ⟨(T_622 ⟨h39, h7⟩).1, ?_⟩⟩
   exact CSOrthFinite.P_85_left_of_P_110_left h39 h110
 

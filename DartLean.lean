@@ -2311,7 +2311,6 @@ public import DartLean.Slop.RingTheorems.T_100208
 public import DartLean.Slop.RingTheorems.T_100209
 public import DartLean.Slop.RingTheorems.T_100210
 public import DartLean.Slop.RingTheorems.T_100214
-public import DartLean.Slop.RingTheorems.T_100215
 public import DartLean.Slop.RingTheorems.T_100216
 public import DartLean.Slop.RingTheorems.T_100217
 public import DartLean.Slop.RingTheorems.T_100218
@@ -2797,12 +2796,11 @@ public import DartLean.Slop.RingTheorems.T_100735
 public import DartLean.Slop.RingTheorems.T_100736
 public import DartLean.Slop.RingTheorems.T_100737
 public import DartLean.Slop.RingTheorems.T_100738
+public import DartLean.Slop.RingTheorems.T_100738.FPFDeltaStarIdeal
+public import DartLean.Slop.RingTheorems.T_100738.FaticoniQF
 public import DartLean.Slop.RingTheorems.T_100739
 public import DartLean.Slop.RingTheorems.T_100740
 public import DartLean.Slop.RingTheorems.T_100742
-public import DartLean.Slop.RingTheorems.T_100743
-public import DartLean.Slop.RingTheorems.T_100743.FPFDeltaStarIdeal
-public import DartLean.Slop.RingTheorems.T_100743.FaticoniQF
 public import DartLean.Slop.RingTheorems.T_100746
 public import DartLean.Slop.RingTheorems.T_100747
 public import DartLean.Slop.RingTheorems.T_100748
@@ -3050,7 +3048,6 @@ public import DartLean.Slop.RingTheorems.T_101018
 public import DartLean.Slop.RingTheorems.T_101019
 public import DartLean.Slop.RingTheorems.T_101020
 public import DartLean.Slop.RingTheorems.T_101022
-public import DartLean.Slop.RingTheorems.T_101023
 public import DartLean.Slop.RingTheorems.T_101025
 public import DartLean.Slop.RingTheorems.T_101026
 public import DartLean.Slop.RingTheorems.T_101026.SemiperfectFPFCS
@@ -3122,7 +3119,6 @@ public import DartLean.Slop.RingTheorems.T_101108
 public import DartLean.Slop.RingTheorems.T_101110
 public import DartLean.Slop.RingTheorems.T_101112
 public import DartLean.Slop.RingTheorems.T_101112.BezoutNIStablyFinite
-public import DartLean.Slop.RingTheorems.T_101114
 public import DartLean.Slop.RingTheorems.T_101116
 public import DartLean.Slop.RingTheorems.T_101118
 public import DartLean.Slop.RingTheorems.T_101120
@@ -3199,16 +3195,12 @@ public import DartLean.Slop.RingTheorems.T_101214
 public import DartLean.Slop.RingTheorems.T_101215
 public import DartLean.Slop.RingTheorems.T_101216
 public import DartLean.Slop.RingTheorems.T_101217
-public import DartLean.Slop.RingTheorems.T_101218
 public import DartLean.Slop.RingTheorems.T_101219
-public import DartLean.Slop.RingTheorems.T_101220
 public import DartLean.Slop.RingTheorems.T_101221
 public import DartLean.Slop.RingTheorems.T_101222
 public import DartLean.Slop.RingTheorems.T_101223
 public import DartLean.Slop.RingTheorems.T_101224
-public import DartLean.Slop.RingTheorems.T_101225
 public import DartLean.Slop.RingTheorems.T_101226
-public import DartLean.Slop.RingTheorems.T_101227
 public import DartLean.Slop.RingTheorems.T_101228
 public import DartLean.Slop.RingTheorems.T_101229
 public import DartLean.Slop.RingTheorems.T_101229.FPFSemihereditaryNoetherian

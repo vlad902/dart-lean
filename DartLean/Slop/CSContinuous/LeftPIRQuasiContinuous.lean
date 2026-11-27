@@ -9,7 +9,7 @@ public import DartLean.Slop.Divisibility.LeftPIRCS
 
 /-! # Left principal ideal rings that are right quasi-continuous are Ikeda–Nakayama
 
-Engine of `T_101219` / `T_101220`.  By Johnson's decomposition a left PIR is a finite product of
+Engine of `T_101219`.  By Johnson's decomposition a left PIR is a finite product of
 primary left PIRs `B` (nilpotent `W`, `B ⧸ W` prime); right quasi-continuity passes to the factors
 (`P_109_left_of_pi`) and Ikeda–Nakayama back to the product.
 
@@ -789,7 +789,7 @@ theorem P_106_of_primary (W : Ideal B) [W.IsTwoSided] {t : ℕ} (ht : W ^ t = �
     (PIRPrimaryQF.P_19_of_isCSRing_op (PIRPrimaryQF.setup_of_primary W ht hprime) hqc.1)
 
 /-- **A left PIR that is right quasi-continuous is Ikeda–Nakayama on both sides**
-(`T_101219`, `T_101220`). -/
+(`T_101219`). -/
 theorem P_106_of_P_109_right {R : Type u} [Ring R] [IsPrincipalIdealRing R]
     (hqc : P_109.right R) : P_106.left R ∧ P_106.right R := by
   rcases subsingleton_or_nontrivial R with hR | hR

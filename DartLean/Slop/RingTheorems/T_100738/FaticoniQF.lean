@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100743.FPFDeltaStarIdeal
+public import DartLean.Slop.RingTheorems.T_100738.FPFDeltaStarIdeal
 public import DartLean.Slop.FPF.FPFOreHelpers
 public import DartLean.Slop.Injectivity.FaithMixed
 public import DartLean.Slop.ChainConditions.Goldie
@@ -14,7 +14,7 @@ namespace DartLean
 /-! # Left FPF rings of finite left uniform dimension: the classical right quotient ring is QF,
 and the regular elements are left Ore
 
-Engine of T_100473.  Source: T. G. Faticoni,
+Engine of T_100738.  Source: T. G. Faticoni,
 *Localization in finite dimensional FPF rings*, Pacific J. Math. 134 (1988) 79–99, Cor. 4.7
 ((d) ⟹ (a)) with Thm. 4.3 and the proof of Thm. 4.6 ((a) ⟹ (c)), read in the mirror (this repo
 is left-handed: FPF is `P_79.left`).
@@ -526,9 +526,9 @@ end Ore
 
 /-! ### Step 4: the left Ore condition -/
 
-/-- **T_100743, left-handed core** (Faticoni 1988, Cor. 4.7 (d) ⟹ (a), mirrored, with "left
-Goldie" weakened to "finite left uniform dimension"): a left FPF ring of finite left uniform
-dimension with the ACC on right annihilators is **left** Ore. -/
+/-- **T_100738, left-handed core of the same-side half** (Faticoni 1988, Cor. 4.7 (d) ⟹ (a),
+mirrored, with "left Goldie" weakened to "finite left uniform dimension"): a left FPF ring of
+finite left uniform dimension with the ACC on right annihilators is **left** Ore. -/
 theorem P_94_left_of_P_79_left (h79 : P_79.{u}.left R) (h85 : P_85.left R)
     (h89 : P_89.right R) : P_94.left R := by
   obtain ⟨inst⟩ := FPFOre.P_94_right_of_P_79_left h79 h85 h89
