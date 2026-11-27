@@ -15,7 +15,7 @@ namespace DartLean
 
 /-! # Left Goldie rings with `J · Soc(R_R) = 0`: the double-annihilator chain
 
-Engine of `T_101061` and `T_101062`.  `l`, `r` are one-sided annihilators, `J = J(R)`,
+Engine of `T_101061`.  `l`, `r` are one-sided annihilators, `J = J(R)`,
 `S_k = l(Jᵏ)` and `Z_k = l(S_k)`.
 
 * `GoldieSocle.isArtinianRing_of_chain` — for a nilpotent two-sided ideal `I` with ACC on left

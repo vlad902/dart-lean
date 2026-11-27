@@ -3,13 +3,15 @@ module
 public import DartLean.Slop.Distributive.Arithmetical
 public import DartLean.Slop.Distributive.ArithmeticalCriterion
 public import DartLean.Slop.RingTheorems.T_100520
-public import DartLean.Slop.RingTheorems.T_100730
+public import DartLean.Slop.Excellence.JTwoChainRing
 import DartLean.Slop.Excellence.UniversallyJapanese
 
 @[expose] public section
 
 /-! # J-2 rings that are Noetherian (T_100754, T_100755)
 
+* `JTwoValuation.isNoetherianRing_of_isJ2` — a J-2 commutative ring whose ideals form a chain is
+  Noetherian.
 * `J2Noetherian.le_span_of_isAdicComplete` — successive approximation in an `I`-adically complete
   ring (a copy of a `private` TauCeti lemma).
 * `J2Noetherian.maximalIdeal_le_of_isAdicComplete` — in a `𝔪`-adically complete local ring,
@@ -21,6 +23,67 @@ import DartLean.Slop.Excellence.UniversallyJapanese
 universe u
 
 namespace DartLean
+
+/-! ### J-2 chain rings
+
+A J-2 commutative ring whose ideals form a chain is Noetherian.  It is local and its nilradical `N`
+is prime.  `N = 0`: a J-2 valuation domain, hence a field or a DVR
+(`JTwoChain.isPrincipalIdealRing_of_isJ2`).  `N = 𝔪`: the maximal ideal is principal
+(`JTwoChain.exists_maximalIdeal_eq_span_of_isJ2`) and the only prime; Cohen's theorem applies.
+`0 ≠ N ≠ 𝔪` is impossible (`JTwoChain.not_isJ2_of_chainRing`). -/
+
+namespace JTwoValuation
+
+variable {R : Type u} [CommRing R] [PreValuationRing R]
+
+/-- In a commutative ring whose principal ideals form a chain, the nilradical is prime. -/
+theorem nilradical_isPrime [Nontrivial R] : (nilradical R).IsPrime := by
+  refine ⟨(Ideal.ne_top_iff_one _).mpr fun h1 => ?_, fun {a b} hab => ?_⟩
+  · obtain ⟨n, hn⟩ := (mem_nilradical).mp h1
+    simp at hn
+  rw [mem_nilradical] at hab ⊢
+  rw [mem_nilradical]
+  obtain ⟨n, hn⟩ := hab
+  rcases ValuationRing.dvd_total a b with ⟨c, rfl⟩ | ⟨c, rfl⟩
+  · right
+    refine ⟨2 * n, ?_⟩
+    have : (a * c) ^ (2 * n) = c ^ n * (a * (a * c)) ^ n := by ring
+    rw [this, hn, mul_zero]
+  · left
+    refine ⟨2 * n, ?_⟩
+    have : (b * c) ^ (2 * n) = c ^ n * (b * c * b) ^ n := by ring
+    rw [this, hn, mul_zero]
+
+/-- A J-2 commutative ring whose ideals form a chain is Noetherian. -/
+theorem isNoetherianRing_of_isJ2 (h : IsJ2 R) : IsNoetherianRing R := by
+  rcases subsingleton_or_nontrivial R with _ | _
+  · infer_instance
+  have htot : ∀ I J : Ideal R, I ≤ J ∨ J ≤ I := fun I J =>
+    (PreValuationRing.iff_ideal_total.mp inferInstance).total I J
+  have hN := nilradical_isPrime (R := R)
+  have hnil : ∀ x ∈ nilradical R, IsNilpotent x := fun x hx => (mem_nilradical).mp hx
+  by_cases hN0 : nilradical R = ⊥
+  · -- `R` is a valuation domain
+    have hbot : (⊥ : Ideal R).IsPrime := hN0 ▸ hN
+    have : NoZeroDivisors R := ⟨fun {a b} hab => by
+      have := hbot.mem_or_mem (show a * b ∈ (⊥ : Ideal R) by rw [hab]; exact Ideal.zero_mem _)
+      simpa using this⟩
+    have : IsDomain R := NoZeroDivisors.to_isDomain R
+    have : ValuationRing R := {}
+    have := JTwoChain.isPrincipalIdealRing_of_isJ2 h
+    infer_instance
+  by_cases hNm : nilradical R = IsLocalRing.maximalIdeal R
+  · obtain ⟨γ, hγ⟩ := JTwoChain.exists_maximalIdeal_eq_span_of_isJ2 htot
+      (fun x hx => hnil x (hNm ▸ hx)) h
+    refine IsNoetherianRing.of_prime fun P hP => ?_
+    have hle : nilradical R ≤ P := by
+      rw [nilradical_eq_sInf]; exact sInf_le hP
+    have hPm : P = IsLocalRing.maximalIdeal R :=
+      le_antisymm (IsLocalRing.le_maximalIdeal hP.ne_top) (hNm ▸ hle)
+    exact ⟨{γ}, by rw [hPm, hγ, Finset.coe_singleton]⟩
+  · exact absurd h (JTwoChain.not_isJ2_of_chainRing htot (nilradical R) hnil hN0 hNm)
+
+end JTwoValuation
 
 namespace J2Noetherian
 
@@ -491,7 +554,7 @@ theorem isNoetherianRing_of_isReduced_of_isJ2 [IsReduced R] (hJ : IsJ2 R)
   exact isNoetherian_of_injective φ hφ
 
 /-- **T_100754 core.**  An arithmetical (distributive) J-2 ring is Noetherian.  Its local rings are
-J-2 chain rings, hence Noetherian (T_100730); `R_red` is Noetherian
+J-2 chain rings, hence Noetherian (`JTwoValuation.isNoetherianRing_of_isJ2`); `R_red` is Noetherian
 (`isNoetherianRing_of_isReduced_of_isJ2`), so every prime is the radical of a finitely generated
 ideal; then `isNoetherianRing_of_isJ2_of_locally`. -/
 theorem isNoetherianRing_of_isJ2_of_distrib (hJ : IsJ2 R)

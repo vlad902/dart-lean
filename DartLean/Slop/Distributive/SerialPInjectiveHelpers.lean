@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Divisibility.PIRSerial
 public import DartLean.Slop.RingTheorems.T_100870
-public import DartLean.Slop.RingTheorems.T_100174
+public import DartLean.Slop.Distributive.UniserialSemiprimary
 public import DartLean.Slop.Injectivity.PInjectiveArtinian
 
 @[expose] public section
@@ -26,7 +26,7 @@ Two results, both elementwise (no Morita equivalence, no composition lengths):
 * **Left serial ∧ left P-injective ∧ ACC on left annihilators ⟹ quasi-Frobenius**
   (`P_19_of_P_89_left_of_P_77_left_of_P_95_left`).
   1. Rutter (`isArtinianRing_op_of_pInjective`) makes `R` right Artinian, so semiprimary, and a left
-     serial semiprimary ring is left Artinian (`T_100174`).  `R` is right serial by the first result,
+     serial semiprimary ring is left Artinian (`P_63_left_of_P_77_left_of_P_20`).  `R` is right serial by the first result,
      and every local idempotent `e` has `Re` and `eR` uniserial (`lchain_of_P_77_left`, a
      block-condition-free version of `PIRSerial.lchain_of_P_77`).
   2. *`Soc(_R R) ⊆ Soc(R_R)`* (`mul_jacobson_eq_zero_of_jacobson_mul`): if `J y = 0` and
@@ -463,7 +463,7 @@ theorem P_19_of_P_89_left_of_P_77_left_of_P_95_left (h89 : P_89.left R) (h77 : P
   have : IsArtinianRing Rᵐᵒᵖ := isArtinianRing_op_of_pInjective h89 h95
   have h20 : P_20 R := (P_20.symmetric_iff R).mpr (inferInstance : IsSemiprimaryRing Rᵐᵒᵖ)
   have : IsSemiprimaryRing R := h20
-  have : IsArtinianRing R := T_100174 ⟨h77, h20⟩
+  have : IsArtinianRing R := P_63_left_of_P_77_left_of_P_20 ⟨h77, h20⟩
   obtain ⟨k, hk⟩ : IsNilpotent (Ring.jacobson R) := IsSemiprimaryRing.isNilpotent
   obtain ⟨n, c, hc, hcl⟩ := FaithPage.exists_completeOrthogonalIdempotents_isLocalIdempotent R
     IsSemiprimaryRing.isSemisimpleRing fun x hx => ⟨k, by

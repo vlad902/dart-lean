@@ -14,7 +14,7 @@ DaRT sides: `P_24` (semilocal) symmetric, `P_104` (distributive) on the **left**
 principal ideals) on the **right**, conclusion `P_66` (principal ideal ring) on the **left**.
 
 **Proof** (`SemilocalDistACCP.P_66_left`).  `A` has finitely many maximal left ideals, all
-two-sided and completely prime; idempotents are central and `A` is left Bézout (`T_100469_left`).
+two-sided and completely prime; idempotents are central and `A` is left Bézout (`T_100`, `T_100559_left`).
 Induct on the number of maximal left ideals: a nontrivial (central) idempotent splits `A` into two
 corners with fewer maximal left ideals, which inherit all three hypotheses, and left PIR passes to
 finite products.  So let `A` be indecomposable.

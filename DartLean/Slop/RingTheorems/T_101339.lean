@@ -1,9 +1,14 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveChainTwoPrimal
-public import DartLean.Slop.RingTheorems.T_101078
 public import DartLean.Slop.RingProperties.P_34.Meta
 public import DartLean.Slop.RingProperties.P_73.Def
+public import DartLean.Slop.RingTheorems.T_100443
+public import DartLean.Slop.TauCetiBridge.Semiperfect
+public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
+public import DartLean.Slop.Divisibility.PIRNIDecomposition
+public import DartLean.Slop.RingProperties.P_104.Meta
+public import DartLean.Slop.FPF.StronglyRegularFPF
 
 @[expose] public section
 

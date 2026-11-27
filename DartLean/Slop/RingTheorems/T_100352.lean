@@ -5,7 +5,7 @@ public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.RingTheorems.T_11
 public import DartLean.Slop.RingTheorems.T_49
 public import DartLean.Slop.RingTheorems.T_175
-public import DartLean.Slop.RingTheorems.T_100174
+public import DartLean.Slop.Distributive.UniserialSemiprimary
 public import DartLean.Slop.RingTheorems.T_100656
 
 @[expose] public section
@@ -24,7 +24,7 @@ decomposition into primary blocks).  For a primary ring the block decomposition 
 **Statement.**  *"ring is primary AND ring is principal ideal ring on the left <==> ring is primary
 AND ring is serial on the left"* (`T_100352/LOG.yaml`), one-sided, which goes beyond Norton/Asano.
 Their Artinian hypothesis is implied on either side: by primary ∧ left PIR (`T_100656`) and by
-primary ∧ left serial (`T_100174`).  `→` is `PIRSerial.P_77_left_of_isPrincipalIdealRing` (it
+primary ∧ left serial (`P_63_left_of_P_77_left_of_P_20`).  `→` is `PIRSerial.P_77_left_of_isPrincipalIdealRing` (it
 needs no primary hypothesis); `←` is `PrimarySerialPIR.isPrincipalIdealRing_of_P_77_left`
 (elementwise induction over the uniserial summands; primary makes every simple module receive a
 nonzero map from each summand).  The two-sided form is `T_100352_iff`.  Primary cannot be dropped: upper triangular `2 × 2` matrices over a field are
@@ -44,7 +44,7 @@ theorem T_100352 : P_28 R ∧ P_66.left R ↔ P_28 R ∧ P_77.left R :=
     have _ : IsPrincipalIdealRing R := h66
     exact PIRSerial.P_77_left_of_isPrincipalIdealRing
   · intro h77
-    have _ : IsArtinianRing R := T_100174 ⟨h77, (T_175.mp h28).1⟩
+    have _ : IsArtinianRing R := P_63_left_of_P_77_left_of_P_20 ⟨h77, (T_175.mp h28).1⟩
     exact PrimarySerialPIR.isPrincipalIdealRing_of_P_77_left h28 h77
 
 /-- **T_100352** (two-sided, Norton's thesis p. 78, Asano's theorem in the primary case): a

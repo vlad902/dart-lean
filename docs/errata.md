@@ -511,10 +511,9 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
 - **Lean:** all of the following are sorry-free.
   - `T_101325` and `nonzero_ideal_invertible_of_noetherian_prime_rightFPF`
     (`DartLean/Slop/RingTheorems/T_101325.lean`): the one-sided case, as in the Status above.
-  - `T_100253` (`DartLean/Slop/RingTheorems/T_100253.lean`): the two-sided case, a prime ring that is FPF on both
-    sides and Noetherian on both sides is hereditary on both sides.
   - `DartLean.FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`
-    (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`) is the result behind `T_100253`.
+    (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`): the two-sided case, a prime ring that is FPF on both
+    sides and Noetherian on both sides is hereditary on both sides (generalized to semiprime in `T_100549`).
   - Lenagan's step is in `DartLean/Slop/ChainConditions/InvertibleIdealLenagan.lean`.
 - **Published errata / prior reports:** none known. Faticoni 1985, T. G. Faticoni, *Localization in finite-dimensional
   FPF rings*, Pacific J. Math. 134 (1988) 79–99, and Faith 1999 do not mention the gap.
@@ -562,8 +561,7 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
   write x = xz with z ∈ RxR ⊆ Z_l(R); then Rx ∩ l(z) = 0 and l(z) is essential, so x = 0. (For right V-rings this is
   G. O. Michler, O. E. Villamayor, *On rings whose simple modules are injective*, J. Algebra 25 (1973) 185–201, Cor. 2.2 and
   Lemma 2.3(b).) Left nonsingular with finite left dimension gives ACC on left annihilators, so the ring is left Goldie.
-  Lean proves this for right V-rings: `DartLean.P_86_left_of_P_75_right_of_P_85_left` (`DartLean/Slop/Socle/VRingLeftNonsingular.lean`) and
-  `DartLean.T_100314` (a semiprime right V-ring has finite left uniform dimension iff it is left Goldie). There is no repair
+  Lean proves this for right V-rings: `DartLean.P_86_left_of_P_75_right_of_P_85_left` (`DartLean/Slop/Socle/VRingLeftNonsingular.lean`): a right V-ring with finite left uniform dimension is left Goldie. There is no repair
   for the right versions.
 - **Lean (sorry-free):** `Slop/Counterexamples/Baccella1980Lemma43.lean`: `DartLean.not_baccella1980_lemma43` (prime ∧ fully
   right idempotent ⟹ right nonsingular is false) and `DartLean.not_baccella1980_lemma43_P_16` (the same for Courter's fully

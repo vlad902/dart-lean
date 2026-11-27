@@ -18,11 +18,11 @@ namespace DartLean
 commutative-only).  A linearly compact ring is semiperfect, so `R` is a finite product of local
 rings `R ⧸ (1 - e)`, each J-2, linearly compact and with ACC on annihilators; take `R` local.
 Put `N = 𝔪^ω = ⋂ₙ 𝔪ⁿ`.
-1. `R ⧸ N` is Noetherian and `𝔪`-adically complete, and `N = 𝔪 N` (as for `T_101266`).
+1. `R ⧸ N` is Noetherian and `𝔪`-adically complete, and `N = 𝔪 N`.
 2. `N` lies in every prime `P`: `R ⧸ P` is a J-2 linearly compact domain, so `(𝔪/P)^ω = 0`.
    So `N` is nil, hence nilpotent by Herstein–Small (ACC on annihilators on both sides).
-3. `N_P = P N_P` at every prime `P` (the DVR-layer argument behind `T_101266`, which needs no
-   domain hypothesis), hence `(Nʲ)_P = P (Nʲ)_P`.
+3. `N_P = P N_P` at every prime `P` (the DVR-layer argument for J-2 linearly compact
+   domains, which needs no domain hypothesis), hence `(Nʲ)_P = P (Nʲ)_P`.
 4. If `Nʲ⁺¹ = 0` with `j ≥ 1`, then `M = Nʲ` is killed by `N`, and by induction on the height
    of `P / N` in `R ⧸ N` every `M_P` is `0`: if `M_Q = 0` for all `Q ⊊ P`, each `y ∈ M` has
    `s Pᵏ y = 0` for some `s ∉ P`; ACC on annihilators makes `ann (Pᵏ)` stabilise at some `K`,

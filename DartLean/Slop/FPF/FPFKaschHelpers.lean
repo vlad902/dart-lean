@@ -641,7 +641,7 @@ theorem injective_of_P_81_right (hfpf : P_79.{u}.left R) (h24 : P_24 R)
     (hK : P_81.right R) : Module.Injective R R :=
   injective_of_kaschElems hfpf h24 (kaschElems_of_P_81_right hK)
 
-/-! ### One block: a nonzero socle makes the ring Kasch (T_100644) -/
+/-! ### One block: a nonzero socle makes the ring Kasch (T_100651) -/
 
 /-- When `R ⧸ J` is a simple ring, the core `{x | x R ⊆ m}` of a maximal left ideal is `J`. -/
 theorem forall_mul_mem_iff (hs : IsSimpleRing (R ⧸ Ring.jacobson R)) {m : Ideal R}
@@ -689,13 +689,6 @@ theorem P_81_left_of_P_30_of_P_100 (h30 : P_30 R) (h100 : P_100.left R) :
   obtain ⟨w, -, hw0, hlw⟩ := MinInjKasch.exists_mem_span_leftAnn_eq h30.2 hm hk (fun x => by
     rw [forall_mul_mem_iff h30.1 hm, MinInjHelpers.forall_mul_mul_eq_zero_iff h30.1 hk])
   exact ⟨w, hw0, fun x hx => (hlw x).mpr hx⟩
-
-/-- **T_100644, left-handed core**: one block ∧ left FPF ∧ nonzero right socle ⟹ left
-self-injective (one block with right socle is right Kasch, then `injective_of_P_81_right`). -/
-theorem injective_of_P_30_of_P_100_right (hfpf : P_79.{u}.left R) (h30 : P_30 R)
-    (h100 : P_100.right R) : Module.Injective R R :=
-  injective_of_P_81_right hfpf h30.2
-    (P_81_left_of_P_30_of_P_100 (R := Rᵐᵒᵖ) (P_30.symmetric h30) h100)
 
 end FPFKasch
 

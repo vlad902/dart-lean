@@ -23,11 +23,12 @@ product of bounded Dedekind prime rings.
   (`FPFNoetherianSemiprime.P_79_left_corner`: for an `eR`-module `M`, use the faithful `R`-module
   `M × R ⧸ Re`).
 * A directly irreducible semiprime left FPF ring is prime (Faith–Page 3.4(1),
-  `FPFGoldie.P_9_of_fpf_of_P_38`), so each factor is hereditary on both sides by T_100253
+  `FPFGoldie.P_9_of_fpf_of_P_38`), so each factor is hereditary on both sides
   (`FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`), and a finite product of hereditary
   rings is hereditary (`MP_5_P_70`).
 
-FPF and Noetherian are assumed on both sides because T_100253 needs them (see `T_100253`). -/
+FPF and Noetherian are assumed on both sides because
+`FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime` needs them (see `docs/errata.md`). -/
 
 variable {R : Type u} [Ring R]
 

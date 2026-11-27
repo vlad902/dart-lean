@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Divisibility.PIRSerial
 public import DartLean.Slop.RingTheorems.T_80
-public import DartLean.Slop.RingTheorems.T_100174
+public import DartLean.Slop.Distributive.UniserialSemiprimary
 public import DartLean.RingProperties.P_66.Def
 
 @[expose] public section
@@ -24,9 +24,9 @@ It is assembled from two sharper halves:
 
 * `T_100200_forward` — *right principal ideal ring ∧ left serial ∧ right Artinian ⟹ QF*
   (side codes `3 ∧ 2 ∧ 3 ⟹ 0`, no separate row).  Right seriality and left Artinianity are dropped
-  from the hypotheses: they follow (right serial from `PIRSerial.P_77_left_of_isPrincipalIdealRing` on `Rᵐᵒᵖ`, left Artinian from
-  `T_100174`; for the same reason the DaRT engine already derives it from `LOG.yaml` plus
-  `T_100836`/`T_100174`, so it gets no row).  Proof (`PIRSerial.P_19_of_serial`): the right principal ideal ring hypothesis gives
+  from the hypotheses: they follow (right serial from `PIRSerial.P_77_left_of_isPrincipalIdealRing`
+  on `Rᵐᵒᵖ`, left Artinian from `P_63_left_of_P_77_left_of_P_20`).  Proof
+  (`PIRSerial.P_19_of_serial`): the right principal ideal ring hypothesis gives
   the *block condition* `e R f ⊆ J ⟹ e R f = 0` for idempotents (a cancellation count in `R/J`,
   `PIRSerial.mul_eq_zero_of_forall_mul_mem_jacobson`); with it, local idempotents are either
   orthogonal blocks or isomorphic, the corner socles of the local corners `eRe` agree, and the left
@@ -50,7 +50,7 @@ theorem T_100200_forward :
   have : IsArtinianRing Rᵐᵒᵖ := h63
   have : IsPrincipalIdealRing Rᵐᵒᵖ := h66
   have h20 : P_20 Rᵐᵒᵖ := (inferInstance : IsSemiprimaryRing Rᵐᵒᵖ)
-  have : IsArtinianRing R := T_100174 ⟨h77, (P_20.symmetric_iff R).mpr h20⟩
+  have : IsArtinianRing R := P_63_left_of_P_77_left_of_P_20 ⟨h77, (P_20.symmetric_iff R).mpr h20⟩
   exact PIRSerial.P_19_of_serial
     (PIRSerial.blockCond_of_op (PIRSerial.blockCond_of_isPrincipalIdealRing (R := Rᵐᵒᵖ))) h77
     (PIRSerial.P_77_left_of_isPrincipalIdealRing (R := Rᵐᵒᵖ))

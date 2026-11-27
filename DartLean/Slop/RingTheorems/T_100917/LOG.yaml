@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,94)
-hyps: ring_deduced("has",0,27) AND ring_deduced("has",2,85) AND ring_deduced("has",2,67) AND ring_deduced("has",3,94)
-readable: ring is stable range 1 AND ring is finite uniform dimension on the left AND ring is Bezout on
-  the left AND ring is Ore ring on the right ===> ring is Ore ring on the left
-symmetric: false
-variety: 0

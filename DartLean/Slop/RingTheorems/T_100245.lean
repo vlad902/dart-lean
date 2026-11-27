@@ -1,7 +1,11 @@
 module
 
 public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
-public import DartLean.Slop.RingTheorems.T_100129
+public import DartLean.Slop.CSContinuous.SemiperfectContinuous
+public import DartLean.Slop.CSContinuous.QuasiContinuousSemiperfect
+public import DartLean.Slop.RingTheorems.T_102
+public import DartLean.Slop.RingTheorems.T_138
+public import DartLean.Slop.RingTheorems.T_151
 
 @[expose] public section
 
@@ -22,9 +26,11 @@ right continuous ring is semiperfect and a finite direct sum of uniform right id
 (`CSOrthFinite.inf_ne_bot_of_le_span`); 4.23 (2)'s proof uses only that.  With DaRT's other rules
 it gives `T_100245_continuous`.
 
-Proof (left-handed).  Semiperfect: `T_100129_left` (⇐) with continuous ⟹ quasi-continuous
-(`T_138`), orthogonally finite ⟹ Dedekind-finite (`T_151`) and C2 + Dedekind-finite ⟹ co-Hopfian
-(`p83_left_of_isC2Ring`).  Uniform dimension: `1` splits into finitely many orthogonal primitive
+Proof (left-handed).  Semiperfect (Nicholson–Yousif, *Quasi-Frobenius Rings*, Theorem 4.27):
+continuous ⟹ quasi-continuous (`T_138`) ⟹ annihilator splitting (`isAnnSplitRing_of_p109`);
+orthogonally finite ⟹ Dedekind-finite (`T_151`), and C2 + Dedekind-finite ⟹ co-Hopfian
+(`p83_left_of_isC2Ring`); these give semiperfect
+(`QuasiContinuousSemiperfect.isSemiperfectRing_and_jacobson_le_singular`).  Uniform dimension: `1` splits into finitely many orthogonal primitive
 idempotents and each `R eᵢ` is uniform (`CSOrthFinite.P_85_left_of_isCSRing`). -/
 
 variable {R : Type u} [Ring R]
@@ -32,7 +38,10 @@ variable {R : Type u} [Ring R]
 /-- Left-handed `T_100245_continuous`. -/
 theorem T_100245_left : P_39 R ∧ P_92.left R → P_25 R ∧ P_85.left R := by
   rintro ⟨h39, hc⟩
-  refine ⟨(T_100129_left.mpr ⟨T_138 hc, h39, p83_left_of_isC2Ring hc.2 (T_151 h39)⟩).1, ?_⟩
+  obtain ⟨hsp, -, -⟩ := QuasiContinuousSemiperfect.isSemiperfectRing_and_jacobson_le_singular
+    (isAnnSplitRing_of_p109 (T_138 hc)) h39 (p83_left_of_isC2Ring hc.2 (T_151 h39))
+  have hsp' := isSemiperfectRing_iff_isArtinianRing.mp hsp
+  refine ⟨⟨hsp'.1, idempotentsLiftModJacobson_iff.mp hsp'.2⟩, ?_⟩
   exact CSOrthFinite.P_85_left_of_isCSRing h39 hc.1
 
 /-- Tuganbaev's Corollary 4.22 (3): `P_39 ∧ P_92.right ⟹ P_25 ∧ P_85.right`. -/

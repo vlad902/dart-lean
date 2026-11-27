@@ -2,8 +2,13 @@ module
 
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_36.Meta
-public import DartLean.Slop.RingTheorems.T_101078
+public import DartLean.Slop.ChainConditions.ACCPCorner
 public import Mathlib.Tactic.ENatToNat
+public import DartLean.Slop.RingTheorems.T_100813
+public import DartLean.Slop.RingTheorems.T_100443
+public import DartLean.Slop.TauCetiBridge.Semiperfect
+public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
+public import DartLean.Slop.RingProperties.P_104.Meta
 
 @[expose] public section
 
@@ -19,7 +24,7 @@ namespace DartLean
 2. *Reduction to local.*  A semiperfect ring has a complete set of orthogonal local idempotents
    (`DuoPInjective.exists_completeOrthogonalIdempotents_of_P_25`); being central, they split `R`
    as a finite product of local corner rings, each left distributive (`MP_7_P_104`) with right
-   ACCP (`T101078.P_88_right_corner`).  Symmetric passes to finite products (`MP_5_P_36`).
+   ACCP (`ACCPCorner.P_88_right_corner`).  Symmetric passes to finite products (`MP_5_P_36`).
 3. *Local factor.*  A local left distributive ring is a left chain ring (Stephenson,
    `DistributiveCrossNoeth.P_76_left_of_local`), and with right ACCP every nonzero element is
    `w pᵏ` with `w` a unit (the T_100813 argument, `ChainACCP.exists_forall_eq_unit_mul_pow`).
@@ -136,7 +141,7 @@ theorem P_36_left (h25 : P_25 R) (hd : P_104.left R) (h88 : P_88.right R) : P_36
     · exact ⟨0⟩
   have hfac : ∀ i, P_36 (hco.idem i).Corner := fun i => by
     obtain ⟨he, hl⟩ := isLocalIdempotent_iff.mp (hloc i)
-    exact P_36_of_local (MP_7_P_104 he hd) (T101078.P_88_right_corner he h88)
+    exact P_36_of_local (MP_7_P_104 he hd) (ACCPCorner.P_88_right_corner he h88)
   have hprod : P_36 (∀ a : ULift.{u} (Fin n), (hco.idem (Equiv.ulift a)).Corner) :=
     MP_5_P_36 (fun a => (hco.idem (Equiv.ulift a)).Corner) fun a => hfac _
   exact P_36.well_defined (((RingEquiv.piCongrLeft (fun i => (hco.idem i).Corner)

@@ -23,7 +23,7 @@ namespace SimpleInjectiveRules
 /-! # Sufficient conditions for simple-injectivity (`P_107`)
 
 Left-handed cores of the rules in `DartLean/Slop/RingTheorems/T_100416.lean`, `T_100420.lean`, `T_100421.lean`,
-`T_100423.lean`, `T_100424.lean` and `T_100427.lean`.
+`T_100423.lean` and `T_100427.lean`.
 
 * `P_107_left_of_P_75_left` — a left V ring is left simple-injective (Villamayor, Lam *Lectures*
   (3.75)): the simple image is an injective module.
@@ -82,7 +82,7 @@ theorem P_107_left_of_isSimpleRing [IsSimpleRing R] : P_107.left R := by
     exact P_107_left_of_isSemisimpleRing
 
 
-/-! ### T_100424: left uniserial and right duo -/
+/-! ### Left uniserial and right duo -/
 
 /-- A right duo ring (`P_84.right`): `r t ∈ t R` for all `r, t`. -/
 theorem exists_mul_eq_of_P_84_right (h : P_84.right R) (r t : R) : ∃ c : R, r * t = t * c := by

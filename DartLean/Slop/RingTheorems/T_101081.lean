@@ -19,7 +19,7 @@ namespace DartLean
    applied to `Rᵐᵒᵖ`, with `R / N` a domain).
 3. *`Q = C⁻¹R` is QF* (`DuoIN.QL.P_19`): `Q` is local with nilpotent radical, right Noetherian
    (contraction of right ideals), hence right Artinian; right uniform; left IN (left IN of `R`
-   through right fractions).  Then `T_158`, `T_100129`, `T_7`, `T_100155`.
+   through right fractions).  Then `T_158`, `T_100823`, `T_7`, `T_100155`.
 4. *Pull-back* (`DuoIN.QL.P_106_right_of_left`): for right ideals `T, T'` and `x (T ∩ T') = 0`,
    `x` kills `TQ ∩ T'Q`, so right IN of `Q` gives `x = ξ + η` with `ξ ∈ X = l_Q(TQ)`,
    `η ∈ Y = l_Q(T'Q)`; `X`, `Y` are two-sided (`Q` left duo).  Left IN of `R` for the left ideals

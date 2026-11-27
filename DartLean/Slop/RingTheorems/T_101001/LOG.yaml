@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,109)
-hyps: ring_deduced("has",0,10) AND ring_deduced("has",3,79)
-readable: ring is reduced AND ring is finitely pseudo-Frobenius on the right ===> ring is
-  quasi-continuous on the right
-symmetric: false
-variety: 0

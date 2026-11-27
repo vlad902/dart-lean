@@ -234,7 +234,7 @@ theorem P_36_P_109_left (hd : P_104.left B) (h88 : P_88.right B) (h86 : P_86.lef
     rw [this, h2, add_zero]
     exact (hQmin i).1.mul_right _ (hQe i)
   refine P_36_P_105_of_factor (MP_7_P_104 (hco.idem i) hd)
-    (T101078.P_88_right_corner (hco.idem i) h88) (isCP_image π hπsurj (hQmin i).1 hker) ?_ ?_
+    (ACCPCorner.P_88_right_corner (hco.idem i) h88) (isCP_image π hπsurj (hQmin i).1 hker) ?_ ?_
   · -- the image of `Q i` is nil
     rintro _ ⟨q, hq, rfl⟩
     have hm : e i * q * e i ∈ NN F := fun P hP => by

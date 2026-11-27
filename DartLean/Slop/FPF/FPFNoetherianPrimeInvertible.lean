@@ -32,7 +32,7 @@ the correct sides.  `Q` is the classical quotient ring (`GoldieQuotient`), `ι :
 * `hereditary_of_fpf_noetherian_prime` — the **two-sided FPF** version (Faith–Page 3.24/4.10).
 
 The **one-sided** statement (right FPF alone) would need exactly left boundedness on top of
-this; it is not proved (see `T_100253`'s docstring and `docs/errata.md`).
+this; it is not proved (see `docs/errata.md`).
 -/
 
 namespace DartLean

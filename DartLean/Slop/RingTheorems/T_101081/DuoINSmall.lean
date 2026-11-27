@@ -15,7 +15,7 @@ bundled in `DuoIN.QL`, a version of `DuoIN.QS` with right Ore in place of right 
 The classical quotient ring `Q = C⁻¹R` (Mathlib's `OreLocalization`) has left and right fractions,
 is local with nilpotent radical, left duo, right Noetherian (contraction of right ideals), hence
 right Artinian; it is right uniform, and left IN when `R` is.  The base chain (`T_158`,
-`T_100129`, `T_7`, `T_100155`) then makes `Q` QF (`DuoIN.QL.P_19`), and right IN of `Q` together
+`T_100823`, `T_7`, `T_100155`) then makes `Q` QF (`DuoIN.QL.P_19`), and right IN of `Q` together
 with the right duality `r(l(Y)) = Y` of `Q` pulls back to right IN of `R` through left IN of `R`
 (`DuoIN.QL.P_106_right_of_left`).
 
@@ -342,7 +342,7 @@ theorem P_106_left (σ : QL R) (h106 : P_106.left R) : P_106.left σ.Q := by
   · rintro ⟨b, c, hb, hc, rfl⟩ x hx
     rw [mul_add, hb x (Submodule.mem_inf.mp hx).1, hc x (Submodule.mem_inf.mp hx).2, add_zero]
 
-/-- **`Q` is QF**: local, right Artinian, left IN and right uniform (`T_158`, `T_100129`, `T_7`,
+/-- **`Q` is QF**: local, right Artinian, left IN and right uniform (`T_158`, `T_100823`, `T_7`,
 `T_100155`). -/
 theorem P_19 (σ : QL R) (h106 : P_106.left R) (h64 : P_64.right R)
     (hU : ∀ T T' : Ideal Rᵐᵒᵖ, T ≠ ⊥ → T' ≠ ⊥ → T ⊓ T' ≠ ⊥) : P_19 σ.Q := by
@@ -355,7 +355,7 @@ theorem P_19 (σ : QL R) (h106 : P_106.left R) (h64 : P_64.right R)
   have h109 : P_109.left σ.Q := T_158 h106Q
   have h83 : P_83.left σ.Q :=
     (RingProperty.left_iff_right_op (P := P_83) σ.Q).mpr (P_83_right_of_isArtinianRing (R := σ.Qᵐᵒᵖ))
-  have h92 : P_92.left σ.Q := (T_100129_left.mpr ⟨h109, P_39_of_isLocalRing, h83⟩).2
+  have h92 : P_92.left σ.Q := T_100823 ⟨h109, h83⟩
   have h89 : P_89.left σ.Q := T_7 (‹IsArtinianRing σ.Qᵐᵒᵖ› : P_63.right σ.Q)
   have h110 : P_110.right σ.Q := fun I hI =>
     ⟨⊤, ⟨⊥, isCompl_top_bot⟩, le_top, fun K _ hK => σ.inf_ne_bot hU hI hK⟩

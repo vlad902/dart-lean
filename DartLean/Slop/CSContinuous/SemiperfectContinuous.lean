@@ -11,7 +11,7 @@ namespace DartLean
 
 /-! # Semiperfect continuous rings (Nicholson–Yousif, Theorem 4.27)
 
-Engine for `T_100129`.  Everything is left-handed.
+Everything is left-handed.
 
 * `isAnnSplitRing_of_p109` — **N&Y Theorem 6.31, (1) ⟹ (4)**: a left quasi-continuous ring has
   the annihilator-splitting property `IsAnnSplitRing` (the converse is `p109_of_annSplit`).

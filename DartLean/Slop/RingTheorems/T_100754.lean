@@ -16,7 +16,7 @@ namespace DartLean
 **Proof** (`J2Noetherian.isNoetherianRing_of_isJ2_of_distrib`).  Let `R` be commutative with
 distributive ideal lattice (`P_159`) and J-2.
 1. Every `R_P` is a chain ring (Jensen; `Arithmetical.total_of_isLocalRing`) and J-2, hence
-   Noetherian (T_100730, `JTwoValuation.isNoetherianRing_of_isJ2`).
+   Noetherian (`JTwoValuation.isNoetherianRing_of_isJ2`).
 2. `S = R_red` is Noetherian.  In an arithmetical ring the primes below a prime form a chain, so
    no prime contains two minimal primes.  IDEM at a minimal prime `P` of the reduced J-2 ring `S`
    gives `f_P ∉ P` with `D(f_P) ⊆ V(P)`; for distinct minimal primes `f_P f_{P'} = 0`.  An

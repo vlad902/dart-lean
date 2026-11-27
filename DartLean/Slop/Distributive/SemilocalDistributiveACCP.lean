@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
-public import DartLean.Slop.RingTheorems.T_100469
+public import DartLean.Slop.RingTheorems.T_100
+public import DartLean.Slop.RingTheorems.T_100559
 public import DartLean.Slop.RingTheorems.T_221
 public import DartLean.Slop.RingProperties.P_24.Meta
 public import DartLean.Slop.RingProperties.P_66.Meta
@@ -18,7 +19,7 @@ namespace DartLean
 Engine of `T_101329`.  `A` is **semilocal** (`P_24`), **left distributive** (`P_104.left`) and
 has **ACC on principal right ideals** (`P_88.right`).  Then `A` has finitely many maximal left
 ideals, each two-sided and completely prime (`DistributiveUniformDim.isCP_of_isMaximal`), all
-idempotents are central, and `A` is left Bézout (`T_100469_left`).  "cp" means completely prime
+idempotents are central, and `A` is left Bézout (`T_100`, `T_100559_left`).  "cp" means completely prime
 two-sided ideal.
 
 * `exists_back`: right ACCP stops any chain `x = y m` (`y` again of the same kind) at a step
@@ -634,7 +635,7 @@ theorem P_66_left_of_indecomposable [Nontrivial A] (h24 : P_24 A) (hd : P_104.le
     P_66.left A := by
   classical
   have hfin := finite_isMaximal_of_P_24 hd h24
-  have hb : P_67.left A := T_100469_left h24 hd
+  have hb : P_67.left A := T_100559_left ⟨hd, T_100 h24⟩
   by_cases hloc : ∃ M₀ : Ideal A, M₀.IsMaximal ∧ ∀ M : Ideal A, M.IsMaximal → M = M₀
   · obtain ⟨M₀, hM₀, hall⟩ := hloc
     have : IsLocalRing A := isLocalRing_of_forall_subset (isCP_of_isMaximal hd hM₀)
@@ -723,7 +724,7 @@ theorem P_66_left_aux (n : ℕ) : ∀ (A : Type u) [Ring A],
       (hco.ringEquivOfIsMulCentral hcen) fun i => ?_
     exact ih _ (hn ▸ ncard_lt_of_corner hco hcen (finite_isMaximal_of_P_24 hd h24) i (hne i)) _
       rfl (MP_7_P_24 (hco.idem i) h24) (MP_7_P_104 (hco.idem i) hd)
-      (T101078.P_88_right_corner (hco.idem i) h88)
+      (ACCPCorner.P_88_right_corner (hco.idem i) h88)
   · push Not at hdec
     exact P_66_left_of_indecomposable h24 hd h88 fun e he => by
       by_contra h

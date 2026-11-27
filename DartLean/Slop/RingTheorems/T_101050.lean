@@ -26,9 +26,10 @@ Bass's Theorem P (right perfect ⟹ DCC on principal left ideals), of which it i
    By uniseriality `xₖ₊₁ ∈ R xₖ` and `xₖ ∉ R xₖ₊₁`, so `xₖ₊₁ = jₖ xₖ` with `jₖ ∈ J`, and
    `xₙ₊₁ = jₙ ⋯ j₀ x₀ ≠ 0`: the sequence `(jₖ)` violates right T-nilpotency (DaRT's wording,
    `P_97.right`).  So every uniserial left `R`-module is Artinian (`T101050.isArtinian_of_chain`).
-4. `R` is a finite sum of uniserial left ideals, hence left Artinian (as in `T_100174`).
+4. `R` is a finite sum of uniserial left ideals, hence left Artinian (as in
+   `P_63_left_of_P_77_left_of_P_20`).
 
-This generalizes `T_100174`
+This generalizes `P_63_left_of_P_77_left_of_P_20`
 (semiprimary ⟹ nilpotent radical ⟹ right T-nilpotent radical). -/
 
 namespace T101050

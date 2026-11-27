@@ -16,8 +16,8 @@ namespace DartLean
 /-! # Semiprime Noetherian FPF rings (Faticoni 1985, Thm 2.4, semiprime half)
 
 A ring that is semiprime, Noetherian on both sides and FPF on both sides is a finite product of
-prime rings, each again Noetherian and FPF on both sides; by T_100253 each factor is hereditary on
-both sides, hence so is the ring.
+prime rings, each again Noetherian and FPF on both sides; each factor is hereditary on both sides
+(`FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`), hence so is the ring.
 
 * `FPFNoetherianSemiprime.prime_of_directlyIrreducible` — directly irreducible ∧ semiprime ∧
   FPF ∧ Noetherian ⟹ prime.  This is Faith–Page 3.4(1) (`FPFGoldie.P_9_of_fpf_of_P_38`), which

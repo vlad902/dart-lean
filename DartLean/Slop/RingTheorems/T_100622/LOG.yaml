@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,107)
-hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,95) AND ring_deduced("has",2,96)
-readable: ring is finitely pseudo-Frobenius on the right AND ring is principally injective on
-  the right AND ring is quasi-duo on the left ===> ring is simple-injective on the right
-symmetric: false
-variety: 0

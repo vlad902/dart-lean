@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Valuation.NormalGoldmanGlobal
-public import DartLean.Slop.RingTheorems.T_100469
+public import DartLean.Slop.RingTheorems.T_100
+public import DartLean.Slop.RingTheorems.T_100559
 public import DartLean.Slop.RingTheorems.T_100577
 public import DartLean.Slop.RingProperties.P_169.Def
 public import DartLean.Slop.Valuation.FGCSemilocal
@@ -16,7 +17,7 @@ namespace DartLean
 /-! # `T_101193` — almost maximal ∧ normal ∧ Goldman domain ⟹ FGC ∧ semilocal
 
 **Strengthening.**  The rule was found as "⟹ arithmetical (`P_159`)".  The proof gives more: `R` is
-semilocal, hence (semilocal + distributive, `T_100469`) Bézout, hence (Bézout + almost maximal,
+semilocal, hence (semilocal ⟹ top regular, `T_100`; top regular + distributive, `T_100559`) Bézout, hence (Bézout + almost maximal,
 `T_100577`, Brandal) FGC.  FGC implies arithmetical in the rule base, so `P_168 ∧ P_24` subsumes the
 original conclusion.
 
@@ -58,7 +59,7 @@ theorem T_101193_semilocal {R : Type u} [Ring R] :
   have hdvd := NormalGoldman.dvd_pow_of_isLocalization_away hloc
   have h24 : P_24 R := P_24_of_finite_maximal (NormalGoldman.finite_setOf_isMaximal hq hv hdvd)
   have h104 : P_104.left R := NormalGoldman.distrib_of_almostMaximal_goldman hq hv hdvd
-  exact ⟨T_100577 ⟨T_100469_left h24 h104, h174⟩, h24⟩
+  exact ⟨T_100577 ⟨T_100559_left ⟨h104, T_100 h24⟩, h174⟩, h24⟩
 
 /-- **T_101193** (`0:169 ∧ 0:127 ∧ 0:145 ⟹ 0:168`): an integrally closed almost maximal Goldman
 domain is FGC. -/

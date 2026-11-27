@@ -20,7 +20,7 @@ on the right"*.  Left Noetherian is implied by semiprime ∧ PI ∧ right Noethe
 **Source.**  None found (this project's proof).  It is the PI case of the one-sided statement
 "Noetherian prime right FPF ⟹ hereditary" claimed by C. Faith and S. Page, *FPF Ring Theory:
 Faithful Modules and Generators of Mod-R*, LMS Lecture Note Series 88, Cambridge University
-Press (1984), Theorem 4.6, whose printed proof has a gap (see `T_100253`).
+Press (1984), Theorem 4.6, whose printed proof has a gap (see `docs/errata.md`).
 
 **Proof.**  The only missing input for the one-sided statement is left boundedness
 (`FPFNoetherianPrime.hereditary_of_rightFPF_of_leftBounded`: right FPF + left bounded +

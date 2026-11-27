@@ -26,7 +26,7 @@ Theorem 13 needs IN on *both* sides).
    gives `J = ∑ R uᵢ` (Nakayama via T-nilpotence), monomials in the `uᵢ` span `Jⁿ` (duo), and
    König's lemma on nonzero monomials contradicts T-nilpotence unless some `Jᴺ = 0`.  So `R` is
    semiprimary with f.g. radical, hence left Noetherian and left Artinian (Hopkins–Levitzki).
-5. *QF* (`DuoIN.P_19_of_isArtinianRing`): the base chain `T_158`, `T_157`, `T_100586`, `T_100129`,
+5. *QF* (`DuoIN.P_19_of_isArtinianRing`): the base chain `T_158`, `T_157`, `T_100586`, `T_100823`,
    `T_7`, `T_100155`.
 -/
 

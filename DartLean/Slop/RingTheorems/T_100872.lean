@@ -23,7 +23,7 @@ left P-injectivity (`T_475_mirror`), and left Noetherian only through ACC on lef
 
 **Proof** (`SerialPInj.P_19_of_P_89_left_of_P_77_left_of_P_95_left`).
 1. Rutter: `R` is right Artinian, hence semiprimary; left serial + semiprimary ⟹ left Artinian
-   (`T_100174`).  `R` is right serial (`T_100871`), and every local idempotent `e` has `Re`, `eR`
+   (`P_63_left_of_P_77_left_of_P_20`).  `R` is right serial (`T_100871`), and every local idempotent `e` has `Re`, `eR`
    uniserial.
 2. `J y = 0 ⟹ y J = 0`: for `y = c y` with `c` local, `R y` is simple, so `y j ≠ 0` would give
    `l(y j) = l(y)` and, by P-injectivity, `y = y j t`, i.e. `y = 0`.

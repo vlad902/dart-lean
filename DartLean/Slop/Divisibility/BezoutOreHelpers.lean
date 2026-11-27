@@ -14,7 +14,7 @@ universe u
 
 namespace DartLean
 
-/-! # Bezout ⟹ Ore criteria (T_100916, T_100917, T_100921)
+/-! # Bezout ⟹ Ore criteria (T_100921, T_101287, T_101288)
 
 * `exists_mul_eq_mul_ne_zero`: finite left uniform dimension makes `R y` essential whenever
   `l(y) = 0` (the left ideal `R y ≅ R` has full uniform dimension).
@@ -25,8 +25,8 @@ namespace DartLean
   meets `l(d)` trivially), so `α x + β y = 1`; stable range 1 gives a unit `u = x + t β y`, so
   `a = u d - t β s`, and `s' = y u⁻¹` (regular by the hypothesis) has
   `s' a = (1 - y u⁻¹ t β) s`.
-* `H_of_P_85_right` (T_100916) and `H_of_P_94_right` (T_100917) supply the hypothesis of
-  `P_94_left_of_sb`.
+* `H_of_P_85_right` (T_101287) and `H_of_P_94_right` (T_101288) supply the regularity hypothesis
+  used by `P_94_left_of_sb` and `P_94_left_of_saturation`.
 * Left chain rings (T_100921): `exists_common_ann`, `exists_ann_mul`, `exists_max`,
   `colInj_of_rowInj` (a square matrix killed by no nonzero row vector is killed by no nonzero
   column vector, given `l(a) = 0 ⟹ r(a) = 0` in the ring), and `rightReg_of_leftReg`
@@ -136,7 +136,7 @@ theorem P_94_left_of_sb (h27 : P_27 R) (hdim : HasFiniteUniformDimension R R) [I
   rw [ha, mul_sub, ← mul_assoc, mul_assoc y, Units.inv_mul, mul_one, hy]
   noncomm_ring
 
-/-- **T_100916 core**: with finite right uniform dimension, `d R` is essential for regular `d`, so
+/-- With finite right uniform dimension, `d R` is essential for regular `d`, so
 `y d` regular forces `r(y) = 0`. -/
 theorem H_of_P_85_right (hdim : HasFiniteUniformDimension Rᵐᵒᵖ Rᵐᵒᵖ) (d y : R)
     (hd : d ∈ nonZeroDivisors R) (hyd : y * d ∈ nonZeroDivisors R) (w : R) (hw : y * w = 0) :
@@ -148,7 +148,7 @@ theorem H_of_P_85_right (hdim : HasFiniteUniformDimension Rᵐᵒᵖ Rᵐᵒᵖ)
     rw [mul_assoc, hpq, ← mul_assoc, hw, zero_mul])
   exact hne (by rw [this, mul_zero])
 
-/-- **T_100917 core**: the right Ore condition at `(d, w)` gives `w d' = d w'` with `d'` regular, so
+/-- The right Ore condition at `(d, w)` gives `w d' = d w'` with `d'` regular, so
 `y d` regular forces `r(y) = 0`. -/
 theorem H_of_P_94_right (hore : P_94.right R) (d y : R)
     (hd : d ∈ nonZeroDivisors R) (hyd : y * d ∈ nonZeroDivisors R) (w : R) (hw : y * w = 0) :

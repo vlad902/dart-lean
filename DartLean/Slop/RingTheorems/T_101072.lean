@@ -15,12 +15,10 @@ namespace DartLean
 
 /-! # `T_101072` — quasi-duo (L) ∧ FPF (R) ∧ P-injective (R) ⟹ self-injective (R)
 
-The same-side variant is `T_101071`.
-
 **Citation.** None: a search of DaRT's publications and the held FPF / P-injective literature
 found no statement of this rule; the proof is this project's own.
 
-**Proof** (left-handed, `FPFPInjTop.injective_of_topStronglyRegular`).  As `T_101071`: quasi-duo on
+**Proof** (left-handed, `FPFPInjTop.injective_of_topStronglyRegular`).  Quasi-duo on
 either side makes `R ⧸ J` reduced (`FPFTopSR.mem_jacobson_of_mul_self`), and "`R ⧸ J` reduced"
 passes to `Rᵐᵒᵖ` (`FPFPInjTop.mem_jacobson_of_mul_self_op`).  Top regular is implied by the other
 hypotheses: right FPF ∧ left quasi-duo ⟹ right quasi-continuous (`T_101304`), hence right CS

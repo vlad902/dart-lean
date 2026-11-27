@@ -11,7 +11,7 @@ public import DartLean.Slop.Completion.AdicCompletionLinearlyCompact
 
 /-! # J-2 linearly compact domains are Noetherian
 
-Shared statements for `T_101266` (J-2 ∧ linearly compact ∧ domain ⟹ Noetherian) and the rules
+Shared statements for J-2 ∧ linearly compact ∧ domain ⟹ Noetherian and the rules
 built on it (`T_101267`, `T_101268`: every `R ⧸ p` of a J-2 linearly compact ring is a complete
 Noetherian local domain).
 
@@ -301,7 +301,7 @@ theorem isNoetherianRing_and_isAdicComplete_of_isJ2_of_P_170 [IsDomain D] (hJ : 
     rwa [h0, Ideal.mem_bot] at this
   exact { toIsHausdorff := hH, toIsPrecomplete := isPrecomplete_of_P_170 hLC _ }
 
-/-- **T_101266 core.**  A J-2 linearly compact commutative domain is Noetherian. -/
+/-- **Core.**  A J-2 linearly compact commutative domain is Noetherian. -/
 theorem isNoetherianRing_of_isJ2_of_P_170_of_isDomain [IsDomain D] (hJ : IsJ2 D)
     (hLC : P_170.left D) : IsNoetherianRing D :=
   (isNoetherianRing_and_isAdicComplete_of_isJ2_of_P_170 hJ hLC).2.1

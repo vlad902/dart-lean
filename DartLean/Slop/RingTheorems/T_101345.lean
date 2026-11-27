@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101346
-public import DartLean.Slop.RingTheorems.T_101078
 public import DartLean.Slop.RingTheorems.T_101158
 public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.RingTheorems.T_100002
@@ -11,6 +10,7 @@ public import DartLean.Slop.RingProperties.P_19.Meta
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
+public import DartLean.Slop.RingProperties.P_88.Meta
 
 @[expose] public section
 

@@ -42,7 +42,7 @@ right V (hence fully right idempotent and right GV), right uniform (hence of fin
 dimension), and not right Goldie. It is not a finite product of simple rings at all: it is prime,
 which forces at most one factor, and not simple (its ideal `Uᵒᵖ` is proper and nonzero).
 
-The left-hand versions are true (`T_100314`). Bergman's ring (Medina-Bárcenas–Özcan, Taiwanese
+The left-hand versions are true (`P_86_left_of_P_75_right_of_P_85_left`). Bergman's ring (Medina-Bárcenas–Özcan, Taiwanese
 J. Math. 22 (2018), Remark 5.17) is not fully right idempotent and does not refute Thm 4.5. -/
 
 universe u

@@ -1,6 +1,9 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101001
+public import DartLean.Slop.FPF.SemiperfectSemiprimeFPF
+public import DartLean.Slop.Annihilators.ReducedAnnihilator
+public import DartLean.RingProperties.P_10.Def
+public import DartLean.Slop.FPF.FPFSameSideOre
 public import DartLean.Slop.RingProperties.P_106.Def
 
 @[expose] public section
@@ -12,14 +15,14 @@ namespace DartLean
 /-! # `T_101017` — a reduced right FPF ring is left Ikeda–Nakayama
 
 **Citation.** None: this project's own proof.  Ingredients: support idempotents in reduced FPF rings (Faith–Page, *FPF Ring
-Theory*, LMS LN 88 (1984), 3.4; `ReducedFPF.exists_support`, T_101001) and Burgess's Ore condition
+Theory*, LMS LN 88 (1984), 3.4; `ReducedFPF.exists_support`) and Burgess's Ore condition
 for semiprime FPF rings (W. D. Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984)
 1729–1750, Thm 1.3; `FPFSemiprimeOre.exists_right_ore`, T_100737).
 
 **Proof.**  `R` reduced and right FPF; `B`, `C` left ideals and `(B ∩ C) a = 0`.  Reduced rings
 satisfy `x y = 0 ⟺ y x = 0`.
 
-1. *Support idempotents* (mirror of T_101001): every left ideal `N` has a central idempotent `u_N`
+1. *Support idempotents*: every left ideal `N` has a central idempotent `u_N`
    with `u_N n = n` on `N` and `z u_N = 0` whenever `z N = 0`; so `N x = 0 ⟺ u_N x = 0`.
 2. `a = (1 - u_B) a + u_B (1 - u_C) a + y` with `y = u_B u_C a`; the first two summands lie in
    `r(B)` and `r(C)`.  Suppose `y ≠ 0`.  Then `b y ≠ 0` for some `b ∈ B` and `c b y ≠ 0` for
@@ -32,6 +35,28 @@ satisfy `x y = 0 ⟺ y x = 0`.
 No classical quotient ring (`Q^l_cl` strongly regular) is formed: the
 regular elements `s_p`, `s_q` and the Ore condition suffice.
 -/
+
+namespace ReducedFPF
+
+variable {R : Type u} [Ring R]
+
+/-- **Support idempotent.**  In a reduced left FPF ring every left ideal `N` has a central
+idempotent `u` with `n u = n` on `N` and `z u = 0` on its right annihilator. -/
+theorem exists_support [IsReduced R] (hFPF : P_79.{u}.left R) (N : Ideal R) :
+    ∃ u : R, IsIdempotentElem u ∧ (∀ x, x * u = u * x) ∧ (∀ n ∈ N, n * u = n) ∧
+      (∀ z, (∀ n ∈ N, n * z = 0) → z * u = 0) := by
+  let T : TwoSidedIdeal R := TwoSidedIdeal.mk' {z | ∀ n ∈ N, n * z = 0}
+    (fun n _ => mul_zero n)
+    (fun hx hy n hn => by rw [mul_add, hx n hn, hy n hn, add_zero])
+    (fun hx n hn => by rw [mul_neg, hx n hn, neg_zero])
+    (fun {x y} hy n hn => by rw [← mul_assoc]; exact DartLean.DistributiveNoetherianDuo.mul_mul_eq_zero (hy n hn) x)
+    (fun {x y} hx n hn => by rw [← mul_assoc, hx n hn, zero_mul])
+  have hT : ∀ z, z ∈ T ↔ ∀ n ∈ N, n * z = 0 := fun z => TwoSidedIdeal.mem_mk' _ _ _ _ _ _ z
+  obtain ⟨u, hu, huc, hTu, hz⟩ := SPFPF.exists_central_idem (DartLean.FPFSameSideOre.P_11_of_isReduced ‹_›) hFPF T
+  refine ⟨u, hu, huc, fun n hn => hz n fun t ht => ?_, fun z hzN => hTu z ((hT z).2 hzN)⟩
+  exact ReducedAnn.mul_eq_zero_symm ((hT t).1 ht n hn)
+
+end ReducedFPF
 
 namespace ReducedFPFIN
 

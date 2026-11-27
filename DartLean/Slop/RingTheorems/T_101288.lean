@@ -9,8 +9,7 @@ public import DartLean.Slop.RingTheorems.T_101287
 Right Ore gives the regularity condition used by `BezoutOre.P_94_left_of_saturation`.
 If `d` and `y * d` are regular and `y * w = 0`, right Ore gives
 `w * d' = d * w'` with `d'` regular. Multiplying by `y` gives `w' = 0`,
-then regularity of `d'` gives `w = 0`. This direct proof removes the stable range one
-hypothesis from `T_100917`.
+then regularity of `d'` gives `w = 0`. No stable range hypothesis is needed.
 -/
 
 namespace DartLean

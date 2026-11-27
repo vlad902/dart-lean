@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.Distributive.DistributiveGoldieOre
 public import DartLean.Slop.RingTheorems.T_100912
-public import DartLean.Slop.RingTheorems.T_101078
+public import DartLean.Slop.ChainConditions.ACCPCorner
 public import DartLean.Slop.RingProperties.P_35.Meta
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.RingProperties.P_94.Meta
@@ -12,6 +12,10 @@ public import DartLean.Slop.RingProperties.P_87.Meta
 public import DartLean.RingProperties.P_36.Def
 public import Mathlib.Tactic.ENatToNat
 public import DartLean.Slop.RingTheorems.T_178
+public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
+public import DartLean.Slop.Divisibility.PIRNIDecomposition
+public import DartLean.Slop.RingProperties.P_104.Meta
+public import DartLean.Slop.RingTheorems.T_100813
 
 @[expose] public section
 
@@ -763,7 +767,7 @@ theorem P_89_P_94_P_87_left_of_finite (hd : P_104.left A) (h88 : P_88.right A)
         fun M hM => ?_)
       have : M.IsMaximal := hM
       exact Ideal.comap_isMaximal_of_surjective π hπsurj
-  refine P_89_P_94_P_87_left_of_isCP_le hkey' (MP_7_P_104 (hco.idem i) hd) (T101078.P_88_right_corner (hco.idem i) h88)
+  refine P_89_P_94_P_87_left_of_isCP_le hkey' (MP_7_P_104 (hco.idem i) hd) (ACCPCorner.P_88_right_corner (hco.idem i) h88)
     (isCP_image π hπsurj (hQmin i).1 hker) fun P hP => ?_
   obtain ⟨P₀, hP₀, hP₀sub⟩ := exists_isMinCP_subset (isCP_preimage π hP)
   obtain ⟨j, rfl⟩ := hQall P₀ hP₀

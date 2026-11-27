@@ -15,14 +15,15 @@ namespace DartLean
 **Proof** (`J2LC.isUniversallyCatenaryRing_of_isJ2_of_P_170` in
 `DartLean/Slop/Excellence/J2LinearlyCompactConsequences.lean`).  `R` is commutative (J-2 is
 commutative-only).  For a prime `P`, `R ⧸ P` is a J-2 (finite-type over `R`) linearly compact
-domain, hence by `T_101266`'s core (`J2LC.isNoetherianRing_and_isAdicComplete_of_isJ2_of_P_170`)
+domain, hence by the J-2 linearly compact domain core (`J2LC.isNoetherianRing_and_isAdicComplete_of_isJ2_of_P_170`)
 a Noetherian complete local domain, hence universally catenary (Cohen structure theorem:
 a quotient of a regular local ring; Stacks 0AW6).  Universal catenarity can be checked modulo a
 prime below every prime (`IsUniversallyCatenaryRing.of_forall_isPrime_exists_quotient`): chains
 of primes of a finite-type `R`-algebra `S` above a prime `Q` live in `S ⧸ (Q ∩ R) S`, a
 finite-type `R ⧸ (Q ∩ R)`-algebra.
 
-**Citation.**  No published source is known; neither for the key input `T_101266`. -/
+**Citation.**  No published source is known; neither for the key input (a J-2 linearly compact
+domain is Noetherian). -/
 
 variable {R : Type u} [Ring R]
 
