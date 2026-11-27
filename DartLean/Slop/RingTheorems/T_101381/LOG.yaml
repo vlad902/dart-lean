@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",4,80) AND ring_deduced("has",4,97)
+readable: ring is Abelian AND ring is self-injective on the left or right AND ring is
+  T-nilpotent radical on the left or right ===> ring is nilpotent radical
+symmetric: true
+variety: 0

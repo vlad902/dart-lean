@@ -1,0 +1,9 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",1,110)
+hyps: ring_deduced("has",1,64) AND ring_deduced("has",1,79)
+readable: ring is Noetherian on the left and right AND ring is finitely pseudo-Frobenius on the
+  left and right ===> ring is CS on the left and right
+symmetric: true
+variety: 0

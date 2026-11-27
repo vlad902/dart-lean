@@ -260,4 +260,45 @@ theorem Subring.image_subset_rightAnnihilator_image_leftAnnihilator {R : Type*} 
   rw [← map_mul, ← map_zero S.subtype, S.subtype_injective.eq_iff]
   exact ha x hx
 
+/-! ### Nilpotence transfer through left annihilators -/
+
+section NilpotentTransfer
+
+variable {R : Type*} [Ring R]
+
+/-- If `I` is nilpotent and `K` kills `l(I)` on the left, then `K` is nilpotent (induction:
+`Kᵐ Iᵖ = 0` for `m + p = N`). -/
+theorem isNilpotent_of_mul_leftAnnihilator {I K : Ideal R} [K.IsTwoSided] (hI : IsNilpotent I)
+    (hK : ∀ k ∈ K, ∀ x : R, (∀ z ∈ I, x * z = 0) → k * x = 0) : IsNilpotent K := by
+  obtain ⟨N, hN⟩ := hI
+  have key : ∀ m p : ℕ, m + p = N → ∀ x ∈ K ^ m, ∀ z ∈ I ^ p, x * z = 0 := by
+    intro m
+    induction m with
+    | zero =>
+      intro p hp x _ z hz
+      rw [zero_add] at hp
+      subst hp
+      rw [hN, Submodule.zero_eq_bot, Submodule.mem_bot] at hz
+      rw [hz, mul_zero]
+    | succ m ih =>
+      intro p hp x hx z hz
+      rw [Ideal.IsTwoSided.pow_succ] at hx
+      refine Submodule.mul_induction_on hx ?_ ?_
+      · intro k hk y hy
+        rw [mul_assoc]
+        refine hK k hk _ fun w hw => ?_
+        rw [mul_assoc]
+        exact ih (p + 1) (by omega) y hy _ (by rw [Submodule.pow_succ]; exact Ideal.mul_mem_mul hz hw)
+      · intro a b ha hb
+        rw [add_mul, ha, hb, add_zero]
+  refine ⟨N, ?_⟩
+  rw [Submodule.zero_eq_bot, eq_bot_iff]
+  intro x hx
+  have := key N 0 (add_zero N) x hx 1 (by rw [Submodule.pow_zero, Ideal.one_eq_top]; trivial)
+  rw [mul_one] at this
+  rw [this]
+  exact zero_mem _
+
+end NilpotentTransfer
+
 end DartLean

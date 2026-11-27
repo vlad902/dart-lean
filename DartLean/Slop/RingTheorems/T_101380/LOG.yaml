@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",0,168) AND ring_deduced("has",2,97)
+readable: ring is FGC AND ring is T-nilpotent radical on the left ===> ring is nilpotent
+  radical
+symmetric: false
+variety: 0

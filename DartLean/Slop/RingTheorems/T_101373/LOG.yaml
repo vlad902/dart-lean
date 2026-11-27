@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,144)
+hyps: ring_deduced("has",2,80) AND ring_deduced("has",0,11)
+readable: ring is self-injective on the left AND ring is semiprime ===> ring is compressible
+symmetric: false
+variety: 0

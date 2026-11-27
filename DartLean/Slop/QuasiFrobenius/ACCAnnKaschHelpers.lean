@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # ACC on left annihilators with `J ⊆ Z_r`: left Kasch
 
-Engines of `T_100954`, `T_101014` and `T_101208`.
+Engines of `T_100954` and `T_101208`.
 
 * `ACCAnnKasch.exists_jacobson_mul_eq_zero` — **ACC on left annihilators ∧ `J ⊆ Z_r` ⟹ `r(J)` is
   essential as a right ideal**, elementwise: every `a ≠ 0` has a nonzero `c ∈ aR` with `J c = 0`.

@@ -62,7 +62,7 @@ theorem P_19_of_P_21 (h108 : P_108.right R) (h89 : P_89.left R) (h21 : P_21 R) :
 theorem P_19_of_isNilpotent_primeRadical (h108 : P_108.right R) (h89 : P_89.left R)
     (hB : IsNilpotent (primeRadical R).asIdeal) : P_19 R := by
   have h85r : P_85.right R := T_100628 ⟨P_24_of_base h108 h89, h108⟩
-  exact P_19_of_P_21 h108 h89 (CSPInjNil.isNilpotent_of_mul_leftAnn hB fun k hk x hx =>
+  exact P_19_of_P_21 h108 h89 (isNilpotent_of_mul_leftAnnihilator hB fun k hk x hx =>
     FIGoldieNil.jacobson_mul_eq_zero h89 h108 h85r hB hk hx)
 
 /-! ### `T J^n = 0` ⟹ `J` nilpotent -/

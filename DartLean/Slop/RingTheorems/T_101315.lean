@@ -8,7 +8,10 @@ public import DartLean.Slop.RingTheorems.T_114
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_101027
 public import DartLean.Slop.RingTheorems.T_101061
-public import DartLean.Slop.RingTheorems.T_101014
+public import DartLean.Slop.Annihilators.Annihilator
+public import DartLean.Slop.QuasiFrobenius.ACCAnnKaschHelpers
+public import DartLean.Slop.RingTheorems.T_100443
+public import DartLean.Slop.CSContinuous.CSKaschSocle
 public import DartLean.Slop.RingTheorems.T_240
 public import DartLean.Slop.RingTheorems.T_100747
 public import DartLean.Slop.Radicals.FisherNilSubring
@@ -35,7 +38,7 @@ Proof of `⟹`.
   `J · l(B) = 0` (`FIGoldieNil.jacobson_mul_eq_zero`: finite annihilator tests modulo `B`, FI maps into
   the injective hull of `l(B)` make `R / r(l(B))` semiprime and right Goldie, and right fractions of its
   semisimple quotient ring kill `J · l(B)`), and `B` nilpotent with `J · l(B) = 0` gives `J` nilpotent
-  (`CSPInjNil.isNilpotent_of_mul_leftAnn`).
+  (`isNilpotent_of_mul_leftAnnihilator`).
 * With `J` nilpotent: `R` is orthogonally finite (`T_114`), lifts idempotents and is an I₀-ring, so
   semiperfect (`T_150`, `T_153`, `T_152`, `T_100653`, `T_377`, `T_100002`), hence semilocal (`T_103`);
   semilocal ∧ right FI ⟹ finite right uniform dimension (`T_100628`) ⟹ right continuous (`T_100746`);
@@ -56,7 +59,7 @@ theorem isNilpotent_jacobson (h89 : P_89.left R) (h108 : P_108.right R) (h85 : P
   have hB : IsNilpotent (primeRadical R).asIdeal :=
     FisherNil.isNilpotent_of_goldie h86 _ fun x hx =>
       isNilpotent_of_mem_primeRadical (TwoSidedIdeal.mem_asIdeal.mp hx)
-  exact CSPInjNil.isNilpotent_of_mul_leftAnn hB fun k hk x hx =>
+  exact isNilpotent_of_mul_leftAnnihilator hB fun k hk x hx =>
     FIGoldieNil.jacobson_mul_eq_zero h89 h108 h85r hB hk hx
 
 /-- Nilpotent radical ∧ the hypotheses of `T_101315` ⟹ QF, from rules already in the tree. -/

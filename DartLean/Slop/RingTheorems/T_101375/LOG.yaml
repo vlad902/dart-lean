@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",2,82) AND ring_deduced("has",2,107) AND ring_deduced("has",3,99) AND ring_deduced("has",3,81)
+readable: ring is perfect on the left AND ring is simple-injective on the left AND ring is finitely
+  generated socle on the right AND ring is Kasch on the right ===> ring is Kasch on the left
+symmetric: false
+variety: 0
