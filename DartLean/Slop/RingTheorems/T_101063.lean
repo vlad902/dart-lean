@@ -17,8 +17,8 @@ namespace DartLean
 
 The mixed-side companion (left V, right FPF) is `T_101064`.
 
-**Citation.**  None for the rule as a whole: this project's own proof.  The Goldie step is Faith–Page Theorem 3.4(1) +
-Corollary 3.16B (`T_100376`).
+**Citation.**  No published source is known for the rule as a whole.  The Goldie step is
+Faith–Page Theorem 3.4(1) + Corollary 3.16B (`T_100376`).
 
 **Proof.**  Let `R` be a left V ring, left FPF and orthogonally finite.
 1. *Semiprime*: a left V ring has `J(R) = 0` (`T_233`).

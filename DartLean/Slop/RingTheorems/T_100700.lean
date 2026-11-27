@@ -22,8 +22,7 @@ right annihilator in `Q`.  Choose regular `s, w` with `s g = g₀ ∈ R[t]` and
 `w f s⁻¹ = f₀ ∈ R[t]`; then `f₀ g₀ = w f g = 0`, and `f₀ r = 0` gives `f (s⁻¹ r) = 0`, so `r = 0`.
 Hence `R` is not right McCoy.
 
-**Citation.**  None: the proof is this project's own.  A search of
-DaRT's publications for a source of this statement found none.
+**Citation.**  No published source is known.
 -/
 
 /-- **T_100700**: semiprime ∧ left Goldie ∧ right McCoy ⟹ reduced. -/

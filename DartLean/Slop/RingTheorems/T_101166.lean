@@ -12,14 +12,14 @@ namespace DartLean
 
 /-! # `T_101166` — semiprime ∧ Goldie (right) ∧ CS (left) ⟹ CS (right) ∧ Goldie (left)
 
-**Strengthening.** The informal rule concluded only right CS.  Step 1 also yields left Goldie
-(`GoldieCS.P_86_right_of_goldie_of_cs` in the mirror form), added to the conclusion: the forward
+**Strengthening.** Step 1 also yields left Goldie
+(`GoldieCS.P_86_right_of_goldie_of_cs` in the mirror form), included in the conclusion: the forward
 reading of that conjunct is already derivable, but its contrapositive
 (`¬Goldie (L) ∧ semiprime ∧ CS (L) ⟹ ¬Goldie (R)`) is new to the rule engine.
 
-**Citation.** None: this is the project's own argument (probably folklore in the
-Chatters–Hajarnavis circle of results on CS Goldie rings, but no locator is known).  The deep ingredient is Goldie's theorem (semisimple classical
-quotient ring), already in this repo (`GoldieSemiprime.isSemisimpleRing_oreLocalization`, `T_254`).
+**Citation.** No published source is known (probably folklore in the Chatters–Hajarnavis circle
+of results on CS Goldie rings).  The deep ingredient is Goldie's theorem (semisimple classical
+quotient ring, `GoldieSemiprime.isSemisimpleRing_oreLocalization`, `T_254`).
 
 **Proof** (mirror form `T_101166_left`, `DartLean/Slop/CSContinuous/GoldieCSSymmetry.lean`): `R` semiprime,
 left Goldie, right CS.
@@ -32,9 +32,7 @@ left Goldie, right CS.
 2. For a left ideal `I ≠ 0`: `Q I = Q e` with `e² = e`, and `I` is essential in `L = Q e ∩ R`.
    The right ideal `P = {b ∈ R | e b = 0}` is essential in a summand `g R` (right CS); `a := s·e g`
    (`s` a left denominator) kills an essential right ideal, so `e g = 0` and `P = g R`.  Using a
-   right denominator `(1 - e) t = b ∈ P`, `L = {x | x g = 0} = R (1 - g)`, a summand.
-
-**Hypotheses.** None beyond DaRT's. -/
+   right denominator `(1 - e) t = b ∈ P`, `L = {x | x g = 0} = R (1 - g)`, a summand. -/
 
 variable {R : Type u} [Ring R]
 
