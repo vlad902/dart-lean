@@ -45,8 +45,7 @@ theorem beta_one (prm : Param.{u}) : (beta prm) 1 = 1 :=
   AlphaSection.ofInjective_one (alpha_injective prm)
 
 /-- **`α` is not surjective**: `Y` is not in `α(K) = L((Yⁿ))`, because every coefficient of an
-`α`-image sits in degree divisible by `n`, and `1` is not — this needs `2 ≤ n`, DaRT's dropped
-hypothesis (`docs/definition_deviations.md`, row `R_115`). -/
+`α`-image sits in degree divisible by `n`, and `1` is not — this needs `2 ≤ n`. -/
 theorem coeff_one_alpha (prm : Param.{u}) (z : Coeffs prm) : (alpha prm z).coeff 1 = 0 := by
   rw [alpha, HahnSeries.embDomainRingHom_apply]
   refine HahnSeries.embDomain_of_notMem_range ?_

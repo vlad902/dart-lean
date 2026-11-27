@@ -9,8 +9,8 @@ namespace DartLean
 
 /-! ## `R_42` is local
 
-`R_42 prm = k[[x]] ⊕ k[[x]]·y` is `TrivSqZeroExt (PowerSeries k) (Tail k)` (Lam's model, the
-**adopted** reading of DaRT `RING_000042`; see `DartLean/Slop/Rings/R_42/Def.lean`).  A trivial
+`R_42 prm = k[[x]] ⊕ k[[x]]·y` is `TrivSqZeroExt (PowerSeries k) (Tail k)` (Lam's model; see
+`DartLean/Slop/Rings/R_42/Def.lean`).  A trivial
 extension `TrivSqZeroExt D M` is local exactly when its base `D` is: `x` is a unit iff `x.fst` is
 (`TrivSqZeroExt.isUnit_iff_isUnit_fst`), so `a + b = 1` in `R` gives `a.fst + b.fst = 1` in
 `D = k⟦X⟧`, and `k⟦X⟧` is local (it's a discrete valuation ring, `IsDiscreteValuationRing.instIsLocalRing`).

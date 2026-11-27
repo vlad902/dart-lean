@@ -16,9 +16,7 @@ Nagata (*Local Rings*, App. Ex. 7, p. 211): `S` is a regular (in particular fact
 `z = (y + w)²` is a prime element of `S`, and `char K ≠ 2`; hence `S[X]/(X² − z)` is a normal
 local ring.  Here: `S` is a UFD (`R_127.N.uniqueFactorizationMonoid_S`), `z` is prime
 (`R_127.N.zS_prime`), `2` is a unit, and `isDomain_isIntegrallyClosed_adjoinRoot_sq_sub`
-(`QuadraticNormal.lean`) does the trace/norm computation.
-
-(DaRT's *literal* description does **not** give a normal ring.) -/
+(`QuadraticNormal.lean`) does the trace/norm computation. -/
 
 namespace R_127
 

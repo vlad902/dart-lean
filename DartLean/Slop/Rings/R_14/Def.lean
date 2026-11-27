@@ -10,7 +10,7 @@ namespace DartLean
 
 DaRT's `description`, verbatim:
 
-> *"The ring of `n × n` matrices over `ℚ` whose entries below the diagonal are zero."*
+> *"The ring of `n × n` matrices over `ℚ` with `n>1` whose entries below the diagonal are zero."*
 
 `n` is a **material** parameter — `RING_000014`'s recorded composition length (`DIM_000002`) is
 `$n(n+1)/2$` on both sides and its display name is
@@ -21,19 +21,13 @@ explicit function of `R_14.Param`.
 "the `n × n` matrices whose entries below the diagonal are zero": its carrier is `Band 0`, i.e.
 `M i j = 0` whenever `j < i`, which is DaRT's condition literally.
 
-**`1 < n` is not in DaRT's description, but DaRT's own cells require it** (recorded in
-`docs/definition_deviations.md`, row `R_014`).  `RING_000014` records `PROP_000001` ("commutative")
-`has_on_left = False` as a *directly input* cell, and `T_1(ℚ) = ℚ` is a commutative field — so
-the literal description, which allows `n = 1`, contradicts the entry's own recorded data.  The
-sibling entry `RING_000016` (`$T_n(F_2)$`) states the bound explicitly ("`n > 1`"), which is what
-fixes the reading taken here.  (`n = 0` is excluded on top of that by the standing nontriviality
-convention: DaRT does not consider the trivial ring.) -/
+`1 < n` is DaRT's stated bound. -/
 
 /-- DaRT's free parameter for `RING_000014`: the matrix size `n`. -/
 structure R_14.Param where
   /-- The matrix size. -/
   n : ℕ
-  /-- Not in DaRT's description; forced by its recorded `PROP_000001 = False` cell.  See above. -/
+  /-- DaRT: "with `n>1`". -/
   one_lt_n : 1 < n
 
 /-- Vacuity guard: an empty `Param` would make every cell about `R_14` vacuously true.  This is

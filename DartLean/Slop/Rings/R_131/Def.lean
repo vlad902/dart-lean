@@ -22,8 +22,8 @@ namespace DartLean
 /-! # DART `RING_000131`: a Noetherian domain that is not N-1
 
 DART's description: *"Let `xᵢ` be countably many indeterminates, and
-`T = ℚ[{xᵢ² : i ∈ ℕ} ∪ {xᵢ³ : i ∈ ℕ}]`.  Let `S₀` be the multiplicative set that is the
-intersection of complements of `(xᵢ², xᵢ³)` in `ℚ[{xᵢ : i ∈ ℕ}]`, and `S = S₀ ∩ T`.  The desired
+`T = ℚ[{xᵢ² ∣ i ∈ ℕ} ∪ {xᵢ³ ∣ i ∈ ℕ}]`.  Let `S₀` be the multiplicative set that is the
+intersection of complements of `(xᵢ², xᵢ³)` in `ℚ[{xᵢ ∣ i ∈ ℕ}]`, and `S = S₀ ∩ T`.  The desired
 ring is the localization `T S⁻¹`."*
 
 This is the standard example (see the *Nagata ring* article, attributed to Akizuki, and the

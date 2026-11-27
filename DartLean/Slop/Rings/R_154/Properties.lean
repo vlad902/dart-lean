@@ -4,7 +4,8 @@ public import DartLean.Slop.Rings.R_154.Socle
 public import DartLean.Slop.Socle.SocleSimpleCells
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_176.Def
-public import DartLean.Slop.Rings.R_154.Verification
+public import DartLean.Slop.Rings.R_154.P_67
+public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Radicals.TopSimpleRefutations
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Radicals.SemilocalRefutations
@@ -125,12 +126,12 @@ open Complex R_154 GaussApprox
 
 /-! ### `RING_000154` is semilocal (`PROP_000024`) — Puninski's Lemma 7.2(1)
 
-DART records `PROP_000024 = true` with no reason text; Puninski's Lemma 7.2(1) states it as
+Puninski's Lemma 7.2(1) states it as
 "`S` is semilocal with exactly two maximal ideals `I = (2+i,0)S` and `K = (2−i,0)S`".  This is a
 **fourth independent clause of Lemma 7.2** that we now agree with — together with (2) `P_163`
 (involution) + `P_1` (noncommutative), (3) `P_67`/`P_84`/`P_105` (Bézout, duo, uniform), and
-(4) `Dimension.lean`.  The only clause we disagree with remains (5), coherence: see `P_87.lean` and
-`Verification.lean`.
+(4) `Dimension.lean`.  The only clause we disagree with is (5), coherence: see
+`P_87_left_R_154` below.
 
 ## The proof
 
@@ -412,14 +413,62 @@ section
 
 open Complex R_154 GaussApprox
 
-/-! ### `RING_000154` **is** coherent — DART records the opposite
+/-- **`M = T = (0, N)` is not a finitely generated left ideal of `RING_000154`.**
 
-DART's `RING_000154 × PROP_000087` is recorded `has_on_left = has_on_right = false`, with no
-reason text and a bare citation to Puninski, *Projective modules over the endomorphism ring of a
-biuniform module*, J. Pure Appl. Algebra **188** (2004) (`CITE_000559`).  The ring is in fact
-**coherent on both sides**, and this file proves it.
+If it were, it would be principal (`isPrincipal_of_fg_le_Mideal`, since the principal left ideals
+inside `M` form a chain), say `M = R·(0, v)`.  Pick `n` with `(2−i)ⁿ v ∈ V₁`
+(`GaussApprox.exists_pow_mul_mem_V₁`).  Then `(0, (2−i)^{-(n+1)}) ∈ M` would be `(β̄, 0)·(0, v)`
+modulo `V₁`, i.e. `β v − (2−i)^{-(n+1)} ∈ V₁` for some `β ∈ V`; multiplying through by `(2−i)^n`
+exhibits `1/(2−i)` as an element of `V₁`, which it is not (`invPi_154_notMem_V₁`).
 
-The recipe is DART's own usual one (`coherent_of_isBezout_of_fg_annihilator`): the ring is Bézout
+This is the ideal Puninski calls `T`.  The non-finitely-generated object in this ring is
+`N = ℚ(i)/V₁ = ⋃ₙ (2−i)^{-n}V₁/V₁`; Puninski's Lemma 7.2(5) names the one-step piece
+`(1/(2−i))V₁/V₁ ≅ 𝔽₅` instead, which is cyclic, so his non-coherence argument fails. -/
+theorem R_154.Mideal_not_fg : ¬ (Mideal : Ideal R_154).FG := by
+  intro hfg
+  obtain ⟨z, hz⟩ := (isPrincipal_of_fg_le_Mideal hfg le_rfl).principal
+  obtain ⟨y, rfl⟩ := mk_surjective z
+  have hyM : mk y ∈ Mideal := by
+    rw [hz]; exact Ideal.mem_span_singleton_self _
+  have hαy : alpha y = 0 := mem_Mideal_mk.mp hyM
+  obtain ⟨n, hn⟩ := exists_pow_mul_mem_V₁ (vee_mem y)
+  have hπ0 : piC ≠ 0 := piGauss_ne_zero_C
+  have hπV₁ : piC ∈ V₁ := (gaussInt_mem_Vcap piGauss).1
+  have hπGR : piC ∈ GaussRat := Vcap_le_GaussRat (gaussInt_mem_Vcap piGauss)
+  have hpowGR : piC ^ (n + 1) ∈ GaussRat := Subring.pow_mem _ hπGR _
+  have hpow0 : piC ^ (n + 1) ≠ 0 := pow_ne_zero _ hπ0
+  have hinvGR : (piC ^ (n + 1))⁻¹ ∈ GaussRat := inv_mem_GaussRat hpowGR hpow0
+  set w : R_154Sub := ⟨elem 0 (piC ^ (n + 1))⁻¹, elem_mem (Subring.zero_mem _) hinvGR⟩ with hwdef
+  have hwM : mk w ∈ Mideal := mem_Mideal_mk.mpr (elem_apply_11 _ _)
+  rw [hz] at hwM
+  obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hwM
+  obtain ⟨x, rfl⟩ := mk_surjective r
+  rw [← map_mul] at hr
+  obtain ⟨-, hv⟩ := mk_eq_mk_iff.mp hr
+  set β : ℂ := (starRingEnd ℂ) (alpha x) with hβdef
+  have hβ : β ∈ Vcap := conj_mem_Vcap (alpha_mem x)
+  have hu : β * vee y - (piC ^ (n + 1))⁻¹ ∈ V₁ := by
+    have hvxy : vee (x * y) = β * vee y := by
+      rw [vee_mul, hαy, mul_zero, add_zero]
+    have hvw : vee w = (piC ^ (n + 1))⁻¹ := elem_apply_01 _ _
+    rwa [hvxy, hvw] at hv
+  have key : invPi_154
+      = β * (piC ^ n * vee y) - piC ^ n * (β * vee y - (piC ^ (n + 1))⁻¹) := by
+    rw [invPi_154]
+    field_simp
+    ring
+  refine invPi_154_notMem_V₁ ?_
+  rw [key]
+  exact Subring.sub_mem _ (Subring.mul_mem _ (Vcap_le_V₁ hβ) hn)
+    (Subring.mul_mem _ (Subring.pow_mem _ hπV₁ _) hu)
+
+/-! ### `RING_000154` is coherent
+
+The ring is **coherent on both sides**, contrary to Puninski, *Projective modules over the
+endomorphism ring of a biuniform module*, J. Pure Appl. Algebra **188** (2004), Lemma 7.2(5)
+(see `R_154.Mideal_not_fg` for where that argument goes wrong).
+
+The recipe is the usual one (`coherent_of_isBezout_of_fg_annihilator`): the ring is Bézout
 (`P_67_left_R_154`), so it suffices that every element has a finitely generated left annihilator,
 and here every one of them is *principal*:
 
@@ -532,8 +581,7 @@ theorem fg_leftAnnihilator_R_154 (g : R_154) : (leftAnnihilator ({g} : Set R_154
   · rw [leftAnnihilator_eq_of_alpha_ne hα]
     exact Submodule.fg_span_singleton _
 
-/-- **`PROP_000087` (coherent) HOLDS for `RING_000154`** — contradicting DART's recorded
-`has_on_left = has_on_right = false`. -/
+/-- **`PROP_000087` (coherent) holds for `RING_000154`.** -/
 @[dart_ring_property]
 theorem P_87_left_R_154 : P_87.left R_154 := by
   have : IsBezout R_154 := P_67_left_R_154

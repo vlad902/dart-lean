@@ -16,7 +16,7 @@ open scoped ContDiff
 /-! # DART `RING_000155`: `C^∞_0(ℝ)`, the germs at `0` of smooth functions `ℝ → ℝ`
 
 DART's description: *"The ring of germs of smooth functions (`C^∞` functions) `ℝ → ℝ` at the
-point `0`."*  `is_commutative: true`, `krull_dim: null`, notes: *"Maximal ideal is idempotent"*.
+point `0`."*  `is_commutative: true`, `krull_dim: null`.
 
 The carrier is the germs at `0` of functions that are `C^∞` **on a neighbourhood of `0`**:
 `SmoothNear0 f := ∀ᶠ x in 𝓝 0, ContDiffAt ℝ ∞ f x`.  Mathlib's pointwise `ContDiffAt ℝ ∞ f 0`

@@ -29,8 +29,7 @@ This file formalizes that freeness, with `U` replaced by `ker β`:
 * `SkewInversePoly.dmFam_linearCombination_injective`: the family `vᵢXⁱ⁺¹` (`vᵢ = αⁱ(u)`,
   `0 ≠ u ∈ ker β`) induces an injective map out of the free module `ℕ →₀ Sᵐᵒᵖ`.
 
-`1 < n` (Dischinger–Müller's hypothesis on `[K : α(K)]`, `docs/definition_deviations.md` row
-`R_115`) enters exactly as `u ≠ 0`, i.e. `α` not surjective. -/
+`1 < n` (Dischinger–Müller's hypothesis on `[K : α(K)]`) enters exactly as `u ≠ 0`, i.e. `α` not surjective. -/
 
 namespace LeftSkewPowerSeries
 

@@ -19,7 +19,7 @@ DaRT's expanded-details page (the construction is only there; `optional_template
 JSON export).  Source: J. Šter, *The clean property is not a Morita invariant*, J. Algebra **420**
 (2014) 15–38, §3 and §6:
 
-> Let `[F' : F] = n` be a field extension, `S ⊃ S'` the full `F`- and `F'`-linear rings of the
+> Let `[F' : F] = n > 1` be a field extension, `S ⊃ S'` the full `F`- and `F'`-linear rings of the
 > countable-dimensional `F'`-vector space `V`, and their ideals `I ⊃ I'` of transformations with
 > finite-dimensional range.  Then the sum `T = S' + I` is a subring in `S`.
 >
@@ -37,7 +37,7 @@ The last paragraph is Šter's `S(C, F)` (his §4), which this repo has generical
 
 /-! ## The parameter
 
-DaRT's free parameter is the extension `[F' : F] = n`, so `R_83` is an explicit function of
+DaRT's free parameter is the extension `[F' : F] = n > 1`, so `R_83` is an explicit function of
 `R_83.Param`.
 
 `[F' : F] = n` with `n : ℕ` is transcribed as `Module.rank F F' = (n : Cardinal)` — the
@@ -45,22 +45,20 @@ DaRT's free parameter is the extension `[F' : F] = n`, so `R_83` is an explicit 
 extension is finite; `Module.finrank F F' = n` would also be satisfied by every infinite
 extension (with `n = 0`).
 
-## Divergence from DaRT: `n ≥ 2` is added
+## `n ≥ 2`
 
-DaRT writes only `[F' : F] = n`.  Šter's construction needs **`n ≥ 2`**: his Theorem 6.2 says
-`Mₖ(S)` is clean iff `n ∣ k`, which is the entire point of the example and is vacuous at `n = 1`.
-At `n = 1` the construction collapses outright — the decomposition of `e` into `n` orthogonal
-idempotents is the single idempotent `e₁ = e`, so `f₁ = e₁ + 1 − e = 1` (`R_83.f1_eq_one`, proved
-below from `Module.finrank F F' = 1` alone), the corner ring `C = f₁Tf₁` is all of `T`, and
-`S(C, F)` *is* clean, refuting DaRT's own recorded cells.  So DaRT's literal reading is refuted by
-DaRT's own data and the intended ring is obvious; `2 ≤ n` is therefore carried in the `Param`.
-`docs/definition_deviations.md`, row `R_083`.
+DaRT's bound `n > 1` is what Šter's construction needs: his Theorem 6.2 says `Mₖ(S)` is clean iff
+`n ∣ k`, which is the entire point of the example and is vacuous at `n = 1`.  At `n = 1` the
+construction collapses outright — the decomposition of `e` into `n` orthogonal idempotents is the
+single idempotent `e₁ = e`, so `f₁ = e₁ + 1 − e = 1` (`R_83.f1_eq_one`, proved below from
+`Module.finrank F F' = 1` alone), the corner ring `C = f₁Tf₁` is all of `T`, and `S(C, F)` *is*
+clean.
 
 `n = 2` already suffices for Šter's theorem, so the witness is the degree-`2` extension
 `ℚ ⊂ ℚ(i)`, realized without `Complex` as `AdjoinRoot (X² − (−1))` over `ULift ℚ`.
 -/
 
-/-- DaRT's free parameter for `RING_000083`: a field extension `[F' : F] = n`. -/
+/-- DaRT's free parameter for `RING_000083`: a field extension `[F' : F] = n > 1`. -/
 structure R_83.Param where
   /-- The base field. -/
   F : Type u
@@ -73,7 +71,7 @@ structure R_83.Param where
   n : ℕ
   /-- `[F' : F] = n`. -/
   rank_eq : Module.rank F F' = (n : Cardinal)
-  /-- `n ≥ 2`.  **Not** stated by DaRT; see the divergence note above. -/
+  /-- DaRT: `n > 1`. -/
   two_le : 2 ≤ n
 
 attribute [instance] R_83.Param.fieldF R_83.Param.fieldF' R_83.Param.alg
@@ -491,13 +489,12 @@ theorem f1_ne_zero : f1 F F' ≠ 0 := by
   have heT : eT F F' = 1 := (sub_eq_zero.mp hy.symm).symm
   exact eS_ne_one (congrArg Subtype.val heT)
 
-/-- **The `n = 1` collapse** — the recorded evidence for the `R_083` row of
-`docs/definition_deviations.md`.
+/-- **The `n = 1` collapse.**
 
 When `[F' : F] = 1` the decomposition of `e` into `n` orthogonal idempotents has a single member,
 so `eₙ = e` and DaRT's corner idempotent `f₁ = eₙ + 1 − e` is `1`.  The corner ring `C = f₁Tf₁` is
 then all of `T`, Šter's Theorem 6.2 (`Mₖ(S)` clean iff `n ∣ k`) is vacuous, and `S(C, F)` is
-clean — contradicting DaRT's own cells.  Hence `2 ≤ n` in `R_83.Param`. -/
+clean. -/
 theorem f1_eq_one (h : Module.finrank F F' = 1) : f1 F F' = 1 := by
   classical
   have huniq : ∀ i : Fin (Module.finrank F F'), i = lastIdx F F' := by

@@ -13,9 +13,10 @@ namespace DartLean
 /-! # DART `RING_000146`: Facchini's torch ring
 
 DaRT: *Let `W = RING_000178`.  The field `F` contains two maximal (linearly compact) valuation
-domains `V₁` and `V₂` with fields of fractions equal to `F` and `V₁ + V₂ = F`.  Let
-`S = V₁ ∩ V₂`, and `Mᵢ` be the maximal ideals of `Vᵢ`.  Set `T = {(x,y) ∈ W : x ∈ S}` and
-`I = {(0,y) ∈ W : y ∈ M₁}`; then `I` is an ideal of `T`.  The ring is `T/I`.*
+domains `V₁` and `V₂` (both strictly smaller than `F`) with fields of fractions equal to `F` and
+`V₁ + V₂ = F`.  Let `S = V₁ ∩ V₂`, and `Mᵢ` be the maximal ideals of `Vᵢ`.  Set
+`T = {(x,y) ∈ W : x ∈ S}` and `I = {(0,y) ∈ W : y ∈ M₁}`; then `I` is an ideal of `T`.  The ring
+is `T/I`.*
 
 Source: Alberto Facchini, *On the structure of torch rings*, Rocky Mountain J. Math. **13**
 (1983), no. 3, 423–428, §1, pp. 425–426.
@@ -28,17 +29,10 @@ arbitrary `S : Subring F` and `M : AddSubgroup F` with `S · M ⊆ M`: `R_146.T 
 `T`, which DaRT asserts, is verified there* — and `R_146.TorchRing` is `T ⧸ I`.
 
 **Formalized as DaRT states it.**  `R_146.Param` carries DaRT's hypothesis
-`V₁ + V₂ = F` (`add_eq`) and DaRT's maximality (`Torch.IsMaximalValuationRing`, Kaplansky's
-congruence characterization of linear compactness, as in `P_167/Def.lean`), plus **properness**
+`V₁ + V₂ = F` (`add_eq`), DaRT's maximality (`Torch.IsMaximalValuationRing`, Kaplansky's
+congruence characterization of linear compactness, as in `P_167/Def.lean`) and DaRT's properness
 `V₁ ≠ F`, `V₂ ≠ F` (`ne_top₁`, `ne_top₂`): "fields of fractions equal to `F`" is automatic for a
-`ValuationSubring F` and so needs no field.
-
-*Why properness is required.*  `F` itself is (trivially) a maximal valuation ring of `F`, and
-`F + V = F` for every `V`, so without `ne_top₁`/`ne_top₂` the pair `(F, F)` — or `(F, V₂)` — would
-be a member of the family.  For it `S = V₂` is local, hence so is `T ⧸ I`, and the ring is **not**
-a torch ring (torch condition 1 is "not local").  Facchini and Vámos mean nontrivial valuations
-(Vámos's Theorem A produces nontrivial ones); `Vamos.exists_pair` records that they are proper.
-One might read Facchini's hypothesis as *independence* (no common
+`ValuationSubring F` and so needs no field.  One might read Facchini's hypothesis as *independence* (no common
 nonzero prime) rather than DaRT's `V₁ + V₂ = F`, but in Vámos's paper —
 the source Facchini cites (P. Vámos, *Multiply maximally complete fields*, J. London Math. Soc. (2) **12** (1975) 103–111) — the two
 are the *same* condition, by definition: *"Two valuations `v₁` and `v₂` on a field `K` are said
@@ -53,8 +47,8 @@ Krull/Kaplansky and which is algebraically closed by
 `KaplanskyAlgClosed.isAlgClosed_hahnSeries_rat` — and transported to `F` along the Steinitz
 isomorphism. -/
 
-/-- DaRT's free parameter for `RING_000146`: two maximal (linearly compact) valuation subrings of
-`F = F₂tbar` with `V₁ + V₂ = F`. -/
+/-- DaRT's free parameter for `RING_000146`: two proper maximal (linearly compact) valuation
+subrings of `F = F₂tbar` with `V₁ + V₂ = F`. -/
 structure R_146.Param where
   /-- The first maximal valuation subring. -/
   V₁ : ValuationSubring F₂tbar

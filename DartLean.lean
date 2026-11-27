@@ -1183,7 +1183,6 @@ public import DartLean.Slop.Polynomial.RatFuncOrder
 public import DartLean.Slop.Polynomial.ReducedPolynomial
 public import DartLean.Slop.Polynomial.ShiftField
 public import DartLean.Slop.PowerSeries.CoeffFiniteSubring
-public import DartLean.Slop.PowerSeries.FreeSeries
 public import DartLean.Slop.PowerSeries.LeftSkewPowerSeries
 public import DartLean.Slop.PowerSeries.NoetherianPowerSeries
 public import DartLean.Slop.PowerSeries.OhmIntegral
@@ -2067,6 +2066,7 @@ public import DartLean.Slop.RingRelations.RR_227
 public import DartLean.Slop.RingRelations.RR_228
 public import DartLean.Slop.RingRelations.RR_229
 public import DartLean.Slop.RingRelations.RR_230
+public import DartLean.Slop.RingRelations.RR_231
 public import DartLean.Slop.RingRelations.RR_24
 public import DartLean.Slop.RingRelations.RR_25
 public import DartLean.Slop.RingRelations.RR_26
@@ -4658,7 +4658,6 @@ public import DartLean.Slop.Rings.R_154.Properties
 public import DartLean.Slop.Rings.R_154.Socle
 public import DartLean.Slop.Rings.R_154.Structure
 public import DartLean.Slop.Rings.R_154.Subsets
-public import DartLean.Slop.Rings.R_154.Verification
 public import DartLean.Slop.Rings.R_155.Def
 public import DartLean.Slop.Rings.R_155.Dimension
 public import DartLean.Slop.Rings.R_155.ExpNegInvGlueComp

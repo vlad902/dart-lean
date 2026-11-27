@@ -16,8 +16,8 @@ universe u
 
 DaRT's `description`, verbatim:
 
-> *"Let `L` be a field, `K=L((Y))`, and define an endomorphism of `K` by `α(Y)=Y^n`.  Let
-> `S=K[X;α]` be the twisted power series with `Xk:=α(k)X`. The ring is `R=T(S, E)`, where `E` is
+> *"Let `L` be a field, `K=L((Y))`, and define an endomorphism of `K` by `α(Y)=Y^n` with `n>1`.
+> Let `S=K[X;α]` be the twisted power series with `Xk:=α(k)X`. The ring is `R=T(S, E)`, where `E` is
 > `S`'s minimal left cogenerator. `E` can be realized as the set `[X^{-1}]`... ( to be completed)"*
 
 The single citation DaRT records is `CITE_000335` = F. Dischinger and W. Müller, *Left PF is not
@@ -34,26 +34,21 @@ are used below.
   coefficients, `Xⁱ k = αⁱ(k) Xⁱ` — exactly DaRT's `Xk := α(k)X`.  Then `R = S ⋉ ₛEₛ`, the trivial
   ring extension of `S` by its minimal left cogenerator `E`, is left PF but not right PF.
 * **p. 1223 (the paragraph after the Theorem).** The instance of `α` used: `K = L((Y))` for a field
-  `L`, with `α(Y) = Yⁿ`.  These are DaRT's `L`, `K` and `α`, and the source of the `n` that DaRT
-  leaves free.
+  `L`, with `α(Y) = Yⁿ`.  These are DaRT's `L`, `K` and `α`.
 * **p. 1224.** `β := α⁻¹π`, where `π : K ↠ α(K)` is the projection along a chosen `α(K)`-subspace
   `U` with `K = α(K) ⊕ U`.  `β` is **additive only**, not a ring map.
 * **p. 1225.** `E := [X⁻¹]K = {∑_{i=0}^m X⁻ⁱ kᵢ}` with `k X⁻ⁱ = X⁻ⁱ αⁱ(k)`, and the two actions
   (4) and (5), which by (6) make `E` an `S`-bimodule.  This is the part DaRT breaks off in the
   middle of.
 
-## The hypothesis DaRT drops: `1 < n`
+## `1 < n`
 
 The paper's Theorem requires `[K : α(K)] = n` with **`1 < n < ∞`**, and in the Laurent-series
-instance that `n` is the exponent in `α(Y) = Yⁿ`.  DaRT's description writes `α(Y) = Yⁿ` with no
-constraint on `n` at all.  At `n = 1` the construction degenerates: `α = id`, so `S = K[[X]]` is
-commutative, `E` is a symmetric bimodule and `R` is commutative — contradicting `RING_000115`'s
-own recorded `commutative = False` cell.  `Param.two_le` below therefore carries the paper's
-`1 < n`; recorded in `docs/definition_deviations.md`, row `R_115`.  Nothing else of the paper's
-hypotheses is added: `[K : α(K)] = n` is a *consequence* of `α(Y) = Yⁿ` on `L((Y))`, not an extra
-assumption, and is not needed to define the ring (it is Phase-2 material, as are the paper's
-(7)–(10): `soc(ₛE) = X⁰K = soc(E_S)`, `ₛE` injective hence the minimal left cogenerator, `E_S` not
-injective, and `S ≅ End(ₛE)`).
+instance that `n` is the exponent in `α(Y) = Yⁿ`; DaRT states the same bound, carried by
+`Param.two_le` below.  Nothing else of the paper's hypotheses is added: `[K : α(K)] = n` is a
+*consequence* of `α(Y) = Yⁿ` on `L((Y))`, not an extra assumption, and is not needed to define the
+ring (it is Phase-2 material, as are the paper's (7)–(10): `soc(ₛE) = X⁰K = soc(E_S)`, `ₛE`
+injective hence the minimal left cogenerator, `E_S` not injective, and `S ≅ End(ₛE)`).
 
 ## The choice of complement `U`
 
@@ -78,15 +73,14 @@ used.
 -/
 
 /-- The parameters of `RING_000115`, exactly as DaRT states them: a field `L` (so that
-`K = L((Y))`) and the exponent `n` in `α(Y) = Yⁿ`, together with Dischinger–Müller's `1 < n`
-(which DaRT drops; see the module docstring and `docs/definition_deviations.md`, row `R_115`). -/
+`K = L((Y))`) and the exponent `n > 1` in `α(Y) = Yⁿ`. -/
 structure R_115.Param where
   /-- DaRT's `L`: the coefficient field of `K = L((Y))`. -/
   L : Type u
   [field : Field L]
   /-- DaRT's `n`, the exponent in `α(Y) = Yⁿ`. -/
   n : ℕ
-  /-- Dischinger–Müller p. 1223: `[K : α(K)] = n` with `1 < n`. -/
+  /-- DaRT: "with `n>1`" (Dischinger–Müller p. 1223: `[K : α(K)] = n` with `1 < n`). -/
   two_le : 2 ≤ n
 
 attribute [instance] R_115.Param.field

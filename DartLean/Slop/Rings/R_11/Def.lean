@@ -12,27 +12,20 @@ namespace DartLean
 
 DaRT's `description`, verbatim:
 
-> *"The ring of `n × n` matrices with entries from `F_2`, the field of two elements"*
+> *"The ring of `n × n` matrices with entries from `F_2`, the field of two elements, with `n>1`"*
 
 `n` is a **material** parameter — `RING_000011`'s recorded cardinality (`DIM_000003`) is
 `$2^{n^2}$` and its composition length (`DIM_000002`) is `$n$`, both on the left and on the
 right — so the entry stands for the whole indexed family and the ring is an explicit function of
 `R_11.Param`.
 
-**`1 < n` is not in DaRT's description, but DaRT's own cells require it** (recorded in
-`docs/definition_deviations.md`, row `R_011`).  `RING_000011` records `PROP_000001` ("commutative")
-`has_on_left = False` as a *directly input* cell, and `M_1(F_2) = F_2` is a commutative field —
-so the literal description, which allows `n = 1`, contradicts the entry's own recorded data.
-The sibling entries state the bound explicitly (`RING_000012`, `$M_n(\mathbb Q)$: "`n` a natural
-number greater than `1`"; `RING_000016`, `$T_n(F_2)$: "`n > 1`"), which is what fixes the reading
-taken here.  (`n = 0` is excluded on top of that by the standing nontriviality convention: DaRT
-does not consider the trivial ring.) -/
+`1 < n` is DaRT's stated bound. -/
 
 /-- DaRT's free parameter for `RING_000011`: the matrix size `n`. -/
 structure R_11.Param where
   /-- The matrix size. -/
   n : ℕ
-  /-- Not in DaRT's description; forced by its recorded `PROP_000001 = False` cell.  See above. -/
+  /-- DaRT: "with `n>1`". -/
   one_lt_n : 1 < n
 
 /-- Vacuity guard: an empty `Param` would make every cell about `R_11` vacuously true.  This is

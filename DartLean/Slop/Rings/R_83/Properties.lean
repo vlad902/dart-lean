@@ -131,8 +131,7 @@ DaRT records `PROP_000052` for `RING_000083` as `has = false`.  `R_83 = S(C, F)`
 counterexample to Morita invariance of cleanness (J. Šter, *The clean property is not a Morita
 invariant*, Journal of Algebra **420** (2014), 15–38), and the cell is the `k = 1` instance of his
 **Theorem 6.2** (p. 33): *`Mₖ(S)` is clean if and only if `k` is a multiple of `n`* — at `k = 1`
-this says `S` is clean iff `n = 1`, and `R_83.Param` carries `2 ≤ n`
-(`docs/definition_deviations.md`, row `R_083`).
+this says `S` is clean iff `n = 1`, and `R_83.Param` carries DaRT's `n > 1`.
 
 Šter's proof goes through `K₀`/`K₁` and Perera's unit-lifting theorem.  The proof here is
 elementary and uses no `K`-theory:
