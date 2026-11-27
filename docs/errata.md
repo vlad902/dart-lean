@@ -1426,3 +1426,61 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
 
 - **H. Tsutsui, *Rings in which every left ideal is idempotent and the set of ideals is linearly ordered*, RIMS workshop
   report (2025):** Props 4 and 5 restate Thms 7 and 8 without proof. Both are false by the same counterexample.
+
+## P. M. Cohn, A. H. Schofield, *Two examples of principal ideal domains*, Bull. London Math. Soc. 17 (1985) 25–28, §2 (pp. 25–26)
+
+- **Result / Claim:** "Then RₙΣₙ is a simple principal ideal domain, by the result quoted above" (Cohn, *The divisor group of a fir*,
+  Thm 6.6), and hence "R_Σ, as the union of an ascending chain of simple principal ideal domains is a simple Bezout domain; as
+  localization of R it is a right fir, hence a principal right ideal domain. However, R_Σ is not left principal". DaRT relevance: PROP_3 (simple), PROP_66
+  (principal ideal ring), PROP_67 (Bezout).
+- **Status:** the published right Bézout and principal right ideal domain claims are false. Simplicity and left Bézout
+  hold by the repair below. The ring is a right fir, fails right Ore, and is neither a left fir nor left hereditary.
+  It is neither a V-ring nor a max ring on either side. The element y is a nonunit atom and 1 ∉ R_Σy + yR_Σ.
+  The proofs are informal and independently checked for the core Ore obstruction.
+- **Setting:** R = k⟨X, y, zᵢ (i ∈ ℤ) | yzᵢ = zᵢ₋₁⟩, Rₙ the free algebra on X ∪ {y, zₙ}, Σ the full matrices over R totally coprime to
+  y and all zᵢ, Σₙ = Σ ∩ M(Rₙ).
+- **Defect:**
+  1. *Wrong citation.* Thm 6.6 applies to Σ(Rₙ; {y, zₙ}), the full matrices over Rₙ totally coprime to y, zₙ **in Rₙ**. Σₙ is strictly
+     smaller: P = [[y, zₙ],[t, s]] (t, s ∈ X) is a full matrix atom over Rₙ not stably associated to y or zₙ, so P ∈ Σ(Rₙ; {y, zₙ}); but
+     over R, P = diag(y, 1)·[[1, zₙ₊₁],[t, s]] (as zₙ = yzₙ₊₁), so P ∉ Σ.
+  2. *The stages are not Bezout.* Let Pₙ = RₙΣₙ and δ: Rₙ → Pₙ ⊗_k Pₙ the derivation with δ(y) = 1 ⊗ 1, δ = 0 on X ∪ {zₙ}; it extends
+     to Pₙ (w ↦ [[w, δw],[0, w]] inverts Σₙ). If yPₙ + zₙPₙ = dPₙ with y = de, zₙ = df, then d is not a unit (else 1 = y(u + zₙ₊₁v)
+     in R_Σ makes y a unit), yet projecting δ(y) = δ(d)e + dδ(e) and 0 = δ(d)f + dδ(f) to the free right Pₙ-module
+     (Pₙ/dPₙ) ⊗_k Pₙ gives T·f = 0, T·e = 1̄ ⊗ 1, forcing d to be a unit. So Pₙ is not right Bezout.
+  3. y is a non-unit of R_Σ (asserted in the paper; true: the y-adic N-value of each free algebra Rₘ vanishes on Σₘ and extends to the
+     free field, Cohn 2006 Thm 7.10.2). So the paper's claims "each RₙΣₙ is a PID" and "y is a non-unit" are inconsistent, and the
+     route "union of simple PIDs ⟹ simple Bezout" fails.
+- **Repair (simplicity and left Bezout):** avoid the stages entirely and work in C = R_Σ.
+  1. For a fresh x ∈ X and a left prime pair (p, q) not involving x, the derivation δ_x (δ_x(x) = 1 ⊗ 1, δ_x = 0 on the other
+     generators) extends to C and shows px − q is a unit or an atom.
+  2. If w is a non-unit of C, then C/yC is a subquotient of C/wC (y-adic N-values on the free algebras Rₘ; the inclusions Rₘ ⊂ Rₘ₊₁
+     are honest, being restrictions of the automorphism z ↦ yz of k⟨X⟩ ∗ k[y^{±1}] ∗ k⟨z⟩).
+  3. So in step 1, px − q is a unit: otherwise it is an atom similar to y, and the twisted module with x acting as [[x, θ],[0, x]] forces
+     C/(yC + Cy) = 0, contradicting 1 ∉ Cy + yC.
+  4. Simple: for c ≠ 0, cx − tc lies in CcC and is a unit by step 3. Left Bezout: C is a right fir, so right pan-ACC gives maximal right
+     factors, and the mirror of step 3 applies.
+  Then Cy is a maximal left ideal with 1 ∉ Cy + yC, so C is neither a left V-ring nor a left max ring.
+- **Right Ore obstruction:** the nonzero principal right ideals z₀C and z₁C have zero intersection. At any finite stage
+  Pₙ for n ≥ 1 the y-adic N-values of z₀ and z₁ are n and n−1, and the N-value is nonnegative on nonzero stage images.
+  Thus z₀ cannot left-divide z₁. If h is any common left factor, write z₀ = hu and z₁ = hv at a common stage.
+  The derivation with δ(zₙ) = 1 ⊗ 1 and δ(y) = δ(X) = 0 extends to Pₙ. Applying it to yⁿzₙ = hu
+  and projecting modulo hPₙ in the first tensor factor gives ȳⁿ ⊗ 1 = π(δ(h))u. If ȳⁿ ≠ 0, a linear
+  functional on the first factor gives a left inverse of u. This makes u a unit in the domain C, contradicting
+  the nondivisibility. Hence yⁿ ∈ hPₙ and yⁿ⁺¹C ⊊ yⁿC ⊆ hC. Since yⁿ⁺¹ still left-divides both elements,
+  no maximal common left factor exists. The right 2-fir property would make z₀C + z₁C principal if their
+  intersection were nonzero. The principal sum would give a maximal common left factor, so the intersection
+  is zero. A different counterexample to Beauregard’s universal question is obtained by a directed union of
+  Cohn charts that splits one residual generator into two fresh retained atoms at each step. The residual right
+  cyclic quotients have a descending suffix lattice and satisfy ACC, while the residual principal left ideals
+  form a strict ascending chain. This gives both Ore conditions and right principality, with failure of left principality.
+
+### Downstream citations
+
+- **P. M. Cohn, *Right principal Bezout domains*, J. London Math. Soc. (2) 35 (1987) 251–262, first of the two closing examples:**
+  "L is the direct limit of the rings Lₙ generated by y, zₙ which are Bezout (as the rational hulls of the firs k⟨y, zₙ⟩); hence L is a
+  Bezout domain". This is the same stage argument for the same ring; the derivation argument of Defect 2 applies to Lₙ in the same way.
+- **P. M. Cohn, *The Rational Hull of a Semifir*, J. London Math. Soc. (2) 35 (1987) 263–275, Theorem 5.6(iii):**
+  the base k⟨y,zᵢ | yzᵢ = zᵢ₋₁⟩ is an ascending union of the free algebras k⟨y,zₙ⟩. In its rational hull the
+  same stage N-value and derivation argument applies because the denominators protect y and each zᵢ.
+  The hull is a semifir and the same two principal right ideals have zero intersection, contrary to right Bézoutness.
+- **P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP (2006), notes to §7.11:** reports the 1985 result as proved.
