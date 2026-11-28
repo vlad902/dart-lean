@@ -7,7 +7,7 @@ public import DartLean.RingProperties.P_116.Def
 public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
 public import DartLean.Slop.Radicals.SemilocalRefutations
 public import DartLean.Slop.RingProperties.P_38.Def
-public import DartLean.Slop.RingTheorems.T_100114
+public import DartLean.Slop.RingTheorems.T_635
 public import DartLean.Slop.RingTheorems.T_100179
 public import Mathlib.RingTheory.DedekindDomain.PID
 
@@ -34,7 +34,7 @@ prime, `g ∈ Q`.
 
 **Generalization (`T_100177_of_directlyIrreducible`, `LOG_2.yaml`):** *regular ∧ semilocal ∧
 directly irreducible ⟹ UFD* (with `Nontrivial`, free in DaRT): a regular ring is normal
-(`T_100114`) and Noetherian, so a connected one is a domain (`T_100179_domain`). -/
+(`T_635`) and Noetherian, so a connected one is a domain (`T_100179_domain`). -/
 
 section Helpers
 
@@ -204,7 +204,7 @@ theorem T_100177 [Nontrivial R] : P_116 R ∧ P_24 R ∧ P_38 R → P_114 R := b
   obtain ⟨hcomm, hreg⟩ := id h116
   let _ : CommRing R := IsMulCommutative.instCommRing
   have hnoeth : P_64.left R := (inferInstance : IsNoetherianRing R)
-  have h8 : P_8 R := T_100179 ⟨T_100114 h116, hnoeth,
+  have h8 : P_8 R := T_100179 ⟨T_635 h116, hnoeth,
     RingProperty.right_of_isMulCommutative hcomm hnoeth, h38⟩
   exact T_100177_domain ⟨h116, hsl, h8⟩
 

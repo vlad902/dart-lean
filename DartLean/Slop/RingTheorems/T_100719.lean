@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_150.Def
 public import DartLean.Slop.RingProperties.P_136.Def
-public import DartLean.Slop.RingTheorems.T_100099
+public import DartLean.Slop.RingTheorems.T_638
 public import DartLean.Slop.Completion.HenselianGRingCompletion
 public import DartLean.Slop.Dimension.CatenaryDimOne
 public import DartLean.Slop.Excellence.GRingFiniteType
@@ -19,7 +19,7 @@ namespace DartLean
 
 **Proof.**  `A` is a Noetherian Henselian local G-ring.
 
-* *Quasi-excellent*: a semilocal G-ring is J-2 (`T_100099`, formalized).
+* *Quasi-excellent*: a semilocal G-ring is J-2 (`T_638`, formalized).
 * *Universally catenary*: it suffices that `A ⧸ p` is universally catenary for every minimal
   prime `p` (`isUniversallyCatenaryRing_of_forall_minimalPrimes`).  `D = A ⧸ p` is a Henselian
   local domain with geometrically regular formal fibres, so `D̂` is a domain
@@ -62,7 +62,7 @@ theorem T_100719 : P_150 R ∧ P_133 R → P_136 R := by
   rintro ⟨⟨hc, hhens⟩, h133⟩
   let _ : CommRing R := IsMulCommutative.instCommRing
   have h24 : P_24 R := SemilocalRefute.P_24_of_isLocalRing R
-  obtain ⟨hc', hG, hJ2⟩ := T_100099 ⟨h133, h24⟩
+  obtain ⟨hc', hG, hJ2⟩ := T_638 ⟨h133.1, h24, h133⟩
   exact ⟨hc, ⟨hG, hJ2⟩, HenselianGRingUC.isUniversallyCatenaryRing hG⟩
 
 end DartLean

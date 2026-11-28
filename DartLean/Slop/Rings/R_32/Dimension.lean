@@ -6,7 +6,7 @@ public import DartLean.Slop.Rings.R_32.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.GlobalDimReduced
 public import DartLean.Slop.Rings.R_32.P_118
-public import DartLean.Slop.RingTheorems.T_100114
+public import DartLean.Slop.RingTheorems.T_635
 public import TauCeti.RingTheory.KrullDimension.Integral
 
 @[expose] public section
@@ -65,9 +65,9 @@ theorem R_32_udim_eq : udim R_32 R_32 = 2 := by
     rw [R_32_toPairQuot_mk]
     simp
 
-/-- `R_32` is not regular: regular ⟹ normal (`T_100114`), and `R_32` is not normal. -/
+/-- `R_32` is not regular: regular ⟹ normal (`T_635`), and `R_32` is not normal. -/
 @[dart_ring_property]
-theorem not_P_116_R_32 : ¬ P_116 R_32 := fun h => not_P_118_R_32 (T_100114 h)
+theorem not_P_116_R_32 : ¬ P_116 R_32 := fun h => not_P_118_R_32 (T_635 h)
 
 /-- DART `DIM_000005` for `RING_000032`: **`∞`** (Noetherian, so `w.gl.dim = gl.dim`). -/
 @[dart_ring_fact]

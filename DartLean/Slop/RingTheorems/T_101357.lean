@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.ChainConditions.GoldiePIRStructure
-public import DartLean.Slop.RingTheorems.T_100359
+public import DartLean.Slop.RingTheorems.T_639
 public import DartLean.Slop.RingTheorems.T_100874
 public import DartLean.Slop.RingTheorems.T_101363
 public import DartLean.RingProperties.P_66.Def
@@ -30,7 +30,7 @@ mirror of Goldie, *Non-commutative principal ideal rings*, Arch. Math. 13 (1962)
    a unit, so `R ⧸ P` is semisimple and `R ⧸ Qᵢ` semiprimary.
 3. A semiprimary ring is right semi-Noetherian.  A prime factor `R ⧸ Qᵢ` is a left principal ideal
    ring with ACC on principal right ideals (`GoldiePIR.P_88_right_quotient`, using `Qᵢ'`), so it is
-   right semi-Noetherian: by `T_100359` if it is semiprimitive, and otherwise it is semilocal by
+   right semi-Noetherian: by `T_639` if it is semiprimitive, and otherwise it is semilocal by
    `T_101363` and right semi-Noetherian by `T_100874`.
 4. `R` is a subdirect product of the `R ⧸ Qᵢ`, and a subdirect product of right semi-Noetherian
    rings is right semi-Noetherian (`P_176_of_surjective_family`).
@@ -48,7 +48,7 @@ semi-Noetherian. -/
 theorem P_176_right_of_prime {S : Type u} [Ring S] [IsPrincipalIdealRing S] (h88 : P_88.right S)
     (h9 : P_9 S) : P_176.right S := by
   by_cases h6 : P_6 S
-  · exact (T_100359 h6).2
+  · exact (T_639 h6).2
   · have h86 : P_86.left S := T_10 (inferInstance : IsNoetherianRing S)
     have h67 : P_67.left S := (inferInstance : IsBezout S)
     exact T_100874 ⟨h67, h88, T_101363 ⟨h9, Or.inl h86, h67, h88, h6⟩⟩

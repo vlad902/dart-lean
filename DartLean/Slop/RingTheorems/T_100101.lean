@@ -19,7 +19,7 @@ A. A. Tuganbaev, *Rings Close to Regular*, Kluwer (2002), Exercise 26.15(2).
 π-regular (`T_125`).  `⟸`: π-regular ⟹ condition (4) (`centerRegularQuot_of_P_46`, Markov Lemma
 2.9) ⟹ right max (`MarkovMaxPICore.coreMax`).
 
-**Generalization.**  None in the statement (see `T_100100` for the companion equivalences). -/
+**Generalization.**  None in the statement (see `T_640` for the companion equivalences). -/
 
 variable {R : Type u} [Ring R]
 

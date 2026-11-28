@@ -1,5 +1,6 @@
 module
 
+public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_127.Def
 public import DartLean.Slop.RingProperties.P_130.Def
@@ -11,9 +12,12 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100102` — a Noetherian normal domain is a Krull domain
+/-! # `T_636` — a Noetherian normal domain is a Krull domain
 
-**Citation** (`T_100102/CITE.yaml`): H. Matsumura, *Commutative Ring Theory*, Cambridge (1986),
+DART `LOG_000636`: *"ring is commutative AND ring is Noetherian on the right AND ring is normal
+domain ===> ring is Krull domain"*.
+
+**Citation** (DaRT `CITE_000741`): H. Matsumura, *Commutative Ring Theory*, Cambridge (1986),
 Theorem 12.4 (i), p. 88: "A Noetherian normal domain is a Krull ring" (Theorem 12.3 identifies the
 defining family with the localizations at height 1 primes, as in DaRT's definition).
 
@@ -23,11 +27,9 @@ a Noetherian domain `B` in its fraction field is a Krull domain, and when `B` is
 that integral closure is `B` itself (`IsIntegralClosure.equiv`).  The Krull conditions transport
 along the ring isomorphism (`IsKrullDomainPred.of_ringEquiv`).
 
-**Sides.** `P_127`/`P_130` are `commutative_only`, so the two sides of `P_64` coincide; only
-`P_64.left` is used.
-
-**Scope.**  The Lean core `isKrullDomainPred_of_isNoetherianRing` needs only
-one-sided (= two-sided, by commutativity) Noetherianity. -/
+**Sides.** `P_127`/`P_130` are `commutative_only`, so the commutativity hypothesis is not used
+and the right Noetherian hypothesis is the left one (`RingProperty.left_iff_right_of_isMulCommutative`).
+-/
 
 /-- **A Noetherian integrally closed domain is a Krull domain** (Mori–Nagata with `B' = B`). -/
 theorem isKrullDomainPred_of_isNoetherianRing (B : Type u) [CommRing B] [IsDomain B]
@@ -39,11 +41,13 @@ theorem isKrullDomainPred_of_isNoetherianRing (B : Type u) [CommRing B] [IsDomai
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100102** (DaRT side codes `1, 0 ⟹ 0`): *Noetherian (both sides) ∧ normal domain ⟹ Krull
-domain*. -/
+/-- DART `LOG_000636` (side codes `0 ∧ 3 ∧ 0 ⟹ 0`): *commutative ∧ right Noetherian ∧ normal
+domain ⟹ Krull domain*. -/
 @[dart_ring_theorem]
-theorem T_100102 : P_64.left R ∧ P_64.right R ∧ P_127 R → P_130 R := by
-  rintro ⟨hnoeth, -, h127⟩
+theorem T_636 : P_1 R ∧ P_64.right R ∧ P_127 R → P_130 R := by
+  rintro ⟨-, hnoeth, h127⟩
+  have hnoeth : P_64.left R :=
+    (RingProperty.left_iff_right_of_isMulCommutative h127.1).mpr hnoeth
   dsimp only [P_127, P_130, P_64, SymmetricRingProperty.coe_apply, RingProperty.left] at *
   obtain ⟨hcomm, hdom, hic⟩ := h127
   let _ : CommRing R := IsMulCommutative.instCommRing

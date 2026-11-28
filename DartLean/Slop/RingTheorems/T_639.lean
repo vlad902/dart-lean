@@ -9,9 +9,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100359` — a semiprimitive ring is semi-Noetherian on both sides
+/-! # `T_639` — a semiprimitive ring is semi-Noetherian on both sides
 
-**Citation** (`T_100359/CITE.yaml`): R. C. Shock, *Dual generalizations of the Artinian and
+**Citation** (DaRT `CITE_000744`): R. C. Shock, *Dual generalizations of the Artinian and
 Noetherian conditions*, Pacific J. Math. 54 (1974), no. 2, 227–235, **Proposition 2.2**
 ((3) ⟹ (1)): a module whose transfinite ("radical of the radical") radical vanishes is a Max
 module, i.e. every nonzero submodule has a maximal submodule.  For `M = R_R` the first radical is
@@ -25,9 +25,9 @@ maximal in `N`.  The right-hand side follows because `J` is left–right symmetr
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100359** (DaRT side codes `0 ⟹ 1`): *semiprimitive ⟹ semi-Noetherian (left and right)*. -/
+/-- DART `LOG_000639` (side codes `0 ⟹ 1`): *semiprimitive ⟹ semi-Noetherian (left and right)*. -/
 @[dart_ring_theorem]
-theorem T_100359 : P_6 R → P_176.left R ∧ P_176.right R := fun h =>
+theorem T_639 : P_6 R → P_176.left R ∧ P_176.right R := fun h =>
   ⟨P_176_of_jacobson_eq_bot h, P_176_of_jacobson_eq_bot (P_6.symmetric h)⟩
 
 end DartLean

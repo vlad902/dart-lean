@@ -19,7 +19,7 @@ originally Armendariz–Fisher / Baccella).
 `T_100316_both` gives the V-ring property on both sides from regularity.
 
 **Proof.**  `⟹`: a left V-ring is a left max ring (`T_387`), so with PI it is strongly π-regular
-(`T_100100_of_P_51_left`); prime factors of a π-regular PI ring are simple Artinian, hence
+(`T_640_of_P_51_left`); prime factors of a π-regular PI ring are simple Artinian, hence
 regular, and every factor ring of a V-ring is semiprime, so Fisher–Snider (Pacific J. Math. 54
 (1974), Cor. 1.3) gives regularity.  `⟸`: for a maximal left ideal `J`, `R ⧸ ann(R ⧸ J)` is
 simple Artinian (Kaplansky) and a regular ring has `P ∩ L = P L`, which makes `R ⧸ J` satisfy

@@ -4,7 +4,7 @@ public import DartLean.Slop.FPF.FPFNoetherianIndecomposableQF
 public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 public import DartLean.Slop.RingTheorems.T_29
 public import DartLean.Slop.RingTheorems.T_248
-public import DartLean.Slop.RingTheorems.T_100060
+public import DartLean.Slop.RingTheorems.T_637
 public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_115
@@ -30,7 +30,7 @@ Cambridge University Press (1984), 3.4(1): a directly irreducible semiprime FPF 
   `FPFNoeth.P_19_of_P_38_of_not_P_11` in `DartLean/Slop/FPF/FPFNoetherianIndecomposableQF.lean`).
 * In the semiprime branch the ring is prime (`FPFGoldie.P_9_of_fpf_of_P_38`), and a prime ring
   that is Noetherian on both sides with nonzero socle is QF by already formalized rules:
-  a nonzero socle on one side is nonzero on the other (`T_248`), hence essential (`T_100060`);
+  a nonzero socle on one side is nonzero on the other (`T_248`), hence essential (`T_637_left`);
   Noetherian ⟹ Goldie (`T_10`) ⟹ ACC on annihilators and finite uniform dimension (`T_116`)
   ⟹ f.g. socle (`T_115`); semiprime ∧ f.g. socle ⟹ simple-injective (`T_100421`); and
   simple-injective ∧ ACC on annihilators ∧ essential socle ⟹ QF (`T_100472_left`). -/
@@ -40,7 +40,7 @@ variable {R : Type u} [Ring R]
 /-- A prime ring, Noetherian on both sides, with nonzero left socle is quasi-Frobenius. -/
 theorem T_100551_prime_aux (h9 : P_9 R) (hNl : P_64.left R) (hNr : P_64.right R)
     (hsoc : P_100.left R) : P_19 R := by
-  have h101 : P_101.left R := T_100060 ⟨h9, hsoc⟩
+  have h101 : P_101.left R := T_637_left ⟨h9, hsoc⟩
   obtain ⟨h89, -⟩ := T_116_mirror.mp (T_10 hNl)
   have h99r : P_99.right R := T_115 (R := Rᵐᵒᵖ) (T_116.mp (T_10 (R := Rᵐᵒᵖ) hNr)).2
   exact T_100472_left ⟨(T_100421 ⟨(T_29 h9), h99r⟩).1, h89, h101⟩

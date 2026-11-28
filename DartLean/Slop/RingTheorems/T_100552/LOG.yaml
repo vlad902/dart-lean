@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,100)
-hyps: ring_deduced("lacks",2,99)
-readable: ring is not finitely generated socle on the left ===> ring is nonzero socle on the left
-symmetric: false
-variety: 0

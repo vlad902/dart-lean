@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Excellence.JTwoDimOne
-public import DartLean.Slop.RingTheorems.T_100102
+public import DartLean.Slop.RingTheorems.T_636
 
 @[expose] public section
 

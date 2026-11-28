@@ -25,7 +25,7 @@ prime factor rings*, Pacific J. Math. **54** (1974) 135–144, Theorem 2.1
 (`FisherSnider.P_45_of_forall_isPrimeIdeal`) lifts this to `R`.
 
 **Generalization.**  None over the entry (it removes the semiprime hypothesis of the
-`P_45`/`P_46` part of `T_100100`/`T_100101`).  DaRT's `PROP_000051` (an identity with a
+`P_45`/`P_46` part of `T_640`/`T_100101`).  DaRT's `PROP_000051` (an identity with a
 coefficient `1` on a word of maximal length) is a special case of Danchev–Šter's PI hypothesis
 (some coefficient invertible), so the encoded rule is implied by theirs. -/
 

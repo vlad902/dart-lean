@@ -12,7 +12,7 @@ universe u
 
 namespace DartLean
 
-/-! # Markov 1981: T_100100 / T_100101 / T_100165 reduced to the central-polynomial core
+/-! # Markov 1981: T_640 / T_100101 / T_100165 reduced to the central-polynomial core
 
 V. T. Markov, *On B-rings with a polynomial identity*, J. Soviet Math. **31** (1985) 3238–3242.
 
@@ -27,7 +27,7 @@ polynomial, Azumaya algebras, localization of the regular centre):
 
 This file proves that these two statements imply the DaRT entries:
 
-* `P_148_right_iff_P_45_of_core`  — **T_100100** (semiprime PI: right max ⟺ strongly π-regular);
+* `P_148_right_iff_P_45_of_core`  — **T_640** (semiprime PI: right max ⟺ strongly π-regular);
 * `P_148_right_iff_P_46_of_core`  — **T_100101** (semiprime PI: right max ⟺ π-regular);
 * `P_148_right_iff_left_of_core`  — **T_100165** (PI: right max ⟺ left max, Markov Cor. 1.8), which
   needs only `CoreMax`; its non-semiprime part is Thm 1.4 (`MarkovMaxPI.P_148_left_iff`) plus
@@ -68,7 +68,7 @@ theorem P_148_right_iff_left_of_semiprime_of_core (core : CoreMax.{u}) (h11 : P_
   ⟨fun h => core R h11 h51 (centerRegularQuot_of_P_148_right h),
     fun h => P_148_right_of_coreMax core h11 h51 (centerRegularQuot_of_P_148_left h)⟩
 
-/-- **T_100100 modulo the core**: semiprime PI: right max ⟺ strongly π-regular. -/
+/-- **T_640 modulo the core**: semiprime PI: right max ⟺ strongly π-regular. -/
 theorem P_148_right_iff_P_45_of_core (coreM : CoreMax.{u}) (coreS : CoreSPR.{u})
     (h11 : P_11 R) (h51 : P_51 R) : P_148.right R ↔ P_45 R :=
   ⟨fun h => coreS R h11 h51 (centerRegularQuot_of_P_148_right h),

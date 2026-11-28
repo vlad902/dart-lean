@@ -29,7 +29,7 @@ variable {R : Type*} [Ring R]
 DaRT flags 58 properties as commutative-only, but its rules tie only 24 of them to commutativity
 (`P_1`), so `¬P_Y` does not follow on noncommutative rings for the rest. This file gives 16 of
 those, one row per property in `T_101289/LOG*.yaml`; for the other 18, commutativity follows from
-one of these rows through an existing implication (e.g. regular ⟹ normal, `T_100114`). Each `P_Y`
+one of these rows through an existing implication (e.g. regular ⟹ normal, `T_635`). Each `P_Y`
 is built with `SymmetricRingProperty.ofCommRingProperty`, so its first component is commutativity.
 -/
 

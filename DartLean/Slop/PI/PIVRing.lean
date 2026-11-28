@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Socle.SemiArtinianVRing
 public import DartLean.Slop.Socle.VRingSimpleInjective
 public import DartLean.Slop.Socle.MarkovMaxPIPiRegular
-public import DartLean.Slop.RingTheorems.T_100100
+public import DartLean.Slop.RingTheorems.T_640
 public import DartLean.Slop.RingTheorems.T_387
 
 
@@ -113,7 +113,7 @@ theorem isVonNeumannRegular_of_factorSemiprime_of_forall_isPrimeIdeal (hsp : Fac
 /-- **A PI left V-ring is von Neumann regular** (Armendariz–Fisher; Tuganbaev 2002, 6.9). -/
 theorem isVonNeumannRegular_of_P_51_of_P_75_left (hPI : P_51 R) (hV : P_75.left R) :
     IsVonNeumannRegular R := by
-  have h46 : P_46 R := T_125 (T_100100_of_P_51_left hPI (T_387 hV))
+  have h46 : P_46 R := T_125 (T_640_of_P_51_left hPI (T_387 hV))
   have hps := MarkovMaxPI.primesSimple_of_P_46 h46 hPI
   refine isVonNeumannRegular_of_factorSemiprime_of_forall_isPrimeIdeal
     (factorSemiprime_of_vRing hV) fun P hP a => ?_

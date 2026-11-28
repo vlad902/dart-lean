@@ -11,20 +11,24 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100060` — a prime ring with nonzero socle has essential socle
+/-! # `T_637` — a prime ring with nonzero socle has essential socle
+
+DART `LOG_000637`: *"ring is prime AND ring is nonzero socle on the right ===> ring is essential
+socle on the right"* (`CITE_000742`: T. Y. Lam, *A First Course in Noncommutative Rings*, 2nd ed.,
+GTM 131, Springer (2001), §12, example (6) after (12.2), p. 193: in a prime ring with nonzero
+socle, every minimal one-sided ideal lies in every nonzero ideal).  The rule is `symmetric: false`;
+the left-handed row is `T_637_left`, from which `T_637` follows for `Rᵐᵒᵖ` (`P_9` is symmetric).
 
 Proof: the left socle `S` is a two-sided ideal (`socle_isTwoSided`).  Given a nonzero left ideal
 `K`, pick `0 ≠ s ∈ S`, `0 ≠ k ∈ K`.  Primeness gives `r` with `s r k ≠ 0`, and
 `s r k ∈ S ∩ K` (`S` is closed under right multiplication, `K` under left multiplication).
-Compare Lam, *A First Course in Noncommutative Rings*, §12, example (6) after (12.2), p. 193:
-in a prime ring with nonzero socle, every minimal left ideal lies in every nonzero ideal.
 -/
 
 variable {R : Type u} [Ring R]
 
-/-- **Side `2`**: a prime ring with nonzero left socle has essential left socle. -/
-@[dart_ring_theorem]
-theorem T_100060 : P_9 R ∧ P_100.left R → P_101.left R := by
+/-- **Side `2`** mirror of `LOG_000637`: a prime ring with nonzero left socle has essential left
+socle. -/
+theorem T_637_left : P_9 R ∧ P_100.left R → P_101.left R := by
   rintro ⟨hprime, hsoc⟩ K hK
   obtain ⟨s, hs, hs0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hsoc
   obtain ⟨k, hk, hk0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
@@ -42,9 +46,11 @@ theorem T_100060 : P_9 R ∧ P_100.left R → P_101.left R := by
   rw [hbot] at this
   exact hr ((Submodule.mem_bot R).mp this)
 
-/-- **Side `3`** mirror: a prime ring with nonzero right socle has essential right socle. -/
-theorem T_100060_right : P_9 R ∧ P_100.right R → P_101.right R := by
+/-- DART `LOG_000637` (side codes `0 ∧ 3 ⟹ 3`): a prime ring with nonzero right socle has
+essential right socle. -/
+@[dart_ring_theorem]
+theorem T_637 : P_9 R ∧ P_100.right R → P_101.right R := by
   rintro ⟨hprime, hsoc⟩
-  exact T_100060 (R := Rᵐᵒᵖ) ⟨P_9.symmetric hprime, hsoc⟩
+  exact T_637_left (R := Rᵐᵒᵖ) ⟨P_9.symmetric hprime, hsoc⟩
 
 end DartLean
