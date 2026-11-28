@@ -17,7 +17,7 @@ namespace DartLean
 **Citation** (`T_100251/CITE.yaml`): R. Gilmer, *Multiplicative Ideal Theory*, Queen's Papers in
 Pure and Applied Math. 90 (1992), Corollary 37.4.
 
-**Statement vs entry:** same.  Proof: a commutative semilocal ring has finitely many maximal
+**Proof.**  A commutative semilocal ring has finitely many maximal
 ideals; a field is a PID; otherwise every localization at a maximal ideal is a DVR, hence a PID,
 and Mathlib's `isPrincipalIdealRing_of_isPrincipalIdealRing_isLocalization_maximal` (a semilocal
 domain that is locally a PID is a PID) finishes.  Both sides by commutativity. -/

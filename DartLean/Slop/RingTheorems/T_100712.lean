@@ -19,9 +19,7 @@ is commutative local (`P_120`) with `𝔪 = J(R)` nil (`P_22`).  For `x ∈ 𝔪
 of `x` in the reduced ring `R̂` is `0`, i.e. `x ∈ ⋂ 𝔪ⁿ ⊆ 𝔪²`.  So `𝔪 = 𝔪²`, the `𝔪`-adic
 filtration is constant and `R̂ = R/𝔪` is a field, a normal ring
 (`P_119_of_maximalIdeal_le_sq`).  No Noetherian hypothesis is used (DaRT's `P_119`/`P_120` have
-none).
-
-**Statement vs. entry.**  Same as the entry. -/
+none). -/
 
 /-- In a local ring with nil maximal ideal and reduced `𝔪`-adic completion, `𝔪 ≤ 𝔪²`. -/
 theorem maximalIdeal_le_sq_of_isReduced_adicCompletion {A : Type u} [CommRing A] [IsLocalRing A]

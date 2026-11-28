@@ -19,7 +19,7 @@ matrix and polynomial rings*, in *Handbook of Algebra*, Vol. 3 (M. Hazewinkel, e
 (2003) 399–428, Remark 2.0C: a local right semihereditary ring is a semifir (f.g. projectives over
 a local ring are free, Kaplansky).
 
-**Statement vs. entry.**  Same as the entry (local ∧ right semihereditary ⟹ semifir); the mirror
+**Scope.**  The row is local ∧ right semihereditary ⟹ semifir; the mirror
 (local ∧ left semihereditary ⟹ semifir) is `P_15_of_local_of_semihereditary_left`, so the row is
 `symmetric: false`.
 

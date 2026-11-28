@@ -23,9 +23,7 @@ the `Wᵢ` are pairwise incomparable (corollary to Goldie 3.2), and an element r
 prime radical `N = ⋂ Wᵢ` is regular modulo each `Wᵢ` and hence (Goldie 3.1, 3.5) cancellable
 modulo each `Qᵢ`; so `C(N) ⊆ C(0)`.  Small's theorem (reduced rank, `ReducedRankNilpotent.lean`)
 then gives the Ore condition on each side.  Goldie's Corollary is about the right quotient ring;
-the left Ore half also uses the left Noetherian hypothesis through the reduced rank of `R`.
-
-**Statement vs. entry.** Same as the entry. -/
+the left Ore half also uses the left Noetherian hypothesis through the reduced rank of `R`. -/
 
 variable {R : Type u} [Ring R]
 

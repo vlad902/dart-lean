@@ -21,9 +21,7 @@ Proposition 3.1A.4 (under the standing right FPF hypothesis of §3.1A).
 module `M = R/I × R/K` is cyclic-by-two and faithful, so by FPF some `f : Mⁿ → R` is onto.
 Writing a preimage of `1` in terms of the generators `(1̄, 0)`, `(0, 1̄)` gives
 `1 = ∑ⱼ aⱼ cⱼ + ∑ⱼ bⱼ dⱼ` with `I cⱼ = 0` and `K dⱼ = 0`.  In a local ring one summand is a
-unit, so `cⱼ` (or `dⱼ`) is a unit and `I = 0` (or `K = 0`).
-
-**Statement vs. entry.** Same as the entry (left-handed form of DaRT's right-handed row). -/
+unit, so `cⱼ` (or `dⱼ`) is a unit and `I = 0` (or `K = 0`). -/
 
 variable {R : Type u} [Ring R]
 

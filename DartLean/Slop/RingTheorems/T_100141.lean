@@ -15,10 +15,9 @@ namespace DartLean
 Corollary 13.20, p. 169: an indecomposable regular ring is right continuous iff right
 self-injective.
 
-**Statement vs entry.**  Same as the entry; the left-handed mirror `T_100141_left` is proved too
+**Scope.**  The left-handed mirror `T_100141_left` is proved too
 (so `symmetric: true` in `LOG.yaml`).  The forward direction only uses the CS half of `P_92`
-(`P_80_left_of_isCSRing`), but that strengthening is already derivable in DaRT (T_100077: regular ∧
-CS ⟹ continuous), so it is not recorded as a row.
+(`P_80_left_of_isCSRing`).
 
 Proof: if `R` is semisimple every module is injective; otherwise
 `injective_of_isCSRing_of_directlyIrreducible` (`T_100016`).  Conversely self-injective ⟹

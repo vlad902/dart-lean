@@ -15,7 +15,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Theorem 2.30 (Ikeda), p. 49: a ring is QF iff it is left
 and right Artinian and left and right mininjective.
 
-**Statement vs entry.**  Same as the entry.  N&Y's two-sided *mininjectivity* (not a DaRT
+**Scope.**  N&Y's two-sided *mininjectivity* (not a DaRT
 property) is replaced by the stronger two-sided P-injectivity (`P_95`), which makes `⟸` weaker
 than N&Y's statement; the proof below in fact only uses P-injectivity on the elements `t y`
 arising in `rAnn_wcovBy`/`lAnn_wcovBy`.

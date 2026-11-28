@@ -16,8 +16,8 @@ namespace DartLean
 Lemma 29.3(2), p. 244: a normal (all idempotents central) exchange ring is right quasi-invariant
 (every maximal right ideal is two-sided).
 
-**Statement vs. entry.**  The entry is the right-handed row (side `0 ∧ 0 ⟹ 3`, mirror holds); the
-theorem proves both sides at once, i.e. the row together with its mirror.  No strengthening.
+**Scope.**  The DaRT row is right-handed (side `0 ∧ 0 ⟹ 3`, mirror holds); the theorem proves
+both sides at once, i.e. the row together with its mirror.
 
 Proof (left-handed, Tuganbaev's argument): suppose `M` is a maximal left ideal, `x ∈ M` and
 `x * a ∉ M`.  Then `m₁ + m₂ * a = 1` with `m₁, m₂ ∈ M`.  The left exchange property gives

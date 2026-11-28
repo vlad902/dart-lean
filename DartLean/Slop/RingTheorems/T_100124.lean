@@ -17,8 +17,9 @@ namespace DartLean
 Modules Decompose*, LNM 723 (1979), Introduction (summary of Section 4), p. 7; Theorem 4.2 and
 Proposition 4.3 there.
 
-**Statement vs entry.**  Same.  `⟹` is Gill's theorem (`isAlmostMaximalValuation_of_isFGCRing`,
-`DartLean/Slop/Valuation/GillLocalFGC.lean`); `⟸` is Kaplansky's theorem (`T_505`, which needs no locality). -/
+`⟹` is Gill's theorem (`isAlmostMaximalValuation_of_isFGCRing`,
+`DartLean/Slop/Valuation/GillLocalFGC.lean`); `⟸` is Kaplansky's theorem (`T_505`, which needs no
+locality). -/
 
 variable {R : Type u} [Ring R]
 

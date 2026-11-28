@@ -18,8 +18,7 @@ ring, that side's global dimension equals the weak dimension and is at most the 
 global dimension (M. Auslander, *On the dimension of modules and algebras III: Global
 dimension*, Nagoya Math. J. **9** (1955) 67–77, Corollary 5).
 
-**Statement vs entry:** strengthened: the hypothesis "right global dimension `2`" is weakened to
-"right global dimension `≤ 2`" (it then follows that it equals 2).
+**Scope.**  The hypothesis is "right global dimension `≤ 2`" (it then follows that it equals 2).
 
 **Proof.** `l.gl.dim ≤ r.gl.dim ≤ 2` (`globalDimension_le_globalDimension_op`), `l.gl.dim ≥ 2`
 since a non-projective left ideal exists (`two_le_globalDimension_of_not_P_70_left`), and

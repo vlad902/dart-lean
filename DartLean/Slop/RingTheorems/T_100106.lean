@@ -16,8 +16,8 @@ Cambridge Tracts in Math. 158 (2003), Corollary 4.13, p. 86: *`R` is left CS and
 Kasch iff `R` is semiperfect, left continuous and `soc(_R R)` is essential in `_R R`* (via
 Theorem 4.10, Lemma 4.5 and Lemma 4.11).
 
-**Statement vs entry.**  Same as the entry (an iff), plus its left–right mirror
-`T_100106_mirror`.  The proof (`DartLean/Slop/CSContinuous/ContinuousKaschSocle.lean`) is elementwise:
+**Scope.**  An iff, plus its left–right mirror `T_100106_mirror`.  The proof
+(`DartLean/Slop/CSContinuous/ContinuousKaschSocle.lean`) is elementwise:
 
 * (⟹) semiperfect + left continuous is `T_100148` (`KaschCS.P_25_of_P_110_left_of_P_81_right`,
   `T_460`); essential left socle is `ContKasch.isEssential_socle_of_kasch`, which uses only

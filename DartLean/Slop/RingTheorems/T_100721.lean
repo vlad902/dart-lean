@@ -31,9 +31,7 @@ Dung–Huynh–Smith–Wisbauer, *Extending Modules* (1994), §3).
 2. The rest is DaRT's own rule base: left semi-Artinian ⟹ exchange (`T_563_mirror`) ⟹ potent
    (`T_378`) ⟹ I₀ (`T_377`); I₀ ∧ finite uniform dimension ⟹ semiperfect (`T_240`) ⟹ semilocal
    (`T_103`); left semi-Artinian ⟹ `J` right T-nilpotent (`T_555_mirror`); together right perfect
-   (`T_105_right`).
-
-**Statement vs. entry.**  Same as the entry. -/
+   (`T_105_right`). -/
 
 variable {R : Type u} [Ring R]
 

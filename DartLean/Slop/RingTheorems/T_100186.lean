@@ -25,8 +25,8 @@ domain of dimension 1 is Noetherian).
   prime `P`; in dimension `≤ 1` such a `P` is a nonzero prime, hence maximal, so `R ⧸ P` is a
   field.
 
-**Statement vs entry:** generalized from `DIM_000001 = 1` to `≤ 1` (`T_100186_le_one`); the row
-form `T_100186` is the `= 1` instance.  (The `dim = 0` case is a field, already covered by DaRT.) -/
+**Scope.** The Lean core `T_100186_le_one` takes `DIM_000001 ≤ 1`; the tagged `T_100186` is the
+`= 1` instance. -/
 
 /-- **A Krull domain of Krull dimension `≤ 1` is a Dedekind domain.** -/
 theorem isDedekindDomain_of_isKrullDomainPred (R : Type u) [CommRing R] [IsDomain R]

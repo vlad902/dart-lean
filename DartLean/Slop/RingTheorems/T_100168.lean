@@ -15,20 +15,20 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Proposition 6.36, p. 151: for a right simple-injective ring,
 *left and right Kasch* ⟺ *semiperfect with `Sr ⊆ess R_R`*.
 
-**Statement vs entry.**  Exactly the entry (as an iff under the common hypothesis `P_107.right`).
+The statement is an iff under the common hypothesis `P_107.right`.
 * (⟸) is T_100171's Kasch part, `T_100171`.
 * (⟹) follows N-Y's proof mirrored to the left (`DartLean/Slop/CSContinuous/DualKaschQuasiContinuous.lean`),
   with N-Y's Theorem 6.15 replaced by `CSKasch.p99_p101_left_of_cs_kasch` (CS + Kasch ⟹ essential
   socle).  It only uses right simple-injectivity + right Kasch through *right duality*
   (`rl(T) = T`, N-Y Prop. 6.14(1), `T_230`), so it is proved in the stronger form
   `T_100168_dual`: *right dual ∧ left Kasch ⟹ semiperfect ∧ essential right socle ∧ right
-  quasi-continuous* (beyond the entry; this is the `LOG.yaml` row). -/
+  quasi-continuous* (this is the `LOG.yaml` row). -/
 
 open MulOpposite
 
 variable {R : Type u} [Ring R]
 
-/-- **Generalization of T_100168 (⟹), not part of the entry**: a right dual, left Kasch ring is
+/-- **Generalization of T_100168 (⟹)**: a right dual, left Kasch ring is
 semiperfect, right quasi-continuous and has essential right socle. -/
 @[dart_ring_theorem]
 theorem T_100168 : P_91.right R ∧ P_81.left R →

@@ -19,7 +19,7 @@ nonzero idempotent `g ∈ R e (1 - x)`; each `t g` is an idempotent in `J`, henc
 nonzero idempotent `h ∈ R x (1 - e)` orthogonal to `T` with `h (1 - x) ∈ J`, contradicting
 maximality.  So `x - e = x (1 - e) - (1 - x) e ∈ J`.
 
-**Statement vs entry.**  As the entry.  The proof only uses that the Boolean algebra of (central)
+The proof only uses that the Boolean algebra of (central)
 idempotents has suprema of orthogonal sets in the sense of `sup_of_leftCS`; Baer supplies the same
 (T_100773).
 -/

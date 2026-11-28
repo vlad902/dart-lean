@@ -15,9 +15,9 @@ Cambridge Tracts in Math. 158 (2003), Corollary 7.32, p. 182: *"Let `R` be a rig
 ring. Then `R` has finitely generated, essential right socle."*  (Due to Gómez Pardo and Guil
 Asensio; it extends Osofsky's theorem from self-injective to CS rings.)
 
-**Statement vs entry.**  Exactly the entry (DaRT side codes `3 ∧ 3 ⟹ 3 ∧ 3`), plus its mirror
-`T_100112_left` (the row is `symmetric: false`, i.e. DaRT adds the mirror).  No strengthening:
-the conclusion "finitely generated essential socle" is already equivalent to finite cogeneration.
+**Scope.**  DaRT side codes `3 ∧ 3 ⟹ 3 ∧ 3`, plus its mirror `T_100112_left` (the rule is
+`symmetric: false`, i.e. DaRT adds the mirror).  The conclusion "finitely generated essential
+socle" is equivalent to finite cogeneration.
 
 **Proof.**  All the work is in `DartLean/Slop/CSContinuous/CSKaschSocle.lean`
 (`CSKasch.p99_p101_left_of_cs_kasch`), which proves the left-handed statement for every ring; the

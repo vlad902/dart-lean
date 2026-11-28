@@ -19,8 +19,8 @@ namespace DartLean
 **Citation** (`T_100221/CITE.yaml`): The Stacks Project, *Commutative Algebra*, Lemma 10.35.6
 (tag 00G4): a Noetherian domain of dimension `1` with infinitely many maximal ideals is Jacobson.
 
-**Statement vs entry:** same (the entry already has `DIM_000001 ≤ 1`; the `LOG.yaml` row records
-the value `1`, the value `0` being vacuous since a field is semilocal).
+**Scope.**  The `LOG.yaml` row records dimension `1`; the value `0` is vacuous since a field is
+semilocal.
 
 **Proof.**  For a commutative ring, not semilocal means infinitely many maximal ideals
 (`P_24_of_finite_maximal`).  In a domain of dimension `≤ 1` every nonzero prime is maximal, so

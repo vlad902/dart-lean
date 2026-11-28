@@ -19,12 +19,12 @@ namespace DartLean
 annihilators*, Canad. Math. Bull. 34 (1991), 462–464, proof of Theorem 1 (Lemmas 1–3): a left and
 right continuous ring with ACC on left annihilators is semiprimary; only left continuity is used.
 
-**Statement vs entry.**  The entry, `T_100238_artinian`, is *continuous ∧ Noetherian ⟹ Artinian*
-on one side, as in G. F. Birkenmeier, J. K. Park and S. T. Rizvi, *Extensions of Rings and
-Modules*, Birkhäuser (2013), Theorem 2.1.35 (a right continuous ring with ACC on essential right
-ideals is right Artinian).  The tagged `T_100238` proves the stronger row *continuous (left) ∧ ACC
-on annihilators (left) ⟹ semiprimary*, which is what `T_100238/LOG.yaml` records: the Noetherian
-hypothesis is only used through ACC on annihilators (DaRT: Noetherian ⟹ ACC annihilator), and the
+**Scope.**  `T_100238_artinian` is *continuous ∧ Noetherian ⟹ Artinian* on one side, as in
+G. F. Birkenmeier, J. K. Park and S. T. Rizvi, *Extensions of Rings and Modules*, Birkhäuser
+(2013), Theorem 2.1.35 (a right continuous ring with ACC on essential right ideals is right
+Artinian).  The tagged `T_100238` proves *continuous (left) ∧ ACC on annihilators (left) ⟹
+semiprimary*, which is what `T_100238/LOG.yaml` records: the Noetherian hypothesis is only used
+through ACC on annihilators (DaRT: Noetherian ⟹ ACC annihilator), and the
 Artinian conclusion is recovered from semiprimary + Noetherian by Hopkins–Levitzki.  The proof uses
 Nicholson–Yousif, *Quasi-Frobenius Rings*, Theorem 4.22's machinery (`NY422.isSemiprimaryRing`). -/
 

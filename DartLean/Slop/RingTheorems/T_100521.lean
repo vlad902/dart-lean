@@ -25,9 +25,9 @@ Arch. Math. 13 (1962) 213–221, Lemma 1.2, Lemma 3.5, Theorem C and its Corolla
 * An Artinian factor is QF (`T_100200_PIR`, Köthe–Asano–Nakayama), hence self-injective, hence CS.
 * A finite product of CS rings is CS (`PiCont.isCSRing_pi`).
 
-**Statement vs. entry.**  Same as the entry.  Both sides of the PIR hypothesis are used for one
-side of the conclusion (only in the Artinian factors, through `T_100200_PIR`); the one-sided
-strengthening is false (`R_100353`, `M₂(k[x;σ]/(x²))`). -/
+Both sides of the PIR hypothesis are used for one side of the conclusion (only in the Artinian
+factors, through `T_100200_PIR`); the one-sided version is false (`R_100353`,
+`M₂(k[x;σ]/(x²))`). -/
 
 variable {R : Type u} [Ring R]
 

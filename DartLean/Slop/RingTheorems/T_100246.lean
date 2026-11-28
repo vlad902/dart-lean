@@ -16,7 +16,7 @@ namespace DartLean
 J. Algebra 7 (1967), Theorem 5.3, p. 350: a principal ideal domain of stable range one is
 Euclidean.
 
-**Statement vs entry:** same row.  Only the left-hand PID hypothesis is used (for a commutative
+**Scope.**  Only the left-hand PID hypothesis is used (for a commutative
 ring the two sides coincide).
 
 **Proof** (a variant of Estes–Ohm's, with the well-founded relation "proper divisor" in place of

@@ -26,7 +26,7 @@ along the ring isomorphism (`IsKrullDomainPred.of_ringEquiv`).
 **Sides.** `P_127`/`P_130` are `commutative_only`, so the two sides of `P_64` coincide; only
 `P_64.left` is used.
 
-**Statement vs entry:** same row.  The Lean core `isKrullDomainPred_of_isNoetherianRing` needs only
+**Scope.**  The Lean core `isKrullDomainPred_of_isNoetherianRing` needs only
 one-sided (= two-sided, by commutativity) Noetherianity. -/
 
 /-- **A Noetherian integrally closed domain is a Krull domain** (Mori–Nagata with `B' = B`). -/

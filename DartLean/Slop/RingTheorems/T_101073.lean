@@ -16,7 +16,7 @@ Lecture Note Series 88, Cambridge Univ. Press (1984); M. F. Yousif, *On large FP
 Algebra 26 (1998)) and found no statement of it.  The two continuity inputs are Utumi's
 (Y. Utumi, *On continuous rings and self-injective rings*, Trans. AMS 118 (1965) 158–173).
 
-**Statement vs entry.**  Stronger: quasi-duo may be on *either* side (`T_101073_general`), since it
+**Scope.**  Quasi-duo may be on *either* side (`T_101073_general`), since it
 is used only through "`R ⧸ J` is reduced".  The left mirror `T_101073_left` holds too.  No
 `Nontrivial` hypothesis is needed.
 

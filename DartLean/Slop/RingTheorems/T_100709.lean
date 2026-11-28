@@ -29,9 +29,9 @@ The one-ideal version above shows more than the two-ideal intersection argument
 (`l(x) + l(y) ⊆ J`, `r(l(x) + l(y)) = xR ∩ yR`): the nonzero left socle lies in every nonzero
 right ideal.
 
-**Statement vs. entry (strengthened).**  The conclusion is strengthened to *right uniform ∧ right
-finitely cogenerated* (`3:105 ∧ 3:103`): a family of right ideals with zero intersection must
-contain the zero ideal, since `z` lies in every nonzero member. -/
+**Scope.**  The conclusion is *right uniform ∧ right finitely cogenerated* (`3:105 ∧ 3:103`): a
+family of right ideals with zero intersection must contain the zero ideal, since `z` lies in every
+nonzero member. -/
 
 variable {R : Type u} [Ring R]
 

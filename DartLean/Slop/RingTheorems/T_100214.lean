@@ -17,9 +17,8 @@ namespace DartLean
 of Rings and Modules*, Birkhäuser (2013), Corollary 3.3.5: a semiprime PI ring is right
 extending (= right CS) iff it is left extending iff it is Baer.
 
-**Statement vs. entry.**  Same as the entry, stated as `P_110.right R ↔ P_7 R` under `P_11 R`,
-`P_51 R`.  The left-handed core `P_110_left_iff_P_7_of_P_11_of_P_51` is the mirror reading
-(semiprime PI ring is left CS iff Baer).
+**Scope.**  Stated as `P_110.right R ↔ P_7 R` under `P_11 R`, `P_51 R`.  The left-handed core
+`P_110_left_iff_P_7_of_P_11_of_P_51` is the mirror reading (semiprime PI ring is left CS iff Baer).
 
 **Status.**  Left cononsingularity of semiprime PI rings
 (`DartLean.PIRowen.isLeftCononsingular`) is Martindale's Theorem 3, proved in

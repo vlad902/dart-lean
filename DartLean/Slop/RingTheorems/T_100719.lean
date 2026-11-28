@@ -33,8 +33,7 @@ namespace DartLean
 
 This project's own argument (no citable statement was found).
 
-**Statement vs. entry.**  Same as the entry; `commutative` is listed explicitly although `P_150`
-already implies it. -/
+**Scope.**  `commutative` is listed explicitly although `P_150` already implies it. -/
 
 namespace HenselianGRingUC
 

@@ -16,10 +16,10 @@ namespace DartLean
 ring is one all of whose localizations at primes are normal domains, and a local ring `R` is its
 own localization `R_𝔪`.
 
-**Statement vs entry:** generalized.  The entry is *local ∧ commutative: normal ⟺ normal domain*.
-The new content is the one-way row *local ∧ normal ⟹ domain* (`T_100263_isDomain`, the LOG row);
-with DaRT's `LOG_000326` (normal domain ⟺ domain ∧ normal) it gives the entry's iff, which is
-`T_100263`.  Commutativity is not needed as a given (both `P_118` and `P_127` contain it).
+**Scope.**  The row is the one-way *local ∧ normal ⟹ domain* (`T_100263_isDomain`, the LOG row);
+with DaRT's `LOG_000326` (normal domain ⟺ domain ∧ normal) it gives *local ∧ commutative: normal ⟺
+normal domain*, which is `T_100263`.  Commutativity is not needed as a given (both `P_118` and
+`P_127` contain it).
 
 **Proof.** `R → R_𝔪` is injective since every `s ∉ 𝔪` is a unit, and `R_𝔪` is a domain. -/
 

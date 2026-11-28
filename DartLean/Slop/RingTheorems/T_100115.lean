@@ -15,7 +15,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Example 7.38(9), pp. 186–187: a left Kasch, right p.p.
 (Rickart) ring is semisimple.
 
-**Statement vs entry.**  Exactly the entry.  The mirror (right Kasch + left Rickart) holds via
+**Scope.**  The mirror (right Kasch + left Rickart) holds via
 `Rᵐᵒᵖ`, so `LOG.yaml` has `symmetric: false`.
 
 Proof: if `r(a) = e R` then `f = 1 - e` satisfies `a f = a` and `r(a) ⊆ r(f)`, so N&Y

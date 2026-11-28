@@ -15,13 +15,9 @@ namespace DartLean
 and Applied Mathematics 84, Academic Press, New York, 1980, Theorem 1.7.34 (iii) ⟹ (ii) (via
 Propositions 1.7.31 and 1.7.33).
 
-**Proof used here.**  Not the entry's route (FUD ⟹ ACC on annihilator ideals by a direct-sum
-argument): a semiprime PI ring is left nonsingular (`T_100188`), so finite left uniform dimension
-already makes it left Goldie (`T_100046`), hence ACC on left annihilators (`T_116`), and
-`T_100432` gives both sides.  The right-hand hypothesis is the mirror.
-
-**Statement vs. entry.**  Same as the entry.
--/
+**Proof used here.**  A semiprime PI ring is left nonsingular (`T_100188`), so finite left uniform
+dimension already makes it left Goldie (`T_100046`), hence ACC on left annihilators (`T_116`), and
+`T_100432` gives both sides.  The right-hand hypothesis is the mirror. -/
 
 variable {R : Type u} [Ring R]
 

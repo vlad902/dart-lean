@@ -17,7 +17,7 @@ namespace DartLean
 (1999), Theorem (6.48), p. 225 (Utumi): if both `R_R` and `_RR` are CS then `R` is
 Dedekind-finite.
 
-**Statement vs entry.**  Same as the entry (sides `1 ⟹ 0`).  One-sided CS does not suffice
+**Scope.**  Sides `1 ⟹ 0`.  One-sided CS does not suffice
 (DaRT's `RING_000015` is right CS and not Dedekind-finite).  The proof is Utumi's matrix-unit
 argument, `isDedekindFiniteMonoid_of_isCSRing`. -/
 

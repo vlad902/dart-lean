@@ -16,9 +16,8 @@ namespace DartLean
 **Citation** (`T_100281/CITE.yaml`): A. A. Tuganbaev, *Semidistributive Modules and Rings*,
 Kluwer (1998), Proposition 2.37 (2), using 2.37 (1): in a right P-injective ring `Ra = l(r(a))`.
 
-**Statement vs entry.**  Same as the entry.  The proof works for every ring, so the mirror
-(`P_95.left ∧ P_90.left ⟹ P_88.right`) holds as well and `LOG.yaml` records `symmetric: false`
-(the entry said `symmetric: true`).
+The proof works for every ring, so the mirror
+(`P_95.left ∧ P_90.left ⟹ P_88.right`) holds as well and `LOG.yaml` records `symmetric: false`.
 
 Proof.  DCC on right annihilators is ACC on left annihilators (`T_120_mirror`).  Every principal
 left ideal `Ra` is the left annihilator `l(r(a))` (`exists_eq_mul_of_rightAnn_le`), so an

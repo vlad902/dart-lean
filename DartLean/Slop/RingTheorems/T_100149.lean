@@ -27,8 +27,7 @@ prime avoidance `𝔪` contains a `A ⧸ xA`-regular `y`, and `x, y` gives `dept
 
 **Sides.** `P_117`/`P_118` are `commutative_only`; only `P_64.left` is used.
 
-**Statement vs entry:** same row; the Lean core `T_100149_le_two` is the `DIM_000001 ≤ 2` form
-(values `0`/`1` already follow in DaRT). -/
+**Scope.**  The Lean core `T_100149_le_two` is the `DIM_000001 ≤ 2` form. -/
 
 variable {R : Type u} [Ring R]
 

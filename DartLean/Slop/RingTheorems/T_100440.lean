@@ -21,9 +21,9 @@ M. Zafrullah, *A "v-operation free" approach to Prüfer v-multiplication domains
 Math. Sci. 2009, Theorem 8 — Krull ⟺ Mori v-domain — together with R. Gilmer, *Multiplicative
 Ideal Theory*, Theorem 43.16 — a Prüfer Krull domain is Dedekind.)
 
-**Statement vs entry: strengthened to an iff.**  `T_100440` reads *Dedekind ⟺ Prüfer ∧ Mori*; the
-converse is DaRT's `LOG_000297` (Dedekind ⟹ Prüfer) with `T_284` ∘ `T_286`
-(Dedekind ⟹ Krull ⟹ Mori).  The divisoriality step of the core `T_100440_of_prufer_mori` only needs the nonzero ideal to be *projective*, not f.g.
+**Scope.**  `T_100440` reads *Dedekind ⟺ Prüfer ∧ Mori*; the converse is DaRT's `LOG_000297`
+(Dedekind ⟹ Prüfer) with `T_284` ∘ `T_286` (Dedekind ⟹ Krull ⟹ Mori).  The divisoriality step of
+the core `T_100440_of_prufer_mori` only needs the nonzero ideal to be *projective*, not f.g.
 
 **Proof.**  A nonzero projective ideal `I` of a domain is divisorial
 (`PruferMori.isDivisorialIdeal_of_projective`): with `c ∈ I` nonzero and a dual basis

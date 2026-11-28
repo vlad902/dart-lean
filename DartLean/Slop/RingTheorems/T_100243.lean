@@ -20,11 +20,10 @@ namespace DartLean
 of Rings and Modules*, Birkhäuser (2013), Theorem 3.1.11: a Baer ring with only countably many
 idempotents is orthogonally finite (we use the DaRT-expressible special case "countable").
 
-**Statement vs. entry.**  `T_100243` is exactly the entry.  The companion `T_100243_2` (row
-`LOG_2.yaml`) replaces *Baer* by *left CS* (and `T_100243_2_mirror` by *right CS*); this goes
-beyond the source, which states the Baer case only, so `T_100243/CITE.yaml` is cited by
-`LOG.yaml` only; `LOG_2.yaml` adapts the counting argument of Theorem 3.1.11.  Neither
-of Baer, CS implies the other.
+**Scope.**  The companion `T_100243_2` (row `LOG_2.yaml`) replaces *Baer* by *left CS* (and
+`T_100243_2_mirror` by *right CS*); this goes beyond the source, which states the Baer case only,
+so `T_100243/CITE.yaml` is cited by `LOG.yaml` only; `LOG_2.yaml` adapts the counting argument of
+Theorem 3.1.11.  Neither of Baer, CS implies the other.
 
 Proof: for orthogonal nonzero idempotents `eₙ` and `S ⊆ ℕ` the hypothesis yields an idempotent
 `f_S` with `eⱼ f_S = eⱼ ↔ j ∈ S` (Baer: `l({eᵢ}_{i ∉ S}) = R f_S`; CS: `⊕_{i ∈ S} R eᵢ` is

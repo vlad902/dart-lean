@@ -18,7 +18,7 @@ Century Associative Algebra*, AMS Math. Surveys and Monographs 65 (1999), Coroll
 (Shizhong [91]), p. 140: a commutative subdirectly irreducible ring with ACC on annihilators is
 quasi-Frobenius.
 
-**Statement vs entry.**  The theorem is the entry; only `P_89.left` is used
+**Scope.**  Only `P_89.left` is used
 (`T_100132_left`), which is equivalent to `P_89.right` for a commutative ring.
 
 Proof: the monolith `M` of a commutative s.i. ring is the minimum nonzero ideal, hence the socle,

@@ -14,7 +14,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Theorem 4.10, p. 84 (⟹ direction, without the socle
 clause): a left CS, right Kasch ring is semiperfect and left continuous.
 
-**Statement vs entry.**  Same as the entry, proved on both sides.  Left continuity is `T_460`
+**Scope.**  Proved on both sides.  Left continuity is `T_460`
 (right Kasch ⟹ left C2).  Semiperfectness is
 `KaschCS.P_25_of_P_110_left_of_P_81_right` (`DartLean/Slop/CSContinuous/KaschCSSemiperfect.lean`): for each
 maximal right ideal `T`, `l(T) ≠ 0` is essential in `R e` with `e` a local idempotent, `e ∉ T`; so

@@ -19,7 +19,7 @@ namespace DartLean
 
 /-! # `T_100179` — DVR ⟺ one-dimensional Noetherian normal local ring
 
-**Source of the entry** (`T_100179_iff`, not a row): H. Matsumura, *Commutative Ring Theory*,
+**Source of `T_100179_iff`:** H. Matsumura, *Commutative Ring Theory*,
 Cambridge (1986), Theorem 11.2, p. 79: *a one-dimensional Noetherian local domain is a DVR iff it is
 normal*.  The row (`T_100179/LOG.yaml`) cites (`CITE_2.yaml`) Matsumura §9, text after Theorem 9.1,
 p. 64 / Stacks 030C (a Noetherian normal ring is a finite product of normal domains), in its
@@ -37,7 +37,7 @@ connected form.
 irreducible ⟹ domain* (DaRT assumes nontrivial rings, so `Nontrivial R` is
 added).  Together with `T_326` this makes the hard direction of `T_100179_iff` essentially a corollary.
 
-**Statement vs entry:** `T_100179_iff` is the entry (full iff); the row is the generalization. -/
+`T_100179_iff` is the full iff; the tagged `T_100179` is the generalization. -/
 
 variable {R : Type u} [Ring R]
 
@@ -63,8 +63,8 @@ theorem T_100179 [Nontrivial R] : P_118 R ∧ P_64.left R ∧ P_64.right R ∧ P
   exact isDomain_of_forall_isDomain_localization_of_connected (fun p _ => (hloc p).1)
     fun e he => h38 e he fun x => mul_comm e x
 
-/-- **The entry of T_100179** (DaRT `variety: 1`, side codes `0 ⟺ 0, 1, 0, 0`): *discrete valuation ring ⟺ normal
-∧ Noetherian (both sides) ∧ local ∧ Krull dimension (classical) `= 1`*. -/
+/-- **T_100179, full iff** (DaRT `variety: 1`, side codes `0 ⟺ 0, 1, 0, 0`): *discrete valuation
+ring ⟺ normal ∧ Noetherian (both sides) ∧ local ∧ Krull dimension (classical) `= 1`*. -/
 theorem T_100179_iff : P_160 R ↔
     P_118 R ∧ P_64.left R ∧ P_64.right R ∧ P_23 R ∧ ringClassicalKrullDim R = 1 := by
   constructor

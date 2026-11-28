@@ -17,7 +17,7 @@ GTM 131 (DaRT `PUB_000002`), **Lemma (11.9), p. 174** (in a semiprime ring, `R a
 `a R` minimal right) and the remark on **p. 175**: *"[the left and right socles] may be different
 ideals.  But for semiprime rings `R`, they are equal in view of (11.9)."*
 
-**Statement vs entry:** as proposed; one equation covers both rows. Semiprimeness cannot be dropped: for
+**Scope.**  One equation covers both rows.  Semiprimeness cannot be dropped: for
 upper triangular `n × n` matrices over a field (`n ≥ 2`) the left socle is the first row and the
 right socle the last column (T. Y. Lam, *Lectures on Modules and Rings*, GTM 189, Example (7.14b)).
 Compare `T_100037` (commutative ⟹ equal socles): neither rule subsumes the other, since a

@@ -32,7 +32,7 @@ uniserial rings), mirrored to the left.
    ideals inside `Re` are therefore a chain, and so are all left ideals inside `Re`.
 3. `R = ⊕ R eᵢ` is a serial decomposition (`P_77_left_of_completeOrthogonalIdempotents`).
 
-**Statement vs. entry.**  Same as the entry.  The mirror (`0:25 ∧ 3:104 ⟹ 3:77`, Tuganbaev's
+**Scope.**  The mirror (`0:25 ∧ 3:104 ⟹ 3:77`, Tuganbaev's
 literal right-handed 6.39(2)) is `T_100713_right`, hence `symmetric: false`. -/
 
 variable {R : Type u} [Ring R]

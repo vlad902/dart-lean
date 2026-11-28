@@ -14,7 +14,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Theorem 6.15(2), p. 140 (via Proposition 6.14(2) and
 Lemma 5.49): a right simple-injective, right Kasch, semilocal ring is left Kasch.
 
-**Statement vs entry.**  Exactly the entry; no strengthening.  The proof is
+**Proof.**  The proof is
 `MinInjKasch.P_81_right_of_P_107_left` (the left–right mirror) applied to `Rᵐᵒᵖ`.  Instead of N-Y's
 count of isomorphism classes of simple modules, it counts their annihilators, which over a
 semilocal ring are finitely many maximal two-sided ideals. -/

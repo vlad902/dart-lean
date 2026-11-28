@@ -14,7 +14,7 @@ namespace DartLean
 (1999), **Theorem (5.58), p. 184**: `r.wd(R) ≤ min{r.gl.dim R, l.gl.dim R}`, together with
 **Theorem (5.63), p. 185** (`r.wd(R) = l.wd(R)` for every ring).
 
-**Statement vs entry:** as proposed.  The underlying inequalities
+**Scope.**  The underlying inequalities
 `weakGlobalDim R ≤ globalDimension R` and `weakGlobalDim R ≤ globalDimension Rᵐᵒᵖ`
 (`weakGlobalDim_le_globalDimension`, `weakGlobalDim_le_globalDimension_op`) hold for every
 value, but DaRT cannot express an inequality, so only the `∞` instance is a rule.

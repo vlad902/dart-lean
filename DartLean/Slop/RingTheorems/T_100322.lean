@@ -19,10 +19,10 @@ namespace DartLean
 a zero-divisor on the appropriate side and the annihilators of elements satisfy the maximum
 condition with respect to summands is semilocal; ACC on annihilators gives the maximum condition.
 
-**Statement vs. entry.**  Generalized.  T_100322 (J. T. Stafford, *Noetherian full quotient rings*,
+**Scope.** The source statement (J. T. Stafford, *Noetherian full quotient rings*,
 Proc. London Math. Soc. (3) 44 (1982) 385–404, Proposition 2.11) reads
 `P_51 ∧ P_89 (both sides) ∧ P_83.right ⟹ P_24`; `T_100322` drops the polynomial identity and the
-left ACC on annihilators.  The literal entry is `T_100322_entry`.  (Stafford's own hypothesis
+left ACC on annihilators.  The literal source form is `T_100322_entry`.  (Stafford's own hypothesis
 "every regular element is a unit" is weaker than co-Hopfian; with it the PI hypothesis is needed,
 cf. Stafford's Example 6.4 quoted by Camps–Dicks.) -/
 

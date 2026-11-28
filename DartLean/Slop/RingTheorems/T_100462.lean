@@ -16,8 +16,7 @@ namespace DartLean
 algebras III: Global dimension*, Nagoya Math. J. **9** (1955) 67–77): for a right Noetherian ring
 `r.gl.dim R = r.wd(R)`; with **Theorem (5.63), p. 185** (`r.wd(R) = l.wd(R)`).
 
-**Statement vs entry:** strengthened to an equality (`LOG_2.yaml` records the converse
-direction).
+**Scope.**  The statement is an equality (`LOG_2.yaml` records the converse direction).
 
 **Proof.** `globalDimension_eq_weakGlobalDim` (left side); the mirror applies it to `Rᵐᵒᵖ` and
 uses `weakGlobalDim_op_eq_weakGlobalDim` (`DartLean/Slop/Dimension/WeakGlobalDimSymmetric.lean`). -/

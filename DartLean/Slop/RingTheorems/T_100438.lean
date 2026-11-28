@@ -15,8 +15,8 @@ namespace DartLean
 **Citation.**  None: no published source was identified (`citation: []`); the argument is the
 project's own (conjecture search, round 5).
 
-**Statement vs entry.**  Exactly the entry: π-regular (`P_46`) ∧ Dedekind finite (`P_41`) ⟹
-co-Hopfian on the left and on the right (`P_83`).
+**Statement.**  π-regular (`P_46`) ∧ Dedekind finite (`P_41`) ⟹ co-Hopfian on the left and on
+the right (`P_83`).
 
 Proof (left-handed, `P_83.left`): let `y * a = 0 → y = 0`.  Then also `y * aⁿ = 0 → y = 0`.
 π-regularity gives `n > 0` and `s` with `aⁿ s aⁿ = aⁿ`, so `(aⁿ s - 1) aⁿ = 0` and `aⁿ s = 1`.

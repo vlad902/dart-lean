@@ -23,7 +23,7 @@ such resolutions, by localizing at minimal primes over annihilators / colon idea
 Hilbert–Burch argument, `R_𝔭` is a GCD domain (`CoherentDimThree.isGCDDomain_of_coherent_of_isLocalRing`,
 Glaz Lemma 4.2.3 and Cor. 6.2.10 specialized to resolutions of length one), hence integrally closed.
 
-**Statement vs entry:** both rows (`n = 2, 3`) are proved, in the uniform form weak global
+**Scope.** Both rows (`n = 2, 3`) are proved, in the uniform form weak global
 dimension `≤ 3` (`T_100410_le`; this also covers `n ≤ 1`).  Only **left** coherence is used
 (mirrors: `T_100410_right`, `T_100410_2_right`). -/
 

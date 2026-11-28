@@ -20,9 +20,8 @@ Kluwer (1998), Theorem 8.21(2): a left distributive left self-injective ring is 
 distributive semiregular normal right Bezout ring (and `A/J(A)` is strongly regular — not a DaRT
 atom, omitted).
 
-**Statement vs. entry.**  Same row; the entry was marked `symmetric: true`, but the mirror
-(`T_100260_mirror`) holds as well, so `LOG.yaml` has `symmetric: false`.  The only new content is
-the core `P_104.left ∧ P_80.left ⟹ P_104.right`
+**Scope.**  The mirror (`T_100260_mirror`) holds as well, so `LOG.yaml` has `symmetric: false`.
+The only new content is the core `P_104.left ∧ P_80.left ⟹ P_104.right`
 (`DistributiveSelfInjective.P_104_right_of_P_104_left_of_P_80_left`), proved by a short
 annihilator argument (Ikeda–Nakayama + `r(l(a)) = aR`) instead of Tuganbaev's Proposition 8.11;
 the rest is `T_89`/`T_136` (semiregular), `T_166` (Abelian) and `T_100120` with `T_131`

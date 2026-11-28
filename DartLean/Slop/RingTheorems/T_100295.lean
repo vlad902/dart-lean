@@ -16,8 +16,8 @@ namespace DartLean
 **Citation** (`T_100295/CITE.yaml`): S. Glaz, *Commutative Coherent Rings*, LNM 1371, Springer
 (1989), Theorem 6.3.4 (a domain of global dimension at most two is coherent).
 
-**Statement vs entry:** generalized.  Only the **left** global dimension is used, and only
-`≤ 2` (`T_100295_le`; the values `0`, `1` are already in DaRT).  The LOG row therefore carries
+**Scope.** Only the **left** global dimension is used, and only
+`≤ 2` (`T_100295_le`; this also covers the values `0`, `1`).  The LOG row therefore carries
 `DIM_000004` on side 2 with `symmetric: false` (the mirror, right global dimension, is
 `T_100295_right`; for a commutative ring the two agree).
 

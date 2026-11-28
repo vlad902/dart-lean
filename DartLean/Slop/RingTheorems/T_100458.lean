@@ -24,10 +24,10 @@ maximal ideal) together with **Theorem P, (2) ⟹ (3), p. 467** (over a perfect 
 projective dimensions agree).  For our `R`, the residue field `R/𝔪` is not projective (`𝔪 ≠ 0`
 because `R` is not a field), so `pd(R/𝔪) = ∞`, hence `w.dim(R/𝔪) = ∞`.
 
-**Statement vs entry:** as proposed (weak global dimension `DIM_000005` is symmetric; the global
-dimension `DIM_000004` is stated on both sides).  Not strengthened: the noncommutative analogue
-(a local ring with nilpotent nonzero Jacobson radical) is expected to hold by Bass's
-noncommutative extension of Kaplansky's theorem, but `NilpotentLocal`'s machinery is commutative.
+**Scope.**  Weak global dimension `DIM_000005` is symmetric; the global dimension `DIM_000004` is
+stated on both sides.  The noncommutative analogue (a local ring with nilpotent nonzero Jacobson
+radical) is expected to hold by Bass's noncommutative extension of Kaplansky's theorem, but
+`NilpotentLocal`'s machinery is commutative.
 
 **Proof.** In a commutative local ring `Ring.jacobson R` is the maximal ideal `𝔪`, which is
 therefore nilpotent, and `𝔪 ≠ ⊥` since `R` is not a field.  The Lean proof does not go through

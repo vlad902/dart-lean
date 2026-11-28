@@ -18,7 +18,7 @@ Pure and Applied Math. 90 (1992), Theorem 36.5, (1) ⟹ (3) (an almost Dedekind 
 one-dimensional Prüfer domain with no idempotent maximal ideals; the last clause is not expressible
 in DaRT and is dropped).
 
-**Statement vs entry:** same.  The Prüfer half is DaRT's `LOG_000404` (`T_404`).  The dimension:
+**Proof.**  The Prüfer half is DaRT's `LOG_000404` (`T_404`).  The dimension:
 every localization at a maximal ideal is a DVR, of dimension `1`, so `dim R ≤ 1`
 (`AlmostDedekindDim.krullDimLE_one_of_forall_dvr`), and a domain that is not a field has
 dimension `≥ 1`. -/

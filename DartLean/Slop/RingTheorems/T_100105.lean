@@ -14,7 +14,7 @@ namespace DartLean
 **Citation** (`T_100105/CITE.yaml`): C. Faith, *Algebra II: Ring Theory*, Grundlehren 191
 (1976), Exercise 24.25A, p. 219: a (right) FPF (right) primitive ring is simple Artinian.
 
-**Statement vs entry.**  Same as the entry; the left-handed form `T_100105_left` is proved too
+**Scope.**  The left-handed form `T_100105_left` is proved too
 (`symmetric: true`).
 
 Proof (left form): a faithful simple module `M` is finitely generated, so FPF gives a surjection

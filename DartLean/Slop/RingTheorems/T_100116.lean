@@ -15,7 +15,7 @@ namespace DartLean
 Springer (1975), Chap. XI Exercise 16(ii), p. 243: a right Kasch ring with DCC on right
 annihilators is semilocal (`A ⧸ J` semisimple Artinian).
 
-**Statement vs entry.**  The theorem is the entry (right-handed hypotheses).  The core
+**Scope.**  The theorem has right-handed hypotheses.  The core
 (`KaschNonsingular.isArtinianRing_quotient_jacobson_of_kasch_of_dcc`) is left-handed; the mirror
 holds, so `LOG.yaml` has `symmetric: false`.
 

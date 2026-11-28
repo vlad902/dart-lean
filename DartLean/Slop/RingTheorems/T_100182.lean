@@ -16,8 +16,8 @@ namespace DartLean
 Springer (1976), Exercise 24.25R, p. 219: a right self-injective, strongly right bounded ring is
 right FPF; a right duo ring is strongly right bounded.
 
-**Statement vs entry.**  Same as the entry (*self-injective (right) ∧ duo (right) ⟹ FPF (right)*),
-proved on both sides.  Proof (left-handed): let `M = Σ R xᵢ` be finitely generated and faithful.
+**Scope.**  *Self-injective (right) ∧ duo (right) ⟹ FPF (right)*, proved on both sides.
+Proof (left-handed): let `M = Σ R xᵢ` be finitely generated and faithful.
 Each `ann(xᵢ)` is a left ideal, hence two-sided (duo), so `⋂ ann(xᵢ)` annihilates `M` and is `0`.
 Thus `r ↦ (r xᵢ)ᵢ` embeds `R` into `Mⁿ`; `R` is injective, so it splits and `Mⁿ ↠ R`. -/
 

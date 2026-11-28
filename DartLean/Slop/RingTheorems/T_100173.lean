@@ -16,7 +16,7 @@ namespace DartLean
 **Citation** (`T_100173/CITE.yaml`): W. Brandal, *Commutative Rings whose Finitely Generated
 Modules Decompose*, LNM 723 (1979), Introduction, p. 6 (cf. Theorem 9.4).
 
-**Statement vs entry.**  Same.  `⟹`: FGC ⟹ Bézout is `T_516`; an FGC domain has every proper
+**Proof.**  `⟹`: FGC ⟹ Bézout is `T_516`; an FGC domain has every proper
 quotient linearly compact (`IsFGCRing.isLinearlyCompact_quotient_of_isDomain`, Brandal 2.9 + Gill),
 which is `P_174`.  `⟸`: domain + `P_174` is `P_169`, and `T_503` (almost maximal Bézout domain ⟹
 FGC) applies. -/

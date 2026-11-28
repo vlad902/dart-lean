@@ -33,7 +33,7 @@ is Morita equivalent to a strongly regular self-injective ring), together with t
 This uses the single full abelian corner instead of Goodearl's structure theorem (*Von Neumann
 Regular Rings*, Thm 7.20: `R ≅ ∏ M_{nᵢ}(Sᵢ)`).
 
-**Statement vs. entry.**  Same as the entry.  The mirror (`0:14 ∧ 3:79 ⟹ 2:75 ∧ 3:75`) is
+**Scope.**  The mirror (`0:14 ∧ 3:79 ⟹ 2:75 ∧ 3:75`) is
 `T_100714_right`, hence `symmetric: false`. -/
 
 variable {R : Type u} [Ring R]

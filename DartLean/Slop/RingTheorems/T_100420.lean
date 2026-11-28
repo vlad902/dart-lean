@@ -13,9 +13,7 @@ namespace DartLean
 
 **Citation.**  None (no published source identified; `citation: []`).  The argument: the socle is
 a two-sided ideal, so in a simple ring it is `0` (simple-injectivity is vacuous, `LOG_000575`) or
-`R` (semisimple, hence self-injective).
-
-**Statement vs. entry.**  Same as the entry. -/
+`R` (semisimple, hence self-injective). -/
 
 variable {R : Type u} [Ring R]
 

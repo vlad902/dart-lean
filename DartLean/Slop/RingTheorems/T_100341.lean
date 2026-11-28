@@ -16,9 +16,8 @@ namespace DartLean
 **Citation** (`T_100341/CITE.yaml`): R. E. MacRae, *On cardinality, cohomology and a conjecture of
 Rosenberg and Zelinsky*, Trans. Amer. Math. Soc. 118 (1965) 243–246, Lemma 2.1.
 
-**Statement vs entry:** generalized.  The entry has global dimension `≤ 2` on *both* sides; only
-the **left** global dimension is used (`T_100341_le`), so the row carries `DIM_000004` on side 2 with
-`symmetric: false`.  No Noetherian hypothesis is needed.
+**Scope.** Only the **left** global dimension `≤ 2` is used (`T_100341_le`), so the row carries
+`DIM_000004` on side 2 with `symmetric: false`.  No Noetherian hypothesis is needed.
 
 **Proof.** For every maximal ideal `m`, `gl.dim R_m ≤ gl.dim R ≤ 2`
 (`globalDimension_localization_le`); a commutative local ring of global dimension `≤ 2` is a
@@ -44,7 +43,7 @@ theorem T_100341_right (hcomm : P_1 R) (hgl : globalDimension.{u} Rᵐᵒᵖ ≤
   refine T_100341_le hcomm ?_
   rwa [globalDimension_eq_of_ringEquiv (RingEquiv.toOpposite R)]
 
-/-- **T_100341** as stated in the entry (global dimension `≤ 2` on both sides). -/
+/-- **T_100341** with global dimension `≤ 2` on both sides. -/
 theorem T_100341_both (hcomm : P_1 R) (hgl : globalDimension.{u} R ≤ 2)
     (_ : globalDimension.{u} Rᵐᵒᵖ ≤ 2) : P_10 R :=
   T_100341_le hcomm hgl

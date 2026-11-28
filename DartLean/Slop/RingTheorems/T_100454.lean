@@ -22,9 +22,10 @@ flat module has `pd ≤ 1` via the telescope `0 → ⊕F → ⊕F → A → 0` �
 which are flat because `w.gl.dim R ≤ 1` (`isFlat_ideal_of_weakGlobalDim_le_one`) and countable
 because `R` is; hence `l.gl.dim R ≤ 2`.  A non-projective left ideal forces `l.gl.dim R ≥ 2`.
 
-**Statement vs entry:** `T_100454_le` is strengthened in the hypotheses — `#R ≤ ℵ₀` instead of `= ℵ₀`, and
-`w.gl.dim R ≤ 1` instead of `= 1` (with `R` not left hereditary, `w.gl.dim R = 0` is impossible
-anyway).  The general `l.gl.dim ≤ w.gl.dim + 1` (any `w.gl.dim`) is not formalized.
+**Scope.**  `T_100454_le` takes `#R ≤ ℵ₀` and `w.gl.dim R ≤ 1` (with `R` not left hereditary,
+`w.gl.dim R = 0` is impossible anyway), so the tagged `T_100454` with `#R = ℵ₀` and
+`w.gl.dim R = 1` is a special case.  The general `l.gl.dim ≤ w.gl.dim + 1` (any `w.gl.dim`) is
+not formalized.
 
 **Sides:** this repo's `weakGlobalDim R` is the *left* weak global dimension; the mirror
 `T_100454_right` assumes `weakGlobalDim Rᵐᵒᵖ ≤ 1` (equal to it by `weakGlobalDim_op_eq_weakGlobalDim`). -/

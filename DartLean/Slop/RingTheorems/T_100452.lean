@@ -33,9 +33,8 @@ matrices over a field `k`) is algebraic over `k`, hence strongly π-regular, but
 primes `0 ⊊ M_∞^fin(k)`.  The converse fails too (the first Weyl algebra over `ℚ` is a simple
 domain — 2-primal, dimension `0` — but not π-regular), so the rule is `variety: 0`.
 
-**Statement vs entry:** exactly the entry (which already generalized the originally proposed
-"strongly π-regular" to "π-regular"); `Nontrivial R` is added (DaRT's standing assumption; the
-zero ring has dimension `⊥`). -/
+**Scope.**  `Nontrivial R` is added (DaRT's standing assumption; the zero ring has dimension
+`⊥`). -/
 
 variable {R : Type u} [Ring R]
 

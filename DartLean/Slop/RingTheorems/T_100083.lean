@@ -24,8 +24,7 @@ omits the proof; the proof here is assembled as follows (all left-handed, then m
 4. right self-injective `∧` right Kasch `⟹` right cogenerator (Kato,
    `p102_left_of_injective_of_p81`).
 
-**Statement vs. entry.**  Same as the entry (sides `3 ∧ 3 ⟹ 2`), plus its mirror (DaRT
-`symmetric: false`).  On the way it also
+**Scope.**  Sides `3 ∧ 3 ⟹ 2`, plus its mirror (DaRT `symmetric: false`).  On the way it also
 shows the ring is self-injective on both sides. -/
 
 variable {R : Type u} [Ring R]

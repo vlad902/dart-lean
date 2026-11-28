@@ -18,7 +18,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Example 5.8, p. 98: a ring is von Neumann regular iff it
 is right P-injective and right PP (= right Rickart).
 
-**Statement vs entry.**  Same as the entry; the left-handed mirror `T_100104_left` is proved too
+**Scope.**  The left-handed mirror `T_100104_left` is proved too
 (so `symmetric: true` in `LOG.yaml`).
 
 Proof (left form): `l(a) = R e` with `e² = e` (`P_72.left`), so `1 - e ∈ r(l(a)) = aR`

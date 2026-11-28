@@ -24,8 +24,6 @@ module is Gorenstein) together with Corollary 3.3.8 (a complete Cohen–Macaulay
 canonical module).  The source's hypothesis "has a canonical module" is not a DaRT property; the
 rule uses "complete local" (`PROP_000143`) instead, which supplies it.
 
-**Statement vs. entry.**  Same as the entry; no strengthening.
-
 **Proof** (`DartLean/Slop/RingTheorems/T_100350/FactorialGorenstein.lean`, `isGorensteinLocalRing_of_ufd`).  The proof
 avoids building canonical-module theory and works with the concrete canonical module
 `ω = Hom_A(R, A)`.  By Cohen's structure theorem (Stacks 032D) `R` is finite over a regular local

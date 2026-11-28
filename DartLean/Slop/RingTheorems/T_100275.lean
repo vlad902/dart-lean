@@ -17,7 +17,8 @@ namespace DartLean
 rings*, Arab. J. Sci. Eng. 36 (2011), no. 6, 967–983, Theorem 4.2 (a commutative ring of weak
 global dimension at most one is arithmetical and reduced; Jensen).
 
-**Statement vs entry:** same; `T_100275_le` is stated for `wgd ≤ 1`, the tagged row `T_100275` for `= 1`.  Arithmetical is `P_159_of_weakGlobalDim_le_one`.
+**Scope.**  `T_100275_le` is stated for `wgd ≤ 1`, the tagged row `T_100275` for `= 1`.
+Arithmetical is `P_159_of_weakGlobalDim_le_one`.
 Reduced: if `x² = 0`, the relation `x · x = 0` in the flat module `Rx` is trivial, i.e.
 `x = ∑ aⱼ dⱼ x` with `x aⱼ = 0`, so `x = ∑ dⱼ (aⱼ x) = 0`. -/
 

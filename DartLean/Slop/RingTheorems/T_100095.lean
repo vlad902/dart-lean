@@ -30,7 +30,7 @@ W. Xue, *Rings with Morita Duality*, Lecture Notes in Math. 1523, Springer (1992
   formalized elementwise; Xue's dual-vector-space step in Prop 6.5 is replaced by two direct
   minimality arguments (see `LinearCompactSubdirect.exists_eq_ann`).
 
-**Statement vs. entry.**  Same as the entry (an iff, sides `0`/`3`); since the ring is commutative
+**Scope.**  An iff, sides `0`/`3`; since the ring is commutative
 the side of `P_80`/`P_170` is immaterial and both sides follow.  No extra hypothesis
 (`Nontrivial` is implied by subdirect irreducibility). -/
 

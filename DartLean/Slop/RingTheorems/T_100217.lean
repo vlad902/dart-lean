@@ -18,12 +18,12 @@ namespace DartLean
 of Rings and Modules*, Birkhäuser (2013), Exercise 2.1.37.10 (Birkenmeier–Müller–Rizvi): a right
 quasi-continuous ring with `Z(R_R) = 0` is semiprime.
 
-**Statement vs. entry.**  `T_100217` is exactly the entry.  The proof shows more: only the
+**Scope.**  The proof shows more than the statement: only the
 *Rickart* property (every `l(a)` is a summand — which right CS + right nonsingular gives) and the
 (C3)-type clause of quasi-continuity are used, never the CS clause itself
 (`P_11_of_rickart_of_C3`).  So `T_100217_rickart` (right quasi-continuous ∧ right Rickart ⟹
-semiprime) also holds; as a DaRT row it is not new (right Rickart ⟹ right nonsingular is
-DaRT's `LOG_000061`).  No central-closure / maximal-quotient-ring argument is needed.
+semiprime) also holds.  (Right Rickart ⟹ right nonsingular is DaRT's `LOG_000061`.)  No
+central-closure / maximal-quotient-ring argument is needed.
 
 Proof (left-handed): let `a R a = 0` and `l(a) = R g`, `h = 1 - g`.  Then `h a = a`, `a h = 0`,
 `a² = 0`, so `f = h + a` is idempotent and `R h ∩ R f = 0` (an element `s f` of `R h` equals

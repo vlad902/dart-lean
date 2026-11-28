@@ -21,10 +21,8 @@ Academic Press (1980), Appendix B, Proposition B.11 (with `V = {a}`) and Theorem
 Klein's lemma (L. H. Rowen, *Ring Theory* I, Academic Press (1988), Proposition 2.6.26(i)); see
 `DartLean/Slop/RingTheorems/T_100188/PISemiprimeNonsingular.lean`.
 
-**Statement vs. entry.**  Same as the entry; `T_100188_right` records the mirror, and
-`T_100188_both` the two-sided form.  Neither hypothesis can be dropped (`ℤ/4` is PI and singular;
-semiprimeness is needed).
--/
+**Scope.**  `T_100188_right` records the mirror, and `T_100188_both` the two-sided form.  Neither
+hypothesis can be dropped (`ℤ/4` is PI and singular; semiprimeness is needed). -/
 
 variable {R : Type u} [Ring R]
 

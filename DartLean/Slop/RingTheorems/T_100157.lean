@@ -24,11 +24,10 @@ dimension `≤ 1`.  If its maximal ideal is minimal, `dim R_𝔭 = 0 ≤ depth`.
 over the finitely many minimal primes gives `x ∈ 𝔪` in none of them; in a reduced ring such an `x`
 is a nonzerodivisor, so `depth ≥ 1 ≥ dim`.
 
-**Sides.** `P_117` is `commutative_only`, so the commutativity conjunct is needed (as the entry
-says); with it, the two sides of `P_64` coincide and only `.left` is used.
+**Sides.** `P_117` is `commutative_only`, so the commutativity conjunct is needed; with it, the two
+sides of `P_64` coincide and only `.left` is used.
 
-**Statement vs entry:** same row; the Lean core `T_100157_le_one` is the `DIM_000001 ≤ 1` form
-(the `= 0` case is already in DaRT). -/
+**Scope.** The Lean core `T_100157_le_one` is the `DIM_000001 ≤ 1` form. -/
 
 variable {R : Type u} [Ring R]
 

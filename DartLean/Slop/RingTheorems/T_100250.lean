@@ -21,8 +21,8 @@ modules*, Trans. AMS 97 (1960), Theorem 4.1).
 (weak global dimension `≤ 1`: `isFlat_ideal_of_weakGlobalDim_le_one`), and a finitely presented
 flat module is projective (`projective_of_isFlat_of_finitePresentation`).
 
-**Statement vs. entry.** Same as the entry; `T_100250_le` states the DaRT atom `wgd = 1` as `≤ 1` (which also
-covers the semisimple/von Neumann regular case). In fact *every* left ideal is flat here, and the
+`T_100250_le` states the DaRT atom `wgd = 1` as `≤ 1` (which also covers the semisimple/von
+Neumann regular case). In fact *every* left ideal is flat here, and the
 proof shows more generally that f.g. flat left ideals of a left coherent ring are projective. -/
 
 variable {R : Type u} [Ring R]

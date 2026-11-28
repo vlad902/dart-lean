@@ -16,9 +16,8 @@ Cambridge Tracts in Math. 158 (2003), Proposition 5.19(1), p. 101: in a right P-
 Kasch ring every nonzero principal left ideal `Ra` contains a simple left ideal, so
 `Sl ⊆ess _R R`.
 
-**Statement vs entry.**  Exactly the entry; the file also proves the simple-injective sibling
-`T_100195_2` (not part of the entry).  Proof (left-handed,
-`P_101_right_of_P_95_left`): for
+The file also proves the simple-injective sibling `T_100195_2`.
+**Proof** (left-handed, `P_101_right_of_P_95_left`): for
 `a ≠ 0` take a maximal left ideal `m ⊇ l(a)` and, by Kasch, `k` with `l(k) = m` and `Rk` minimal.
 Then `l(a) ⊆ l(k)`, so P-injectivity gives `k ∈ aR`, and `kR` is a minimal right ideal
 (N-Y Theorem 2.21(a), `MinInjKasch.isAtom_op`).  So every nonzero right ideal meets the right

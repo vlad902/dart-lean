@@ -30,8 +30,7 @@ namespace DartLean
 4. Otherwise `ab = 0` with `a, b ≠ 0`: `R ⧸ (a)` is Artinian and `(a)` is an image of the Artinian
    module `R ⧸ (b)` (`r ↦ ra`), so `R` is Artinian, hence Cohen–Macaulay (`T_292`).
 
-**Statement vs. entry.**  Same as the entry; `commutative` is listed explicitly although `P_174`
-already implies it. -/
+**Scope.**  `commutative` is listed explicitly although `P_174` already implies it. -/
 
 namespace CountableAlmostMaximal
 

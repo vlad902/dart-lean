@@ -15,7 +15,7 @@ Springer (1999), (3.75) (Villamayor): `R` is a V ring iff every simple module is
 the direction "V ring ⟹ simple modules injective" (`P75.baer_of_simple`): the simple image of a
 map `T → R` is then injective, so the map extends.
 
-**Statement vs. entry.**  Same as the entry (side 3 ⟹ side 3); the mirror is the left-handed core
+Side codes `3 ⟹ 3`; the mirror is the left-handed core
 `SimpleInjectiveRules.P_107_left_of_P_75_left`.  The cross-side version is false
 (`RING_000093`). -/
 

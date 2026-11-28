@@ -16,9 +16,9 @@ namespace DartLean
 Theory*, LMS Lecture Note Series 88 (1984), Introduction, p. I.3: "a domain `R` is FPF iff `R` is
 Prüfer" (commutative context; stated there without proof).
 
-**Statement vs entry.**  Same as the entry.  The forward direction in fact only needs, over a
+**Scope.**  The forward direction in fact only needs, over a
 commutative ring, that the ideal is faithful (`projective_of_P_79_left_of_faithful`), which a
-nonzero ideal of a domain is; this is not a DaRT-expressible strengthening.
+nonzero ideal of a domain is.
 
 Proof.  ⟸ is `T_343_left` (Prüfer ⟹ FPF).  ⟹: a nonzero f.g. ideal `I` of a domain is a faithful
 f.g. module, so FPF gives a surjection `Iⁿ ↠ R`, i.e. `ψₖ : I → R`, `iₖ ∈ I` with

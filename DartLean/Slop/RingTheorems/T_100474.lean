@@ -26,7 +26,7 @@ Both directions of the equivalence were checked against N–Y's proof: `Z_r ⊆ 
 nonsingular) and `J ⊆ Z_r` (via N–Y Lemma 1.1(4), `l(bR ∩ r(a)) = l(b) + Ra`), so the iff holds
 for every right P-injective ring.
 
-**Statement vs entry.** Same as the entry. It is the `X = 0` instance of `T_100450`
+**Scope.**  It is the `X = 0` instance of `T_100450`
 (`J = Z` as subsets), proved directly from `DartLean/Slop/Injectivity/PInjectiveSingular.lean`. -/
 
 variable {R : Type u} [Ring R]

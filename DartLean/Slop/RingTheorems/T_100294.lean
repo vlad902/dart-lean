@@ -17,8 +17,8 @@ namespace DartLean
 (1989), Theorem 6.3.3 (proof, steps 1–3; Vasconcelos): a local ring of global dimension `2` is a
 coherent GCD domain.
 
-**Statement vs entry:** generalized.  Only the **left** global dimension is used, and only
-`≤ 2` (`T_100294_le`; the values `0`, `1` are already in DaRT).  The LOG row therefore carries
+**Scope.** Only the **left** global dimension is used, and only
+`≤ 2` (`T_100294_le`; this also covers the values `0`, `1`).  The LOG row therefore carries
 `DIM_000004` on side 2 with `symmetric: false`.
 
 **Proof** (`DartLean/Slop/Dimension/GlazGlobalDimTwo.lean`; avoids the book's Fitting-ideal route):

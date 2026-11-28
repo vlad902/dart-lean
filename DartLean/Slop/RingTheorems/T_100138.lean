@@ -26,7 +26,7 @@ Press (1988), §6.1, Exercises 17 and 17′.
 * finite uniform dimension + nonsingular ⟹ ACC on left annihilators: `T_100046_mirror`.
 The right-hand half is the same argument in `Rᵐᵒᵖ`, which is again prime and PI.
 
-**Statement vs. entry.**  Same as the entry.  `prime` cannot be weakened to `semiprime` (an
+**Scope.**  `prime` cannot be weakened to `semiprime` (an
 infinite product of fields is commutative, semiprime and not Goldie).  The helper file also
 records the quantitative bound `udim R ≤ d - 1` (`P51.false_of_iSupIndep`), which DaRT cannot
 express.

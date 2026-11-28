@@ -21,8 +21,8 @@ namespace DartLean
 algebra sl(2) and of the Weyl algebra*, Adv. Math. 39 (1981) 69–110, §4.5, p. 92 (asserted
 there without proof): a Krull domain is a G-domain iff it is a PID with only finitely many primes.
 
-**Statement vs entry:** generalized.  The entry concludes only "PID (both sides)"; `T_100327`
-also concludes **semilocal** (`P_24`), which is Block's "finitely many primes".  Block's converse
+**Scope.** `T_100327` concludes PID (both sides) and also **semilocal** (`P_24`), which is
+Block's "finitely many primes".  Block's converse
 is `T_100327_2` (`LOG_2.yaml`), which needs the hypothesis *commutative* (two-sided noncommutative
 semilocal PIDs exist and are neither Krull nor Goldman, those being commutative-only properties).
 

@@ -18,7 +18,7 @@ ring with `soc(eR) ≠ 0` for every local idempotent `e` (implied by `Sr ⊆ess 
 left Kasch (1), right dual and left P-injective (3), right continuous (4) and right and left
 finitely cogenerated (7).
 
-**Statement vs entry.**  Exactly the entry.  Left-handed core `T_100171_core`:
+**Proof.**  Left-handed core `T_100171_core`:
 * left Kasch: `MinInjKasch.P_81_left_of_P_25` (N-Y Theorem 3.12, by counting annihilators);
 * left dual and right P-injective: `T_230`, `T_475`;
 * right Kasch: T_100152's `MinInjKasch.P_81_right_of_P_107_left`;

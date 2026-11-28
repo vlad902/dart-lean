@@ -24,7 +24,7 @@ maximal minors at primes minimal over `ann x` and over `ann y`, `0 ≠ y ∈ ann
 so `R` is a domain; and `aR ∩ bR` with such a resolution is principal (Hilbert–Burch, with the
 maximal minors having trivial inverse by the same minimal-prime argument; Glaz Cor. 6.2.10).
 
-**Statement vs entry:** both rows (`n = 2, 3`) are proved, in the uniform form weak global
+**Scope.** Both rows (`n = 2, 3`) are proved, in the uniform form weak global
 dimension `≤ 3` (`T_100411_le`).  Only **left** coherence is used (mirrors: `T_100411_right`,
 `T_100411_2_right`). -/
 

@@ -21,7 +21,7 @@ nonsingular left FPF ring, `R → Q_max(R)` is a flat epimorphism (Faith–Page 
 via full abelian idempotents rather than bounded index); for a regular ring a flat epimorphism
 onto `Q_max(R)` is onto, so `R = Q_max(R)` is left self-injective.
 
-**Statement vs. entry.** Same as the entry; the mirror (left ⟹ left) is stated as well. -/
+The mirror (left ⟹ left) is stated as well. -/
 
 variable {R : Type u} [Ring R]
 

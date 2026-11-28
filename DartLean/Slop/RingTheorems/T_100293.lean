@@ -25,10 +25,9 @@ ideal `I = (b, c)` is invertible: `I⁻¹ = (bR ∩ cR) / bc` is finitely genera
 `I I⁻¹ ⊆ m` then, `m` having height one, `(I I⁻¹)⁻¹ ≠ R`; but `(I I⁻¹)⁻¹ = (I⁻¹ : I⁻¹)` is
 integral over `R`, hence `R`.  Invertible two-generated ideals make each `R_m` a valuation ring.
 
-**Statement vs entry:** generalized in the Lean core: dimension `≤ 1` instead of `= 1` (the
-dimension-0 case is a field, already covered by DaRT) and only *finite conductor* (any two
-principal ideals meet in a finitely generated ideal) instead of coherence — the latter is not a
-DaRT property.  Only `P_87.left` of the two coherence hypotheses is used. -/
+**Scope.** The Lean core takes dimension `≤ 1` (the dimension-0 case is a field) and only *finite
+conductor* (any two principal ideals meet in a finitely generated ideal), which is weaker than
+coherence.  Only `P_87.left` of the two coherence hypotheses is used. -/
 
 variable {R : Type u} [Ring R]
 

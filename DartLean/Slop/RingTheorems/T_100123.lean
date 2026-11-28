@@ -16,7 +16,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Proposition 5.55, p. 119, resting on R. Camps and W. Dicks,
 *On semilocal rings*, Israel J. Math. 81 (1993) 203–211, Theorem 1 / Theorem 3.
 
-**Statement vs. entry.**  Same as the entry.  The engine
+**Scope.**  The core
 (`CampsDicks.isSemisimpleRing_quotient_jacobson_of_udim`) is stronger: finite left uniform
 dimension + "every left-regular element is a unit" already gives semilocal; right Kasch is used
 only to make left-regular elements right invertible, and finite uniform dimension (Dedekind

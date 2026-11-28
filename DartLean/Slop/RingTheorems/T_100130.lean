@@ -16,8 +16,8 @@ namespace DartLean
 remark after 3.2.50 (cf. Exercise 3.2.39), p. 374: a semifir is a weakly finite domain (Rowen's
 weakly finite is DaRT's stably finite).
 
-**Statement vs. entry.**  Same as the entry.  The proof differs from Rowen's (f.g. projectives
-over a semifir are free, plus IBN): it uses that a semifir has a universal field of fractions
+**Proof.**  Unlike Rowen's argument (f.g. projectives
+over a semifir are free, plus IBN), it uses that a semifir has a universal field of fractions
 (Cohn, *Free Ideal Rings and Localization*, Cor. 7.5.14, formalized as
 `FreeField.hasUniversalFieldOfFractions_of_P_15`), so `R` embeds in a division ring and is stably
 finite as a subring of one.  The domain conjunct is `T_142`. -/

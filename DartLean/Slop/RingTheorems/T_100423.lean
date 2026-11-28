@@ -25,7 +25,7 @@ simple-injective (`SimpleInjectiveRules.P_107_left_and_right_of_semiprime`); oth
 Lemma 3.5 argument (with Johnson's third theorem replacing irreducibility) makes it Artinian, and
 `T_100200_PIR` makes it QF.
 
-**Statement vs. entry.**  Same as the entry.  Both sides of the PIR hypothesis are needed for a
+Both sides of the PIR hypothesis are needed for a
 given side of the conclusion: `K[X;α]/(X²)` with `[K : α(K)] = 2` is a left PIR, Artinian, and not
 left simple-injective. -/
 

@@ -21,9 +21,7 @@ reduced chain ring, hence a valuation domain.  So each minimal prime is `ker (R 
 maximal `𝔪` above it: there are finitely many (`R` is semilocal) and they are pairwise comaximal.
 `R` is reduced, so the Chinese remainder theorem gives `R ≅ ∏ R/𝔭`; each `R/𝔭` is an
 arithmetical domain, i.e. a Prüfer domain (`projective_of_fg_of_localization_valuationRing`), and
-finite products of semihereditary rings are semihereditary (`MP_5_P_71`).
-
-**Statement vs entry:** identical. -/
+finite products of semihereditary rings are semihereditary (`MP_5_P_71`). -/
 
 variable {R : Type u} [Ring R]
 

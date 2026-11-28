@@ -19,8 +19,8 @@ namespace DartLean
 Proposition 32.7 (1)⟹(2), p. 274: a right distributive exchange ring is a normal (all
 idempotents central) right Bezout exchange ring.
 
-**Statement vs. entry.**  Same as the entry (side `0 ∧ 3 ⟹ 3 ∧ 0`); the left-handed core gives
-the mirror too.  The proof here avoids Tuganbaev's passage to `R ⧸ J(R)` and Nakayama.
+**Scope.**  Side `0 ∧ 3 ⟹ 3 ∧ 0`; the left-handed core gives the mirror too.  The proof here avoids
+Tuganbaev's passage to `R ⧸ J(R)` and Nakayama.
 
 Proof (left-handed).  *Abelian*: for an idempotent `e` and `y = e x (1 - e)`, distributivity of
 `R(e + y) ⊓ (Re ⊔ R(1 - e))` puts `e = (e + y) e` in `R(e + y)`, say `e = t (e + y)`; then

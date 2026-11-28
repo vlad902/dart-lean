@@ -31,9 +31,8 @@ ideals with intersection `0`, and its central localization is semisimple.
 4. Semiprime PI ⟹ nonsingular (`T_100188`); finite uniform dimension + nonsingular ⟹ Goldie
    (`T_100046`); semiprime Goldie ⟹ Ore (`T_254`, Goldie's theorem).
 
-**Statement vs. entry.**  Same as the entry.  The proof only uses ACC on two-sided annihilator
-ideals (`PIRules.AccAnn`), which DaRT cannot express; `PIRules.P_85_left_of_accAnn` records that
-form.
+The proof only uses ACC on two-sided annihilator ideals (`PIRules.AccAnn`), which DaRT cannot
+express; `PIRules.P_85_left_of_accAnn` records that form.
 -/
 
 variable {R : Type u} [Ring R]

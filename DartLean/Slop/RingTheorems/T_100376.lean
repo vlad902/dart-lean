@@ -20,10 +20,9 @@ into prime factors, the proof shows directly that `Qˡ_max(Rᵐᵒᵖ)` is semis
 orthogonal family of nonzero idempotents in the corner `GQG` of its full abelian idempotent would
 produce an infinite orthogonal family of nonzero central idempotents of `Rᵐᵒᵖ`.
 
-**Statement vs. entry.** Generalized: the hypothesis "orthogonally finite" is weakened to "no
-infinite set of orthogonal nonzero *central* idempotents" (`FPFGoldie.NoInfCentralOrth`, exactly
-Faith–Page's 3.4(1) hypothesis), which is not a DaRT property.  The mirror (left FPF) is
-`T_100376_mirror`. -/
+**Scope.** The Lean core assumes only "no infinite set of orthogonal nonzero *central* idempotents"
+(`FPFGoldie.NoInfCentralOrth`, exactly Faith–Page's 3.4(1) hypothesis), which is weaker than
+"orthogonally finite".  The mirror (left FPF) is `T_100376_mirror`. -/
 
 variable {R : Type u} [Ring R]
 

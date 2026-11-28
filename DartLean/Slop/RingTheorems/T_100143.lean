@@ -15,9 +15,9 @@ namespace DartLean
 **Citation** (`T_100143/CITE.yaml`): C. Faith, *Rings and Things and a Fine Array of Twentieth
 Century Associative Algebra*, AMS (1999), 5.1B "Classical PIR Theorem", p. 106.
 
-**Statement vs entry.**  Same rule; only one side of `P_66` is used (the two coincide for a
-commutative ring anyway).  The proof (`isFGCRing_of_isPrincipalIdealRing`,
-`DartLean/Slop/Divisibility/PIRFGC.lean`) proves the needed part of the Zariski–Samuel structure theorem:
+**Scope.**  Only one side of `P_66` is used (the two coincide for a commutative ring anyway).
+The proof (`isFGCRing_of_isPrincipalIdealRing`, `DartLean/Slop/Divisibility/PIRFGC.lean`)
+proves the needed part of the Zariski–Samuel structure theorem:
 distinct minimal primes are comaximal, `R ≅ ∏ R ⧸ pᵢ^(k+1)`, and each factor is a PID (FGC by
 `T_507` + `T_503`) or an Artinian local chain ring (FGC by Kaplansky, `T_505`). -/
 

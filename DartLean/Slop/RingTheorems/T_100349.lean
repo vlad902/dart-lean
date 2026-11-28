@@ -17,7 +17,7 @@ Theorem 3.  Theorem 5 assumes a left and right Noetherian ring with `(Q/R)_R` an
 injective; for a one-sided V-ring this follows from two-sided hereditary (Theorem 3, the easy
 half), which is the form recorded here.
 
-**Statement vs. entry.** Same as the entry.  The proof (`DartLean/Slop/Socle/NoetherianHereditaryVRing.lean`)
+The proof (`DartLean/Slop/Socle/NoetherianHereditaryVRing.lean`)
 does not go through Boyle–Goodearl's `Ext¹`-duality or Faith's structure theorem: it uses an
 elementwise anti-isomorphism between the left ideals containing `R a` and the right ideals
 containing `a R` (`a` regular), which only needs two-sided hereditary and the Goldie quotient ring.

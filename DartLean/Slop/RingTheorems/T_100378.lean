@@ -20,9 +20,7 @@ and `Aeᵢ` uniserial).  Diagonal elements with "good" (cancellable) entries for
 (11.67, 11.70(1)); every element is brought to monomial form by units on both sides (11.53(2),
 by induction on the rows), so some power of `u r v` is diagonal (11.55(1)); for regular `r` this
 power is a good diagonal element, which turns the Ore condition for `r` into the one for the
-diagonal set.  The left condition is the right one in `Aᵐᵒᵖ`.
-
-**Statement vs. entry.** Same as the entry. -/
+diagonal set.  The left condition is the right one in `Aᵐᵒᵖ`. -/
 
 variable {R : Type u} [Ring R]
 

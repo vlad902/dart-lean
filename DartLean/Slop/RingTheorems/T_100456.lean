@@ -20,8 +20,7 @@ chain ring with zero divisors, which has infinite weak global dimension by Osofs
 Math. Soc. 44 (1969) 183–185, with Jensen's remark), and then so does `R`, since localization
 does not raise weak global dimension.
 
-**Statement vs entry:** as proposed (the weak global dimension `DIM_000005` is symmetric, so it
-appears once).  Arithmetical
+**Scope.**  The weak global dimension `DIM_000005` is symmetric, so it appears once.  Arithmetical
 cannot be weakened to "Gaussian" here (not a DaRT property), and the converse
 (`w.gl.dim = ∞ ⟹ ¬ reduced`, given arithmetical) is true by the same remark but needs
 `w.gl.dim ≤ 1` for locally-valuation-domain rings, which is not formalized here.

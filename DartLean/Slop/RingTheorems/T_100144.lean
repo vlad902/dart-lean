@@ -18,7 +18,7 @@ Cambridge Tracts in Math. 158 (2003), Theorem 5.31(1)–(3), p. 107: a right GPF
 P-injective, semiperfect, `Sr ⊆ess R_R`) is right and left Kasch, `Sr = Sl` is essential on both
 sides, and `R` is left finitely cogenerated.
 
-**Statement vs entry.**  Exactly the entry.  The proof does not go through N-Y's Theorem 3.24
+**Proof.**  The argument does not go through N-Y's Theorem 3.24
 (min-PF rings, `Sr = Sl`); it never needs `Sr = Sl`.  Left-handed (the mirror of the book), for
 a left P-injective, semiperfect ring with essential left socle:
 
@@ -31,9 +31,8 @@ a left P-injective, semiperfect ring with essential left socle:
   `R(bc)` minimal, hence `J(bc) = 0`).  So `S'` is an essential finite sum of minimal right ideals,
   hence `R_R` is finitely cogenerated (`MinInjKasch.P_103_left_of_le_iSup`).
 
-The same proof gives the simple-injective sibling `T_100144_simpleInjective` (not part of the
-entry, no `LOG` row): right simple-injective ∧ semiperfect ∧ essential right socle ⟹ the same
-conclusions. -/
+The same proof gives the simple-injective sibling `T_100144_simpleInjective` (no `LOG` row): right
+simple-injective ∧ semiperfect ∧ essential right socle ⟹ the same conclusions. -/
 
 open MulOpposite MinInjKasch
 
@@ -92,7 +91,7 @@ theorem T_100144 : P_95.right R ∧ P_25 R ∧ P_101.right R →
   gpf_right_of_left_op (gpf_left_of_ext (R := Rᵐᵒᵖ) (minInjective_of_P_95 h95)
     (fun b k _ hl => (P_95_iff Rᵐᵒᵖ).1 h95 b k hl) (P_25.symmetric h25) h101) h101
 
-/-- **Sibling rule of T_100144, not part of the entry** (DaRT side codes `3, 0, 3 ⟹ 1, 1, 2`): the
+/-- **Sibling rule of T_100144** (DaRT side codes `3, 0, 3 ⟹ 1, 1, 2`): the
 same conclusions for a right *simple-injective*, semiperfect ring with essential right socle
 (N-Y Theorem 3.12 with Propositions 6.14(5) and 5.50).  No `LOG` row. -/
 theorem T_100144_simpleInjective : P_107.right R ∧ P_25 R ∧ P_101.right R →

@@ -31,7 +31,7 @@ self-injective regular rings, no maximal quotient rings):
 4. A maximal orthogonal family of such `v` has zero annihilator, and right self-injectivity is
    glued from the factors using left self-injectivity of `R` (`injective_of_central_family`).
 
-**Statement vs. entry.**  Same as the entry, plus the mirror.  The helper
+**Scope.**  The mirror is `T_100433_mirror`.  The helper
 `PIRegularSI.P_80_right_of_regular` states the von Neumann regular form (regular ∧ PI ∧ left
 self-injective ⟹ right self-injective), which needs no semiprimeness hypothesis separately.
 -/

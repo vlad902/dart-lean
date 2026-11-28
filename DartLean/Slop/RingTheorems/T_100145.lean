@@ -15,7 +15,7 @@ namespace DartLean
 Grundlehren 190, Springer (1973), Exercise 7.22.4, p. 348: in a right cogenerator ring every right
 ideal is a right annulet, `r(l(B)) = B`.
 
-**Statement vs entry.**  Same as the entry (*cogenerator (right) ⟹ dual (right)*), proved on both
+**Scope.**  *Cogenerator (right) ⟹ dual (right)*, proved on both
 sides.  Proof (left-handed): for a left ideal `B` and `x ∉ B`, the class of `x` in `R/B` is
 nonzero, so some `f : R/B → R` has `f x̄ ≠ 0`.  With `c = f 1̄`, `f r̄ = r c`, so `c ∈ r(B)` and
 `x c ≠ 0`, i.e. `x ∉ l(r(B))`. -/

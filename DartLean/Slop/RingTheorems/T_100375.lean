@@ -22,7 +22,7 @@ idempotent (`SPFPF.exists_central_idem`), and `u ∈ {0, 1}`.  Goldie on both si
 `FPFGoldie.P_86_left_and_right_of_fpf` (the maximal quotient ring is semisimple, Faith–Page 3.16A
 gives right denominators).  The product decomposition of 3.4(1) is never formed.
 
-**Statement vs. entry.** Same as the entry; the mirror (left FPF) is `T_100375_mirror`. -/
+The mirror (left FPF) is `T_100375_mirror`. -/
 
 variable {R : Type u} [Ring R]
 

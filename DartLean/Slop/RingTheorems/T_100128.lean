@@ -22,10 +22,10 @@ Century Associative Algebra*, AMS Math. Surveys and Monographs 65 (1999), Theore
 `DartLean/Slop/ChainConditions/CommACCSocleArtinian.lean` is a reconstruction (Mewborn–Winton nilpotence of
 `I = ann(soc)`, then the annihilator filtration `ann(Iⁱ)`).
 
-**Statement vs entry.**  The theorem is the entry.  Only the left-hand hypotheses are used
-(`T_100128_left`); for a commutative ring each one-sided property equals its mirror, so this is no
-real generalization.  Both hypotheses `P_99` and `P_101` are needed: `ℤ × 𝔽₂` and the idealization
-`k ⋉ V` (`dim_k V = ∞`) are the counterexamples. -/
+**Scope.**  Only the left-hand hypotheses are used
+(`T_100128_left`); for a commutative ring each one-sided property equals its mirror.  Both
+hypotheses `P_99` and `P_101` are needed: `ℤ × 𝔽₂` and the idealization `k ⋉ V`
+(`dim_k V = ∞`) are the counterexamples. -/
 
 variable {R : Type u} [Ring R]
 
@@ -38,7 +38,7 @@ theorem T_100128_left (hc : P_1 R) (hacc : P_89.left R) (hess : P_101.left R)
 
 /-- **T_100128** (not a DaRT `LOG` id; rule in `T_100128/LOG.yaml`): Faith, *Rings and Things*,
 Theorem 7.10, p. 140 — a commutative ring with ACC on annihilators and finitely generated essential
-socle is Artinian.  Stated exactly as the entry. -/
+socle is Artinian. -/
 @[dart_ring_theorem]
 theorem T_100128 : P_1 R ∧ (P_89.left R ∧ P_89.right R) ∧ (P_101.left R ∧ P_101.right R) ∧
     (P_99.left R ∧ P_99.right R) → P_63.left R ∧ P_63.right R :=

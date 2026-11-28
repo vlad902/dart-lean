@@ -34,9 +34,7 @@ prime, `g ∈ Q`.
 
 **Generalization (`T_100177_of_directlyIrreducible`, `LOG_2.yaml`):** *regular ∧ semilocal ∧
 directly irreducible ⟹ UFD* (with `Nontrivial`, free in DaRT): a regular ring is normal
-(`T_100114`) and Noetherian, so a connected one is a domain (`T_100179_domain`).
-
-**Statement vs entry:** same row, plus the generalization as a second row. -/
+(`T_100114`) and Noetherian, so a connected one is a domain (`T_100179_domain`). -/
 
 section Helpers
 

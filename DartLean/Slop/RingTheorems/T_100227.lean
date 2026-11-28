@@ -17,10 +17,10 @@ namespace DartLean
 *Extending Modules*, Pitman Research Notes in Mathematics **313**, Longman (1994),
 Corollary 10.6(1): any left hereditary left extending (= left CS) ring is left Noetherian.
 
-**Statement vs. entry.**  `T_100227` is exactly the entry; `T_100227_right` is the mirror (so
-the row is `symmetric: false`).  The proof isolates a stronger intermediate step that is not in
-the source in this form: `T_100227_baer` — **a left hereditary Baer ring is orthogonally finite**
-(Osofsky's lemma, DHSW Lemma 10.3, with the Baer property supplying the idempotents `f_A`).
+**Scope.**  `T_100227_right` is the mirror (so the row is `symmetric: false`).  The proof isolates a
+stronger intermediate step that is not in the source in this form: `T_100227_baer` — **a left
+hereditary Baer ring is orthogonally finite** (Osofsky's lemma, DHSW Lemma 10.3, with the Baer
+property supplying the idempotents `f_A`).
 
 Proof: left hereditary ⟹ left nonsingular (Lam 7.7); left CS + left nonsingular ⟹ Baer
 (`T_620`'s left core); left hereditary + Baer ⟹ orthogonally finite (`T_100227_baer`);

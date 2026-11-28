@@ -15,7 +15,7 @@ namespace DartLean
 Springer (1975), Chap. XI §5 Example 2, p. 236: a right nonsingular right Kasch ring (Stenström's
 "no proper dense right ideals"; for nonsingular rings dense = essential) is semisimple.
 
-**Statement vs entry.**  The theorem is the entry (right-handed hypotheses).  The core
+**Scope.**  The theorem has right-handed hypotheses.  The core
 (`KaschNonsingular.isSemisimpleRing_of_kasch_of_nonsingular`) is left-handed; the mirror holds, so
 `LOG.yaml` has `symmetric: false`.
 

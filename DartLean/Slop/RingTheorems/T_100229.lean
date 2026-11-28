@@ -16,9 +16,8 @@ namespace DartLean
 Kluwer (1998), Corollary 4.22 (6) (right continuous right nonsingular ⟹ regular; the key input is
 Utumi's `J = Z` for continuous rings).
 
-**Statement vs entry.**  Same as the entry.  The proof works for every ring, so the mirror (left
-continuous + left nonsingular ⟹ regular, `T_100229_left`) holds too and `LOG.yaml` records
-`symmetric: false` (the entry said `symmetric: true`).
+**Scope.**  The proof works for every ring, so the mirror (left continuous + left nonsingular ⟹
+regular, `T_100229_left`) holds too and `LOG.yaml` records `symmetric: false`.
 
 Proof (left-handed).  `jacobson_le_singular_of_p92` (Utumi, the half not already in
 `Continuous.lean`): for `x ∈ J`, CS puts `l(x)` essentially inside a summand `Re`; right

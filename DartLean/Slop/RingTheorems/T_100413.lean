@@ -28,7 +28,7 @@ and an infinite family would give a strictly ascending chain of annihilators
 so `gl.dim R/𝔭 ≤ 2` (restriction of scalars reflects projective dimension), hence coherent
 (T_100295); finite products of coherent rings are coherent.
 
-**Statement vs entry:** generalized: global dimension `≤ 2` (`T_100413_le`, `T_100413_acc_le`),
+**Scope.** Global dimension `≤ 2` (`T_100413_le`, `T_100413_acc_le`),
 only the **left** global dimension, and in the second row ACC on annihilators on either side
 (mirrors: `T_100413_right`, `T_100413_2_right`). -/
 

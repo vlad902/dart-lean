@@ -14,8 +14,7 @@ namespace DartLean
 **Citation** (`T_100309/CITE.yaml`): A. A. Tuganbaev, *Semidistributive Modules and Rings*,
 Kluwer (1998), Proposition 2.37 (9), using 2.37 (1): in a right P-injective ring `Ra = l(r(a))`.
 
-**Statement vs entry.**  Same as the entry (`symmetric: false`: the mirror is the same theorem at
-`Rᵐᵒᵖ`).
+`LOG.yaml` records `symmetric: false`: the mirror is the same theorem at `Rᵐᵒᵖ`.
 
 Proof.  Right annihilators `r(a)` are right ideals, hence comparable; `r(a) ⊆ r(b)` gives
 `b ∈ l(r(a)) = Ra` (`exists_eq_mul_of_rightAnn_le`).  So principal left ideals form a chain, and

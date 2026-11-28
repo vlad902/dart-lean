@@ -19,9 +19,7 @@ Springer (1989), Cor. 4.2.6.
 
 **Proof** (`CoherentRules.valuationRing_localization_of_distrib`): the ideal lattice of every
 `R_𝔭` is distributive, so `R_𝔭` (local) is a chain ring; a reduced chain ring is a domain (if
-`ab = 0` and `a = rb` then `a² = r·ab = 0`), hence a valuation domain, hence integrally closed.
-
-**Statement vs entry:** identical. -/
+`ab = 0` and `a = rb` then `a² = r·ab = 0`), hence a valuation domain, hence integrally closed. -/
 
 variable {R : Type u} [Ring R]
 

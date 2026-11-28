@@ -11,17 +11,17 @@ namespace DartLean
 
 /-! # `T_100155` — Artinian (both sides) ∧ continuous (both sides) ⟹ quasi-Frobenius
 
-**Source of the entry** (`T_100155_artinian`, not a row): W. K. Nicholson and M. F. Yousif,
+**Source of `T_100155_artinian`** (not a row): W. K. Nicholson and M. F. Yousif,
 *Quasi-Frobenius Rings*, Cambridge Tracts in Math. 158 (2003), §4.3, p. 88: Utumi's theorem that a
 left and right Artinian, left and right continuous ring is quasi-Frobenius.
 
-**Statement vs entry.**  `T_100155_artinian` is the entry.  The proof (`DartLean/Slop/QuasiFrobenius/UtumiArtinianQF.lean`)
-bypasses N–Y's Kasch/mininjective route: it shows directly that the dual of every simple one-sided
-module is zero or simple (Dieudonné's criterion), using only semiperfect + continuous on both sides,
-and then runs the length count `IkedaDuality.galois_eq`; two-sided Artinian is used only for finite
-length on both sides.  N–Y Theorem 4.22 gives the stronger *left continuous ∧ right CS ∧ ACC on
-left annihilators ⟹ QF*: the tagged `T_100155` below (row `T_100155/LOG.yaml`, citing it as
-`T_100155/CITE_2.yaml`). -/
+**Proof of `T_100155_artinian`.**  The proof
+(`DartLean/Slop/QuasiFrobenius/UtumiArtinianQF.lean`) bypasses N–Y's Kasch/mininjective route: it
+shows directly that the dual of every simple one-sided module is zero or simple (Dieudonné's
+criterion), using only semiperfect + continuous on both sides, and then runs the length count
+`IkedaDuality.galois_eq`; two-sided Artinian is used only for finite length on both sides.  N–Y
+Theorem 4.22 gives the stronger *left continuous ∧ right CS ∧ ACC on left annihilators ⟹ QF*:
+the tagged `T_100155` below (`T_100155/LOG.yaml`, citing it as `T_100155/CITE_2.yaml`). -/
 
 variable {R : Type u} [Ring R]
 

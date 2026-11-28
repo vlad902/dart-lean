@@ -18,9 +18,7 @@ namespace DartLean
 image `K` and `s = f t₀ ≠ 0`, the Ikeda–Nakayama identity `ann(A ∩ B) = ann A + ann B` applied to
 `(K, R t₀)` forces `s ∈ R t₀`, `s = d t₀`; applied to `(ker f, R t₀)` it splits `d = b + c` with
 `b` killing `ker f` and `t₀ c = 0`, and then `f = (· * b)`.  The other side follows since a
-commutative ring is anti-automorphic.
-
-**Statement vs. entry.**  Same as the entry. -/
+commutative ring is anti-automorphic. -/
 
 variable {R : Type u} [Ring R]
 

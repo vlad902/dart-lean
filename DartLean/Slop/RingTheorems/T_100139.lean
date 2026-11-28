@@ -15,7 +15,7 @@ namespace DartLean
 Cambridge Tracts in Math. 158 (2003), Corollary 1.38(1), p. 22: every right self-injective ring
 is right IN.
 
-**Statement vs entry.**  Same as the entry (`PROP_000080` right ⟹ `PROP_000106` right); the
+**Scope.**  `PROP_000080` right ⟹ `PROP_000106` right; the
 mirror (`T_100139_left`) is proved too, matching `symmetric: true`.
 
 Proof: `P_106.left` is the Ikeda–Nakayama identity `r(A ⊓ B) = r(A) + r(B)` for left ideals,

@@ -17,7 +17,7 @@ namespace DartLean
 Century Associative Algebra*, AMS (1999), remark after Theorem 12.4C' (crediting Osofsky–Smith),
 p. 188: a right uniserial ring with nil Jacobson radical is right duo.
 
-**Statement vs. entry.**  Same as the entry (side `3 ∧ 0 ⟹ 3`); the left-handed core
+**Scope.**  Side `3 ∧ 0 ⟹ 3`; the left-handed core
 `P_84_left_of_P_76_left_of_P_22` gives the mirror as well.
 
 Proof (left-handed): for `a, b`, the left ideals `Ra` and `R(ab)` are comparable.  If

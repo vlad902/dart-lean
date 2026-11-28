@@ -16,8 +16,8 @@ modules are injective*, J. Algebra 25 (1973), 185–201, Corollary 2.2, p. 187: 
 right ideal is idempotent*; hence every two-sided ideal `I` has `I = I²`, so every ideal is
 semiprime.
 
-**Statement vs entry.**  The entry's row (right V ⟹ fully semiprime) is `T_100439`; its mirror
-(left V ⟹ fully semiprime, added by DaRT since `symmetric: false`) is `T_100439_left`.  The Lean
+**Scope.**  `T_100439` is right V ⟹ fully semiprime; its mirror (left V ⟹ fully semiprime,
+since the rule is `symmetric: false`) is `T_100439_left`.  The Lean
 proof does not go through idempotence of ideals: it uses the existing
 `factorSemiprime_of_vRing` (`DartLean/Slop/Socle/SemiArtinianVRing.lean`): if `a R a ⊆ I` and `a ∉ I`,
 Villamayor's criterion gives a maximal left ideal `𝔪 ⊇ I` with `a ∉ 𝔪`, so `1 = m + s a` and

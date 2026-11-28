@@ -34,7 +34,7 @@ Lyu's Lemma 18 that is needed is reproved here.  Let `D` be a Prüfer N-2 domain
    (step 1, as `P' ⊊ P` is not maximal), so `f ∈ P'`, hence `t ∈ P'`: contradiction.  So
    `D(s₀σ)` is an open neighbourhood of `Q` inside `Reg`.
 
-**Statement vs. entry.**  Same as the entry.  Every hypothesis is used: Prüfer for the valuation
+Every hypothesis is used: Prüfer for the valuation
 rings `D_P`, N-2 in steps 1 and 2, J-0 for `f`. -/
 
 variable {R : Type u} [Ring R]

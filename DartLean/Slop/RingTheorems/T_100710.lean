@@ -19,7 +19,7 @@ so the canonical map `R → R̂` is injective (`AdicCompletion.of_injective`).  
 unramified (`P_120`) means `R̂` is reduced; a nilpotent `x ∈ R` maps to a nilpotent, hence zero,
 element of `R̂`, so `x = 0`.
 
-**Statement vs. entry.**  Same as the entry.  Only the Hausdorff half of completeness is used
+Only the Hausdorff half of completeness is used
 (`isReduced_of_isHausdorff`), so any `𝔪`-adically separated local ring with reduced completion
 is reduced, e.g. every Noetherian local one (Krull intersection) — but DaRT has no "separated"
 property, and the Noetherian version is already `T_100239`. -/

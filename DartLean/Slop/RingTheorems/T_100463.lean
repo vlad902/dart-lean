@@ -18,7 +18,7 @@ namespace DartLean
 essential iff it is nonzero, which is the only step, and it is again the definition (an essential
 ideal of a nontrivial ring meets `R`, so it is nonzero).
 
-**Statement vs entry:** as proposed; one equation covers both rows.  Not generalized to
+**Scope.**  One equation covers both rows.  It is not generalized to
 noncommutative rings: there left uniformity only identifies `Z(_R R)` with the elements `x` having
 `r x = 0` for some `r ≠ 0`, while DaRT's (and Mathlib's) zero divisors are the elements that are
 *not* two-sided regular.

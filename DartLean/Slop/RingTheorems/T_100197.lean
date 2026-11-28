@@ -18,8 +18,8 @@ namespace DartLean
 **Citation** (`T_100197/CITE.yaml`): J. Cozzens and C. Faith, *Simple Noetherian Rings*,
 Cambridge Tracts in Math. 69 (1975), Proposition 5.17, p. 90 (with Lemma 5.15).
 
-**Statement vs entry.**  Same as the entry, with `Nontrivial R` added (DaRT assumes nontrivial
-rings; the zero ring is vacuously prime, Goldie and V but not simple).
+**Scope.**  `Nontrivial R` is added as a hypothesis (DaRT assumes nontrivial rings; the zero ring
+is vacuously prime, Goldie and V but not simple).
 
 Proof (left-handed, `P_3_of_prime_of_goldie_of_vRing`): a nonzero two-sided ideal `I` of a prime
 ring is an essential left ideal (`isEssential_of_prime`); a prime ring is semiprime, so left

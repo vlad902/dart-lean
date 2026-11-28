@@ -19,9 +19,7 @@ criterion of Theorem 11.5; the Lean proof below goes through Auslander–Buchsba
 Proof: for every prime `p`, `R_p` is a regular local ring, hence a domain and a UFD
 (`uniqueFactorizationMonoid_of_isRegularLocalRing`, `DartLean/Slop/CommutativeAlgebra/RegularLocalUFD.lean`), hence
 integrally closed.  This is `IsRegularRing.isNormalRing` (`DartLean/Slop/CommutativeAlgebra/NormalAscent.lean`); the
-theorem below only unfolds `P_116`/`P_118`.
-
-**Statement vs entry:** identical; no strengthening (regular ⟹ Cohen–Macaulay is already in DaRT). -/
+theorem below only unfolds `P_116`/`P_118`. -/
 
 variable {R : Type u} [Ring R]
 

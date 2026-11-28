@@ -20,7 +20,7 @@ Cambridge Tracts in Mathematics 69, Cambridge University Press (1975), Theorem 6
 p. 112; originally A. K. Boyle, *Hereditary QI-rings*, Trans. Amer. Math. Soc. 192 (1974),
 Theorem 4 and Corollary 10.
 
-**Statement vs. entry.**  Same as the entry.  The forward direction needs none of the given
+**Scope.**  The forward direction needs none of the given
 hypotheses (right PCI ⟹ right hereditary ∧ right V holds for every ring, Damiano / `T_382`); the
 converse uses all of them (the related claim T_100206, with only one-sided hypotheses, is false).
 `T_100198_mirror` is the left–right mirror (`symmetric: false` in the LOG row).

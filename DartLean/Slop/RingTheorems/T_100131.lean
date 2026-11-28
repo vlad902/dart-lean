@@ -16,11 +16,11 @@ semilocal, then R is right selfinjective."*  The proof is in C. Faith and E. A. 
 *Direct-sum representations of injective modules*, J. Algebra **5** (1967) 203–221, Theorem 4.1
 and Corollary 4.2.
 
-**Statement vs. entry.**  This is the entry as stated, with no extra hypotheses.  `Nontrivial`
-is not needed.  The work is in `DartLean/Slop/QuasiFrobenius/CogeneratorSemilocal.lean`, which proves the
+**Scope.**  The work is in
+`DartLean/Slop/QuasiFrobenius/CogeneratorSemilocal.lean`, which proves the
 left-handed form `CogenSemilocal.injective_of_p102_of_p24`.  Its proof replaces Faith–Walker's
 projective-cover facts with a primeness and counting argument on the cores of maximal left
-ideals.  The right-handed DaRT row follows by applying it to `Rᵐᵒᵖ`. -/
+ideals.  The right-handed form follows by applying it to `Rᵐᵒᵖ`. -/
 
 variable {R : Type u} [Ring R]
 

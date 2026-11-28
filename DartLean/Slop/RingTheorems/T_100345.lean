@@ -29,7 +29,7 @@ matrix units (`JacobsonMU.exists_bound`), a system of maximal size is full (`u =
 indecomposability) with a division-ring corner, so `S` is semisimple, hence clean and of stable
 range one.  No primitive ideals or Kaplansky's theorem are needed.
 
-**Statement vs. entry.**  Same as the entry (`LOG.yaml`); `LOG_2.yaml` is the companion rule. -/
+`LOG_2.yaml` is the companion rule. -/
 
 variable {R : Type u} [Ring R]
 

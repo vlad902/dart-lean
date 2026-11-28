@@ -17,7 +17,7 @@ minimal strongly bounded non-duo rings*, Comm. Algebra 20 (1992) 2777–2788, re
 (p. 2779), restating W. Xue, *On strongly right bounded finite rings*, Bull. Austral. Math. Soc. 44
 (1991) 353–355: a finite ring is right duo iff it is left duo.
 
-**Statement vs. entry.**  Same as the entry.  The proof is a new elementary counting argument (not
+The proof is a new elementary counting argument (not
 Xue's): if `R` is finite and left duo then `x R ⊆ R x` for every `x`, so `|r(x)| ≥ |l(x)|` (first
 isomorphism theorem for `a ↦ x a` and `a ↦ a x`); but `Σₓ |l(x)| = #{(a, x) : a x = 0} =
 Σₐ |r(a)|`, so all these are equalities, `|x R| = |R x|`, hence `x R = R x` and `R` is right duo.

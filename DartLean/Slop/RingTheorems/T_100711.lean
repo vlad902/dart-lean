@@ -17,9 +17,7 @@ namespace DartLean
 **Proof.**  Elementary; no literature source is known.  For
 a complete local ring `R` the canonical map `R → R̂` is bijective (`AdicCompletion.of_injective`,
 `AdicCompletion.of_surjective`), hence a ring isomorphism, and reducedness transports along it.
-Together with `T_100710`: for complete local rings, analytically unramified ⟺ reduced.
-
-**Statement vs. entry.**  Same as the entry. -/
+Together with `T_100710`: for complete local rings, analytically unramified ⟺ reduced. -/
 
 /-- For a complete local ring the canonical map to the `𝔪`-adic completion is a ring
 isomorphism. -/

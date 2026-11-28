@@ -11,18 +11,17 @@ namespace DartLean
 
 /-! # `T_100240` — quasi-continuous + Dedekind finite ⟹ IC
 
-**Citation** (`T_100240/CITE.yaml`): D. Khurana and T. Y. Lam, *Rings with internal
-cancellation*, J. Algebra 284 (2005), Example 2.1(6), which attributes the result to
-Müller–Rizvi via S. H. Mohamed and B. J. Müller, *Continuous and Discrete Modules*, LMS Lecture
-Note Series 147 (1990), Theorem 2.33.  Khurana–Lam state it for *every* quasi-continuous ring,
-which is false (`RING_15`, `End(V)` for an infinite-dimensional `V`, is self-injective but not
-Dedekind finite); Mohamed–Müller 2.33 needs direct finiteness, which the entry keeps.
+**Citation** (`T_100240/CITE.yaml`): D. Khurana and T. Y. Lam, *Rings with internal cancellation*,
+J. Algebra 284 (2005), Example 2.1(6), which attributes the result to Müller–Rizvi via S. H. Mohamed
+and B. J. Müller, *Continuous and Discrete Modules*, LMS Lecture Note Series 147 (1990), Theorem
+2.33.  Khurana–Lam state it for *every* quasi-continuous ring, which is false (`RING_15`, `End(V)`
+for an infinite-dimensional `V`, is self-injective but not Dedekind finite); Mohamed–Müller 2.33
+needs direct finiteness, which is kept here as a hypothesis.
 
-**Statement vs. entry.**  Same as the entry (right quasi-continuous ∧ Dedekind finite ⟹ IC);
-`T_100240_left` is the left–right mirror, which also holds.  The module theory is in
-`DartLean/Slop/CSContinuous/QuasiContinuousIC.lean` (`QuasiContIC.icMod_of_isQC`: every directly finite
-quasi-continuous module has internal cancellation), proved along a streamlined version of
-Mohamed–Müller's argument. -/
+**Scope.**  Right quasi-continuous ∧ Dedekind finite ⟹ IC; `T_100240_left` is the left–right mirror,
+which also holds.  The module theory is in `DartLean/Slop/CSContinuous/QuasiContinuousIC.lean`
+(`QuasiContIC.icMod_of_isQC`: every directly finite quasi-continuous module has internal
+cancellation), proved along a streamlined version of Mohamed–Müller's argument. -/
 
 variable {R : Type u} [Ring R]
 

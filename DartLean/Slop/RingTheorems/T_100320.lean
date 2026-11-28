@@ -18,13 +18,13 @@ namespace DartLean
 81 (1993) 203–211, Theorem 3 (via Theorem 1 (c) ⟹ (a) with `M = R`): finite uniform dimension and
 every non-unit a zero-divisor (on the appropriate side) ⟹ semilocal.
 
-**Statement vs. entry.**  Generalized.  T_100320 (F. A. M. Al-Tayar, *The quotient ring of the ring of
+**Scope.** The source statement (F. A. M. Al-Tayar, *The quotient ring of the ring of
 a Morita context*, Comm. Algebra 10 (1982) 637–654, Corollary 1.7 = J. T. Stafford, *Noetherian
 full quotient rings*, Proc. London Math. Soc. (3) 44 (1982) 385–404, Corollary 2.7(i)) reads
 `P_64 (both sides) ∧ P_83.right ⟹ P_24`; `T_100320` replaces right Noetherian by finite right
-uniform dimension and drops left Noetherian.  The literal entry is `T_100320_entry`.  (Stafford's
-hypothesis "every regular element is a unit" is weaker than co-Hopfian; for it both Noetherian
-sides are needed, Stafford's Example 6.4.) -/
+uniform dimension and drops left Noetherian.  The literal source form is `T_100320_entry`.
+(Stafford's hypothesis "every regular element is a unit" is weaker than co-Hopfian; for it both
+Noetherian sides are needed, Stafford's Example 6.4.) -/
 
 variable {R : Type u} [Ring R]
 

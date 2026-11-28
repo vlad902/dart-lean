@@ -19,10 +19,9 @@ after the definition of a Goldie ring: a right serial ring is a finite direct su
 right ideals, so it has finite right uniform dimension, and it is right Goldie iff it has ACC on
 right annihilators.
 
-**Statement vs. entry.**  Generalized.  The entry was *right serial ⟹ (ACC on right annihilators ⟺
-right Goldie)*; the row proved here is the stronger fact behind it, *right serial ⟹ finite right
-uniform dimension* (`T_100445`; Facchini's remark states it in passing).  Together with `T_116`
-(Goldie ⟺ ACC on annihilators ∧ finite uniform dimension) it gives the entry's iff, kept below as
+**Scope.**  `T_100445` is *right serial ⟹ finite right uniform dimension* (Facchini's remark states
+it in passing).  Together with `T_116` (Goldie ⟺ ACC on annihilators ∧ finite uniform dimension)
+it gives *right serial ⟹ (ACC on right annihilators ⟺ right Goldie)*, kept below as
 `goldie_iff_P_89_of_P_77_right` (mirror `goldie_iff_P_89_of_P_77_left`).  The left mirror of the
 row is `P_85_left_of_P_77_left`, so the row is `symmetric: false`.
 
@@ -63,12 +62,12 @@ theorem P_85_left_of_P_77_left (h : P_77.left R) : P_85.left R := by
   rw [htop] at hn
   exact hasFiniteUniformDimension_of_isUniformSum hn isEssential_top
 
-/-- Left serial ⟹ (ACC on left annihilators ⟺ left Goldie): the entry's original iff, left side. -/
+/-- Left serial ⟹ (ACC on left annihilators ⟺ left Goldie). -/
 theorem goldie_iff_P_89_of_P_77_left (h77 : P_77.left R) : P_89.left R ↔ P_86.left R := by
   rw [T_116_mirror]
   exact ⟨fun h => ⟨h, P_85_left_of_P_77_left h77⟩, And.left⟩
 
-/-- Right serial ⟹ (ACC on right annihilators ⟺ right Goldie): the entry's original iff (Facchini). -/
+/-- Right serial ⟹ (ACC on right annihilators ⟺ right Goldie) (Facchini). -/
 theorem goldie_iff_P_89_of_P_77_right (h77 : P_77.right R) : P_89.right R ↔ P_86.right R :=
   goldie_iff_P_89_of_P_77_left (R := Rᵐᵒᵖ) h77
 

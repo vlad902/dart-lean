@@ -16,11 +16,11 @@ Neumann regular AND ring is semi-Artinian on the right AND ring is semi-Artinian
 **Citation** (`T_100192/CITE.yaml`): A. A. Tuganbaev, *Rings Close to Regular*, Kluwer (2002),
 Lemma 22.3(5), p. 184 (with Lemma 22.2 and Proposition 7.14(1)).
 
-**Statement vs entry.**  `T_100192` is the entry's row as stated.  The proof gives the general
-form `regular_semiArtinian_of_vRing_of_semiArtinian`: a V-ring on *either* side that is
-semi-Artinian on *either* side is von Neumann regular and semi-Artinian on both sides; it covers
-both halves of `T_100192` and its mirror.  The only consequence of the V-ring hypothesis used is
-that every factor ring is semiprime (`FactorSemiprime`, which is left–right symmetric).
+**Scope.**  The proof gives the general form `regular_semiArtinian_of_vRing_of_semiArtinian`: a
+V-ring on *either* side that is semi-Artinian on *either* side is von Neumann regular and
+semi-Artinian on both sides; it covers both halves of `T_100192` and its mirror.  The only
+consequence of the V-ring hypothesis used is that every factor ring is semiprime (`FactorSemiprime`,
+which is left–right symmetric).
 
 Proof: Loewy induction (`isVonNeumannRegular_of_factorSemiprime_of_P_177_left`), then `T_100189` for the other-side semi-Artinian conclusion. -/
 

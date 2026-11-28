@@ -19,10 +19,10 @@ ring of global dimension `≤ 2` is a GCD domain).
 (`globalDimension_localization_le`), and a commutative local ring of global dimension `≤ 2` is a
 domain (`GlazDimTwo.isDomain_of_globalDimension_le_two`) and a GCD domain
 (`GlazDimTwo.isGCDMonoid_of_globalDimension_le_two`, via projectivity of `ker (R² → (a, b))`),
-hence integrally closed.  This avoids the entry's route through T_100295 and T_100411.
+hence integrally closed.  The proof does not go through T_100295 and T_100411.
 
-**Statement vs entry:** generalized: global dimension `≤ 2` (`T_100412_le`; values `0`, `1` are
-covered too), and only the **left** global dimension is used (mirror: `T_100412_right`). -/
+**Scope.** Global dimension `≤ 2` (`T_100412_le`; this also covers the values `0`, `1`), and only
+the **left** global dimension is used (mirror: `T_100412_right`). -/
 
 variable {R : Type u} [Ring R]
 

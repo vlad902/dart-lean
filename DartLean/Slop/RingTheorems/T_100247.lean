@@ -17,7 +17,7 @@ problems in commutative ring theory*, in *Commutative Algebra: Recent Advances i
 Rings, Integer-Valued Polynomials, and Polynomial Functions*, Springer (2014), remark under
 Problem 32, p. 13 (Noetherian domains are Mori domains).
 
-**Statement vs entry:** same.  Proof: ACC on all ideals restricts to the nonzero divisorial ones.
+**Proof.**  ACC on all ideals restricts to the nonzero divisorial ones.
 Only `P_64.left` is used (for a commutative ring both sides agree). -/
 
 variable {R : Type u} [Ring R]
