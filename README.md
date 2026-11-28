@@ -87,7 +87,7 @@ it cannot compare everything, but the script normalizes the most common values (
 and compares those. The remaining (~120) values have only had an LLM review them for fidelity against DaRT's stated values.
 
 Note that the entire verification pipeline is written by an LLM.
-While it's been partly human-inspected pieces of it, this is a weakness.
+While pieces of it have been human-inspected, it has not withstood serious human review so this is a weakness.
 
 A comparator challenge/solution file is not included. It would be possible to have a script generate
 entries for every ring property/metaproperty/etc. included in DaRT in a massive `Challenge.lean`, but this
