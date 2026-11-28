@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,89)
 hyps: ring_deduced("has",0,20) AND ring_deduced("has",2,99) AND ring_deduced("has",3,89)
-readable: semiprimary and finitely generated left socle and ACC on right annihilators ===> ACC on left annihilators
+readable: ring is semiprimary AND ring is finitely generated socle on the left AND ring is ACC annihilator on the right ===> ring is ACC annihilator on the left
 symmetric: false
 variety: 0

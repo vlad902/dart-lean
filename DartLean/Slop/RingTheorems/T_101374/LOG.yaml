@@ -2,7 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",3,101)
 hyps: ring_deduced("has",0,24) AND ring_deduced("has",0,22) AND ring_deduced("has",3,89)
-readable: ring is semilocal AND ring has nil radical AND ring has ACC on annihilators on the right
-  ===> ring has essential socle on the right
+readable: ring is semilocal AND ring is nil radical AND ring is ACC annihilator on the right ===> ring is essential socle on the right
 symmetric: false
 variety: 0

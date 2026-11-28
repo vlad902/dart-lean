@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",0,144)
 hyps: ring_deduced("has",2,67) AND ring_deduced("has",3,64)
-readable: ring is Bézout on the left AND ring is Noetherian on the right ===> ring is compressible
+readable: ring is Bezout on the left AND ring is Noetherian on the right ===> ring is compressible
 symmetric: false
 variety: 0

@@ -2,8 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",3,88) AND ring_deduced("has",2,66)
 hyps: ring_deduced("has",2,104) AND ring_deduced("has",0,25) AND ring_deduced("has",3,176)
-readable: ring is distributive on the left AND ring is semiperfect AND ring is semi-Noetherian
-  on the right ===> ring has ACC on principal right ideals AND ring is principal ideal ring on
-  the left
+readable: ring is distributive on the left AND ring is semiperfect AND ring is semi-Noetherian on the right ===> ring is ACC principal on the right AND ring is principal ideal ring on the left
 symmetric: false
 variety: 0

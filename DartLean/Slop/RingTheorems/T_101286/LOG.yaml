@@ -3,6 +3,6 @@ citation:
 - CITE
 concs: ring_deduced("has",2,65) AND ring_deduced("has",2,75) AND ring_deduced("has",3,88)
 hyps: ring_deduced("has",2,65) AND ring_deduced("has",2,147)
-readable: ring is a left PID and left PCI <==> ring is a left PID and left V and satisfies ACC on principal right ideals
+readable: ring is principal ideal domain on the left AND ring is PCI ring on the left <==> ring is principal ideal domain on the left AND ring is V ring on the left AND ring is ACC principal on the right
 symmetric: false
 variety: 1

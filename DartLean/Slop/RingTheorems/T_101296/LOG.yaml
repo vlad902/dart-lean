@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",3,107)
 hyps: ring_deduced("has",3,77) AND ring_deduced("has",2,79) AND ring_deduced("has",2,90)
-readable: right serial and left FPF and DCC on left annihilators implies right simple-injective
+readable: ring is serial on the right AND ring is finitely pseudo-Frobenius on the left AND ring is DCC annihilator on the left ===> ring is simple-injective on the right
 symmetric: false
 variety: 0

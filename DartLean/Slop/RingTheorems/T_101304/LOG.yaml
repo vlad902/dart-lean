@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,109)
 hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,96)
-readable: ring is left FPF and right quasi-duo ===> ring is left quasi-continuous
+readable: ring is finitely pseudo-Frobenius on the left AND ring is quasi-duo on the right ===> ring is quasi-continuous on the left
 symmetric: false
 variety: 0
