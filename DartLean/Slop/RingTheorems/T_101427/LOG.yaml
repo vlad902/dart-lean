@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,108) AND ring_deduced("has",0,46)
+concs: ring_deduced("has",0,50)
+readable: Right FI-injective pi-regular rings are semiregular.
+symmetric: false
+variety: 0

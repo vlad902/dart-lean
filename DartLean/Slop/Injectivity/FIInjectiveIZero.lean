@@ -15,7 +15,7 @@ namespace DartLean
 
 /-! # Left FI-injective rings that are `I₀`
 
-Engines of `T_100747` and `T_100748`.  Left-handed throughout: `P_108.left S` extends a
+Engines of `p48_of_P_108_right` (right FI ∧ ACC on left annihilators ⟹ `I₀`) and `T_100748`.  Left-handed throughout: `P_108.left S` extends a
 left-linear map out of a left ideal with finitely generated image to a right multiplication.
 
 For `a ∉ J` the shift `c ∈ a S` (`FISemilocal.exists_shift_of_not_mem`) has `l(c) = l(c²)`, so
@@ -23,7 +23,7 @@ left P-injectivity gives `c = c² x`.  Put `e = c x`; then `c e = c`, `e ∈ c S
 `c (e² - e) = 0`.  Whenever `e - e²` is nilpotent, `f = 1 - (1 - eⁿ)ⁿ` is a nonzero idempotent
 of `c S ⊆ a S` (`c f = c`), and the usual transfer puts a nonzero idempotent in `S a`.
 
-* **T_100747**: ACC on right annihilators stops `r(c) ⊆ r(c²) ⊆ ⋯`; since `c S = cⁿ S` this forces
+* **`p48_of_acc`**: ACC on right annihilators stops `r(c) ⊆ r(c²) ⊆ ⋯`; since `c S = cⁿ S` this forces
   `c S ∩ r(c) = 0`, so `e² = e`.
 * **T_100748**: `c (1 - e) = 0` gives `((1 - e) c)² = 0`, and `e - e² = (1 - e) c · x` is nilpotent
   as soon as square-zero elements generate nil right ideals (e.g. in an NI ring).
@@ -103,7 +103,7 @@ theorem exists_eq_pow_mul {c x : S} (hcx : c * c * x = c) (k : ℕ) : ∃ t, c =
       _ = c * (c ^ (k + 1) * t) * x := by rw [← ht]
       _ = c ^ (k + 1 + 1) * (t * x) := by rw [pow_succ' c (k + 1)]; simp only [mul_assoc]
 
-/-- **T_100747 core.**  With ACC on right annihilators (`P_89.right`), `c² x = c` forces
+/-- **`p48_of_acc` core.**  With ACC on right annihilators (`P_89.right`), `c² x = c` forces
 `(c x)² = c x`: the chain `r(cⁿ⁺¹)` stops at some `n`, and `w = (c x)² - c x` lies in
 `c S = cⁿ⁺¹ S` with `c w = 0`. -/
 theorem idem_of_acc (hacc : P_89.right S) {c x : S} (hcx : c * c * x = c) :
@@ -127,7 +127,7 @@ theorem idem_of_acc (hacc : P_89.right S) {c x : S} (hcx : c * c * x = c) :
   rw [unop_op, ← mul_assoc, ← ht, ← hw] at h0
   exact sub_eq_zero.mp h0
 
-/-- **T_100747, left-handed**: left FI-injective ∧ ACC on right annihilators ⟹ `I₀`. -/
+/-- **Left-handed form**: left FI-injective ∧ ACC on right annihilators ⟹ `I₀`. -/
 theorem p48_of_acc (hL : P_108.left S) (hacc : P_89.right S) : P_48 S :=
   p48_of_isNilpotent hL fun _ _ _ hcx => ⟨1, by rw [pow_two, idem_of_acc hacc hcx]; simp⟩
 
@@ -147,6 +147,12 @@ theorem p48_of_sq_zero (hL : P_108.left S)
 /-- **T_100748, left-handed**: left FI-injective ∧ NI ⟹ `I₀`. -/
 theorem p48_of_ni (hL : P_108.left S) (h33 : P_33 S) : P_48 S :=
   p48_of_sq_zero hL fun t r ht => h33.2.2 t r ⟨2, by rw [pow_two, ht]⟩
+
+/-- **Right FI-injective ∧ ACC on left annihilators ⟹ `I₀`**: `p48_of_acc` on `Rᵐᵒᵖ`. -/
+theorem p48_of_P_108_right {R : Type*} [Ring R] (hR : P_108.right R) (hacc : P_89.left R) :
+    P_48 R :=
+  (SymmetricRingProperty.symmetric_iff R P_48).mpr
+    (p48_of_acc (S := Rᵐᵒᵖ) hR (RingProperty.right_op_of_left R hacc))
 
 end FIIZero
 

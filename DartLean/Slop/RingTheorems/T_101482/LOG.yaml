@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,110) AND ring_deduced("has",0,29) AND ring_deduced("has",3,157)
+hyps: ring_deduced("has",2,110) AND ring_deduced("has",0,29) AND ring_deduced("has",0,158)
+readable: ring is CS on the left AND ring has simple top AND ring is IC <==> ring is CS on the left AND ring has simple top AND ring is a UGP ring on the right
+symmetric: false
+variety: 1

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,157)
+hyps: ring_deduced("has",2,108) AND ring_deduced("has",4,96)
+readable: ring is FI-injective on the left AND ring is quasi-duo on the left or right ===> ring is UGP ring on the right
+symmetric: false
+variety: 0

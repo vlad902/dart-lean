@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,66) AND ring_deduced("has",2,63) AND ring_deduced("has",2,92) AND ring_deduced("has",2,106)
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",0,24) AND ring_deduced("has",3,95)
+readable: ring is a principal ideal ring on the left AND ring is semilocal AND ring is principally injective on the right <==> ring is a principal ideal ring on the left AND ring is Artinian on the left AND ring is continuous on the left AND ring is Ikeda-Nakayama on the left
+symmetric: false
+variety: 1

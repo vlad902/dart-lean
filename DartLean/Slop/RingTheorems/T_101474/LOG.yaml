@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,27)
+hyps: ring_deduced("has",2,110) AND ring_deduced("has",0,50) AND ring_deduced("has",0,41)
+readable: ring is CS on the left AND ring is semiregular AND ring is directly finite ===> ring has stable range one
+symmetric: false
+variety: 0

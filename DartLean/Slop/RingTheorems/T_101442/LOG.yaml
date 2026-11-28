@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,77) AND ring_deduced("has",2,170) AND ring_deduced("has",0,32) AND ring_deduced("has",3,77)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",2,170) AND ring_deduced("has",0,32) AND ring_deduced("has",3,106)
+readable: ring is left serial and left linearly compact and semicommutative and right Ikeda–Nakayama <==> ring is left serial and left linearly compact and semicommutative and right serial
+symmetric: false
+variety: 1

@@ -17,7 +17,7 @@ namespace DartLean
 
 /-! # Abelian left FI-injective rings: the right-handed unique generator property
 
-Engine of `T_101256` and `T_101257`.  Left-handed hypotheses (`P_108.left`: left ideals), and the
+Engine of `T_101257` and of the NI variant `p157_right_of_sq_zero`.  Left-handed hypotheses (`P_108.left`: left ideals), and the
 conclusion is about *principal right ideals*: `a R = b R ⟹ a = b u` for a unit `u`.
 
 Let `a = b v`, `b = a w`.  Take a left ideal `K` maximal with `K ∩ R b = 0`, so `R b ⊕ K` is

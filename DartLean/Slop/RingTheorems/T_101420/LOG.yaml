@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",2,70) AND ring_deduced("has",3,95)
+readable: ring is hereditary on the left AND ring is principally injective on the right ===> ring has nilpotent radical
+symmetric: false
+variety: 0

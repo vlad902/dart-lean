@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,148) AND ring_deduced("has",0,45)
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",3,102) AND ring_deduced("has",0,31)
+readable: ring is countable AND ring is cogenerator on the right AND ring is top regular ===> ring is max on the left AND ring is strongly $\pi$-regular
+symmetric: false
+variety: 0

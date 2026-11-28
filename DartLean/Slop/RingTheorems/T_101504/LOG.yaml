@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,110)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",3,77) AND ring_deduced("has",2,89)
+readable: ring is left serial and right serial and ACC on left annihilators ===> ring is left CS
+symmetric: false
+variety: 0

@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,19)
-hyps: ring_deduced("has",3,108) AND ring_deduced("has",2,89) AND ring_deduced("has",0,51)
-readable: ring is FI-injective on the right AND ring is ACC annihilator on the left AND ring is
-  polynomial identity ===> ring is quasi-Frobenius
-symmetric: false
-variety: 0

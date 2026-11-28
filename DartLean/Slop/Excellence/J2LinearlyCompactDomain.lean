@@ -42,16 +42,15 @@ open IsLocalRing
 
 variable {D : Type u} [CommRing D]
 
-/-- A J-2 local domain `(D, 𝔪)` with an ideal `I` such that `I = 𝔪 I`, `D ⧸ I` is
-Noetherian and `D ⧸ I` is `𝔪`-adically complete has `I = 0`.
-
-Cone reduction: the spectrum of a J-2 ring satisfies ACC
-(`J2LocalDomain.exists_maximal_prime_of_isJ2`), so there is a prime `𝔮` maximal among those not containing `I`; in `D ⧸ 𝔮` every nonzero prime
-contains the image of `I`, and `J2LocalDomain.false_of_cone` applies (completeness enters only through
-"`D ⧸ P` is universally Japanese for every prime `P ⊇ I`", `J2LocalDomain.P_139_quotient`). -/
-theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul [IsDomain D] [IsLocalRing D] (hJ : IsJ2 D) (I : Ideal D)
+/-- Reduce a nonzero ideal `I = 𝔪 I` with Noetherian quotient to a prime quotient
+in which every nonzero prime contains the nonzero image of `I`. -/
+theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul_of_cone [IsDomain D] [IsLocalRing D]
+    (hJ : IsJ2 D) (I : Ideal D)
     (ha : I ≤ maximalIdeal D * I) (hb : IsNoetherianRing (D ⧸ I))
-    (hc : IsAdicComplete ((maximalIdeal D).map (Ideal.Quotient.mk I)) (D ⧸ I)) : I = ⊥ := by
+    (hcone : ∀ (Q : Ideal D) [Q.IsPrime] [IsLocalRing (D ⧸ Q)],
+      let J := I.map (Ideal.Quotient.mk Q)
+      IsJ2 (D ⧸ Q) → J ≠ ⊥ → J ≤ maximalIdeal (D ⧸ Q) * J → IsNoetherianRing ((D ⧸ Q) ⧸ J) →
+      (∀ P : Ideal (D ⧸ Q), P.IsPrime → P ≠ ⊥ → J ≤ P) → False) : I = ⊥ := by
   by_contra hI0
   obtain ⟨𝔮, ⟨h𝔮p, hI𝔮⟩, hmax⟩ := J2LocalDomain.exists_maximal_prime_of_isJ2 hJ
     {Q : Ideal D | Q.IsPrime ∧ ¬ I ≤ Q} (fun Q hQ => hQ.1)
@@ -76,20 +75,28 @@ theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul [IsDomain D] [IsLocalRing D] (hJ :
     have : IsNoetherianRing (D ⧸ 𝔮 ⊔ I) := isNoetherianRing_of_surjective (D ⧸ I) _
       (Ideal.Quotient.factor le_sup_right) (Ideal.Quotient.factor_surjective le_sup_right)
     exact isNoetherianRing_of_ringEquiv _ e.symm
-  refine J2LocalDomain.false_of_cone hJ' I' hI'0 ha' hb' (fun P' hP' hIP' => ?_) (fun Q' hQ' hQ'0 => ?_)
-  · have hIP : I ≤ P'.comap π := Ideal.map_le_iff_le_comap.mp hIP'
-    have : (P'.comap π).IsPrime := Ideal.comap_isPrime π P'
-    exact P_139.well_defined (quotientQuotientComapEquiv 𝔮 P').symm
-      (J2LocalDomain.P_139_quotient I hb hc _ hIP)
-  · rw [Ideal.map_le_iff_le_comap]
-    by_contra hIQ
-    have hQp : (Q'.comap π).IsPrime := Ideal.comap_isPrime π Q'
-    have h𝔮Q : 𝔮 ≤ Q'.comap π := fun x hx => by
-      rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact Q'.zero_mem
-    have heq := hmax _ ⟨hQp, hIQ⟩ h𝔮Q
-    apply hQ'0
-    rw [← Ideal.map_comap_of_surjective π Ideal.Quotient.mk_surjective Q', heq,
-      Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
+  refine hcone 𝔮 hJ' hI'0 ha' hb' fun Q' hQ' hQ'0 => ?_
+  rw [Ideal.map_le_iff_le_comap]
+  by_contra hIQ
+  have hQp : (Q'.comap π).IsPrime := Ideal.comap_isPrime π Q'
+  have h𝔮Q : 𝔮 ≤ Q'.comap π := fun x hx => by
+    rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact Q'.zero_mem
+  have heq := hmax _ ⟨hQp, hIQ⟩ h𝔮Q
+  apply hQ'0
+  rw [← Ideal.map_comap_of_surjective π Ideal.Quotient.mk_surjective Q', heq,
+    Ideal.map_eq_bot_iff_le_ker, Ideal.mk_ker]
+
+/-- A J-2 local domain with `I = 𝔪 I` and Noetherian complete quotient `D ⧸ I`
+has `I = 0`: after cone reduction, completeness supplies the DVR charts. -/
+theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul [IsDomain D] [IsLocalRing D] (hJ : IsJ2 D) (I : Ideal D)
+    (ha : I ≤ maximalIdeal D * I) (hb : IsNoetherianRing (D ⧸ I))
+    (hc : IsAdicComplete ((maximalIdeal D).map (Ideal.Quotient.mk I)) (D ⧸ I)) : I = ⊥ := by
+  refine eq_bot_of_isJ2_of_le_maximalIdeal_mul_of_cone hJ I ha hb fun Q _ _ hJ' hJ0 ha' hb' hcone => ?_
+  refine J2LocalDomain.false_of_cone hJ' _ hJ0 ha' hb' (fun P hP hIP => ?_) hcone
+  have hle : I ≤ P.comap (Ideal.Quotient.mk Q) := Ideal.map_le_iff_le_comap.mp hIP
+  have : (P.comap (Ideal.Quotient.mk Q)).IsPrime := Ideal.comap_isPrime _ P
+  exact P_139.well_defined (quotientQuotientComapEquiv Q P).symm
+    (J2LocalDomain.P_139_quotient I hb hc _ hle)
 
 /-- A linearly compact commutative domain is local. -/
 theorem isLocalRing_of_P_170 [IsDomain D] (h : P_170.left D) : IsLocalRing D :=

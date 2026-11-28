@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,73) AND ring_deduced("has",3,86)
+hyps: ring_deduced("has",2,70) AND ring_deduced("has",3,110)
+readable: ring is hereditary on the left AND ring is CS on the right ===> ring is nonsingular on the right AND ring is Goldie on the right
+symmetric: false
+variety: 0

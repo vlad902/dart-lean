@@ -14,7 +14,7 @@ public import DartLean.Slop.Radicals.PrimeRadicalOp
 
 /-! # Left FI-injective rings with DCC on left annihilators: `r(B) · J = 0`
 
-The hard step of `T_101315` (right FI-injective ∧ left Goldie ⟹ QF), stated for a ring `S` in the
+The hard step of `FIGoldieQF.isNilpotent_jacobson` (right FI-injective ∧ left Goldie ⟹ QF), stated for a ring `S` in the
 mirrored, *left-module* form (it is applied to `S = Rᵐᵒᵖ`).  Hypotheses on `S`:
 
 * `P_108.left S` (left FI-injective) and its consequence, left P-injectivity

@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # Reduced left distributive PI rings are left Ore
 
-Helpers for `T_100561`.  Everything is left-handed.
+The proof uses the following left-handed lemmas.
 
 * `DistributivePIOre.exists_central_coords_bdd`: Formanek's central coordinates
   (`PIRowen.exists_central_coords`) with the number of coordinates bounded by `d²`, where `d` is

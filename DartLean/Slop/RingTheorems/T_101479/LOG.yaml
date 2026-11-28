@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,108) AND ring_deduced("has",0,13)
+hyps: ring_deduced("has",0,11) AND ring_deduced("has",3,108) AND ring_deduced("has",2,107) AND ring_deduced("has",3,101)
+readable: ring is semiprime AND ring is FI-injective on the right AND ring is simple-injective on the left AND ring has essential right socle ===> ring is FI-injective on the left AND ring is unit regular
+symmetric: false
+variety: 0

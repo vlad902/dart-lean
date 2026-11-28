@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,170) AND ring_deduced("has",0,45)
+hyps: ring_deduced("has",2,170) AND ring_deduced("has",0,22)
+readable: ring is linearly compact on the left AND ring is nil radical <==> ring is linearly compact on the left AND ring is strongly $\pi$-regular
+symmetric: false
+variety: 1

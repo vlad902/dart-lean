@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,107) AND ring_deduced("has",3,107)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",2,85) AND ring_deduced("has",3,89)
+readable: ring is finitely pseudo-Frobenius on the left AND has finite uniform dimension on the left AND has ACC on right annihilators ===> ring is simple-injective on the left and right
+symmetric: false
+variety: 0

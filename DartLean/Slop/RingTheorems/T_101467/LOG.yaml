@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,79)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",3,170) AND ring_deduced("has",2,84)
+readable: ring is distributive on the right AND ring is linearly compact on the right AND ring is duo on the left ===> ring is FPF on the left
+symmetric: false
+variety: 0

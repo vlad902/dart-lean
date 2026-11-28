@@ -17,8 +17,7 @@ with `1 - a b` left regular, so the left annihilator of `q` is essential. The sa
 reasoning applied at the new idempotent puts `a b` in the left singular ideal. If that
 ideal is contained in the Jacobson radical, then `1 - a b` is a unit and `q = 0`.
 
-This is the project's own proof. A search for the stated nonsingularity implication
-found no literature source.
+No published source is known; the proof is this project's own.
 -/
 
 namespace BezoutMcCoyCorners
@@ -27,7 +26,7 @@ variable {R : Type*} [Ring R]
 
 /-- In a directly finite left Bézout ring, an element with zero left annihilator
 generates an essential left ideal. -/
-private theorem isEssential_span_of_left_regular [IsBezout R] [IsDedekindFiniteMonoid R]
+theorem isEssential_span_of_left_regular [IsBezout R] [IsDedekindFiniteMonoid R]
     {z : R} (hz : ∀ r : R, r * z = 0 → r = 0) : IsEssential (Ideal.span {z}) := by
   classical
   intro K hK hdisj

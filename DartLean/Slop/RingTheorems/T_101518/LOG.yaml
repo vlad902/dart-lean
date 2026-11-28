@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,157)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",2,108)
+readable: ring is PI AND ring is FI-injective on the left ===> ring has the unique generator property on the right
+symmetric: false
+variety: 0

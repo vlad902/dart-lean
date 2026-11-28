@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,70)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",2,70)
+readable: ring is distributive on the right AND ring is hereditary on the left ===> ring is hereditary on the right
+symmetric: false
+variety: 0

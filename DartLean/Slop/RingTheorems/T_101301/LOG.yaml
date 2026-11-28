@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,94) AND ring_deduced("has",3,94)
-hyps: ring_deduced("has",2,79) AND ring_deduced("has",2,96) AND ring_deduced("has",0,47)
-readable: ring is finitely pseudo-Frobenius on the left AND ring is quasi-duo on the left AND ring is exchange ===> ring is Ore ring on the left AND ring is Ore ring on the right
-symmetric: false
-variety: 0

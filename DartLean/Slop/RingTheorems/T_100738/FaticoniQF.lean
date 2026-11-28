@@ -204,7 +204,8 @@ theorem Φ_injective (h85 : P_85.left R) (hQ : IsRightQuot ι)
 
 /-- `Φ` is surjective (Faticoni 2.6 + 2.12(a)): `y = Φ(ι b * ι(a)⁻¹)` where `θ : R + R y ↪ R`,
 `a = θ(1)`, `b = θ(y)`. -/
-theorem Φ_surjective (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R)
+theorem Φ_surjective_of_regular (h79 : P_79.{u}.left R) (h85 : P_85.left R)
+    (hreg : ∀ a : R, (∀ x : R, x * a = 0 → x = 0) → a ∈ nonZeroDivisors R)
     (hQ : IsRightQuot ι) (hsmul : ∀ (r : R) (q : Q), r • q = ι r * q) (hE : IsInjectiveHull ιE)
     {Φ : Q →ₗ[R] E} (hΦ : ∀ r, Φ (ι r) = ιE r) : Function.Surjective Φ := by
   intro y
@@ -235,7 +236,7 @@ theorem Φ_surjective (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.ri
   obtain ⟨θ, hθ⟩ := FPFDeltaStar.faticoni h79 h85 hj hjess
   have hθr : ∀ x : R, θ (j x) = x * θ (j 1) := fun x => by
     rw [← smul_eq_mul, ← map_smul, ← map_smul, smul_eq_mul, mul_one]
-  have ha : θ (j 1) ∈ nonZeroDivisors R := mem_nonZeroDivisors h79 h85 h89 fun x hx =>
+  have ha : θ (j 1) ∈ nonZeroDivisors R := hreg _ fun x hx =>
     hj (hθ (by rw [hθr, hx, map_zero, map_zero]))
   -- the injective extension `T : E → E` of `M →θ R ⊆ E`
   obtain ⟨T, hT⟩ := hE.injective_module.out M.subtype M.injective_subtype (ιE ∘ₗ θ)
@@ -265,6 +266,12 @@ theorem Φ_surjective (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.ri
     rw [this, ← hw, mul_assoc, w.inv_mul, mul_one]
   rw [e1, hΦ]
   exact (hT ⟨y, hyM⟩).symm
+
+/-- Surjectivity of the hull map with ACC on opposite annihilators. -/
+theorem Φ_surjective (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R)
+    (hQ : IsRightQuot ι) (hsmul : ∀ (r : R) (q : Q), r • q = ι r * q) (hE : IsInjectiveHull ιE)
+    {Φ : Q →ₗ[R] E} (hΦ : ∀ r, Φ (ι r) = ιE r) : Function.Surjective Φ :=
+  Φ_surjective_of_regular h79 h85 (fun _ => mem_nonZeroDivisors h79 h85 h89) hQ hsmul hE hΦ
 
 /-- **`Q ≅ E(_R R)`** (Faticoni 4.3, mirrored). -/
 theorem exists_linearEquiv (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R)

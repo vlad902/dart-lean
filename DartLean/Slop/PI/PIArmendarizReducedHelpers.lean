@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.PI.PIRowenCenter
 public import DartLean.Slop.Socle.MarkovMaxPIPrime
-public import DartLean.Slop.RingTheorems.T_100852
+public import DartLean.Slop.Radicals.ArmendarizPrimeRadical
 public import DartLean.Slop.RingProperties.P_11.Meta
 public import DartLean.Slop.RingProperties.P_155.Meta
 public import DartLean.Slop.Socle.MarkovMaxPICoreLocal

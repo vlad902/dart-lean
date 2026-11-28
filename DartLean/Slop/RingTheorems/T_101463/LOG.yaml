@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,33)
+hyps: ring_deduced("has",0,155) AND ring_deduced("has",2,86)
+readable: Armendariz left Goldie rings are NI
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,97)
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",0,22)
+readable: ring is J-2 AND ring is nil radical ===> ring is T-nilpotent radical on the left
+symmetric: false
+variety: 0

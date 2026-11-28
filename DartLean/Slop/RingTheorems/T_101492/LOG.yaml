@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,91) AND ring_deduced("has",0,48) AND ring_deduced("has",2,101) AND ring_deduced("has",2,97)
+concs: ring_deduced("has",2,176)
+readable: ring is dual on the left AND ring is I0 AND ring has essential left socle AND ring has left T-nilpotent Jacobson radical ===> ring is semi-Noetherian on the left
+symmetric: false
+variety: 0

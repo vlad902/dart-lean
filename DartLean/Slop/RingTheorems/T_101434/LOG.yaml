@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,24) AND ring_deduced("has",2,69) AND ring_deduced("has",3,69) AND ring_deduced("has",3,70) AND ring_deduced("has",3,64)
+hyps: ring_deduced("has",0,24) AND ring_deduced("has",2,69) AND ring_deduced("has",3,69) AND ring_deduced("has",2,70)
+readable: a semilocal two-sided Ore domain is left hereditary iff it is right hereditary and right Noetherian
+symmetric: false
+variety: 1

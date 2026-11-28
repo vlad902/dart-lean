@@ -10,15 +10,18 @@ namespace DartLean
 
 /-! # `T_101257` — Abelian ∧ left FI-injective ∧ lift/rad ⟹ UGP on the right
 
-**No citation.**  No published source is known (companion of `T_101256`).  Engine: `FIAbelianUGP.p157_right_of_lift`.
+**No citation.**  No published source is known.  Engine: `FIAbelianUGP.p157_right_of_lift`.
 
 Let `a R = b R`, `a = b v`, `b = a w`.
-1. As in `T_101256`: a left ideal `K` maximal with `K ∩ R b = 0` and `c` with `K c = 0`, `b c = b`.
+1. Take a left ideal `K` maximal with `K ∩ R b = 0`; `R b ⊕ K` is essential.  Left FI applied to
+   the projection `K ⊕ R b → R b` gives `c` with `K c = 0`, `b c = b`.
 2. `c² - c` kills the essential left ideal `R b ⊕ K`, so `c² - c ∈ Z(_R R) = J(R)` (left
    P-injectivity).  lift/rad gives an idempotent `e`, central (Abelian), with `j = c - e ∈ J`.
 3. `b (1 - e) = b j`, so `b (1 - e) (1 - j) = 0` and `b e = b`; for `k ∈ K`, `k e = -k j`, so
    `k e (1 + j) = 0` and `k e = 0`.
-4. Finish as in `T_101256` step 4.
+4. Abelian: `e` is central.  `z = e (1 - v w)` kills `R b ⊕ K`, so `z ∈ Z(_R R) = J(R)`.
+   `u = e v + (1 - e)` and `u' = e w + (1 - e)` have `u u' = 1 - z`, a unit; an Abelian ring
+   is Dedekind-finite, so `u` is a unit, and `b u = a`.
 -/
 
 variable {R : Type u} [Ring R]

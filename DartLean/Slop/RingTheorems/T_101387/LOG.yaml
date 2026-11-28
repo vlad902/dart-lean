@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,96) AND ring_deduced("has",3,96)
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",2,83) AND ring_deduced("has",0,31)
+readable: ring is semicommutative AND ring is co-Hopfian on the left AND ring is top regular ===> ring is quasi-duo on the left AND ring is quasi-duo on the right
+symmetric: false
+variety: 0

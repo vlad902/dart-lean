@@ -202,6 +202,40 @@ theorem exists_fg_le_map_eq (P : Ideal R) [P.IsPrime] (I : Ideal R)
     rw [SetLike.mem_coe, this]
     exact Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ (Ideal.subset_span ⟨t, ht, rfl⟩))
 
+/-- **A regular neighbourhood.**  If `G ⊆ P` and `G R_P = P R_P`, then `P` is a regular point of
+`R ⧸ G`, so some `g ∉ P` makes every point of `D(g)` in `Spec (R ⧸ G)` regular. -/
+theorem exists_regular_nbhd (hJ : IsJ2 R) (P G : Ideal R) [hP : P.IsPrime] (hGP : G ≤ P)
+    (hkill : ∀ p ∈ P, ∃ s ∉ P, s * p ∈ G) :
+    ∃ g ∉ P, ∀ Q : PrimeSpectrum (R ⧸ G), Ideal.Quotient.mk G g ∉ Q.asIdeal →
+      Q ∈ regularLocus (R ⧸ G) := by
+  let π : R →+* R ⧸ G := Ideal.Quotient.mk G
+  have hπ : Function.Surjective π := Ideal.Quotient.mk_surjective
+  have hPbar : (P.map π).IsPrime :=
+    Ideal.map_isPrime_of_surjective hπ (by rw [Ideal.mk_ker]; exact hGP)
+  have hreg : (⟨P.map π, hPbar⟩ : PrimeSpectrum (R ⧸ G)) ∈ regularLocus (R ⧸ G) := by
+    change IsRegularLocalRing (Localization.AtPrime (P.map π))
+    let φ : R ⧸ G →+* R ⧸ P := Ideal.Quotient.factor hGP
+    have hφ : Function.Surjective φ := Ideal.Quotient.factor_surjective hGP
+    have : IsRegularLocalRing (Localization.AtPrime (⊥ : Ideal (R ⧸ P))) :=
+      isRegularLocalRing_atPrime_bot (R ⧸ P)
+    refine NotJ2.isRegularLocalRing_comap_of_surjective φ hφ ⊥ (P.map π) ?_ ?_
+    · ext b
+      obtain ⟨r, rfl⟩ := hπ b
+      rw [Ideal.mem_comap, Ideal.mem_bot, Ideal.mem_quotient_iff_mem hGP]
+      exact Ideal.Quotient.eq_zero_iff_mem
+    · intro b hb
+      obtain ⟨r, rfl⟩ := hπ b
+      have hr : r ∈ P := Ideal.Quotient.eq_zero_iff_mem.mp hb
+      obtain ⟨s, hs, hsr⟩ := hkill r hr
+      refine RingHom.mem_ker.mpr (NotJ2.algebraMap_eq_zero_of_mul _ (s := π s) ?_ ?_)
+      · rwa [Ideal.mem_quotient_iff_mem hGP]
+      · rw [← map_mul]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hsr
+  have hopen : IsOpen (regularLocus (R ⧸ G)) := isClosed_compl_iff.mp (hJ (R ⧸ G) inferInstance)
+  obtain ⟨_, ⟨b, rfl⟩, hPb, hsub⟩ :=
+    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hreg hopen
+  obtain ⟨g, rfl⟩ := hπ b
+  exact ⟨g, fun h => hPb ((Ideal.mem_quotient_iff_mem hGP).mpr h), fun Q hQ => hsub hQ⟩
+
 /-- **J-2 ∧ locally Noetherian ⟹ Noetherian** (given that every prime is the radical of a
 finitely generated ideal, i.e. `Spec R` is Noetherian).  Let `Q` be maximal among the
 non-finitely generated ideals (Cohen: `Q` is prime).  Choose `F ⊆ Q` finitely generated with
@@ -249,44 +283,21 @@ theorem isNoetherianRing_of_isJ2_of_locally (hJ : IsJ2 R)
     obtain ⟨s, hs, hsq⟩ :=
       (IsLocalization.algebraMap_mem_map_algebraMap_iff Q.primeCompl _ G₁ q).mp this
     exact ⟨s, hs, Ideal.mem_sup_right hsq⟩
-  -- `Q` is a regular point of `A = R ⧸ F`.
+  -- `Q` is a regular point of `R ⧸ F`, with a regular neighbourhood `D(g)`.
   let π : R →+* R ⧸ F := Ideal.Quotient.mk F
   have hπ : Function.Surjective π := Ideal.Quotient.mk_surjective
   have hmemπ : ∀ {P : Ideal R}, F ≤ P → ∀ x : R, π x ∈ P.map π ↔ x ∈ P :=
     fun hP x => Ideal.mem_quotient_iff_mem hP
   have hprimeπ : ∀ (P : Ideal R) [P.IsPrime], F ≤ P → (P.map π).IsPrime := fun P _ hP =>
     Ideal.map_isPrime_of_surjective hπ (by rw [Ideal.mk_ker]; exact hP)
-  have hQbar := hprimeπ Q hFQ
-  have hreg : (⟨Q.map π, hQbar⟩ : PrimeSpectrum (R ⧸ F)) ∈ regularLocus (R ⧸ F) := by
-    change IsRegularLocalRing (Localization.AtPrime (Q.map π))
-    let φ : R ⧸ F →+* R ⧸ Q := Ideal.Quotient.factor hFQ
-    have hφ : Function.Surjective φ := Ideal.Quotient.factor_surjective hFQ
-    have : IsRegularLocalRing (Localization.AtPrime (⊥ : Ideal (R ⧸ Q))) :=
-      isRegularLocalRing_atPrime_bot (R ⧸ Q)
-    refine NotJ2.isRegularLocalRing_comap_of_surjective φ hφ ⊥ (Q.map π) ?_ ?_
-    · ext b
-      obtain ⟨r, rfl⟩ := hπ b
-      rw [Ideal.mem_comap, Ideal.mem_bot, hmemπ hFQ]
-      exact Ideal.Quotient.eq_zero_iff_mem
-    · intro b hb
-      obtain ⟨r, rfl⟩ := hπ b
-      have hr : r ∈ Q := Ideal.Quotient.eq_zero_iff_mem.mp hb
-      obtain ⟨s, hs, hsr⟩ := hkillQ r hr
-      refine RingHom.mem_ker.mpr (NotJ2.algebraMap_eq_zero_of_mul _ (s := π s) ?_ ?_)
-      · rwa [hmemπ hFQ]
-      · rw [← map_mul]; exact Ideal.Quotient.eq_zero_iff_mem.mpr hsr
-  have hopen : IsOpen (regularLocus (R ⧸ F)) := isClosed_compl_iff.mp (hJ (R ⧸ F) inferInstance)
-  obtain ⟨_, ⟨b, rfl⟩, hQb, hsub⟩ :=
-    PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hreg hopen
-  obtain ⟨g, rfl⟩ := hπ b
-  have hgQ : g ∉ Q := fun h => hQb ((hmemπ hFQ g).mpr h)
+  obtain ⟨g, hgQ, hsub⟩ := exists_regular_nbhd hJ Q F hFQ hkillQ
   -- On `D(g)`, every element of `Q` dies modulo `F`.
   have hkill : ∀ (P : Ideal R) [P.IsPrime], g ∉ P → ∀ q ∈ Q, ∃ s ∉ P, s * q ∈ F := by
     intro P _ hgP q hq
     by_cases hFP : F ≤ P
     · have hPbar := hprimeπ P hFP
       have hPreg : (⟨P.map π, hPbar⟩ : PrimeSpectrum (R ⧸ F)) ∈ regularLocus (R ⧸ F) :=
-        hsub (show π g ∉ P.map π from fun h => hgP ((hmemπ hFP g).mp h))
+        hsub ⟨P.map π, hPbar⟩ (show π g ∉ P.map π from fun h => hgP ((hmemπ hFP g).mp h))
       have : IsRegularLocalRing (Localization.AtPrime (P.map π)) := hPreg
       obtain ⟨n, hn⟩ := hQF hq
       have h0 : algebraMap (R ⧸ F) (Localization.AtPrime (P.map π)) (π q) = 0 := by

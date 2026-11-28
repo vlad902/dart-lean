@@ -36,10 +36,11 @@ theorem isFractionRing_subalgebra (S : Subalgebra B K) : IsFractionRing S K :=
     obtain ⟨x, y, -, rfl⟩ := IsFractionRing.div_surjective (A := B) z
     exact ⟨algebraMap B S x, algebraMap B S y, by simp [← IsScalarTower.algebraMap_apply]⟩
 
-/-- **A DVR over a universally Japanese local domain**: if `B` is a universally Japanese Noetherian
-local domain that is not a field, some finitely generated `B ⊆ B'' ⊆ K` has a prime `𝔓 ⊇ 𝔪 B''`
-with `B''_𝔓` a DVR. -/
-theorem exists_dvr [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] (hB : P_139 B)
+/-- The normalized blow-up chart gives a DVR, provided finite-type birational algebras
+have finite normalization. -/
+theorem exists_dvr_of_finite_normalization [IsDomain B] [IsNoetherianRing B] [IsLocalRing B]
+    (hfinNorm : ∀ S : Subalgebra B K, Algebra.FiniteType B S →
+      Module.Finite S (integralClosure S K))
     (hnf : ¬ IsField B) :
     ∃ B'' : Subalgebra B K, B''.FG ∧ ∃ 𝔓 : Ideal B'', ∃ _ : 𝔓.IsPrime,
       (maximalIdeal B).map (algebraMap B B'') ≤ 𝔓 ∧
@@ -89,12 +90,8 @@ theorem exists_dvr [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] (hB : P_139
     exact hq y hy
   have hC₀ft : Algebra.FiniteType B C₀ := by
     rw [← Subalgebra.fg_iff_finiteType]; exact ⟨Q, rfl⟩
-  have hJap : P138.IsJapanese C₀ := by
-    obtain ⟨_, hJ⟩ := hB
-    exact hJ C₀ hC₀ft inferInstance
-  have hN2 : IsN2 C₀ := IsN2.of_isJapanese hJap
   have : IsFractionRing C₀ K := isFractionRing_subalgebra C₀
-  have hfin : Module.Finite C₀ (integralClosure C₀ K) := hN2.finite_integralClosure K
+  have hfin : Module.Finite C₀ (integralClosure C₀ K) := hfinNorm C₀ hC₀ft
   -- `B''` = the integral closure of `C₀`
   set B'' : Subalgebra B K := (integralClosure C₀ K).restrictScalars B
   have hmemB'' : ∀ x : K, x ∈ B'' ↔ IsIntegral C₀ x := fun x => Iff.rfl
@@ -186,6 +183,17 @@ theorem exists_dvr [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] (hB : P_139
       rw [hm, Ideal.mem_bot] at this
       exact hz'0 ((IsLocalization.injective L 𝔓.primeCompl_le_nonZeroDivisors) (by simpa))
     exact ((IsDiscreteValuationRing.TFAE L hnfL).out 3 1).mp hDD
+
+/-- A universally Japanese Noetherian local domain that is not a field has a finite-type
+birational chart with a DVR over its closed point. -/
+theorem exists_dvr [IsDomain B] [IsNoetherianRing B] [IsLocalRing B] (hB : P_139 B)
+    (hnf : ¬ IsField B) :
+    ∃ B'' : Subalgebra B K, B''.FG ∧ ∃ 𝔓 : Ideal B'', ∃ _ : 𝔓.IsPrime,
+      (maximalIdeal B).map (algebraMap B B'') ≤ 𝔓 ∧
+      IsDiscreteValuationRing (Localization.AtPrime 𝔓) := by
+  refine exists_dvr_of_finite_normalization (fun S hft => ?_) hnf
+  have : IsFractionRing S K := isFractionRing_subalgebra S
+  exact (IsN2.of_isJapanese (hB.2 S hft inferInstance)).finite_integralClosure K
 
 end J2LocalDomain
 

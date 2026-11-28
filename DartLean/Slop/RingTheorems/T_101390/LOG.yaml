@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,86) AND ring_deduced("has",2,85)
+concs: ring_deduced("has",2,86) AND ring_deduced("has",2,94) AND ring_deduced("has",3,94)
+readable: Right FPF and right Goldie rings of finite left uniform dimension are left Goldie and Ore on both sides.
+symmetric: false
+variety: 0

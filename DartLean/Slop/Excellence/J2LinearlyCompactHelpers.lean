@@ -7,7 +7,7 @@ public import DartLean.Slop.RingProperties.P_170.Def
 
 /-! # J-2 linearly compact rings: vanishing products of nilpotents, and the zero-dimensional case
 
-Shared lemmas for `T_101269` (and the J-2 ∧ linearly compact rules `T_101267`, `T_101268`).
+Shared lemmas for the J-2 ∧ linearly compact rules `T_101267` and `T_101268`.
 All rings are commutative; "linearly compact" is `P_170.left` (finitely solvable systems of
 congruences modulo ideals are solvable).
 

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,24)
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",2,83) AND ring_deduced("has",3,85)
+readable: ring is semicommutative AND ring is co-Hopfian on the left AND ring has finite uniform dimension on the right ===> ring is semilocal
+symmetric: false
+variety: 0

@@ -10,10 +10,9 @@ namespace DartLean
 
 /-! # `T_100748` — right FI-injective ∧ NI ⟹ `I₀`
 
-**Proof** (left-handed, `FIIZero.p48_of_sq_zero`; simplified.  No
-literature source found: DaRT's publications and the held FI-injective papers were searched).
+**Proof** (left-handed, `FIIZero.p48_of_sq_zero`; simplified.  No published source is known).
 Let `a ∉ J`.
-1. *Shift*: as in `T_100747`, left FI and left P-injectivity give `0 ≠ c ∈ a R` with `c = c² x`.
+1. *Shift*: as in `FIIZero.p48_of_acc`, left FI and left P-injectivity give `0 ≠ c ∈ a R` with `c = c² x`.
    Put `e = c x`, so `c e = c`.
 2. `c (1 - e) = 0`, so `t = (1 - e) c` has `t² = 0`, and `e - e² = (1 - e) e = t x`.  In an NI
    ring `t x` is nilpotent; `f = 1 - (1 - eⁿ)ⁿ` (Mathlib's `isIdempotentElem_one_sub_one_sub_pow_pow`)

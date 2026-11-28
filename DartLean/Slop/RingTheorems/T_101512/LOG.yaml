@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,64)
+hyps: ring_deduced("has",0,10) AND ring_deduced("has",0,134) AND ring_deduced("has",0,139)
+readable: ring is reduced and J-2 and universally Japanese ===> ring is left Noetherian
+symmetric: false
+variety: 0

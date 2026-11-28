@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,102) AND ring_deduced("has",2,148)
+hyps: ring_deduced("has",2,102) AND ring_deduced("has",2,97)
+readable: ring is cogenerator on the left AND ring has T-nilpotent radical on the left <==> ring is cogenerator on the left AND ring is max on the left
+symmetric: false
+variety: 1

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,95)
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",3,92)
+readable: ring is Bezout on the left AND ring is continuous on the right ===> ring is principally injective on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,4)
+hyps: ring_deduced("has",0,9) AND ring_deduced("has",2,107) AND ring_deduced("has",3,107) AND ring_deduced("has",3,100)
+readable: ring is prime AND ring is simple-injective on both sides AND ring has nonzero right socle ===> ring is simple Artinian
+symmetric: false
+variety: 0

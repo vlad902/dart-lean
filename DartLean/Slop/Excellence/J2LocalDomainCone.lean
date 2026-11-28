@@ -201,10 +201,16 @@ theorem final_step {D D'' B'' A Λ V : Type u} [CommRing D] [IsLocalRing D] [Com
 
 variable [IsDomain D] [IsLocalRing D]
 
-/-- **The cone case of `J2LC.eq_bot_of_isJ2_of_le_maximalIdeal_mul`.** -/
-theorem false_of_cone (hJ : IsJ2 D) (I : Ideal D) (hI0 : I ≠ ⊥)
+/-- The cone obstruction only needs a finite-type birational DVR chart for the
+non-field prime quotients above `I`. -/
+theorem false_of_cone_of_dvr_chart (hJ : IsJ2 D) (I : Ideal D) (hI0 : I ≠ ⊥)
     (ha : I ≤ maximalIdeal D * I) (hb : IsNoetherianRing (D ⧸ I))
-    (hP139 : ∀ P : Ideal D, P.IsPrime → I ≤ P → P_139 (D ⧸ P))
+    (hchart : ∀ (P : Ideal D) [P.IsPrime] [IsLocalRing (D ⧸ P)],
+      I ≤ P → ¬ IsField (D ⧸ P) →
+      ∃ B : Subalgebra (D ⧸ P) P.ResidueField, B.FG ∧
+        ∃ Q : Ideal B, ∃ _ : Q.IsPrime,
+          (maximalIdeal (D ⧸ P)).map (algebraMap (D ⧸ P) B) ≤ Q ∧
+          IsDiscreteValuationRing (Localization.AtPrime Q))
     (hcone : ∀ Q : Ideal D, Q.IsPrime → Q ≠ ⊥ → I ≤ Q) : False := by
   classical
   have hI𝔪 : I ≤ maximalIdeal D := ha.trans Ideal.mul_le_left
@@ -245,12 +251,10 @@ theorem false_of_cone (hJ : IsJ2 D) (I : Ideal D) (hI0 : I ≠ ⊥)
     intro h
     have : P.IsMaximal := Ideal.Quotient.maximal_of_isField P h
     exact hPm (IsLocalRing.eq_maximalIdeal this)
-  have : IsNoetherianRing B := isNoetherianRing_of_surjective (D ⧸ I) B
-    (Ideal.Quotient.factor hIP) (Ideal.Quotient.factor_surjective hIP)
   have : IsLocalRing B := .of_surjective' (Ideal.Quotient.mk P) Ideal.Quotient.mk_surjective
   set K := P.ResidueField
   obtain ⟨B'', hB''fg, 𝔓, h𝔓, h𝔪𝔓, hDVR⟩ :=
-    exists_dvr (B := B) (K := K) (hP139 P hPp hIP) hBnf
+    hchart P hIP hBnf
   obtain ⟨s, hs⟩ := hB''fg
   -- the residue map and lifts
   have hDK : ∀ d : D, algebraMap A K (fA d) = algebraMap B K (Ideal.Quotient.mk P d) := by
@@ -314,6 +318,17 @@ theorem false_of_cone (hJ : IsJ2 D) (I : Ideal D) (hI0 : I ≠ ⊥)
     have := congrArg Subtype.val hd
     rwa [hρ, ZeroMemClass.coe_zero] at this
   · exact hrankA
+
+/-- The cone obstruction when every prime quotient above `I` is universally Japanese. -/
+theorem false_of_cone (hJ : IsJ2 D) (I : Ideal D) (hI0 : I ≠ ⊥)
+    (ha : I ≤ maximalIdeal D * I) (hb : IsNoetherianRing (D ⧸ I))
+    (hP139 : ∀ P : Ideal D, P.IsPrime → I ≤ P → P_139 (D ⧸ P))
+    (hcone : ∀ Q : Ideal D, Q.IsPrime → Q ≠ ⊥ → I ≤ Q) : False :=
+  false_of_cone_of_dvr_chart hJ I hI0 ha hb
+    (fun P hP _ hIP hnf => by
+      have : IsNoetherianRing (D ⧸ P) := isNoetherianRing_of_surjective (D ⧸ I) _
+        (Ideal.Quotient.factor hIP) (Ideal.Quotient.factor_surjective hIP)
+      exact exists_dvr (hP139 P hP hIP) hnf) hcone
 
 end J2LocalDomain
 

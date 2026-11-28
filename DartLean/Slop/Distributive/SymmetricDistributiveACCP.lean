@@ -25,7 +25,7 @@ namespace DartLean
 
 /-! # Symmetric (or semilocal 2-primal) left distributive rings with right ACCP
 
-Engine of `T_101127` and `T_101126`.  `A` is **left distributive**
+In both cases, `A` is **left distributive**
 (`P_104.left`) with **ACC on principal right ideals** (`P_88.right`), and either **symmetric**
 (`abc = 0 ⟹ acb = 0`, `P_36`) or **semilocal and 2-primal** (`P_24`, `P_34`).  "cp" means
 completely prime two-sided ideal (`DistributiveUniformDim.IsCP`).  Conclusion: `A` is a finite
@@ -52,7 +52,7 @@ left Ore and is left coherent.
   with a cp ideal `Q` inside every cp ideal the factor is local (a left chain ring, hence a left
   PIR by T_100813) or a domain (`Q = 0`: for `z ∈ Q` Stephenson gives `z = r₁ t = r₂ t² = ⋯`, right
   ACCP gives `rₖ(1 - st) = 0`; reversibility, or `t ∈ J`, finishes).
-* `P_89_P_94_P_87_left` (**T_101127**) and `P_89_P_94_P_87_left_of_P_24` (**T_101126**).
+* `P_89_P_94_P_87_left` (**T_101127**) and `P_89_P_94_P_87_left_of_P_24`.
 -/
 
 namespace SymDistACCP
@@ -784,7 +784,7 @@ theorem P_89_P_94_P_87_left (h36 : P_36 A) (hd : P_104.left A) (h88 : P_88.right
   P_89_P_94_P_87_left_of_finite hd h88 (finite_isMinCP h36 hd h88)
     (fun _ hz => isNilpotent_of_forall_isMinCP h36 hz) (Or.inl (DartLean.T_178 h36))
 
-/-! ### The semilocal 2-primal case (T_101126) -/
+/-! ### The semilocal 2-primal case -/
 
 /-- A completely prime set as a left ideal. -/
 def cpIdeal {P : Set A} (hP : IsCP P) : Ideal A where
@@ -881,7 +881,7 @@ theorem isNilpotent_of_P_34 (h34 : P_34 A) {z : A} (hz : ∀ P : Set A, IsMinCP 
   obtain ⟨P, hP, hPQ⟩ := exists_isMinCP_subset hcp
   exact hPQ (hz P hP)
 
-/-- **T_101126 (left-handed), strengthened.** A semilocal 2-primal left distributive ring with ACC
+/-- A semilocal 2-primal left distributive ring with ACC
 on principal right ideals has ACC on left annihilators, is left Ore and is left coherent. -/
 theorem P_89_P_94_P_87_left_of_P_24 (h24 : P_24 A) (h34 : P_34 A) (hd : P_104.left A)
     (h88 : P_88.right A) : P_89.left A ∧ P_94.left A ∧ P_87.left A := by

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,156)
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",3,85)
+readable: A semicommutative ring with finite right uniform dimension is right McCoy.
+symmetric: false
+variety: 0

@@ -4,7 +4,7 @@ public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_104.Def
 public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.Distributive.DistribSITwoPrimal
-public import DartLean.Slop.RingTheorems.T_100852
+public import DartLean.Slop.Radicals.ArmendarizPrimeRadical
 
 
 @[expose] public section

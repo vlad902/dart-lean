@@ -30,7 +30,7 @@ finitely many primes (BOOL); with Noetherian localizations this makes `R` Noethe
 Dedekind (`NotJ2.isDedekindDomain_of_prufer_of_isJ2`).
 
 **Generalization.** `T_100396_of_le`: the hypothesis `dim R = k` is weakened to `dim R ≤ k`, for
-every `k : ℕ` (the entry's rows are `k = 1, 2`). -/
+every `k : ℕ`. -/
 
 variable {R : Type u} [Ring R]
 
@@ -42,14 +42,7 @@ theorem T_100396_of_le (k : ℕ) (h : P_112 R ∧ ringClassicalKrullDim R ≤ k 
   refine ⟨hc, NotJ2.isDedekindDomain_of_prufer_of_isJ2 hpruf hJ (Or.inr ⟨k, ?_⟩)⟩
   rwa [← ringClassicalKrullDim_eq_ringKrullDim]
 
-/-- **`T_100396`** (T_100396, row 1, `T_100396/LOG.yaml`): Prüfer domain ∧ classical Krull
-dimension `1` ∧ J-2 ⟹ Dedekind domain. -/
-@[dart_ring_theorem]
-theorem T_100396 (h : P_112 R ∧ ringClassicalKrullDim R = 1 ∧ P_134 R) : P_111 R :=
-  T_100396_of_le 1 ⟨h.1, by rw [h.2.1]; exact_mod_cast le_rfl, h.2.2⟩
-
-/-- **`T_100396_2`** (T_100396, row 2, `T_100396/LOG_2.yaml`): Prüfer domain ∧ classical Krull
-dimension `2` ∧ J-2 ⟹ Dedekind domain. -/
+/-- A J-2 Prüfer domain of classical Krull dimension two is Dedekind. -/
 @[dart_ring_theorem]
 theorem T_100396_2 (h : P_112 R ∧ ringClassicalKrullDim R = 2 ∧ P_134 R) : P_111 R :=
   T_100396_of_le 2 ⟨h.1, by rw [h.2.1]; exact_mod_cast le_rfl, h.2.2⟩

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,12)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",2,72) AND ring_deduced("has",2,83)
+readable: ring is Abelian and left Rickart and left co-Hopfian <==> ring is strongly regular
+symmetric: false
+variety: 1

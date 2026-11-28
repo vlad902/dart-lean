@@ -40,8 +40,8 @@ prime `p`, `R_p` is a Noetherian local ring whose ideals form a chain (Jensen; `
 
 This is the argument of the structure theory of ZPI-rings (Zariski–Samuel, *Commutative Algebra*
 I, Ch. IV §15; R. L. Mott, *Equivalent conditions for a ring to be a multiplication ring*, Canad.
-J. Math. 16 (1964) 429–434), proved directly here.  No source stating "Noetherian arithmetical ⟹
-J-1" or "⟹ UGP" was found in DaRT's publications, so the rows carry no citation.
+J. Math. 16 (1964) 429–434), proved directly here.  No published source for "Noetherian arithmetical ⟹
+J-1" or "⟹ UGP" is known.
 Commutativity makes the Noetherian side immaterial; the theorem uses `P_64.left` (DaRT side 2).
 -/
 
@@ -260,22 +260,13 @@ end T100585
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100585**: *Noetherian ∧ arithmetical ⟹ J-1* (`T_100585/LOG.yaml`). -/
+/-- **T_100585**: *Noetherian ∧ arithmetical ⟹ J-1 ∧ UGP (both sides)* (`T_100585/LOG.yaml`). -/
 @[dart_ring_theorem]
-theorem T_100585 : P_64.left R ∧ P_159 R → P_141 R := by
-  rintro ⟨hn, ⟨hc, hd⟩⟩
-  let : CommRing R := @IsMulCommutative.instCommRing R _ hc
-  have : IsNoetherianRing R := hn
-  exact ⟨hc, T100585.isOpen_regularLocus hd⟩
-
-/-- **T_100585**, second row: *Noetherian ∧ arithmetical ⟹ UGP (both sides)*
-(`T_100585/LOG_2.yaml`). -/
-@[dart_ring_theorem]
-theorem T_100585_2 : P_64.left R ∧ P_159 R → P_157.left R ∧ P_157.right R := by
+theorem T_100585 : P_64.left R ∧ P_159 R → P_141 R ∧ P_157.left R ∧ P_157.right R := by
   rintro ⟨hn, ⟨hc, hd⟩⟩
   let : CommRing R := @IsMulCommutative.instCommRing R _ hc
   have : IsNoetherianRing R := hn
   have h : P_157.left R := T100585.ugp hd
-  exact ⟨h, RingProperty.right_of_isMulCommutative hc h⟩
+  exact ⟨⟨hc, T100585.isOpen_regularLocus hd⟩, h, RingProperty.right_of_isMulCommutative hc h⟩
 
 end DartLean

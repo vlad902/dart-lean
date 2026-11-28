@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",0,51) AND ring_deduced("has",2,87) AND ring_deduced("has",0,21)
+readable: right distributive left coherent PI rings with nilpotent Jacobson radical are left Ore
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,42)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,109)
+readable: ring is FPF on the left AND ring is quasi-continuous on the right ===> ring is stably finite
+symmetric: false
+variety: 0

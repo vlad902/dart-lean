@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,97)
+hyps: ring_deduced("has",0,155) AND ring_deduced("has",2,89) AND ring_deduced("has",0,22)
+readable: ring is Armendariz AND ring is ACC annihilator on the left AND ring is nil radical ===> ring is T-nilpotent radical on the right
+symmetric: false
+variety: 0

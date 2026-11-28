@@ -30,7 +30,7 @@ Suppose `R k₀ ⊕ R k₁ ⊕ ⋯` is direct (`kᵢ ≠ 0`); put `Fₙ = R k₀
 
 The ACC hypothesis is on the *opposite* side from FI.  FI cannot be weakened to P-injectivity,
 even with simple-injectivity added (`3:95 ∧ 2:88 ⟹ 3:85` and `3:107 ∧ 3:95 ∧ 2:88 ⟹ 3:85` have
-known counterexamples).  The rule contains `T_100747` (ACC on left annihilators): under
+known counterexamples).  The rule contains right FI ∧ ACC on left annihilators ⟹ `I₀` (`FIIZero.p48_of_P_108_right`): under
 right P-injectivity principal left ideals are left annihilators.
 
 Citation: none.  The rule generalizes J. Clark, D. V. Huynh, *When is a self-injective semiperfect

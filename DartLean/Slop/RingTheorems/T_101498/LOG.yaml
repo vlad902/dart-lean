@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,106) AND ring_deduced("has",2,77) AND ring_deduced("has",3,89)
+concs: ring_deduced("has",3,77)
+readable: ring is right Ikeda–Nakayama and left serial and satisfies ACC on right annihilators ===> ring is right serial
+symmetric: false
+variety: 0

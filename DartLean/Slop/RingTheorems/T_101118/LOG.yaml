@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,44)
-hyps: ring_deduced("has",2,70) AND ring_deduced("has",3,92) AND ring_deduced("has",3,100)
-readable: ring is hereditary on the left AND ring is continuous on the right AND ring is nonzero
-  socle on the right ===> ring is IBN
-symmetric: false
-variety: 0

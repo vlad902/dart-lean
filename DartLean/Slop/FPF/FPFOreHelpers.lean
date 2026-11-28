@@ -127,16 +127,17 @@ theorem mul_eq_zero_of_acc (h89 : P_89.right R)
     exact (hf N (op b)).mp this
   exact ha y (by rw [hab, hb'])
 
-/-- **Left-handed core of T_100738**: a left FPF ring of finite left uniform dimension with the ACC
-on right annihilators is right Ore. -/
-theorem P_94_right_of_P_79_left (h79 : P_79.{u}.left R) (h85 : P_85.left R)
-    (h89 : P_89.right R) : P_94.right R := by
+/-- The one-sided Ore condition is the right Ore condition when elements with zero left
+annihilator are regular. -/
+theorem P_94_right_of_regular (h79 : P_79.{u}.left R) (h85 : P_85.left R)
+    (hreg : ∀ a : R, (∀ x : R, x * a = 0 → x = 0) → a ∈ nonZeroDivisors R) :
+    P_94.right R := by
   have hore0 := exists_mul_eq_mul h79 h85
   have hore : ∀ (r s : R), s ∈ nonZeroDivisors R →
       ∃ a ∈ nonZeroDivisors R, ∃ b, r * a = s * b := by
     intro r s hs
     obtain ⟨a, b, ha, hab⟩ := hore0 r s (fun x hx => (mem_nonZeroDivisors_iff.mp hs).2 x hx)
-    exact ⟨a, mem_nonZeroDivisors_iff.mpr ⟨fun y hy => mul_eq_zero_of_acc h89 hore0 ha hy, ha⟩,
+    exact ⟨a, hreg a ha,
       b, hab⟩
   have hop : ∀ {x : Rᵐᵒᵖ}, x ∈ nonZeroDivisors Rᵐᵒᵖ ↔ x.unop ∈ nonZeroDivisors R := by
     intro x
@@ -161,6 +162,13 @@ theorem P_94_right_of_P_79_left (h79 : P_79.{u}.left R) (h85 : P_85.left R)
       apply unop_injective
       simp only [unop_mul, unop_op]
       exact hab r.unop s.val.unop (hop.mp s.property) }⟩
+
+/-- **Left-handed core of T_100738**: a left FPF ring of finite left uniform dimension with the ACC
+on right annihilators is right Ore. -/
+theorem P_94_right_of_P_79_left (h79 : P_79.{u}.left R) (h85 : P_85.left R)
+    (h89 : P_89.right R) : P_94.right R :=
+  P_94_right_of_regular h79 h85 fun _ ha =>
+    mem_nonZeroDivisors_iff.mpr ⟨fun _ => mul_eq_zero_of_acc h89 (exists_mul_eq_mul h79 h85) ha, ha⟩
 
 end FPFOre
 

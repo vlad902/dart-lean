@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,94)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",3,94)
+readable: ring is serial on the left AND ring is Ore on the right ===> ring is Ore on the left
+symmetric: false
+variety: 0

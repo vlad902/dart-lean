@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,77)
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",3,79) AND ring_deduced("has",0,40)
+readable: ring is left serial AND ring is right FPF AND ring is Abelian ===> ring is right serial
+symmetric: false
+variety: 0

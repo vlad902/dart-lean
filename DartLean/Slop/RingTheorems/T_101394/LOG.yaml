@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,85)
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",2,67) AND ring_deduced("has",3,88)
+readable: ring is reversible AND ring is Bezout on the left AND ring satisfies ACC on principal right ideals ===> ring has finite uniform dimension on the left
+symmetric: false
+variety: 0

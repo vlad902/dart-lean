@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",2,95) AND ring_deduced("has",0,125) AND ring_deduced("has",0,142) AND ring_deduced("has",0,38)
+concs: ring_deduced("has",0,54)
+readable: ring is J-2 AND ring is left principally injective AND ring is Jacobson AND ring is J-0 AND ring is directly irreducible <==> ring is a field
+symmetric: true
+variety: 1

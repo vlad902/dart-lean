@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,107)
+hyps: ring_deduced("has",0,49) AND ring_deduced("has",2,79)
+readable: ring is Zorn AND ring is finitely pseudo-Frobenius on the left ===> ring is simple-injective on the left
+symmetric: false
+variety: 0

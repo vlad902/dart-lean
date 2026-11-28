@@ -1,9 +1,0 @@
-active: true
-citation:
-- CITE
-concs: ring_deduced("has",0,25)
-hyps: ring_deduced("has",2,110) AND ring_deduced("has",2,83) AND ring_deduced("has",0,39)
-readable: ring is CS on the left AND ring is co-Hopfian on the left AND ring is orthogonally
-  finite ===> ring is semiperfect
-symmetric: false
-variety: 0

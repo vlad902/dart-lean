@@ -14,6 +14,13 @@ public import DartLean.Slop.RingTheorems.T_620
 public import DartLean.Slop.RingTheorems.T_100229
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Regular.RegularCountablyGenerated
+public import DartLean.Slop.RingTheorems.T_94
+public import DartLean.Slop.RingTheorems.T_105
+public import DartLean.Slop.RingTheorems.T_116
+public import DartLean.Slop.RingTheorems.T_138
+public import DartLean.Slop.RingTheorems.T_157
+public import DartLean.Slop.RingTheorems.T_100238
+public import DartLean.Slop.RingTheorems.T_101421
 
 
 @[expose] public section
@@ -24,10 +31,15 @@ open MulOpposite
 
 namespace DartLean
 
-/-! # `T_100958` — hereditary (L) ∧ continuous (R) ∧ T-nilpotent radical (R) ⟹ semisimple
+/-! # `T_100958` — hereditary (L) ∧ continuous (R) ⟹ semisimple
 
-No citation: a search of the held literature found only same-side Osofsky-type statements;
-the proof is this project's.
+No published source is known (only same-side Osofsky-type statements); the proof is this
+project's own.
+
+The radical is right T-nilpotent for free: right continuous ⟹ right CS (`T_138`, `T_157`), which
+with left hereditary gives right Goldie (`T_101421`), so ACC on right annihilators (`T_116`); a right
+continuous ring with that chain condition is semiprimary (`T_100238`), hence right perfect (`T_94`,
+`T_105_right`).  The argument below then uses T-nilpotence as a hypothesis.
 
 **Proof** (written for the mirror, where continuity and T-nilpotence are on the left, so that
 the CS theory of `S = R/J` is native; heredity is then on the right).  Call a ring *good* if it is
@@ -251,7 +263,8 @@ theorem step (hR : Good R) {g : R} (hgb : Bad g) :
 end T100958
 
 open T100958 in
-/-- Mirror of **T_100958**: hereditary (R) ∧ continuous (L) ∧ T-nilpotent radical (L) ⟹ semisimple. -/
+/-- The opposite form of **T_100958**, with T-nilpotence as a hypothesis: hereditary (R) ∧
+continuous (L) ∧ T-nilpotent radical (L) ⟹ semisimple. -/
 theorem T_100958_mirror {R : Type u} [Ring R] :
     P_70.right R ∧ P_92.left R ∧ P_97.left R → P_5 R := by
   rintro ⟨h70, h92, h97⟩
@@ -339,11 +352,15 @@ theorem T_100958_mirror {R : Type u} [Ring R] :
   · rw [hJ] at hx; exact (Submodule.mem_bot _).mp hx
   · intro x; exact ⟨Ideal.Quotient.mk _ x, rfl⟩
 
-/-- **T_100958**: hereditary (L) ∧ continuous (R) ∧ T-nilpotent radical (R) ⟹ semisimple. -/
+/-- **T_100958**: hereditary (L) ∧ continuous (R) ⟹ semisimple. -/
 @[dart_ring_theorem]
-theorem T_100958 {R : Type u} [Ring R] :
-    P_70.left R ∧ P_92.right R ∧ P_97.right R → P_5 R := by
-  rintro ⟨h70, h92, h97⟩
+theorem T_100958 {R : Type u} [Ring R] : P_70.left R ∧ P_92.right R → P_5 R := by
+  rintro ⟨h70, h92⟩
+  have h110 : P_110.right R := T_157 (R := Rᵐᵒᵖ) (T_138 (R := Rᵐᵒᵖ) h92)
+  have h89 : P_89.right R := (T_116.mp (T_101421 ⟨h70, h110⟩).2).1
+  have h20 : P_20 R := (SymmetricRingProperty.symmetric_iff' R P_20).mpr
+    (T_100238 (R := Rᵐᵒᵖ) ⟨h92, h89⟩)
+  have h97 : P_97.right R := (T_105_right.mp (T_94 h20).2).1
   refine (SymmetricRingProperty.symmetric_iff' R P_5).mpr (T_100958_mirror (R := Rᵐᵒᵖ)
     ⟨(RingProperty.left_iff_right_op R).mp h70, h92, h97⟩)
 

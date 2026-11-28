@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101315
-public import DartLean.Slop.RingTheorems.T_101321
+public import DartLean.Slop.QuasiFrobenius.FIGoldieQF
+public import DartLean.Slop.Injectivity.FISocleFG
 public import DartLean.Slop.RingTheorems.T_150
 public import DartLean.Slop.RingTheorems.T_105
 public import DartLean.Slop.RingTheorems.T_551
@@ -25,8 +25,8 @@ Throughout, `R` is right FI-injective (`P_108.right`) with ACC on left annihilat
 (`P_89.left`); `J = J(R)`, `T = r(J) = {t | J t = 0}` (the left socle, `R` being semilocal).
 
 * `P_19_of_P_21`: `J` nilpotent ⟹ QF.  Nilpotent `J` makes `R` right perfect (`T_150`, `T_105`),
-  so the left socle is essential (`T_551`, `T_552`); it is finitely generated (`T_101321`), so
-  `R` has finite left uniform dimension (`T_212`, `T_278`) and `T_101315` applies.
+  so the left socle is essential (`T_551`, `T_552`); it is finitely generated (`FISocleFG.P_99_left`), so
+  `R` has finite left uniform dimension (`T_212`, `T_278`) and `FIGoldieQF.P_19_of_P_21` applies.
 * `P_19_of_isNilpotent_primeRadical`: the prime radical `B` nilpotent ⟹ QF.  The base gives
   finite right uniform dimension (`T_100628`), so `J · l(B) = 0`
   (`FIGoldieNil.jacobson_mul_eq_zero`), whence `J` is nilpotent.
@@ -49,14 +49,14 @@ variable {R : Type u} [Ring R]
 
 /-- The base makes `R` semilocal. -/
 theorem P_24_of_base (h108 : P_108.right R) (h89 : P_89.left R) : P_24 R :=
-  (T_103.mp (T_100002.mp ⟨T_100747 ⟨h108, h89⟩, T_118 (Or.inl h89)⟩)).2
+  (T_103.mp (T_100002.mp ⟨FIIZero.p48_of_P_108_right h108 h89, T_118 (Or.inl h89)⟩)).2
 
 /-- **Base ∧ nilpotent Jacobson radical ⟹ QF**, from rules already in the tree. -/
 theorem P_19_of_P_21 (h108 : P_108.right R) (h89 : P_89.left R) (h21 : P_21 R) : P_19 R := by
   have h24 := P_24_of_base h108 h89
   have h82 : P_82.right R := T_105_right.mpr ⟨(T_150 h21).2, h24⟩
-  have h103 : P_103.left R := T_212.mpr ⟨T_552_mirror (T_551_mirror h82), T_101321 ⟨h108, h89⟩⟩
-  exact T_101315.mp ⟨h89, h108, T_278 h103⟩
+  have h103 : P_103.left R := T_212.mpr ⟨T_552_mirror (T_551_mirror h82), FISocleFG.P_99_left h108 h89⟩
+  exact FIGoldieQF.P_19_of_P_21 h21 h89 h108 (T_278 h103)
 
 /-- **Base ∧ nilpotent prime radical ⟹ QF.** -/
 theorem P_19_of_isNilpotent_primeRadical (h108 : P_108.right R) (h89 : P_89.left R)
