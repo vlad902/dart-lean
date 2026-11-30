@@ -1373,9 +1373,12 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   `PROP_000017`; right Goldie, simple and simple Artinian are `PROP_000086` (right), `PROP_000003` and `PROP_000004`. Rings
   have 1. Thm 7 is presented as a generalization of W. D. Blair, H. Tsutsui, *Fully prime rings*, Comm. Algebra 22 (1994)
   5389–5400, Thm 3.4 (fully prime, right **fully** bounded, right Noetherian ⟹ simple Artinian).
-- **Status:** Thm 7, Thm 8 ("strongly prime ⟹ simple") and the second claim of Thm 6 are **false**. The semiprimitivity
-  claim of Thm 6 is not decided: X is semiprimitive, and the printed proof of that claim also uses the AR-property.
-  Formalized in Lean.
+- **Status:** Thm 7, Thm 8 ("strongly prime ⟹ simple") and the second claim of Thm 6 are **false**. Formalized in Lean.
+  With "fully right bounded" in place of "right bounded" (the notion Tsutsui defines on p. 8 but never uses), all three
+  theorems are **true** and the printed proofs go through (see **Repair**; informal, independently checked). With that
+  hypothesis Thm 7 is Blair–Tsutsui's Thm 3.4 with right Goldie in place of right Noetherian. As printed, the
+  semiprimitivity claim of Thm 6 is not decided: X is semiprimitive, and the printed proof of that claim also uses the
+  AR-property.
 - **Defect:** p. 8: "By Propositions 3.5.25 and 3.5.38 in Rowen [*Ring Theory* I, 1988], a prime right bounded ring
   satisfies the right AR-property" (p. 6: an ideal P has the right AR-property if I ∩ P = IP for every right ideal I).
   Rowen's numbered results are correct: 3.5.25 (p. 406) gives only that a left bounded prime ring is *almost bounded* (an
