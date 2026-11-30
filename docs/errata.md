@@ -1482,3 +1482,60 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   same stage N-value and derivation argument applies because the denominators protect y and each zᵢ.
   The hull is a semifir and the same two principal right ideals have zero intersection, contrary to right Bézoutness.
 - **P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP (2006), notes to §7.11:** reports the 1985 result as proved.
+
+## J. H. Cozzens, *Simple principal left ideal domains*, J. Algebra 23 (1972) 66–75, §II (pp. 68–69) and Lemma 3(c) (p. 74); reprinted in J. Cozzens and C. Faith, *Simple Noetherian Rings*, Cambridge Tracts in Math. 69, CUP 1975, §3 (pp. 53–56)
+
+- **Result / Claim:** §II builds a triple `(E, ρ, δ)` and concludes, by Theorem 1, that `E[t; ρ, δ]` is a simple principal
+  left ideal domain that is not right Noetherian. The construction rests on the flat assertion (p. 69): "Also note that
+  x₀ and x₀² ∉ E. (See [1].)", where [1] is P. M. Cohn, *Quadratic extensions of skew fields*, Proc. London Math. Soc. (3)
+  11 (1961). Cozzens–Faith (1975) reprint the construction verbatim, as the example for their Theorem 3.15 (= Cozzens'
+  Theorem 1), with the same sentence on p. 56, citing "Cohn [61a]". DaRT relevance: `RING_000118` (*a simple, left
+  principal, right non-Noetherian domain*) was cited to this paper (`CITE_000384`) for `PROP_000003` (simple); DaRT
+  records the error as `ERR_000013`.
+- **Status:** **false.** `x₀ ∈ E`, `δ` is inner on `E`, and the ring `E[t; ρ, δ]` built in §II is **not simple**.
+  Theorem 1 (= Cozzens–Faith Thm 3.15) itself is not affected; only the triple built to satisfy its hypotheses fails.
+  Formalized in Lean, sorry-free.
+- **Construction (as printed).** `F` a commutative field of characteristic 0; `k = F(t_{in} : i ≥ 0, n ≥ 1)`;
+  `σ(t_{in}) = t_{i,n+1}`; `D = k[Y; σ]` (`Ya = σ(a)Y`) and `K` its left quotient field; `xᵢ := t_{i1}Y`, which embeds
+  the free algebra `F⟨x₀, x₁, …⟩` in `K` (Jategaonkar); `ρ(t_{0n}) = −t_{0n}`, `ρ(t_{in}) = t_{i+1,n}` (`i ≥ 1`), `ρ(Y) = Y`;
+  `δ(a) = ρ(a)x₀ − x₀a`; `E` is the subfield of `K` generated over the base field by the `xᵢ` (`i ≥ 1`) and the
+  brackets `[xᵢ, x₀] = ρ(xᵢ)x₀ − x₀xᵢ` (`i ≥ 1`).
+- **Defect.** `x₀ ∈ E`. `E` is a subfield, so it contains `rⱼ := xⱼx₁⁻¹ = t_{j1}/t_{11}`,
+  `r₂' := (x₁x₂)(x₁x₁)⁻¹ = t_{22}/t_{12}` and `gⱼ := [xⱼ, x₀](x₁x₁)⁻¹`. With `sₙ := t_{0,n+1}/t_{1,n+1}`, the brackets
+  `[x₁, x₀] = (t_{21}t_{02} − t_{01}t_{12})Y²` and `[x₂, x₀] = (t_{31}t_{02} − t_{01}t_{22})Y²` give the linear system
+  `g₁ = r₂s₁ − s₀`, `g₂ = r₃s₁ − r₂'s₀` over `E`, with determinant `Δ = r₃ − r₂r₂' = (t_{31}t_{12} − t_{21}t_{22})/(t_{11}t_{12}) ≠ 0`.
+  Cramer's rule gives `s₀ = (r₂g₂ − r₃g₁)Δ⁻¹ ∈ E`, hence `x₀ = t_{01}Y = s₀·x₁ ∈ E`.
+  - Then `δ` is the inner `ρ`-derivation of `E` determined by `x₀ ∈ E`, so hypothesis (c) of Theorem 1 fails at
+    `m = 0`, `n = 1`, `x = x₀`.
+  - Directly: `s := t + x₀` satisfies `s·a = ρ(a)·s` for all `a ∈ E`, so `R·s` is a nonzero proper two-sided ideal. This
+    is exactly the obstruction Cozzens himself records on pp. 66–67 for commutative coefficient fields ("If δ is an inner
+    ρ-derivation of k determined by x ∈ k, then one easily checks that the principal left ideal of R = k[t; ρ, δ],
+    R(t + x), is two-sided and nontrivial").
+  - The only place the false claim is used is the proof of Lemma 3(c) (p. 74). Assuming `x ∈ E` makes `δ` inner on
+    `im ρᵐ`, the proof derives `ρᵐ⁺¹(α)(x₀ − x) = (x₀ − x)ρᵐ(α)` and says "contradicting (b)". Hypothesis (b) forces
+    `x = x₀`, which is a contradiction only if `x₀ ∉ E`.
+  - Root cause: `x₀ ∉ E` is a free-field fact (Cohn 1961, §6, where the `xᵢ` generate a free field). In Jategaonkar's
+    embedding the `xᵢ` generate only a free *algebra*, and the subfield of `K` they generate is much smaller: already
+    `xⱼx₁⁻¹ ∈ k`. Re-choosing `E` inside the same ambient does not help: for `D = k[Y; σ]` and `ρ` as above, every
+    `ρ`-derivation of `D` is inner (informal).
+- **Repair:** fixed by P. M. Cohn, *A construction of simple principal right ideal domains*, Proc. Amer. Math. Soc. 66
+  (1977) 217–222, §5 (p. 221), which builds the example "where R itself is simple (cf. [4, pp. 53–61])", [4] being
+  Cozzens–Faith, over a genuine free field. `K` is the universal field of fractions of the free algebra `k⟨x_{ij} : i, j ≥ 1⟩`
+  (`k` of characteristic 0), `α(x_{ij}) = x_{i+1,j}`, `δ(x_{ij}) = x_{i,j+1}`. Then `αδ = δα`, `δ` is not inner on `im αᵐ`
+  for any `m` (an element of `K` involves only finitely many `x_{ij}`), and `α` is not onto, so `K[t; α, δ]` is a simple
+  principal right ideal domain that is not left principal. Cozzens' left-handed ring is its opposite. Cohn's *Correction*,
+  Proc. Amer. Math. Soc. 77 (1979) 40, repairs Lemma 2 / Theorem 4 of the 1977 paper and does not affect the §5 example.
+  Cohn repeats the construction in *Skew Fields*, CUP 1995, Ch. 2 Notes, Exercise 8 (p. 91), "(see Cozzens and Faith [75],
+  Cohn [77])". He never says that Cozzens' construction fails. DaRT now cites Cohn 1977 §5 for `RING_000118` (`CITE_000710`).
+- **Lean:**
+  - Cozzens' construction and its failure: `DartLean/Slop/Counterexamples/Issue188/`.
+    `DartLean.Issue188.R_118.x_zero_mem_Efield` (`x₀ ∈ E`), `DartLean.Issue188.R_118.deltaE_eq_inner`,
+    `DartLean.Issue188.R_118.X_add_C_innerElt_mul_C` (`(t + x₀)a = ρ(a)(t + x₀)`) and
+    `DartLean.Issue188.not_P_3_R_118` (not simple), all sorry-free, standard axioms only.
+  - Cohn's repair: `DartLean/Slop/Rings/R_118/`, over the free field built in `DartLean/Slop/FreeField/`.
+    `DartLean.R_118.instIsSimpleRing` (from `DartLean.OrePoly.isSimpleRing_of_not_inner`) and `DartLean.P_3_R_118`,
+    sorry-free, standard axioms only.
+- **Published errata / prior reports:** none known. There is no corrigendum to Cozzens 1972 or to Cozzens–Faith 1975, the
+  MathSciNet review (MR320045) is silent, and K. R. Goodearl's review of Cozzens–Faith, Bull. Amer. Math. Soc. 83 (1977)
+  211–214, lists errors only in Chapters 1–2. Cohn 1977 replaces the construction without flagging it. Reported to DaRT as
+  dart_data [issue #188](https://github.com/rschwiebert/dart_data/issues/188).
