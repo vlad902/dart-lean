@@ -1539,3 +1539,49 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   MathSciNet review (MR320045) is silent, and K. R. Goodearl's review of Cozzens–Faith, Bull. Amer. Math. Soc. 83 (1977)
   211–214, lists errors only in Chapters 1–2. Cohn 1977 replaces the construction without flagging it. Reported to DaRT as
   dart_data [issue #188](https://github.com/rschwiebert/dart_data/issues/188).
+
+## H. Matsumura, *Commutative Algebra*, 2nd ed., Benjamin/Cummings 1980, (34.B), p. 258 (last sentence), on the ring of (14.E)
+
+- **Result / Claim:** "The ring A of (14.E) is a G-ring which is not u.c." This is stated without proof. (14.E) (pp. 98–99)
+  is Nagata's catenary, not universally catenary local domain, and begins "Let k be a field", with no hypothesis on the
+  characteristic. DaRT relevance: `RING_000135` (Stacks 02JE, the same ring over `ℚ`) has `PROP_000135`
+  (quasi-excellent), and through it `PROP_000133` (G-ring), recorded from the same claim as repeated on Wikipedia
+  (*Excellent ring*, "A quasi-excellent ring that is not excellent"). DaRT records the error as `ERR_000012`.
+- **Status:** **false** as stated. If `k` is a perfect field of characteristic `p > 0` (e.g. `𝔽_p`), `A` is not a G-ring,
+  hence not quasi-excellent, for every admissible `z`. Formalized in Lean, sorry-free. The claim holds when `char k = 0`;
+  that case is formalized for `k = ℚ` and informal for other fields of characteristic 0. For imperfect `k` of
+  characteristic `p` the entry makes no claim.
+- **Construction (14.E).** `S = k⟦x⟧`; `z = Σ_{i≥1} aᵢxⁱ ∈ S` algebraically independent over `k(x)`;
+  `z_j = (z − Σ_{i<j} aᵢxⁱ)/x^{j−1}`; `R = k[x, z₁, z₂, …] ⊂ S`; `𝔪 = (x)`, `𝔫 = (x − 1, z)`; `B` the localization of `R` at
+  the complement of `𝔪 ∪ 𝔫`; `A = k + rad(B)`.
+- **Defect.**
+  - `B` is finite over `A`, and the G-ring property passes to finitely generated algebras (Matsumura, Th. 77; Stacks 07PV)
+    and to localizations. So if `A` were a G-ring, then so would be `D := R_𝔪 = B_{𝔪B}`.
+  - `D` is a DVR with uniformizer `x`, completion `k⟦x⟧` and fraction field `F = k(x, z)`. Its generic formal fibre is
+    `k((x))` over `F`.
+  - This fibre is not geometrically regular. Let `L = F(x^{1/p}, z^{1/p})` and `w_r = Σ_m a_{pm+r}^{1/p} xᵐ ∈ k⟦x⟧` for
+    `r < p` (here `k` perfect is used). Then `z = Σ_{r<p} xʳ w_rᵖ`, so `n = z^{1/p} ⊗ 1 − Σ_{r<p} x^{r/p} ⊗ w_r` in
+    `L ⊗_D k⟦x⟧` satisfies `nᵖ = 0`. And `n ≠ 0`, because `z^{1/p} ∉ F(x^{1/p})`, i.e. `z ∉ Fᵖ[x]`: clear denominators into
+    `k[x][z]` and apply `∂/∂z`, which kills `Fᵖ[x]` but not `z`. So `L ⊗_D D^∧` is not reduced.
+  - This is the mechanism of the example given in the same section a few lines earlier (a characteristic-`p` DVR whose
+    fraction field is purely inseparable under the completion's, so it is not a G-ring). In characteristic 0 every field
+    extension is separable, and the argument does not apply.
+- **Repair:** add the hypothesis `char k = 0`. Then `R` is a G-ring: a prime `P ∌ x` has `R_P` a localization of `k[x, z]`,
+  and `R_𝔪` is a DVR of characteristic 0, a G-ring by Stacks 07QS. Hence `B` is a G-ring (localization). `A ⊆ B` is
+  finite and `rad(B)` lies in the conductor, so `A` is a G-ring.
+- **Lean:**
+  - The counterexample: `DartLean/Slop/Counterexamples/Issue185/P_135.lean`.
+    `DartLean.Issue185.not_P_133_R_135_of_perfectRing` and `DartLean.Issue185.not_P_135_R_135_of_perfectRing` (any perfect
+    `k` of characteristic `p > 0`, any admissible `z`); `DartLean.Issue185.not_forall_P_135_R_135` (instance `k = 𝔽₂`).
+    Sorry-free, standard axioms only.
+  - The characteristic-0 case: `DartLean.P_133_R_135` (`DartLean/Slop/Rings/R_135/P_133.lean`, `k = ℚ`, any admissible
+    `z`), via `DartLean.R_135.isGrothendieckRing_A`. Sorry-free, standard axioms only.
+- **Published errata / prior reports:** none known in the literature. Nagata (*Local Rings*, 1962, Appendix, Example 2) and
+  Stacks 02JE make no G-ring or excellence claim about this ring; the claim is Matsumura's. The remark does not appear in
+  the parts of Matsumura, *Commutative Ring Theory*, CUP 1986 that were checked (a text search for "G-ring" and
+  "universally catenary"). Wikipedia repeats the claim. Reported to DaRT as dart_data [issue #185](https://github.com/rschwiebert/dart_data/issues/188).
+
+### Downstream citations
+
+- **Wikipedia, *Excellent ring*, section "A quasi-excellent ring that is not excellent":** repeats the claim that Nagata's
+  example is a G-ring, with no restriction on the field.
