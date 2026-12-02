@@ -37,8 +37,8 @@ theorem R_187_units_eq :
 
 /-- **Nilpotents** of `M_2` over the reduced ring: the matrices `A` with `A ^ 2 = 0`. -/
 theorem R_187_mem_nilpotents_iff (x : R_187) :
-    x ∈ nilpotents R_187 ↔ (show Matrix (Fin 2) (Fin 2) R_186 from x) ^ 2 = 0 := by
-  have h := matrix_isNilpotent_iff_pow_card_eq_zero (show Matrix (Fin 2) (Fin 2) R_186 from x)
+    x ∈ nilpotents R_187 ↔ (x : Matrix (Fin 2) (Fin 2) R_186) ^ 2 = 0 := by
+  have h := matrix_isNilpotent_iff_pow_card_eq_zero (x : Matrix (Fin 2) (Fin 2) R_186)
   rw [Fintype.card_fin] at h
   exact h
 
@@ -46,7 +46,7 @@ theorem R_187_mem_nilpotents_iff (x : R_187) :
 @[dart_ring_fact]
 theorem R_187_nilpotents_eq :
     (nilpotents R_187 : Set R_187) =
-      {x : R_187 | (show Matrix (Fin 2) (Fin 2) R_186 from x) ^ 2 = 0} :=
+      {x : R_187 | (x : Matrix (Fin 2) (Fin 2) R_186) ^ 2 = 0} :=
   Set.ext fun y => R_187_mem_nilpotents_iff (x := y)
 
 /-- **Idempotents** of `M_2`: the matrices acting on the free module of rank 2 as the projection
@@ -54,27 +54,27 @@ onto a submodule along a complement. -/
 theorem R_187_mem_idempotents_iff (x : R_187) :
     x ∈ idempotents R_187 ↔
       ∃ (p q : Submodule R_186 (Fin 2 → R_186)) (h : IsCompl p q),
-        Matrix.toLin' (show Matrix (Fin 2) (Fin 2) R_186 from x) = p.projection q h :=
-  matrix_isIdempotentElem_iff_exists_projection (show Matrix (Fin 2) (Fin 2) R_186 from x)
+        Matrix.toLin' (x : Matrix (Fin 2) (Fin 2) R_186) = p.projection q h :=
+  matrix_isIdempotentElem_iff_exists_projection (x : Matrix (Fin 2) (Fin 2) R_186)
 
 /-- `idempotents R_187` as a set (`R_187_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_187_idempotents_eq :
     (idempotents R_187 : Set R_187) =
       {x : R_187 | ∃ (p q : Submodule R_186 (Fin 2 → R_186)) (h : IsCompl p q), Matrix.toLin'
-        (show Matrix (Fin 2) (Fin 2) R_186 from x) = p.projection q h} :=
+        (x : Matrix (Fin 2) (Fin 2) R_186) = p.projection q h} :=
   Set.ext fun y => R_187_mem_idempotents_iff (x := y)
 
 /-- **Zero divisors** of `M_2` over the domain: the matrices with zero determinant. -/
 theorem R_187_mem_zeroDivisors_iff (x : R_187) :
-    x ∈ zeroDivisors R_187 ↔ Matrix.det (show Matrix (Fin 2) (Fin 2) R_186 from x) = 0 :=
-  matrix_mem_zeroDivisors_iff_det_eq_zero (show Matrix (Fin 2) (Fin 2) R_186 from x)
+    x ∈ zeroDivisors R_187 ↔ Matrix.det (x : Matrix (Fin 2) (Fin 2) R_186) = 0 :=
+  matrix_mem_zeroDivisors_iff_det_eq_zero (x : Matrix (Fin 2) (Fin 2) R_186)
 
 /-- `zeroDivisors R_187` as a set (`R_187_mem_zeroDivisors_iff`). -/
 @[dart_ring_fact]
 theorem R_187_zeroDivisors_eq :
     (zeroDivisors R_187 : Set R_187) =
-      {x : R_187 | Matrix.det (show Matrix (Fin 2) (Fin 2) R_186 from x) = 0} :=
+      {x : R_187 | Matrix.det (x : Matrix (Fin 2) (Fin 2) R_186) = 0} :=
   Set.ext fun y => R_187_mem_zeroDivisors_iff (x := y)
 
 end DartLean

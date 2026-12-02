@@ -188,7 +188,7 @@ infinite place or at some prime).  Such an adele is killed by the corresponding 
 idempotent; one with no vanishing coordinate is regular because every completion is a field. -/
 theorem R_151_mem_zeroDivisors_iff (x : R_151) :
     x ∈ zeroDivisors R_151 ↔
-      (∃ w, (show R_151.AB from x).1 w = 0) ∨ ∃ v, (show R_151.AB from x).2 v = 0 := by
+      (∃ w, (x : R_151.AB).1 w = 0) ∨ ∃ v, (x : R_151.AB).2 v = 0 := by
   change (show R_151.AB from x) ∈ zeroDivisors R_151.AB ↔ _
   generalize (show R_151.AB from x) = z
   rw [mem_zeroDivisors_iff_exists_ne_zero]
@@ -221,14 +221,14 @@ theorem R_151_mem_zeroDivisors_iff (x : R_151) :
 @[dart_ring_fact]
 theorem R_151_zeroDivisors_eq :
     (zeroDivisors R_151 : Set R_151) =
-      {x : R_151 | (∃ w, (show R_151.AB from x).1 w = 0) ∨ ∃ v, (show R_151.AB from x).2 v = 0} :=
+      {x : R_151 | (∃ w, (x : R_151.AB).1 w = 0) ∨ ∃ v, (x : R_151.AB).2 v = 0} :=
   Set.ext fun y => R_151_mem_zeroDivisors_iff (x := y)
 
 /-- **Idempotents** of the adele ring `𝔸_ℚ`: the adeles all of whose coordinates are `0` or `1`. -/
 theorem R_151_mem_idempotents_iff (x : R_151) :
     x ∈ idempotents R_151 ↔
-      (∀ w, (show R_151.AB from x).1 w = 0 ∨ (show R_151.AB from x).1 w = 1) ∧
-        ∀ v, (show R_151.AB from x).2 v = 0 ∨ (show R_151.AB from x).2 v = 1 := by
+      (∀ w, (x : R_151.AB).1 w = 0 ∨ (x : R_151.AB).1 w = 1) ∧
+        ∀ v, (x : R_151.AB).2 v = 0 ∨ (x : R_151.AB).2 v = 1 := by
   change IsIdempotentElem (show R_151.AB from x) ↔ _
   generalize (show R_151.AB from x) = z
   constructor
@@ -251,8 +251,8 @@ theorem R_151_mem_idempotents_iff (x : R_151) :
 @[dart_ring_fact]
 theorem R_151_idempotents_eq :
     (idempotents R_151 : Set R_151) =
-      {x : R_151 | (∀ w, (show R_151.AB from x).1 w = 0 ∨ (show R_151.AB from x).1 w = 1) ∧ ∀ v,
-        (show R_151.AB from x).2 v = 0 ∨ (show R_151.AB from x).2 v = 1} :=
+      {x : R_151 | (∀ w, (x : R_151.AB).1 w = 0 ∨ (x : R_151.AB).1 w = 1) ∧ ∀ v,
+        (x : R_151.AB).2 v = 0 ∨ (x : R_151.AB).2 v = 1} :=
   Set.ext fun y => R_151_mem_idempotents_iff (x := y)
 
 /-- **Units** of the adele ring `𝔸_ℚ`: the adeles with every coordinate nonzero and only finitely
@@ -261,8 +261,8 @@ This is `RestrictedProduct.isUnit_iff` for the finite part, with `IsUnit` in `�
 valuation (`adicCompletionIntegers.isUnit_iff_valued_eq_one`). -/
 theorem R_151_mem_units_iff (x : R_151) :
     x ∈ units R_151 ↔
-      (∀ w, (show R_151.AB from x).1 w ≠ 0) ∧ (∀ v, (show R_151.AB from x).2 v ≠ 0) ∧
-        {v | Valued.v ((show R_151.AB from x).2 v) ≠ 1}.Finite := by
+      (∀ w, (x : R_151.AB).1 w ≠ 0) ∧ (∀ v, (x : R_151.AB).2 v ≠ 0) ∧
+        {v | Valued.v ((x : R_151.AB).2 v) ≠ 1}.Finite := by
   change IsUnit (show R_151.AB from x) ↔ _
   generalize (show R_151.AB from x) = z
   have h1 : IsUnit z.1 ↔ ∀ w, z.1 w ≠ 0 := by
@@ -288,8 +288,8 @@ theorem R_151_mem_units_iff (x : R_151) :
 @[dart_ring_fact]
 theorem R_151_units_eq :
     (units R_151 : Set R_151) =
-      {x : R_151 | (∀ w, (show R_151.AB from x).1 w ≠ 0) ∧ (∀ v, (show R_151.AB from x).2 v ≠ 0) ∧
-        {v | Valued.v ((show R_151.AB from x).2 v) ≠ 1}.Finite} :=
+      {x : R_151 | (∀ w, (x : R_151.AB).1 w ≠ 0) ∧ (∀ v, (x : R_151.AB).2 v ≠ 0) ∧
+        {v | Valued.v ((x : R_151.AB).2 v) ≠ 1}.Finite} :=
   Set.ext fun y => R_151_mem_units_iff (x := y)
 
 end DartLean

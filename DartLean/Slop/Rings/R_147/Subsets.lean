@@ -81,8 +81,8 @@ theorem R_147_units_eq :
 /-- **Zero divisors** of `R_145 × R_145`: some coordinate has its `S`-component in `ℳ`. -/
 theorem R_147_mem_zeroDivisors_iff (x : R_147 prm) :
     x ∈ zeroDivisors (R_147 prm) ↔
-      TrivSqZeroExt.fst (show (R_145 prm) × (R_145 prm) from x).1 ∈ M144 prm ∨
-        TrivSqZeroExt.fst (show (R_145 prm) × (R_145 prm) from x).2 ∈ M144 prm := by
+      TrivSqZeroExt.fst (x : R_145 prm × R_145 prm).1 ∈ M144 prm ∨
+        TrivSqZeroExt.fst (x : R_145 prm × R_145 prm).2 ∈ M144 prm := by
   change x ∈ zeroDivisors (R_145 prm × (R_145 prm)) ↔ _
   rw [mem_zeroDivisors_prod_iff, R_145_mem_zeroDivisors_iff, R_145_mem_zeroDivisors_iff]
 
@@ -90,8 +90,8 @@ theorem R_147_mem_zeroDivisors_iff (x : R_147 prm) :
 @[dart_ring_fact]
 theorem R_147_zeroDivisors_eq :
     (zeroDivisors (R_147 prm) : Set (R_147 prm)) =
-      {x : R_147 prm | TrivSqZeroExt.fst (show (R_145 prm) × (R_145 prm) from x).1 ∈ M144 prm ∨
-        TrivSqZeroExt.fst (show (R_145 prm) × (R_145 prm) from x).2 ∈ M144 prm} :=
+      {x : R_147 prm | TrivSqZeroExt.fst (x : R_145 prm × R_145 prm).1 ∈ M144 prm ∨
+        TrivSqZeroExt.fst (x : R_145 prm × R_145 prm).2 ∈ M144 prm} :=
   Set.ext fun y => R_147_mem_zeroDivisors_iff (x := y)
 
 /-- **`SUB_6` (singular ideal) for `RING_000147 = R_145 × R_145`**: the pairs whose two

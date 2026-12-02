@@ -18,15 +18,15 @@ onto a submodule along a complement. -/
 theorem R_204_mem_idempotents_iff (x : R_204) :
     x ∈ idempotents R_204 ↔
       ∃ (p q : Submodule R_169 (Fin 2 → R_169)) (h : IsCompl p q),
-        Matrix.toLin' (show Matrix (Fin 2) (Fin 2) R_169 from x) = p.projection q h :=
-  matrix_isIdempotentElem_iff_exists_projection (show Matrix (Fin 2) (Fin 2) R_169 from x)
+        Matrix.toLin' (x : Matrix (Fin 2) (Fin 2) R_169) = p.projection q h :=
+  matrix_isIdempotentElem_iff_exists_projection (x : Matrix (Fin 2) (Fin 2) R_169)
 
 /-- `idempotents R_204` as a set (`R_204_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_204_idempotents_eq :
     (idempotents R_204 : Set R_204) =
       {x : R_204 | ∃ (p q : Submodule R_169 (Fin 2 → R_169)) (h : IsCompl p q), Matrix.toLin'
-        (show Matrix (Fin 2) (Fin 2) R_169 from x) = p.projection q h} :=
+        (x : Matrix (Fin 2) (Fin 2) R_169) = p.projection q h} :=
   Set.ext fun y => R_204_mem_idempotents_iff (x := y)
 
 /-! ### The other subsets of `M₂(R_169)`

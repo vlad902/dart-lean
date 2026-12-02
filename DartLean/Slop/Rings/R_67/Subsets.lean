@@ -22,15 +22,15 @@ submodule along a complement) that it contains. -/
 theorem R_67_mem_idempotents_iff (prm : R_67.Param.{u}) (x : (R_67 prm)) :
     x ∈ idempotents (R_67 prm) ↔
       ∃ (p q : Submodule ((R_70F prm)ᵐᵒᵖ) (SterS.W (R_70F prm))) (h : IsCompl p q),
-        ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)) = p.projection q h :=
-  subring_isIdempotentElem_iff_exists_projection _ (show ↥(R_67.sub prm) from x)
+        (Subtype.val x : SterS.E (R_70F prm)) = p.projection q h :=
+  subring_isIdempotentElem_iff_exists_projection _ (x : ↥(R_67.sub prm))
 
 /-- `idempotents (R_67 prm)` as a set (`R_67_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_67_idempotents_eq (prm : R_67.Param.{u}) :
     (idempotents (R_67 prm) : Set ((R_67 prm))) =
       {x : (R_67 prm) | ∃ (p q : Submodule ((R_70F prm)ᵐᵒᵖ) (SterS.W (R_70F prm)))
-        (h : IsCompl p q), ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)) = p.projection q h}
+        (h : IsCompl p q), (Subtype.val x : SterS.E (R_70F prm)) = p.projection q h}
         :=
   Set.ext fun y => R_67_mem_idempotents_iff (x := y)
 
@@ -54,14 +54,14 @@ over `R₇₀`, so its units are exactly the matrices bijective as operators on 
 (`subring_isUnit_iff_bijective_of_regular`). -/
 theorem R_67_mem_units_iff (prm : R_67.Param.{u}) (x : R_67 prm) :
     x ∈ units (R_67 prm) ↔
-      Function.Bijective ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)) :=
+      Function.Bijective (Subtype.val x : SterS.E (R_70F prm)) :=
   subring_isUnit_iff_bijective_of_regular (R_67.sub prm) (P_14_R_67 prm x)
 
 /-- `units (R_67 prm)` as a set (`R_67_mem_units_iff`). -/
 @[dart_ring_fact]
 theorem R_67_units_eq (prm : R_67.Param.{u}) :
     (units (R_67 prm) : Set (R_67 prm)) =
-      {x : R_67 prm | Function.Bijective ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm))} :=
+      {x : R_67 prm | Function.Bijective (Subtype.val x : SterS.E (R_70F prm))} :=
   Set.ext fun y => R_67_mem_units_iff (x := y)
 
 /-- Powers of `κ(λ) + N` (with `N` finite) are `κ(λᵏ) + N'` (with `N'` finite). -/
@@ -83,8 +83,8 @@ theorem R_67.pow_eq_kappa_add {prm : R_67.Param.{u}} {lam : F_67 prm} {N : SterS
 (so its scalar part `λ` is `0`) and its top-left `N × N` block is a nilpotent matrix over `R₇₀`. -/
 theorem R_67_mem_nilpotents_iff (prm : R_67.Param.{u}) (x : R_67 prm) :
     x ∈ nilpotents (R_67 prm) ↔
-      ∃ N, SterS.RowsVanish N ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)) ∧
-        IsNilpotent (SterS.blk N ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm))) := by
+      ∃ N, SterS.RowsVanish N (Subtype.val x : SterS.E (R_70F prm)) ∧
+        IsNilpotent (SterS.blk N (Subtype.val x : SterS.E (R_70F prm))) := by
   change IsNilpotent x ↔ _
   rw [← IsNilpotent.map_iff (f := (R_67.sub prm).subtype) Subtype.val_injective]
   constructor
@@ -115,8 +115,8 @@ theorem R_67_mem_nilpotents_iff (prm : R_67.Param.{u}) (x : R_67 prm) :
 @[dart_ring_fact]
 theorem R_67_nilpotents_eq (prm : R_67.Param.{u}) :
     (nilpotents (R_67 prm) : Set (R_67 prm)) =
-      {x : R_67 prm | ∃ N, SterS.RowsVanish N ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)) ∧
-        IsNilpotent (SterS.blk N ((show ↥(R_67.sub prm) from x) : SterS.E (R_70F prm)))} :=
+      {x : R_67 prm | ∃ N, SterS.RowsVanish N (Subtype.val x : SterS.E (R_70F prm)) ∧
+        IsNilpotent (SterS.blk N (Subtype.val x : SterS.E (R_70F prm)))} :=
   Set.ext fun y => R_67_mem_nilpotents_iff (x := y)
 
 end DartLean

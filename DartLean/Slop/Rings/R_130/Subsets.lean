@@ -93,7 +93,7 @@ theorem R_130_not_isField : ¬ IsField R_130 := by
   simp [R_130_coord] at this
 
 @[dart_ring_fact]
-theorem R_130_units_eq : units R_130 = {f : R_130 | ∀ x, (show C(unitInterval, ℝ) from f) x ≠ 0} := by
+theorem R_130_units_eq : units R_130 = {f : R_130 | ∀ x, (DFunLike.coe (F := C(unitInterval, ℝ)) f) x ≠ 0} := by
   ext f
   exact ContinuousMap.isUnit_iff_forall_ne_zero (show C(unitInterval, ℝ) from f)
 
@@ -135,7 +135,7 @@ theorem R_130_mem_zeroDivisors_aux (f : C(unitInterval, ℝ)) :
 @[dart_ring_fact]
 theorem R_130_zeroDivisors_eq :
     zeroDivisors R_130 = {f : R_130 |
-      (interior (((show C(unitInterval, ℝ) from f) : unitInterval → ℝ) ⁻¹' {0})).Nonempty} := by
+      (interior ((DFunLike.coe (F := C(unitInterval, ℝ)) f : unitInterval → ℝ) ⁻¹' {0})).Nonempty} := by
   ext f
   exact R_130_mem_zeroDivisors_aux (show C(unitInterval, ℝ) from f)
 

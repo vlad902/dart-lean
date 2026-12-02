@@ -28,9 +28,9 @@ theorem R_12_zeroDivisors_eq (prm : R_12.Param) :
 /-- **Nilpotents** of `M_n`: the matrices `A` with `A ^ n = 0`. -/
 theorem R_12_mem_nilpotents_iff (prm : R_12.Param) (x : R_12 prm) :
     x ∈ nilpotents (R_12 prm) ↔
-      (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x) ^ prm.n = 0 := by
+      (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ)) ^ prm.n = 0 := by
   have h := matrix_isNilpotent_iff_pow_card_eq_zero
-    (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x)
+    (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ))
   rw [Fintype.card_fin] at h
   exact h
 
@@ -38,7 +38,7 @@ theorem R_12_mem_nilpotents_iff (prm : R_12.Param) (x : R_12 prm) :
 @[dart_ring_fact]
 theorem R_12_nilpotents_eq (prm : R_12.Param) :
     (nilpotents (R_12 prm) : Set (R_12 prm)) =
-      {x : R_12 prm | (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x) ^ prm.n = 0} :=
+      {x : R_12 prm | (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ)) ^ prm.n = 0} :=
   Set.ext fun y => R_12_mem_nilpotents_iff (x := y)
 
 /-- **Idempotents** of `M_n`: the matrices acting on `Kⁿ` as the projection onto a subspace along a
@@ -46,15 +46,15 @@ complement. -/
 theorem R_12_mem_idempotents_iff (prm : R_12.Param) (x : R_12 prm) :
     x ∈ idempotents (R_12 prm) ↔
       ∃ (p q : Submodule (ℚ) (Fin prm.n → ℚ)) (h : IsCompl p q),
-        Matrix.toLin' (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x) = p.projection q h :=
-  matrix_isIdempotentElem_iff_exists_projection (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x)
+        Matrix.toLin' (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ)) = p.projection q h :=
+  matrix_isIdempotentElem_iff_exists_projection (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ))
 
 /-- `idempotents (R_12 prm)` as a set (`R_12_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_12_idempotents_eq (prm : R_12.Param) :
     (idempotents (R_12 prm) : Set (R_12 prm)) =
       {x : R_12 prm | ∃ (p q : Submodule (ℚ) (Fin prm.n → ℚ)) (h : IsCompl p q), Matrix.toLin'
-        (show Matrix (Fin prm.n) (Fin prm.n) (ℚ) from x) = p.projection q h} :=
+        (x : Matrix (Fin prm.n) (Fin prm.n) (ℚ)) = p.projection q h} :=
   Set.ext fun y => R_12_mem_idempotents_iff (x := y)
 
 end DartLean

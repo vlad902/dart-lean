@@ -176,17 +176,17 @@ theorem R_53_singularIdeal_op_eq (prm : R_53.Param) :
 some divisor `d` of `n` (Chinese remainder theorem). -/
 theorem R_53_mem_idempotents_iff (prm : R_53.Param) (x : R_53 prm) :
     x ∈ idempotents (R_53 prm) ↔
-      ∃ d : ℕ, d ∣ prm.n ∧ (d : ℤ) ∣ ((show ZMod prm.n from x).val : ℤ) ∧
-        ((prm.n / d : ℕ) : ℤ) ∣ ((show ZMod prm.n from x).val : ℤ) - 1 := by
+      ∃ d : ℕ, d ∣ prm.n ∧ (d : ℤ) ∣ ((x : ZMod prm.n).val : ℤ) ∧
+        ((prm.n / d : ℕ) : ℤ) ∣ ((x : ZMod prm.n).val : ℤ) - 1 := by
   have : NeZero prm.n := ⟨by have := prm.one_lt; omega⟩
-  exact zmod_isIdempotentElem_iff_exists_dvd (show ZMod prm.n from x)
+  exact zmod_isIdempotentElem_iff_exists_dvd (x : ZMod prm.n)
 
 /-- `idempotents (R_53 prm)` as a set (`R_53_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_53_idempotents_eq (prm : R_53.Param) :
     (idempotents (R_53 prm) : Set (R_53 prm)) =
-      {x : R_53 prm | ∃ d : ℕ, d ∣ prm.n ∧ (d : ℤ) ∣ ((show ZMod prm.n from x).val : ℤ) ∧
-        ((prm.n / d : ℕ) : ℤ) ∣ ((show ZMod prm.n from x).val : ℤ) - 1} :=
+      {x : R_53 prm | ∃ d : ℕ, d ∣ prm.n ∧ (d : ℤ) ∣ ((x : ZMod prm.n).val : ℤ) ∧
+        ((prm.n / d : ℕ) : ℤ) ∣ ((x : ZMod prm.n).val : ℤ) - 1} :=
   Set.ext fun y => R_53_mem_idempotents_iff (x := y)
 
 end DartLean

@@ -196,7 +196,7 @@ end R_103
 `Ψ_c : [(x,m)] ↦ 0 (x < c), Xᵐ (x = c), 1 (x > c)`, `c ∈ ℚ` (the minimal primes are the
 `ker Ψ_c`). -/
 theorem R_103_mem_zeroDivisors_iff (r : R_103) :
-    r ∈ zeroDivisors R_103 ↔ ∃ c : ℚ, Psi c (show MonoidAlgebra ℚ M_103 from r) = 0 := by
+    r ∈ zeroDivisors R_103 ↔ ∃ c : ℚ, Psi c (r : MonoidAlgebra ℚ M_103) = 0 := by
   rw [mem_zeroDivisors_iff_exists_ne_zero]
   exact R_103.exists_mul_eq_zero_iff r
 
@@ -204,7 +204,7 @@ theorem R_103_mem_zeroDivisors_iff (r : R_103) :
 @[dart_ring_fact]
 theorem R_103_zeroDivisors_eq :
     (zeroDivisors R_103 : Set R_103) =
-      {r : R_103 | ∃ c : ℚ, Psi c (show MonoidAlgebra ℚ M_103 from r) = 0} :=
+      {r : R_103 | ∃ c : ℚ, Psi c (r : MonoidAlgebra ℚ M_103) = 0} :=
   Set.ext fun y => R_103_mem_zeroDivisors_iff (r := y)
 
 end DartLean

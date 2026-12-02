@@ -15,7 +15,7 @@ submodule along a complement) that it contains. -/
 theorem R_80_mem_idempotents_iff (prm : R_80.Param.{u}) (x : (R_80 prm)) :
     x ∈ idempotents (R_80 prm) ↔
       ∃ (p q : Submodule (F_80 prm) (Z_80 prm)) (h : IsCompl p q),
-        ((show ↥(R_80.sub prm) from x) : E_80 prm) = p.projection q h :=
+        (Subtype.val x : E_80 prm) = p.projection q h :=
   subring_isIdempotentElem_iff_exists_projection _ (show ↥(R_80.sub prm) from x)
 
 /-- `idempotents (R_80 prm)` as a set (`R_80_mem_idempotents_iff`). -/
@@ -23,7 +23,7 @@ theorem R_80_mem_idempotents_iff (prm : R_80.Param.{u}) (x : (R_80 prm)) :
 theorem R_80_idempotents_eq (prm : R_80.Param.{u}) :
     (idempotents (R_80 prm) : Set ((R_80 prm))) =
       {x : (R_80 prm) | ∃ (p q : Submodule (F_80 prm) (Z_80 prm)) (h : IsCompl p q),
-        ((show ↥(R_80.sub prm) from x) : E_80 prm) = p.projection q h} :=
+        (Subtype.val x : E_80 prm) = p.projection q h} :=
   Set.ext fun y => R_80_mem_idempotents_iff (x := y)
 
 /-- **Units** (`SUBSET_000002`): an element of O'Meara's algebra is a unit iff it is bijective as
@@ -31,9 +31,9 @@ an operator on `Z = X × Y`.  The inverse of a bijective element is automaticall
 (open mapping for continuous operators on `F^ℕ × F^(ℕ)`, `R_80.inv_mem_sub`). -/
 theorem R_80_mem_units_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
     x ∈ units (R_80 prm) ↔
-      Function.Bijective ((show ↥(R_80.sub prm) from x) : E_80 prm) := by
+      Function.Bijective (Subtype.val x : E_80 prm) := by
   refine ⟨fun h => Module.End.isUnit_iff _ |>.mp (h.map (R_80.sub prm).subtype), fun hb => ?_⟩
-  set f : E_80 prm := ((show ↥(R_80.sub prm) from x) : E_80 prm)
+  set f : E_80 prm := (Subtype.val x : E_80 prm)
   let e := LinearEquiv.ofBijective f hb
   let y : ↥(R_80.sub prm) := ⟨(e.symm : E_80 prm), R_80.inv_mem_sub (show f ∈ R_80.sub prm from
     (show ↥(R_80.sub prm) from x).property) hb⟩
@@ -46,7 +46,7 @@ theorem R_80_mem_units_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
 @[dart_ring_fact]
 theorem R_80_units_eq (prm : R_80.Param.{u}) :
     (units (R_80 prm) : Set (R_80 prm)) =
-      {x : R_80 prm | Function.Bijective ((show ↥(R_80.sub prm) from x) : E_80 prm)} :=
+      {x : R_80 prm | Function.Bijective (Subtype.val x : E_80 prm)} :=
   Set.ext fun y => R_80_mem_units_iff (x := y)
 
 namespace R_80
@@ -143,18 +143,18 @@ theorem R_80.mem_zeroDivisors_sub_iff (prm : R_80.Param.{u}) (x : ↥(R_80.sub p
 range is not dense: `B` is the ring of continuous operators). -/
 theorem R_80_mem_zeroDivisors_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
     x ∈ zeroDivisors (R_80 prm) ↔
-      ¬ Function.Injective ((show ↥(R_80.sub prm) from x) : E_80 prm) ∨
+      ¬ Function.Injective (Subtype.val x : E_80 prm) ∨
         ∃ φ : Z_80 prm →ₗ[F_80 prm] F_80 prm, R_80.Admissible prm φ ∧ φ ≠ 0 ∧
-          φ ∘ₗ ((show ↥(R_80.sub prm) from x) : E_80 prm) = 0 :=
+          φ ∘ₗ (Subtype.val x : E_80 prm) = 0 :=
   R_80.mem_zeroDivisors_sub_iff prm x
 
 /-- `zeroDivisors (R_80 prm)` as a set (`R_80_mem_zeroDivisors_iff`). -/
 @[dart_ring_fact]
 theorem R_80_zeroDivisors_eq (prm : R_80.Param.{u}) :
     (zeroDivisors (R_80 prm) : Set (R_80 prm)) =
-      {x : R_80 prm | ¬ Function.Injective ((show ↥(R_80.sub prm) from x) : E_80 prm) ∨ ∃ φ : Z_80
+      {x : R_80 prm | ¬ Function.Injective (Subtype.val x : E_80 prm) ∨ ∃ φ : Z_80
         prm →ₗ[F_80 prm] F_80 prm, R_80.Admissible prm φ ∧ φ ≠ 0 ∧ φ ∘ₗ
-        ((show ↥(R_80.sub prm) from x) : E_80 prm) = 0} :=
+        (Subtype.val x : E_80 prm) = 0} :=
   Set.ext fun y => R_80_mem_zeroDivisors_iff (x := y)
 
 open R_80 in

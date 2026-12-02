@@ -108,7 +108,7 @@ theorem R_58_units_eq :
 
 /-- Two endomorphisms differing by a finite-rank map have the same class in `R_58`. -/
 theorem R_58_mk_eq_of_fg {X Y : Module.End ℚ (ℕ →₀ ℚ)} (h : (LinearMap.range (Y - X)).FG) :
-    R_58.mk (show R_15 from Y) = R_58.mk (show R_15 from X) := by
+    R_58.mk (Y : R_15) = R_58.mk (X : R_15) := by
   rw [← sub_eq_zero, ← map_sub]
   exact R_58.mk_eq_zero_iff_fg.mpr h
 
@@ -116,7 +116,7 @@ theorem R_58_mk_eq_of_fg {X Y : Module.End ℚ (ℕ →₀ ℚ)} (h : (LinearMap
 classes of nilpotent operators. -/
 theorem R_58_mem_nilpotents_iff (x : R_58) :
     x ∈ nilpotents R_58 ↔
-      ∃ X : Module.End ℚ (ℕ →₀ ℚ), IsNilpotent X ∧ R_58.mk (show R_15 from X) = x := by
+      ∃ X : Module.End ℚ (ℕ →₀ ℚ), IsNilpotent X ∧ R_58.mk (X : R_15) = x := by
   constructor
   · rintro ⟨n, hn⟩
     obtain ⟨X, rfl⟩ := R_58.mk_surjective x
@@ -137,7 +137,7 @@ theorem R_58_mem_nilpotents_iff (x : R_58) :
 @[dart_ring_fact]
 theorem R_58_nilpotents_eq :
     (nilpotents R_58 : Set R_58) =
-      {x : R_58 | ∃ X : Module.End ℚ (ℕ →₀ ℚ), IsNilpotent X ∧ R_58.mk (show R_15 from X) = x} :=
+      {x : R_58 | ∃ X : Module.End ℚ (ℕ →₀ ℚ), IsNilpotent X ∧ R_58.mk (X : R_15) = x} :=
   Set.ext fun y => R_58_mem_nilpotents_iff (x := y)
 
 /-- **Idempotents** of `End(ℚ^(ℕ)) / (finite rank)`: idempotents lift, so they are exactly the
@@ -145,7 +145,7 @@ classes of projections onto a subspace along a complement. -/
 theorem R_58_mem_idempotents_iff (x : R_58) :
     x ∈ idempotents R_58 ↔
       ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q),
-        R_58.mk (show R_15 from p.projection q h) = x := by
+        R_58.mk (p.projection q h : R_15) = x := by
   constructor
   · intro hx
     obtain ⟨X, rfl⟩ := R_58.mk_surjective x
@@ -176,7 +176,7 @@ theorem R_58_mem_idempotents_iff (x : R_58) :
 theorem R_58_idempotents_eq :
     (idempotents R_58 : Set R_58) =
       {x : R_58 | ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), R_58.mk
-        (show R_15 from p.projection q h) = x} :=
+        (p.projection q h : R_15) = x} :=
   Set.ext fun y => R_58_mem_idempotents_iff (x := y)
 
 end DartLean

@@ -13,8 +13,8 @@ namespace DartLean
 
 /-- The idempotents of `C(X)` are the `0/1`-valued continuous functions. -/
 theorem R_68_mem_idempotents_iff (prm : R_68.Param) (x : R_68 prm) :
-    x ∈ idempotents (R_68 prm) ↔ ∀ t, (show C(prm.X, ℝ) from x) t = 0 ∨
-      (show C(prm.X, ℝ) from x) t = 1 := by
+    x ∈ idempotents (R_68 prm) ↔ ∀ t, (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 0 ∨
+      (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 1 := by
   change IsIdempotentElem (show C(prm.X, ℝ) from x) ↔ _
   generalize (show C(prm.X, ℝ) from x) = y
   constructor
@@ -29,25 +29,25 @@ theorem R_68_mem_idempotents_iff (prm : R_68.Param) (x : R_68 prm) :
 @[dart_ring_fact]
 theorem R_68_idempotents_eq (prm : R_68.Param) :
     (idempotents (R_68 prm) : Set (R_68 prm)) =
-      {x : R_68 prm | ∀ t, (show C(prm.X, ℝ) from x) t = 0 ∨ (show C(prm.X, ℝ) from x) t = 1} :=
+      {x : R_68 prm | ∀ t, (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 0 ∨ (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 1} :=
   Set.ext fun y => R_68_mem_idempotents_iff (x := y)
 
 /-- A continuous function is a unit of `C(X)` iff it vanishes nowhere. -/
 theorem R_68_mem_units_iff (prm : R_68.Param) (f : R_68 prm) :
-    f ∈ units (R_68 prm) ↔ ∀ t, (show C(prm.X, ℝ) from f) t ≠ 0 :=
+    f ∈ units (R_68 prm) ↔ ∀ t, (DFunLike.coe (F := C(prm.X, ℝ)) f t) ≠ 0 :=
   ContinuousMap.isUnit_iff_forall_ne_zero (show C(prm.X, ℝ) from f)
 
 /-- `units (R_68 prm)` as a set (`R_68_mem_units_iff`). -/
 @[dart_ring_fact]
 theorem R_68_units_eq (prm : R_68.Param) :
-    (units (R_68 prm) : Set (R_68 prm)) = {f : R_68 prm | ∀ t, (show C(prm.X, ℝ) from f) t ≠ 0} :=
+    (units (R_68 prm) : Set (R_68 prm)) = {f : R_68 prm | ∀ t, (DFunLike.coe (F := C(prm.X, ℝ)) f t) ≠ 0} :=
   Set.ext fun y => R_68_mem_units_iff (f := y)
 
 /-- **Zero divisors** of `C(X)` for the zero-dimensional `X`: the functions whose zero set has
 nonempty interior.  Such a zero set contains a nonempty clopen set, whose indicator kills `f`. -/
 theorem R_68_mem_zeroDivisors_iff (prm : R_68.Param) (x : R_68 prm) :
     x ∈ zeroDivisors (R_68 prm) ↔
-      (interior {t | (show C(prm.X, ℝ) from x) t = 0}).Nonempty := by
+      (interior {t | (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 0}).Nonempty := by
   change (show C(prm.X, ℝ) from x) ∈ zeroDivisors C(prm.X, ℝ) ↔ _
   generalize (show C(prm.X, ℝ) from x) = f
   rw [mem_zeroDivisors_iff_exists_ne_zero]
@@ -79,7 +79,7 @@ theorem R_68_mem_zeroDivisors_iff (prm : R_68.Param) (x : R_68 prm) :
 @[dart_ring_fact]
 theorem R_68_zeroDivisors_eq (prm : R_68.Param) :
     (zeroDivisors (R_68 prm) : Set (R_68 prm)) =
-      {x : R_68 prm | (interior {t | (show C(prm.X, ℝ) from x) t = 0}).Nonempty} :=
+      {x : R_68 prm | (interior {t | (DFunLike.coe (F := C(prm.X, ℝ)) x t) = 0}).Nonempty} :=
   Set.ext fun y => R_68_mem_zeroDivisors_iff (x := y)
 
 /-! ## The socle of `C(X)` for a zero-dimensional `X`
@@ -262,7 +262,7 @@ by finitely many *clopen atoms* of `X` (nonempty clopen sets with no nonempty cl
 subset).  `C(X)` is commutative, so this is also the right socle. -/
 theorem R_68_mem_socle_iff (prm : R_68.Param) (x : R_68 prm) :
     x ∈ Ring.socle (R_68 prm) ↔ ∃ s : Finset (Set prm.X), (∀ U ∈ s, IsClopenAtomSet U) ∧
-      ∀ t, (show C(prm.X, ℝ) from x) t ≠ 0 → ∃ U ∈ s, t ∈ U :=
+      ∀ t, (DFunLike.coe (F := C(prm.X, ℝ)) x t) ≠ 0 → ∃ U ∈ s, t ∈ U :=
   mem_socle_continuousMap_iff_of_clopenBasis prm.zeroDim (show C(prm.X, ℝ) from x)
 
 /-- `Ring.socle (R_68 prm)` as a set (`R_68_mem_socle_iff`). -/
@@ -270,7 +270,7 @@ theorem R_68_mem_socle_iff (prm : R_68.Param) (x : R_68 prm) :
 theorem R_68_socle_eq (prm : R_68.Param) :
     (Ring.socle (R_68 prm) : Set (R_68 prm)) =
       {x : R_68 prm | ∃ s : Finset (Set prm.X), (∀ U ∈ s, IsClopenAtomSet U) ∧ ∀ t,
-        (show C(prm.X, ℝ) from x) t ≠ 0 → ∃ U ∈ s, t ∈ U} :=
+        (DFunLike.coe (F := C(prm.X, ℝ)) x t) ≠ 0 → ∃ U ∈ s, t ∈ U} :=
   Set.ext fun y => R_68_mem_socle_iff (x := y)
 
 end DartLean

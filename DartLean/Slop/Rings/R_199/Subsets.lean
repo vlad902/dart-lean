@@ -15,7 +15,7 @@ open QuatMatSub in
 Ore domain `ℍ[X]` squares to zero over its division ring of fractions). -/
 theorem R_199_mem_nilpotents_iff (x : R_199) :
     x ∈ nilpotents R_199 ↔ x * x = 0 :=
-  isNilpotent_iff_mul_self_eq_zero (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x)
+  isNilpotent_iff_mul_self_eq_zero (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X])
 
 open QuatMatSub in
 /-- `nilpotents R_199` as a set (`R_199_mem_nilpotents_iff`). -/
@@ -29,8 +29,8 @@ open QuatMatSub in
 fractions of `ℍ[X]`. -/
 theorem R_199_mem_zeroDivisors_iff (x : R_199) :
     x ∈ zeroDivisors R_199 ↔
-      ¬ IsUnit ((show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x).map (ι (Quaternion ℝ)[X])) :=
-  mem_zeroDivisors_iff (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x)
+      ¬ IsUnit ((x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X]).map (ι (Quaternion ℝ)[X])) :=
+  mem_zeroDivisors_iff (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X])
 
 open QuatMatSub in
 /-- `zeroDivisors R_199` as a set (`R_199_mem_zeroDivisors_iff`). -/
@@ -38,7 +38,7 @@ open QuatMatSub in
 theorem R_199_zeroDivisors_eq :
     (zeroDivisors R_199 : Set R_199) =
       {x : R_199 | ¬ IsUnit
-        ((show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x).map (ι (Quaternion ℝ)[X]))} :=
+        ((x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X]).map (ι (Quaternion ℝ)[X]))} :=
   Set.ext fun y => R_199_mem_zeroDivisors_iff (x := y)
 
 open QuatMatSub in
@@ -47,8 +47,8 @@ onto a submodule along a complement. -/
 theorem R_199_mem_idempotents_iff (x : R_199) :
     x ∈ idempotents R_199 ↔
       ∃ (P Q : Submodule (Quaternion ℝ)[X] (Fin 2 → (Quaternion ℝ)[X])) (h : IsCompl P Q),
-        (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x).vecMulLinear = P.projection Q h :=
-  isIdempotentElem_iff_vecMulLinear_projection (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x)
+        (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X]).vecMulLinear = P.projection Q h :=
+  isIdempotentElem_iff_vecMulLinear_projection (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X])
 
 open QuatMatSub in
 /-- `idempotents R_199` as a set (`R_199_mem_idempotents_iff`). -/
@@ -56,7 +56,7 @@ open QuatMatSub in
 theorem R_199_idempotents_eq :
     (idempotents R_199 : Set R_199) =
       {x : R_199 | ∃ (P Q : Submodule (Quaternion ℝ)[X] (Fin 2 → (Quaternion ℝ)[X]))
-        (h : IsCompl P Q), (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x).vecMulLinear =
+        (h : IsCompl P Q), (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X]).vecMulLinear =
         P.projection Q h} :=
   Set.ext fun y => R_199_mem_idempotents_iff (x := y)
 
@@ -67,8 +67,8 @@ coefficientwise) has a nonzero constant determinant, i.e. whose reduced norm is 
 constant.  The image of `Phi` is the inverse-closed set of quaternionic matrices. -/
 theorem R_199_mem_units_iff (x : R_199) :
     x ∈ units R_199 ↔
-      ∃ c : ℂ, c ≠ 0 ∧ (Phi (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x)).det = C c := by
-  change IsUnit (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x) ↔ _
+      ∃ c : ℂ, c ≠ 0 ∧ (Phi (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X])).det = C c := by
+  change IsUnit (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X]) ↔ _
   rw [isUnit_iff, Polynomial.isUnit_iff]
   constructor
   · rintro ⟨r, hr, h⟩
@@ -81,7 +81,7 @@ open R_199 in
 @[dart_ring_fact]
 theorem R_199_units_eq :
     (units R_199 : Set R_199) =
-      {x : R_199 | ∃ c : ℂ, c ≠ 0 ∧ (Phi (show Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X] from x)).det
+      {x : R_199 | ∃ c : ℂ, c ≠ 0 ∧ (Phi (x : Matrix (Fin 2) (Fin 2) (Quaternion ℝ)[X])).det
         = C c} :=
   Set.ext fun y => R_199_mem_units_iff (x := y)
 

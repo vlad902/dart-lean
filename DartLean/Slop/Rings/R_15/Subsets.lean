@@ -11,9 +11,9 @@ open Cardinal
 namespace DartLean
 
 @[dart_ring_fact]
-theorem R_15_units_eq : units R_15 = {f | Function.Bijective (show Module.End ℚ (ℕ →₀ ℚ) from f)} := by
+theorem R_15_units_eq : units R_15 = {f | Function.Bijective (f : Module.End ℚ (ℕ →₀ ℚ))} := by
   ext f
-  exact Module.End.isUnit_iff (show Module.End ℚ (ℕ →₀ ℚ) from f)
+  exact Module.End.isUnit_iff (f : Module.End ℚ (ℕ →₀ ℚ))
 
 /-- A non-zero-divisor of `End_ℚ(ℚ^(ℕ))` is bijective. -/
 theorem R_15_bijective_of_mem_nonZeroDivisors {f : Module.End ℚ (ℕ →₀ ℚ)}
@@ -48,7 +48,7 @@ theorem R_15_bijective_of_mem_nonZeroDivisors {f : Module.End ℚ (ℕ →₀ �
 
 @[dart_ring_fact]
 theorem R_15_zeroDivisors_eq :
-    zeroDivisors R_15 = {f | ¬ Function.Bijective (show Module.End ℚ (ℕ →₀ ℚ) from f)} := by
+    zeroDivisors R_15 = {f | ¬ Function.Bijective (f : Module.End ℚ (ℕ →₀ ℚ))} := by
   ext f
   change f ∉ nonZeroDivisors (Module.End ℚ (ℕ →₀ ℚ)) ↔ _
   constructor
@@ -61,29 +61,29 @@ theorem R_15_zeroDivisors_eq :
 theorem R_15_mem_idempotents_iff (x : R_15) :
     x ∈ idempotents R_15 ↔
       ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q),
-        (show Module.End ℚ (ℕ →₀ ℚ) from x) = p.projection q h :=
-  isIdempotentElem_iff_exists_projection (show Module.End ℚ (ℕ →₀ ℚ) from x)
+        (x : Module.End ℚ (ℕ →₀ ℚ)) = p.projection q h :=
+  isIdempotentElem_iff_exists_projection (x : Module.End ℚ (ℕ →₀ ℚ))
 
 /-- `idempotents R_15` as a set (`R_15_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_15_idempotents_eq :
     (idempotents R_15 : Set R_15) =
       {x : R_15 | ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q),
-        (show Module.End ℚ (ℕ →₀ ℚ) from x) = p.projection q h} :=
+        (x : Module.End ℚ (ℕ →₀ ℚ)) = p.projection q h} :=
   Set.ext fun y => R_15_mem_idempotents_iff (x := y)
 
 /-- **`SUB_8`**: the left socle of `End_ℚ(ℚ^(ℕ))` is the ideal of finite-rank operators
 (`EndFinsupp.End_mem_socle_iff`: a minimal left ideal consists of maps of rank `≤ 1`, and a
 finite-rank map is a sum of rank-one maps, each generating a minimal left ideal). -/
 theorem R_15_mem_socle_iff (x : R_15) :
-    x ∈ Ring.socle R_15 ↔ (LinearMap.range (show Module.End ℚ (ℕ →₀ ℚ) from x)).FG :=
-  EndFinsupp.End_mem_socle_iff (show Module.End ℚ (ℕ →₀ ℚ) from x)
+    x ∈ Ring.socle R_15 ↔ (LinearMap.range (x : Module.End ℚ (ℕ →₀ ℚ))).FG :=
+  EndFinsupp.End_mem_socle_iff (x : Module.End ℚ (ℕ →₀ ℚ))
 
 /-- `Ring.socle R_15` as a set (`R_15_mem_socle_iff`). -/
 @[dart_ring_fact]
 theorem R_15_socle_eq :
     (Ring.socle R_15 : Set R_15) =
-      {x : R_15 | (LinearMap.range (show Module.End ℚ (ℕ →₀ ℚ) from x)).FG} :=
+      {x : R_15 | (LinearMap.range (x : Module.End ℚ (ℕ →₀ ℚ))).FG} :=
   Set.ext fun y => R_15_mem_socle_iff (x := y)
 
 end DartLean

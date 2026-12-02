@@ -49,15 +49,15 @@ submodule along a complement) that it contains. -/
 theorem R_70_mem_idempotents_iff (x : R_70) :
     x ∈ idempotents R_70 ↔
       ∃ (p q : Submodule (ℚ) (V_70 ℚ)) (h : IsCompl p q),
-        ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) = p.projection q h :=
-  subring_isIdempotentElem_iff_exists_projection _ (show ↥(R_70sub ℚ) from x)
+        (Subtype.val x : E_70 ℚ) = p.projection q h :=
+  subring_isIdempotentElem_iff_exists_projection _ (x : ↥(R_70sub ℚ))
 
 /-- `idempotents R_70` as a set (`R_70_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_70_idempotents_eq :
     (idempotents R_70 : Set R_70) =
       {x : R_70 | ∃ (p q : Submodule (ℚ) (V_70 ℚ)) (h : IsCompl p q),
-        ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) = p.projection q h} :=
+        (Subtype.val x : E_70 ℚ) = p.projection q h} :=
   Set.ext fun y => R_70_mem_idempotents_iff (x := y)
 
 /-- `R_70` is not semisimple: the diagonal matrix units are an infinite family of nonzero
@@ -108,7 +108,7 @@ noncomputable def R70.sterEquiv (F : Type*) [Field F] : ↥(R_70sub F) ≃+* ↥
 (`SterS.isUnit_sub_iff`), so its units are exactly the matrices bijective as operators on
 `ℚ^(ℕ)`. -/
 theorem R_70_mem_units_iff (x : R_70) :
-    x ∈ units R_70 ↔ Function.Bijective ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) := by
+    x ∈ units R_70 ↔ Function.Bijective (Subtype.val x : E_70 ℚ) := by
   change IsUnit x ↔ _
   rw [← isUnit_map_iff (R70.sterEquiv ℚ)]
   exact SterS.isUnit_sub_iff ℚ (R70.sterEquiv ℚ x)
@@ -117,14 +117,14 @@ theorem R_70_mem_units_iff (x : R_70) :
 @[dart_ring_fact]
 theorem R_70_units_eq :
     (units R_70 : Set R_70) =
-      {x : R_70 | Function.Bijective ((show ↥(R_70sub ℚ) from x) : E_70 ℚ)} :=
+      {x : R_70 | Function.Bijective (Subtype.val x : E_70 ℚ)} :=
   Set.ext fun y => R_70_mem_units_iff (x := y)
 
 /-- **Nilpotents** (`SUBSET_000003`): a matrix `x ∈ R_70` is nilpotent iff its rows vanish past some
 `N` and its top-left `N × N` block is a nilpotent matrix over `ℚ` (`SterS.isNilpotent_sub_iff`). -/
 theorem R_70_mem_nilpotents_iff (x : R_70) :
-    x ∈ nilpotents R_70 ↔ ∃ N, RowsVanish N ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) ∧
-      IsNilpotent (Matrix.of fun i j : Fin N => entry_70 ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) i j) := by
+    x ∈ nilpotents R_70 ↔ ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧
+      IsNilpotent (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j) := by
   change IsNilpotent x ↔ _
   rw [← IsNilpotent.map_iff (R70.sterEquiv ℚ).injective]
   exact SterS.isNilpotent_sub_iff ℚ (R70.sterEquiv ℚ x)
@@ -133,8 +133,8 @@ theorem R_70_mem_nilpotents_iff (x : R_70) :
 @[dart_ring_fact]
 theorem R_70_nilpotents_eq :
     (nilpotents R_70 : Set R_70) =
-      {x : R_70 | ∃ N, RowsVanish N ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) ∧ IsNilpotent
-        (Matrix.of fun i j : Fin N => entry_70 ((show ↥(R_70sub ℚ) from x) : E_70 ℚ) i j)} :=
+      {x : R_70 | ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧ IsNilpotent
+        (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j)} :=
   Set.ext fun y => R_70_mem_nilpotents_iff (x := y)
 
 end DartLean

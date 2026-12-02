@@ -20,7 +20,7 @@ submodule along a complement) that it contains. -/
 theorem R_81_mem_idempotents_iff (prm : R_81.Param.{u}) (x : (R_81 prm)) :
     x ∈ idempotents (R_81 prm) ↔
       ∃ (p q : Submodule (F_81 prm) (GoodearlBergman.K (F_81 prm))) (h : IsCompl p q),
-        ((show ↥(GoodearlBergman.Qsub (F_81 prm)) from x) : GoodearlBergman.E (F_81 prm)) = p.projection q h :=
+        (Subtype.val x : GoodearlBergman.E (F_81 prm)) = p.projection q h :=
   subring_isIdempotentElem_iff_exists_projection _ (show ↥(GoodearlBergman.Qsub (F_81 prm)) from x)
 
 /-- `idempotents (R_81 prm)` as a set (`R_81_mem_idempotents_iff`). -/
@@ -29,7 +29,7 @@ theorem R_81_idempotents_eq (prm : R_81.Param.{u}) :
     (idempotents (R_81 prm) : Set ((R_81 prm))) =
       {x : (R_81 prm) | ∃ (p q : Submodule (F_81 prm) (GoodearlBergman.K (F_81 prm)))
         (h : IsCompl p q),
-        ((show ↥(GoodearlBergman.Qsub (F_81 prm)) from x) : GoodearlBergman.E (F_81 prm)) =
+        (Subtype.val x : GoodearlBergman.E (F_81 prm)) =
         p.projection q h} :=
   Set.ext fun y => R_81_mem_idempotents_iff (x := y)
 
@@ -37,7 +37,7 @@ theorem R_81_idempotents_eq (prm : R_81.Param.{u}) :
 units are exactly the operators that are bijective (`subring_isUnit_iff_bijective_of_regular`). -/
 theorem R_81_mem_units_iff (prm : R_81.Param.{u}) (x : R_81 prm) :
     x ∈ units (R_81 prm) ↔
-      Function.Bijective ((show ↥(GoodearlBergman.Qsub (F_81 prm)) from x) :
+      Function.Bijective (Subtype.val x :
         GoodearlBergman.E (F_81 prm)) :=
   subring_isUnit_iff_bijective_of_regular (GoodearlBergman.Qsub (F_81 prm)) (P_14_R_81 prm x)
 
@@ -46,7 +46,7 @@ theorem R_81_mem_units_iff (prm : R_81.Param.{u}) (x : R_81 prm) :
 theorem R_81_units_eq (prm : R_81.Param.{u}) :
     (units (R_81 prm) : Set (R_81 prm)) =
       {x : R_81 prm | Function.Bijective
-        ((show ↥(GoodearlBergman.Qsub (F_81 prm)) from x) : GoodearlBergman.E (F_81 prm))} :=
+        (Subtype.val x : GoodearlBergman.E (F_81 prm))} :=
   Set.ext fun y => R_81_mem_units_iff (x := y)
 
 open R_81 in
@@ -91,7 +91,7 @@ theorem isNilpotent_iff_rangeCharpolyNil (prm : R_81.Param.{u}) (x : R_81 prm) :
         rw [this, map_zero]
       exact pow_eq_zero_iff'.mp this |>.1
     have hJ := GoodearlBergman.isJ_of_mem_Qsub_of_psi_eq_zero
-      (x := ((show ↥(GoodearlBergman.Qsub (F_81 prm)) from x) : GoodearlBergman.E (F_81 prm)))
+      (x := (Subtype.val x : GoodearlBergman.E (F_81 prm)))
       (show ↥(GoodearlBergman.Qsub (F_81 prm)) from x).property hpsi
     have : Module.Finite (F_81 prm) (LinearMap.range (toEnd prm x)) := hJ.1
     refine ⟨hpsi, ‹_›, ?_⟩

@@ -16,7 +16,7 @@ submodule along a complement) that it contains. -/
 theorem R_83_mem_idempotents_iff (prm : R_83.Param.{u}) (x : (R_83 prm)) :
     x ∈ idempotents (R_83 prm) ↔
       ∃ (p q : Submodule ((R_83.C (F_83 prm) (F'_83 prm))ᵐᵒᵖ) (SterS.W (R_83.C (F_83 prm) (F'_83 prm)))) (h : IsCompl p q),
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E (R_83.C (F_83 prm) (F'_83 prm))) = p.projection q h :=
+        (Subtype.val x : SterS.E (R_83.C (F_83 prm) (F'_83 prm))) = p.projection q h :=
   subring_isIdempotentElem_iff_exists_projection _ (show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x)
 
 /-- `idempotents (R_83 prm)` as a set (`R_83_mem_idempotents_iff`). -/
@@ -26,7 +26,7 @@ theorem R_83_idempotents_eq (prm : R_83.Param.{u}) :
       {x : (R_83 prm) | ∃
         (p q : Submodule ((R_83.C (F_83 prm) (F'_83 prm))ᵐᵒᵖ)
         (SterS.W (R_83.C (F_83 prm) (F'_83 prm)))) (h : IsCompl p q),
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))) = p.projection q h} :=
   Set.ext fun y => R_83_mem_idempotents_iff (x := y)
 
@@ -36,12 +36,12 @@ divisor iff it kills a nonzero column vector `c ∈ C^(ℕ)`, or a nonzero row v
 theorem R_83_mem_zeroDivisors_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
     x ∈ zeroDivisors (R_83 prm) ↔
       (∃ c : SterS.W (R_83.C (F_83 prm) (F'_83 prm)), c ≠ 0 ∧
-          ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) :
+          (Subtype.val x :
             SterS.E (R_83.C (F_83 prm) (F'_83 prm))) c = 0) ∨
         ∃ r : ℕ → R_83.C (F_83 prm) (F'_83 prm), r ≠ 0 ∧ ∀ j,
-          ∑ k ∈ (((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) :
+          ∑ k ∈ ((Subtype.val x :
               SterS.E (R_83.C (F_83 prm) (F'_83 prm))) (SterS.e j)).support,
-            r k * SterS.entry ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) :
+            r k * SterS.entry (Subtype.val x :
               SterS.E (R_83.C (F_83 prm) (F'_83 prm))) k j = 0 :=
   SterS.mem_zeroDivisors_sub_iff (F_83 prm) _
 
@@ -51,12 +51,12 @@ theorem R_83_zeroDivisors_eq (prm : R_83.Param.{u}) :
     (zeroDivisors (R_83 prm) : Set (R_83 prm)) =
       {x : R_83 prm |
         (∃ c : SterS.W (R_83.C (F_83 prm) (F'_83 prm)), c ≠ 0 ∧
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))) c = 0) ∨ ∃ r : ℕ → R_83.C (F_83 prm) (F'_83 prm), r ≠ 0 ∧ ∀
         j, ∑ k ∈
-        (((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        ((Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))) (SterS.e j)).support, r k * SterS.entry
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))) k j = 0} :=
   Set.ext fun y => R_83_mem_zeroDivisors_iff (x := y)
 
@@ -64,7 +64,7 @@ theorem R_83_zeroDivisors_eq (prm : R_83.Param.{u}) :
 so its units are exactly the matrices that are bijective as operators on `C^(ℕ)`. -/
 theorem R_83_mem_units_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
     x ∈ units (R_83 prm) ↔
-      Function.Bijective ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) :
+      Function.Bijective (Subtype.val x :
         SterS.E (R_83.C (F_83 prm) (F'_83 prm))) :=
   SterS.isUnit_sub_iff (F_83 prm) _
 
@@ -73,7 +73,7 @@ theorem R_83_mem_units_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
 theorem R_83_units_eq (prm : R_83.Param.{u}) :
     (units (R_83 prm) : Set (R_83 prm)) =
       {x : R_83 prm | Function.Bijective
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm)))} :=
   Set.ext fun y => R_83_mem_units_iff (x := y)
 
@@ -82,7 +82,7 @@ past some `N` (equivalently its symbol in `F((X))` is `0`) and its top-left `N �
 nilpotent matrix over `C`. -/
 theorem R_83_mem_nilpotents_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
     x ∈ nilpotents (R_83 prm) ↔
-      ∃ N, SterS.RowsVanish N ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) :
+      ∃ N, SterS.RowsVanish N (Subtype.val x :
           SterS.E (R_83.C (F_83 prm) (F'_83 prm))) ∧
         IsNilpotent (SterS.blk N ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm))
           from x) : SterS.E (R_83.C (F_83 prm) (F'_83 prm)))) :=
@@ -93,10 +93,10 @@ theorem R_83_mem_nilpotents_iff (prm : R_83.Param.{u}) (x : R_83 prm) :
 theorem R_83_nilpotents_eq (prm : R_83.Param.{u}) :
     (nilpotents (R_83 prm) : Set (R_83 prm)) =
       {x : R_83 prm | ∃ N, SterS.RowsVanish N
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))) ∧ IsNilpotent
         (SterS.blk N
-        ((show ↥(SterS.sub (R_83.C (F_83 prm) (F'_83 prm)) (F_83 prm)) from x) : SterS.E
+        (Subtype.val x : SterS.E
         (R_83.C (F_83 prm) (F'_83 prm))))} :=
   Set.ext fun y => R_83_mem_nilpotents_iff (x := y)
 
