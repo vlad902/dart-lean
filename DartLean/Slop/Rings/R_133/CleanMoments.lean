@@ -1,13 +1,15 @@
 module
 
-public import DartLean.RingProperties.P_52.Def
-public import Mathlib.RingTheory.Algebraic.Integral
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import DartLean.Slop.RingTheorems.T_94
 import DartLean.Slop.RingTheorems.T_104
 import DartLean.Slop.RingTheorems.T_122
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

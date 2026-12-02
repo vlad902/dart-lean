@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.Distributive.PowerDenominator
+public import DartLean.Slop.Distributive.DistributivePIOre
+public import TauCeti.RingTheory.Coherent.Basic
 
 @[expose] public section
 

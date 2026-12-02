@@ -1,13 +1,9 @@
 module
 
-public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.FPF.BiregularTop
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.FPF.FPFQuotientDenoms
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Regular.MatrixSemiregular
 public import DartLean.Slop.RingProperties.P_31.Def
-public import DartLean.Slop.RingProperties.P_79.Meta
 
 /-! # Defect idempotents and finite uniform dimension of the radical
 

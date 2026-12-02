@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_157.Radical
 public import DartLean.Slop.Socle.LoewyJacobsonPower
 public import DartLean.Slop.Rings.R_157.SocleDecomp
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
 public import DartLean.Slop.Rings.R_157.Length
 
 @[expose] public section

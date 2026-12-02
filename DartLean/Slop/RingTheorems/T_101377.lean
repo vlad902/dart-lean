@@ -1,12 +1,9 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveGoldieOre
-public import DartLean.Slop.Distributive.DistributiveUniform
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.RingTheorems.T_100
 public import DartLean.Slop.RingTheorems.T_100382
-public import DartLean.Slop.RingProperties.P_94.Def
-public import DartLean.Slop.RingProperties.P_96.Def
 
 @[expose] public section
 

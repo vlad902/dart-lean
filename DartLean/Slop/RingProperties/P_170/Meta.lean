@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Matrix.CornerMorita
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Products.PiIdealLattice
 public import DartLean.Slop.NCAdicCompletion.LinearlyCompact
 public import DartLean.Slop.Rings.R_1.ULift

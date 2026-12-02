@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.RingTheorems.T_101469
 import DartLean.Slop.Excellence.J2NoetherianHelpers
 import DartLean.Slop.Excellence.UniversallyJapanese
-import DartLean.Slop.Injectivity.PInjective
 import DartLean.Slop.Socle.MinIdealSocle
 
 @[expose] public section

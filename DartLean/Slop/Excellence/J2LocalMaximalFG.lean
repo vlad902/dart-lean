@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101469
 public import DartLean.Slop.RingTheorems.T_101415.Spectrum
-public import DartLean.Slop.ChainConditions.JonahACCP
 
 @[expose] public section
 

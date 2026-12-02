@@ -2,16 +2,13 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.FIGoldieQF
 public import DartLean.Slop.Injectivity.FISocleFG
-public import DartLean.Slop.RingTheorems.T_150
 public import DartLean.Slop.RingTheorems.T_105
 public import DartLean.Slop.RingTheorems.T_551
 public import DartLean.Slop.RingTheorems.T_552
 public import DartLean.Slop.RingTheorems.T_212
 public import DartLean.Slop.RingTheorems.T_278
-public import DartLean.Slop.RingTheorems.T_160
 public import DartLean.Slop.RingTheorems.T_100450
 public import DartLean.Slop.Injectivity.MininjectiveHelpers
-public import DartLean.Slop.Injectivity.Dieudonne
 
 @[expose] public section
 

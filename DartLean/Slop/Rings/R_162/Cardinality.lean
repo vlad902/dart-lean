@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.BaerStar.Cardinality
 public import DartLean.Slop.Rings.R_162.RankCompletion
+public import Mathlib.Analysis.Complex.Cardinality
 
 @[expose] public section
 

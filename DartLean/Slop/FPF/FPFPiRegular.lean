@@ -1,14 +1,12 @@
 module
 
 public import DartLean.Slop.RingProperties.P_46.Def
-public import Mathlib.RingTheory.Jacobson.Ring
 public import DartLean.Slop.PI.PIRegularMatrixUnits
 public import DartLean.Slop.Socle.MarkovMaxPIPiRegular
 public import DartLean.Slop.PI.KaplanskyFull
 public import DartLean.Slop.FPF.FPFBoundedIndex
 public import DartLean.Slop.Radicals.PrimeRadical
 public import DartLean.Slop.ChainConditions.Semiperfect
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 
 @[expose] public section
 

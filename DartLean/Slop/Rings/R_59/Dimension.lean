@@ -12,7 +12,6 @@ public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Tactic.ReduceModChar
-public import DartLean.Slop.Rings.R_59.P_163
 
 @[expose] public section
 

@@ -1,13 +1,10 @@
 module
 
 public import DartLean.RingProperties.P_71.Def
-public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.Modules.Schanuel
 public import DartLean.Slop.Modules.Superfluous
 public import DartLean.Slop.RingProperties.P_30.Def
 public import DartLean.Slop.RingTheorems.T_100720
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
-public import Mathlib.Algebra.Module.Torsion.Basic
 
 @[expose] public section
 

@@ -1,11 +1,8 @@
 module
 
-public import DartLean.Slop.Annihilators.Rickart
 public import DartLean.Slop.RingTheorems.T_114
 public import DartLean.Slop.RingTheorems.T_101421.InfiniteSplitting
-public import DartLean.Slop.RingTheorems.T_101421.StrictGrowth
 public import DartLean.Slop.Annihilators.HereditaryBaerOrthFinite
-public import DartLean.Slop.ChainConditions.UniformDimension
 public import DartLean.Slop.Modules.ProjectiveQuotientTransfer
 public import DartLean.Slop.QuasiFrobenius.JohnsRing
 

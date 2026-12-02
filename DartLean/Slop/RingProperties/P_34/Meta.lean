@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.Radicals.MSystem
 public import DartLean.Slop.Products.PiUpperTriangular
 public import DartLean.Slop.Products.PiPrimeIdeal
-public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Framework.LocalizationMetaProperty
 public import DartLean.Slop.Framework.FiniteTypeMetaProperty
 public import DartLean.Slop.Framework.LocalMetaProperty

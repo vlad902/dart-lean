@@ -5,7 +5,6 @@ public import DartLean.Slop.FPF.CoherentDefect
 public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.Framework.ProdRingProperty
 public import DartLean.Slop.Regular.CuntzRegularHelpers
-public import DartLean.Slop.Regular.MatrixSemiregular
 public import DartLean.Slop.RingProperties.P_79.Meta
 public import DartLean.Slop.RingProperties.P_87.Meta
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_169.Structure
 public import DartLean.Ring
-public import DartLean.Slop.Radicals.FiniteRingData
 
 @[expose] public section
 

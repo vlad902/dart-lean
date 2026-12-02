@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.RingTheory.HopkinsLevitzki
 public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.RingProperties.P_20.Def
 public import DartLean.RingProperties.P_63.Def

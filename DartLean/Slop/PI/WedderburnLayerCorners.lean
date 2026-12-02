@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101458.Filtration
-public import Mathlib.Data.Matrix.Basis
-public import Mathlib.LinearAlgebra.Projection
 
 @[expose] public section
 

@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
 public import DartLean.Slop.FPF.LeftPIRFPF
-public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.RingTheorems.T_101385
-public import DartLean.Slop.RingTheorems.T_11
 public import DartLean.Slop.RingTheorems.T_13
 
 @[expose] public section

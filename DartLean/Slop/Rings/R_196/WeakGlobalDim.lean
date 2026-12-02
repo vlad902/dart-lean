@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_196.WGDLoc
 public import DartLean.Slop.Dimension.TwoStepFlatChain
-public import Mathlib.RingTheory.TensorProduct.Free
 public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
+public import DartLean.Slop.Rings.R_196.Specialize
 
 @[expose] public section
 

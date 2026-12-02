@@ -1,8 +1,12 @@
 module
 
-public import DartLean.Slop.Rings.R_196.Specialize
-public import Mathlib.LinearAlgebra.TensorProduct.RightExactness
-public import Mathlib.LinearAlgebra.TensorProduct.Pi
+public import DartLean.Slop.Rings.R_196.EmbeddingReduction
+public import Mathlib.Algebra.TrivSqZeroExt.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

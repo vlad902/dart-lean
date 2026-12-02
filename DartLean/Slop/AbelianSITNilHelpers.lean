@@ -1,14 +1,13 @@
 module
 
-public import DartLean.RingProperties.P_40.Def
-public import DartLean.RingProperties.P_80.Def
-public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.RingProperties.P_97.Meta
-public import DartLean.Slop.PI.PIRegularSelfInjective
 public import DartLean.Slop.Injectivity.OrthogonalShift
-public import DartLean.Slop.QuasiFrobenius.CogeneratorIndecomposable
-public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
+public import DartLean.Slop.Matrix.CornerMetaProperty
+public import DartLean.Slop.Radicals.JacobsonIdempotent
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

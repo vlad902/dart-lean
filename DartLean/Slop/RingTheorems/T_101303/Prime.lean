@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.RingProperties.P_24.Def
-public import Mathlib.RingTheory.SimpleModule.Isotypic
-public import Mathlib.Algebra.Module.Projective
 public import DartLean.Slop.RingTheorems.T_101303.DetectedTop
-import Mathlib.Tactic.Qify
 
 @[expose] public section
 

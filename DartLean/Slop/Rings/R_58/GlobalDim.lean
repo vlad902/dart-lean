@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_58.Dimension
 public import DartLean.Slop.Dimension.OsofskyExact
+public import DartLean.Slop.Rings.R_58.Properties
 
 @[expose] public section
 

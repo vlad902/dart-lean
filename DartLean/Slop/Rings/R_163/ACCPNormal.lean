@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_163.Words
 public import Mathlib.Algebra.Ring.GeomSum
 public import DartLean.Slop.ChainConditions.FirPanACC
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraFir
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section
 

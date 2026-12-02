@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.PreValuationDistributive
-public import DartLean.Slop.Rings.R_62.Def
-public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section
 

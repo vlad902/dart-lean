@@ -1,8 +1,12 @@
 module
 
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Rings.R_139.Def
-public import DartLean.Slop.Radicals.FiniteRingData
+public import DartLean.Ring
+public import DartLean.Slop.Socle.Socle
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

@@ -2,9 +2,12 @@ module
 
 public import DartLean.Slop.Triangular.TriangularRefutations
 public import DartLean.Slop.RingProperties.P_83.Def
-public import DartLean.Rings.R_1.Def
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Algebra.Group.Pi.Units
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 /-!
 # A co-Hopfian triangular ring with a non-co-Hopfian corner and centre

@@ -3,11 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingProperties.P_50.Def
 public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.Regular.VonNeumannRegular
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.FPF.FPFCharacterObstruction
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
-public import Mathlib.Order.Zorn
 
 /-! # Semiregular right FPF rings with simple top
 

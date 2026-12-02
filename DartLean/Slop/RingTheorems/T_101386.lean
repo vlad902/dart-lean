@@ -1,13 +1,14 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101386.RankOne
-public import DartLean.Slop.RingTheorems.T_100991
 public import DartLean.Slop.RingTheorems.T_100168
-public import DartLean.Slop.RingTheorems.T_121
 public import DartLean.Slop.RingProperties.P_25.Meta
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.Distributive.SerialRightACCP
 public import DartLean.Slop.QuasiFrobenius.PFRing
+public import DartLean.Slop.QuasiFrobenius.KaschACCPHelpers
+public import DartLean.Slop.RingTheorems.T_117
+public import DartLean.Slop.Socle.VRingRightNonsingularHelpers
 
 @[expose] public section
 

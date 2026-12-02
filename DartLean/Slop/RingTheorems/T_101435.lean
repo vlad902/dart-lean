@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.RingTheorems.T_29
 public import DartLean.Slop.RingTheorems.T_100188
 public import DartLean.Slop.RingTheorems.T_100029
-public import DartLean.Slop.ChainConditions.UniformDimension
 public import DartLean.Slop.Injectivity.PInjective
 
 @[expose] public section

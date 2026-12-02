@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_177.Def
 public import Mathlib.Data.Rat.Encodable
-public import Mathlib.SetTheory.Cardinal.Continuum
 public import DartLean.Slop.Dimension.OsofskyExact
 
 @[expose] public section

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Socle.SocleZeroCells
 public import DartLean.Slop.Rings.R_221.Coord
 public import DartLean.Ring

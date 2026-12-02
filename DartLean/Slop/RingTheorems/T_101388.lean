@@ -1,11 +1,9 @@
 module
 
-public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.ChainConditions.UniformDimConstructions
 public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.RingProperties.P_83.Def
-public import DartLean.Slop.RingProperties.P_85.Def
 
 @[expose] public section
 

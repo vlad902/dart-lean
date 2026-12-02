@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingProperties.P_87.Def
-public import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
 

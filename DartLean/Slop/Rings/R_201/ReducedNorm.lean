@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Matrix.QuatMatrix
 public import DartLean.Slop.Matrix.QuaternionMatrixSubsets
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 
 @[expose] public section
 

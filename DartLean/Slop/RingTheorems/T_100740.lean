@@ -4,7 +4,6 @@ public import DartLean.Slop.FPF.FPFSameSideOre
 public import DartLean.Slop.RingTheorems.T_100737
 public import DartLean.Slop.RingTheorems.T_59
 public import DartLean.Slop.RingTheorems.T_61
-public import DartLean.Slop.RingTheorems.T_609
 
 @[expose] public section
 

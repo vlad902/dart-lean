@@ -2,9 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_133.CleanBalance
 public import DartLean.Slop.Rings.R_133.CleanMarkedFrame
-public import DartLean.Slop.Rings.R_133.CleanMoments
 public import DartLean.Slop.Rings.R_133.CleanSplit
-import Mathlib.Tactic.NoncommRing
+public import DartLean.RingProperties.P_52.Def
 
 @[expose] public section
 

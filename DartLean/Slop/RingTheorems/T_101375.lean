@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.DualKaschSocleHelpers
 public import DartLean.Slop.Socle.SocleAtom
-public import DartLean.Slop.ChainConditions.JonahACCP
 public import DartLean.Slop.RingProperties.P_82.Def
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.RingProperties.P_107.Def

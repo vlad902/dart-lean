@@ -1,8 +1,14 @@
 module
 
 public import DartLean.Slop.Rings.R_62.Def
-public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
+public import DartLean.Ring
+public import DartLean.Slop.Socle.Socle
+public import DartLean.Slop.Triangular.TriangularRing
+public import Mathlib.Algebra.Module.FinitePresentation
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 @[expose] public section
 

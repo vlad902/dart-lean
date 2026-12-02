@@ -1,7 +1,11 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101424.PushoutTrace
 public import DartLean.Slop.Socle.VRing
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

@@ -7,6 +7,7 @@ public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.Injectivity.FIInjectiveDisjointSup
 public import Mathlib.RingTheory.SimpleRing.Field
 public import DartLean.Slop.RingProperties.P_101.Def
+public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
 @[expose] public section
 

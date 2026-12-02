@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.SerialHelpers
 public import DartLean.Slop.ChainConditions.GoldieDimension
-public import DartLean.Slop.Regular.VonNeumannRegular
 
 @[expose] public section
 

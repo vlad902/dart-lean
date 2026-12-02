@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_97.Def
-public import Mathlib.Algebra.BigOperators.Group.List.Basic
 
 /-! # Finite radical alphabets under T-nilpotence -/
 

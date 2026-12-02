@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_163.UGPSeries
 public import Mathlib.FieldTheory.RatFunc.Basic
-public import Mathlib.Algebra.Polynomial.Coeff
-public import Mathlib.Algebra.BigOperators.Finsupp.Basic
 
 @[expose] public section
 

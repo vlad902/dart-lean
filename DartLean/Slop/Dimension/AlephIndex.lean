@@ -1,9 +1,7 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.SetTheory.Cardinal.Aleph
 public import Mathlib.Data.ENat.Lattice
-public import Mathlib.Order.WithBot
 
 @[expose] public section
 

@@ -1,18 +1,14 @@
 module
 
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Divisibility.PIRNIDecomposition
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_32.Meta
 public import DartLean.Slop.RingProperties.P_77.Meta
 public import DartLean.Slop.RingProperties.P_170.Meta
-public import DartLean.Slop.RingTheorems.T_71
-public import DartLean.Slop.RingTheorems.T_75
 public import DartLean.Slop.RingTheorems.T_180
 public import DartLean.Slop.RingTheorems.T_100430
 public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.TauCetiBridge.Semiperfect
-public import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
 

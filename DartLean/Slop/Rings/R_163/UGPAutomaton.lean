@@ -1,11 +1,7 @@
 module
 
-public import Mathlib.Algebra.MonoidAlgebra.Module
-public import Mathlib.Algebra.FreeMonoid.Basic
-public import Mathlib.Data.Matrix.Mul
 public import Mathlib.Data.Set.Finite.List
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section
 

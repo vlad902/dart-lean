@@ -3,6 +3,11 @@ module
 public import DartLean.Slop.AbelianSITNilHelpers
 public import DartLean.Slop.RingTheorems.T_101307
 public import DartLean.Slop.RingTheorems.T_105
+public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
+public import DartLean.Slop.PI.PIRegularSelfInjective
+public import DartLean.Slop.QuasiFrobenius.CogeneratorIndecomposable
+public import DartLean.Slop.RingProperties.P_21.Def
+public import DartLean.Slop.RingProperties.P_97.Meta
 
 @[expose] public section
 

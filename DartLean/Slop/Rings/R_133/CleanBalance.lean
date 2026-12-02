@@ -2,8 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_133.CleanFrame
 public import DartLean.Slop.Rings.R_133.CleanMoments
-import Mathlib.Data.Fintype.BigOperators
-import Mathlib.Tactic.NoncommRing
+public import Mathlib.RingTheory.Algebraic.Integral
 
 @[expose] public section
 

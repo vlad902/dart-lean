@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.BaerStar.QuotientIso
 public import Mathlib.Analysis.CStarAlgebra.Classes
-public import Mathlib.Analysis.Complex.Cardinality
+public import Mathlib.Algebra.CharZero.Infinite
 
 @[expose] public section
 

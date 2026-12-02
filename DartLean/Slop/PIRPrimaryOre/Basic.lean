@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Localization.OreStructureTheorems
-public import DartLean.Slop.Localization.OreCentralMultiple
+public import DartLean.Slop.Localization.OreCentralMultiple -- shake: keep
 public import Mathlib.RingTheory.Artinian.Module
 
 @[expose] public section

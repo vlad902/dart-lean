@@ -7,6 +7,7 @@ public import DartLean.Slop.Matrix.CornerSimple
 public import DartLean.Slop.RingProperties.P_24.Center
 public import DartLean.Slop.Radicals.MatrixJacobson
 public import DartLean.Slop.PowerSeries.PowerSeriesRegular
+public import DartLean.Slop.Matrix.Morita
 
 @[expose] public section
 

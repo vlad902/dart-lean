@@ -3,7 +3,8 @@ module
 public import DartLean.Slop.Rings.R_105.Def
 public import DartLean.Slop.Dimension.UltrafilterOrdChain
 public import DartLean.Slop.Framework.CardinalityTools
-public import DartLean.Slop.Dimension.AlephOneBooleanIdeal
+public import Mathlib.CategoryTheory.Category.Init
+public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

@@ -6,7 +6,6 @@ public import DartLean.Slop.Distributive.NoetherianSerial
 public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.RingTheorems.T_138
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

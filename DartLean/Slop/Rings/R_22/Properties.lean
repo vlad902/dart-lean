@@ -18,7 +18,8 @@ public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.Rings.R_22.Subsets
-public import DartLean.Slop.Localization.OreCentralMultiple
+public import DartLean.Slop.Localization.OpNonZeroDivisors
+public import DartLean.Slop.RingProperties.P_94.Def
 
 @[expose] public section
 

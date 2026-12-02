@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_175.Def
-public import DartLean.Slop.FPF.CommFPFHensel
 public import DartLean.Slop.FPF.QRingFPFHensel
 public import DartLean.Slop.RingTheorems.T_101349.HLocalPruferStableRange
 

@@ -2,13 +2,10 @@ module
 
 public import DartLean.Slop.ChainConditions.BassTheoremP
 public import DartLean.Slop.ChainConditions.Goldie
-public import DartLean.Slop.Radicals.TNilpotent
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.RingProperties.P_24.Def
-public import TauCeti.RingTheory.Jacobson.MulOpposite
-public import Mathlib.RingTheory.PrincipalIdealDomain
 
 @[expose] public section
 

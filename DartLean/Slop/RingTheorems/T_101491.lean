@@ -8,12 +8,10 @@ public import DartLean.Slop.QuasiFrobenius.PIRPrimaryQF
 public import DartLean.Slop.QuasiFrobenius.JohnsRing
 public import DartLean.Slop.RingProperties.P_92.Meta
 public import DartLean.Slop.RingProperties.P_106.Meta
-public import DartLean.Slop.RingTheorems.T_475
 public import DartLean.Slop.RingTheorems.T_73
 public import DartLean.Slop.RingTheorems.T_89
 public import DartLean.Slop.RingTheorems.T_100139
 public import DartLean.Slop.RingTheorems.T_100981
-public import DartLean.Slop.RingTheorems.T_100987.PIRCSDualHelpers
 public import DartLean.Slop.RingTheorems.T_100987
 
 @[expose] public section

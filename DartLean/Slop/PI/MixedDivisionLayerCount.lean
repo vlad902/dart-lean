@@ -1,9 +1,5 @@
 module
 
-public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.Algebra.BigOperators.Finprod
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section

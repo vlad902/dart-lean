@@ -2,9 +2,9 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_9.Def
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Polynomial.PolynomialPowerSeriesPrime
 public import Mathlib.Tactic.Positivity.Finset
+public import DartLean.Slop.Matrix.Corner
 
 @[expose] public section
 

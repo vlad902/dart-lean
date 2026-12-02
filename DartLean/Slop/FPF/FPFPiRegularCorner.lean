@@ -2,13 +2,8 @@ module
 
 public import DartLean.Slop.FPF.FPFStronglyRegularTop
 public import DartLean.Slop.FPF.FPFQuasiContinuous
-public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.FPF.FPFPiRegularPatch
 public import DartLean.Slop.RingProperties.P_46.Meta
-public import DartLean.Slop.RingProperties.P_79.Meta
-public import DartLean.Slop.RingProperties.P_80.Meta
-public import DartLean.Slop.Matrix.CornerMorita
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 
 @[expose] public section
 

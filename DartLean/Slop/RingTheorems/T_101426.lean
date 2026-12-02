@@ -6,7 +6,6 @@ public import DartLean.Slop.RingTheorems.T_602
 public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.Divisibility.PIRNIDecomposition
-public import DartLean.Slop.RingTheorems.T_75
 public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.Slop.RingProperties.P_77.Meta

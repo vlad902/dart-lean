@@ -1,12 +1,10 @@
 module
 
-public import DartLean.Slop.Rings.R_39.Dimension
 public import DartLean.Slop.Triangular.DecidedLeftovers
-public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
 public import DartLean.Slop.Dimension.OsofskyExact
 public import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
-public import DartLean.Slop.Modules.CoherentRules
-public import Mathlib.LinearAlgebra.TensorProduct.Projective
+public import DartLean.Slop.Rings.R_39.Basic
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

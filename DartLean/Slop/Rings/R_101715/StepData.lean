@@ -1,7 +1,8 @@
 module
 
-public import Mathlib.RingTheory.OreLocalization.Ring
-public import Mathlib.RingTheory.SimpleRing.Basic
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
+public import Mathlib.GroupTheory.OreLocalization.OreSet
+public import Mathlib.RingTheory.SimpleRing.Defs
 
 @[expose] public section
 

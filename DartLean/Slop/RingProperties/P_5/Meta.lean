@@ -4,11 +4,11 @@ public import DartLean.Slop.NCAdicCompletion.Engines
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_5.Def
 public import DartLean.Slop.Products.Center
-public import DartLean.Slop.Matrix.Morita
 public import Mathlib.RingTheory.SimpleRing.Field
 public import Mathlib.RingTheory.Artinian.Ring
 public import Mathlib.RingTheory.SimpleRing.Matrix
 public import Mathlib.Tactic.Positivity.Finset
+public import DartLean.Slop.Matrix.Corner
 
 @[expose] public section
 

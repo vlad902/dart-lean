@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_99.Def
-public import DartLean.Slop.Injectivity.FIInjective
-public import DartLean.Slop.Injectivity.FIInjectiveSemilocal
 public import DartLean.Slop.Injectivity.FIInjectiveIZero
 public import DartLean.Slop.RingTheorems.T_100002
 public import DartLean.Slop.RingTheorems.T_118

@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_163.GlobalDim
 public import DartLean.Slop.Dimension.AnnihilatorSumChain
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_163.FreeAlgebraF2Krull
-public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
 public import DartLean.Slop.Rings.R_163.Def
 public import Mathlib.Algebra.Field.ZMod
 

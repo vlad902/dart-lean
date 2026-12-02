@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.QuasiFrobenius.SemiprimaryLayerDual
 public import DartLean.Slop.RingProperties.P_106.Def
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.RingTheory.HopkinsLevitzki
 
 @[expose] public section
 

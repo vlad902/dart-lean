@@ -1,9 +1,7 @@
 module
 
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Rings.R_82.Properties
 public import DartLean.Slop.Rings.R_81.Subsets
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 
 @[expose] public section
 

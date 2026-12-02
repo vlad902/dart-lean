@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_82.Def
 public import DartLean.Slop.NCAdicCompletion.Op
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 
 @[expose] public section
 

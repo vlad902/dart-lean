@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.Rings.R_163.UGPPaths
 public import DartLean.Slop.Rings.R_163.UGPReducedRows
-public import Mathlib.LinearAlgebra.Isomorphisms
 public import DartLean.Slop.Rings.R_163.UGPFinite
 
 @[expose] public section

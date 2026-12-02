@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingTheorems.T_75
-public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.Radicals.FisherNilSubring
 
 /-! # `T_101338` — right serial ∧ left Kasch ∧ ACC on left annihilators ⟹ semiprimary

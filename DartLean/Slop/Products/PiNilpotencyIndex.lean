@@ -5,7 +5,6 @@ public import DartLean.Slop.Products.PiIdealLattice
 public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 import Mathlib.Tactic.Continuity.Init
 import Mathlib.Tactic.Positivity.Finset
-import TauCeti.RingTheory.Jacobson.Basic
 public import TauCeti.RingTheory.Ideal.Operations
 public import Mathlib.RingTheory.Nilpotent.Basic
 

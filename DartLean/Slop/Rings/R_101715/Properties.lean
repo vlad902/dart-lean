@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_101715.Def
-public import DartLean.Slop.Rings.R_101715.Ideals
 public import DartLean.Slop.Rings.R_101715.Absorption
 public import DartLean.Slop.Injectivity.BoundedRing
 public import DartLean.Slop.RingTheorems.T_57

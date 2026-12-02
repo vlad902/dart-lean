@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Dimension.AuslanderFiltration
-public import DartLean.Slop.Dimension.CountablyPresentedFlat
 
 @[expose] public section
 

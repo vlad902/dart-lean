@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Matrix.CompressibleInjective
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_11.Def
 

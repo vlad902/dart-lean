@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.NewMetaProperties.MP_100001
-public import DartLean.Slop.Regular.StableRange
 public import DartLean.Slop.RingTheorems.T_100533
 public import DartLean.Slop.RingTheorems.T_100609
 public import DartLean.Slop.Valuation.FGCStructure

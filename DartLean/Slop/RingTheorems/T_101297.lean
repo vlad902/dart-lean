@@ -2,9 +2,11 @@ module
 
 public import DartLean.RingProperties.P_40.Def
 public import DartLean.Slop.RingProperties.P_26.Def
-public import DartLean.Slop.CSContinuous.FIInjectiveCS
 public import DartLean.Slop.FPF.FPFKaschHelpers
 public import DartLean.Slop.Injectivity.PInjectiveC2
+public import DartLean.Slop.Injectivity.FIInjectiveDisjointSup
+public import DartLean.Slop.Injectivity.PInjectiveSingular
+public import DartLean.Slop.RingTheorems.T_160
 
 @[expose] public section
 

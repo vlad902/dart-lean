@@ -1,11 +1,8 @@
 module
 
 public import DartLean.Slop.Completion.LinearCompact
-public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.RingTheorems.T_520
-public import DartLean.Slop.RingTheorems.T_100188.PISemiprimeNonsingular
 public import DartLean.Slop.Radicals.ArmendarizPrimeRadical
-public import DartLean.Slop.Socle.MarkovMaxPICoreRing
 
 @[expose] public section
 

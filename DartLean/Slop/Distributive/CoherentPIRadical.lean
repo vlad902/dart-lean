@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.PowerDenominator
-public import DartLean.Slop.Annihilators.ReducedAnnihilator
 public import DartLean.Slop.FPF.FPFSimpleTop
 public import DartLean.Slop.RingTheorems.T_101191
 

@@ -1,8 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_66.Def
-public import DartLean.Slop.QuasiFrobenius.PIRPrimaryQF
-public import DartLean.Slop.Divisibility.PIRSocleFactor
 public import DartLean.Slop.Divisibility.LeftPIRCS
 
 @[expose] public section

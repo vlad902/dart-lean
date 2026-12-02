@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
 public import DartLean.Slop.Regular.CuntzRegularHelpers
+public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 
 @[expose] public section
 

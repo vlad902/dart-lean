@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Distributive.SerialOre
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Distributive.SerialHelpers
-public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.RingTheorems.T_100445
 public import DartLean.Slop.RingTheorems.T_75
 public import DartLean.Slop.Regular.CuntzRegularHelpers

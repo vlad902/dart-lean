@@ -4,7 +4,6 @@ public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
 public import DartLean.Slop.FPF.FPFN0Helpers
 public import DartLean.Slop.RingProperties.P_90.Meta
 public import DartLean.Slop.RingProperties.P_79.Meta
-public import DartLean.Slop.Distributive.AzumayaExchange
 public import DartLean.Slop.Endomorphism.EndModFiniteRankNotSemiArtinian
 public import TauCeti.RingTheory.Idempotents.Corner.Jacobson
 

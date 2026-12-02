@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Injectivity.FIInjectiveACCP
 public import DartLean.Slop.Localization.OreGrowth
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.LinearAlgebra.LinearIndependent.Basic
 
 @[expose] public section
 

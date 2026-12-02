@@ -1,11 +1,13 @@
 module
 
-public import DartLean.Slop.Rings.R_195.Properties
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.Rings.R_195.TriangularForm
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_195.Uniform
 public import Mathlib.RingTheory.KrullDimension.PID
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

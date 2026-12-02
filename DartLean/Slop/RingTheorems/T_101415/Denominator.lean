@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101415.PrincipalMaximal
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import Mathlib.Algebra.Polynomial.Div
 
 @[expose] public section
 

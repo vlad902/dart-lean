@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.CSContinuous.QuasiContinuousTypes
-public import Mathlib.Algebra.Module.Injective
-public import Mathlib.RingTheory.PrincipalIdealDomain
 
 @[expose] public section
 

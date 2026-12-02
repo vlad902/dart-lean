@@ -1,15 +1,10 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_323
-public import DartLean.Slop.RingTheorems.T_101
-public import DartLean.Slop.RingTheorems.T_101469
-public import DartLean.Slop.RingTheorems.T_101415.Spectrum
 public import DartLean.Slop.Excellence.J2LocalMaximalFG
 public import DartLean.Slop.Excellence.J2LinearlyCompactDomain
 public import DartLean.Slop.Dimension.RatliffFlatDescent
 public import DartLean.Slop.Dimension.CatenaryDimOne
-public import DartLean.Slop.ChainConditions.JonahACCP
-public import DartLean.Slop.CommutativeAlgebra.AnalyticallyUnramified
 
 @[expose] public section
 

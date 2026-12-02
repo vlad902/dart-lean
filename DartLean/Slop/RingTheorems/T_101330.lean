@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.DistributiveACCPGoldie
 public import DartLean.Slop.RingTheorems.T_177
-public import DartLean.Slop.Radicals.MSystem
-public import DartLean.Slop.RingProperties.P_35.Meta
 
 @[expose] public section
 

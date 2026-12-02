@@ -6,14 +6,9 @@ public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
-public import DartLean.Slop.Rings.R_118.Param
 public import DartLean.Slop.Rings.R_118.Def
 public import DartLean.Ring
-public import DartLean.Slop.OreExtension.OrePolyDegree
 public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Sym.Sym2.Init
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
-public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section

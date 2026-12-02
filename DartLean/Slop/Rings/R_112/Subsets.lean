@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Ring
-public import DartLean.Slop.Rings.R_112.Regular
 public import DartLean.Slop.Rings.R_112.Properties
 import Mathlib.RingTheory.Nilpotent.Basic
 

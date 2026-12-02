@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 public import DartLean.Slop.Regular.Vaserstein
-public import DartLean.RingProperties.P_42.Def
 public import Mathlib.GroupTheory.GroupAction.Ring
 
 @[expose] public section

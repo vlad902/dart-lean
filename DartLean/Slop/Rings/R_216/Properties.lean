@@ -1,8 +1,7 @@
 module
 
-public import DartLean.Slop.Rings.R_216.Basic
 public import DartLean.RingProperties.P_1.Def
-public import DartLean.Slop.RingProperties.P_155.TrivSqZeroExt
+public import DartLean.Slop.Rings.R_216.Def
 
 @[expose] public section
 

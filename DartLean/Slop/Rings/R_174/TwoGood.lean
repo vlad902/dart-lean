@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_174.Pairing
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.LinearAlgebra.DFinsupp
-public import DartLean.Slop.Rings.R_174.Splitting
-public import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Data.Matrix.Block
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
 
 public section
 

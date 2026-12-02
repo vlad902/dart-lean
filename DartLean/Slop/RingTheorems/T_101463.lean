@@ -5,8 +5,6 @@ public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.Slop.RingTheorems.T_195
 public import DartLean.Slop.RingTheorems.T_147
-public import Mathlib.Algebra.Ring.GeomSum
-public import Mathlib.LinearAlgebra.DFinsupp
 
 @[expose] public section
 

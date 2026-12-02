@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Injectivity.FIIZeroFrame
 public import DartLean.Slop.Modules.PrincipalProjective
-public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingTheorems.T_100370
 

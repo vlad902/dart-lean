@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Radicals.PrimeRadical
 public import DartLean.Slop.Distributive.DistributivePIOre
 public import DartLean.Slop.Socle.MarkovMaxPIPrime
-public import DartLean.Slop.RingTheorems.T_29
-public import DartLean.Slop.RingTheorems.T_100188
 public import DartLean.Slop.Distributive.PIRDistributive
 
 @[expose] public section

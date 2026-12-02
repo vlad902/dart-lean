@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.PI.CentralLayerCount
 public import DartLean.Slop.PI.PISurjective
-public import DartLean.RingProperties.P_20.Def
 
 @[expose] public section
 

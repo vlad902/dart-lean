@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.FPF.FPFKaschHelpers
 public import DartLean.Slop.RingTheorems.T_100980
 
 @[expose] public section

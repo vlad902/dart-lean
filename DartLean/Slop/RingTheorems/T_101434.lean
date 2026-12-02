@@ -5,8 +5,6 @@ public import DartLean.Slop.Distributive.OreDomainDistributive
 public import DartLean.Slop.RingTheorems.T_100701
 public import DartLean.Slop.RingTheorems.T_274
 public import DartLean.RingProperties.P_69.Def
-public import Mathlib.Algebra.Module.FinitePresentation
-public import DartLean.Slop.Products.PiIdealLattice
 
 @[expose] public section
 

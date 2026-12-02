@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.OreExtension.DiffPolyCoeffDeriv
 public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.Rings.R_101715.StepData
-public import Mathlib.Algebra.Polynomial.Derivative
 public import Mathlib.Algebra.CharP.Algebra
 
 @[expose] public section

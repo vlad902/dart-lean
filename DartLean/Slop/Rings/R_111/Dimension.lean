@@ -10,12 +10,8 @@ public import DartLean.Slop.RingTheorems.T_71
 public import DartLean.Slop.RingTheorems.T_100310
 public import DartLean.Slop.RingTheorems.T_100363
 public import DartLean.Slop.RingTheorems.T_425
-public import DartLean.Slop.Dimension.GlobalDimensionBounds
 public import DartLean.Slop.Dimension.AuslanderFiltration
 public import DartLean.Slop.Dimension.CountablyGeneratedIdealsGlobalDim
-public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
-public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
-public import Mathlib.RingTheory.Localization.Submodule
 
 @[expose] public section
 

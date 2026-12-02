@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingTheorems.T_101390.Regularity
 public import DartLean.Slop.RingTheorems.T_101390.Quotient
 public import DartLean.Slop.RingTheorems.T_100738
+public import DartLean.Slop.RingTheorems.T_116
 
 @[expose] public section
 

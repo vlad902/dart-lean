@@ -7,7 +7,6 @@ public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.Slop.ChainConditions.CompositionLength
 public import Mathlib.Algebra.TrivSqZeroExt.Ideal
-public import DartLean.Slop.RingProperties.P_89.Def
 
 @[expose] public section
 

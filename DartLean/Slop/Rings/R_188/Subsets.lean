@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_188.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Rings.R_188.Properties
 public import DartLean.Slop.Rings.R_188.Units

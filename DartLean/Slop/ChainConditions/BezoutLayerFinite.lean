@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.ChainConditions.BezoutGoldieQuotient
 public import DartLean.Slop.ChainConditions.SemisimpleLayerRep
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import Mathlib.RingTheory.Length
 

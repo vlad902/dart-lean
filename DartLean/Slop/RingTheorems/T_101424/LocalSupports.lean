@@ -2,10 +2,10 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101424.OrthogonalAction
 public import DartLean.Slop.RingTheorems.T_101424.PushoutTrace
-public import DartLean.Slop.Regular.EquivalentIdempotents
 public import DartLean.Slop.Annihilators.Rickart
-public import DartLean.Slop.RingProperties.P_49.Def
 public import DartLean.Slop.Matrix.CornerMetaProperty
+public import DartLean.Slop.ChainConditions.LocalIdempotents
+public import DartLean.Slop.RingProperties.P_48.Def
 
 @[expose] public section
 

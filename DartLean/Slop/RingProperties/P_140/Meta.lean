@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_140.Def
 public import DartLean.Slop.RingProperties.P_139.Meta
 public import DartLean.Slop.RingProperties.P_64.Meta
 public import DartLean.Slop.Completion.MarotLifting
-public import DartLean.Slop.NCAdicCompletion.PowerSeries
 
 @[expose] public section
 

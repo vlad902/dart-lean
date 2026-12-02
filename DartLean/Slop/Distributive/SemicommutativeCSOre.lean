@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Distributive.DistributiveHelpers
 public import DartLean.Slop.RingTheorems.T_100908
 public import DartLean.RingProperties.P_32.Def
-public import Mathlib.Tactic.LinearCombination
 
 @[expose] public section
 

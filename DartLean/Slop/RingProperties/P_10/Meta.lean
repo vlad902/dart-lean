@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_10.Def
-public import DartLean.Slop.Polynomial.ReducedPolynomial
 public import Mathlib.RingTheory.LocalProperties.Reduced
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Polynomial.PolynomialPowerSeriesPrime

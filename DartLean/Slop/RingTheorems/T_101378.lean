@@ -1,11 +1,10 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100551
 public import DartLean.Slop.RingTheorems.T_100522
 public import DartLean.Slop.RingTheorems.T_58
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.RingProperties.P_110.Meta
-public import DartLean.Slop.Injectivity.InjectiveHull
+public import DartLean.Slop.FPF.FPFNoetherianIndecomposableQF
 
 @[expose] public section
 

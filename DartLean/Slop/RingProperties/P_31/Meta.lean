@@ -4,7 +4,6 @@ public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.RingProperties.P_14.Meta
 public import DartLean.Slop.RingProperties.P_29.Meta
-public import DartLean.Slop.Products.PiIdealLattice
 
 @[expose] public section
 

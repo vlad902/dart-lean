@@ -2,11 +2,9 @@ module
 
 public import DartLean.Slop.Socle.VRing
 public import DartLean.Slop.RingProperties.P_75.Def
-public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.FPF.FPFSemiprimeMcCoy
 public import DartLean.Slop.RingTheorems.T_101293.BezoutMcCoyCorners
 
-import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

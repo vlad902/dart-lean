@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.Injectivity.Essential
-public import Mathlib.RingTheory.SimpleModule.Isotypic
-public import Mathlib.RingTheory.Noetherian.Basic
 
 @[expose] public section
 

@@ -1,8 +1,9 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101391
 public import DartLean.Slop.RingTheorems.T_100072
 public import DartLean.Slop.RingTheorems.T_77
+public import DartLean.Slop.FPF.LeftPIRFPF
+public import DartLean.Slop.RingTheorems.T_101385
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_149.P_23
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Completion.MvPowerSeriesComplete
 public import DartLean.Slop.Rings.R_149.KillX

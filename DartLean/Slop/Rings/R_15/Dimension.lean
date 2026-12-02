@@ -5,9 +5,10 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable
 public import Mathlib.SetTheory.Cardinal.Continuum
-public import DartLean.Slop.Dimension.BooleanIdempotentsGlobalDim
 public import DartLean.Slop.Endomorphism.AlmostDisjointProjections
 public import DartLean.Slop.Rings.R_15.P_17
+public import Mathlib.Tactic.ENatToNat
+public import TauCeti.RingTheory.CohenMacaulay.Ring
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101424.SocleTrace
 public import DartLean.Slop.ChainConditions.GoldieDimension
-public import Mathlib.LinearAlgebra.Projection
+public import Mathlib.RingTheory.SimpleModule.Isotypic
 
 @[expose] public section
 

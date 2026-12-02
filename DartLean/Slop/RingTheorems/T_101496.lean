@@ -8,9 +8,7 @@ public import DartLean.Slop.Excellence.J2LocalMaximalFG
 public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.ChainConditions.PFSymmetry
-public import DartLean.Slop.RingTheorems.T_100520
 public import DartLean.Slop.Modules.FinitelyCogenerated
-import DartLean.Slop.Excellence.UniversallyJapanese
 
 @[expose] public section
 

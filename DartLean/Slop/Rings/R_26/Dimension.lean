@@ -1,10 +1,10 @@
 module
 
-public import DartLean.Slop.Rings.R_26.Properties
 public import DartLean.Slop.Rings.R_26.Def
 public import DartLean.Slop.Rings.R_30.Dimension
 public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.Rings.R_26.Iso
 
 @[expose] public section
 

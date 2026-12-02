@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.RadicalFirstLayer
-public import DartLean.Slop.ChainConditions.JonahACCP
 public import DartLean.Slop.RingProperties.P_97.Meta
 public import DartLean.Slop.RingTheorems.T_388
 

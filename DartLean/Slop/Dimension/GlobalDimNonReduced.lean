@@ -5,7 +5,6 @@ public import DartLean.Slop.Polynomial.MvPolynomialSpanX
 public import DartLean.Slop.Dimension.GlobalDimIdealQuotient
 public import DartLean.Slop.Dimension.AuslanderFiltration
 public import DartLean.Slop.Dimension.OsofskyChainRingDimension
-public import DartLean.Slop.Dimension.WeakGlobalDimLocalization
 public import DartLean.Slop.RingProperties.P_167.Def
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.RingTheorems.T_58

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_58.Properties
 public import DartLean.Slop.Rings.R_58.Def
 public import Mathlib.Algebra.Order.Field.Power
 public import Mathlib.Analysis.Normed.Group.Basic

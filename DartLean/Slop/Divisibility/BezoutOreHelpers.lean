@@ -5,7 +5,7 @@ public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.ChainConditions.CampsDicks
 public import DartLean.Slop.RingTheorems.T_254
 public import DartLean.Slop.Radicals.LocalRingBasic
-public import DartLean.Slop.Localization.OreCentralMultiple
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 
 
 @[expose] public section

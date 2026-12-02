@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_101678.Saturation
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.Algebra.Module.Torsion.Prod
 
 @[expose] public section

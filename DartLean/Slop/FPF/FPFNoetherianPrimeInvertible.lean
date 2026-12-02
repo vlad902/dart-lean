@@ -7,8 +7,8 @@ public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_70.Def
-public import DartLean.Slop.Localization.OreCentralMultiple
 public import DartLean.Slop.Annihilators.SemiprimePIRBaer
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 
 @[expose] public section
 

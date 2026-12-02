@@ -3,12 +3,9 @@ module
 public import DartLean.Slop.Injectivity.FIInjectiveIZero
 public import DartLean.Slop.Injectivity.PInjectiveC2
 public import DartLean.Slop.CSContinuous.GoldieCSSymmetry
-public import DartLean.Slop.ChainConditions.UniformDimension
-public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.RingTheory.SimpleRing.Congr
 
 @[expose] public section
 

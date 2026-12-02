@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.RingProperties.P_24.Def
 public import DartLean.Slop.RingProperties.P_135.Def
 public import DartLean.Slop.Excellence.SemilocalGRingJ2

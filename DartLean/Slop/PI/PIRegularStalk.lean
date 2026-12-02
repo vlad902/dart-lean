@@ -1,7 +1,7 @@
 module
 
 public import Mathlib.Algebra.Ring.Subring.Basic
-public import Mathlib.Algebra.BigOperators.Fin
+public import Mathlib.Algebra.BigOperators.Ring.Finset
 
 /-! # The stalk lemma: a dense π-regular subring is everything
 

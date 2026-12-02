@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Rings.R_86.Grading
 public import DartLean.Slop.Dimension.SmallStaffordFlatDim
 public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
+public import DartLean.Slop.Rings.R_86.Coefficients
 
 @[expose] public section
 

@@ -4,8 +4,7 @@ public import DartLean.Slop.Matrix.MatrixColumnLength
 public import DartLean.Slop.Modules.SimpleModuleSurjectiveScalars
 public import DartLean.Slop.PI.SemiprimarySICornerDual
 public import DartLean.Slop.RingTheorems.T_100139
-public import DartLean.Slop.QuasiFrobenius.SemiprimaryINDualHelpers
-public import DartLean.Slop.RingTheorems.T_101458.Filtration
+public import DartLean.Slop.PI.CentralLayerCount
 
 @[expose] public section
 

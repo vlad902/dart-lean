@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.Injectivity.FIInjectiveAbelianUGP
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import DartLean.Slop.PI.PISurjective
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
-public import DartLean.Slop.RingTheorems.T_100138
 public import DartLean.Slop.RingTheorems.T_100595
 public import DartLean.Slop.Regular.IdempotentCancellation
 public import DartLean.Slop.Regular.RankFunction

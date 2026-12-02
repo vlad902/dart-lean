@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveMaxDuo
-public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 public import DartLean.Slop.Distributive.PIRDistributive
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.RingTheorems.T_101077

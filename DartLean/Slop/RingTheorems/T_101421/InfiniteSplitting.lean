@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.CSContinuous.CSHalving
 public import DartLean.Slop.RingTheorems.T_100721.CSSemiArtinianFUD
 public import DartLean.Slop.RingTheorems.T_101421.StrictGrowth
 public import DartLean.Slop.Socle.MaxRingOrthogonalIdempotents

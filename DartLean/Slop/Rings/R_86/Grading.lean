@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.Rings.R_86.Coefficients
+public import DartLean.Slop.Rings.R_86.Shadow
 
 @[expose] public section
 

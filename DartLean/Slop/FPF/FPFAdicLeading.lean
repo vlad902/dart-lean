@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
 public import Mathlib.RingTheory.SimpleRing.Congr
 public import DartLean.Slop.Injectivity.FaithPage
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import DartLean.Slop.Localization.GoldieQuotient
 
 /-! # Denominators and leading terms for adic filtrations -/
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Divisibility.BezoutOreHelpers
 public import DartLean.Slop.RingTheorems.T_101222
-public import Mathlib.Algebra.Module.Projective
 
 @[expose] public section
 

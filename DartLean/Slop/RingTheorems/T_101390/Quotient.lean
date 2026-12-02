@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100738.FaticoniQF
-public import DartLean.Slop.RingTheorems.T_120
 public import DartLean.Slop.RingTheorems.T_417
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 

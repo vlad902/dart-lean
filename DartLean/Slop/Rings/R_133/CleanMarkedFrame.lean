@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_133.CleanFrame
 public import DartLean.Slop.Rings.R_133.CleanFock
-import Mathlib.Data.Set.Finite.Basic
 
 @[expose] public section
 

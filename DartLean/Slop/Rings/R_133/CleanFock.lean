@@ -1,10 +1,10 @@
 module
 
 public import DartLean.Slop.Rings.R_133.Basis
-public import Mathlib.RingTheory.Algebraic.Basic
-public import Mathlib.LinearAlgebra.Pi
 import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.RingTheory.Algebraic.Defs
 
 @[expose] public section
 

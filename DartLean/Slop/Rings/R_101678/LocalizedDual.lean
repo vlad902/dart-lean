@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Colimit.Module
-public import Mathlib.Algebra.Algebra.RestrictScalars
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section

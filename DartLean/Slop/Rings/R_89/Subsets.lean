@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_89.Def
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import DartLean.Ring
 
 @[expose] public section
 

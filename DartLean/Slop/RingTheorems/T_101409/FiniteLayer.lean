@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101409.Terminal
+public import DartLean.Slop.FPF.FPFAdicLayers
 
 @[expose] public section
 

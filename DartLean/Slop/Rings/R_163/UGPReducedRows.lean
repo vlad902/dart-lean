@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_163.UGPWordRows
 public import Mathlib.Algebra.Module.Projective
+public import Mathlib.LinearAlgebra.StdBasis
 
 @[expose] public section
 

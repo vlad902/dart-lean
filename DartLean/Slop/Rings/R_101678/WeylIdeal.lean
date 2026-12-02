@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_66.MatrixPrincipal
-public import DartLean.Slop.Rings.R_66.Stafford
 
 @[expose] public section
 

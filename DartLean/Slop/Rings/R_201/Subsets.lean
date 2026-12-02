@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_201.Def
-public import DartLean.Slop.Matrix.QuaternionMatrixSubsets
 public import DartLean.Slop.Rings.R_201.ReducedNorm
 
 @[expose] public section

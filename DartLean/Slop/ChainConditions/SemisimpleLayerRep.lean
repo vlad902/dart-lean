@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.ChainConditions.GoldieDimension
-public import DartLean.Slop.ChainConditions.UniformDimension
 public import DartLean.Slop.Divisibility.BezoutIdempotents
 public import DartLean.Slop.RingProperties.P_85.Def
 

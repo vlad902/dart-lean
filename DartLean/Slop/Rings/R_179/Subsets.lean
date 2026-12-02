@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.Socle.MinIdealSocle
 public import DartLean.Slop.Rings.R_179.Def

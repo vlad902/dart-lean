@@ -8,7 +8,6 @@ public import DartLean.Slop.Dimension.AlephOneBooleanIdeal
 public import DartLean.Slop.RingTheorems.T_100034
 public import DartLean.Slop.RingTheorems.T_100384
 public import DartLean.Slop.RingTheorems.T_100603
-public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
 
 @[expose] public section
 

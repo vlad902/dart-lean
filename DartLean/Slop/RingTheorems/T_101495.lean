@@ -3,11 +3,8 @@ module
 public import DartLean.RingProperties.P_24.Def
 public import DartLean.Slop.RingProperties.P_145.Def
 public import DartLean.Slop.Excellence.J2LocalMaximalFG
-public import DartLean.Slop.Excellence.J2NoetherianHelpers
 public import DartLean.Slop.CommutativeAlgebra.GoldmanNotDimTwo
-public import DartLean.Slop.CommutativeAlgebra.GoldmanDVR
 public import DartLean.Slop.Valuation.FGCSemilocal
-import DartLean.Slop.Excellence.UniversallyJapanese
 
 @[expose] public section
 

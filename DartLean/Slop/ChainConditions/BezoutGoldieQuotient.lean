@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Divisibility.BezoutIdempotents
-public import DartLean.Slop.Divisibility.BezoutGoldieOreHelpers
 public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
-public import DartLean.Slop.ChainConditions.GoldieSemiprime
 public import DartLean.Slop.Radicals.PrimeRadical
 public import DartLean.Slop.Radicals.FisherNilSubring
 public import DartLean.Slop.Socle.MarkovMaxPICoreRing

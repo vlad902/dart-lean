@@ -4,7 +4,6 @@ public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_97.Def
 public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Products.PiChainConditions
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Radicals.Amitsur
 
 @[expose] public section

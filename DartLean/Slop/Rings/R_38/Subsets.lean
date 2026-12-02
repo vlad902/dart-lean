@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_38.Properties
 public import DartLean.Slop.Rings.R_38.Def
 public import DartLean.Slop.Idealization.SkewSquareZeroNilpotents
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Radicals.JacobsonKerNil
 public import DartLean.Slop.Idealization.SkewSquareZeroSocle
 
 @[expose] public section

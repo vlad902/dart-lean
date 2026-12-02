@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_21.Def
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Radicals.Amitsur
 public import DartLean.Slop.Products.PiChainConditions
 

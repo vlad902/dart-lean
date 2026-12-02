@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_163.ACCPNormal
 public import DartLean.Slop.Rings.R_163.UGPPaths
-public import Mathlib.Algebra.MonoidAlgebra.Module
 public import DartLean.Slop.Rings.R_163.P_88
 public import DartLean.Slop.Rings.R_163.Subsets
 public import DartLean.Slop.RingProperties.P_157.Def

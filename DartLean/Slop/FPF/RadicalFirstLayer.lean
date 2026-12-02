@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.RadicalWidth
-public import Mathlib.Data.Matrix.Basis
 
 /-! # First radical layer tests for FPF stable finiteness
 

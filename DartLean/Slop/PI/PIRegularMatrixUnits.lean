@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_46.Def
 public import Mathlib.RingTheory.Jacobson.Ideal
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.RingTheory.Nilpotent.Basic
 
 /-! # Matrix units in semiprimitive π-regular rings

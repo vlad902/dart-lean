@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.RingProperties.P_158.Def
 public import DartLean.Slop.QuasiFrobenius.DualRing
+import DartLean.Slop.RingTheorems.T_100278
 
 @[expose] public section
 
@@ -41,14 +42,6 @@ and `e g = g`, so `n := g - e` squares to zero and `w := 1 + n` is a unit with `
 Hence `a = b s = b e s = b x = b g v⁻¹ = b e w v⁻¹ = b (w v⁻¹)`. -/
 
 variable {R : Type u} [Ring R]
-
-open P158 in
-/-- In an IC ring every regular element is unit-regular (Khurana–Lam). -/
-theorem regUReg_of_P_158 (hic : P_158 R) : RegUReg R := by
-  have h0 : ICMod R R := hic
-  have h2 : RegUReg Rᵐᵒᵖ :=
-    RegUReg.of_mulEquiv (RingEquiv.moduleEndSelf R).symm.toMulEquiv h0.regUReg_end
-  exact RegUReg.of_mulEquiv (MulEquiv.opOp R).symm h2.op
 
 open P158 in
 /-- Core computation: in a ring where every regular element is unit-regular, if `Ra = Rb` and

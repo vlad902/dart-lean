@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_174.Splitting
-public import Mathlib.RingTheory.Algebraic.Integral
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.LinearAlgebra.Basis.VectorSpace
-import Mathlib.Tactic.Module
-import Mathlib.Logic.Equiv.Nat
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

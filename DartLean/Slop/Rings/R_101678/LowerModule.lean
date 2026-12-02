@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_101678.MatrixBimodule
 public import DartLean.Slop.Rings.R_101678.PolynomialBlocks
-public import Mathlib.LinearAlgebra.Pi
 
 @[expose] public section
 

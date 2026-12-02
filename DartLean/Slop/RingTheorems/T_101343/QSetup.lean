@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100738
-public import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
 

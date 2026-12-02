@@ -2,11 +2,9 @@ module
 
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.ChainConditions.GoldiePIRStructure
-public import DartLean.Slop.Radicals.PrimeRadicalOp
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
-public import DartLean.Slop.Regular.StablyFiniteLifting
-public import DartLean.Slop.RingTheorems.T_100303
-public import Mathlib.GroupTheory.OrderOfElement
+public import DartLean.Slop.Duo.YuQuasiDuo
+public import DartLean.Slop.Radicals.PrimeRadical
 
 @[expose] public section
 

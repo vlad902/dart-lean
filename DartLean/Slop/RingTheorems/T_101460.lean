@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_44.Def
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_81.Meta
-public import Mathlib.Basic.Countable.Basic
 
 /-! # Countable Kasch rings have invariant basis number
 

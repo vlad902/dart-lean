@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_114.Subsets
 public import DartLean.Slop.Socle.LoewyJacobsonPower
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
 public import DartLean.Slop.Dimension.FiniteRingComputations
 
 @[expose] public section

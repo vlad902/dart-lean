@@ -2,16 +2,12 @@ module
 
 public import DartLean.Slop.FPF.LeftPIRRightFPFPrime
 public import DartLean.Slop.FPF.LeftPIRRightFPFPrimary
-public import DartLean.Slop.Divisibility.LeftPIRCoherent
-public import DartLean.Slop.NewMetaProperties.MP_100001
 public import DartLean.Slop.RingProperties.P_66.Meta
-public import DartLean.RingTheorems.T_8
 public import DartLean.Slop.RingTheorems.T_94
 public import DartLean.Slop.RingTheorems.T_162
 public import DartLean.Slop.RingTheorems.T_106
 public import DartLean.Slop.RingTheorems.T_49
 public import DartLean.Slop.RingTheorems.T_221
-public import DartLean.Slop.RingTheorems.T_120
 public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.RingTheorems.T_101296
 public import DartLean.Slop.RingTheorems.T_101202
@@ -20,6 +16,9 @@ public import DartLean.Slop.RingTheorems.T_552
 public import DartLean.Slop.RingTheorems.T_100171
 public import DartLean.Slop.RingTheorems.T_100870
 public import DartLean.Slop.RingTheorems.T_100353
+public import DartLean.Slop.PIRPrimaryOre.Basic
+public import DartLean.Slop.RingTheorems.T_100738
+public import DartLean.Slop.RingTheorems.T_606
 
 @[expose] public section
 

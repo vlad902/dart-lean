@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101157
 public import DartLean.Slop.Excellence.J2LocalDomainHelpers
 public import DartLean.Slop.Modules.CoherentRules
-public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 
 @[expose] public section
 

@@ -1,9 +1,5 @@
 module
 
-public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.Radicals.MatrixJacobson
-public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.FPF.FPFPiRegular
 public import DartLean.Slop.PI.PIRegularStalk
 public import DartLean.Slop.Regular.ExchangeMaximalBadIdeal

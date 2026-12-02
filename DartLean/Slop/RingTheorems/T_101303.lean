@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
-public import DartLean.Slop.RingProperties.P_24.Meta
-public import DartLean.Slop.RingProperties.P_71.Meta
 public import DartLean.Slop.RingTheorems.T_100522
 public import DartLean.Slop.RingTheorems.T_101303.Prime
 

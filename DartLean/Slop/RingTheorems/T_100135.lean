@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.RingProperties.P_64.Def
-public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.ChainConditions.GinnMoss
 

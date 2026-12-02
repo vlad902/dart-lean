@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_101715.Ideals
 public import DartLean.Slop.Injectivity.Essential
-public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.RingTheory.OreLocalization.OreSet
 
 @[expose] public section

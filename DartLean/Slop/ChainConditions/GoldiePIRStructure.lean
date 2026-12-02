@@ -1,18 +1,14 @@
 module
 
 public import DartLean.Slop.ChainConditions.PIRKrullIntersection
-public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.RingProperties.P_9.Def
 public import Mathlib.Order.Irreducible
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
 public import DartLean.Slop.RingTheorems.T_10
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
 public import DartLean.Slop.ChainConditions.Semiperfect
-public import DartLean.Slop.Radicals.TNilpotent
 public import DartLean.RingProperties.P_20.Def
 public import DartLean.Slop.RingProperties.P_105.Def
-public import Mathlib.RingTheory.HopkinsLevitzki
 
 @[expose] public section
 

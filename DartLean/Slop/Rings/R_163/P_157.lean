@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_163.UGPSandwich
-public import Mathlib.Data.Fin.VecNotation
 
 @[expose] public section
 

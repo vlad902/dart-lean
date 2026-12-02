@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Rings.R_30.Socle
 public import DartLean.Slop.Rings.R_30.ToInt
-public import DartLean.Slop.Localization.OreCentralMultiple
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 
 @[expose] public section
 

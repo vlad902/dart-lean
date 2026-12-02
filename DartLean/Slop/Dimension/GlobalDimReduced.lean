@@ -6,8 +6,6 @@ public import DartLean.RingProperties.P_71.Def
 public import DartLean.RingProperties.P_116.Def
 public import DartLean.Slop.RingTheorems.T_267
 public import DartLean.Slop.RingTheorems.T_405
-public import DartLean.Slop.Dimension.WeakGlobalDimLocalization
-public import DartLean.Slop.Dimension.ArtinianLocalGlobalDim
 public import Mathlib.RingTheory.MvPolynomial.Localization
 public import MathlibPRs.PR29703.RingTheory.RegularLocalRing.Syzygy
 public import MathlibPRs.PR29802.RingTheory.RegularLocalRing.Localization

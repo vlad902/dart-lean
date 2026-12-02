@@ -1,11 +1,8 @@
 module
 
 public import DartLean.Slop.Injectivity.FIAccQF
-public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_78
 public import DartLean.Slop.RingTheorems.T_91
-public import DartLean.Slop.RingTheorems.T_116
-public import DartLean.Slop.RingTheorems.T_160
 public import DartLean.Slop.RingTheorems.T_101384
 
 @[expose] public section

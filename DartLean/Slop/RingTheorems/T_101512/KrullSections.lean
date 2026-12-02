@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_130.Def
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 @[expose] public section
 

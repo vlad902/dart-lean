@@ -3,7 +3,6 @@ module
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Radicals.Amitsur
 public import DartLean.Slop.Framework.LocalMetaProperty
 

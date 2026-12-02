@@ -7,8 +7,8 @@ public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
 public import Mathlib.LinearAlgebra.Matrix.Notation
-public import DartLean.Slop.Localization.OreCentralMultiple
 public import DartLean.Slop.Localization.OreOfRegularUnits
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 
 @[expose] public section
 

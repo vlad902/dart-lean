@@ -5,7 +5,6 @@ public import DartLean.Slop.QuasiFrobenius.KaschACCPHelpers
 public import DartLean.Slop.Duo.DuoINPerfect
 public import DartLean.Slop.RingProperties.P_20.Meta
 public import DartLean.Slop.RingProperties.P_63.Meta
-public import DartLean.Slop.RingProperties.P_91.Meta
 public import Mathlib.LinearAlgebra.Center
 
 @[expose] public section

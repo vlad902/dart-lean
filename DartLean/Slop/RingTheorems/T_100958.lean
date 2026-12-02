@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_5.Def
 public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.Modules.ProjectiveQuotientTransfer
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.Matrix.RegularContinuousCorners
 public import DartLean.Slop.CSContinuous.CSRegularClosureChain
@@ -16,8 +15,6 @@ public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Regular.RegularCountablyGenerated
 public import DartLean.Slop.RingTheorems.T_94
 public import DartLean.Slop.RingTheorems.T_105
-public import DartLean.Slop.RingTheorems.T_116
-public import DartLean.Slop.RingTheorems.T_138
 public import DartLean.Slop.RingTheorems.T_157
 public import DartLean.Slop.RingTheorems.T_100238
 public import DartLean.Slop.RingTheorems.T_101421

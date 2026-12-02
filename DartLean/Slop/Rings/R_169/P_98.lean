@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Rings.R_169.Structure
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

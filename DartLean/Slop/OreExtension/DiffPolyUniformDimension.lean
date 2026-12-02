@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.OreExtension.DiffPolyLift
 public import DartLean.Slop.OreExtension.DifferentialPolynomialDegree
 public import DartLean.Slop.ChainConditions.UniformDimPi
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
-public import DartLean.Slop.Annihilators.Singular
-public import Mathlib.LinearAlgebra.DFinsupp
 
 @[expose] public section
 

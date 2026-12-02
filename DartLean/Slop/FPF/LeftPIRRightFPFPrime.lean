@@ -3,13 +3,12 @@ module
 public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
-public import DartLean.Slop.PIRPrimaryOre.Basic
-public import DartLean.Slop.RingTheorems.T_606
-public import DartLean.Slop.RingTheorems.T_253
-public import DartLean.Slop.RingTheorems.T_116
-public import DartLean.Slop.RingTheorems.T_100738
 public import DartLean.Slop.RingTheorems.T_10
-public import DartLean.Slop.RingTheorems.T_29
+public import DartLean.Slop.RingProperties.P_73.Def
+public import Mathlib.Algebra.Torsor.Defs
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.RingTheory.HopkinsLevitzki
+public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 

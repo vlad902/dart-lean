@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_133.Basis
 public import DartLean.Slop.Matrix.Corner
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

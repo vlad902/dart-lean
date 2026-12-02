@@ -1,11 +1,11 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100621
-public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 public import DartLean.Slop.Injectivity.FIInjective
-public import DartLean.Slop.Matrix.CornerSimple
 public import DartLean.Slop.Regular.BaerRegularDedekindFiniteHelpers
 public import DartLean.RingProperties.P_4.Def
+public import DartLean.Slop.RingProperties.P_107.Def
+public import DartLean.Slop.RingProperties.P_11.Def
 
 @[expose] public section
 

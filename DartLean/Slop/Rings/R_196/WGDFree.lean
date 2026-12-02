@@ -3,6 +3,8 @@ module
 public import DartLean.Slop.Rings.R_196.WGDBase
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraGlobalDim
 public import Mathlib.LinearAlgebra.FreeAlgebra
+public import DartLean.Slop.Rings.R_196.Basic
+public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 @[expose] public section
 

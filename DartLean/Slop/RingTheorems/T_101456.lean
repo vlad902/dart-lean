@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.CSContinuous.SemiregularCSQuotient
 public import DartLean.Slop.FPF.FPFOppositeCS
 public import DartLean.Slop.Regular.CentralProperInfiniteness
-public import DartLean.Slop.RingTheorems.T_460
 
 @[expose] public section
 

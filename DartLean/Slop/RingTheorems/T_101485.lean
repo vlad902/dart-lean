@@ -6,9 +6,6 @@ public import DartLean.Slop.RingProperties.P_171.Def
 public import DartLean.Slop.RingProperties.P_172.Def
 public import DartLean.Slop.RingTheorems.T_100950
 public import DartLean.Slop.RingTheorems.T_228
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.RingTheory.Localization.Away.Basic
-public import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain
 
 @[expose] public section
 

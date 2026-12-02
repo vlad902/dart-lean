@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.RingTheorems.T_120
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.Order.WellFounded
 
 @[expose] public section
 

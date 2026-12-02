@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFOppositeCS
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.RingTheorems.T_100652
 public import DartLean.Slop.RingTheorems.T_101449.HullDescent
 public import DartLean.Slop.RingTheorems.T_101449.InjectiveEndQuotient

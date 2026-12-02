@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.CoherentPIRadical
 public import DartLean.Slop.Distributive.DistributivePiRegularHelpers
-public import DartLean.Slop.Annihilators.CentralCover
 
 @[expose] public section
 

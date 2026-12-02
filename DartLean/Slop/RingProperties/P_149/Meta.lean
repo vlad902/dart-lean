@@ -2,9 +2,9 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.Slop.Matrix.Morita
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Tactic.Continuity.Init
 
 @[expose] public section
 

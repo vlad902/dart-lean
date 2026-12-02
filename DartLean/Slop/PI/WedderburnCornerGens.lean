@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.PI.MixedDivisionLayerCount
 public import DartLean.Slop.PI.WedderburnLayerCorners
 public import DartLean.Slop.PI.SemiprimarySICornerDualMatrix
 

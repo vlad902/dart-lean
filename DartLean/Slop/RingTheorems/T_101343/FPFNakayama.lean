@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101343.OrderBlock
-public import DartLean.Slop.RingProperties.P_79.Def
 
 @[expose] public section
 

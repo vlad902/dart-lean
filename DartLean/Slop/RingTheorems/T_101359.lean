@@ -7,7 +7,6 @@ public import DartLean.RingProperties.P_63.Def
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_88.Def
-public import Mathlib.RingTheory.HopkinsLevitzki
 
 @[expose] public section
 

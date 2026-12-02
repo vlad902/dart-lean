@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Socle.SubsetsOpposite
 public import DartLean.Slop.Rings.R_151.Coordinates
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import Mathlib.Tactic.Linter.Style

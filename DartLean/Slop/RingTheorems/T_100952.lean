@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100645
-public import DartLean.Slop.RingTheorems.T_100980
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.RingTheorems.T_100144

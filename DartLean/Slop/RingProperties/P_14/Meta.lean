@@ -3,10 +3,10 @@ module
 public import DartLean.Slop.NCAdicCompletion.Engines
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_14.Def
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Framework.LocalizationMetaProperty
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Framework.ZeroRingWitness
+public import DartLean.Slop.Matrix.Corner
 
 @[expose] public section
 

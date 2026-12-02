@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_216.Basic
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Polynomial.MvPolynomialSqZeroDims
-public import DartLean.Slop.ChainConditions.UdimRingEquiv
 
 @[expose] public section
 

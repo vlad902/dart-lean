@@ -4,9 +4,13 @@ public import DartLean.Slop.Rings.R_94.Def
 public import DartLean.Slop.Radicals.RadicalShape
 public import DartLean.Slop.Products.PiNilpotencyIndex
 public import DartLean.Slop.Socle.Socle
-public import DartLean.Slop.Annihilators.CommAlgebraSubsets
-public import Mathlib.Analysis.Normed.Field.Lemmas
 public import DartLean.Slop.Socle.SubsetsOpposite
+public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

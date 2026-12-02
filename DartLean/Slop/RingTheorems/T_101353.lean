@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Injectivity.FIInjectiveDisjointSup
-public import DartLean.Slop.Injectivity.Essential
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.RingProperties.P_80.Def
 

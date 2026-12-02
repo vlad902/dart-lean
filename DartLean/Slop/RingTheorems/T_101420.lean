@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Modules.HereditaryProductAnnihilators
 public import DartLean.Slop.Localization.HereditaryOre
-public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.RingProperties.P_21.Def
 
 @[expose] public section

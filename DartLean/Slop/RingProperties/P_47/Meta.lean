@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.Regular.StableRange
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.RingProperties.P_47.MatrixExchange
 public import DartLean.Slop.PowerSeries.PowerSeriesRegular
 public import DartLean.Slop.NCAdicCompletion.Engines

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveRightGoldie
-public import DartLean.Slop.Distributive.DistributiveNilpotents
 
 @[expose] public section
 

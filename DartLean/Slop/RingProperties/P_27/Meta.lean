@@ -2,10 +2,10 @@ module
 
 public import DartLean.Slop.NCAdicCompletion.Engines
 public import DartLean.RingMetaProperty
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.Regular.StableRangeMatrix
 public import DartLean.Slop.PowerSeries.PowerSeriesRegular
+public import DartLean.Slop.Matrix.Corner
 
 
 @[expose] public section

@@ -1,19 +1,22 @@
 module
 
 public import DartLean.Slop.RingProperties.P_31.Def
-public import DartLean.Slop.PI.PIVRing
-public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.QuasiFrobenius.NakayamaKasch
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
 public import DartLean.Slop.Socle.MarkovMaxPICoreLocal
-public import DartLean.Slop.RingTheorems.T_101241
 public import DartLean.Slop.RingTheorems.T_153
 public import DartLean.Slop.RingTheorems.T_214
 public import DartLean.Slop.RingTheorems.T_387
 public import DartLean.Slop.RingTheorems.T_577
 public import DartLean.Slop.RingTheorems.T_68
+public import DartLean.Slop.QuasiFrobenius.CountableCogeneratorMax
+public import DartLean.Slop.Socle.VRingSimpleInjective
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 /-! # Countable cogenerator rings with regular top
 

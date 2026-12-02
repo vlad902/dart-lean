@@ -1,14 +1,11 @@
 module
 
-public import Mathlib.Algebra.Module.Equiv.Basic
-public import Mathlib.Algebra.Module.Submodule.Ker
-public import Mathlib.LinearAlgebra.Prod
-public import Mathlib.LinearAlgebra.GeneralLinearGroup.Basic
-public import DartLean.Slop.Matrix.MatrixFinTwo
-public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.Rings.R_133.Basis
-import Mathlib.Tactic.Abel
 import Mathlib.Tactic.NoncommRing
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.LinearAlgebra.DFinsupp
+public import Mathlib.LinearAlgebra.Matrix.Notation
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

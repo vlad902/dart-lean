@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingTheorems.T_100278
 public import DartLean.Slop.RingTheorems.T_100817
 public import DartLean.Slop.RingTheorems.T_460
-public import DartLean.Slop.RingTheorems.T_471
 
 @[expose] public section
 

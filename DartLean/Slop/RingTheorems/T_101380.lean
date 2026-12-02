@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_97.Def
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.Valuation.AlmostMaximal
 public import DartLean.Slop.Valuation.FGCDecomposition
-public import Mathlib.RingTheory.Ideal.MinimalPrime.Localization
 
 @[expose] public section
 

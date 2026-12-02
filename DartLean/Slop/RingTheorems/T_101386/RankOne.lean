@@ -2,7 +2,6 @@ module
 
 public import Mathlib.SetTheory.Ordinal.FixedPointApproximants
 public import Mathlib.RingTheory.SimpleModule.Isotypic
-public import Mathlib.LinearAlgebra.DFinsupp
 
 @[expose] public section
 

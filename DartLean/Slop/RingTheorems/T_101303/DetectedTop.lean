@@ -1,10 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_24.Def
-public import DartLean.Slop.Modules.QuotientModuleBridge
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.RingTheory.Finiteness.Cardinality
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 

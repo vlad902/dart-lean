@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_117.Def
 public import DartLean.Slop.Products.PiSpectrum
 public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerCommQuotient
-public import DartLean.Slop.PowerSeries.PowerSeriesCohenMacaulay
 public import DartLean.Slop.CommutativeAlgebra.CohenMacaulayCompletionIdeal
 public import MathlibPRs.PR28599.RingTheory.CohenMacaulay.Polynomial
 

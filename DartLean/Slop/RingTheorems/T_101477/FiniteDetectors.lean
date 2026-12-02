@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101384
-public import DartLean.Slop.Injectivity.PInjectiveSingular
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
-public import DartLean.RingProperties.P_20.Def
 public import DartLean.Slop.RingProperties.P_74.Def
 
 @[expose] public section

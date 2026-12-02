@@ -3,9 +3,9 @@ module
 public import DartLean.Slop.NCAdicCompletion.Engines
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_43.Def
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Completion.AdicCompletionEngines
 public import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Tactic.Continuity.Init
 
 @[expose] public section
 

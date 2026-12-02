@@ -10,7 +10,6 @@ public import DartLean.Slop.Framework.CountabilityTools
 public import DartLean.Slop.Rings.R_56.Def
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_157.Def
-public import DartLean.RingProperties.P_63.Def
 public import DartLean.Slop.Rings.R_56.SOpNoetherian
 public import DartLean.Slop.Rings.R_56.RescoTensor
 public import DartLean.Slop.Idealization.JohnsTrivialExtension

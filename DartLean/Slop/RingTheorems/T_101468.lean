@@ -3,12 +3,9 @@ module
 public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.RingProperties.P_54.Def
-public import DartLean.Slop.Excellence.FieldExcellent
 public import DartLean.Slop.RingTheorems.T_100370
 public import DartLean.Slop.RingTheorems.T_100708.FieldIdempotentJ0
 public import DartLean.Slop.RingTheorems.T_101415.Spectrum
-public import Mathlib.RingTheory.LocalProperties.Reduced
-public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
 @[expose] public section
 

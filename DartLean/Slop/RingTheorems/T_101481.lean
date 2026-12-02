@@ -4,6 +4,7 @@ public import DartLean.Slop.RingTheorems.T_101479.SocleBlocks
 public import DartLean.Slop.RingTheorems.T_100883
 public import DartLean.Slop.RingTheorems.T_29
 public import DartLean.Slop.RingTheorems.T_30
+public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 
 @[expose] public section
 

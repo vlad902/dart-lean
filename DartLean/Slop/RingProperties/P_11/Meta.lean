@@ -2,9 +2,9 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_11.Def
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Polynomial.PolynomialPowerSeriesPrime
+public import DartLean.Slop.Matrix.Corner
 
 @[expose] public section
 

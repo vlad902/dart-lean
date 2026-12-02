@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_165.Def
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import DartLean.Ring
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 @[expose] public section
 

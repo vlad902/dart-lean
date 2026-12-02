@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_30.Def
-public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.FPF.FPFSimpleTop
 
 /-! # `T_101336` — semiregular ∧ right FPF ∧ left coherent ∧ top simple ⟹ top simple Artinian

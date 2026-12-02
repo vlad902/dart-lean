@@ -3,9 +3,9 @@ module
 public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.CSContinuous.SemiperfectContinuous
 public import DartLean.Slop.CSContinuous.QuasiContinuousSemiperfect
-public import DartLean.Slop.RingTheorems.T_102
 public import DartLean.Slop.RingTheorems.T_138
 public import DartLean.Slop.RingTheorems.T_151
+public import DartLean.Slop.RingProperties.P_25.Def
 
 @[expose] public section
 

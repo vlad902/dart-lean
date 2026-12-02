@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingTheorems.T_101421.Selectors
 public import DartLean.Slop.RingTheorems.T_101423
 public import DartLean.Slop.RingTheorems.T_100046
+public import DartLean.Slop.RingTheorems.T_460
 
 @[expose] public section
 

@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101424.LocalSupports
+public import DartLean.Slop.Regular.EquivalentIdempotents
 
 @[expose] public section
 

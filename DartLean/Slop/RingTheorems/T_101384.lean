@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Injectivity.PInjectiveAnnihilatorACC
 public import DartLean.Slop.Injectivity.PInjectiveArtinian
 public import DartLean.Slop.Injectivity.IkedaDuality
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.RingProperties.P_21.Def
 
 @[expose] public section

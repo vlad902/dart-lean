@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.Injectivity.FIIZeroFrame
 public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
-public import Mathlib.Algebra.Ring.GeomSum
 
-import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
 

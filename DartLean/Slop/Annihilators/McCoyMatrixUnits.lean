@@ -6,8 +6,8 @@ public import DartLean.Slop.RingProperties.P_49.Def
 public import DartLean.Slop.RingTheorems.T_100262
 public import DartLean.Slop.Radicals.AbelianPIRTwoPrimal
 public import DartLean.Slop.Divisibility.PIRGoldieDecomposition
-public import DartLean.Slop.RingTheorems.T_100292
 public import DartLean.Slop.Annihilators.McCoyTools
+public import DartLean.Slop.ChainConditions.GoldieSemiprime
 
 @[expose] public section
 

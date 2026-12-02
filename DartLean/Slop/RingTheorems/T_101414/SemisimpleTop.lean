@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.FPF.FPFPInjectiveTop
-public import Mathlib.Data.Fintype.Pigeonhole
+public import DartLean.RingProperties.P_24.Def
+public import DartLean.Slop.RingProperties.P_79.Def
 
 @[expose] public section
 

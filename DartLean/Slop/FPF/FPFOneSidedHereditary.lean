@@ -1,12 +1,9 @@
 module
 
 public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
-public import Mathlib.Algebra.Algebra.Operations
 public import DartLean.Slop.PI.PISemiprimeNoetherian
 public import DartLean.Slop.QuasiFrobenius.OsofskyPF
-public import Mathlib.RingTheory.Finiteness.Projective
 public import DartLean.Slop.Injectivity.FaithPage
-public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import DartLean.Slop.NCAdicCompletion.Op
 
 /-! # Projectivity, heredity and FPF symmetry from one-sided FPF -/

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 

@@ -1,17 +1,16 @@
 module
 
 public import DartLean.Slop.Rings.R_174.Def
-public import Mathlib.RingTheory.Algebraic.Integral
 public import DartLean.Slop.Matrix.MatrixFinTwo
 import DartLean.Slop.RingTheorems.T_94
 import DartLean.Slop.RingTheorems.T_104
 import DartLean.Slop.RingTheorems.T_122
-import Mathlib.RingTheory.HopkinsLevitzki
-import Mathlib.RingTheory.IntegralClosure.IsIntegral.Basic
-import Mathlib.Tactic.NoncommRing
 public import DartLean.RingProperties.P_52.Def
 import DartLean.Slop.Rings.R_174.PairedChangeOfBasis
 import DartLean.Slop.Rings.R_174.TwoGood
+public import Mathlib.Algebra.Order.Field.Basic
+public import Mathlib.RingTheory.Algebraic.Defs
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

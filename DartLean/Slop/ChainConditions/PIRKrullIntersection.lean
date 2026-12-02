@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.PrincipalIdealDomain
-public import Mathlib.Order.OrderIsoNat
 
 @[expose] public section
 

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_117.Def
 public import DartLean.Slop.MonoidAlgebra.OrderedGroupAlgebraJacobson
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
+public import DartLean.Ring
 
 @[expose] public section
 

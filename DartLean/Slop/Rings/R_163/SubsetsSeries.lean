@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Ring
 public import DartLean.Slop.Rings.R_163.UGPNilpotent
 
 @[expose] public section

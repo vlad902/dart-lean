@@ -1,20 +1,7 @@
 module
 
-public import DartLean.Slop.Localization.GoldieQuotient
-public import Mathlib.RingTheory.OreLocalization.Ring
-public import Mathlib.RingTheory.Artinian.Module
-public import DartLean.Slop.Localization.OreCentralMultiple
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.RingTheory.SimpleRing.Congr
 public import DartLean.Slop.Matrix.MatrixColumnLength
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
-public import Mathlib.Data.Matrix.PEquiv
 public import DartLean.Slop.FPF.FPFAdicLeading
-public import Mathlib.Algebra.Module.Bimodule
-public import Mathlib.RingTheory.Finiteness.Projective
-public import Mathlib.LinearAlgebra.InvariantBasisNumber
-public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
-public import Mathlib.RingTheory.Noetherian.Orzech
 
 /-! # Adic layers of a maximal ideal and their localizations -/
 

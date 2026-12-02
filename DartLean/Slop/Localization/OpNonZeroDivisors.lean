@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
-public import Mathlib.Algebra.GroupWithZero.Opposite
 
 @[expose] public section
 

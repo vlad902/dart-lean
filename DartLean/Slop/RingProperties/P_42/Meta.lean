@@ -6,7 +6,6 @@ public import DartLean.Slop.Regular.StablyFinite
 public import DartLean.Slop.Matrix.CornerMorita
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Framework.FiniteTypeMetaProperty
-public import DartLean.Slop.Matrix.Morita
 
 @[expose] public section
 

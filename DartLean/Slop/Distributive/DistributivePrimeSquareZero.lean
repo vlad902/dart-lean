@@ -1,10 +1,7 @@
 module
 
 public import DartLean.Slop.Distributive.DistributiveHelpers
-public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.RingProperties.P_8.Def
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 
 @[expose] public section
 

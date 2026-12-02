@@ -1,11 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_163.UGPPaths
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.LinearAlgebra.DFinsupp
 
 @[expose] public section
 

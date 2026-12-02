@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101409.FiniteLayer
 public import DartLean.Slop.RingTheorems.T_101409.Pierce
 public import DartLean.Slop.RingTheorems.T_27
-public import DartLean.Slop.Framework.QuotientCorrespondence
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Radicals.FisherNilSubring
 public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.RingProperties.P_104.Def
 public import DartLean.Slop.Distributive.PIRDistributive
 

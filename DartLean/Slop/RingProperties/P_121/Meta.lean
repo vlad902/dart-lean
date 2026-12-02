@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_121.Def
 public import DartLean.Slop.Products.PiSpectrum
 public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerCommQuotient
-public import DartLean.Slop.PowerSeries.PowerSeriesGorenstein
 public import DartLean.Slop.CommutativeAlgebra.GorensteinCompletionIdeal
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Operations

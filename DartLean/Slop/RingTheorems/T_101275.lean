@@ -1,10 +1,6 @@
 module
 
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
-public import DartLean.Slop.RingTheorems.T_157
-public import DartLean.Slop.RingTheorems.T_158
-public import DartLean.Slop.RingTheorems.T_160
-public import DartLean.Slop.RingTheorems.T_100348
 public import DartLean.Slop.RingTheorems.T_100139
 public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingTheorems.T_100363

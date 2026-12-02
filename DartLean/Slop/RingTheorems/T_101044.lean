@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.Socle.LoewySeries
 public import DartLean.Slop.RingTheorems.T_101043
-public import Mathlib.RingTheory.HopkinsLevitzki
 
 
 @[expose] public section

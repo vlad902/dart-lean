@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101298.PeirceIdeal
-public import DartLean.Slop.RingProperties.P_88.Def
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingTheorems.T_120
-public import Mathlib.Order.WellFounded
 
 @[expose] public section
 

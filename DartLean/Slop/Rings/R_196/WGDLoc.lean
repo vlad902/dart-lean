@@ -1,8 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_196.WGDFree
-public import Mathlib.RingTheory.Flat.Basic
 public import Mathlib.LinearAlgebra.Dual.Lemmas
+public import Batteries.Tactic.Lint.Basic
+public import Batteries.Tactic.Lint.Misc
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_100528
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import DartLean.Slop.ChainConditions.UniformDimPi
 
 /-! # Regularity in semiperfect FPF rings with nil singular ideal
 

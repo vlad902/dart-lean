@@ -1,18 +1,6 @@
 module
 
-public import DartLean.RingProperties.P_67.Def
-public import DartLean.Slop.RingProperties.P_86.Def
-public import DartLean.Slop.RingProperties.P_94.Def
-public import DartLean.Slop.Divisibility.BezoutGoldieOreHelpers
-public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
-public import DartLean.Slop.ChainConditions.BezoutGoldieQuotient
-public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Socle.MarkovMaxPICoreRing
-public import DartLean.Slop.RingTheorems.T_101222
 public import DartLean.Slop.RingTheorems.T_101287
-public import DartLean.Slop.Radicals.FisherNilSubring
-public import DartLean.Slop.ChainConditions.SemisimpleLayerRep
-public import DartLean.Slop.Injectivity.HullSemisimpleRep
 public import DartLean.Slop.ChainConditions.BezoutLayerFinite
 
 @[expose] public section

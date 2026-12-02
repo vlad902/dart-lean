@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_80.Def
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Radicals.JacobsonQuotient
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingTheorems.T_458

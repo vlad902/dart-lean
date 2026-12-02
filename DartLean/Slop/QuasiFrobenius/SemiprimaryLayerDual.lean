@@ -1,9 +1,13 @@
 module
 
 public import TauCeti.RingTheory.LocalRing.Residue
-public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
-public import Mathlib.RingTheory.HopkinsLevitzki
 public import DartLean.Slop.RingProperties.P_91.Def
+public import Mathlib.Algebra.Module.Torsion.Basic
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.LinearAlgebra.Dimension.Subsingleton
+public import Mathlib.RingTheory.FiniteLength
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

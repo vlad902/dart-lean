@@ -6,9 +6,6 @@ public import DartLean.RingProperties.P_149.Def
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.Algebra.DirectSum.Module
-public import Mathlib.Basic.Countable.Basic
-public import Mathlib.RingTheory.Finiteness.Basic
 
 @[expose] public section
 

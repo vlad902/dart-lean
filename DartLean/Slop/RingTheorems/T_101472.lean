@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.Completion.LinearCompact
 public import DartLean.Slop.Radicals.LocalRingBasic
-public import Mathlib.Data.Finset.Image
 
 @[expose] public section
 

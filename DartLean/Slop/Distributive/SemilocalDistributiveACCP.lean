@@ -4,9 +4,7 @@ public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
 public import DartLean.Slop.RingTheorems.T_100
 public import DartLean.Slop.RingTheorems.T_100559
 public import DartLean.Slop.RingTheorems.T_221
-public import DartLean.Slop.RingProperties.P_24.Meta
 public import DartLean.Slop.RingProperties.P_66.Meta
-public import DartLean.Slop.RingProperties.P_104.Meta
 
 @[expose] public section
 

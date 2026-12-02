@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingTheorems.T_101462.LowerCorner
 public import DartLean.Slop.RingTheorems.T_101462.PeirceOre
 import DartLean.Slop.Localization.OpNonZeroDivisors
+public import DartLean.Slop.RingProperties.P_94.Def
 
 @[expose] public section
 

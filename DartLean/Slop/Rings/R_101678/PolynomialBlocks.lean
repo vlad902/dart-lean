@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.RingTheory.AdjoinRoot
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.Algebra.Polynomial.FieldDivision
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 
 @[expose] public section

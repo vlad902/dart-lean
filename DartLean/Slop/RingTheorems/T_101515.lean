@@ -3,10 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101343
 public import DartLean.Slop.RingTheorems.T_101389
 public import DartLean.Slop.RingTheorems.T_78
-public import DartLean.Slop.CSContinuous.KaschCSSemiperfect
-public import DartLean.Slop.Injectivity.BabaOshiro
-public import DartLean.Slop.Injectivity.Dieudonne
-public import DartLean.Slop.QuasiFrobenius.PFRing
 
 @[expose] public section
 

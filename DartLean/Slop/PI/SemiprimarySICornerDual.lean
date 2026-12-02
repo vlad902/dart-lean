@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.PI.CentralLayerCount
-public import DartLean.Slop.Injectivity.NakayamaPermutation
+public import DartLean.Slop.Duo.DuoDualLayer
+public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section
 

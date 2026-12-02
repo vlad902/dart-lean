@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101415.ValuationCuts
-public import Mathlib.RingTheory.DiscreteValuationRing.TFAE
 
 @[expose] public section
 

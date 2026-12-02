@@ -3,11 +3,8 @@ module
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
 public import DartLean.Slop.RingTheorems.T_101310
 public import DartLean.Slop.RingTheorems.T_101309
-public import DartLean.Slop.RingTheorems.T_116
-public import DartLean.Slop.FPF.FPFNoetherianOre
 public import DartLean.Slop.FPF.FPFOreHelpers
 public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
-public import DartLean.Slop.PI.PIRules
 public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 
 @[expose] public section

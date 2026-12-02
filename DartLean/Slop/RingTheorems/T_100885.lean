@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
 public import DartLean.Slop.PI.SemiprimePICononsingular
-public import DartLean.Slop.RingTheorems.T_29
 public import DartLean.Slop.RingTheorems.T_100166
 
 @[expose] public section

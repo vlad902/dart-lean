@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 public import DartLean.Slop.RingProperties.P_168.Meta
-public import Mathlib.Data.Nat.Pairing
 
 @[expose] public section
 

@@ -5379,7 +5379,6 @@ public import DartLean.Slop.Rings.R_22.Dimension
 public import DartLean.Slop.Rings.R_22.NormalForm
 public import DartLean.Slop.Rings.R_22.P_21
 public import DartLean.Slop.Rings.R_22.P_87
-public import DartLean.Slop.Rings.R_22.P_generated
 public import DartLean.Slop.Rings.R_22.Properties
 public import DartLean.Slop.Rings.R_22.Subsets
 public import DartLean.Slop.Rings.R_22.Triangular

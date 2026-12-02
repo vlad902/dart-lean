@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_35.Def
-public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Framework.LocalizationMetaProperty
 public import DartLean.Slop.Matrix.CornerMetaProperty
 public import DartLean.Slop.Framework.LocalMetaProperty

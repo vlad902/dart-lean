@@ -8,7 +8,6 @@ public import DartLean.Slop.Rings.R_68.Cardinality
 public import DartLean.Slop.Rings.R_130.ContinuousMapWeakGlobalDim
 public import DartLean.Slop.Dimension.PrincipalIdealNotFlat
 public import DartLean.Slop.Dimension.WeakGlobalDimPrincipalFlat
-public import Mathlib.RingTheory.Bezout
 public import Mathlib.Topology.TietzeExtension
 
 @[expose] public section

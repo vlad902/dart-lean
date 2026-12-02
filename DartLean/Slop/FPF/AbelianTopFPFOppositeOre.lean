@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.AbelianTopFPFOre
-import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

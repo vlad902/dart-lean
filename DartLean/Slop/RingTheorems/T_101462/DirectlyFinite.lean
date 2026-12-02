@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_100652
 public import DartLean.Slop.RingTheorems.T_101292
-public import DartLean.Slop.RingProperties.P_94.Def
 import Mathlib.Algebra.Module.FinitePresentation
 
 @[expose] public section

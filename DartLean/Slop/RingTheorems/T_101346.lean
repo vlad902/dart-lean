@@ -1,6 +1,10 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101030
+public import DartLean.Slop.Injectivity.PerfectSimpleInjectiveCountable
+public import DartLean.Slop.RingTheorems.T_106
+public import DartLean.Slop.RingTheorems.T_463
+public import DartLean.Slop.RingTheorems.T_618
+public import DartLean.Slop.RingTheorems.T_93
 
 @[expose] public section
 

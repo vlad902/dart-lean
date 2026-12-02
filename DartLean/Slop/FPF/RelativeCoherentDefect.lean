@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFSimpleTop
-public import DartLean.Slop.FPF.FPFSemiregularBiregular
 
 /-! # A relative trace obstruction over a regular Jacobson top
 

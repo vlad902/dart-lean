@@ -3,7 +3,6 @@ module
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.Regular.MatrixSemipotent
-public import DartLean.Slop.Matrix.Morita
 public import Mathlib.Algebra.Group.Pi.Units
 public import DartLean.Slop.PowerSeries.PowerSeriesRegular
 

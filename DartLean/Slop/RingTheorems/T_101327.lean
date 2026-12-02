@@ -4,7 +4,6 @@ public import DartLean.Slop.RingTheorems.T_100564
 public import DartLean.Slop.RingTheorems.T_100565
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.Distributive.DistributiveRightGoldie
-public import DartLean.Slop.Distributive.DistributiveRightGoldieOre
 public import DartLean.Slop.Distributive.DistributiveMinimalPrimeAnn
 public import DartLean.Slop.Distributive.DistributiveLayerDim
 

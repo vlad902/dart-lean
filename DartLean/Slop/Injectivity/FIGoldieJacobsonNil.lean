@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
 public import DartLean.Slop.PIRPrimaryOre.Basic
 public import DartLean.Slop.ChainConditions.UniformDimPi

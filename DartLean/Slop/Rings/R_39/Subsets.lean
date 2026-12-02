@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_39.Def
 public import DartLean.Slop.Rings.R_78.Subsets
+public import DartLean.Slop.Triangular.TriangularJacobson
 
 @[expose] public section
 

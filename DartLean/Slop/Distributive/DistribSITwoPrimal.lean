@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_100967.DistribSIRegularHelpers
-public import DartLean.Slop.Radicals.PrimeRadical
 
 @[expose] public section
 

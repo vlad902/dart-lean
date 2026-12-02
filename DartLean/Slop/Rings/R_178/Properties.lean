@@ -3,9 +3,9 @@ module
 public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.Rings.R_178.Def
 public import DartLean.RingProperties.P_149.Def
-public import DartLean.RingProperties.P_63.Def
-public import Mathlib.RingTheory.HopkinsLevitzki
 public import DartLean.Slop.Distributive.PreValuationDistributive
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.RingTheory.KrullDimension.Zero
 
 @[expose] public section
 

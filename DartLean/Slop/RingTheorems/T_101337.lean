@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101326
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.ChainConditions.LayerAnnihilatorDCC
-public import DartLean.Slop.ChainConditions.PIRFudOreHelpers
 
 @[expose] public section
 

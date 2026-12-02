@@ -4,8 +4,6 @@ public import DartLean.Slop.FPF.FPFPInjectiveTop
 public import DartLean.Slop.RingTheorems.T_101304
 public import DartLean.Slop.RingTheorems.T_157
 public import DartLean.Slop.RingTheorems.T_100348
-public import DartLean.Slop.RingTheorems.T_136
-public import DartLean.Slop.RingTheorems.T_132
 
 @[expose] public section
 

@@ -1,16 +1,11 @@
 module
 
 public import Mathlib.Topology.ContinuousMap.Compact
-public import Mathlib.Topology.Bases
 public import Mathlib.SetTheory.Cardinal.Arithmetic
 import Mathlib.Topology.UrysohnsLemma
-public import Mathlib.Analysis.Normed.Module.RCLike.Real
-import Mathlib.Order.Zorn
 import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Compactification.StoneCech
-public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 import Mathlib.Order.Interval.Set.IsoIoo
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

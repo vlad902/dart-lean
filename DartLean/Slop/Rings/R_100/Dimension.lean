@@ -1,10 +1,16 @@
 module
 
-public import DartLean.Slop.Rings.R_100.Regular
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Rat.Encodable
-public import MathlibPRs.PR29699.RingTheory.RegularLocalRing.GlobalDimension
+public import DartLean.Slop.Rings.R_100.Primes
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

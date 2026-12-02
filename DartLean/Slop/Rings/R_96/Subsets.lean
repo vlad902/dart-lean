@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_96.Def
 public import DartLean.Slop.Socle.SubringPiFieldSocle
 public import DartLean.Slop.Products.IdempotentsPi
 public import DartLean.Slop.Products.EvConstUnits
-public import DartLean.Slop.Socle.SubsetsOpposite
 
 @[expose] public section
 

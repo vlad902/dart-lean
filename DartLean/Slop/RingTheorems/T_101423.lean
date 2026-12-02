@@ -4,7 +4,6 @@ public import DartLean.Slop.Modules.HereditaryProductAnnihilators
 public import DartLean.Slop.Modules.Semihereditary
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_73.Def
-public import Mathlib.LinearAlgebra.Matrix.Reindex
 
 @[expose] public section
 

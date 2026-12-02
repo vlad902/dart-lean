@@ -1,18 +1,11 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_9
 public import DartLean.Slop.RingTheorems.T_114
-public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingTheorems.T_101061
-public import DartLean.Slop.Annihilators.Annihilator
-public import DartLean.Slop.QuasiFrobenius.ACCAnnKaschHelpers
-public import DartLean.Slop.RingTheorems.T_100443
-public import DartLean.Slop.CSContinuous.CSKaschSocle
 public import DartLean.Slop.RingTheorems.T_240
 public import DartLean.Slop.Injectivity.FIInjectiveIZero
 public import DartLean.Slop.Radicals.FisherNilSubring
 public import DartLean.Slop.Injectivity.FIGoldieJacobsonNil
-public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingTheorems.T_13
 public import DartLean.Slop.RingTheorems.T_150
@@ -25,7 +18,6 @@ public import DartLean.Slop.RingTheorems.T_100628
 public import DartLean.Slop.RingTheorems.T_100653
 public import DartLean.Slop.RingTheorems.T_100746
 public import DartLean.Slop.RingTheorems.T_100471
-public import DartLean.Slop.RingTheorems.T_100842
 
 @[expose] public section
 

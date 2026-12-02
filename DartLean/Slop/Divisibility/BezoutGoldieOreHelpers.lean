@@ -1,12 +1,7 @@
 module
 
-public import DartLean.Slop.Annihilators.ACCAnnihilator
-public import DartLean.Slop.Injectivity.Essential
 public import DartLean.Slop.Divisibility.LeftPIRBezout
 public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
-public import DartLean.Slop.RingTheorems.T_254
-public import DartLean.Slop.RingProperties.P_86.Def
-public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
 
 @[expose] public section

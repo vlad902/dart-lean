@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_83.P_16
 public import DartLean.Slop.Rings.R_83.Krull
-public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.Rings.R_83.P_107
 

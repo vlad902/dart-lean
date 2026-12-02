@@ -1,11 +1,7 @@
 module
 
 public import Mathlib.Data.Matrix.Composition
-public import Mathlib.LinearAlgebra.Matrix.StdBasis
-public import Mathlib.Algebra.MonoidAlgebra.Lift
 public import Mathlib.Algebra.MonoidAlgebra.Basic
-public import Mathlib.Algebra.FreeMonoid.Basic
-public import Mathlib.Data.Matrix.PEquiv
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.RingTheory.Ideal.Operations
 

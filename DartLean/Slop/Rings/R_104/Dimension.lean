@@ -5,7 +5,7 @@ public import DartLean.Slop.Dimension.KrullDimTopOfOrderValuation
 public import DartLean.Slop.Rings.R_104.WeakGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Rings.R_104.LinearCoeff
-public import DartLean.Slop.Dimension.AlephOneBooleanIdeal
+public import DartLean.Slop.Dimension.OsofskyExact
 
 @[expose] public section
 

@@ -4,9 +4,9 @@ public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.RingProperties.P_75.Def
 public import DartLean.Slop.RingTheorems.T_233
 public import DartLean.Slop.FPF.FPFSemiprimeGoldie
-public import DartLean.Slop.Localization.OreCentralMultiple
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.RingTheorems.T_100376
+public import DartLean.Slop.Localization.OpNonZeroDivisors
 
 @[expose] public section
 

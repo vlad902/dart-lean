@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_72.Def
 public import DartLean.Slop.Radicals.FiniteRingData
-public import DartLean.Slop.Rings.R_72.P_19
-public import DartLean.Slop.Annihilators.Singular
+public import DartLean.Slop.Rings.R_72.Basic19
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

@@ -2,10 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
-public import Mathlib.Tactic.NoncommRing
-public import DartLean.Slop.PI.PIRegularMatrixUnits
-public import DartLean.Slop.FPF.FPFBoundedIndex
-public import DartLean.Slop.FPF.FPFPiRegular
 public import DartLean.Slop.FPF.FPFPiRegularPatch
 
 @[expose] public section

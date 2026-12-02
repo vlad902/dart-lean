@@ -4,8 +4,6 @@ public import DartLean.Slop.Rings.R_154.Socle
 public import DartLean.Slop.Socle.SocleSimpleCells
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.RingProperties.P_176.Def
-public import DartLean.Slop.Rings.R_154.P_67
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Radicals.TopSimpleRefutations
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Radicals.SemilocalRefutations

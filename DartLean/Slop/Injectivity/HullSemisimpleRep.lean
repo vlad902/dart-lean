@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.FPF.FPFDeltaStar
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.RingProperties.P_86.Def
 

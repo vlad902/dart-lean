@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_101715.Properties
 public import DartLean.RingProperties.P_4.Def
-public import Mathlib.RingTheory.Ideal.Operations
+import DartLean.Slop.Products.PiCentralIdempotent
 
 @[expose] public section
 
@@ -57,14 +57,6 @@ clashing with other notions of "strongly prime".) -/
 def IsStronglyPrimeT (R : Type u) [Ring R] : Prop :=
   ∀ T : TwoSidedIdeal R, T ≠ ⊥ →
     ∃ L : Ideal R, L.FG ∧ L ≤ T.asIdeal ∧ ∀ x : R, (∀ a ∈ L, a * x = 0) → x = 0
-
-/-- A nonzero two-sided ideal has a nonzero element. -/
-theorem exists_ne_zero_of_twoSidedIdeal_ne_bot {R : Type u} [Ring R] {T : TwoSidedIdeal R}
-    (hT : T ≠ ⊥) : ∃ a ∈ T, a ≠ 0 := by
-  by_contra h
-  simp only [not_exists, not_and, not_not] at h
-  exact hT (TwoSidedIdeal.ext fun x => ⟨fun hx => (TwoSidedIdeal.mem_bot _).2 (h x hx),
-    fun hx => ((TwoSidedIdeal.mem_bot _).1 hx) ▸ T.zero_mem⟩)
 
 /-- A ring without zero divisors is strongly prime (in Tsutsui's sense). -/
 theorem IsStronglyPrimeT.of_noZeroDivisors {R : Type u} [Ring R] [NoZeroDivisors R] :

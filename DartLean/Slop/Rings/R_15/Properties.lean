@@ -3,9 +3,14 @@ module
 public import DartLean.Slop.Regular.EndVonNeumannRegular
 public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.Rings.R_15.Def
-public import DartLean.RingProperties.P_52.Def
-public import DartLean.Slop.Regular.CleanContinuous
-public import DartLean.Slop.Rings.R_15.SelfInjective
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

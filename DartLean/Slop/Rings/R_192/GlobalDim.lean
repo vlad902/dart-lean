@@ -1,12 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_192.P_93
-public import DartLean.Slop.RingTheorems.T_100146
-public import DartLean.Slop.Dimension.GlobalDimensionBounds
-public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
 public import DartLean.Slop.Dimension.AuslanderFiltration
 public import DartLean.Slop.Dimension.CountablyGeneratedIdealsGlobalDim
-public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
+public import DartLean.Slop.Modules.SemifirProjectiveFree
 
 @[expose] public section
 

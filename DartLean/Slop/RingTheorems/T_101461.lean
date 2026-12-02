@@ -5,7 +5,6 @@ public import DartLean.Slop.RingTheorems.T_121
 public import DartLean.Slop.RingTheorems.T_100664
 
 import DartLean.Slop.Socle.SocleAtom
-import Mathlib.Order.Preorder.Finite
 
 @[expose] public section
 
