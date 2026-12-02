@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,79)
-hyps: ring_deduced("has",2,154) AND ring_deduced("has",3,84)
-readable: ring is uniserial domain on the left AND ring is duo on the right ===> ring is finitely pseudo-Frobenius on the left
-symmetric: false
-variety: 0

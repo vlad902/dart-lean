@@ -17,8 +17,8 @@ namespace DartLean
 
 /-! # Left FI-injective, right CS rings: semipotence and left continuity
 
-Engines of `T_101331` and `T_101332`.  Throughout `R` is left FI-injective (`P_108.left`) and
-right CS (`P_110.right`).
+Engines of `T_101331` and of left FI ∧ right CS ∧ right co-Hopfian ⟹ left continuous.
+Throughout `R` is left FI-injective (`P_108.left`) and right CS (`P_110.right`).
 
 * `FIRightCS.exists_envelope` — right CS, elementwise: every right ideal `E` has an idempotent `f`
   with `E ⊆ f R` essential.

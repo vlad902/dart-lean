@@ -20,7 +20,7 @@ namespace DartLean
 
 /-! # Blocks of semiperfect left Bezout rings, and left principal ideal rings
 
-Shared engine of `T_100778`, `T_100779`, `T_100781` and `T_100782`.
+Shared engine of `T_100778`, `T_100781` and `T_100782`.
 
 * **Block condition** (`blockCond_of_isBezout`): in a semilocal left Bezout ring, `f R e ⊆ J`
   forces `f R e = 0` for idempotents `e, f`.  This is `PIRSerial.mul_eq_zero_of_forall_mul_mem_jacobson`

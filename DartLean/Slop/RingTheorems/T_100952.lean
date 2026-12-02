@@ -1,6 +1,10 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100645
+public import DartLean.Slop.RingTheorems.T_100643
+public import DartLean.Slop.RingTheorems.T_217
+public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
+public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
+public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.RingTheorems.T_100144
@@ -48,6 +52,22 @@ cogenerated (`gpf_left_of_ext`), so its right socle is f.g. (`T_212`).  The f.g.
 namespace FPFKaschSocleFG
 
 variable {R : Type u} [Ring R]
+
+/-- In a uniform `R ε`, a minimal `R x` lies in every nonzero cyclic `R y`. -/
+theorem exists_mul_eq_of_uniform {ε x y : R} (hu : IsUniformSubmodule (Ideal.span {ε} :
+    Submodule R R)) (hx : ContKasch.IsMinElt x) (hxε : x * ε = x) (hy0 : y ≠ 0)
+    (hyε : y * ε = y) : ∃ v : R, v * y = x := by
+  have hle : ∀ z : R, z * ε = z → Ideal.span {z} ≤ Ideal.span {ε} := fun z hz => by
+    rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, ← hz]
+    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self ε)
+  have hne := hu.2 _ _ (hle x hxε) (hle y hyε)
+    (fun h => hx.1 (Ideal.span_singleton_eq_bot.mp h))
+    (fun h => hy0 (Ideal.span_singleton_eq_bot.mp h))
+  obtain ⟨z, ⟨hz1, hz2⟩, hz0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  obtain ⟨p, rfl⟩ := Ideal.mem_span_singleton'.mp hz1
+  obtain ⟨q, hq⟩ := Ideal.mem_span_singleton'.mp hz2
+  obtain ⟨w, hw⟩ := hx.2 p hz0
+  exact ⟨w * q, by rw [mul_assoc, hq, hw]⟩
 
 /-- The right socle of `R`, as a two-sided ideal. -/
 def rSoc (R : Type u) [Ring R] : TwoSidedIdeal R :=
@@ -260,8 +280,8 @@ theorem exists_isMinElt (hFPF : P_79.{u}.left R) (hK : P_81.right R) (h99 : P_99
   obtain ⟨u, hu⟩ := Ideal.mem_span_singleton'.mp this
   exact ⟨u, hu⟩
 
-/-- **Essential left socle** from a minimal left ideal in each uniform `R εᵢ` (the final step of
-`KaschFPFSocle.P_101_left_of_P_25_of_P_79_of_P_81`). -/
+/-- **Essential left socle** from a minimal left ideal in each uniform `R εᵢ`: push a nonzero
+element into the socle one summand `R εᵢ` at a time. -/
 theorem P_101_left_of_forall_isMinElt {n : ℕ} {ε : Fin n → R}
     (hcoi : CompleteOrthogonalIdempotents ε)
     (hu : ∀ i, IsUniformSubmodule (Ideal.span {ε i} : Submodule R R))
@@ -281,7 +301,7 @@ theorem P_101_left_of_forall_isMinElt {n : ℕ} {ε : Fin n → R}
         rcases Finset.mem_insert.mp hj with rfl | hj
         · rw [hz]; exact Submodule.zero_mem _
         · exact hrS j hj
-      · obtain ⟨v, hv⟩ := KaschFPFSocle.exists_mul_eq_of_uniform (hu i) (hY i) (hYε i) hz
+      · obtain ⟨v, hv⟩ := exists_mul_eq_of_uniform (hu i) (hY i) (hYε i) hz
           (by rw [mul_assoc, (hcoi.idem i).eq])
         refine ⟨v * r, fun h0 => (hY i).1 ?_, fun j hj => ?_⟩
         · rw [← hv, show v * (r * x * ε i) = v * r * x * ε i by simp only [mul_assoc], h0,

@@ -234,7 +234,7 @@ theorem minInjective_and_twoSided_of_le {k : R}
     obtain ⟨y, hy⟩ := mem_span_singleton_iff.1 (hH _ hkr)
     rw [← hy, mul_assoc, hx, mul_zero]
 
-/-- **Engine of T_100619/T_100620/T_100623.**  Left FPF ∧ right FPF, and for every minimal left ideal `Rk`:
+/-- **Engine of T_100619/T_100623.**  Left FPF ∧ right FPF, and for every minimal left ideal `Rk`:
 `l(k)` two-sided and `r(l(k)) ⊆ Rk`.  Then `R` is left simple-injective. -/
 theorem P_107_left_of_le (hl : P_79.{u}.left R) (hr : P_79.{u}.right R)
     (hM : ∀ k : R, IsAtom (Ideal.span ({k} : Set R)) →

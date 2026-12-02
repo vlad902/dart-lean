@@ -1,7 +1,10 @@
 module
 
 public import DartLean.Slop.RingProperties.P_148.Meta
-public import DartLean.Slop.RingTheorems.T_101058
+public import DartLean.Slop.RingProperties.P_9.Def
+public import DartLean.Slop.RingProperties.P_79.Def
+public import DartLean.Slop.Localization.GoldieQuotient
+public import DartLean.Slop.RingTheorems.T_30
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 
 @[expose] public section
@@ -20,7 +23,7 @@ namespace DartLean
    generated faithful `vRv`-module `M` gives the faithful finitely generated `R`-module
    `M × R(1 - v)`, and multiplying a surjection `(M × R(1-v))ⁿ → R` by `v` gives `Mⁿ → vRv`.
 2. If `vRv` has no central idempotents besides `0, 1` it is prime (semiprime left FPF,
-   `FPFGoldie.P_9_of_fpf_of_P_38`, Faith–Page 3.4(1)), hence semisimple by T_101058
+   `FPFGoldie.P_9_of_fpf_of_P_38`, Faith–Page 3.4(1)), hence semisimple
    (`PrimeFPFMax.isSemisimpleRing`): `v` is good.
 3. Otherwise `v = f + g` with `f, g` nonzero orthogonal central idempotents of `R`, and
    `R v = R f ⊕ R g`, so if `v` is bad then so is one of `f, g` (`step`).
@@ -36,8 +39,76 @@ idempotents" is used (`FPFGoldie.NoInfCentralOrth`), which is weaker than orthog
 **No extra hypothesis**: the zero ring is semisimple.
 
 **Citation.**  None: the argument combines Faith–Page, *FPF Ring Theory: Faithful Modules and
-Generators of Mod-R*, LMS Lecture Note Series 88 (1984), Thm 3.4 with this project's `T_101058`, for which no source was found.
+Generators of Mod-R*, LMS Lecture Note Series 88 (1984), Thm 3.4 with this project's
+`PrimeFPFMax.isSemisimpleRing` (prime ∧ left FPF ∧ left max ⟹ semisimple), for which no source
+was found.
 -/
+
+namespace PrimeFPFMax
+
+open OreLocalization
+
+variable {R : Type u} [Ring R]
+
+/-- **Prime ∧ left FPF ∧ left max ⟹ semisimple.**  `R` is left Goldie (semiprime left FPF
+without infinite central orthogonal families, Faith–Page 3.4(1) + 3.16), so its classical left
+quotient ring `Q` exists.  A maximal submodule `N` of `Q` gives a simple module `Q ⧸ N`, which is
+faithful: a nonzero annihilator is essential (prime), so contains a regular element, a unit of
+`Q`.  Left FPF makes it a generator, so `R` is a quotient of `(Q ⧸ N)ⁿ`, hence semisimple
+(Faith–Page, *FPF Ring Theory*, Prop. 2.8, mirrored). -/
+theorem isSemisimpleRing [Nontrivial R] (h9 : P_9 R) (h79 : P_79.{u}.left R)
+    (h148 : P_148.{u}.left R) : IsSemisimpleRing R := by
+  have hsp : ∀ a : R, (∀ r : R, a * r * a = 0) → a = 0 := fun a ha =>
+    Goldie.semiprime_of_prime h9 a ha
+  obtain ⟨hdim, hacc⟩ := (FPFGoldie.P_86_left_and_right_of_fpf hsp h79
+    (FPFGoldie.noInfCentralOrth_of_P_38 (DartLean.T_30 h9))).1
+  have hns : IsLeftNonsingular R := Goldie.isLeftNonsingular_of_semiprime hsp hacc
+  let _ : OreSet (nonZeroDivisors R) :=
+    { ore_right_cancel := fun r₁ r₂ s hs => by
+        refine ⟨1, ?_⟩
+        have hzero : (r₁ - r₂) * (s : R) = 0 := by rw [sub_mul, hs, sub_self]
+        rw [sub_eq_zero.mp ((mem_nonZeroDivisors_iff.mp s.property).2 _ hzero)]
+      oreNum := fun r s => (Goldie.exists_ore hsp hacc hdim r s).choose_spec.choose
+      oreDenom := fun r s => (Goldie.exists_ore hsp hacc hdim r s).choose
+      ore_eq := fun r s => (Goldie.exists_ore hsp hacc hdim r s).choose_spec.choose_spec }
+  let Q := OreLocalization (nonZeroDivisors R) R
+  have hsmul : ∀ (r : R) (q : Q), r • q = GoldieQuotient.ι r * q := fun r q => by
+    rw [← oreDiv_one_smul, smul_eq_mul]
+    rfl
+  have : Nontrivial Q := GoldieQuotient.ι_injective.nontrivial
+  obtain ⟨N, hN⟩ := h148 Q inferInstance
+  have : IsSimpleModule R (Q ⧸ N) := isSimpleModule_iff_isCoatom.mpr hN
+  -- the annihilator of `Q ⧸ N` is zero
+  have hfaith : FaithfulSMul R (Q ⧸ N) := by
+    refine ⟨fun {r₁ r₂} h => ?_⟩
+    let I : Ideal R :=
+      { carrier := {x | ∀ m : Q ⧸ N, x • m = 0}
+        add_mem' := fun {x y} hx hy m => by rw [add_smul, hx m, hy m, add_zero]
+        zero_mem' := fun m => zero_smul R m
+        smul_mem' := fun r x hx m => by rw [smul_eq_mul, mul_smul, hx m, smul_zero] }
+    have hI : r₁ - r₂ ∈ I := fun m => by rw [sub_smul, h m, sub_self]
+    by_contra hne
+    have hIne : I ≠ ⊥ := fun h0 => hne (sub_eq_zero.mp (by
+      have := hI; rw [h0, Submodule.mem_bot] at this; exact this))
+    have hIr : ∀ a ∈ I, ∀ r : R, a * r ∈ I := fun a ha r m => by
+      rw [mul_smul, ha]
+    obtain ⟨c, hcI, hc⟩ := Goldie.exists_mem_nonZeroDivisors_of_isEssential hsp hns hdim
+      (Goldie.isEssential_of_prime h9 hIr hIne)
+    obtain ⟨q, hq⟩ : ∃ q : Q, q ∉ N := by
+      by_contra! hall
+      exact hN.1 (eq_top_iff.mpr fun q _ => hall q)
+    obtain ⟨u, hu⟩ := GoldieQuotient.isUnit_ι ⟨c, hc⟩
+    have hq' : c • ((u⁻¹ : Qˣ) * q) = q := by
+      rw [hsmul, ← mul_assoc]
+      change GoldieQuotient.ι c * _ * q = q
+      rw [← hu, Units.mul_inv, one_mul]
+    apply hq
+    rw [← Submodule.Quotient.mk_eq_zero, ← hq', Submodule.Quotient.mk_smul]
+    exact hcI _
+  obtain ⟨n, f, hf⟩ := h79 (Q ⧸ N) inferInstance hfaith
+  exact IsSemisimpleModule.of_surjective f hf
+
+end PrimeFPFMax
 
 namespace SemiprimeFPFMax
 

@@ -7,9 +7,9 @@ public import DartLean.Slop.RingProperties.P_162.Meta
 
 @[expose] public section
 
-/-! # Reduction of `T_101137` to primary left PIRs
+/-! # Reduction of left PIR ∧ finite right uniform dimension ⟹ right Ore to primary left PIRs
 
-Step 1 of `T_101137` (A. V. Jategaonkar, *Left Principal Ideal Rings*,
+Step 1 (A. V. Jategaonkar, *Left Principal Ideal Rings*,
 LNM 123 (1970), II.4.1, Johnson's first theorem): a nontrivial left principal ideal ring is a
 finite product of left PIRs `B`, each carrying a nilpotent two-sided `W` with `B ⧸ W` prime
 (`exists_ringEquiv_pi_primary`).  The construction is the one of

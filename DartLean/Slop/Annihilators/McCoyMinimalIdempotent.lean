@@ -14,7 +14,7 @@ namespace DartLean
 
 universe u
 
-/-! # Left McCoy rings: minimal idempotents are central (T_100918, T_100919, T_100920)
+/-! # Left McCoy rings: minimal idempotents are central (T_100918, T_100920)
 
 * `McCoyMinIdem.mul_comm_of_isAtom`: in a left McCoy ring, an idempotent `e`
   with `R e` a minimal left ideal is central.  The left Peirce pair `f = e + u t`,
@@ -182,7 +182,7 @@ theorem isDivisionRing_of_isAtom_top (h : IsAtom (⊤ : Ideal R)) : IsDivisionRi
       _ = a := by rw [← mul_assoc, hcb, one_mul]
   exact ⟨⟨a, b, by rw [← hca, hcb], hba⟩, rfl⟩
 
-/-- **Core of T_100919/T_100920.**  A left McCoy, directly irreducible ring with an idempotent `e` such
+/-- **Core of T_100920.**  A left McCoy, directly irreducible ring with an idempotent `e` such
 that `R e` is a minimal left ideal is a division ring: `e` is central
 (`McCoyMinIdem.mul_comm_of_isAtom`), so `e = 1`. -/
 theorem isDivisionRing_of_isAtom (hmc : P_156.left R) (h38 : P_38 R) {e : R}

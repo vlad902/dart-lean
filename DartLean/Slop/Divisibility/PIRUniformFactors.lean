@@ -10,9 +10,9 @@ public import DartLean.Slop.RingProperties.P_87.Def
 
 @[expose] public section
 
-/-! # NI left principal ideal rings that are right CS (T_100924)
+/-! # NI left principal ideal rings that are right CS
 
-Engine of `T_100924`: an NI left PIR that is right CS is right coherent, right Bezout and right
+An NI left PIR that is right CS is right coherent, right Bezout and right
 Ore.  By `PIRNIDecomposition.exists_decomposition` it is a finite product of left PIRs `T`, each
 with a nilpotent completely prime ideal `N`; each factor has only the idempotents `0`, `1`, so
 right CS makes it **right uniform** (`RightUniform`, `rightUniform_factor`).
@@ -592,7 +592,8 @@ theorem concl_local : P_87.right T ∧ P_67.right T ∧ P_94.right T := by
 
 end Local
 
-/-- **Factor-level T_100924.** -/
+/-- **Factor level**: a right uniform primary factor is right coherent, right Bezout and right
+Ore. -/
 theorem concl_factor {T : Type u} [Ring T] [IsPrincipalIdealRing T] [Nontrivial T] (Q : Ideal T)
     [Q.IsTwoSided] {t : ℕ} (ht : Q ^ t = ⊥) (hdom : ∀ a b : T, a * b ∈ Q → a ∈ Q ∨ b ∈ Q)
     (huni : RightUniform T) : P_87.right T ∧ P_67.right T ∧ P_94.right T := by

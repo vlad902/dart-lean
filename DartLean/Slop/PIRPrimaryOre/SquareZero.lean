@@ -8,7 +8,7 @@ public import DartLean.Slop.PIRPrimaryOre.Basic
 
 /-! # A primary left PIR with square-zero radical and finite right uniform dimension is right Ore
 
-Steps 2–4 of `T_101137` (A. V. Jategaonkar, *Left
+Steps 2–4 of left PIR ∧ finite right uniform dimension ⟹ right Ore (A. V. Jategaonkar, *Left
 Principal Ideal Rings*, LNM 123 (1970), II.5.1).  Throughout, `R` is a left principal ideal ring,
 `P` a nonzero two-sided ideal with `P² = 0` and `R̄ = R ⧸ P` prime, and `R_R` has finite uniform
 dimension.  Write `P = R w`.

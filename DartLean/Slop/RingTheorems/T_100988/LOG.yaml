@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,5)
-hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,177) AND ring_deduced("has",3,73)
-readable: ring is finitely pseudo-Frobenius on the left AND ring is semi-Artinian on the right AND ring
-  is nonsingular on the right ===> ring is semisimple
-symmetric: false
-variety: 0

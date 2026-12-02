@@ -28,7 +28,7 @@ Supporting results, all in namespace `DartLean.Torch`:
   as Bézout domains are integrally closed.
 
 Used by `DartLean.Slop.RingTheorems.T_100531` (FGC rings are UGP, via `Torch.ugp`),
-`DartLean.Slop.RingTheorems.T_100533.HLocalStableRange` and
+`DartLean.Slop.CommutativeAlgebra.HLocalStableRange` and
 `DartLean.Slop.CommutativeAlgebra.TorchRegularPoints`.
 -/
 

@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,92)
-hyps: ring_deduced("has",2,108) AND ring_deduced("has",3,110) AND ring_deduced("has",3,83)
-readable: ring is FI-injective on the left AND ring is CS on the right AND ring is co-Hopfian on
-  the right ===> ring is continuous on the left
-symmetric: false
-variety: 0

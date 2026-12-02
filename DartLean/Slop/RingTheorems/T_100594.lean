@@ -27,7 +27,7 @@ Lean: `InjectivityHelpers.P_106_left_of_P_104_left_of_P_7`.  The conclusion side
 **Literature.**  Camillo–Nicholson–Yousif (*Ikeda–Nakayama rings*, J. Algebra 226 (2000)
 1001–1010, reproduced in Nicholson–Yousif, *Quasi-Frobenius Rings* §6.6–6.7) and Tuganbaev,
 *Semidistributive Modules and Rings* (1998) were searched; neither states this implication.  It
-is the project's own proof (it complements T_100428, commutative Baer ⟹ IN).
+is the project's own proof (it complements commutative Baer ⟹ IN).
 -/
 
 variable {R : Type u} [Ring R]

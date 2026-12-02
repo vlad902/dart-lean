@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101054
+public import DartLean.RingProperties.P_35.Def
+public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_106.Def
 
 @[expose] public section
@@ -14,7 +15,7 @@ namespace DartLean
 **Proof.**  Reversibility (`ab = 0 ⟹ ba = 0`) makes the left and right annihilators of any set
 coincide; call the common value `ann`.  Left duality then says `ann (ann L) = L` for every left
 ideal `L`, so `ann` is an order-reversing involution of the lattice of left ideals
-(`ReversibleDual.annIso`, from `T_101054`).  Hence for left ideals `B`, `C`,
+(`ReversibleDual.annIso`).  Hence for left ideals `B`, `C`,
 `r(B ⊓ C) = ann (B ⊓ C) = ann B ⊔ ann C = r(B) + r(C)`, which is `P_106.left`.
 
 Reversibility
@@ -25,6 +26,59 @@ left dual rings need not be right Ikeda-Nakayama (e.g. DaRT's `RING_38`).  The m
 
 No source stating this one-sided form is known; the argument is this project's own.
 -/
+
+namespace ReversibleDual
+
+variable {R : Type u} [Ring R]
+
+/-- The left annihilator `{x | ∀ b ∈ I, x * b = 0}` of a left ideal, as a left ideal. -/
+def ann (I : Ideal R) : Ideal R where
+  carrier := {x | ∀ b ∈ I, x * b = 0}
+  add_mem' {x y} hx hy b hb := by simp [add_mul, hx b hb, hy b hb]
+  zero_mem' b _ := zero_mul b
+  smul_mem' r x hx b hb := by simp [smul_eq_mul, mul_assoc, hx b hb]
+
+theorem ann_antitone {I K : Ideal R} (h : I ≤ K) : ann K ≤ ann I :=
+  fun _ hx b hb => hx b (h hb)
+
+section Hyp
+
+variable (hrev : ∀ a b : R, a * b = 0 → b * a = 0)
+include hrev
+
+theorem mem_ann' {I : Ideal R} {x : R} : x ∈ ann I ↔ ∀ b ∈ I, b * x = 0 :=
+  ⟨fun h b hb => hrev _ _ (h b hb), fun h b hb => hrev _ _ (h b hb)⟩
+
+/-- Under reversibility, `P_91.left` says exactly that `ann` is an involution. -/
+theorem ann_ann_of_P_91 (hdual : P_91.left R) (B : Ideal R) : ann (ann B) = B := by
+  have h := hdual B
+  ext x
+  change x ∈ (ann (ann B) : Set R) ↔ x ∈ (B : Set R)
+  rw [← h]
+  exact ⟨fun hx y hy => hx y fun b hb => hrev _ _ (hy b hb),
+    fun hx y hy => hx y fun b hb => hrev _ _ (hy b hb)⟩
+
+end Hyp
+
+variable (hann : ∀ B : Ideal R, ann (ann B) = B)
+include hann
+
+/-- `ann` is an order isomorphism from the lattice of left ideals onto its dual. -/
+def annIso : Ideal R ≃o (Ideal R)ᵒᵈ where
+  toFun I := OrderDual.toDual (ann I)
+  invFun I := ann (OrderDual.ofDual I)
+  left_inv I := hann I
+  right_inv I := hann (OrderDual.ofDual I)
+  map_rel_iff' {I K} := by
+    change ann K ≤ ann I ↔ I ≤ K
+    refine ⟨fun h => ?_, ann_antitone⟩
+    have := ann_antitone h
+    rwa [hann, hann] at this
+
+theorem ann_inf (A B : Ideal R) : ann (A ⊓ B) = ann A ⊔ ann B :=
+  congrArg OrderDual.ofDual ((annIso hann).map_inf A B)
+
+end ReversibleDual
 
 open ReversibleDual in
 /-- **T_101104** (side codes `0 ∧ 2 ⟹ 2`): a reversible left dual ring is left Ikeda-Nakayama. -/

@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # Semiprime, left Goldie, right CS ⟹ left CS
 
-Engine for **`T_101166`**.  Left-handed form `GoldieCS.P_110_left_of_goldie_of_cs`:
+Left-handed form `GoldieCS.P_110_left_of_goldie_of_cs`:
 a semiprime left Goldie ring that is right CS is left CS.
 
 * `GoldieCS.exists_idem_of_isCompl` — a direct summand `D` of `A` (as a left ideal) is `A e`,
@@ -164,7 +164,7 @@ theorem P_86_right_of_goldie_of_cs (h11 : P_11 R) (h86 : P_86.left R) (hcs : P_1
     (fun a b h => unop_injective (hιinj (op_injective h)))
     ((SymmetricRingProperty.symmetric_iff R P_11).mp h11) hcs
 
-/-- **Main theorem (left-handed form of T_101166).**  A semiprime left Goldie ring that is right CS
+/-- **Main theorem (left-handed form).**  A semiprime left Goldie ring that is right CS
 is left CS. -/
 theorem P_110_left_of_goldie_of_cs (h11 : P_11 R) (h86 : P_86.left R) (hcs : P_110.right R) :
     P_110.left R := by

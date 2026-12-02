@@ -25,7 +25,7 @@ J. Algebra 226 (2000) 1001–1010, supplies Cor. 4 and Lemma 9 used below but no
    `w x = a w`, hence `w x^m = a^m w = 0` (`a ∈ N`) or `w = 0` (`a ∉ N`); then
    `Rx^m ∩ l(x) = 0` and uniformity give `l(x) = 0`.
 4. *Theorem Q* (`DuoIN.QS.P_106_left`): the classical quotient ring `Q = (R ∖ N)⁻¹R` is local,
-   left duo, right IN with nilpotent radical, hence QF (`T_101080`, `T_101079`), and left IN of
+   left duo, right IN with nilpotent radical, hence QF (`T_101080`), and left IN of
    `Q` contracts to left IN of `R`.
 -/
 

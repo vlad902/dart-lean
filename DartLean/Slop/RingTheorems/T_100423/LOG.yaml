@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",1,107)
-hyps: ring_deduced("has",1,66)
-readable: ring is principal ideal ring on the left and right ===> ring is simple-injective on the left and right
-symmetric: true
-variety: 0

@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,94)
-hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,85)
-readable: ring is principal ideal ring on the left AND ring is finite uniform dimension on the right ===>
-  ring is Ore ring on the right
-symmetric: false
-variety: 0

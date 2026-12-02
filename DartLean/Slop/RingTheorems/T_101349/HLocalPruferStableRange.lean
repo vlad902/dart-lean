@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100533.HLocalStableRange
+public import DartLean.Slop.CommutativeAlgebra.HLocalStableRange
 public import DartLean.Slop.Distributive.ArithmeticalCriterion
 
 @[expose] public section

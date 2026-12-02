@@ -6,7 +6,7 @@ public import DartLean.Slop.Injectivity.PIRSimpleInjective
 
 @[expose] public section
 
-/-! # Step 5 of `T_101137`: a primary left PIR with `P² ≠ 0` and finite right uniform dimension
+/-! # Step 5: a primary left PIR with `P² ≠ 0` and finite right uniform dimension
 is left Artinian
 
 Let `B` be a left PIR, `P = B w` a nilpotent two-sided ideal with `A = B ⧸ P` prime, `P² ≠ 0`, and
@@ -480,7 +480,7 @@ theorem isUnit_of_mem_nonZeroDivisors {w : B} (hw : W = span {w}) {k : ℕ}
 
 end Deep
 
-/-- **Step 5 of `T_101137`**: a left PIR `B` with a nilpotent two-sided ideal `W` such that
+/-- **Step 5**: a left PIR `B` with a nilpotent two-sided ideal `W` such that
 `B ⧸ W` is prime, `W² ≠ 0`, and `B_B` of finite uniform dimension is left Artinian.
 
 Steps 1–4 above make every regular element of `B ⧸ W` a unit, so `B ⧸ W` is semisimple

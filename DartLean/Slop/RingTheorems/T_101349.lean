@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_101349` — a ?-ring that is FPF has stable range 1
 
-Generalizes `T_100533` (torch rings).  Its inputs are
+Generalizes the torch-ring case (`Torch.stableRangeOne_of_isTorch`).  Its inputs are
 C. Faith and D. V. Pillay, *Classification of Commutative FPF Rings*, Notas de Matemática 4,
 Universidad de Murcia (1990), Theorem 2.21 (`Q_cl` of a commutative FPF ring is self-injective,
 here `CommFPFHensel.injective_fractionRing`) and 2.14 (elements of `Q_cl` integral over `R` lie in

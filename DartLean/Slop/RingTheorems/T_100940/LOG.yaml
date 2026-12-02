@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,176)
-hyps: ring_deduced("has",0,112) AND ring_deduced("has",0,124) AND ring_deduced("has",0,166)
-readable: ring is Prufer domain AND ring is atomic domain AND ring is $h$-local domain ===> ring is semi-Noetherian
-  on the left
-symmetric: false
-variety: 0

@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,76)
-hyps: ring_deduced("has",0,155) AND ring_deduced("has",2,91) AND ring_deduced("has",2,105)
-readable: ring is Armendariz AND ring is dual on the left AND ring is uniform on the left ===> ring
-  is uniserial ring on the left
-symmetric: false
-variety: 0

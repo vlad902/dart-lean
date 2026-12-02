@@ -13,7 +13,6 @@ public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.RingProperties.P_150.Def
 public import DartLean.Slop.RingProperties.P_166.Def
 public import DartLean.Slop.RingProperties.P_168.Def
-public import DartLean.Slop.RingProperties.P_174.Def
 
 @[expose] public section
 
@@ -24,8 +23,8 @@ variable {R : Type*} [Ring R]
 /-! # `T_101289` — commutative-only properties imply commutativity
 
 DaRT flags 58 properties as commutative-only, but its rules tie only 24 of them to commutativity
-(`P_1`), so `¬P_Y` does not follow on noncommutative rings for the rest. This file gives 16 of
-those, one row per property in `T_101289/LOG*.yaml`; for the other 18, commutativity follows from
+(`P_1`), so `¬P_Y` does not follow on noncommutative rings for the rest. This file gives 15 of
+those, one row per property in `T_101289/LOG*.yaml`; for the other 19, commutativity follows from
 one of these rows through an existing implication (e.g. regular ⟹ normal, `T_635`). Each `P_Y`
 is built with `SymmetricRingProperty.ofCommRingProperty`, so its first component is commutativity.
 -/
@@ -89,9 +88,5 @@ theorem T_101289_14 : P_166 R → P_1 R := fun h => h.1
 /-- Row `LOG_15.yaml`: `P_168` (FGC) implies commutative. -/
 @[dart_ring_theorem]
 theorem T_101289_15 : P_168 R → P_1 R := fun h => h.1
-
-/-- Row `LOG_16.yaml`: `P_174` (almost maximal ring) implies commutative. -/
-@[dart_ring_theorem]
-theorem T_101289_16 : P_174 R → P_1 R := fun h => h.1
 
 end DartLean

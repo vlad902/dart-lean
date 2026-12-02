@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,36)
-hyps: ring_deduced("has",2,63) AND ring_deduced("has",0,40) AND ring_deduced("has",2,67)
-readable: ring is Artinian on the left AND ring is Abelian AND ring is Bezout on the left ===>
-  ring is symmetric
-symmetric: false
-variety: 0

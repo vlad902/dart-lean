@@ -25,13 +25,13 @@ namespace DartLean
 
 /-! # Injectivity-family rules
 
-Shared engines for `T_100414`, `T_100417`, `T_100425`, `T_603`, `T_100428`, `T_100430`
+Shared engines for `T_100414`, `T_100417`, `T_100425`, `T_603`, `T_100430`
 (noncommutative part).  All statements are left-handed; the right-handed DaRT rows are obtained
 at `Rᵐᵒᵖ`.
 
 * `P_106_left_of_cover` — **IN by central pieces**: if `1 = ∑ xₗ` and for every IN-test
   `(B, C, a)` each `xₗ a` is killed by `B` or by `C`, then `R` is left Ikeda–Nakayama.
-* `P_106_left_of_comm_baer` — commutative Baer ⟹ IN (T_100428).
+* `P_106_left_of_comm_baer` — commutative Baer ⟹ IN.
 * `P_106_left_of_serial_abelian` — left serial + Abelian ⟹ left IN (T_100430, generalized from duo).
 * `P_106_left_of_reduced_baer` — reduced + Baer + finite left uniform dimension ⟹ left IN (T_100425).
 * `P_108_left_of_P_12` — strongly regular ⟹ left FI-injective (T_100414).
@@ -70,9 +70,9 @@ theorem P_106_left_of_cover {κ : Type*} (s : Finset κ) (x : κ → R) (hsum : 
     rw [Submodule.mem_inf] at hy
     rw [mul_add, hb y hy.1, hc y hy.2, add_zero]
 
-/-! ### T_100428: commutative Baer rings are IN -/
+/-! ### Commutative Baer rings are IN -/
 
-/-- **T_100428 (left-handed core).**  A commutative Baer ring is Ikeda–Nakayama.
+/-- **Left-handed core.**  A commutative Baer ring is Ikeda–Nakayama.
 
 With `ann B = R e`, `ann C = R f`, and `a` killing `B ∩ C`: the element `h = a(1-e)(1-f)` kills
 `B·C ⊆ B ∩ C`, so `h B ⊆ ann C = R f`, whence `h y = h y f = h f y = 0`; thus `h ∈ R e` and
@@ -783,9 +783,9 @@ theorem not_P_95_left_of_least_prime (hP0 : P ≠ ⊥) (hnl : ¬ IsLocalRing A) 
 
 end LeastPrime
 
-/-! ### T_100429: Noetherian arithmetical rings are IN -/
+/-! ### Noetherian arithmetical rings are IN -/
 
-/-- **T_100429 (core).**  A commutative Noetherian ring with distributive ideal lattice is
+/-- A commutative Noetherian ring with distributive ideal lattice is
 Ikeda–Nakayama.  Local–global: at a maximal `m` the localization is a chain ring, so say
 `B_m ≤ C_m`; each of the finitely many generators `y` of `B` has `s_y y ∈ C` with `s_y ∉ m`, so
 `s = ∏ s_y ∉ m` gives `s a ∈ ann B` whenever `a` kills `B ⊓ C`. -/

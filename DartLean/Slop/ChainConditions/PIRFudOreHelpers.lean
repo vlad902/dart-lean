@@ -7,8 +7,8 @@ public import DartLean.Slop.RingProperties.P_85.Def
 
 /-! # Semiprime left Noetherian rings with finite right uniform dimension are right Ore
 
-The semiprime half of `T_101137` (left PIR ∧ finite right uniform dimension ⟹ right Ore), and the
-input "`R ⧸ P(R)` is right Ore" of its non-semiprime half.
+The semiprime half of the `PIRPrimaryOre` result (left PIR ∧ finite right uniform dimension ⟹
+right Ore), and the input "`R ⧸ P(R)` is right Ore" of its non-semiprime half.
 
 * `not_strictAnti_of_isClosedSubmodule`: finite uniform dimension ⟹ **DCC on closed submodules**
   (the descending companion of `not_strictMono_of_isClosedSubmodule`).  From `A (n+1) < A n` and

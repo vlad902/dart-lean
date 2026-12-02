@@ -32,7 +32,7 @@ argument is not in Hamsher.
   (`NotJ2.maximalIdeal_le_of_P_148`).
 * So every `R_𝔪` is Noetherian (Cohen), `R` is Noetherian and zero-dimensional, i.e. Artinian.
 
-No countability is needed (compare `T_100394`).  The statement is exactly the entry. -/
+No countability is needed.  The statement is exactly the entry. -/
 
 /-- **`T_100393`**: *ring is max ring on the left AND ring is J-2 ===> ring is Artinian on the
 left and right.*  Hamsher's commutativity hypothesis is implied by J-2 (`T_101289_11`). -/

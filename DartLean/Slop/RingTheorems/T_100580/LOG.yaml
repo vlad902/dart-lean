@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,145)
-hyps: ring_deduced("has",0,172) AND ring_deduced("has",0,131)
-readable: ring is valuation domain AND ring is catenary ===> ring is Goldman domain
-symmetric: true
-variety: 0

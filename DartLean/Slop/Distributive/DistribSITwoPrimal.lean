@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100967.DistribSIRegularHelpers
+public import DartLean.Slop.Distributive.DistribSI
 
 @[expose] public section
 
@@ -10,7 +10,7 @@ namespace DartLean
 
 /-! # Right distributive ∧ left self-injective rings: nilpotents lie in every prime (T_101316)
 
-Throughout, `R` satisfies `DistribSIRegular.Hyp0` (idempotents central, Stephenson's criterion,
+Throughout, `R` satisfies `DistribSI.Hyp0` (idempotents central, Stephenson's criterion,
 left self-injective).  The proof feeds a *quotient* of `R` to the fibred chain core
 `FibredChain.false_of_full`, with no Boolean-valued model and no Pierce stalks.
 
@@ -35,7 +35,7 @@ left self-injective).  The proof feeds a *quotient* of `R` to the fibred chain c
 
 namespace DistribSITwoPrimal
 
-open FibredChain DistribSIRegular
+open FibredChain DistribSI
 
 variable {R : Type u} [Ring R]
 

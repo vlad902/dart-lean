@@ -18,16 +18,16 @@ namespace DartLean
 
 /-! # FI-injective semilocal rings
 
-Engines of `T_100628` and `T_100627`.  Left-handed throughout: `Ideal R` is the lattice of
-left ideals, and `P_108.left R` (FI-injectivity) extends a left-linear map out of a left ideal
-with finitely generated image to a right multiplication.
+Engine of `T_100628` and of semilocal ∧ FI on both sides ⟹ semiperfect.  Left-handed
+throughout: `Ideal R` is the lattice of left ideals, and `P_108.left R` (FI-injectivity) extends a
+left-linear map out of a left ideal with finitely generated image to a right multiplication.
 
 * **T_100628** (`p85_left`): semilocal ∧ left FI ⟹ finite left uniform dimension.  For an
   independent family `R x₀ ⊕ R x₁ ⊕ …`, FI applied to the projection onto `R xₙ` gives `gₙ` with
   `xₘ gₙ = 0` (`m ≠ n`) and `xₙ gₙ = xₙ`; the right ideals
   `Aₙ = {r | xᵢ r ∈ xᵢ J for i < n}` then strictly decrease and contain `J`, against the right
   Artinianity of `R ⧸ J`.
-* **T_100627** (`p25`): semilocal ∧ FI on both sides ⟹ semiperfect, via semipotence and
+* `p25`: semilocal ∧ FI on both sides ⟹ semiperfect, via semipotence and
   `idempotentsLiftModJacobson_of_isSemipotentRing`.
 -/
 
@@ -117,7 +117,7 @@ theorem p85_left (h24 : P_24 R) (hL : P_108.left R) : P_85.left R := by
 
 end UniformDimension
 
-/-! ## T_100627: the shift construction -/
+/-! ## The shift construction -/
 
 section Shift
 
@@ -211,7 +211,7 @@ theorem exists_shift_of_not_mem (hL : P_108.left S) {a : S} (ha : a ∉ Ring.jac
 
 end Shift
 
-/-! ## T_100627: making a shift group-invertible (mirrored) -/
+/-! ## Making a shift group-invertible (mirrored) -/
 
 section LemmaB
 
@@ -290,7 +290,7 @@ theorem exists_idem (hL : P_108.left R) (hR : P_108.right R) {c d : R}
 
 end LemmaB
 
-/-! ## T_100627: semipotence and semiperfectness -/
+/-! ## Semipotence and semiperfectness -/
 
 section Semiperfect
 
@@ -336,8 +336,8 @@ theorem exists_idem_of_corner {g a b : R} (hg : IsIdempotentElem g) (hag : a * g
 /-- **Semipotence from minimal idempotents mod `J`.**  Let `R` be FI-injective on both sides and
 suppose every `x ∉ J` has a left multiple `a = s x` such that `ā` is a nonzero idempotent of
 `R ⧸ J` and `R̄ ā` is a minimal left ideal (every `ȳ ∈ R̄ ā`, `ȳ ≠ 0`, satisfies `R̄ ȳ ∋ ā`).
-Then `R` is semipotent.  `isSemipotentRing` (semilocal, T_100627) and `FISocle.isSemipotentRing` (essential socle,
-T_100749) supply such an `a`. -/
+Then `R` is semipotent.  `isSemipotentRing` (semilocal) and `FISocle.isSemipotentRing` (essential
+socle, T_100749) supply such an `a`. -/
 theorem isSemipotentRing_of_minimal (hL : P_108.left R) (hR : P_108.right R)
     (hmin₀ : ∀ x : R, x ∉ Ring.jacobson R → ∃ a : R, (∃ s, a = s * x) ∧
       a * a - a ∈ Ring.jacobson R ∧ a ∉ Ring.jacobson R ∧
@@ -468,7 +468,7 @@ theorem isSemipotentRing (h24 : P_24 R) (hL : P_108.left R) (hR : P_108.right R)
   obtain ⟨z, hz⟩ := hmin y (by rw [← hπa, ← map_mul, hπeq]; exact hy) (by rw [Ne, hπ0]; exact hy0)
   exact ⟨z, by rw [← hπeq, map_mul, hz, hπa]⟩
 
-/-- **T_100627**: a semilocal ring that is FI-injective on both sides is semiperfect. -/
+/-- A semilocal ring that is FI-injective on both sides is semiperfect. -/
 theorem p25 (h24 : P_24 R) (hL : P_108.left R) (hR : P_108.right R) : P_25 R := by
   have hlift := idempotentsLiftModJacobson_of_isSemipotentRing (isSemipotentRing h24 hL hR) h24
   exact ⟨h24, P25.liftRad_iff.mpr fun x hx => by

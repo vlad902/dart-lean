@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",1,107)
-hyps: ring_deduced("has",0,30) AND ring_deduced("has",1,79)
-readable: ring is top simple Artinian AND ring is finitely pseudo-Frobenius on the left and right
-  ===> ring is simple-injective on the left and right
-symmetric: true
-variety: 0

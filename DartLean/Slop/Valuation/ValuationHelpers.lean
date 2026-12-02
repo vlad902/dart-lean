@@ -53,7 +53,7 @@ theorem P_145_of_minimal_nonzero_prime [ValuationRing R] (P : Ideal R) (hP : P �
   · exact h huP
   · exact hmin Q hQ hQ0 h ▸ huP
 
-/-- **T_100580 core.**  A valuation domain whose prime spectrum is catenary in DaRT's sense
+/-- A valuation domain whose prime spectrum is catenary in DaRT's sense
 (`IsCatenaryOrder`, existence clause only) is a Goldman domain. -/
 theorem P_145_of_isCatenaryOrder [ValuationRing R]
     (hcat : IsCatenaryOrder (PrimeSpectrum R)) : P_145 R := by

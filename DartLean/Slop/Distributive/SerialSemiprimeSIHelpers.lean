@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # Corners of semiprime self-injective rings; serial semiprime self-injective rings
 
-Helpers for `T_100968` (right serial ∧ semiprime ∧ left self-injective ⟹ semisimple).
+Helpers for right serial ∧ semiprime ∧ left self-injective ⟹ semisimple, and for `T_100965`.
 
 * `SerialSemiprimeSI.injective_corner` — a corner `eRe` of a semiprime left self-injective ring is
   left self-injective, for **any** idempotent `e` (no fullness).  Given `f : L → eRe` on a left

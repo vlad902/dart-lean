@@ -89,8 +89,7 @@ ideal `I` are comparable, so `socle R ⊓ I` is whichever of the two is smaller,
 same one-line argument works over any ring whose left ideals form a chain.)
 
 Consequently `PROP_000101` (essential socle) may be replaced by the weaker `PROP_000100`
-(nonzero socle) in `P_91_of_chain_of_isEssential_socle` — see `P_91_of_chain_of_socle_ne_bot`
-and the `T_100018` docstring. -/
+(nonzero socle) in `P_91_of_chain_of_isEssential_socle` — see `P_91_of_chain_of_socle_ne_bot`. -/
 theorem isEssential_socle_of_chain_of_ne_bot
     (hchain : ∀ I J : Ideal R, I ≤ J ∨ J ≤ I) (hne : Ring.socle R ≠ ⊥) :
     IsEssential (Ring.socle R) := by

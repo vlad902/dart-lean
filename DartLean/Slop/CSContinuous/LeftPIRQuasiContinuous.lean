@@ -18,11 +18,12 @@ primary left PIRs `B` (nilpotent `W`, `B ⧸ W` prime); right quasi-continuity p
   Ikeda–Nakayama on both sides.
   - Right CS ∧ left Noetherian ⟹ finite right uniform dimension (`P_85_right_of_isCSRing_op`): CS
     closures `e_n B` of the tails `⊕_{k ≥ n} f k`, and ACC on the left annihilators of the tails.
-  - `W² ≠ 0`: `T_101137` (`PIRPrimaryOre.isArtinianRing_of_sq_ne_bot`).
+  - `W² ≠ 0`: `PIRPrimaryOre.isArtinianRing_of_sq_ne_bot`.
   - `W² = 0`, `W = B w`: if `c̄` is regular then `c B` is essential (its CS closure `g B` has
     `ḡ = 1`), and no `0 ≠ k ∈ W` has `c k = 0` (`not_regular_of_cs`: the right ideals
     `{p ∈ W | cⁿ p = 0}` would grow forever, `W` being nonsingular over `B ⧸ W`).  So `ℓ(w) ⊆ W`
-    (rank trick), and Steps 2–4 of `T_101137` (with `k = 1`) make `B ⧸ W` semisimple.
+    (rank trick), and Steps 2–4 of the `PIRPrimaryOre` argument (with `k = 1`) make `B ⧸ W`
+    semisimple.
 * **Prime factor** (`P_106_of_prime`): a prime left PIR that is right quasi-continuous is a domain
   (no nontrivial idempotents: right uniform, right nonsingular) or semisimple.  With a nontrivial
   idempotent `e`, every idempotent `f = ε + x` (`x ∈ (1 - ε) Q ε`, `ε = e`) of the two-sided

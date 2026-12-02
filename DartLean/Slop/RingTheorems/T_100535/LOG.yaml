@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",1,157)
-hyps: ring_deduced("has",0,1) AND ring_deduced("has",3,108)
-readable: ring is commutative AND ring is FI-injective on the right ===> ring is UGP ring
-  on the left and right
-symmetric: false
-variety: 0

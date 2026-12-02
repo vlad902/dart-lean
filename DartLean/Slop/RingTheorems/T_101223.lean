@@ -16,7 +16,8 @@ Goldie ring `R` has a semisimple two-sided classical quotient ring `Q` (Goldie).
 ideal `I`, `Q I = Q e` with `e² = e`, `e = s⁻¹ a`, and `I` is essential in `R ∩ Q e`, which is the
 left annihilator of the right ideal `{b ∈ R | e b = 0} = r(a)`.  Right Rickart gives `r(a) = f R`
 with `f² = f`, so `R ∩ Q e = l(f R) = R (1 - f)` is a direct summand.  This is the argument of
-`T_101166` with its right-CS hypothesis replaced by the right Rickart property.
+`GoldieCS.P_110_left_of_goldie_of_cs` with its right-CS hypothesis replaced by the right Rickart
+property.
 
 Citation: none found (DaRT's publications and the held texts were searched); the rule is this
 project's.

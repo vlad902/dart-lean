@@ -20,12 +20,12 @@ Thm 4.1; `PIRPrimaryOre.exists_ringEquiv_pi_primary`) `R ≅ ∏ R ⧸ T i` with
 (a nilpotent two-sided `W` with `B ⧸ W` prime); right quasi-continuity passes to the factors and
 Ikeda–Nakayama back to the product (`MP_6_P_106`).
 * **`B` not prime**: right CS ∧ left Noetherian gives finite right uniform dimension; for `W² ≠ 0`
-  `B` is left Artinian by `T_101137`; for `W² = 0`, `W = B w`, right CS makes `c B` essential for
-  every `c` with regular residue, which (with `W` nonsingular over `B ⧸ W` and the uniform
-  dimension) forbids `c k = 0` for `0 ≠ k ∈ W`, so `ℓ(w) ⊆ W` by the rank trick and Steps 2–4 of
-  `T_101137` make `B ⧸ W` semisimple.  So `B` is left Artinian, quasi-Frobenius
-  (`PIRPrimaryQF.P_19_of_isCSRing_op`), self-injective on both sides, hence Ikeda–Nakayama on both
-  sides.
+  `B` is left Artinian (`PIRPrimaryOre.isArtinianRing_of_sq_ne_bot`); for `W² = 0`, `W = B w`,
+  right CS makes `c B` essential for every `c` with regular residue, which (with `W` nonsingular
+  over `B ⧸ W` and the uniform dimension) forbids `c k = 0` for `0 ≠ k ∈ W`, so `ℓ(w) ⊆ W` by the
+  rank trick and Steps 2–4 of the `PIRPrimaryOre` argument make `B ⧸ W` semisimple.  So `B` is
+  left Artinian, quasi-Frobenius (`PIRPrimaryQF.P_19_of_isCSRing_op`), self-injective on both
+  sides, hence Ikeda–Nakayama on both sides.
 * **`B` prime**: without nontrivial idempotents `B_B` is uniform (CS), so `B` is a domain (right
   nonsingular), left uniform (left Noetherian) and right uniform: Ikeda–Nakayama on both sides.
   With a nontrivial idempotent `e`, every idempotent `ε + x` (`x ∈ (1 - ε) Q ε`) of the two-sided

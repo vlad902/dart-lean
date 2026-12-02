@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101479.SocleBlocks
 public import DartLean.Slop.RingTheorems.T_100883
-public import DartLean.Slop.RingTheorems.T_29
-public import DartLean.Slop.RingTheorems.T_30
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 
 @[expose] public section
@@ -64,16 +62,5 @@ theorem T_101481 :
   intro h
   obtain ⟨hs, hi, hL, hR, hS⟩ := T_101481_left.mpr (P_4.symmetric h)
   exact ⟨(P_11.symmetric_iff R).mpr hs, (P_38.symmetric_iff R).mpr hi, (RingProperty.left_iff_right_op R).mpr hR, hL, hS⟩
-
-/-- The prime specialization records the contrapositive that negates primeness. -/
-@[dart_ring_theorem]
-theorem T_101481_2 :
-    P_9 R ∧ P_107.left R ∧ P_107.right R ∧ P_100.right R → P_4 R :=
-  fun ⟨hp, hL, hR, hS⟩ => T_101481.mp ⟨T_29 hp, T_30 hp, hL, hR, hS⟩
-
-/-- The prime specialization with nonzero left socle. -/
-theorem T_101481_2_left :
-    P_9 R ∧ P_107.left R ∧ P_107.right R ∧ P_100.left R → P_4 R :=
-  fun ⟨hp, hL, hR, hS⟩ => T_101481_left.mp ⟨T_29 hp, T_30 hp, hL, hR, hS⟩
 
 end DartLean

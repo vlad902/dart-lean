@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,94)
-hyps: ring_deduced("has",3,79) AND ring_deduced("has",0,10) AND ring_deduced("has",3,104)
-readable: ring is finitely pseudo-Frobenius on the right AND ring is reduced AND ring is
-  distributive on the right ===> ring is Ore ring on the right
-symmetric: false
-variety: 0

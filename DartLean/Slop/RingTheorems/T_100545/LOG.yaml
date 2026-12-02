@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,14)
-hyps: ring_deduced("has",0,6) AND ring_deduced("has",1,108)
-readable: ring is semiprimitive AND ring is FI-injective on the left and right ===> ring
-  is von Neumann regular
-symmetric: true
-variety: 0

@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,19)
-hyps: ring_deduced("has",0,43) AND ring_deduced("has",2,95)
-readable: ring is finite AND ring is principally injective on the left ===> ring is quasi-Frobenius
-symmetric: false
-variety: 0

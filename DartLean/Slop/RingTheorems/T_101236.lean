@@ -24,7 +24,7 @@ product of local rings with nil maximal ideal (right chain rings) and right dist
    `0 ≠ z = t x₁ = t² x₂ = ⋯` with `xₖ ∈ Q`; left ACCP stops the chain `C x₀ ⊆ C x₁ ⊆ ⋯`, so
    `(1 - c t) xₙ₊₁ = 0` and `1 - c t ∈ Q`: `t` is a unit.  So the factor is local with nil
    maximal ideal `Q`, or a domain.
-3. A local right distributive ring with left ACCP is symmetric (`T_101153`); a domain is
+3. A local right distributive ring with left ACCP is symmetric; a domain is
    symmetric; symmetric passes to finite products.
 
 The structure statement is Tuganbaev, *Semidistributive Modules and Rings* (Kluwer, 1998),

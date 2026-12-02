@@ -18,12 +18,12 @@ universe u
 
 namespace DartLean
 
-/-! # FGC / maximal-ring helpers (T_100577, T_100578, T_100579)
+/-! # FGC / maximal-ring helpers (T_100577, T_100579)
 
-Shared engines for the three rules
+Shared engines for
 
 * `T_100577` — Bézout ∧ almost maximal ring ⟹ FGC;
-* `T_100578` — co-Hopfian ∧ FGC ⟹ maximal ring;
+* co-Hopfian ∧ FGC ⟹ maximal ring;
 * `T_100579` — commutative ∧ serial ∧ self-injective ⟹ maximal ring.
 
 All three reduce to a finite product of local pieces:

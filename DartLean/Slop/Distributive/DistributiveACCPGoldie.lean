@@ -1,7 +1,9 @@
 module
 
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
-public import DartLean.Slop.RingTheorems.T_101153
+public import DartLean.Slop.RingProperties.P_36.Meta
+public import DartLean.Slop.RingTheorems.T_100813
+public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
 public import DartLean.Slop.RingTheorems.T_461
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingProperties.P_109.Meta
@@ -35,6 +37,92 @@ symmetric (`P_36`) and left quasi-continuous (`P_109.left`).
 * Local factor: a left chain ring (Stephenson) and symmetric (`SemiperfectDistACCP.P_36_of_local`).
   Domain factor: left uniform by Tuganbaev 5.13(1).  Uniform ⟹ quasi-continuous is `T_461`.
 -/
+
+namespace SemiperfectDistACCP
+
+open UniserialNoeth
+
+variable {R : Type u} [Ring R]
+
+/-- A local ring in which every nonzero element is `w pᵏ` (`w` a unit) is symmetric. -/
+theorem P_36_of_forall_eq_unit_mul_pow [IsLocalRing R] {p : R}
+    (hp : ∀ a : R, a ≠ 0 → ∃ k : ℕ, ∃ w : R, IsUnit w ∧ a = w * p ^ k) : P_36 R := by
+  by_cases hpu : IsUnit p
+  · -- every nonzero element is a unit: no zero divisors
+    have hdom : ∀ a b : R, a * b = 0 → a = 0 ∨ b = 0 := by
+      intro a b hab
+      by_contra h
+      push Not at h
+      obtain ⟨k, w, hw, rfl⟩ := hp a h.1
+      exact h.2 ((hw.mul (hpu.pow k)).mul_right_eq_zero.mp hab)
+    intro a b c habc
+    rcases hdom _ _ habc with h | h
+    · rcases hdom _ _ h with h | h <;> simp [h]
+    · simp [h]
+  -- every non-unit lies in `R p`
+  have hJ : ∀ a : R, ¬IsUnit a → ∃ r, a = r * p := by
+    intro a ha
+    by_cases ha0 : a = 0
+    · exact ⟨0, by rw [ha0, zero_mul]⟩
+    obtain ⟨k, w, hw, rfl⟩ := hp a ha0
+    rcases k with _ | k
+    · exact absurd (by simpa using hw) ha
+    · exact ⟨w * p ^ k, by rw [pow_succ, mul_assoc]⟩
+  have hcomm : ∀ (n : ℕ) (r : R), ∃ r', p ^ n * r = r' * p ^ n := by
+    intro n
+    induction n with
+    | zero => exact fun r => ⟨r, by simp⟩
+    | succ n ih =>
+      intro r
+      obtain ⟨r₁, hr₁⟩ := hJ (p * r) (not_isUnit_mul_right hpu r)
+      obtain ⟨r₂, hr₂⟩ := ih r₁
+      exact ⟨r₂, by rw [pow_succ, mul_assoc, hr₁, ← mul_assoc, hr₂, mul_assoc, ← pow_succ]⟩
+  have hunit : ∀ (n : ℕ) (v : R), IsUnit v → ∃ v', IsUnit v' ∧ p ^ n * v = v' * p ^ n := by
+    intro n v hv
+    by_cases hpn : p ^ n = 0
+    · exact ⟨1, isUnit_one, by rw [hpn, zero_mul, mul_zero]⟩
+    obtain ⟨v', hv'⟩ := hcomm n v
+    refine ⟨v', ?_, hv'⟩
+    by_contra hnu
+    obtain ⟨V, rfl⟩ := hv
+    obtain ⟨v'', hv''⟩ := hcomm n ↑V⁻¹
+    apply hpn
+    refine eq_zero_of_eq_mul (not_isUnit_mul_right hnu v'') ?_
+    calc p ^ n = p ^ n * ↑V * ↑V⁻¹ := by rw [mul_assoc, Units.mul_inv, mul_one]
+      _ = v' * (p ^ n * ↑V⁻¹) := by rw [hv', mul_assoc]
+      _ = v' * v'' * p ^ n := by rw [hv'', mul_assoc]
+  -- products of "unit times power"
+  have hmul : ∀ (u v : R) (i j : ℕ), IsUnit u → IsUnit v →
+      ∃ U, IsUnit U ∧ u * p ^ i * (v * p ^ j) = U * p ^ (i + j) := by
+    intro u v i j hu hv
+    obtain ⟨v', hv', h⟩ := hunit i v hv
+    refine ⟨u * v', hu.mul hv', ?_⟩
+    rw [pow_add, mul_assoc u, ← mul_assoc (p ^ i), h]
+    simp only [mul_assoc]
+  intro a b c habc
+  by_cases ha : a = 0
+  · simp [ha]
+  by_cases hb : b = 0
+  · simp [hb]
+  by_cases hc : c = 0
+  · simp [hc]
+  obtain ⟨i, u, hu, rfl⟩ := hp a ha
+  obtain ⟨j, v, hv, rfl⟩ := hp b hb
+  obtain ⟨k, w, hw, rfl⟩ := hp c hc
+  obtain ⟨U₁, hU₁, h₁⟩ := hmul u v i j hu hv
+  obtain ⟨U₂, hU₂, h₂⟩ := hmul U₁ w (i + j) k hU₁ hw
+  obtain ⟨U₃, hU₃, h₃⟩ := hmul u w i k hu hw
+  obtain ⟨U₄, hU₄, h₄⟩ := hmul U₃ v (i + k) j hU₃ hv
+  rw [h₁, h₂] at habc
+  rw [h₃, h₄, show i + k + j = i + j + k by omega, hU₂.mul_right_eq_zero.mp habc, mul_zero]
+
+/-- A local left distributive ring with right ACCP is symmetric. -/
+theorem P_36_of_local [IsLocalRing R] (hd : P_104.left R) (h88 : P_88.right R) : P_36 R := by
+  have hlc : LC R := lc_of_P76 (DistributiveCrossNoeth.P_76_left_of_local hd)
+  obtain ⟨p, hp⟩ := ChainACCP.exists_forall_eq_unit_mul_pow hlc h88
+  exact P_36_of_forall_eq_unit_mul_pow hp
+
+end SemiperfectDistACCP
 
 namespace DistribACCPGoldie
 

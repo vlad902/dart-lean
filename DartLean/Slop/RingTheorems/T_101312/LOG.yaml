@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,20)
-hyps: ring_deduced("has",2,89) AND ring_deduced("has",3,92) AND ring_deduced("has",2,110)
-readable: ring is ACC annihilator on the left AND ring is continuous on the right AND ring is CS on the left ===> ring is semiprimary
-symmetric: false
-variety: 0

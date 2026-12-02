@@ -17,9 +17,10 @@ Engine of `T_100749` (a rule DaRT does not state).  Left-handed
 throughout: `Ideal R` is the lattice of left ideals, `P_108.left R` is left FI-injectivity and
 `P_101.left R` says the left socle is essential.
 
-* `FISemilocal.isSemipotentRing_of_minimal` (in `FIInjectiveSemilocal.lean`): the T_100627 argument (shift, mirror
-  shift, `FISemilocal.exists_idem`, corner lift) only needs, for each `x ∉ J`, an element `a ∈ R x`
-  whose class `ā` is a nonzero idempotent generating a minimal left ideal `R̄ ā` of `R̄ = R ⧸ J`.
+* `FISemilocal.isSemipotentRing_of_minimal` (in `FIInjectiveSemilocal.lean`): the semilocal FI
+  argument (shift, mirror shift, `FISemilocal.exists_idem`, corner lift) only needs, for each
+  `x ∉ J`, an element `a ∈ R x` whose class `ā` is a nonzero idempotent generating a minimal left
+  ideal `R̄ ā` of `R̄ = R ⧸ J`.
 * `exists_rankOne`: with an essential left socle such an `a` exists.  Pick `k` in a minimal left
   ideal with `k x ≠ 0`, put `m = k x` and let `K` be a complement of `R m`.  Left FI and left
   P-injectivity give `a = t x` with `K a = 0` and `m a = m` (a "rank-one projection" onto `R m`);

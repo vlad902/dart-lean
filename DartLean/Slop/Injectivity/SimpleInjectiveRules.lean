@@ -22,8 +22,8 @@ namespace SimpleInjectiveRules
 
 /-! # Sufficient conditions for simple-injectivity (`P_107`)
 
-Left-handed cores of the rules in `DartLean/Slop/RingTheorems/T_100416.lean`, `T_100420.lean`, `T_100421.lean`,
-`T_100423.lean` and `T_100427.lean`.
+Left-handed cores of the rules in `DartLean/Slop/RingTheorems/T_100416.lean`, `T_100420.lean` and
+`T_100421.lean`, and of further sufficient conditions.
 
 * `P_107_left_of_P_75_left` — a left V ring is left simple-injective (Villamayor, Lam *Lectures*
   (3.75)): the simple image is an injective module.
@@ -153,7 +153,7 @@ theorem P_107_left_of_chain_of_duo (hchain : P_76.left R) (hduo : P_84.right R) 
     rw [hkey, mul_assoc]
   rw [this, ← hc, ha, hs]
 
-/-! ### T_100427: commutative Ikeda–Nakayama rings -/
+/-! ### Commutative Ikeda–Nakayama rings -/
 
 /-- **A commutative Ikeda–Nakayama ring is simple-injective.**
 

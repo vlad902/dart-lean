@@ -4,7 +4,7 @@ public import DartLean.Slop.Completion.PIRGradedPrime
 
 @[expose] public section
 
-/-! # The rank trick for `T_101137`
+/-! # The rank trick for primary left PIRs
 
 Let `A` be a prime left Noetherian ring with classical left quotient ring `Q` (simple Artinian,
 `GoldieQuotient`).  Let `X` be a left ideal of `A` containing no regular element, and `τ : A → A`

@@ -43,6 +43,6 @@ variable {R : Type u} [Ring R]
 @[dart_ring_theorem]
 theorem T_101316 : P_104.right R ∧ P_80.left R → P_34 R := fun ⟨h104, h80⟩ =>
   ArmendarizPrimeRadical.P_34_of_isNilpotent_mem fun _ hx => mem_primeRadical.mpr fun _ hP =>
-    DistribSITwoPrimal.mem_of_isNilpotent (DistribSIRegular.hyp0_of h104 h80) hP hx
+    DistribSITwoPrimal.mem_of_isNilpotent (DistribSI.hyp0_of h104 h80) hP hx
 
 end DartLean

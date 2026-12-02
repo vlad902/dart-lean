@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,92)
-hyps: ring_deduced("has",0,20) AND ring_deduced("has",2,110) AND ring_deduced("has",2,81)
-readable: ring is semiprimary AND ring is CS on the left AND ring is Kasch on the left ===> ring is continuous on the left
-symmetric: false
-variety: 0

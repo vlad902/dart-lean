@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # Top simple, left nonsingular rings (T_100830, T_100831)
+/-! # Top simple, left nonsingular rings (T_100831)
 
 * `TopSimpleNonsingular.exists_isIdempotentElem_mem_socle`: a left nonsingular ring with nonzero
   left socle has a nonzero idempotent `e` with `R e` a minimal left ideal.  Pick `0 ≠ y` in a

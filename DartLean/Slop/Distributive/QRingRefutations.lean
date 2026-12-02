@@ -8,7 +8,7 @@ universe u
 
 namespace DartLean
 
-/-! # Shared engine for the `¬ ?-ring` rules (T_100498–T_100503)
+/-! # Shared engine for the `¬ ?-ring` rules (T_100500, T_100501, T_100503)
 
 Throughout, `A` is commutative and `P` is a prime ideal contained in every prime ideal whose
 ideals form a chain (the "uniserial least prime" clause of `P_175`).
@@ -147,7 +147,7 @@ variable (harith : ArithCriterion A)
 
 include harith hP hmin hch in
 /-- **ACC on principal ideals fails** for a commutative arithmetical non-local ring with a
-nonzero uniserial prime below every prime (the T_100499 engine). -/
+nonzero uniserial prime below every prime. -/
 theorem not_wellFoundedGT_principal (hP0 : P ≠ ⊥) (hnl : ¬ IsLocalRing A) :
     ¬ WellFoundedGT {I : Ideal A // I.IsPrincipal} := by
   intro hwf

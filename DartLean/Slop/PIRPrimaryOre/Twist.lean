@@ -6,7 +6,7 @@ public import DartLean.Slop.Localization.OreStructureTheorems
 
 @[expose] public section
 
-/-! # Nilpotent-radical tools for `T_101137`
+/-! # Nilpotent-radical tools for primary left PIRs
 
 Let `R` be a left principal ideal ring and `P` a nilpotent two-sided ideal with `R ⧸ P` prime
 (A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123 (1970), II.5.1 and Johnson's third

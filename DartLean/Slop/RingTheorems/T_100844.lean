@@ -1,6 +1,9 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100790
+public import DartLean.Slop.QuasiFrobenius.FinitePInjQF
+public import DartLean.RingProperties.P_43.Def
+public import DartLean.Slop.RingProperties.P_19.Def
+public import DartLean.Slop.RingProperties.P_80.Meta
 public import DartLean.Slop.RingProperties.P_92.Meta
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 public import DartLean.Slop.RingTheorems.T_100443
@@ -13,7 +16,7 @@ universe u
 
 **Proof.**  Let `R` be finite and left continuous (left CS + left C2).
 
-1. *Reduction to a basic ring* (as in `T_100790`).  `R` has a full idempotent `e` such that every
+1. *Reduction to a basic ring.*  `R` has a full idempotent `e` such that every
    commutator of `B = eRe` lies in `J(B)` (`FinitePInjQF.exists_basic_idempotent`).  `B` is left
    continuous (`MP_8_P_92`, Mohamed–Müller Prop. 2.7) and Morita equivalent to `R`, and left
    self-injectivity is Morita invariant (`MP_1_P_80`).

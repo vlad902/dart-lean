@@ -1,9 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,97)
-hyps: ring_deduced("has",3,95) AND ring_deduced("has",3,81) AND ring_deduced("has",2,170) AND ring_deduced("has",3,176)
-readable: ring is principally injective on the right AND ring is Kasch on the right AND ring is
-  linearly compact on the left AND ring is semi-Noetherian on the right ===> ring is T-nilpotent
-  radical on the right
-symmetric: false
-variety: 0

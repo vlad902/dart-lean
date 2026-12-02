@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",3,80)
-hyps: ring_deduced("has",0,24) AND ring_deduced("has",3,79) AND ring_deduced("has",3,95)
-readable: ring is semilocal AND ring is finitely pseudo-Frobenius on the right AND ring is principally
-  injective on the right ===> ring is self-injective on the right
-symmetric: false
-variety: 0

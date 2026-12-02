@@ -16,7 +16,7 @@ Theorem 13 needs IN on *both* sides).
    makes every idempotent central, so `R ≅ ∏ eᵢReᵢ` with local corners; left duo, left perfect and
    right IN pass to central corners, and QF is closed under finite products.
 1. *Socle*: left T-nilpotence of `J` gives `s ≠ 0` with `s J = 0` (`DuoIN.exists_kasch_of_tnil`).
-2. *Right dual and duo* (`T_101079`, Camillo–Nicholson–Yousif Lemma 9): `r(l(T)) = T` for right
+2. *Right dual and duo* (Camillo–Nicholson–Yousif Lemma 9): `r(l(T)) = T` for right
    ideals, and `R` is duo.
 3. *`J / J²` is finite-dimensional* (`DuoIN.Setting.finite_U`): with `M = l(J²)` and `S = l(J)`,
    `θ : M/S → Hom(J/J², S)`, `θ(a)(x̄) = a x`, is onto (`DuoIN.exists_mem_M_mul_ne_zero` and

@@ -6,9 +6,10 @@ public import Mathlib.RingTheory.Artinian.Module
 
 @[expose] public section
 
-/-! # Generic tools for `T_101137` (left PIR ∧ finite right uniform dimension ⟹ right Ore)
+/-! # Generic tools for left PIR ∧ finite right uniform dimension ⟹ right Ore
 
-Small, ring-agnostic helpers for the primary decomposition argument of `T_101137` (after A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123 (1970), Ch. II).
+Small, ring-agnostic helpers for the primary decomposition argument of that result (after
+A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123 (1970), Ch. II).
 
 * `P_94_right_of_forall_exists`, `exists_of_P_94_right`: the right Ore condition in elementwise
   form `a t = s b`.

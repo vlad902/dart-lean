@@ -432,7 +432,7 @@ theorem semihereditary_of_distrib_of_isDomain [IsDomain R]
   projective_of_fg_of_localization_valuationRing fun 𝔪 _ ↦
     (valuationRing_localization_of_distrib hd 𝔪).2
 
-/-- **T_100409 core**: an arithmetical reduced ring with finitely many maximal ideals is
+/-- An arithmetical reduced ring with finitely many maximal ideals is
 semihereditary.  Every `R_𝔪` is a valuation domain, so `R ≅ ∏ R/𝔭` over its finitely many,
 pairwise comaximal minimal primes, and each `R/𝔭` is an arithmetical domain, i.e. Prüfer. -/
 theorem semihereditary_of_distrib_of_finite_maximal [Nontrivial R] [IsReduced R]

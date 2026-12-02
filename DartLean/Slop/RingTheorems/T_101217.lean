@@ -18,7 +18,7 @@ nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
 (`PIRPrimaryQF.isCSRing_of_pi`) and the conclusion passes back to the product (`MP_5`).
 * `W = 0`: `B` is a prime left Goldie ring.
 * `W ≠ 0`: `B` is left Artinian (`LeftPIRCS.isArtinianRing_of_primary_of_cs`).  Right CS and left
-  Noetherian give finite right uniform dimension; for `W² ≠ 0` this is the `T_101137` engine
+  Noetherian give finite right uniform dimension; for `W² ≠ 0` this is the `PIRPrimaryOre` engine
   (`PIRPrimaryOre.isArtinianRing_of_sq_ne_bot`).  For `W² = 0`: an element `c` regular modulo `W`
   with `c W = 0` is impossible (the CS closure `f B` of `W` and `g = 1 - f` make left
   multiplication by `g c` injective on `B ⧸ W`, so `g` generates an essential right ideal of
@@ -27,7 +27,7 @@ nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
   `B` is left Artinian and, being right CS, quasi-Frobenius (`PIRPrimaryQF.P_19_of_isCSRing_op`).
 
 Left CS: prime factors are semiprime left Goldie rings, so right CS gives left CS
-(`GoldieCS.P_110_left_of_goldie_of_cs`, the engine of `T_101166`); the quasi-Frobenius factors are
+(`GoldieCS.P_110_left_of_goldie_of_cs`); the quasi-Frobenius factors are
 dual rings, hence CS (`isCSRing_of_dual`).
 
 The classical route goes through Goldie's structure theorem, Morita theory

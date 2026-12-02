@@ -1,8 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,4)
-hyps: ring_deduced("has",0,9) AND ring_deduced("has",2,79) AND ring_deduced("has",2,148)
-readable: ring is prime AND ring is finitely pseudo-Frobenius on the left AND ring is max ring on the
-  left ===> ring is simple Artinian
-symmetric: false
-variety: 0

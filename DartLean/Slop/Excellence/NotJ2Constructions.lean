@@ -12,7 +12,7 @@ import DartLean.Slop.Excellence.UniversallyJapanese
 
 /-! # Finitely generated algebras whose regular locus is not open ("not J-2" constructions)
 
-Shared infrastructure for the J-2 obstruction rules T_100393–T_100397 (`T_100393`–`T_100397`).
+Shared infrastructure for the J-2 obstruction rules (e.g. `T_100393`).
 Each construction is a finitely generated `R`-algebra `B` together with
 a prime `Q ∈ Reg(B)` such that every basic open neighbourhood `D(b)` of `Q` contains a
 non-regular prime; so `Reg(B)` is not open and `R` is not J-2 (`P_134`).

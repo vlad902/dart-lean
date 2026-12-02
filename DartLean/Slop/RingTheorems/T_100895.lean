@@ -1,6 +1,9 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100790
+public import DartLean.Slop.QuasiFrobenius.FinitePInjQF
+public import DartLean.RingProperties.P_43.Def
+public import DartLean.Slop.RingProperties.P_19.Def
+public import DartLean.Slop.RingProperties.P_80.Meta
 public import DartLean.Slop.RingProperties.P_77.Meta
 public import DartLean.Slop.RingProperties.P_81.Meta
 public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
@@ -12,10 +15,10 @@ universe u
 /-! # `T_100895` — finite ∧ left serial ∧ left Kasch ⟹ quasi-Frobenius
 
 **Proof.**  Serial, Kasch and self-injectivity are Morita invariant (`MP_8_P_77`, `MP_8_P_81`,
-`MP_1_P_80`), so as in `T_100790` pass to a basic full corner `B = eRe`
+`MP_1_P_80`), so pass to a basic full corner `B = eRe`
 (`FinitePInjQF.exists_basic_idempotent`): `B` is finite, left serial, left Kasch, and every
 maximal left ideal `𝔪` of `B` is two-sided with `B/𝔪` a division ring.  By the counting criterion
-of `T_100790` (`FinitePInjQF.baer`) it suffices to show `|r(𝔪)| ≤ |B/𝔪|` for every maximal `𝔪`,
+`FinitePInjQF.baer` it suffices to show `|r(𝔪)| ≤ |B/𝔪|` for every maximal `𝔪`,
 where `r(𝔪) = {y | 𝔪 y = 0}`.
 
 Write `B = ⊕ᵢ fᵢ` with each `fᵢ` a uniserial left ideal, `1 = Σ eᵢ`, so `y = Σ y eᵢ` with

@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,92)
-hyps: ring_deduced("has",0,29) AND ring_deduced("has",2,108)
-readable: ring is top simple AND ring is FI-injective on the left ===> ring is continuous on the left
-symmetric: false
-variety: 0

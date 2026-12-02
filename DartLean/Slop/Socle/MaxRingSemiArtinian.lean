@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # Semi-Artinian max rings (`T_100367`, `T_100368`)
+/-! # Semi-Artinian max rings (`T_100367`)
 
 Two routes from **left semi-Artinian** to **right max ring** (`P_177.left R → P_148.right R`),
 both through the second max theorem (Koifman/Markov Thm 1.4,

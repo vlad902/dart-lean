@@ -24,8 +24,7 @@ namespace DartLean
 6. So `0 ≠ s ∈ Soc(_R R) ⊓ K`.
 
 Only step 3 uses duality, and only for the left ideals `Mx`; step 4 is the only use of duo.  The
-mirror `T_101362_right` follows at `Rᵐᵒᵖ`.  For the socle conclusion this generalizes `T_101054`
-(reversible ∧ dual (L)).  No published source is known. -/
+mirror `T_101362_right` follows at `Rᵐᵒᵖ`.  No published source is known. -/
 
 /-- **T_101362** (side codes `2 ∧ 2 ⟹ 2`): a left duo, left dual ring has essential left socle. -/
 @[dart_ring_theorem]

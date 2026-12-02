@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101051
+public import DartLean.Slop.Annihilators.ArmendarizDual
 public import DartLean.Slop.RingTheorems.T_100403
 
 /-! # Armendariz and distributivity in a dual ring

@@ -12,7 +12,7 @@ namespace DartLean
 /-! # `T_100749` — FI-injective on both sides ∧ essential right socle ⟹ `I₀`
 
 **No citation.**  The argument is original to this project (via
-`FISemilocal.exists_idem` from `T_100627`); a search of the held FI- and P-injectivity literature
+`FISemilocal.exists_idem`); a search of the held FI- and P-injectivity literature
 (Nicholson–Yousif) found no prior statement.  The formalization (`FISocle.isSemipotentRing`,
 left-handed: FI on both sides ∧ essential *left* socle) is:
 
@@ -24,8 +24,8 @@ left-handed: FI on both sides ∧ essential *left* socle) is:
   left ideal `R q` with `q y a ≠ 0` lands (via `R q y ⊆ R m ⊕ K`) on `R m`, and FI again gives
   `w` with `w y ≡ a (mod J)`.  No route through `Soc(R̄)` essential or
   Brauer's lemma is needed; no structure of `R̄` is needed.
-* **Semipotence** (`FISemilocal.isSemipotentRing_of_minimal`): the T_100627 argument (shift `c ∈ a R`
-  from left FI, mirror shift `d ∈ R c` from right FI, minimality forces `c̄ d̄ = c̄`,
+* **Semipotence** (`FISemilocal.isSemipotentRing_of_minimal`): the semilocal FI argument (shift
+  `c ∈ a R` from left FI, mirror shift `d ∈ R c` from right FI, minimality forces `c̄ d̄ = c̄`,
   `FISemilocal.exists_idem` makes `d` group-invertible, corner-unit lift) gives a nonzero
   idempotent in `R x`.
 

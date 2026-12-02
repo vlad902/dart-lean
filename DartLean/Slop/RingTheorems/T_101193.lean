@@ -44,7 +44,8 @@ hypothesis) was not found, so the row carries no citation.
 -/
 
 /-- *An integrally closed almost maximal Goldman domain is FGC and semilocal* (in particular
-arithmetical, i.e. Prüfer); semilocality alone is `T_101196`. -/
+arithmetical, i.e. Prüfer); semilocality alone holds for every almost
+maximal Goldman domain. -/
 theorem T_101193_semilocal {R : Type u} [Ring R] :
     P_169 R ∧ P_127 R ∧ P_145 R → P_168 R ∧ P_24 R := by
   rintro ⟨h169, h127, h145⟩

@@ -13,8 +13,7 @@ namespace DartLean
 
 /-! # `T_100865` — an Abelian left CS ring is left McCoy
 
-It generalizes `T_100534` (uniform ⟹ McCoy, same side): a uniform ring is CS with trivial
-idempotents.
+It generalizes "uniform ⟹ McCoy" (same side): a uniform ring is CS with trivial idempotents.
 
 **Proof.**  No published source is known; the proof is this project's own.  Let
 `f g = 0` with `f, g ≠ 0`, `g = Σ b_t xᵗ`; we find `z ≠ 0` with `z b_t = 0` for all `t`.
@@ -29,7 +28,7 @@ idempotents.
    extension of `y ↦ y b_t` on `N` (`ε` is central).  `β_k` is injective, `β_t` for `t > k` has
    essential kernel, and the coefficients of `x^{k+l}` in `(f ε) g = 0` give a square triangular
    system for the `a_i ε` (`a_i` the coefficients of `f`).  `eq_zero_of_triangular` (the
-   elimination of `T_100534`, with "non-injective in a uniform module" replaced by "essential
+   elimination for uniform rings, with "non-injective in a uniform module" replaced by "essential
    kernel") forces `f ε = 0`: a contradiction. -/
 
 namespace AbelianCSMcCoy

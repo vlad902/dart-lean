@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",0,111)
-hyps: ring_deduced("has",0,153) AND ring_deduced("has",0,134)
-readable: ring is almost Dedekind domain AND ring is J-2 ===> ring is Dedekind domain
-symmetric: true
-variety: 0

@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101051
+public import DartLean.Slop.Annihilators.ArmendarizDual
 public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.Annihilators.ArmendarizAbelian
 public import DartLean.Slop.Divisibility.PIRSerial
@@ -21,7 +21,7 @@ Write `l(·)`, `r(·)` for left and right annihilators.  Right P-injectivity (`P
 elementwise, that `r(a) ⊆ r(b)` forces `b ∈ R a` (`DartLean.exists_eq_mul_of_rightAnn_le`).
 
 **Proof.**
-1. *Linear Armendariz separation* (`ArmendarizDual.mul_eq_zero_of_linear`, from `T_101051`).  Let
+1. *Linear Armendariz separation* (`ArmendarizDual.mul_eq_zero_of_linear`).  Let
    `v y = 0` and `u z = 0`.  Then (a) `u y = c v z` forces `u y = 0`, (b) `v z = c u y` forces
    `v z = 0`, and (c) `u y r = v z s` forces `u y r = 0`, i.e. `u y R ∩ v z R = 0`.
 2. *LPI.*  If `a R ∩ b R = 0` then `(a + b) x = 0` forces `a x = 0`, so right P-injectivity gives

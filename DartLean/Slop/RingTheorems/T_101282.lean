@@ -11,7 +11,7 @@ namespace DartLean
 
 /-! # `T_101282` — left duo ∧ right Ikeda–Nakayama ⟹ right simple-injective
 
-**Citation.**  No published source is known (nor for the commutative case `T_100427`).  The one external input,
+**Citation.**  No published source is known (nor for the commutative case).  The one external input,
 Camillo–Nicholson–Yousif, *Ikeda–Nakayama rings*, J. Algebra 226 (2000) 1001–1010, Corollary 4,
 is proved here (`IkedaNakayama.exists_idem_of_disjoint`) from N&Y Theorem 6.31 as already
 formalized in `DartLean/Slop/CSContinuous/Continuous.lean`.
