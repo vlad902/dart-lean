@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,89) AND ring_deduced("has",2,104)
+concs: ring_deduced("has",3,157)
+readable: ring is ACC annihilator on the left AND ring is distributive on the left ===> ring is UGP ring on the right
+symmetric: false
+variety: 0

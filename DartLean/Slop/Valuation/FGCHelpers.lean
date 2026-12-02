@@ -5,7 +5,7 @@ public import DartLean.Slop.Completion.AdicCompletionQF
 public import DartLean.Slop.Valuation.ValuationSelfInjective
 public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.RingTheorems.T_100118
-public import DartLean.Slop.RingTheorems.T_100501
+public import DartLean.Slop.Distributive.QRingRefutations
 public import DartLean.Slop.RingTheorems.T_414
 public import DartLean.Slop.RingTheorems.T_539
 public import DartLean.Slop.RingProperties.P_77.Def
@@ -162,11 +162,20 @@ theorem P_83_snd {A B : Type u} [CommRing A] [CommRing B] (h : P_83.left (A × B
     P_83.left B :=
   P_83_fst (P_83.well_defined (RingEquiv.prodComm (R := A) (S := B)) h)
 
+private theorem not_qRing_of_coHopfian {R : Type u} [Ring R] (h : P_83.left R) :
+    ¬ P_175 R := by
+  rintro ⟨_, -, ⟨P, hP0, hP, hmin, hch, -, -⟩, hnl⟩
+  let _ : CommRing R := IsMulCommutative.instCommRing
+  obtain ⟨N, hN, x, hxN, hreg⟩ := QRing.exists_regular_mem_maximal hP hmin hch hP0 hnl
+  have hu : IsUnit x := h x fun y hy => hreg y (by rw [mul_comm]; exact hy)
+  exact hN.ne_top (Ideal.eq_top_of_isUnit_mem _ hxN hu)
+
+
 /-- **A co-Hopfian FGC ring is a maximal ring.**  By Brandal's Main Theorem 9.1
 (`IsFGCRing.factor_induction`) `R` is a finite product of almost maximal valuation rings,
 almost maximal Bézout domains and torch rings; co-Hopfian passes to the factors.  A co-Hopfian
 domain is a field; a non-domain almost maximal valuation ring is maximal (`T_100118_gen`); a torch
-ring is a ?-ring (`T_539`), and a ?-ring has a regular non-unit (`T_100501`).  Finite products
+ring is a ?-ring (`T_539`), and a ?-ring has a regular non-unit.  Finite products
 of linearly compact rings are linearly compact. -/
 theorem isLinearlyCompact_of_isFGCRing_of_P_83 {R : Type u} [CommRing R] (hR : IsFGCRing R)
     (h83 : P_83.left R) : IsLinearlyCompact R R := by
@@ -181,7 +190,7 @@ theorem isLinearlyCompact_of_isFGCRing_of_P_83 {R : Type u} [CommRing R] (hR : I
     obtain ⟨_, hlc⟩ := T_100118 ⟨h174, hdom⟩
     exact (p170_left_iff_isLinearlyCompact A).mp hlc
   · exact absurd hd hdom
-  · exact absurd (T_539 ⟨⟨⟨mul_comm⟩⟩, htorch⟩) (T_100501 (Or.inl h83))
+  · exact absurd (T_539 ⟨⟨⟨mul_comm⟩⟩, htorch⟩) (not_qRing_of_coHopfian h83)
 
 /-! ### Commutative serial self-injective rings are maximal -/
 

@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",2,79)
+concs: ring_deduced("has",2,86)
+readable: ring is countable AND ring is finitely pseudo-Frobenius on the left ===> ring is Goldie on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",2,91) AND ring_deduced("has",3,100)
+concs: ring_deduced("has",3,81) AND ring_deduced("has",0,25) AND ring_deduced("has",2,101) AND ring_deduced("has",2,109)
+readable: ring is top simple AND ring is dual on the left AND ring is nonzero socle on the right ===> ring is Kasch on the right AND ring is semiperfect AND ring is essential socle on the left AND ring is quasi-continuous on the left
+symmetric: false
+variety: 0

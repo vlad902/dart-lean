@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101479.SocleBlocks
-public import DartLean.Slop.RingTheorems.T_100883
+public import DartLean.Slop.Regular.SimpleArtinianRegular
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 
 @[expose] public section

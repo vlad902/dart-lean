@@ -9,12 +9,12 @@ public import DartLean.Slop.RingTheorems.T_106
 public import DartLean.Slop.RingTheorems.T_49
 public import DartLean.Slop.RingTheorems.T_221
 public import DartLean.Slop.RingTheorems.T_100836
-public import DartLean.Slop.RingTheorems.T_101296
+public import DartLean.Slop.RingTheorems.T_101515
 public import DartLean.Slop.RingTheorems.T_101202
 public import DartLean.Slop.RingTheorems.T_551
 public import DartLean.Slop.RingTheorems.T_552
 public import DartLean.Slop.RingTheorems.T_100171
-public import DartLean.Slop.RingTheorems.T_100870
+public import DartLean.Slop.Distributive.BezoutPInjSerial
 public import DartLean.Slop.RingTheorems.T_100353
 public import DartLean.Slop.PIRPrimaryOre.Basic
 public import DartLean.Slop.RingTheorems.T_100738
@@ -45,8 +45,8 @@ to the factors (`MP_100001_P_79`) and right PIR comes back from them (`MP_5_P_66
    module over the classical quotient ring `Q` of `B ⧸ W`; if `B ⧸ W ≠ Q`, a `D`-lattice in `T`
    (`DartLean/Slop/FPF/DivisibleLattice.lean`) gives a faithful cyclic right module that is not a
    generator.  So `B ⧸ W` is simple Artinian and `B` is left Artinian; then the DaRT rules
-   `T_8`, `T_94`, `T_162`, `T_106`, `T_100836`, `T_101296`, `T_101202`, `T_551`, `T_552`,
-   `T_100171`, `T_100870` and `T_221` give right PIR.
+   `T_8`, `T_94`, `T_162`, `T_106`, `T_101389`, `T_101515_2_right`, `T_101202`, `T_551`, `T_552`,
+   `T_100171`, the Bézout transfer lemma and `T_221` give right PIR.
 -/
 
 open MulOpposite
@@ -62,14 +62,12 @@ theorem T_101385.P_66_right_of_artinian (h66 : P_66.left R) (h79 : P_79.{u}.righ
   have h25 := T_106 (R := R) (Or.inl h82l)
   obtain ⟨h64l, h67l⟩ := (T_49 (R := R)).mp h66
   have h86l := T_10 (R := R) h64l
-  have h89l := ((T_116_mirror (R := R)).mp h86l).1
-  have h90r := (T_120_mirror (R := R)).mp h89l
-  have h77l := T_100836 (R := R) ⟨h25, h67l⟩
-  have h107l := T_101296_mirror (R := R) ⟨h77l, h79, h90r⟩
+  have h89r := (T_101389.mpr ⟨h25, h79, h86l⟩).2.2
+  have h107l := (T_101515_2_right ⟨h25, h79, h89r⟩).2
   have h107r := T_101202 (R := R) ⟨h66, h107l⟩
   have h101r := T_552 (R := R) (T_551 (R := R) h82l)
   have h95l := (T_100171 (R := R) ⟨h25, h107r, h101r⟩).2.1
-  have h67r := (T_100870 (R := R) ⟨h25, h67l, h95l⟩).1
+  have h67r := (BezoutPInjSerial.main h25 h67l h95l).1
   exact (T_221 (R := Rᵐᵒᵖ)).mpr ⟨h88r, h67r⟩
 
 /-- A prime left PIR that is right FPF is a right PIR. -/

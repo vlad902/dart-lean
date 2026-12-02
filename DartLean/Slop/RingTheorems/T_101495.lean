@@ -26,7 +26,7 @@ Goldman (**descent lemma**, `GoldmanJ2.exists_mem_of_lt`, proved in `B = A ⧸ �
 
 1. Pick `h ∉ P` lying in every other minimal prime of `(u)` (`u` the image of `v`).
 2. `P B_P` is finitely generated (`NotJ2.fg_maximalIdeal_of_isJ2`: the maximal ideal of a local
-   J-2 ring is finitely generated, via T-nilpotence of the nilradical, `T_101469`).  So there is a
+   J-2 ring is finitely generated, via T-nilpotence of the nilradical, `IsJ2.exists_prod_eq_zero_of_isNilpotent`).  So there is a
    finitely generated `G ⊆ P` with `G B_P = P B_P`, and `P` is a regular point of `B ⧸ G` (its
    local ring is the residue field).  J-2 gives `g ∉ P` with every point of `V(G) ∩ D(g)` regular.
 3. Let `Q > P` with `gh ∉ Q`.  Every nonzero prime of `B_Q` contains `u`, hence a minimal prime of

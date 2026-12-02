@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,81) AND ring_deduced("has",2,110) AND ring_deduced("has",3,96)
+concs: ring_deduced("has",0,25)
+readable: ring is Kasch on the left AND ring is CS on the left AND ring is quasi-duo on the right ===> ring is semiperfect
+symmetric: false
+variety: 0

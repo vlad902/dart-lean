@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,107) AND ring_deduced("has",3,107)
 hyps: ring_deduced("has",0,25) AND ring_deduced("has",2,79) AND ring_deduced("has",2,89)
-readable: ring is semiperfect AND is finitely pseudo-Frobenius on the left AND has ACC on left annihilators ===> ring is simple-injective on the left and right
+readable: ring is semiperfect AND ring is finitely pseudo-Frobenius on the left AND ring is ACC annihilator on the left ===> ring is simple-injective on the left AND ring is simple-injective on the right
 symmetric: false
 variety: 0

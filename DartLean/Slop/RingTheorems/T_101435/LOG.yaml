@@ -3,6 +3,6 @@ citation:
 - CITE
 concs: ring_deduced("has",0,45)
 hyps: ring_deduced("has",0,11) AND ring_deduced("has",0,51) AND ring_deduced("has",2,95)
-readable: Semiprime PI left principally injective rings are strongly pi-regular
+readable: ring is semiprime AND ring is polynomial identity AND ring is principally injective on the left ===> ring is strongly $\pi$-regular
 symmetric: false
 variety: 0

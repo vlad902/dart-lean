@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,27)
+hyps: ring_deduced("has",3,95) AND ring_deduced("has",2,157) AND ring_deduced("has",3,87) AND ring_deduced("has",3,67)
+readable: ring is principally injective on the right AND ring is UGP ring on the left AND ring is coherent on the right AND ring is Bezout on the right ===> ring is stable range 1
+symmetric: false
+variety: 0

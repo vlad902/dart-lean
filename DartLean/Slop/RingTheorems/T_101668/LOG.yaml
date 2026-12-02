@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,75) AND ring_deduced("has",2,71) AND ring_deduced("has",3,64) AND ring_deduced("has",2,64)
+hyps: ring_deduced("has",2,75) AND ring_deduced("has",2,71) AND ring_deduced("has",3,64) AND ring_deduced("has",2,85)
+readable: ring is V ring on the left AND ring is semihereditary on the left AND ring is Noetherian on the right AND ring is finite uniform dimension on the left <==> ring is V ring on the left AND ring is semihereditary on the left AND ring is Noetherian on the right AND ring is Noetherian on the left
+symmetric: false
+variety: 1

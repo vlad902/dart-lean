@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,106)
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",0,40) AND ring_deduced("has",2,79)
+readable: ring is semiperfect AND ring is Abelian AND ring is finitely pseudo-Frobenius on the
+  left ===> ring is Ikeda-Nakayama on the left
+symmetric: false
+variety: 0

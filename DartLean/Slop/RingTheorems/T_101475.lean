@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.RingProperties.P_95.Def
-public import DartLean.Slop.RingTheorems.T_101469
+public import DartLean.Slop.Excellence.J2NilradicalTNilpotent
 import DartLean.Slop.Excellence.J2NoetherianHelpers
 import DartLean.Slop.Excellence.UniversallyJapanese
 import DartLean.Slop.Socle.MinIdealSocle

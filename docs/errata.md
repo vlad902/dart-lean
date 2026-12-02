@@ -959,8 +959,8 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
     `DartLean/Slop/Rings/R_101639/`): `not_faticoni1987_thm51_c'_imp_a`. The same file also refutes the version
     without the note's hypothesis and the left-Kasch reading of Faith–Page Open Question 7.
   - `T_100528`: semi-perfect ∧ FPF on the left or right ⟹ left Ore (its mirror gives right Ore from right FPF); the Ore part of Faticoni 1988, Prop. 4.9.
-  - `T_100980_right`: right FPF ∧ left Kasch ⟹ semilocal. `T_100643_right`: semilocal ∧ right FPF ∧ left Kasch ⟹
-    right self-injective.
+  - `T_100980_right`: right FPF ∧ left Kasch ⟹ semilocal. Applying `FPFKasch.injective_of_P_81_right` to the
+    opposite ring then gives right self-injectivity.
 - **Published errata / prior reports:** the paper's own note added in proof (p. 314), quoted above. It names only
   Lemma 3.2d and Thm 3.3c as flawed and does not address Thm 5.1 (c′) ⟹ (a). H. Yoshimura, *Finitely pseudo-Frobenius
   rings*, in *International Symposium on Ring Theory*, Trends in Mathematics, Birkhäuser 2001, 401–420, Thm 1.1(2),

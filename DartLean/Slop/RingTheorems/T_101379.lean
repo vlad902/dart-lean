@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_100713
 public import DartLean.Slop.RingTheorems.T_100363
-public import DartLean.Slop.RingTheorems.T_100813
+public import DartLean.Slop.Distributive.ChainACCP
 public import DartLean.Slop.RingProperties.P_104.Meta
 public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingProperties.P_66.Meta
@@ -32,7 +32,7 @@ principal ideal ring.*  This strengthens the conclusion *left semi-Noetherian*
    (`MP_7_P_176` on `Rᵐᵒᵖ`).  A local left distributive ring is left uniserial (Stephenson's
    criterion, `DistributiveSerial.chain_of_isLocalIdempotent` at `e = 1`).
 3. Local ∧ right semi-Noetherian ⟹ right ACC on principal ideals (`T_100363`); left uniserial ∧
-   right ACCP ⟹ left principal ideal ring (`T_100813`).
+   right ACCP ⟹ left principal ideal ring (the chain ACCP criterion).
 4. Both conclusions pass to finite products (`MP_5_P_66`, `MP_5_P_88`).
 
 **Citation.**  No published source is known.
@@ -75,7 +75,7 @@ theorem main (h104 : P_104.left R) (h25 : P_25 R) (h176 : P_176.right R) :
       P_176.well_defined (opCornerEquiv' he (RingRelationMeta.idemOp he)).symm
         (MP_7_P_176 (RingRelationMeta.idemOp he) h176)
     have h88 : P_88.right (hco.idem i).Corner := T_100363 ⟨hlocC, h176C⟩
-    exact ⟨h88, T_100813 ⟨h76, h88⟩⟩
+    exact ⟨h88, ChainACCP.P_66_left h76 h88⟩
   exact ⟨PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_88 _ E fun i => (hfac i).1,
     PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_66 _ Φ fun i => (hfac i).2⟩
 

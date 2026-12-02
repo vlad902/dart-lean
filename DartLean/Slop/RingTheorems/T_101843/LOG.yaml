@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,25) AND ring_deduced("has",2,106) AND ring_deduced("has",2,101)
+concs: ring_deduced("has",2,94) AND ring_deduced("has",3,94)
+readable: ring is semiperfect AND ring is Ikeda-Nakayama on the left AND ring is essential socle on the left ===> ring is Ore ring on the left AND ring is Ore ring on the right
+symmetric: false
+variety: 0

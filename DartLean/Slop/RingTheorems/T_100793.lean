@@ -15,7 +15,7 @@ namespace DartLean
 
 **Proof** (own work; no published source found).  Left-handed,
 `x y = 1`, `e = 1 - y x`.  `FPFDefect.socle_mul_defect` (any cardinality): in a
-left FPF ring `soc(_R R) · e = 0` (see `T_100792` for the outline).  Hence `R e ∩ soc = 0`
+left FPF ring `soc(_R R) · e = 0`.  Hence `R e ∩ soc = 0`
 (an element `z = z e` of the socle is `z e = 0`), and an essential left socle forces `e = 0`
 (`FPFDefect.mul_eq_one_comm_of_isEssential_socle`).  `Mₙ(R)` is left FPF (`MP_2_P_79`) with
 essential left socle (`MP_2_P_101`), so every `Mₙ(R)` is Dedekind finite.

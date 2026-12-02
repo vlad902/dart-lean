@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,7) AND ring_deduced("has",0,21) AND ring_deduced("has",0,31) AND ring_deduced("has",2,83) AND ring_deduced("has",3,83)
+hyps: ring_deduced("has",0,7) AND ring_deduced("has",0,21) AND ring_deduced("has",0,31) AND ring_deduced("has",0,41)
+readable: ring is Baer AND ring is nilpotent radical AND ring is top regular AND ring is Dedekind finite <==> ring is Baer AND ring is nilpotent radical AND ring is top regular AND ring is co-Hopfian on the left AND ring is co-Hopfian on the right
+symmetric: true
+variety: 1

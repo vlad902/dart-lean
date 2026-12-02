@@ -42,7 +42,7 @@ two-sided ideal.
   maximal ideal; the sum of the orders strictly drops along a strictly ascending chain of principal
   left ideals (`P_88_left_of_ord`).  Left Bézout with left ACCP is left PIR (`T_221`).
 * `P_66_left`: induction on the number of maximal left ideals, splitting off central idempotents;
-  local factors are left chain rings, left PIR by `T_100813`.
+  local factors are left chain rings, left PIR by the chain ACCP criterion.
 
 Source: no published source is known for the main results; built on Tuganbaev, *Semidistributive
 Modules and Rings* (Kluwer, 1998), §§1.2, 3.47, 5.2, 7.13, 9.4.
@@ -626,7 +626,7 @@ theorem P_88_left_of_ord (hd : P_104.left A) (hfin : {M : Ideal A | M.IsMaximal}
 /-! ### Assembly -/
 
 /-- **The indecomposable case.**  An indecomposable semilocal left distributive ring with right
-ACCP is a left principal ideal ring: a local one is a left chain ring (`T_100813`), a nonlocal
+ACCP is a left principal ideal ring: a local one is a left chain ring (the chain ACCP criterion), a nonlocal
 one is a domain whose maximal ideals are principal with `⋂ Mⁿ = 0`. -/
 theorem P_66_left_of_indecomposable [Nontrivial A] (h24 : P_24 A) (hd : P_104.left A)
     (h88 : P_88.right A) (hind : ∀ e : A, IsIdempotentElem e → e = 0 ∨ e = 1) :
@@ -638,7 +638,7 @@ theorem P_66_left_of_indecomposable [Nontrivial A] (h24 : P_24 A) (hd : P_104.le
   · obtain ⟨M₀, hM₀, hall⟩ := hloc
     have : IsLocalRing A := isLocalRing_of_forall_subset (isCP_of_isMaximal hd hM₀)
       fun M hM => by rw [hall M hM]
-    exact T_100813 ⟨DistributiveCrossNoeth.P_76_left_of_local hd, h88⟩
+    exact ChainACCP.P_66_left (DistributiveCrossNoeth.P_76_left_of_local hd) h88
   have hnl : ∀ M : Ideal A, M.IsMaximal → ∃ N : Ideal A, N.IsMaximal ∧ N ≠ M := by
     intro M hM
     by_contra hcon

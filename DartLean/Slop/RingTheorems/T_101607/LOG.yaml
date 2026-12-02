@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,178) AND ring_deduced("has",2,79) AND ring_deduced("has",2,89) AND ring_deduced("has",3,100)
+concs: ring_deduced("has",0,178) AND ring_deduced("has",0,30) AND ring_deduced("has",0,19)
+readable: ring is subdirectly irreducible AND ring is finitely pseudo-Frobenius on the left AND ring is ACC annihilator on the left AND ring is nonzero socle on the right <==> ring is subdirectly irreducible AND ring is top simple Artinian AND ring is quasi-Frobenius
+symmetric: false
+variety: 1

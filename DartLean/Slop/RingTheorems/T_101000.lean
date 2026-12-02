@@ -14,7 +14,7 @@ public import DartLean.Slop.RingTheorems.T_131
 public import DartLean.Slop.RingTheorems.T_380
 public import DartLean.Slop.RingTheorems.T_414
 public import DartLean.Slop.RingTheorems.T_100026
-public import DartLean.Slop.RingTheorems.T_100813
+public import DartLean.Slop.Distributive.ChainACCP
 public import DartLean.Slop.Divisibility.BeauregardPRI
 public import DartLean.Slop.Divisibility.LeftOrePrincipalRight
 
@@ -34,8 +34,7 @@ and uses his Lemma 3.3.13 (Chase's lemma, `DartLean.ChaseProduct.not_free_pi`).
    with left ACCP (`T_100026`).  Right LC gives finite right uniform dimension (`T_520`), so `R` is
    a right Ore domain (`T_273`), hence right Bezout (`T_186`); right LC gives semiperfect
    (`T_521`), and a semiperfect domain is local (`T_102`, `T_131`, `T_380`); local right Bezout is
-   right uniserial (`T_414`).  Right uniserial with left ACCP (`T_100813`'s engine
-   `ChainACCP.exists_forall_eq_unit_mul_pow` on `Rᵐᵒᵖ`) gives `x` with every `a ≠ 0` equal to
+   right uniserial (`T_414`).  Right uniserial with left ACCP (`ChainACCP.exists_forall_eq_unit_mul_pow` on `Rᵐᵒᵖ`) gives `x` with every `a ≠ 0` equal to
    `xᵏ u`, `u` a unit.  If `x` is a unit (or `0`), `R` is a division ring.
 1. *Elementary consequences.*  The exponent `k` is unique, `⋂ xᴺR = 0`, `Rx ⊆ xR`
    (`r x` is a non-unit), and `u x = x u'` with `u'` a unit for every unit `u`.

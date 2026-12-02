@@ -7,7 +7,7 @@ public import DartLean.Slop.RingProperties.P_30.Def
 public import DartLean.Slop.RingProperties.P_51.Def
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.RingTheorems.T_100820
-public import DartLean.Slop.RingTheorems.T_100883
+public import DartLean.Slop.Regular.SimpleArtinianRegular
 public import DartLean.Slop.RingTheorems.T_206
 public import DartLean.Slop.RingTheorems.T_207
 public import DartLean.Slop.RingTheorems.T_32
@@ -36,11 +36,9 @@ theorem not_P_14_R_66 : ¬ P_14 R_66 := by
   have t0 := T_32 (R := R_66)
   tauto
 
-/-- Derived (LOG_100883). -/
-theorem not_P_4_R_66 : ¬ P_4 R_66 := by
-  have h0 : ¬ P_14 R_66 := not_P_14_R_66
-  have t0 := T_100883 (R := R_66)
-  tauto
+/-- Failure of regularity excludes simple Artinianness. -/
+theorem not_P_4_R_66 : ¬ P_4 R_66 :=
+  fun h => not_P_14_R_66 (BaerRegularDF.of_P_4 h).2.1
 
 /-- Derived (LOG_206). -/
 theorem P_6_R_66 : P_6 R_66 := by

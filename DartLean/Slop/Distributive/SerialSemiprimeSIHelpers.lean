@@ -14,7 +14,8 @@ namespace DartLean
 
 /-! # Corners of semiprime self-injective rings; serial semiprime self-injective rings
 
-Helpers for right serial ∧ semiprime ∧ left self-injective ⟹ semisimple, and for `T_100965`.
+Helpers for semisimplicity of semiprime left self-injective right serial rings and for the
+domain criterion for semiprime linearly compact chain rings.
 
 * `SerialSemiprimeSI.injective_corner` — a corner `eRe` of a semiprime left self-injective ring is
   left self-injective, for **any** idempotent `e` (no fullness).  Given `f : L → eRe` on a left
@@ -28,8 +29,7 @@ Helpers for right serial ∧ semiprime ∧ left self-injective ⟹ semisimple, a
 * `SerialSemiprimeSI.isSemisimpleRing_of_corners` — if `Σ eₗ = 1` (idempotents), `R` is
   semiprime and every nonzero element of every corner `eₗReₗ` has a right inverse there, then
   every `eₗR` is a minimal right ideal and `R` is semisimple.
-* `SerialSemiprimeSI.chainData`, `SerialSemiprimeSI.isDomain_of_chain_semiprime_LC` — **T_100965**
-  (right chain ∧ semiprime ∧ right linearly compact ⟹ domain), the `B = {0, 1}` instance of the
+* `SerialSemiprimeSI.chainData`, `SerialSemiprimeSI.isDomain_of_chain_semiprime_LC` — the `B = {0, 1}` instance of the
   fibred chain core `FibredChain.false_of_full`.
 -/
 
@@ -273,7 +273,7 @@ noncomputable def chainData {S : Type u} [Ring S] [IsLocalRing S] (hrc : Uniseri
       simp only [unop_mul, unop_op, unop_sub] at this
       exact this.symm }
 
-/-- **T_100965**: a nontrivial semiprime right chain
+/-- A nontrivial semiprime right chain
 ring that is right linearly compact is a domain.  `S` is local (`T_71`); a zero divisor gives a
 nonzero square-zero `t`, which lies in `J` and is full for `chainData`, so
 `FibredChain.false_of_full` applies. -/

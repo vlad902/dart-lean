@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,35) AND ring_deduced("has",3,103)
+concs: ring_deduced("has",2,101)
+readable: ring is reversible AND ring is finitely cogenerated on the right ===> ring is essential socle on the left
+symmetric: false
+variety: 0

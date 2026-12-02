@@ -4,7 +4,7 @@ public import DartLean.Slop.Divisibility.LeftPIRCoherent
 public import DartLean.Slop.Distributive.SerialSemiprimeNoetherian
 public import DartLean.Slop.RingTheorems.T_100774
 public import DartLean.Slop.RingTheorems.T_101077
-public import DartLean.Slop.RingTheorems.T_100829
+public import DartLean.Slop.Distributive.PIRDistributive
 public import DartLean.Slop.RingTheorems.T_101221
 public import DartLean.Slop.RingTheorems.T_101213
 public import DartLean.Slop.RingTheorems.T_101216
@@ -168,7 +168,7 @@ theorem fpf_factor_distrib [IsPrincipalIdealRing B] (h104 : P_104.right B)
   have h66 : P_66.left B := (inferInstance : IsPrincipalIdealRing B)
   have h64 : P_64.left B := (inferInstance : IsNoetherianRing B)
   obtain ⟨h84, -⟩ := T_101077 ⟨h104, h64⟩
-  have h66r : P_66.right B := T_100829 ⟨h66, h104⟩
+  have h66r : P_66.right B := PIRDistributive.P_66_right_of_P_66_left_of_P_104_right h66 h104
   rcases h with hp | ⟨hA, -⟩
   · exact fpf_of_prime_of_rightDuo hp h84
   · exact fpf_of_P_19 (T_100200_PIR ⟨⟨h66, h66r⟩, hA⟩)

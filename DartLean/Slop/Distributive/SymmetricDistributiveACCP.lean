@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.Distributive.DistributiveGoldieOre
-public import DartLean.Slop.RingTheorems.T_100912
+public import DartLean.Slop.Distributive.ReversibleDistributiveACCP
 public import DartLean.Slop.ChainConditions.ACCPCorner
 public import DartLean.Slop.RingProperties.P_35.Meta
 public import DartLean.Slop.RingProperties.P_89.Meta
@@ -15,7 +15,7 @@ public import DartLean.Slop.RingTheorems.T_178
 public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
 public import DartLean.Slop.Divisibility.PIRNIDecomposition
 public import DartLean.Slop.RingProperties.P_104.Meta
-public import DartLean.Slop.RingTheorems.T_100813
+public import DartLean.Slop.Distributive.ChainACCP
 
 @[expose] public section
 
@@ -44,13 +44,13 @@ left Ore and is left coherent.
   two incomparable cp ideals are comaximal.
 * `finite_isMinCP` (symmetric): finitely many minimal cp ideals.  For distinct minimal
   `P₀, …, Pₙ` we build `xᵢ ∉ Pᵢ` with the left ideals `A xᵢ` pairwise disjoint; finite left
-  uniform dimension (`T_100912`_left`) bounds `n`.  `finite_isMaximal_of_P_24` and
+  uniform dimension (`finiteUniformDimension_of_reversible_distributive_accp`) bounds `n`.  `finite_isMaximal_of_P_24` and
   `finite_isMinCP_of_finite_isMaximal`: the semilocal route.
 * `exists_decomposition`: lifting the idempotents of `A / ⋂ Pᵢ ≅ ∏ A / Pᵢ` (nil kernel) gives
   complete orthogonal central idempotents `eᵢ` with `1 - eᵢ ∈ Pᵢ` and `eᵢ ∈ Pⱼ` (`j ≠ i`).
 * `P_89_P_94_P_87_left_of_isCP_le` (one factor, reversible or finitely many maximal left ideals):
   with a cp ideal `Q` inside every cp ideal the factor is local (a left chain ring, hence a left
-  PIR by T_100813) or a domain (`Q = 0`: for `z ∈ Q` Stephenson gives `z = r₁ t = r₂ t² = ⋯`, right
+  PIR by the chain ACCP criterion) or a domain (`Q = 0`: for `z ∈ Q` Stephenson gives `z = r₁ t = r₂ t² = ⋯`, right
   ACCP gives `rₖ(1 - st) = 0`; reversibility, or `t ∈ J`, finishes).
 * `P_89_P_94_P_87_left` (**T_101127**) and `P_89_P_94_P_87_left_of_P_24`.
 -/
@@ -256,7 +256,7 @@ ideals. -/
 theorem finite_isMinCP (h36 : P_36 A) (hd : P_104.left A) (h88 : P_88.right A) :
     {P : Set A | IsMinCP P}.Finite := by
   classical
-  have h85 : P_85.left A := T_100912_left ⟨DartLean.T_178 h36, hd, h88⟩
+  have h85 : P_85.left A := finiteUniformDimension_of_reversible_distributive_accp ⟨DartLean.T_178 h36, hd, h88⟩
   obtain ⟨s, hs, hcov⟩ := exists_uniform_finset hd h85
   by_contra hinf
   obtain ⟨T, hTsub, hTcard⟩ := Set.Infinite.exists_subset_card_eq hinf (s.card + 1)
@@ -589,7 +589,7 @@ theorem P_87_left_of_noZeroDivisors (hd : P_104.left B)
 /-- **One factor.** A reversible (or semilocal-type: finitely many maximal left ideals) left
 distributive ring with right ACCP having a cp ideal `Q`
 contained in every cp ideal has ACC on left annihilators, is left Ore and is left coherent: it is
-either local (then a left chain ring, hence a left PIR by T_100813) or a domain. -/
+either local (then a left chain ring, hence a left PIR by the chain ACCP criterion) or a domain. -/
 theorem P_89_P_94_P_87_left_of_isCP_le (hkey : P_35 B ∨ {M : Ideal B | M.IsMaximal}.Finite)
     (hd : P_104.left B)
     (h88 : P_88.right B) {Q : Set B} (hQ : IsCP Q) (hle : ∀ P : Set B, IsCP P → Q ⊆ P) :
@@ -598,7 +598,7 @@ theorem P_89_P_94_P_87_left_of_isCP_le (hkey : P_35 B ∨ {M : Ideal B | M.IsMax
   by_cases hloc : ∀ M : Ideal B, M.IsMaximal → (M : Set B) ⊆ Q
   · have := isLocalRing_of_forall_subset hQ hloc
     have h76 := DistributiveCrossNoeth.P_76_left_of_local hd
-    have h66 : P_66.left B := T_100813 ⟨h76, h88⟩
+    have h66 : P_66.left B := ChainACCP.P_66_left h76 h88
     have : IsPrincipalIdealRing B := h66
     exact ⟨DistributiveNoetherianDuo.P_89_left_of_noetherian inferInstance,
       P_94_left_of_P_76_left h76, NCColonCoherence.coherent_of_fg_lcolon fun I _ a =>

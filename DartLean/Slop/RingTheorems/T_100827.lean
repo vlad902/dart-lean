@@ -10,7 +10,7 @@ namespace DartLean
 
 /-! # `T_100827` — left serial ∧ right ACCP ⟹ right semi-Noetherian
 
-**Proof.**  Elementary; no literature source is known.  It generalizes step (K) of `T_100813` from left chain rings to left serial
+**Proof.**  Elementary; no literature source is known.  It generalizes the vanishing argument in `ChainACCP` from left chain rings to left serial
 rings.  Let `1 = e₁ + ⋯ + eₙ` with every `R eₖ` uniserial, `J = J(R)`.
 
 1. `R ⧸ J` is semisimple (left serial ⟹ semiperfect, `T_75_of_left`), so a nonzero right ideal

@@ -17,10 +17,10 @@ namespace DartLean
 Unit regular rings are regular and Dedekind finite, so this contains Baer ∧ unit regular ⟹
 simple-injective.
 
-**Proof.**  The project's own proof (no source found; see `T_100883`).  Let `f : T → R` be
+**Proof.**  No published source is known.  Let `f : T → R` be
 left-linear on a left ideal `T` with simple image.  By regularity the image is `R e` with `e`
-idempotent and `R e` minimal.  `BaerRegularDF.exists_central_semisimple` (the engine of
-`T_100883`) gives a central idempotent `c` with `R e ⊆ R c` and `R c` a semisimple left module.
+idempotent and `R e` minimal.  `BaerRegularDF.exists_central_semisimple` gives a central idempotent
+`c` with `R e ⊆ R c` and `R c` a semisimple left module.
 Then `A = T ∩ R c` has a complement `B` inside `R c`, so `A ⊕ (B ⊕ R(1 - c)) = R`; define `g` as
 `f` on `A` and `0` on `B ⊕ R(1 - c)`.  For `t ∈ T`, `t = c t + (1 - c) t` with `c t ∈ A` and
 `(1 - c) t = t (1 - c) ∈ R (1 - c)`, so `g t = f (c t) = c f(t) = f(t)` since `f(t) ∈ R e ⊆ R c`

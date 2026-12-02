@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,97)
+hyps: ring_deduced("has",0,149) AND ring_deduced("has",3,102) AND ring_deduced("has",2,177)
+readable: ring is countable AND ring is cogenerator ring on the right AND ring is semi-Artinian on the left ===> ring is T-nilpotent radical on the left
+symmetric: false
+variety: 0

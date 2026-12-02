@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,16) AND ring_deduced("has",2,79) AND ring_deduced("has",3,88)
+concs: ring_deduced("has",0,5)
+readable: ring is fully semiprime AND ring is finitely pseudo-Frobenius on the left AND ring is ACC principal on the right <==> ring is semisimple
+symmetric: false
+variety: 1

@@ -13,13 +13,13 @@ public import DartLean.Slop.Radicals.RadicalShape
 
 @[expose] public section
 
-/-! # Helpers for the local / quasi-duo / McCoy rules (T_100671, T_100672, T_100681, T_100682)
+/-! # Helpers for the local / quasi-duo / McCoy rules (T_100671, T_100681, T_100682)
 
 * `isLocalRing_of_forall_isMaximal_eq`: a nontrivial ring whose maximal left ideals all equal one
   two-sided left ideal `M` is local.
 * `exists_right_annihilator_of_P_96_of_P_81` (T_100671 core): in a left quasi-duo left Kasch ring,
   `f g = 0` with `g ≠ 0` forces a nonzero common right annihilator of the coefficients of `f`.
-* `P_156_and_right_of_locallyNilpotent` (T_100672 core): a local ring whose Jacobson radical is
+* `P_156_and_right_of_locallyNilpotent`: a local ring whose Jacobson radical is
   locally nilpotent is McCoy on both sides.
 -/
 
@@ -241,7 +241,7 @@ theorem exists_right_annihilator_of_P_96_of_P_81 (h96 : P_96.left R) (h81 : P_81
 theorem P_156_right_of_P_96_of_P_81 (h96 : P_96.left R) (h81 : P_81.left R) : P_156.right R :=
   McCoyCorner.P_156_right_of fun _ _ _ hg hfg => exists_right_annihilator_of_P_96_of_P_81 h96 h81 hg hfg
 
-/-! ### T_100672: local rings with locally nilpotent radical are McCoy -/
+/-! ### Local rings with locally nilpotent radical are McCoy -/
 
 /-- Some word in a finite set whose words of length `N` all vanish is nonzero but is killed by
 every letter, on both sides. -/
@@ -370,7 +370,7 @@ theorem eq_zero_of_isUnit_coeff' [IsLocalRing R] {f g : R[X]} (hfg : f * g = 0) 
   rw [hG] at hG0
   simpa using hG0
 
-/-- **T_100672 core.** A local ring whose Jacobson radical is locally nilpotent (every finite subset
+/-- A local ring whose Jacobson radical is locally nilpotent (every finite subset
 has all words of some length zero) is McCoy on both sides. By the Local Lemma every zero-divisor
 pair `f g = 0` (`f, g ≠ 0`) has all coefficients in `J`; a nonzero word of maximal length in the
 coefficients of `g` (resp. `f`) is then a left (resp. right) annihilator. -/
@@ -458,7 +458,7 @@ theorem op_mem_pow {G : Set R} : ∀ (n : ℕ) {y : R}, y ∈ G ^ n →
     rw [MulOpposite.op_mul, pow_succ']
     exact Set.mul_mem_mul ⟨b, hb, rfl⟩ (op_mem_pow n ha)
 
-/-- **T_100672 core, DaRT form.** Local ∧ T-nilpotent radical on either side ⟹ McCoy on both sides. -/
+/-- Local ∧ T-nilpotent radical on either side ⟹ McCoy on both sides. -/
 theorem P_156_and_right_of_P_23_of_P_97 (h23 : P_23 R) (h97 : P_97.left R ∨ P_97.right R) :
     P_156.left R ∧ P_156.right R := by
   have : IsLocalRing R := h23

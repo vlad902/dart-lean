@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,45) AND ring_deduced("has",2,148) AND ring_deduced("has",3,148)
+hyps: ring_deduced("has",2,108) AND ring_deduced("has",0,51) AND ring_deduced("has",0,21)
+readable: ring is FI-injective on the left AND ring is polynomial identity AND ring is nilpotent radical ===> ring is strongly $\pi$-regular AND ring is max ring on the left AND ring is max ring on the right
+symmetric: false
+variety: 0

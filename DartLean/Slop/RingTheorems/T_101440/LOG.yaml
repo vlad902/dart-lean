@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,24) AND ring_deduced("has",3,64) AND ring_deduced("has",3,79)
+concs: ring_deduced("has",2,64) AND ring_deduced("has",2,79)
+readable: ring is semilocal AND ring is Noetherian on the right AND ring is finitely pseudo-Frobenius on the right ===> ring is Noetherian on the left AND ring is finitely pseudo-Frobenius on the left
+symmetric: false
+variety: 0

@@ -16,7 +16,7 @@ namespace DartLean
 * `SerialRightACCP.exists_maximal_of_not_le_jacobson_smul`: over a ring `A` with `A ⧸ J(A)`
   semisimple, a left ideal `N` with `N ≠ J(A) N` has a maximal subideal (`N ⧸ J N` is a nonzero
   semisimple module).
-* `SerialRightACCP.eq_zero_of_forall_eq_mul_jacobson`: step (K) of T_100813 with "non-unit" replaced
+* `SerialRightACCP.eq_zero_of_forall_eq_mul_jacobson`: the chain ACCP vanishing argument with "non-unit" replaced
   by "radical" and no locality: under right ACCP, a set `S` in which every nonzero `a` is `b c`
   with `b ∈ S`, `c ∈ J(R)` is `⊆ {0}`.
 * `SerialRightACCP.eq_bot_of_le_jacobson_smul`: in a left serial ring with right ACCP, no nonzero

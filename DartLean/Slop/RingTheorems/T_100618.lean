@@ -10,11 +10,11 @@ namespace DartLean
 
 /-! # `T_100618` — semiregular ∧ FI-injective on both sides ⟹ stable range 1 ∧ clean
 
-It contains `T_100525` (von Neumann regular rings are semiregular).
+Von Neumann regular rings are semiregular, so the result also applies to them.
 
 **No citation.**  The argument is original to this project.  The engine
 (`FISemiregular.isUnitRegular_quot`, left-handed) shows that `R̄ = R ⧸ J(R)` is unit-regular by
-running the T_100525 argument in `R̄` while FI-injectivity is only used in `R`:
+running the regular-ring cancellation argument in `R̄` while FI-injectivity is only used in `R`:
 
 * idempotents of `R̄` lift into corners, countable orthogonal families lift orthogonally, and
   equivalences lift (Lam, *A First Course in Noncommutative Rings*, 2nd ed., (21.21), (21.24),

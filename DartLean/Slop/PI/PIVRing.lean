@@ -156,13 +156,15 @@ theorem isSemisimpleRing_quotient_annihilator (hPI : P_51 R) (J : Ideal R) (hJ :
   obtain ⟨hsimple, hart⟩ := Kaplansky.P_4_of_P_74_of_P_51 h74 h51
   exact IsSimpleRing.isSemisimpleRing_iff_isArtinianRing.mpr hart
 
-/-- **A von Neumann regular PI ring is a left V-ring.** -/
-theorem P_75_left_of_P_51_of_isVonNeumannRegular (hPI : P_51 R)
-    (hreg : IsVonNeumannRegular R) : P_75.left R := by
+/-- If every simple cyclic module has a semisimple annihilator quotient, a von Neumann regular
+ring is a left V ring (Goodearl, Proposition 6.18). -/
+theorem P_75_left_of_semisimple_annihilator_quotients (hreg : IsVonNeumannRegular R)
+    (hss : ∀ J : Ideal R, J.IsMaximal → IsSemisimpleRing (R ⧸ Module.annihilator R (R ⧸ J))) :
+    P_75.left R := by
   intro M _ _
   refine sInf_coatoms_eq_bot_of_baer_quotient (fun J hJ => ?_) M
-  set P := Module.annihilator R (R ⧸ J) with hP
-  have := isSemisimpleRing_quotient_annihilator hPI J hJ
+  set P := Module.annihilator R (R ⧸ J)
+  have := hss J hJ
   intro L g
   set mk := Ideal.Quotient.mk P with hmk
   obtain ⟨e, he, hspan⟩ := IsSemisimpleRing.ideal_eq_span_idempotent (Ideal.map mk L)
@@ -188,6 +190,12 @@ theorem P_75_left_of_P_51_of_isVonNeumannRegular (hPI : P_51 R)
     exact Module.mem_annihilator.mp hzy _
   have hsplit : (⟨x, hx⟩ : L) = z + x • ⟨l₀, hl₀⟩ := by rw [hz, sub_add_cancel]
   rw [hsplit, map_add, hgz, zero_add, map_smul, LinearMap.toSpanSingleton_apply]
+
+/-- **A von Neumann regular PI ring is a left V-ring.** -/
+theorem P_75_left_of_P_51_of_isVonNeumannRegular (hPI : P_51 R)
+    (hreg : IsVonNeumannRegular R) : P_75.left R :=
+  P_75_left_of_semisimple_annihilator_quotients hreg
+    (isSemisimpleRing_quotient_annihilator hPI)
 
 /-! ## Left semi-Artinian ⟹ right semi-Artinian when all factor rings are semiprime -/
 

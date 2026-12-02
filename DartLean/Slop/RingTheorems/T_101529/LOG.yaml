@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,104) AND ring_deduced("has",2,91) AND ring_deduced("has",4,85)
+concs: ring_deduced("has",2,104) AND ring_deduced("has",2,91) AND ring_deduced("has",0,25)
+readable: ring is distributive on the left AND ring is dual on the left AND ring is finite uniform dimension on the left or right <==> ring is distributive on the left AND ring is dual on the left AND ring is semiperfect
+symmetric: false
+variety: 1

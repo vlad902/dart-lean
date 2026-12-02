@@ -198,7 +198,9 @@ private theorem span_pow_succ_le (a : R) (i : ℕ) :
   exact Ideal.mem_span_singleton'.mpr ⟨a, (pow_succ' a i).symm⟩
 
 /-- Recursing down the filtration first chooses the layers, then assembles their inverse. -/
-private theorem exists_inverseOn_essential_layer (hfi : P_108.left R) (hpi : P_46 R)
+private theorem exists_inverseOn_essential_layer (hfi : P_108.left R)
+    (separator : ∀ {P C : Submodule R R}, Disjoint C P → P.FG →
+      ∃ Q : Submodule R R, C ≤ Q ∧ Disjoint Q P ∧ Q.FG)
     {a : R} {E : Submodule R R} (hE : Disjoint E (LinearMap.mulRight R a).ker)
     (n i : ℕ) (hn : a ^ (i + n) = 0) :
     ∃ D : Submodule R R, IsEssentialIn D (E ⊓ Ideal.span {a ^ i}) ∧
@@ -221,7 +223,7 @@ private theorem exists_inverseOn_essential_layer (hfi : P_108.left R) (hpi : P_4
       rw [Submodule.disjoint_def]
       intro x hx hy
       exact Submodule.disjoint_def.mp hCd x hx ⟨hCA hx |>.1, hy⟩
-    obtain ⟨Q, hCQ, hQP, hQfg⟩ := cyclicSeparator hfi hpi hCP (Submodule.fg_span_singleton _)
+    obtain ⟨Q, hCQ, hQP, hQfg⟩ := separator hCP (Submodule.fg_span_singleton _)
     have hn' : a ^ ((i + 1) + n) = 0 := by
       simpa only [show i + 1 + n = i + (n + 1) by omega] using hn
     obtain ⟨D, hDe, b, hb⟩ := ih (i + 1) hn'
@@ -242,14 +244,18 @@ private theorem exists_inverseOn_essential_layer (hfi : P_108.left R) (hpi : P_4
     rw [hcalc, hb d hd, hhC c hc, hhD d hd, add_zero]
     noncomm_ring
 
-private theorem regular_image_of_isNilpotent (hfi : P_108.left R) (hpi : P_46 R)
+/-- A cyclic separator for each finitely generated left ideal suffices to make the image of
+each nilpotent regular in the Jacobson quotient. -/
+theorem regular_image_of_isNilpotent (hfi : P_108.left R)
+    (separator : ∀ {P C : Submodule R R}, Disjoint C P → P.FG →
+      ∃ Q : Submodule R R, C ≤ Q ∧ Disjoint Q P ∧ Q.FG)
     {a : R} (ha : IsNilpotent a) :
     ∃ b : R ⧸ Ring.jacobson R, Ideal.Quotient.mk (Ring.jacobson R) a =
       Ideal.Quotient.mk (Ring.jacobson R) a * b * Ideal.Quotient.mk (Ring.jacobson R) a := by
   let K := (LinearMap.mulRight R a).ker
   obtain ⟨E, hKE, hess⟩ := exists_disjoint_sup_essential K
   obtain ⟨n, hn⟩ := ha
-  obtain ⟨D, hDe, b, hb⟩ := exists_inverseOn_essential_layer hfi hpi hKE.symm n 0 (by simpa using hn)
+  obtain ⟨D, hDe, b, hb⟩ := exists_inverseOn_essential_layer hfi separator hKE.symm n 0 (by simpa using hn)
   have hDE : IsEssentialIn D E := by simpa using hDe
   have hKK : IsEssentialIn K K := ⟨le_rfl, fun L hL hL0 => by rwa [inf_eq_right.mpr hL]⟩
   have hKD := (hKK.sup_disjoint hDE hKE).trans (isEssentialIn_top_iff.mpr hess)
@@ -278,7 +284,7 @@ theorem topRegular (hfi : P_108.left R) (hpi : P_46 R) : P_31 R := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_pow]
     exact hn
   obtain ⟨m, hm⟩ := FPFPiRegularNil.isNilpotent_of_mem_jacobson hpi hmem
-  exact regular_image_of_isNilpotent hfi hpi ⟨n * m, by rw [pow_mul, hm]⟩
+  exact regular_image_of_isNilpotent hfi (cyclicSeparator hfi hpi) ⟨n * m, by rw [pow_mul, hm]⟩
 
 end FIPiRegular
 

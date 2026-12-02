@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-! # Fibred chain data: the core of T_100965 / T_101316
+/-! # Fibred chain data for domain and 2-primality proofs
 
 An abstract, elementwise setting in which a ring cannot carry a "full" square-zero element of
 the Jacobson radical.  The data `FibredChainData R` consist of
@@ -43,8 +43,8 @@ enters the core.  The proof (two Zorn arguments, no ordinal recursion):
   (additionally `z ∈ t a R`), `lemmaS` (successor), `lemmaL` (lower bounds for
   chains, via (F6)), and Zorn on states: a minimal state contradicts `lemmaS` plus Nakayama.
 
-Instances: T_100965 (`SerialSemiprimeSI.isDomain_of_chain_semiprime_LC`, `B = {0,1}`) and T_101316
-(`DistribSITwoPrimal`).
+Instances include `SerialSemiprimeSI.isDomain_of_chain_semiprime_LC` with `B = {0,1}`
+and `DistribSITwoPrimal` for `T_101316`.
 -/
 
 namespace FibredChain
@@ -64,7 +64,7 @@ end FibredChain
 
 open FibredChain
 
-/-- Fibred chain data on a ring (axioms (F1)–(F4), (F6) of the T_100965/T_101316 core). -/
+/-- Fibred chain data on a ring (axioms (F1)–(F4), (F6) of the fibred chain argument). -/
 structure FibredChainData (R : Type u) [Ring R] where
   /-- the support map (F1) -/
   supp : R → R

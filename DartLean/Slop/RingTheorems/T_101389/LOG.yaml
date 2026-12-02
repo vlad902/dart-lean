@@ -2,6 +2,6 @@ active: true
 citation: []
 hyps: ring_deduced("has",0,25) AND ring_deduced("has",3,79) AND ring_deduced("has",3,89)
 concs: ring_deduced("has",0,25) AND ring_deduced("has",3,79) AND ring_deduced("has",2,86)
-readable: In a semiperfect right FPF ring, the right ACC on annihilators is equivalent to being left Goldie.
+readable: ring is semiperfect AND ring is finitely pseudo-Frobenius on the right AND ring is ACC annihilator on the right <==> ring is semiperfect AND ring is finitely pseudo-Frobenius on the right AND ring is Goldie on the left
 symmetric: false
 variety: 1

@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,6) AND ring_deduced("has",2,109) AND ring_deduced("has",0,38) AND ring_deduced("lacks",0,40)
+concs: ring_deduced("has",2,80)
+readable: ring is semiprimitive AND ring is quasi-continuous on the left AND ring is directly irreducible AND ring is not Abelian ===> ring is self-injective on the left
+symmetric: false
+variety: 0

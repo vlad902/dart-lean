@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,23) AND ring_deduced("lacks",0,8) AND ring_deduced("has",2,79) AND ring_deduced("has",3,88)
+concs: ring_deduced("has",2,80) AND ring_deduced("has",2,83)
+readable: ring is local AND ring is not domain AND ring is finitely pseudo-Frobenius on the left AND ring is ACC principal on the right ===> ring is self-injective on the left AND ring is co-Hopfian on the left
+symmetric: false
+variety: 0

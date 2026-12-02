@@ -8,7 +8,7 @@ public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 /-! # Baer von Neumann regular Dedekind-finite rings: homogeneous socle components
 
-The engine behind `T_100883` and `T_100884`.  Throughout, `R` is von Neumann regular and
+Throughout, `R` is von Neumann regular and
 *left Baer in idempotent form*: every left annihilator `l(S)` of a subset `S ⊆ R` is `R g` for an
 idempotent `g` (`IsLeftBaerIdem`, the content of `P_7`).
 

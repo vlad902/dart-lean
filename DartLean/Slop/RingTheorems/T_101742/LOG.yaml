@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,6) AND ring_deduced("has",2,109)
+concs: ring_deduced("has",0,144)
+readable: ring is semiprimitive AND ring is quasi-continuous on the left ===> ring is compressible
+symmetric: false
+variety: 0

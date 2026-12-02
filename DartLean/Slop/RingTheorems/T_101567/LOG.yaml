@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,110)
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",2,79)
+readable: ring is semicommutative AND ring is finitely pseudo-Frobenius on the left ===> ring is
+  CS on the right
+symmetric: false
+variety: 0

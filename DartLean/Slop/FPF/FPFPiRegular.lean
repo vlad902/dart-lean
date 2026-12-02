@@ -14,7 +14,7 @@ universe u
 
 /-! # Central matrix summands of a semiprimitive π-regular ring of bounded index
 
-Shared interface for the π-regular FPF theorems (`T_101334`, `T_101335`).
+Shared interface for the π-regular FPF arguments.
 
 `IsMatrixCornerSummand f n` says that the central idempotent `f` of `S` carries a full set of
 `m × m` matrix units (`m ≤ n`) summing to `f` whose `(0,0)` corner is strongly regular

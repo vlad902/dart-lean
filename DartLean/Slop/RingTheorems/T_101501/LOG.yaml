@@ -2,8 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",3,71) AND ring_deduced("has",0,30) AND ring_deduced("has",3,67)
 hyps: ring_deduced("has",3,71) AND ring_deduced("has",0,30) AND ring_deduced("has",3,85)
-readable: >-
-  A right semihereditary ring with simple Artinian top has finite right uniform dimension
-  if and only if it is right Bezout.
+readable: ring is semihereditary on the right AND ring is top simple Artinian AND ring is finite uniform dimension on the right <==> ring is semihereditary on the right AND ring is top simple Artinian AND ring is Bezout on the right
 symmetric: false
 variety: 1

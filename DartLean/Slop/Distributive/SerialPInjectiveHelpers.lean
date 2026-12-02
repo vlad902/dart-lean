@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Divisibility.PIRSerial
-public import DartLean.Slop.RingTheorems.T_100870
+public import DartLean.Slop.Distributive.BezoutPInjSerial
 public import DartLean.Slop.Distributive.UniserialSemiprimary
 public import DartLean.Slop.Injectivity.PInjectiveArtinian
 

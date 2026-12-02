@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",2,66)
+concs: ring_deduced("has",2,94)
+readable: ring is polynomial identity AND ring is principal ideal ring on the left ===> ring is Ore ring on the left
+symmetric: false
+variety: 0

@@ -33,7 +33,7 @@ simple image `V = sR`.
 3. *The local case* (`AbelianCSMinimalFactor.P_107_right_of_local`).  If `soc(A_A) = 0`, `A` is
    vacuously right simple-injective (`T_575`).  Otherwise `A` is right Kasch (`T_252`), right duo
    (`T_160`, `T_100706`), right CS (`T_100586`), left Kasch (`T_100991`), left and then right
-   T-nilpotent (`T_101028`, `T_100973`), right perfect (`T_105`), hence quasi-Frobenius
+   T-nilpotent (`T_101028`, `radical_tNilpotent_left_of_left_duo`), right perfect (`T_105`), hence quasi-Frobenius
    (`T_101080`) and right self-injective.
 
 **Left self-injective form.**  Left self-injective implies FI-injective (L) and Ikeda–Nakayama (L)

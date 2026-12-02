@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",2,67) AND ring_deduced("has",3,88) AND ring_deduced("has",3,89)
+concs: ring_deduced("has",0,51) AND ring_deduced("has",2,67) AND ring_deduced("has",3,88) AND ring_deduced("has",2,86)
+readable: ring is polynomial identity AND ring is Bezout on the left AND ring is ACC principal on the right AND ring is ACC annihilator on the right <==> ring is polynomial identity AND ring is Bezout on the left AND ring is ACC principal on the right AND ring is Goldie on the left
+symmetric: false
+variety: 1

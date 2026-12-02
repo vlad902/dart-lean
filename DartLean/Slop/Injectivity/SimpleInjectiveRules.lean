@@ -22,8 +22,7 @@ namespace SimpleInjectiveRules
 
 /-! # Sufficient conditions for simple-injectivity (`P_107`)
 
-Left-handed cores of the rules in `DartLean/Slop/RingTheorems/T_100416.lean`, `T_100420.lean` and
-`T_100421.lean`, and of further sufficient conditions.
+Left-handed sufficient conditions for simple-injectivity.
 
 * `P_107_left_of_P_75_left` — a left V ring is left simple-injective (Villamayor, Lam *Lectures*
   (3.75)): the simple image is an injective module.
@@ -62,7 +61,7 @@ theorem P_107_left_of_P_75_left (h : P_75.left R) : P_107.left R := by
   obtain ⟨g, hg⟩ := hb T f.rangeRestrict
   exact ⟨(LinearMap.range f).subtype ∘ₗ g, fun x hx => by simp [hg x hx]⟩
 
-/-! ### T_100420: simple rings -/
+/-! ### Simple rings -/
 
 /-- A semisimple ring is left simple-injective. -/
 theorem P_107_left_of_isSemisimpleRing [IsSemisimpleRing R] : P_107.left R :=

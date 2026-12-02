@@ -17,7 +17,7 @@ finitely pseudo-Frobenius on the left and right.*
 hence right coherent, so (Johnson's decomposition, `LeftPIRCoherent.exists_decomposition`) `R` is a
 finite product of prime left PIRs and rings Artinian on both sides; every factor is again a left
 PIR and right distributive, and FPF passes to finite products.  On a factor, right distributivity
-also gives a right PIR (`T_100829`).
+also gives a right PIR by `PIRDistributive`.
 * **Artinian factor**: a two-sided PIR that is left Artinian is quasi-Frobenius (`T_100200`), and
   QF rings are FPF on both sides (`T_256`).
 * **Prime factor**: right duo makes it a domain.  It is then left duo too

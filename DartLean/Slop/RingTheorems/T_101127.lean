@@ -22,12 +22,12 @@ prime two-sided ideal.
    (Stephenson's criterion, Tuganbaev 1998, 7.13 mirrored).  For distinct minimal `P₀, …, Pₙ` pick
    `uᵢⱼ ∈ Pᵢ` with `1 - uᵢⱼ ∈ Pⱼ` and, by step 1 and the insertion property, `xᵢ ∉ Pᵢ` killed on
    the right by powers of all `uᵢⱼ` and `1 - uⱼᵢ`; then the left ideals `A xᵢ` are pairwise
-   disjoint (`w uᵏ = 0 = w (1 - u)ˡ ⟹ w = 0`).  Finite left uniform dimension (`T_100912`_left`) and distributivity bound `n`.
+   disjoint (`w uᵏ = 0 = w (1 - u)ˡ ⟹ w = 0`).  Finite left uniform dimension (`finiteUniformDimension_of_reversible_distributive_accp`) and distributivity bound `n`.
 3. *Splitting.*  Chinese remainder idempotents modulo the nil ideal `⋂ Pᵢ` lift
    (`isIdempotentElem_one_sub_one_sub_pow_pow`) and are central (left distributive rings are
    abelian), so `A ≅ ∏ eᵢ A` with each factor having a cp ideal inside all its cp ideals.
 4. *One factor.*  If that cp ideal `Q` is a maximal left ideal, the factor is local, hence a left
-   chain ring, hence a left principal ideal ring by `T_100813`: left Noetherian, so ACC on
+   chain ring, hence a left principal ideal ring by the chain ACCP criterion: left Noetherian, so ACC on
    left annihilators, left coherent, and left Ore (`P_94_left_of_P_76_left`).  Otherwise every
    maximal left ideal `M` contains some `t ∉ Q`; for `z ∈ Q` Stephenson's criterion gives
    `z = r₁ t = r₂ t² = ⋯`, right ACCP gives `rₖ = rₖ s t`, and reversibility turns

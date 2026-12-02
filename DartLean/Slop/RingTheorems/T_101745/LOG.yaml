@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",2,91)
+hyps: ring_deduced("has",2,106) AND ring_deduced("has",2,81) AND ring_deduced("has",3,110)
+readable: ring is Ikeda-Nakayama on the left AND ring is Kasch on the left AND ring is CS on the right ===> ring is dual on the left
+symmetric: false
+variety: 0

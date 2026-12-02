@@ -8,7 +8,7 @@ universe u
 
 namespace DartLean
 
-/-! # Shared engine for the `¬ ?-ring` rules (T_100500, T_100501, T_100503)
+/-! # Shared arguments for excluding the ?-ring property
 
 Throughout, `A` is commutative and `P` is a prime ideal contained in every prime ideal whose
 ideals form a chain (the "uniserial least prime" clause of `P_175`).

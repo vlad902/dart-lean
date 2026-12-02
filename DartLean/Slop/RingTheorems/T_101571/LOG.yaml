@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,156)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",0,34) AND ring_deduced("has",0,31) AND ring_deduced("has",0,22)
+readable: ring is Abelian AND ring is 2-primal AND ring is top regular AND ring is nil radical
+  ===> ring is McCoy on the left
+symmetric: false
+variety: 0

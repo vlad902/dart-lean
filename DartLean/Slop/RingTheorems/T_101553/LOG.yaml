@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,143) AND ring_deduced("has",0,138) AND ring_dim_deduced("1",0,1)
+concs: ring_deduced("has",2,64)
+readable: ring is complete local AND ring is N-2 AND has Krull dimension (classical) 1 ===> ring is Noetherian on the left
+symmetric: false
+variety: 0

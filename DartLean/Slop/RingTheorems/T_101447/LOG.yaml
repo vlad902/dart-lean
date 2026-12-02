@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,104) AND ring_deduced("has",2,67)
+hyps: ring_deduced("has",3,104) AND ring_deduced("has",2,80) AND ring_deduced("has",0,51)
+readable: ring is distributive on the right AND ring is self-injective on the left AND ring is polynomial identity ===> ring is distributive on the left AND ring is Bezout on the left
+symmetric: false
+variety: 0

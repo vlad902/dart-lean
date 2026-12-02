@@ -17,14 +17,14 @@ namespace DartLean
 Engine of `T_100618` (a rule DaRT does not state).  Left-handed throughout (`Ideal R` = left ideals, left-linear maps are right
 multiplications).  Write `Q = R ⧸ J(R)` (von Neumann regular) and `π : R → Q`.
 
-The proof runs the argument of `FIRegularUnitRegular` (T_100525) in `Q`, while FI-injectivity is
+The proof runs the argument of `FIRegularUnitRegular` in `Q`, while FI-injectivity is
 only available in `R`; idempotent lifting (`LiftRad`) transports between the two.
 
 1. **Lifting** (`lift_corner`): an idempotent of `Q` under `π f` lifts to an idempotent of
    `f R f` (corner-unit argument, Lam, *A First Course in Noncommutative Rings*, (21.24)).
 2. **(N1) in `Q`** (`eq_zero_of_orthogonal_family_quot`): a countable orthogonal family of
    idempotents of `Q` lifts to an orthogonal family of `R` (Lam (21.25)), embeddings lift
-   (Lam (21.21)), and (N1) in `R` applies.  Hence the T_100525 iteration works in `Q`.
+   (Lam (21.21)), and (N1) in `R` applies.  Hence the iteration works in `Q`.
 3. **Injectivity lifts** (`eq_zero_of_mul_eq_zero_of_lift`): for an idempotent `U` of `R`, if right
    multiplication by `s̄` is injective on `Q Ū`, then right multiplication by `s` is injective on
    `R U`.
@@ -34,7 +34,7 @@ only available in `R`; idempotent lifting (`LiftRad`) transports between the two
    `Q c̄` is `Q k̄` with `k̄ ≅ k̄'`, and the leftovers `c̄ - k̄`, `d̄ - k̄'` have no nonzero
    isomorphic cyclic submodules: such a pair would lift (1–3) to a strict extension of `G`.
 5. **Cancellation** (`isoIdemElem_one_sub`) and unit-regularity (`isUnitRegular_quot`), as in
-   T_100525; then stable range 1 and cleanness descend from `Q` (`p27_and_p52`). -/
+   `FIRegularUnitRegular`. Then stable range 1 and cleanness descend from `Q` (`p27_and_p52`). -/
 
 namespace FISemiregular
 
@@ -234,7 +234,7 @@ theorem eq_zero_of_orthogonal_family_quot (hlift : P50.LiftRad R) {e : ℕ → R
   rw [← hπE 0, h0, map_zero]
 
 open FIRegularUnitRegular in
-/-- **The iteration lemma in `R ⧸ J`** (T_100525's `eq_zero_of_strongly_orthogonal`, with (N1)
+/-- **The iteration lemma in `R ⧸ J`** (`FIRegularUnitRegular.eq_zero_of_strongly_orthogonal`, with (N1)
 supplied by `eq_zero_of_orthogonal_family_quot`). -/
 theorem eq_zero_of_strongly_orthogonal_quot (hlift : P50.LiftRad R) (hL : P_108.left R)
     (hR : P_108.right R) {c d : R ⧸ Ring.jacobson R} (hc : IsIdempotentElem c)
@@ -622,7 +622,7 @@ section Cancellation
 
 open FIRegularUnitRegular
 
-/-- **Internal cancellation in `R ⧸ J`**: T_100525's `isoIdemElem_one_sub`, with the disjoint case
+/-- **Internal cancellation in `R ⧸ J`**: `FIRegularUnitRegular.isoIdemElem_one_sub`, with the disjoint case
 supplied by `isoIdemElem_one_sub_of_disjoint`. -/
 theorem isoIdemElem_one_sub (hlift : P50.LiftRad R)
     (hreg : IsVonNeumannRegular (R ⧸ Ring.jacobson R)) (hL : P_108.left R) (hR : P_108.right R)

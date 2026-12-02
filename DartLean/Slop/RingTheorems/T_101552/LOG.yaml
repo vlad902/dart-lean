@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",4,78) AND ring_deduced("has",0,22) AND ring_deduced("has",4,87)
+concs: ring_deduced("has",0,32) AND ring_deduced("has",0,19)
+readable: ring is semicommutative AND ring is pseudo-Frobenius on the left or right AND ring is nil radical AND ring is coherent on the left or right <==> ring is semicommutative AND ring is quasi-Frobenius
+symmetric: true
+variety: 1

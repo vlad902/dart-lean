@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,70) AND ring_deduced("has",3,108) AND ring_deduced("has",0,38)
+concs: ring_deduced("has",2,101) AND ring_deduced("has",3,101)
+readable: ring is hereditary on the right AND ring is FI-injective on the right AND ring is directly irreducible ===> ring is essential socle on the left AND ring is essential socle on the right
+symmetric: false
+variety: 0

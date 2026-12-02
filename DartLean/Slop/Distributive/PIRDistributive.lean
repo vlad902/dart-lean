@@ -8,7 +8,7 @@ public import DartLean.Slop.Annihilators.PIRNilDomain
 
 @[expose] public section
 
-/-! # Left principal ideal rings with distributive right ideals (T_100829)
+/-! # Left principal ideal rings with distributive right ideals
 
 A left PIR `R` whose lattice of right ideals is distributive is a right PIR.  This is the general
 form of T_100824 (the domain case); the route replaces Tuganbaev's structure theorem
@@ -444,7 +444,7 @@ end Local
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100829.**  A left principal ideal ring whose right ideals form a distributive lattice is a right
+/-- A left principal ideal ring whose right ideals form a distributive lattice is a right
 principal ideal ring. -/
 theorem P_66_right_of_P_66_left_of_P_104_right (h66 : P_66.left R) (hd : P_104.right R) :
     P_66.right R := by

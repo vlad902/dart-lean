@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,104) AND ring_deduced("has",3,67)
+hyps: ring_deduced("has",0,31) AND ring_deduced("has",2,104) AND ring_deduced("has",3,79) AND ring_deduced("has",2,90)
+readable: ring is top regular AND ring is distributive on the left AND ring is finitely pseudo-Frobenius on the right AND ring is DCC annihilator on the left ===> ring is distributive on the right AND ring is Bezout on the right
+symmetric: false
+variety: 0

@@ -635,7 +635,7 @@ theorem injective_of_kaschElems (hfpf : P_79.{u}.left R) (h24 : P_24 R) (hK : Ka
     have hjy : j y = y • j 1 := by rw [← map_smul, smul_eq_mul, mul_one]
     rw [hjy, map_smul, smul_eq_mul, hyg]
 
-/-- **T_100643, left-handed core**: semilocal ∧ left FPF ∧ right Kasch ⟹ left
+/-- Semilocal ∧ left FPF ∧ right Kasch ⟹ left
 self-injective. -/
 theorem injective_of_P_81_right (hfpf : P_79.{u}.left R) (h24 : P_24 R)
     (hK : P_81.right R) : Module.Injective R R :=

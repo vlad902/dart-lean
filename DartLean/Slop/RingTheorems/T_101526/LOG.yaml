@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,77) AND ring_deduced("has",2,95) AND ring_deduced("has",3,170)
+concs: ring_deduced("has",2,77) AND ring_deduced("has",2,80)
+readable: ring is serial on the left AND ring is principally injective on the left AND ring is linearly compact on the right <==> ring is serial on the left AND ring is self-injective on the left
+symmetric: false
+variety: 1

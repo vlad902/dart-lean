@@ -1,0 +1,8 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",0,42) AND ring_deduced("has",2,73)
+concs: ring_deduced("has",2,94)
+readable: ring is Bezout on the left AND ring is stably finite AND ring is nonsingular on the left
+  ===> ring is Ore ring on the left
+symmetric: false
+variety: 0

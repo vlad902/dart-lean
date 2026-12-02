@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",2,86) AND ring_deduced("has",0,32) AND ring_deduced("has",3,83)
+readable: ring is Goldie on the left AND ring is semicommutative AND ring is co-Hopfian on the right ===> ring is Kasch on the left
+symmetric: false
+variety: 0

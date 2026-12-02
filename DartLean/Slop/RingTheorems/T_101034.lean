@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100973
+public import DartLean.Slop.Duo.DuoTNilpotent
 public import DartLean.Slop.RingTheorems.T_100470
 public import DartLean.Slop.RingTheorems.T_111
 public import Mathlib.Algebra.Order.Ring.Star
@@ -28,7 +28,7 @@ maximal submodule: if `N` is one and `gₙ = [1]ₙ ∉ N`, then `N + S gₙ = T
 this is `S x ⊆ x S`, so Lemma LN gives `aᵐ ∈ R aᵐ⁺¹`: `R` is left strongly π-regular, hence
 strongly π-regular (Dischinger).  Left duo ⟹ left quasi-duo (`T_111`), so `R ⧸ J` is reduced and
 `R` is top regular (`AbelianQDStronglyPiRegular.P_31_of_P_96_left_of_P_45`).  Right max gives a
-right T-nilpotent radical (`T_388`, `LOG_388`), **T_100973** makes it left T-nilpotent, and **T_100303**
+right T-nilpotent radical (`T_388`, `LOG_388`), **radical_tNilpotent_left_of_left_duo** makes it left T-nilpotent, and **T_100303**
 (Yu, left quasi-duo ∧ top regular ∧ left T-nilpotent ⟹ left max) gives left max. -/
 
 namespace NormalMaxPow
@@ -187,7 +187,7 @@ theorem T_101034 : P_84.left R ∧ P_148.right R → P_148.left R ∧ P_45 R := 
   have h45 := P_45_of_P_84_left_of_P_148_right hduo hmax
   have hqd : P_96.left R := T_111 hduo
   have htop : P_31 R := AbelianQDStronglyPiRegular.P_31_of_P_96_left_of_P_45 hqd h45
-  have h97l : P_97.left R := T_100973 ⟨hduo, htop, T_388 hmax⟩
+  have h97l : P_97.left R := radical_tNilpotent_left_of_left_duo ⟨hduo, htop, T_388 hmax⟩
   exact ⟨YuQD.P_148_left_of_P_96_left_of_P_31 hqd htop h97l, h45⟩
 
 /-- Mirror of **T_101034**: *right duo ∧ left max ring ⟹ right max ring ∧ strongly π-regular*. -/

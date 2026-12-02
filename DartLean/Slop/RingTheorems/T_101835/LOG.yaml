@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,176)
+hyps: ring_deduced("has",2,88) AND ring_deduced("has",3,170)
+readable: ring is ACC principal on the left AND ring is linearly compact on the right ===> ring is semi-Noetherian on the left
+symmetric: false
+variety: 0

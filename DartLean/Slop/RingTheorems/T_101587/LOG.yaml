@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",0,29) AND ring_deduced("has",2,100)
+concs: ring_deduced("has",2,79) AND ring_deduced("has",0,29) AND ring_deduced("has",0,178)
+readable: ring is finitely pseudo-Frobenius on the left AND ring is top simple AND ring is nonzero socle on the left <==> ring is finitely pseudo-Frobenius on the left AND ring is top simple AND ring is subdirectly irreducible
+symmetric: false
+variety: 1

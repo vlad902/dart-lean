@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101469
+public import DartLean.Slop.Excellence.J2NilradicalTNilpotent
 public import DartLean.Slop.RingTheorems.T_101415.Spectrum
 
 @[expose] public section
@@ -8,8 +8,7 @@ public import DartLean.Slop.RingTheorems.T_101415.Spectrum
 /-! # The maximal ideal of a local J-2 ring is finitely generated
 
 * `NotJ2.eq_bot_of_isJ2_of_le_mul`: in a J-2 ring, a nil ideal `N` with `N ≤ N * N` is zero.
-  The nilradical of a J-2 ring is T-nilpotent (`IsJ2.exists_prod_eq_zero_of_isNilpotent`, the core
-  of `T_101469`), and Nakayama holds for T-nilpotent ideals without finite generation
+  The nilradical of a J-2 ring is T-nilpotent (`IsJ2.exists_prod_eq_zero_of_isNilpotent`), and Nakayama holds for T-nilpotent ideals without finite generation
   (`eq_of_le_sup_smul`).
 * `NotJ2.fg_maximalIdeal_of_isJ2`: a local J-2 ring `(R, 𝔪)` has finitely generated `𝔪`.  Choose
   finitely generated `I, F ⊆ 𝔪` with `𝔪 = I + 𝔪²` (finite cotangent space,

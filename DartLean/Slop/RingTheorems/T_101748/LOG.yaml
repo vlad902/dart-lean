@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,23)
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",3,98) AND ring_deduced("has",2,88)
+readable: ring is top simple AND ring is simple socle on the right AND ring is ACC principal on the left ===> ring is local
+symmetric: false
+variety: 0

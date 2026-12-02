@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_170.Meta
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.RingTheorems.T_100965
+public import DartLean.Slop.Distributive.SerialSemiprimeSIHelpers
 
 
 @[expose] public section
@@ -20,7 +20,7 @@ left-handed form `SemiprimeLCSerial.nonsingular` (left LC, left serial) and tran
    uniserial (`SerialSemiprimeNoeth.exists_family`).
 2. *Corners.*  Each corner `eᵢReᵢ` is a left chain ring (`SerialSemiprimeNoeth.lc_corner`),
    semiprime (`SerialSemiprimeSI.P_11_corner`) and left linearly compact (`MP_7_P_170`), hence a
-   domain when `eᵢ ≠ 0` by **T_100965** (`T_100965_mirror`).
+   domain when `eᵢ ≠ 0` by the left-handed chain criterion for semiprime linearly compact rings.
 3. `SemiprimeLCSerial.eq_zero_or_eq_zero`.  `R` semiprime, `eRe` a domain, `a = a e`,
    `v = e v`, `a v = 0` ⟹ `a = 0` or `v = 0`.  If `v ≠ 0`, pick `t` with `v t v ≠ 0`; then
    `z = v t e ∈ eRe` is nonzero and `a z = 0`, so for every `s` the corner element `e s a` kills
@@ -141,7 +141,10 @@ theorem nonsingular (h11 : P_11 R) (h170 : P_170.left R) (h77 : P_77.left R) :
     SerialSemiprimeNoeth.p76_of_lc (SerialSemiprimeNoeth.lc_corner (hid l) (hch l))
   have c11 := SerialSemiprimeSI.P_11_corner h11 (hid l)
   have c170 : P_170.left (hid l).Corner := MP_7_P_170 (hid l) h170
-  have : IsDomain (hid l).Corner := T_100965_mirror _ ⟨c76, c11, c170⟩
+  have : IsDomain (hid l).Corner := (P_8.symmetric_iff (hid l).Corner).mpr
+    (SerialSemiprimeSI.isDomain_of_chain_semiprime_LC (hid l).Cornerᵐᵒᵖ
+      (RingProperty.right_op_of_left (hid l).Corner c76) (P_11.symmetric c11)
+      (RingProperty.right_op_of_left (hid l).Corner c170))
   exact mul_eq_zero.mp hpq
 
 end SemiprimeLCSerial

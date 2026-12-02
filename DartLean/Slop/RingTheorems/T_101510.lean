@@ -235,7 +235,7 @@ private theorem topMax [Countable R] (hcog : P_102.left R) (hreg : P_31 R) :
   have hsplit : (⟨x, hx⟩ : L) = z + x • ⟨l₀, hl₀⟩ := by rw [hz, sub_add_cancel]
   rw [hsplit, map_add, hgz, zero_add, map_smul, LinearMap.toSpanSingleton_apply]
 
-private theorem exists_family_hull_map
+theorem exists_family_hull_map
     {I : SimpleClass R → Submodule R R} {f u : SimpleClass R → R}
     (hD : ∀ c, HullData c.rep (I c) (f c) (u c)) {M : Type*} [AddCommGroup M] [Module R M]
     {x : M} (hx : x ≠ 0) : ∃ c, ∃ g : M →ₗ[R] I c, g x ≠ 0 := by
@@ -259,7 +259,7 @@ private theorem hullsIndependent {I : SimpleClass R → Submodule R R} {f u : Si
       rw [← SimpleClass.mk_rep i, ← SimpleClass.mk_rep j]
       exact SimpleClass.mk_eq_mk.2 ⟨e⟩⟩
 
-private theorem finiteIncoming [Countable R]
+theorem finiteIncoming [Countable R]
     {I : SimpleClass R → Submodule R R} {f u : SimpleClass R → R}
     (hD : ∀ c, HullData c.rep (I c) (f c) (u c)) (c₀ : SimpleClass R) :
     Set.Finite {c : SimpleClass R | ∃ y ∈ I c₀, f c * y ≠ 0} := by
@@ -298,7 +298,7 @@ private theorem cornerNoetherian {e : R} (he : IsIdempotentElem e)
   let : WellFoundedGT (Submodule R Q) := isNoetherian_iff.mp hNoeth
   exact isNoetherian_iff.mpr emb.wellFoundedGT
 
-private theorem hullBound [Countable R] (hcog : P_102.left R) (hT : P_97.left R)
+theorem hullBound [Countable R] (hcog : P_102.left R) (hT : P_97.left R)
     {I : SimpleClass R → Submodule R R} {f u : SimpleClass R → R}
     (hD : ∀ c, HullData c.rep (I c) (f c) (u c)) (c₀ : SimpleClass R) :
     ∃ d : ℕ, ∀ a : List R, (∀ x ∈ a, x ∈ Ring.jacobson R) → d ≤ a.length →
@@ -439,7 +439,7 @@ private theorem hullBound [Countable R] (hcog : P_102.left R) (hT : P_97.left R)
   have hz : w.prod = 0 := (Ideal.mem_bot).1 ((hd.trans Ideal.zero_eq_bot) ▸ hmem)
   exact hn (by rw [hz]; simp)
 
-private theorem exists_quotient_retaining_path {b : ℕ → R} (hb : ∀ n, b n ≠ 0) :
+theorem exists_quotient_retaining_path {b : ℕ → R} (hb : ∀ n, b n ≠ 0) :
     ∃ (K : Ideal R) (_ : K.IsTwoSided), (∀ n, b n ∉ K) ∧
       ∀ (H : Ideal R) [H.IsTwoSided], K < H → ∃ n, b n ∈ H := by
   classical
@@ -805,7 +805,7 @@ private theorem oppositeRadicalTNilpotent [Countable R] (hcog : P_102.left R) (h
   rw [hly, map_smul]
   exact Subtype.ext (hd c (w k) (hwJ k) (by rwa [hlen]) (g y) (g y).property)
 
-private theorem P97_right_of_rev (h : NakayamaKasch.IsRightTNilpotent (Ring.jacobson R)) :
+theorem P97_right_of_rev (h : NakayamaKasch.IsRightTNilpotent (Ring.jacobson R)) :
     P_97.right R := by
   intro a ha
   let g : ℕ → R := fun n => (a n).unop

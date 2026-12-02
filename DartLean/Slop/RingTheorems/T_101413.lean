@@ -30,7 +30,8 @@ private theorem countable_of_countable_fibers {A B : Type*} [Countable B] (f : A
     fun _ _ eq => congrArg (fun x : Σ b, {a // f a = b} => x.2.val) eq
   exact hinj.countable
 
-private theorem countable_hom_ideal [Countable R] (hd : P_91.left R) (L : Ideal R)
+/-- A left ideal in a countable left dual ring has only countably many maps into a simple module. -/
+theorem countable_linearMap_ideal_of_left_dual [Countable R] (hd : P_91.left R) (L : Ideal R)
     {W : Type*} [AddCommGroup W] [Module R W] [IsSimpleModule R W] : Countable (L →ₗ[R] W) := by
   classical
   have := IsSimpleModule.nontrivial (R := R) (M := W)
@@ -150,7 +151,7 @@ private theorem countable_hom_free [Countable R] (hd : P_91.left R)
         intro f g he
         ext x
         simpa using LinearMap.congr_fun he (e x)
-    have := countable_hom_ideal hd (LinearMap.range p) (W := W)
+    have := countable_linearMap_ideal_of_left_dual hd (LinearMap.range p) (W := W)
     exact countable_hom_of_ker_range p
 
 private theorem dedekindFinite_end_free [Countable R] (hd : P_91.left R) (n : ℕ) :

@@ -2,6 +2,6 @@ active: true
 citation: []
 hyps: ring_deduced("has",3,106) AND ring_deduced("has",2,77) AND ring_deduced("has",3,87)
 concs: ring_deduced("has",3,77)
-readable: ring is right Ikeda–Nakayama and left serial and right coherent ===> ring is right serial
+readable: ring is Ikeda-Nakayama on the right AND ring is serial on the left AND ring is coherent on the right ===> ring is serial on the right
 symmetric: false
 variety: 0

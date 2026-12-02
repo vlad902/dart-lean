@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,95)
+hyps: ring_deduced("has",3,92) AND ring_deduced("has",2,106) AND ring_deduced("has",2,87)
+readable: ring is continuous on the right AND ring is Ikeda-Nakayama on the left AND ring is coherent on the left ===> ring is principally injective on the right
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",4,87)
+concs: ring_deduced("has",1,85)
+readable: ring is J-2 AND ring is coherent on the left or right ===> ring is finite uniform dimension on the left and right
+symmetric: true
+variety: 0

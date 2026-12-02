@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,29) AND ring_deduced("lacks",0,30) AND ring_deduced("has",2,88)
+concs: ring_deduced("has",2,99)
+readable: ring is top simple AND ring is not top simple Artinian AND ring is ACC principal on the left ===> ring is finitely generated socle on the left
+symmetric: false
+variety: 0

@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,95) AND ring_deduced("has",2,96) AND ring_deduced("has",0,31)
+concs: ring_deduced("has",2,156)
+readable: ring is principally injective on the left AND ring is quasi-duo on the left AND ring is top regular ===> ring is McCoy on the left
+symmetric: false
+variety: 0

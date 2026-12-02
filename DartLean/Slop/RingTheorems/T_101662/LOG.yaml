@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,51) AND ring_deduced("has",3,177)
+hyps: ring_deduced("has",0,51) AND ring_deduced("has",2,177)
+readable: ring is polynomial identity AND ring is semi-Artinian on the left <==> ring is polynomial identity AND ring is semi-Artinian on the right
+symmetric: true
+variety: 1

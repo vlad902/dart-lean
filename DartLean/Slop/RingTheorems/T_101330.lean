@@ -14,7 +14,7 @@ namespace DartLean
 **Proof.**  Let `A` be reversible (`ab = 0 ⟹ ba = 0`) with distributive lattice of left ideals
 and ACC on principal right ideals.  "cp" means completely prime two-sided ideal.
 
-1. `A` has finite left uniform dimension (`T_100912_left`), so finitely many uniform left ideals
+1. `A` has finite left uniform dimension (`finiteUniformDimension_of_reversible_distributive_accp`), so finitely many uniform left ideals
    `U` have closures `hat U` meeting every nonzero left ideal (`exists_uniform_finset`), and each
    `T U = {y | v y = 0 for some 0 ≠ v ∈ hat U}` is a cp ideal (`isCP_T`).  An element with a
    nonzero left annihilator lies in some `T U`.
@@ -107,7 +107,7 @@ principal right ideals has finitely many minimal cp ideals. -/
 theorem finite_isMinCP (h35 : P_35 A) (hd : P_104.left A) (h88 : P_88.right A) :
     {P : Set A | IsMinCP P}.Finite := by
   classical
-  have h85 : P_85.left A := T_100912_left ⟨h35, hd, h88⟩
+  have h85 : P_85.left A := finiteUniformDimension_of_reversible_distributive_accp ⟨h35, hd, h88⟩
   obtain ⟨s, hs, hcov⟩ := exists_uniform_finset hd h85
   have hT : ∀ U ∈ s, IsCP (T hd U) := fun U hU => isCP_T (hs U hU)
   -- an element with a nonzero left annihilator lies in some `T U`
@@ -166,7 +166,7 @@ form a distributive lattice, with ACC on principal right ideals, is symmetric.* 
 @[dart_ring_theorem]
 theorem T_101330 : P_35 R ∧ P_104.left R ∧ P_88.right R → P_36 R := fun ⟨h35, hd, h88⟩ =>
   (DistribACCPGoldie.P_36_P_109_left hd h88 (T_116_mirror.mpr
-    ⟨(T101330.P_89_P_94_P_87_left h35 hd h88).1, T_100912_left ⟨h35, hd, h88⟩⟩)).1
+    ⟨(T101330.P_89_P_94_P_87_left h35 hd h88).1, finiteUniformDimension_of_reversible_distributive_accp ⟨h35, hd, h88⟩⟩)).1
 
 /-- The mirror of **T_101330**: *reversible ∧ right distributive ∧ left ACCP ⟹ symmetric.* -/
 theorem T_101330_mirror : P_35 R ∧ P_104.right R ∧ P_88.left R → P_36 R :=

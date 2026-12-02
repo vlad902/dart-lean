@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,88)
+hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,84) AND ring_deduced("has",2,88)
+readable: ring is duo on the left AND ring is duo on the right AND ring is ACC principal on the left ===> ring is ACC principal on the right
+symmetric: false
+variety: 0

@@ -17,13 +17,13 @@ public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingTheorems.T_100139
 public import DartLean.Slop.RingTheorems.T_100180
-public import DartLean.Slop.RingTheorems.T_100420
+public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 public import DartLean.Slop.RingTheorems.T_100632
 public import DartLean.Slop.RingTheorems.T_100651
 public import DartLean.Slop.RingTheorems.T_100820
 public import DartLean.Slop.RingTheorems.T_100828
 public import DartLean.Slop.RingTheorems.T_100831
-public import DartLean.Slop.RingTheorems.T_100883
+public import DartLean.Slop.Regular.SimpleArtinianRegular
 public import DartLean.Slop.RingTheorems.T_206
 public import DartLean.Slop.RingTheorems.T_207
 public import DartLean.Slop.RingTheorems.T_262
@@ -76,11 +76,9 @@ theorem P_4_R_12 (prm : R_12.Param) : P_4 (R_12 prm) := by
   have t0 := T_207 (R := (R_12 prm))
   tauto
 
-/-- Derived (LOG_100883). -/
-theorem P_7_R_12 (prm : R_12.Param) : P_7 (R_12 prm) := by
-  have h0 : P_4 (R_12 prm) := P_4_R_12 prm
-  have t0 := T_100883 (R := (R_12 prm))
-  tauto
+/-- A simple Artinian ring is Baer. -/
+theorem P_7_R_12 (prm : R_12.Param) : P_7 (R_12 prm) :=
+  (BaerRegularDF.of_P_4 (P_4_R_12 prm)).2.2.1
 
 /-- Derived (LOG_100180). -/
 theorem P_42_R_12 (prm : R_12.Param) : P_42 (R_12 prm) := by
@@ -136,11 +134,12 @@ theorem P_20_R_12 (prm : R_12.Param) : P_20 (R_12 prm) := by
   have t0 := T_100828 (R := (R_12 prm))
   tauto
 
-/-- Derived (LOG_100420). -/
-theorem P_107_both_R_12 (prm : R_12.Param) : (P_107.left (R_12 prm) ∧ P_107.right (R_12 prm)) := by
-  have h0 : P_3 (R_12 prm) := P_3_R_12 prm
-  have t0 := T_100420 (R := (R_12 prm))
-  tauto
+/-- The simple ring `R_12` is simple-injective on both sides. -/
+theorem P_107_both_R_12 (prm : R_12.Param) : P_107.left (R_12 prm) ∧ P_107.right (R_12 prm) := by
+  have : IsSimpleRing (R_12 prm) := P_3_R_12 prm
+  have : IsSimpleRing (R_12 prm)ᵐᵒᵖ := P_3.symmetric (P_3_R_12 prm)
+  exact ⟨SimpleInjectiveRules.P_107_left_of_isSimpleRing,
+    SimpleInjectiveRules.P_107_left_of_isSimpleRing (R := (R_12 prm)ᵐᵒᵖ)⟩
 
 /-- Derived (std). -/
 theorem P_107_left_R_12 (prm : R_12.Param) : P_107.left (R_12 prm) := by

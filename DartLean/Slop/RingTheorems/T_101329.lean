@@ -21,7 +21,7 @@ finite products.  So let `A` be indecomposable.
 
 1. *Zero-product lemma*: with right ACCP, `ab = 0` and `t = a + b` a unit make `e = t⁻¹ b` an
    idempotent with `a e = 0`, `b = t e`; so `a = 0` or `b = 0`.
-2. If `A` is local it is a left chain ring and `T_100813` applies.
+2. If `A` is local it is a left chain ring and the chain ACCP criterion applies.
 3. Otherwise, for each maximal `M`: a maximal principal right ideal argument (1) gives `π ∈ M`
    outside the other maximal ideals and not a product of two elements of `M`; left Bézout gives
    `M = A π`; (1) again gives `πⁿ ∉ A πⁿ⁺¹`; moving units modulo `M` past powers of `π` shows that

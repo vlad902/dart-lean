@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,88) AND ring_deduced("has",2,67) AND ring_deduced("has",0,10) AND ring_deduced("has",0,38) AND ring_deduced("has",0,16)
+concs: ring_deduced("has",3,88) AND ring_deduced("has",2,68) AND ring_deduced("has",0,3)
+readable: ring is ACC principal on the right AND ring is Bezout on the left AND ring is reduced AND ring is directly irreducible AND ring is fully semiprime <==> ring is ACC principal on the right AND ring is Bezout domain on the left AND ring is simple
+symmetric: false
+variety: 1

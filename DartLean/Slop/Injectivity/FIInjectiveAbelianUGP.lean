@@ -17,7 +17,7 @@ namespace DartLean
 
 /-! # Abelian left FI-injective rings: the right-handed unique generator property
 
-Engine of `T_101257` and of the NI variant `p157_right_of_sq_zero`.  Left-handed hypotheses (`P_108.left`: left ideals), and the
+Engine of the NI variant `p157_right_of_sq_zero`.  Left-handed hypotheses (`P_108.left`: left ideals), and the
 conclusion is about *principal right ideals*: `a R = b R ⟹ a = b u` for a unit `u`.
 
 Let `a = b v`, `b = a w`.  Take a left ideal `K` maximal with `K ∩ R b = 0`, so `R b ⊕ K` is
@@ -30,9 +30,6 @@ essential.  FI applied to the projection `K ⊕ R b → R b` gives `c` with `K c
 * **NI** (`idem_of_ni`): `l(c²) = l(c)` by maximality of `K`, so P-injectivity gives `c = c² y`;
   with `e = c y`, `x = (1 - e) c` squares to zero and `e - e² = x y` is nilpotent in an NI ring,
   so `e₁ = 1 - (1 - eⁿ)ⁿ` is an idempotent with `b e₁ = b`, `K e₁ = 0`.
-* **lift/rad** (`idem_of_lift`): `c² - c` kills `R b ⊕ K`, so lies in `J`; lift `c̄` to an
-  idempotent `e` (central by Abelian), `j = c - e ∈ J`.  Then `b (1 - e) (1 - j) = 0` and
-  `k e (1 + j) = 0` for `k ∈ K`, so `b e = b` and `K e = 0`.
 -/
 
 namespace FIAbelianUGP
@@ -157,53 +154,6 @@ theorem idem_of_sq_zero (h : P_108.left R)
       | succ j ih => rw [pow_succ, ← mul_assoc, ih, h1]
     rw [mul_sub, mul_one, h2, sub_self]
 
-/-- **lift/rad step**: from the setup, a central idempotent `e` with `b e = b`, `K e = 0`. -/
-theorem idem_of_lift (hpi : P_95.left R) (hab : P_40 R) (hlift : P_26 R) {b c : R}
-    {K : Ideal R} (hmax : Maximal (fun K' : Ideal R => Disjoint (Ideal.span {b}) K') K)
-    (hcK : ∀ k ∈ K, k * c = 0) (hbc : b * c = b) :
-    ∃ e : R, IsIdempotentElem e ∧ b * e = b ∧ ∀ k ∈ K, k * e = 0 := by
-  have hJ : c * c - c ∈ Ring.jacobson R := by
-    refine mem_jacobson_of_kills hpi hmax (fun x hx => ?_) fun k hk => ?_
-    · obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp hx
-      rw [mul_assoc, mul_sub, ← mul_assoc, hbc, hbc, sub_self, mul_zero]
-    · rw [mul_sub, ← mul_assoc, hcK k hk, zero_mul, sub_self]
-  obtain ⟨e, he, hec⟩ := hlift (Ideal.Quotient.mk (Ring.jacobson R) c) (by
-    rw [IsIdempotentElem, ← map_mul, Ideal.Quotient.eq]; exact hJ)
-  have hc : ∀ x, e * x = x * e := hab e he
-  rw [Ideal.Quotient.eq] at hec
-  -- `j = c - e ∈ J`
-  set j : R := c - e
-  have hj : j ∈ Ring.jacobson R := by
-    have := (Ring.jacobson R).neg_mem hec
-    rwa [neg_sub] at this
-  refine ⟨e, he, ?_, fun k hk => ?_⟩
-  · -- `b (1 - e) = b j`, so `b (1 - e) (1 - j) = 0`
-    have h1 : b * (1 - e) = b * j := by
-      simp only [j, mul_sub, mul_one, hbc]
-    have h2 : b * (1 - e) * (1 - j) = 0 := by
-      have h4 : (1 - e) * (1 - e) = 1 - e := by
-        rw [sub_mul, one_mul, mul_sub, mul_one, he.eq, sub_self, sub_zero]
-      have hidem : b * (1 - e) * (1 - e) = b * (1 - e) := by rw [mul_assoc, h4]
-      have hcj : (1 - e) * j = j * (1 - e) := ((Commute.one_left j).sub_left (hc j)).eq
-      have : b * (1 - e) * j = b * (1 - e) := by
-        calc b * (1 - e) * j = b * j * (1 - e) := by
-              rw [mul_assoc, hcj, ← mul_assoc]
-          _ = b * (1 - e) := by rw [← h1, hidem]
-      rw [mul_sub, mul_one, this, sub_self]
-    have h3 : b * (1 - e) = 0 := (isUnit_one_sub_of_mem_jacobson hj).mul_left_eq_zero.mp h2
-    rw [mul_sub, mul_one, sub_eq_zero] at h3
-    exact h3.symm
-  · -- `k e = - k j`, so `k e (1 + j) = 0`
-    have h1 : k * e = -(k * j) := by
-      simp only [j, mul_sub, hcK k hk, zero_sub, neg_neg]
-    have h2 : k * e * (1 - -j) = 0 := by
-      have : k * e * j = -(k * e) := by
-        calc k * e * j = k * j * e := by rw [mul_assoc, hc, ← mul_assoc]
-          _ = -(k * e) * e := by rw [h1, neg_neg]
-          _ = -(k * e) := by rw [neg_mul, mul_assoc, he.eq]
-      rw [mul_sub, mul_one, mul_neg, this, sub_neg_eq_add, add_neg_cancel]
-    exact (isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hj)).mul_left_eq_zero.mp h2
-
 /-- From the right-ideal hypothesis on `Rᵐᵒᵖ` (i.e. `P_157.right R`'s antecedent), extract
 `a = b v` and `b = a w` in `R`. -/
 theorem exists_of_rightIdeal_eq (hgen : ∀ a b : R, (∃ v, a = b * v) → (∃ w, b = a * w) →
@@ -232,15 +182,6 @@ theorem p157_right_of_sq_zero (hab : P_40 R) (h : P_108.left R)
 /-- **Abelian ∧ NI ∧ left FI-injective ⟹ UGP on the right.** -/
 theorem p157_right_of_ni (hab : P_40 R) (h33 : P_33 R) (h : P_108.left R) : P_157.right R :=
   p157_right_of_sq_zero hab h fun t r ht => h33.2.2 t r ⟨2, by rw [pow_two, ht]⟩
-
-/-- **Abelian ∧ left FI-injective ∧ lift/rad ⟹ UGP on the right.** -/
-theorem p157_right_of_lift (hab : P_40 R) (h : P_108.left R) (hlift : P_26 R) :
-    P_157.right R := by
-  refine exists_of_rightIdeal_eq fun a b ⟨v, hv⟩ ⟨w, hw⟩ => ?_
-  have hpi := T_160 h
-  obtain ⟨K, c, hmax, hcK, hbc⟩ := exists_setup h b
-  obtain ⟨e, he, hbe, hKe⟩ := idem_of_lift hpi hab hlift hmax hcK hbc
-  exact exists_unit_of_idem hpi hab hmax hv hw he hbe hKe
 
 end FIAbelianUGP
 

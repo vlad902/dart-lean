@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",3,72) AND ring_deduced("has",0,51) AND ring_deduced("has",0,22)
+readable: ring is Rickart on the right AND ring is polynomial identity AND ring is nil radical ===> ring is nilpotent radical
+symmetric: false
+variety: 0

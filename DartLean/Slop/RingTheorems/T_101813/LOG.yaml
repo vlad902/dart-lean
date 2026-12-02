@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,67) AND ring_deduced("has",3,102)
+concs: ring_deduced("has",2,67)
+readable: ring is Bezout on the right AND ring is cogenerator ring on the right ===> ring is Bezout on the left
+symmetric: false
+variety: 0

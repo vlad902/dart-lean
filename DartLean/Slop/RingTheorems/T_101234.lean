@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Divisibility.PIRSerial
-public import DartLean.Slop.RingTheorems.T_100870
+public import DartLean.Slop.Distributive.BezoutPInjSerial
 
 @[expose] public section
 

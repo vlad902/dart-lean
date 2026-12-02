@@ -18,7 +18,7 @@ public import DartLean.Slop.RingProperties.P_141.Def
   generated, hence principal, while `d` shows it is not.  Consequence
   (`PruferJ1.eq_of_isRegularLocalRing`): in an N-2 Prüfer domain a nonzero regular prime is
   maximal.
-* `PruferJ1.exists_sq_mul_bound`: the same `√t` construction over `D` itself, with `t` a
+* `PruferJ1.exists_sq_mul_bound_atDVR`: the same `√t` construction over `D` itself, with `t` a
   uniformizer of a DVR point `Q`, gives `σ ∉ Q` with `c²t ∈ D_P ⟹ c ∈ D_P` at every `P ∌ σ`.
 * `PruferJ1.isDVR_or_exists_prime`: a valuation domain in which `t ∈ 𝔪` is not `x²w` with `x` a
   non-unit is a DVR or has a nonzero prime avoiding `t`.
@@ -513,25 +513,29 @@ theorem isDVR_or_exists_prime {V : Type u} [CommRing V] [IsDomain V] [ValuationR
 
 variable {D : Type u} [CommRing D] [IsDomain D]
 
-/-- **Uniform N-2 bound near a DVR point.**  Let `D` be an N-2 Prüfer domain and `Q` a nonzero
-prime with `D_Q` regular (so a DVR) with uniformizer `t ∈ D`.  Then there is `σ ∉ Q` such that at every prime
+/-- **Uniform N-2 bound near a DVR point.**  Let `D` be an N-2 domain and `Q` a
+prime with `D_Q` a DVR with uniformizer `t ∈ D`.  Then there is `σ ∉ Q` such that at every prime
 `P ∌ σ`: if `c ∈ Frac D` has `c²t ∈ D_P`, then `c ∈ D_P`.  (In `L = K(√t)` the `√t`-coordinates of
 the integral closure of `D` form a finitely generated `D`-module, whose generators lie in `D_Q` by
 parity; `σ` clears their denominators.) -/
-theorem exists_sq_mul_bound (hpr : IsPrufer D) (hN2 : IsN2 D) {Q : Ideal D} [Q.IsPrime]
-    (hQ0 : Q ≠ ⊥) (hreg : IsRegularLocalRing (Localization.AtPrime Q)) {t : D}
+theorem exists_sq_mul_bound_atDVR (hN2 : IsN2 D) {Q : Ideal D} [Q.IsPrime]
+    [IsDiscreteValuationRing (Localization.AtPrime Q)] {t : D}
     (ht : Irreducible (algebraMap D (Localization.AtPrime Q) t)) :
     ∃ σ ∉ Q, ∀ P : Ideal D, P.IsPrime → σ ∉ P → ∀ c : FractionRing D,
       (∃ s ∉ P, ∃ v : D, algebraMap D (FractionRing D) v =
         algebraMap D (FractionRing D) s * (c ^ 2 * algebraMap D (FractionRing D) t)) →
       ∃ s ∉ P, ∃ v : D, algebraMap D (FractionRing D) v = algebraMap D (FractionRing D) s * c := by
   classical
-  have hic : IsIntegrallyClosed D := isIntegrallyClosed_of_isPrufer hpr
-  obtain ⟨_, _⟩ := isDiscreteValuationRing_of_isRegularLocalRing hpr hQ0 hreg
   set A := Localization.AtPrime Q
   set j : D →+* A := algebraMap D A
   have hj : Function.Injective j := IsLocalization.injective A Q.primeCompl_le_nonZeroDivisors
   set K := FractionRing D
+  let : Algebra A K := (IsLocalization.lift (S := A) (g := algebraMap D K) fun s =>
+    IsLocalization.map_units (M := nonZeroDivisors D) K ⟨s, Q.primeCompl_le_nonZeroDivisors s.property⟩).toAlgebra
+  have : IsScalarTower D A K := IsScalarTower.of_algebraMap_eq fun d =>
+    (IsLocalization.lift_eq _ d).symm
+  have : IsFractionRing A K :=
+    IsFractionRing.isFractionRing_of_isLocalization Q.primeCompl A K Q.primeCompl_le_nonZeroDivisors
   set πK : K := algebraMap D K t with hπK
   have hπ0 : πK ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective D K)).mpr
     (fun h => ht.ne_zero (by rw [h, map_zero]))
@@ -624,11 +628,15 @@ theorem exists_sq_mul_bound (hpr : IsPrufer D) (hN2 : IsN2 D) {Q : Ideal D} [Q.I
     have hdegle : (minpoly K y).natDegree ≤ 2 := hqdeg ▸ Polynomial.natDegree_le_of_dvd hdvd hq0
     have hmin : q = minpoly K y :=
       eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hyK) hqmon hdvd (by omega)
+    have : IsScalarTower D A L := IsScalarTower.of_algebraMap_eq fun d => by
+      change algebraMap D L d = algebraMap K L (algebraMap A K (algebraMap D A d))
+      rw [← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply]
+    have hyA : IsIntegral A y := hy.tower_top
     have hcoeff := congrArg (fun p : K[X] => p.coeff 0) hmin
-    rw [minpoly.isIntegrallyClosed_eq_field_fractions' K hy, coeff_map] at hcoeff
+    rw [minpoly.isIntegrallyClosed_eq_field_fractions' K hyA, coeff_map] at hcoeff
     simp only [q, coeff_add, coeff_C_mul, coeff_X_pow, coeff_X_zero, coeff_C_zero] at hcoeff
-    replace hcoeff : e = algebraMap D K ((minpoly D y).coeff 0) := by simpa using hcoeff
-    set v0 := (minpoly D y).coeff 0
+    replace hcoeff : e = algebraMap A K ((minpoly A y).coeff 0) := by simpa using hcoeff
+    set v0 := (minpoly A y).coeff 0
     -- clear denominators
     obtain ⟨p, d0, hd0, hpd⟩ := IsFractionRing.div_surjective (A := D) c0
     obtain ⟨a, d1, hd1, had⟩ := IsFractionRing.div_surjective (A := D) c1
@@ -638,19 +646,15 @@ theorem exists_sq_mul_bound (hpr : IsPrufer D) (hN2 : IsN2 D) {Q : Ideal D} [Q.I
       (map_ne_zero_iff _ (IsFractionRing.injective D K)).mpr hd0'
     have hd1K : algebraMap D K d1 ≠ 0 :=
       (map_ne_zero_iff _ (IsFractionRing.injective D K)).mpr hd1'
-    have hDeq : (p * d1) ^ 2 - (a * d0) ^ 2 * t = v0 * (d0 * d1) ^ 2 := by
-      apply IsFractionRing.injective D K
-      simp only [map_sub, map_mul, map_pow]
-      rw [← hπK]
+    have hDd : j (d0 * d1) ≠ 0 := (map_ne_zero_iff _ hj).mpr (mul_ne_zero hd0' hd1')
+    have hjeq : j (p * d1) ^ 2 - j (a * d0) ^ 2 * j t = v0 * j (d0 * d1) ^ 2 := by
+      apply IsFractionRing.injective A K
+      simp only [j, map_sub, map_mul, map_pow, ← IsScalarTower.algebraMap_apply]
       have h' : (algebraMap D K p / algebraMap D K d0) ^ 2 -
-          (algebraMap D K a / algebraMap D K d1) ^ 2 * πK = algebraMap D K v0 := by
+          (algebraMap D K a / algebraMap D K d1) ^ 2 * πK = algebraMap A K v0 := by
         rw [hpd, had]; exact hcoeff
       field_simp at h'
       linear_combination h'
-    have hDd : j (d0 * d1) ≠ 0 := (map_ne_zero_iff _ hj).mpr (mul_ne_zero hd0' hd1')
-    have hjeq : j (p * d1) ^ 2 - j (a * d0) ^ 2 * j t = j v0 * j (d0 * d1) ^ 2 := by
-      have := congrArg j hDeq
-      simpa only [map_sub, map_mul, map_pow] using this
     obtain ⟨z, hz⟩ := dvd_of_sq_sub_sq_mul ht hjeq hDd
     obtain ⟨⟨r, s⟩, hrs⟩ := IsLocalization.mk'_surjective Q.primeCompl z
     change IsLocalization.mk' A r s = z at hrs
@@ -705,6 +709,17 @@ theorem exists_sq_mul_bound (hpr : IsPrufer D) (hN2 : IsN2 D) {Q : Ideal D} [Q.I
     hmem _ ⟨s * v, by rw [map_mul, hv]; ring⟩
   obtain ⟨v', hv'⟩ := hσM _ hcM
   exact ⟨σ * s, fun h => (hP.mem_or_mem h).elim hσP hsP, v', by rw [hv', map_mul]; ring⟩
+
+/-- The uniform N-2 bound at a nonzero regular point of a Prüfer domain. -/
+theorem exists_sq_mul_bound (hpr : IsPrufer D) (hN2 : IsN2 D) {Q : Ideal D} [Q.IsPrime]
+    (hQ0 : Q ≠ ⊥) (hreg : IsRegularLocalRing (Localization.AtPrime Q)) {t : D}
+    (ht : Irreducible (algebraMap D (Localization.AtPrime Q) t)) :
+    ∃ σ ∉ Q, ∀ P : Ideal D, P.IsPrime → σ ∉ P → ∀ c : FractionRing D,
+      (∃ s ∉ P, ∃ v : D, algebraMap D (FractionRing D) v =
+        algebraMap D (FractionRing D) s * (c ^ 2 * algebraMap D (FractionRing D) t)) →
+      ∃ s ∉ P, ∃ v : D, algebraMap D (FractionRing D) v = algebraMap D (FractionRing D) s * c := by
+  obtain ⟨_, _⟩ := isDiscreteValuationRing_of_isRegularLocalRing hpr hQ0 hreg
+  exact exists_sq_mul_bound_atDVR hN2 ht
 
 /-- **T_101252, ring-theoretic form.**  An N-2 Prüfer domain whose regular locus contains a
 nonempty open set (J-0) has open regular locus (J-1). -/

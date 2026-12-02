@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",3,73) AND ring_deduced("has",2,64)
+concs: ring_deduced("has",3,107)
+readable: ring is finitely pseudo-Frobenius on the left AND ring is nonsingular on the right AND ring is Noetherian on the left ===> ring is simple-injective on the right
+symmetric: false
+variety: 0

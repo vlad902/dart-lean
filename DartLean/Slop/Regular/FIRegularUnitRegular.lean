@@ -12,8 +12,7 @@ namespace DartLean
 
 /-! # A von Neumann regular ring that is FI-injective on both sides is unit-regular
 
-Engine of `T_100525` (a rule DaRT does not state).  Left-handed
-throughout (`Ideal R` = left ideals, left-linear maps are right multiplications).
+The unit-regularity argument is left-handed throughout (`Ideal R` = left ideals, left-linear maps are right multiplications).
 
 1. **(N1)** `eq_zero_of_orthogonal_family`: in a ring FI-injective on both sides there is no
    sequence `e₀, e₁, …` of pairwise orthogonal elements with `e₀ ≠ 0` and `R e₀ ≲ R eₙ` for all

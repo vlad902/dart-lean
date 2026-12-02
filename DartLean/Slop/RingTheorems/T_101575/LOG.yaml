@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,148)
+hyps: ring_deduced("has",3,70) AND ring_deduced("has",3,108)
+readable: ring is hereditary on the right AND ring is FI-injective on the right ===> ring is max ring on the left
+symmetric: false
+variety: 0

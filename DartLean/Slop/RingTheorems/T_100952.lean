@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100643
+public import DartLean.Slop.RingTheorems.T_100980
 public import DartLean.Slop.RingTheorems.T_217
 public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
@@ -27,7 +27,7 @@ mirror of Faticoni 1987 Thm 5.1 (c′)⟹(a), which assumes semiperfect, rests o
 and does not argue its last step, so it cannot be cited.
 
 **Proof** (left modules unless said otherwise).
-1. `R` is semilocal (`T_100980`), `T_100643` makes it left self-injective; Utumi (`T_217`, mirrored) makes it
+1. `R` is semilocal (`T_100980`), the opposite-sided Kasch condition makes it left self-injective; Utumi (`T_217`, mirrored) makes it
    semiperfect.  Faith–Page 2.1A (`DartLean.PageFPF.exists_decomposition`): `1 = ∑ εᵢ` with local
    `εᵢ` and uniform `R εᵢ`.
 2. *Boundedness* (`FPFKaschSocleFG.bounded`).  Fix `e = εᵢ` and let `f` be the sum of the `εⱼ` with
@@ -331,7 +331,7 @@ Semilocal follows from left FPF ∧ right Kasch (`T_100980`). -/
 theorem T_100952_mp : P_79.{u}.left R ∧ P_81.right R ∧ P_99.right R → P_78.left R := by
   rintro ⟨hFPF, hK, h99⟩
   have h24 : P_24 R := T_100980 ⟨hFPF, hK⟩
-  have h80 : P_80.left R := T_100643 ⟨hFPF, hK⟩
+  have h80 : P_80.left R := FPFKasch.injective_of_P_81_right hFPF (T_100980 ⟨hFPF, hK⟩) hK
   have h25 : P_25 R := (SymmetricRingProperty.symmetric_iff R P_25).mpr
     (T_217 (R := Rᵐᵒᵖ) ⟨P_80.well_defined (RingEquiv.opOp R) h80, P_24.symmetric h24⟩)
   exact T_86.mpr ⟨FPFKaschSocleFG.P_101_left h25 hFPF hK h99, h80, h24⟩

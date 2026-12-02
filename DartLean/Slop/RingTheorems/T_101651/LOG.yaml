@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,66) AND ring_deduced("has",3,88)
+concs: ring_deduced("has",3,89)
+readable: ring is principal ideal ring on the left AND ring is ACC principal on the right ===> ring is ACC annihilator on the right
+symmetric: false
+variety: 0
