@@ -64,44 +64,111 @@ theorem R_93_units_eq :
       {x : R_93 | Function.Bijective (R_93Sub.val x : Module.End ℚ (ℕ →₀ ℚ))} :=
   Set.ext fun y => R_93_mem_units_iff (x := y)
 
-/-- **Idempotents**: the elements acting on `ℚ^(ℕ)` as the projection onto a subspace along a
-complement. -/
+/-- **Nilpotent finite-rank operators via the characteristic polynomial**: an operator `F` on a
+vector space is nilpotent of finite rank iff `range F` has a finite basis `b` in which the matrix of
+`F` restricted to `range F` has characteristic polynomial `X ^ n` (all eigenvalues `0`). -/
+theorem isNilpotent_and_fg_range_iff_exists_basis_charpoly {K V : Type*} [Field K]
+    [AddCommGroup V] [Module K V] (F : Module.End K V) :
+    IsNilpotent F ∧ (LinearMap.range F).FG ↔
+      ∃ (n : ℕ) (b : Module.Basis (Fin n) K (LinearMap.range F)),
+        (LinearMap.toMatrix b b (F.restrict fun v (_ : v ∈ LinearMap.range F) =>
+          LinearMap.mem_range_self F v)).charpoly = Polynomial.X ^ n := by
+  have hmaps : ∀ v ∈ LinearMap.range F, F v ∈ LinearMap.range F :=
+    fun v _ => LinearMap.mem_range_self F v
+  constructor
+  · rintro ⟨hN, hfg⟩
+    have : Module.Finite K (LinearMap.range F) := Module.Finite.iff_fg.mpr hfg
+    refine ⟨_, Module.finBasis K _, ?_⟩
+    rw [LinearMap.charpoly_toMatrix]
+    exact (LinearMap.isNilpotent_iff_charpoly _).mp (Module.End.isNilpotent.restrict hmaps hN)
+  · rintro ⟨n, b, h⟩
+    have : Module.Finite K (LinearMap.range F) := Module.Finite.of_basis b
+    refine ⟨?_, Module.Finite.iff_fg.mp inferInstance⟩
+    rw [LinearMap.charpoly_toMatrix] at h
+    obtain ⟨k, hk⟩ := (LinearMap.isNilpotent_iff_charpoly (F.restrict hmaps)).mpr
+      (by rw [h, Module.finrank_eq_card_basis b, Fintype.card_fin])
+    refine ⟨k + 1, LinearMap.ext fun v => ?_⟩
+    rw [pow_succ, mul_apply_eq_comp, LinearMap.zero_apply]
+    have := LinearMap.congr_fun hk ⟨F v, LinearMap.mem_range_self F v⟩
+    rw [Module.End.pow_restrict, LinearMap.restrict_apply, LinearMap.zero_apply] at this
+    exact congrArg Subtype.val this
+
+/-- An idempotent of `R_93 = ℚ·1 + S` has scalar part `0` or `1`. -/
+theorem R_93.toQ_eq_zero_or_one_of_isIdempotentElem {x : R_93} (hx : IsIdempotentElem x) :
+    R_93.toQ x = 0 ∨ R_93.toQ x = 1 :=
+  (IsIdempotentElem.iff_eq_zero_or_one (G₀ := ℚ)).mp (hx.map R_93.toQ)
+
+/-- The finite-rank part: `toQ x = 0` puts `x` in the socle `S`. -/
+theorem R_93.toEnd_mem_R_58S_of_toQ_eq_zero {x : R_93} (hx : R_93.toQ x = 0) :
+    R_93.toEnd x ∈ R_58S := by
+  have h := R_93.sub_scalarPart_mem x
+  have h0 : R_93.scalarPart x = 0 := hx
+  rwa [h0, map_zero, sub_zero] at h
+
+/-- **Idempotents**: the projections onto a *finite-dimensional* subspace `p` along a complement,
+and their complements `1 - e` (projections along a finite-dimensional subspace). -/
 theorem R_93_mem_idempotents_iff (x : R_93) :
     x ∈ idempotents R_93 ↔
-      ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), R_93.toEnd x = p.projection q h :=
-  isIdempotentElem_iff_exists_projection_of_injective R_93.toEnd_injective x
+      ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), p.FG ∧
+        (R_93.toEnd x = p.projection q h ∨ R_93.toEnd x = 1 - p.projection q h) := by
+  have hiff : ∀ y : R_93, IsIdempotentElem y ↔ IsIdempotentElem (R_93.toEnd y) := fun y => by
+    change y * y = y ↔ R_93.toEnd y * R_93.toEnd y = R_93.toEnd y
+    rw [← map_mul, R_93.toEnd_injective.eq_iff]
+  have key : ∀ y : R_93, IsIdempotentElem y → R_93.toQ y = 0 →
+      ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), p.FG ∧
+        R_93.toEnd y = p.projection q h := by
+    intro y hy hq
+    have hT : IsIdempotentElem (R_93.toEnd y) := (hiff y).mp hy
+    refine ⟨_, _, LinearMap.IsIdempotentElem.isCompl hT, ?_,
+      LinearMap.IsIdempotentElem.eq_projection hT⟩
+    exact mem_R_58S.mp (R_93.toEnd_mem_R_58S_of_toQ_eq_zero hq)
+  constructor
+  · intro hx
+    rcases R_93.toQ_eq_zero_or_one_of_isIdempotentElem hx with h0 | h1
+    · obtain ⟨p, q, h, hp, he⟩ := key x hx h0
+      exact ⟨p, q, h, hp, Or.inl he⟩
+    · obtain ⟨p, q, h, hp, he⟩ := key (1 - x) (IsIdempotentElem.one_sub hx)
+        (by rw [map_sub, map_one, h1, sub_self])
+      refine ⟨p, q, h, hp, Or.inr ?_⟩
+      rw [← he, map_sub, map_one, sub_sub_cancel]
+  · rintro ⟨p, q, h, -, he | he⟩
+    · exact (hiff x).mpr (he ▸ Submodule.isIdempotentElem_projection h)
+    · exact (hiff x).mpr (he ▸ (Submodule.isIdempotentElem_projection h).one_sub)
 
 /-- `idempotents R_93` as a set (`R_93_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_93_idempotents_eq :
     (idempotents R_93 : Set R_93) =
-      {x : R_93 | ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), R_93.toEnd x = p.projection q h}
-        :=
+      {x : R_93 | ∃ (p q : Submodule ℚ (ℕ →₀ ℚ)) (h : IsCompl p q), p.FG ∧
+        (R_93.toEnd x = p.projection q h ∨ R_93.toEnd x = 1 - p.projection q h)} :=
   Set.ext fun y => R_93_mem_idempotents_iff (x := y)
 
-/-- **Nilpotents** of `ℚ + (finite rank)`: the finite-rank operators `F` (scalar part `0`) with
-`F ^ (rank F + 1) = 0`. -/
+/-- **Nilpotents** of `ℚ + (finite rank)`: scalar part `0`, and the finite-rank operator `F = x`
+restricted to its range has, in some basis of `range F`, characteristic polynomial `X ^ rank F`. -/
 theorem R_93_mem_nilpotents_iff (x : R_93) :
     x ∈ nilpotents R_93 ↔ R_93.toQ x = 0 ∧
-      R_93.toEnd x ^ (Module.finrank ℚ (LinearMap.range (R_93.toEnd x)) + 1) = 0 := by
+      ∃ (n : ℕ) (b : Module.Basis (Fin n) ℚ (LinearMap.range (R_93.toEnd x))),
+        (LinearMap.toMatrix b b ((R_93.toEnd x).restrict
+          fun v (_ : v ∈ LinearMap.range (R_93.toEnd x)) =>
+            LinearMap.mem_range_self (R_93.toEnd x) v)).charpoly = Polynomial.X ^ n := by
+  rw [← isNilpotent_and_fg_range_iff_exists_basis_charpoly]
   constructor
   · intro hx
     have hq : R_93.toQ x = 0 := (IsNilpotent.map hx R_93.toQ).eq_zero
-    have hS : R_93.toEnd x ∈ R_58S := by
-      have h := R_93.sub_scalarPart_mem x
-      have h0 : R_93.scalarPart x = 0 := hq
-      rwa [h0, map_zero, sub_zero] at h
-    refine ⟨hq, (isNilpotent_iff_pow_finrank_range_succ _ (mem_R_58S.mp hS)).mp ?_⟩
-    exact IsNilpotent.map hx R_93.toEnd
-  · rintro ⟨-, h⟩
-    exact ⟨_, R_93.toEnd_injective (by rw [map_pow, h, map_zero])⟩
+    exact ⟨hq, IsNilpotent.map hx R_93.toEnd,
+      mem_R_58S.mp (R_93.toEnd_mem_R_58S_of_toQ_eq_zero hq)⟩
+  · rintro ⟨-, ⟨k, hk⟩, -⟩
+    exact ⟨k, R_93.toEnd_injective (by rw [map_pow, hk, map_zero])⟩
 
 /-- `nilpotents R_93` as a set (`R_93_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_93_nilpotents_eq :
     (nilpotents R_93 : Set R_93) =
-      {x : R_93 | R_93.toQ x = 0 ∧ R_93.toEnd x ^
-        (Module.finrank ℚ (LinearMap.range (R_93.toEnd x)) + 1) = 0} :=
+      {x : R_93 | R_93.toQ x = 0 ∧
+        ∃ (n : ℕ) (b : Module.Basis (Fin n) ℚ (LinearMap.range (R_93.toEnd x))),
+          (LinearMap.toMatrix b b ((R_93.toEnd x).restrict
+            fun v (_ : v ∈ LinearMap.range (R_93.toEnd x)) =>
+              LinearMap.mem_range_self (R_93.toEnd x) v)).charpoly = Polynomial.X ^ n} :=
   Set.ext fun y => R_93_mem_nilpotents_iff (x := y)
 
 theorem R_93_not_isSemisimpleRing : ¬ IsSemisimpleRing R_93 :=

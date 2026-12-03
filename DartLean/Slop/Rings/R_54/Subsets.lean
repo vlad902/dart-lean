@@ -40,10 +40,6 @@ theorem R_54_mem_jacobson_iff (z : R_54) :
 theorem R_54_nilpotents_eq : nilpotents R_54 = {x | TrivSqZeroExt.fst x = 0} :=
   nilpotents_trivSqZeroExt_of_isReduced (R := R_69) (M := Zpinf)
 
-@[dart_ring_fact]
-theorem R_54_units_eq : units R_54 = (IsLocalRing.maximalIdeal R_54 : Set R_54)ᶜ :=
-  units_eq_compl_maximalIdeal R_54
-
 /-- **The maximal ideal** of `R_54`: the elements whose `ℤ_(2)`-coordinate is divisible by `2`. -/
 @[dart_ring_fact]
 theorem R_54_maximalIdeal_eq :
@@ -51,6 +47,12 @@ theorem R_54_maximalIdeal_eq :
   ext x
   rw [SetLike.mem_coe, ← IsLocalRing.ringJacobson_eq_maximalIdeal]
   exact R_54_mem_jacobson_iff x
+
+/-- **Units** of `R_54`: the elements whose `ℤ_(2)`-coordinate is not divisible by `2`. -/
+@[dart_ring_fact]
+theorem R_54_units_eq : units R_54 = {x | ¬ (2 : R_69) ∣ TrivSqZeroExt.fst x} := by
+  rw [units_eq_compl_maximalIdeal, R_54_maximalIdeal_eq]
+  rfl
 
 theorem R_54_isLeast : ∀ I : Ideal R_54, I ≠ ⊥ →
     Ideal.span ({(inr R_54.half : TrivSqZeroExt R_69 Zpinf)} : Set (TrivSqZeroExt R_69 Zpinf)) ≤ I :=

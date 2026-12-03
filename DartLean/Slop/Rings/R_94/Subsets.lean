@@ -61,9 +61,11 @@ theorem R_94_jacobson_eq : Ring.jacobson R_94 = RingHom.ker φ_94 := by
   · intro h
     exact PiNilIndex.mem_jacobson_of_isNilpotent (isNilpotent_of_φ_94_eq_zero h)
 
+/-- **Units** of `R_94`: the elements with nonzero augmentation `φ_94`. -/
 @[dart_ring_fact]
-theorem R_94_units_eq : units R_94 = (IsLocalRing.maximalIdeal R_94 : Set R_94)ᶜ :=
-  units_eq_compl_maximalIdeal R_94
+theorem R_94_units_eq : units R_94 = {x | φ_94 x ≠ 0} := by
+  rw [units_eq_compl_maximalIdeal, ← IsLocalRing.ringJacobson_eq_maximalIdeal, R_94_jacobson_eq]
+  rfl
 
 
 /-- **The socle** of `RING_000094`: the annihilator of the maximal ideal `(x₁, x₂, …)`.  (`R_94`

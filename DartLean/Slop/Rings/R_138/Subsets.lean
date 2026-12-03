@@ -20,9 +20,11 @@ theorem R_138_maximalIdeal_eq :
   rw [Ideal.map_span, ← Set.range_comp]
   rfl
 
+/-- **Units** of `R_138`: the complement of `(z₁, z₂, z₃)`. -/
 @[dart_ring_fact]
-theorem R_138_units_eq : units R_138 = (IsLocalRing.maximalIdeal R_138 : Set R_138)ᶜ :=
-  units_eq_compl_maximalIdeal R_138
+theorem R_138_units_eq : units R_138 = ((Ideal.span (Set.range zA_138) : Ideal R_138) : Set R_138)ᶜ := by
+  rw [units_eq_compl_maximalIdeal, R_138_maximalIdeal_eq]
+  rfl
 
 /-- The Jacobson radical of the local ring `R_138` is its maximal ideal `(z₁, z₂, z₃)`. -/
 @[dart_ring_fact]

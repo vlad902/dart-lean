@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Rings.R_70.Properties
 public import DartLean.Slop.Rings.R_70.Socle
@@ -122,19 +123,29 @@ theorem R_70_units_eq :
 
 /-- **Nilpotents** (`SUBSET_000003`): a matrix `x ∈ R_70` is nilpotent iff its rows vanish past some
 `N` and its top-left `N × N` block is a nilpotent matrix over `ℚ` (`SterS.isNilpotent_sub_iff`). -/
-theorem R_70_mem_nilpotents_iff (x : R_70) :
+theorem R_70_mem_nilpotents_iff_isNilpotent (x : R_70) :
     x ∈ nilpotents R_70 ↔ ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧
       IsNilpotent (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j) := by
   change IsNilpotent x ↔ _
   rw [← IsNilpotent.map_iff (R70.sterEquiv ℚ).injective]
   exact SterS.isNilpotent_sub_iff ℚ (R70.sterEquiv ℚ x)
 
+/-- **Nilpotents** (`SUBSET_000003`): a matrix `x ∈ R_70` is nilpotent iff its rows vanish past some
+`N` and its top-left `N × N` block over `ℚ` has characteristic polynomial `X ^ N`. -/
+theorem R_70_mem_nilpotents_iff (x : R_70) :
+    x ∈ nilpotents R_70 ↔ ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧
+      (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j).charpoly =
+        Polynomial.X ^ N := by
+  simp only [R_70_mem_nilpotents_iff_isNilpotent, matrix_isNilpotent_iff_charpoly_eq_X_pow,
+    Fintype.card_fin]
+
 /-- `nilpotents R_70` as a set (`R_70_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_70_nilpotents_eq :
     (nilpotents R_70 : Set R_70) =
-      {x : R_70 | ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧ IsNilpotent
-        (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j)} :=
+      {x : R_70 | ∃ N, RowsVanish N (Subtype.val x : E_70 ℚ) ∧
+        (Matrix.of fun i j : Fin N => entry_70 (Subtype.val x : E_70 ℚ) i j).charpoly =
+          Polynomial.X ^ N} :=
   Set.ext fun y => R_70_mem_nilpotents_iff (x := y)
 
 end DartLean

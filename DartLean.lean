@@ -581,6 +581,8 @@ public import DartLean.Slop.Endomorphism.EndPrimitive
 public import DartLean.Slop.Endomorphism.EndRankOneSocle
 public import DartLean.Slop.Endomorphism.EndSmulRightAtom
 public import DartLean.Slop.Endomorphism.KaplanskyCenter
+public import DartLean.Slop.Endomorphism.MatrixIdempotentConj
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Endomorphism.ScalarPlusFiniteRank
 public import DartLean.Slop.EventuallyToeplitz.Assembly
@@ -1322,6 +1324,7 @@ public import DartLean.Slop.Radicals.DimensionOneJacobson
 public import DartLean.Slop.Radicals.FibredChainCore
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Radicals.FisherNilSubring
+public import DartLean.Slop.Radicals.IdempotentConjugacy
 public import DartLean.Slop.Radicals.IntegralJacobson
 public import DartLean.Slop.Radicals.JacobsonBotProperties
 public import DartLean.Slop.Radicals.JacobsonIdempotent

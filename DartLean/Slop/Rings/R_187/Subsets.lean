@@ -4,6 +4,7 @@ public import DartLean.Slop.Radicals.MatrixJacobson
 public import DartLean.Slop.Rings.R_186.P_26
 public import DartLean.Slop.Rings.R_187.Def
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 
 @[expose] public section
 
@@ -35,18 +36,19 @@ theorem R_187_units_eq :
       {x : R_187 | IsUnit ((x : Matrix (Fin 2) (Fin 2) R_186).map R_186.Core.toA).det} :=
   Set.ext fun y => R_187_mem_units_iff (x := y)
 
-/-- **Nilpotents** of `M_2` over the reduced ring: the matrices `A` with `A ^ 2 = 0`. -/
+/-- **Nilpotents** of `M_2` over the domain `R_186`: the matrices with zero trace and zero
+determinant. -/
 theorem R_187_mem_nilpotents_iff (x : R_187) :
-    x ∈ nilpotents R_187 ↔ (x : Matrix (Fin 2) (Fin 2) R_186) ^ 2 = 0 := by
-  have h := matrix_isNilpotent_iff_pow_card_eq_zero (x : Matrix (Fin 2) (Fin 2) R_186)
-  rw [Fintype.card_fin] at h
-  exact h
+    x ∈ nilpotents R_187 ↔
+      (x : Matrix (Fin 2) (Fin 2) R_186).trace = 0 ∧ (x : Matrix (Fin 2) (Fin 2) R_186).det = 0 :=
+  matrix_fin_two_isNilpotent_iff (x : Matrix (Fin 2) (Fin 2) R_186)
 
 /-- `nilpotents R_187` as a set (`R_187_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_187_nilpotents_eq :
     (nilpotents R_187 : Set R_187) =
-      {x : R_187 | (x : Matrix (Fin 2) (Fin 2) R_186) ^ 2 = 0} :=
+      {x : R_187 | (x : Matrix (Fin 2) (Fin 2) R_186).trace = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) R_186).det = 0} :=
   Set.ext fun y => R_187_mem_nilpotents_iff (x := y)
 
 /-- **Idempotents** of `M_2`: the matrices acting on the free module of rank 2 as the projection

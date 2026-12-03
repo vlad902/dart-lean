@@ -128,11 +128,13 @@ theorem one_le_maxExp (prm : R_53.Param) : 1 ≤ maxExp prm := by
 
 end R_53
 
-/-- **`DIM_000007` for `RING_000053`: Loewy length `max_p v_p(n)`.** -/
+/-- **`DIM_000007` for `RING_000053`: Loewy length `max_p v_p(n)`**, the largest exponent in the
+prime factorization of `n`. -/
 @[dart_ring_fact]
 theorem R_53_loewyLength_eq (prm : R_53.Param) :
-    loewyLengthLeft (R_53 prm) = (R_53.maxExp prm : WithTop Ordinal) := by
-  change loewyLengthLeft (ZMod prm.n) = _
+    loewyLengthLeft (R_53 prm) =
+      ((prm.n.primeFactors.sup prm.n.factorization : ℕ) : WithTop Ordinal) := by
+  change loewyLengthLeft (ZMod prm.n) = ((R_53.maxExp prm : ℕ) : WithTop Ordinal)
   have h1 := R_53.one_le_maxExp prm
   have heq : R_53.maxExp prm = R_53.maxExp prm - 1 + 1 := by omega
   rw [heq]

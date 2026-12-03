@@ -4,6 +4,8 @@ public import DartLean.Slop.Rings.R_183.Def
 public import DartLean.Slop.Socle.IdempotentSplitting
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
+public import DartLean.Slop.Endomorphism.MatrixIdempotentConj
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Rings.R_183.Properties
 
 @[expose] public section
@@ -114,39 +116,46 @@ theorem R_183_units_eq :
 
 open BlockDoubling R_183 in
 /-- **Nilpotents** of `lim M_{2^n}(ℚ)`: the elements represented by a matrix `A ∈ M_{2^n}(ℚ)` with
-`A ^ (2 ^ n) = 0`. -/
+characteristic polynomial `X ^ (2 ^ n)`. -/
 theorem R_183_mem_nilpotents_iff (x : R_183) :
-    x ∈ nilpotents R_183 ↔ ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ A ^ (2 ^ n) = 0 := by
+    x ∈ nilpotents R_183 ↔
+      ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ A.charpoly = Polynomial.X ^ (2 ^ n) := by
   constructor
   · rintro ⟨k, hk⟩
     obtain ⟨n, A, rfl⟩ := exists_ι x
     have hA : IsNilpotent A := ⟨k, ι_injective n (by rw [map_pow, hk, map_zero])⟩
-    rw [matrix_isNilpotent_iff_pow_card_eq_zero, card_I] at hA
+    rw [matrix_isNilpotent_iff_charpoly_eq_X_pow, card_I] at hA
     exact ⟨n, A, rfl, hA⟩
   · rintro ⟨n, A, rfl, hA⟩
-    exact ⟨2 ^ n, by rw [← map_pow, hA, map_zero]⟩
+    rw [← card_I n] at hA
+    obtain ⟨k, hk⟩ := (matrix_isNilpotent_iff_charpoly_eq_X_pow A).mpr hA
+    exact ⟨k, by rw [← map_pow, hk, map_zero]⟩
 
 open BlockDoubling R_183 in
 /-- `nilpotents R_183` as a set (`R_183_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_183_nilpotents_eq :
     (nilpotents R_183 : Set R_183) =
-      {x : R_183 | ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ A ^ (2 ^ n) = 0} :=
+      {x : R_183 | ∃ (n : ℕ) (A : Mat n),
+        x = ι n A ∧ A.charpoly = Polynomial.X ^ (2 ^ n)} :=
   Set.ext fun y => R_183_mem_nilpotents_iff (x := y)
 
 open BlockDoubling R_183 in
-/-- **Idempotents** of `lim M_{2^n}(ℚ)`: the elements represented by a matrix acting on `ℚ^{2^n}`
-as a projection onto a subspace along a complement. -/
+/-- **Idempotents** of `lim M_{2^n}(ℚ)`: the elements represented by a matrix `A ∈ M_{2^n}(ℚ)`
+conjugate to a standard diagonal idempotent with `r ≤ 2^n` leading ones (in the order `rk n`
+of the index set `I n ≃ Fin (2^n)`). -/
 theorem R_183_mem_idempotents_iff (x : R_183) :
-    x ∈ idempotents R_183 ↔ ∃ (n : ℕ) (A : Mat n), x = ι n A ∧
-      ∃ (p q : Submodule ℚ (I n → ℚ)) (h : IsCompl p q), Matrix.toLin' A = p.projection q h := by
+    x ∈ idempotents R_183 ↔
+      ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ ∃ (P : (Mat n)ˣ) (r : ℕ), r ≤ 2 ^ n ∧
+        A = (P : Mat n) * Matrix.diagonal (fun i : I n => if rk n i < r then 1 else 0) *
+          (↑P⁻¹ : Mat n) := by
   constructor
   · intro hx
     obtain ⟨n, A, rfl⟩ := exists_ι x
     have hA : A * A = A := ι_injective n (by rw [map_mul]; exact hx)
-    exact ⟨n, A, rfl, (matrix_isIdempotentElem_iff_exists_projection A).mp hA⟩
+    exact ⟨n, A, rfl, (matrix_isIdempotentElem_iff_exists_conj_idemDiag (rkEquiv n) A).mp hA⟩
   · rintro ⟨n, A, rfl, hA⟩
-    have hA' : A * A = A := (matrix_isIdempotentElem_iff_exists_projection A).mpr hA
+    have hA' : A * A = A := (matrix_isIdempotentElem_iff_exists_conj_idemDiag (rkEquiv n) A).mpr hA
     change ι n A * ι n A = ι n A
     rw [← map_mul, hA']
 
@@ -155,8 +164,10 @@ open BlockDoubling R_183 in
 @[dart_ring_fact]
 theorem R_183_idempotents_eq :
     (idempotents R_183 : Set R_183) =
-      {x : R_183 | ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ ∃ (p q : Submodule ℚ (I n → ℚ))
-        (h : IsCompl p q), Matrix.toLin' A = p.projection q h} :=
+      {x : R_183 | ∃ (n : ℕ) (A : Mat n), x = ι n A ∧ ∃ (P : (Mat n)ˣ) (r : ℕ),
+        r ≤ 2 ^ n ∧
+        A = (P : Mat n) * Matrix.diagonal (fun i : I n => if rk n i < r then 1 else 0) *
+          (↑P⁻¹ : Mat n)} :=
   Set.ext fun y => R_183_mem_idempotents_iff (x := y)
 
 end DartLean

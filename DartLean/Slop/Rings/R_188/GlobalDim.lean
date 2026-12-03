@@ -93,7 +93,7 @@ end R_188.GD
 @[dart_ring_fact]
 theorem R_188_globalDimension_eq (prm : R_188.Param.{u}) :
     globalDimension.{u} (R_188 prm) =
-      ((alephIndexENat #(R_188.Lam prm) + 1 : ℕ∞) : WithBot ℕ∞) :=
+      ((alephIndexENat #prm.Λ + 1 : ℕ∞) : WithBot ℕ∞) :=
   (R_188.GD.isNiceFamily prm).globalDimension_eq_of_vonNeumannRegular (P_14_R_188 prm)
     (R_188_card_eq prm).le (aleph_one_le_continuum.trans (R_188.continuum_lt_card_Lam prm).le)
 
@@ -101,7 +101,7 @@ theorem R_188_globalDimension_eq (prm : R_188.Param.{u}) :
 @[dart_ring_fact]
 theorem R_188_globalDimension_op_eq (prm : R_188.Param.{u}) :
     globalDimension.{u} (R_188 prm)ᵐᵒᵖ =
-      ((alephIndexENat #(R_188.Lam prm) + 1 : ℕ∞) : WithBot ℕ∞) :=
+      ((alephIndexENat #prm.Λ + 1 : ℕ∞) : WithBot ℕ∞) :=
   (R_188.GD.isNiceFamily prm).globalDimension_op_eq_of_vonNeumannRegular (P_14_R_188 prm)
     (R_188_card_eq prm).le (aleph_one_le_continuum.trans (R_188.continuum_lt_card_Lam prm).le)
 

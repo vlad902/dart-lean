@@ -17,10 +17,6 @@ namespace DartLean
 theorem R_122_nilpotents_eq : nilpotents R_122 = {x | TrivSqZeroExt.fst x = 0} :=
   nilpotents_trivSqZeroExt_of_isReduced (R := ℤ_[2]) (M := Zpinf)
 
-@[dart_ring_fact]
-theorem R_122_units_eq : units R_122 = (IsLocalRing.maximalIdeal R_122 : Set R_122)ᶜ :=
-  units_eq_compl_maximalIdeal R_122
-
 /-- `J(ℤ_2 ⋉ ℤ(2^∞))`: the elements whose `ℤ_2`-coordinate is divisible by `2`. -/
 theorem R_122_mem_jacobson_iff (x : R_122) :
     x ∈ Ring.jacobson R_122 ↔ (2 : ℤ_[2]) ∣ TrivSqZeroExt.fst x := by
@@ -38,6 +34,12 @@ theorem R_122_maximalIdeal_eq :
   rw [← IsLocalRing.ringJacobson_eq_maximalIdeal]
   ext x
   exact R_122_mem_jacobson_iff x
+
+/-- **Units** of `ℤ_2 ⋉ ℤ(2^∞)`: the elements whose `ℤ_2`-coordinate is not divisible by `2`. -/
+@[dart_ring_fact]
+theorem R_122_units_eq : units R_122 = {x | ¬ (2 : ℤ_[2]) ∣ TrivSqZeroExt.fst x} := by
+  rw [units_eq_compl_maximalIdeal, R_122_maximalIdeal_eq]
+  rfl
 
 /-- **`SUB_6`**: the singular ideal of `T(ℤ₂, ℤ(2^∞))` is its Jacobson radical `{x | 2 ∣ x.fst}`. -/
 @[dart_ring_fact]

@@ -184,7 +184,7 @@ end
 on the free parameter `Λ` (any set with `|Λ| > 𝔠`), and is never `𝔠`. -/
 @[dart_ring_fact]
 theorem R_188_card_eq (prm : R_188.Param.{u}) :
-    Cardinal.mk (R_188 prm) = Cardinal.mk (R_188.Lam prm) := by
+    Cardinal.mk (R_188 prm) = Cardinal.mk prm.Λ := by
   have hlam := R_188.infinite_Lam prm
   have : Infinite (R_188.G prm) := Infinite.of_injective _ (R_188.aG_injective prm)
   apply le_antisymm

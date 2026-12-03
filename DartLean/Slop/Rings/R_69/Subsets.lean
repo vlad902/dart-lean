@@ -9,10 +9,6 @@ namespace DartLean
 
 open KrullPoly
 
-@[dart_ring_fact]
-theorem R_69_units_eq : units R_69 = (IsLocalRing.maximalIdeal R_69 : Set R_69)ᶜ :=
-  units_eq_compl_maximalIdeal R_69
-
 /-- **The maximal ideal of `ℤ_(2)`** is the extension of `(2)`. -/
 theorem R_69_maximalIdeal_map_eq :
     IsLocalRing.maximalIdeal R_69 = Ideal.map (algebraMap ℤ R_69) m_69 :=
@@ -31,6 +27,13 @@ theorem R_69_maximalIdeal_eq : IsLocalRing.maximalIdeal R_69 = Ideal.span {(2 : 
   rw [Set.image_singleton]
   congr 1
   exact map_ofNat _ 2
+
+/-- **Units** of `ℤ_(2)`: the elements not divisible by `2`. -/
+@[dart_ring_fact]
+theorem R_69_units_eq : units R_69 = {x | ¬ (2 : R_69) ∣ x} := by
+  rw [units_eq_compl_maximalIdeal, R_69_maximalIdeal_eq]
+  ext x
+  simp [Ideal.mem_span_singleton]
 
 theorem R_69_isUnit_of_not_two_dvd {a : R_69} (h : ¬ (2 : R_69) ∣ a) : IsUnit a := by
   by_contra hu

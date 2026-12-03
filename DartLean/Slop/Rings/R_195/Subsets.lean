@@ -4,6 +4,7 @@ public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Rings.R_195.Socle
 public import DartLean.Slop.Rings.R_195.P_94
 public import DartLean.Slop.Annihilators.Singular
+public import DartLean.Slop.Radicals.IdempotentConjugacy
 
 @[expose] public section
 
@@ -317,47 +318,56 @@ theorem R_195_zeroDivisors_eq :
   Set.ext fun y => R_195_mem_zeroDivisors_iff (x := y)
 
 open R_195 in
-/-- **Idempotents** of `R_195`, in the eight coordinates: `a, w ∈ {0, 1}` and the off-diagonal
-entries satisfy `c(a + w - 1) = 0`, `b(a + u + 1) = 0`, `v(u + z + 1) = 0` and
-`d(a + z + 1) = b v` (the last three in `ℤ/2`). -/
+/-- The diagonal element `diag(a, u, w, z)` of `R_195`. -/
+def diag195 (a w : ℤ) (u z : ZMod 2) : R_195 := e195 a 0 0 0 u 0 w z
+
+/-- **Idempotents** of `R_195`: the conjugates `y e y⁻¹` (`y` a unit) of the sixteen diagonal
+idempotents `e = diag(a, u, w, z)` with `a, w ∈ {0, 1} ⊆ ℤ` and `u, z ∈ 𝔽₂`.  The diagonal `e`
+has the same image as `x` in `R/J ≅ ℤ × 𝔽₂ × ℤ × 𝔽₂`, and idempotents congruent modulo the
+Jacobson radical are conjugate (`exists_unit_conj_of_sub_mem_jacobson`). -/
 theorem R_195_mem_idempotents_iff (x : R_195) :
-    x ∈ idempotents R_195 ↔
-      (πa x = 0 ∨ πa x = 1) ∧ (πw x = 0 ∨ πw x = 1) ∧ sc x * (πa x + πw x - 1) = 0 ∧
-        sb x * ((πa x : ZMod 2) + πu x + 1) = 0 ∧ sv x * (πu x + πz x + 1) = 0 ∧
-        sd x * ((πa x : ZMod 2) + πz x + 1) = sb x * sv x := by
-  obtain ⟨a, b, c, d, u, v, w, z, rfl⟩ := e195_surjective x
-  simp only [idempotents, Set.mem_ofPred_eq, IsIdempotentElem,
-    πa_e195, πw_e195, πu_e195, πz_e195, sb_e195, sc_e195, sd_e195, sv_e195]
-  rw [e195_mul, DartLean.R_195.e195_inj_iff_basics]
-  have hZ : ∀ t : ℤ, t * t = t ↔ t = 0 ∨ t = 1 := fun t => by
-    constructor
-    · intro h
-      have : t * (t - 1) = 0 := by linear_combination h
-      rcases mul_eq_zero.mp this with h | h
-      · exact Or.inl h
-      · exact Or.inr (by linarith)
-    · rintro (rfl | rfl) <;> norm_num
-  have hb : ∀ α b u : ZMod 2, α * b + b * u = b ↔ b * (α + u + 1) = 0 := by decide
-  have hv : ∀ u v z : ZMod 2, u * v + v * z = v ↔ v * (u + z + 1) = 0 := by decide
-  have hd : ∀ α b d v z : ZMod 2, α * d + b * v + d * z = d ↔ d * (α + z + 1) = b * v := by
-    decide
+    x ∈ idempotents R_195 ↔ ∃ (y : R_195ˣ) (a w : ℤ) (u z : ZMod 2), (a = 0 ∨ a = 1) ∧
+      (w = 0 ∨ w = 1) ∧ x = (y : R_195) * diag195 a w u z * ((y⁻¹ : R_195ˣ) : R_195) := by
+  have hZ : ∀ t : ℤ, t * t = t → t = 0 ∨ t = 1 := fun t h => by
+    have : t * (t - 1) = 0 := by linear_combination h
+    rcases mul_eq_zero.mp this with h | h
+    · exact Or.inl h
+    · exact Or.inr (by linarith)
   have hu : ∀ u : ZMod 2, u * u = u := by decide
-  rw [hZ, hZ, hb, hv, hd]
-  simp only [hu, true_and, and_true]
   constructor
-  · rintro ⟨ha, hb', hc, hd', hv', hw⟩
-    exact ⟨ha, hw, by linear_combination hc, hb', hv', hd'⟩
-  · rintro ⟨ha, hw, hc, hb', hv', hd'⟩
-    exact ⟨ha, hb', by linear_combination hc, hd', hv', hw⟩
+  · intro hx
+    have hx' : IsIdempotentElem x := hx
+    have ha := hZ (πa x) (by rw [← map_mul, hx'.eq])
+    have hw := hZ (πw x) (by rw [← map_mul, hx'.eq])
+    have he : IsIdempotentElem (diag195 (πa x) (πw x) (πu x) (πz x)) := by
+      change _ * _ = _
+      simp only [diag195]
+      rw [e195_mul]
+      have h1 : πa x * πa x = πa x := by rcases ha with h | h <;> rw [h] <;> norm_num
+      have h2 : πw x * πw x = πw x := by rcases hw with h | h <;> rw [h] <;> norm_num
+      simp [h1, h2, hu]
+    have hJ : x - diag195 (πa x) (πw x) (πu x) (πz x) ∈ Ring.jacobson R_195 := by
+      rw [← SetLike.mem_coe, R_195_jacobson_eq, mem_J_195_iff]
+      simp only [diag195, map_sub, πa_e195, πu_e195, πw_e195, πz_e195, sub_self, and_self]
+    obtain ⟨y, hy⟩ := exists_unit_conj_of_sub_mem_jacobson hx' he hJ
+    exact ⟨y, _, _, _, _, ha, hw, hy⟩
+  · rintro ⟨y, a, w, u, z, ha, hw, rfl⟩
+    have h1 : a * a = a := by rcases ha with h | h <;> rw [h] <;> norm_num
+    have h2 : w * w = w := by rcases hw with h | h <;> rw [h] <;> norm_num
+    change _ * _ = _
+    calc (↑y * diag195 a w u z * ((y⁻¹ : R_195ˣ) : R_195)) * (↑y * diag195 a w u z * ↑y⁻¹)
+        = ↑y * (diag195 a w u z * diag195 a w u z) * ((y⁻¹ : R_195ˣ) : R_195) := by
+          simp only [mul_assoc, Units.inv_mul_cancel_left]
+      _ = _ := by
+          simp only [diag195]; rw [e195_mul]; simp [h1, h2, hu]
 
 open R_195 in
 /-- `idempotents R_195` as a set (`R_195_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_195_idempotents_eq :
     (idempotents R_195 : Set R_195) =
-      {x : R_195 | (πa x = 0 ∨ πa x = 1) ∧ (πw x = 0 ∨ πw x = 1) ∧ sc x * (πa x + πw x - 1) = 0 ∧ sb
-        x * ((πa x : ZMod 2) + πu x + 1) = 0 ∧ sv x * (πu x + πz x + 1) = 0 ∧ sd x *
-        ((πa x : ZMod 2) + πz x + 1) = sb x * sv x} :=
+      {x : R_195 | ∃ (y : R_195ˣ) (a w : ℤ) (u z : ZMod 2), (a = 0 ∨ a = 1) ∧
+        (w = 0 ∨ w = 1) ∧ x = (y : R_195) * diag195 a w u z * ((y⁻¹ : R_195ˣ) : R_195)} :=
   Set.ext fun y => R_195_mem_idempotents_iff (x := y)
 
 /-! # The left singular ideal of `RING_000195` (`SUB_6`)

@@ -3,6 +3,8 @@ module
 public import DartLean.Slop.Rings.R_152.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Endomorphism.OperatorRingSubsets
+public import DartLean.Slop.Endomorphism.MatrixIdempotentConj
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Rings.R_152.Properties
 
 @[expose] public section
@@ -28,56 +30,76 @@ theorem R_152_units_eq :
     (units R_152 : Set R_152) = {x : R_152 | x.1.det ≠ 0 ∧ x.2.det ≠ 0} :=
   Set.ext fun y => R_152_mem_units_iff (x := y)
 
-/-- **Nilpotents** of `Cℓ_{2,1}(ℝ) ≅ M_2(ℝ) × M_2(ℝ)`: the pairs `(A, B)` with `A² = 0 = B²`. -/
+/-- **Nilpotents** of `Cℓ_{2,1}(ℝ) ≅ M_2(ℝ) × M_2(ℝ)`: the pairs `(A, B)` of matrices with zero
+trace and zero determinant. -/
 theorem R_152_mem_nilpotents_iff (x : R_152) :
     x ∈ nilpotents R_152 ↔
-      (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 ^ 2 = 0 ∧
-        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 ^ 2 = 0 := by
+      (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1.trace = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1.det = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2.trace = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2.det = 0 := by
   obtain ⟨a, b⟩ := (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ)
-  have ha := matrix_isNilpotent_iff_pow_card_eq_zero a
-  have hb := matrix_isNilpotent_iff_pow_card_eq_zero b
-  rw [Fintype.card_fin] at ha hb
+  have ha := matrix_fin_two_isNilpotent_iff a
+  have hb := matrix_fin_two_isNilpotent_iff b
   change IsNilpotent ((a, b) : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ) ↔ _
   constructor
   · rintro ⟨k, hk⟩
     rw [Prod.pow_mk, Prod.mk_eq_zero] at hk
-    exact ⟨ha.mp ⟨k, hk.1⟩, hb.mp ⟨k, hk.2⟩⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨2, by rw [Prod.pow_mk, h1, h2]; rfl⟩
+    obtain ⟨h1, h2⟩ := ha.mp ⟨k, hk.1⟩
+    obtain ⟨h3, h4⟩ := hb.mp ⟨k, hk.2⟩
+    exact ⟨h1, h2, h3, h4⟩
+  · rintro ⟨h1, h2, h3, h4⟩
+    obtain ⟨i, hi⟩ := ha.mpr ⟨h1, h2⟩
+    obtain ⟨j, hj⟩ := hb.mpr ⟨h3, h4⟩
+    refine ⟨i + j, ?_⟩
+    rw [Prod.pow_mk, pow_add, pow_add, hi, hj]
+    simp
 
 /-- `nilpotents R_152` as a set (`R_152_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_152_nilpotents_eq :
     (nilpotents R_152 : Set R_152) =
-      {x : R_152 | (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 ^ 2 = 0 ∧
-        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 ^ 2 = 0} :=
+      {x : R_152 | (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1.trace = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1.det = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2.trace = 0 ∧
+        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2.det = 0} :=
   Set.ext fun y => R_152_mem_nilpotents_iff (x := y)
 
-/-- **Idempotents** of `M_2(ℝ) × M_2(ℝ)`: pairs of projections of `ℝ²` onto a subspace along a
-complement. -/
+/-- **Idempotents** of `M_2(ℝ) × M_2(ℝ)`: pairs of matrices each conjugate to a standard
+diagonal idempotent `diag(1_r, 0)` (`r ∈ {0, 1, 2}`). -/
 theorem R_152_mem_idempotents_iff (x : R_152) :
     x ∈ idempotents R_152 ↔
-      (∃ (p q : Submodule ℝ (Fin 2 → ℝ)) (h : IsCompl p q),
-        Matrix.toLin' (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 =
-          p.projection q h) ∧
-      ∃ (p q : Submodule ℝ (Fin 2 → ℝ)) (h : IsCompl p q),
-        Matrix.toLin' (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 =
-          p.projection q h := by
+      (∃ (P : (Matrix (Fin 2) (Fin 2) ℝ)ˣ) (r : ℕ), r ≤ 2 ∧
+          (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 =
+            (P : Matrix (Fin 2) (Fin 2) ℝ) *
+              Matrix.diagonal (fun i : Fin 2 => if (i : ℕ) < r then 1 else 0) *
+              (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℝ)) ∧
+      (∃ (P : (Matrix (Fin 2) (Fin 2) ℝ)ˣ) (r : ℕ), r ≤ 2 ∧
+          (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 =
+            (P : Matrix (Fin 2) (Fin 2) ℝ) *
+              Matrix.diagonal (fun i : Fin 2 => if (i : ℕ) < r then 1 else 0) *
+              (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℝ)) := by
   obtain ⟨a, b⟩ := (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ)
-  rw [← matrix_isIdempotentElem_iff_exists_projection,
-    ← matrix_isIdempotentElem_iff_exists_projection]
-  change (a, b) * (a, b) = (a, b) ↔ a * a = a ∧ b * b = b
+  change (a, b) * (a, b) = (a, b) ↔ _
   rw [Prod.mk_mul_mk, Prod.mk.injEq]
+  exact and_congr (matrix_isIdempotentElem_iff_exists_conj_idemDiag (Equiv.refl _) a)
+    (matrix_isIdempotentElem_iff_exists_conj_idemDiag (Equiv.refl _) b)
 
 /-- `idempotents R_152` as a set (`R_152_mem_idempotents_iff`). -/
 @[dart_ring_fact]
 theorem R_152_idempotents_eq :
     (idempotents R_152 : Set R_152) =
       {x : R_152 |
-        (∃ (p q : Submodule ℝ (Fin 2 → ℝ)) (h : IsCompl p q), Matrix.toLin'
-        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 = p.projection q h) ∧ ∃
-        (p q : Submodule ℝ (Fin 2 → ℝ)) (h : IsCompl p q), Matrix.toLin'
-        (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 = p.projection q h} :=
+        (∃ (P : (Matrix (Fin 2) (Fin 2) ℝ)ˣ) (r : ℕ), r ≤ 2 ∧
+          (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).1 =
+            (P : Matrix (Fin 2) (Fin 2) ℝ) *
+              Matrix.diagonal (fun i : Fin 2 => if (i : ℕ) < r then 1 else 0) *
+              (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℝ)) ∧
+        (∃ (P : (Matrix (Fin 2) (Fin 2) ℝ)ˣ) (r : ℕ), r ≤ 2 ∧
+          (x : Matrix (Fin 2) (Fin 2) ℝ × Matrix (Fin 2) (Fin 2) ℝ).2 =
+            (P : Matrix (Fin 2) (Fin 2) ℝ) *
+              Matrix.diagonal (fun i : Fin 2 => if (i : ℕ) < r then 1 else 0) *
+              (↑P⁻¹ : Matrix (Fin 2) (Fin 2) ℝ))} :=
   Set.ext fun y => R_152_mem_idempotents_iff (x := y)
 
 end DartLean

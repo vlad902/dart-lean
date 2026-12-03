@@ -60,7 +60,7 @@ theorem R_67_card_le (prm : R_67.Param.{u}) :
 #F ^ ℵ₀`**, squeezed between `R_67_card_ge`/`R_67_card_le` and `SterS.card_sub_self_eq`. -/
 @[dart_ring_fact]
 theorem R_67_card_eq (prm : R_67.Param.{u}) :
-    Cardinal.mk (R_67 prm) = Cardinal.mk (F_67 prm) ^ Cardinal.aleph0 := by
+    Cardinal.mk (R_67 prm) = Cardinal.mk prm.F ^ Cardinal.aleph0 := by
   refine le_antisymm (R_67_card_le prm) ?_
   rw [← SterS.card_sub_self_eq (A := F_67 prm)]
   exact R_67_card_ge prm

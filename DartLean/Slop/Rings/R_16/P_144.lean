@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Matrix.Compressible
 public import DartLean.Slop.Rings.R_16.Def
+public import DartLean.Slop.Triangular.UpperTriJacobson
 
 @[expose] public section
 
@@ -15,10 +16,8 @@ the cell is proved for every `n`, and indeed for `T_m(K)` over **any field** `K`
 
 The inclusion `⊇` is generic (`centerCorner_subset_cornerCenter`).  For `⊆`:
 
-1. *Diagonalisation.*  `diagHom` is a ring homomorphism, so the diagonal `D := diag(E)` of an
-   idempotent `E` is a `0/1` diagonal idempotent.  The element `u := E D + (1-E)(1-D)` has
-   diagonal `1`, so `u - 1` is strictly upper triangular, hence nilpotent, so `u` is a **unit of
-   `T`**; and `u D = E D = E u`, i.e. `E = u D u⁻¹`.
+1. *Diagonalisation.*  Every idempotent `E` is `u D u⁻¹` for a unit `u` and a `0/1` diagonal
+   idempotent `D` (`UpperTri.isIdempotentElem_iff_exists_unit_conj_diagUT`).
 2. *Diagonal corners.*  An element `Z` of `D T D` commuting with all of `D T D` is `q · D`:
    commuting with `E_pp` (`p` in the support) kills row/column `p` off the diagonal, and
    commuting with `E_pq` (`p < q` in the support) gives `Z_pp = Z_qq`.
@@ -39,55 +38,6 @@ theorem diagonal_mem_UT (d : Fin m → K) : Matrix.diagonal d ∈ UT m K := by
   refine Matrix.diagonal_apply_ne d ?_
   rintro rfl
   omega
-
-/-- `diag E`, as an element of `T_m(K)`. -/
-def diagUT (E : UT m K) : UT m K :=
-  ⟨Matrix.diagonal (fun i => E.val i i), diagonal_mem_UT _⟩
-
-theorem diagHom_diagUT (E : UT m K) : diagHom m K (diagUT E) = diagHom m K E := by
-  funext i
-  exact Matrix.diagonal_apply_eq _ i
-
-theorem diag_idem {E : UT m K} (hE : IsIdempotentElem E) (i : Fin m) :
-    E.val i i * E.val i i = E.val i i :=
-  congrFun (show diagHom m K E * diagHom m K E = diagHom m K E by rw [← map_mul, hE.eq]) i
-
-/-- The conjugating element `u = E D + (1-E)(1-D)`. -/
-def conjElem (E : UT m K) : UT m K := E * diagUT E + (1 - E) * (1 - diagUT E)
-
-theorem isUnit_conjElem {E : UT m K} (hE : IsIdempotentElem E) : IsUnit (conjElem E) := by
-  have hdiag : diagHom m K (conjElem E) = 1 := by
-    simp only [conjElem, map_add, map_mul, map_sub, map_one, diagHom_diagUT]
-    funext i
-    have h := diag_idem hE i
-    simp only [Pi.mul_apply, Pi.add_apply, Pi.sub_apply, Pi.one_apply, diagHom_apply]
-    linear_combination 2 * h
-  have hnil : IsNilpotent (conjElem E - 1) := by
-    rw [isNilpotent_iff_diagHom_eq_zero, map_sub, hdiag, map_one, sub_self]
-  simpa using hnil.isUnit_one_add
-
-theorem diagUT_idem {E : UT m K} (hE : IsIdempotentElem E) :
-    diagUT E * diagUT E = diagUT E := by
-  refine Subtype.ext ?_
-  change Matrix.diagonal (fun i => E.val i i) * Matrix.diagonal (fun i => E.val i i)
-    = Matrix.diagonal (fun i => E.val i i)
-  rw [Matrix.diagonal_mul_diagonal]
-  congr 1
-  funext i
-  exact diag_idem hE i
-
-theorem conjElem_mul_diag {E : UT m K} (hE : IsIdempotentElem E) :
-    conjElem E * diagUT E = E * conjElem E := by
-  have hDD := diagUT_idem hE
-  have h1 : conjElem E * diagUT E
-      = E * (diagUT E * diagUT E) + (1 - E) * ((1 - diagUT E) * diagUT E) := by
-    simp only [conjElem]; noncomm_ring
-  have hz : (1 - diagUT E) * diagUT E = 0 := by rw [sub_mul, one_mul, hDD, sub_self]
-  have h2 : E * conjElem E
-      = (E * E) * diagUT E + (E * (1 - E)) * (1 - diagUT E) := by
-    simp only [conjElem]; noncomm_ring
-  have hz2 : E * (1 - E) = 0 := by rw [mul_sub, mul_one, hE.eq, sub_self]
-  rw [h1, hDD, hz, mul_zero, add_zero, h2, hE.eq, hz2, zero_mul, add_zero]
 
 /-- If `Z` lives in the corner at a `0/1` diagonal idempotent `D` and centralises that corner,
 then `Z = q • D`. -/
@@ -194,34 +144,32 @@ def conjEquiv {R : Type*} [Ring R] (u : Rˣ) : R ≃+* R where
 theorem exists_smul_of_corner_center {E Z : UT m K} (hE : IsIdempotentElem E)
     (hZ : Z = E * Z * E) (hcomm : ∀ A : UT m K, Z * (E * A * E) = (E * A * E) * Z) :
     ∃ q : K, Z.val = q • E.val := by
-  obtain ⟨u, hu⟩ := isUnit_conjElem hE
-  have hDE : conjEquiv u E = diagUT E := by
-    change (↑u⁻¹ : UT m K) * E * (u : UT m K) = diagUT E
-    rw [mul_assoc, hu, ← conjElem_mul_diag hE, ← hu, ← mul_assoc, Units.inv_mul, one_mul]
-  have hY' : conjEquiv u Z = diagUT E * conjEquiv u Z * diagUT E := by
+  obtain ⟨u, d, hd, hEu⟩ := (isIdempotentElem_iff_exists_unit_conj_diagUT E).mp hE
+  have hDE : conjEquiv u E = diagUT d := by
+    change (↑u⁻¹ : UT m K) * E * (u : UT m K) = diagUT d
+    rw [hEu]
+    simp only [← mul_assoc, Units.inv_mul, one_mul]
+    rw [mul_assoc, Units.inv_mul, mul_one]
+  have hY' : conjEquiv u Z = diagUT d * conjEquiv u Z * diagUT d := by
     conv_lhs => rw [hZ]
     rw [map_mul, map_mul, hDE]
-  have hcomm' : ∀ A : UT m K, conjEquiv u Z * (diagUT E * A * diagUT E)
-      = (diagUT E * A * diagUT E) * conjEquiv u Z := by
+  have hcomm' : ∀ A : UT m K, conjEquiv u Z * (diagUT d * A * diagUT d)
+      = (diagUT d * A * diagUT d) * conjEquiv u Z := by
     intro A
-    have hA : diagUT E * A * diagUT E = conjEquiv u (E * ((conjEquiv u).symm A) * E) := by
+    have hA : diagUT d * A * diagUT d = conjEquiv u (E * ((conjEquiv u).symm A) * E) := by
       rw [map_mul, map_mul, hDE, RingEquiv.apply_symm_apply]
     rw [hA, ← map_mul, ← map_mul, hcomm]
-  have hd : ∀ i, E.val i i = 0 ∨ E.val i i = 1 := fun i =>
-    IsIdempotentElem.iff_eq_zero_or_one.mp (diag_idem hE i)
-  obtain ⟨q, hq⟩ := exists_smul_diag (d := fun i => E.val i i) hd
+  obtain ⟨q, hq⟩ := exists_smul_diag hd
     (Z := (conjEquiv u Z).val) (congrArg Subtype.val hY')
     (fun A hA => congrArg Subtype.val (hcomm' ⟨A, hA⟩))
   refine ⟨q, ?_⟩
   have hZeq : Z = (conjEquiv u).symm (conjEquiv u Z) := (RingEquiv.symm_apply_apply _ _).symm
-  have hE' : E = (conjEquiv u).symm (diagUT E) := by
-    rw [← hDE, RingEquiv.symm_apply_apply]
-  rw [hZeq, hE']
+  rw [hZeq, hEu]
   change ((u : UT m K) * conjEquiv u Z * (↑u⁻¹ : UT m K)).val
-    = q • ((u : UT m K) * diagUT E * (↑u⁻¹ : UT m K)).val
+    = q • ((u : UT m K) * diagUT d * (↑u⁻¹ : UT m K)).val
   simp only [Subring.coe_mul]
   rw [hq]
-  change (u : UT m K).val * (q • (diagUT E).val) * (↑u⁻¹ : UT m K).val = _
+  change (u : UT m K).val * (q • (diagUT d).val) * (↑u⁻¹ : UT m K).val = _
   rw [Matrix.mul_smul, Matrix.smul_mul]
 
 /-- **`T_m(K)` is compressible** (`PROP_000144`) for every field `K` and every `m`. -/

@@ -266,7 +266,7 @@ theorem R_97_mem_units_iff (x : R_97) :
       x.fst.1 ∉ IsLocalRing.maximalIdeal R_69 ∧ ‖(x.fst.2 : ℤ_[2])‖ = 1 := by
   change IsUnit (x : Triangular R_69 ℤ_[2] Zpinf) ↔ _
   rw [Triangular.isUnit_iff_diag, PadicInt.isUnit_iff]
-  have h := Set.ext_iff.mp R_69_units_eq x.fst.1
+  have h := Set.ext_iff.mp (units_eq_compl_maximalIdeal R_69) x.fst.1
   simp only [units, Set.mem_ofPred_eq, Set.mem_compl_iff, SetLike.mem_coe] at h
   rw [h]
 

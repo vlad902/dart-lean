@@ -80,20 +80,24 @@ theorem R_14_socle_op_eq (prm : R_14.Param) :
         (x.unop : UpperTri.UT prm.n ℚ).val i j = 0} :=
   Set.ext fun y => R_14_mem_socle_op_iff (x := y)
 
-/-- **Idempotents** of `T_n`: the upper triangular matrices acting on `Kⁿ` as the projection onto a
-subspace along a complement. -/
+/-- The diagonal matrix with diagonal `d`, as an element of `R_14 prm`. -/
+def diag14 (prm : R_14.Param) (d : Fin prm.n → ℚ) : R_14 prm := UpperTri.diagUT d
+
+/-- **Idempotents** of `T_n(ℚ)`: exactly the conjugates `u * diag14 prm d * u⁻¹`, `u` a unit, of the
+diagonal matrices `diag14 prm d` with `0`/`1` diagonal entries `d`. -/
 theorem R_14_mem_idempotents_iff (prm : R_14.Param) (x : R_14 prm) :
     x ∈ idempotents (R_14 prm) ↔
-      ∃ (p q : Submodule (ℚ) (Fin prm.n → ℚ)) (h : IsCompl p q),
-        Matrix.toLin' (x : UpperTri.UT prm.n (ℚ)).val = p.projection q h :=
-  upperTri_isIdempotentElem_iff_exists_projection (show UpperTri.UT prm.n (ℚ) from x)
+      ∃ (u : (R_14 prm)ˣ) (d : Fin prm.n → ℚ), (∀ i, d i = 0 ∨ d i = 1) ∧
+        x = ↑u * diag14 prm d * ↑u⁻¹ :=
+  UpperTri.isIdempotentElem_iff_exists_unit_conj_diagUT (K := ℚ) x
 
-/-- `idempotents (R_14 prm)` as a set (`R_14_mem_idempotents_iff`). -/
+/-- `idempotents (R_14 prm)` as a set (`R_14_mem_idempotents_iff`): the unit conjugates of the
+diagonal `0`/`1` matrices. -/
 @[dart_ring_fact]
 theorem R_14_idempotents_eq (prm : R_14.Param) :
     (idempotents (R_14 prm) : Set (R_14 prm)) =
-      {x : R_14 prm | ∃ (p q : Submodule (ℚ) (Fin prm.n → ℚ)) (h : IsCompl p q), Matrix.toLin'
-        (x : UpperTri.UT prm.n (ℚ)).val = p.projection q h} :=
+      {x : R_14 prm | ∃ (u : (R_14 prm)ˣ) (d : Fin prm.n → ℚ), (∀ i, d i = 0 ∨ d i = 1) ∧
+        x = ↑u * diag14 prm d * ↑u⁻¹} :=
   Set.ext fun y => R_14_mem_idempotents_iff (x := y)
 
 end DartLean

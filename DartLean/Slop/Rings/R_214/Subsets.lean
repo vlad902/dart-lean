@@ -17,10 +17,12 @@ theorem R_214_maximalIdeal_eq (prm : R_214.Param.{u}) :
       Ideal.map (algebraMap (R_214Base prm) (R_214 prm)) (m_214 prm) :=
   (IsLocalization.AtPrime.map_eq_maximalIdeal (m_214 prm) (R_214 prm)).symm
 
+/-- **Units** of `RING_000214`: the complement of the extension of `m_214`. -/
 @[dart_ring_fact]
-theorem R_214_units_eq (prm : R_214.Param) :
-    units (R_214 prm) = (IsLocalRing.maximalIdeal (R_214 prm) : Set (R_214 prm))ᶜ :=
-  units_eq_compl_maximalIdeal (R_214 prm)
+theorem R_214_units_eq (prm : R_214.Param.{u}) :
+    units (R_214 prm) =
+      (Ideal.map (algebraMap (R_214Base prm) (R_214 prm)) (m_214 prm) : Set (R_214 prm))ᶜ := by
+  rw [units_eq_compl_maximalIdeal, R_214_maximalIdeal_eq]
 
 /-- **The Jacobson radical of `RING_000214`** is its maximal ideal, the extension of `m_214`. -/
 @[dart_ring_fact]

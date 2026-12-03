@@ -16,9 +16,11 @@ theorem R_61_maximalIdeal_eq :
     IsLocalRing.maximalIdeal R_61 = Ideal.map (algebraMap Q2_61 R_61) m_61 :=
   (IsLocalization.AtPrime.map_eq_maximalIdeal m_61 R_61).symm
 
+/-- **Units** of `RING_000061`: the complement of the extension of `(X, Y)`. -/
 @[dart_ring_fact]
-theorem R_61_units_eq : units R_61 = (IsLocalRing.maximalIdeal R_61 : Set R_61)ᶜ :=
-  units_eq_compl_maximalIdeal R_61
+theorem R_61_units_eq :
+    units R_61 = (Ideal.map (algebraMap Q2_61 R_61) m_61 : Set R_61)ᶜ := by
+  rw [units_eq_compl_maximalIdeal, R_61_maximalIdeal_eq]
 
 /-- **The Jacobson radical of `RING_000061`** is its maximal ideal, the extension of `(X, Y)`. -/
 @[dart_ring_fact]

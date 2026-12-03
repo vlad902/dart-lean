@@ -80,20 +80,24 @@ theorem R_16_socle_op_eq (prm : R_16.Param) :
         (x.unop : UpperTri.UT prm.n (ZMod 2)).val i j = 0} :=
   Set.ext fun y => R_16_mem_socle_op_iff (x := y)
 
-/-- **Idempotents** of `T_n`: the upper triangular matrices acting on `Kⁿ` as the projection onto a
-subspace along a complement. -/
+/-- The diagonal matrix with diagonal `d`, as an element of `R_16 prm`. -/
+def diag16 (prm : R_16.Param) (d : Fin prm.n → ZMod 2) : R_16 prm := UpperTri.diagUT d
+
+/-- **Idempotents** of `T_n(F_2)`: exactly the conjugates `u * diag16 prm d * u⁻¹`, `u` a unit, of the
+diagonal matrices `diag16 prm d` with `0`/`1` diagonal entries `d`. -/
 theorem R_16_mem_idempotents_iff (prm : R_16.Param) (x : R_16 prm) :
     x ∈ idempotents (R_16 prm) ↔
-      ∃ (p q : Submodule (ZMod 2) (Fin prm.n → ZMod 2)) (h : IsCompl p q),
-        Matrix.toLin' (x : UpperTri.UT prm.n (ZMod 2)).val = p.projection q h :=
-  upperTri_isIdempotentElem_iff_exists_projection (show UpperTri.UT prm.n (ZMod 2) from x)
+      ∃ (u : (R_16 prm)ˣ) (d : Fin prm.n → ZMod 2), (∀ i, d i = 0 ∨ d i = 1) ∧
+        x = ↑u * diag16 prm d * ↑u⁻¹ :=
+  UpperTri.isIdempotentElem_iff_exists_unit_conj_diagUT (K := ZMod 2) x
 
-/-- `idempotents (R_16 prm)` as a set (`R_16_mem_idempotents_iff`). -/
+/-- `idempotents (R_16 prm)` as a set (`R_16_mem_idempotents_iff`): the unit conjugates of the
+diagonal `0`/`1` matrices. -/
 @[dart_ring_fact]
 theorem R_16_idempotents_eq (prm : R_16.Param) :
     (idempotents (R_16 prm) : Set (R_16 prm)) =
-      {x : R_16 prm | ∃ (p q : Submodule (ZMod 2) (Fin prm.n → ZMod 2)) (h : IsCompl p q),
-        Matrix.toLin' (x : UpperTri.UT prm.n (ZMod 2)).val = p.projection q h} :=
+      {x : R_16 prm | ∃ (u : (R_16 prm)ˣ) (d : Fin prm.n → ZMod 2), (∀ i, d i = 0 ∨ d i = 1) ∧
+        x = ↑u * diag16 prm d * ↑u⁻¹} :=
   Set.ext fun y => R_16_mem_idempotents_iff (x := y)
 
 end DartLean

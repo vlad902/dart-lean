@@ -52,7 +52,10 @@ theorem R_127_maximalIdeal_eq :
 /-- **Jacobson radical `=` the unique maximal ideal**, since `R_127` is local. -/
 @[dart_ring_fact]
 theorem R_127_jacobson_eq :
-    Ring.jacobson (R_127 prm) = IsLocalRing.maximalIdeal (R_127 prm) :=
-  IsLocalRing.ringJacobson_eq_maximalIdeal (R_127 prm)
+    (Ring.jacobson (R_127 prm) : Set (R_127 prm)) =
+      { x | ∃ a b : S_127 prm, b ∈ IsLocalRing.maximalIdeal (S_127 prm) ∧
+          x = AdjoinRoot.mk (f_127 prm) (Polynomial.C a * Polynomial.X + Polynomial.C b) } := by
+  rw [IsLocalRing.ringJacobson_eq_maximalIdeal]
+  exact R_127_maximalIdeal_eq prm
 
 end DartLean

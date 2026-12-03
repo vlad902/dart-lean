@@ -54,15 +54,6 @@ theorem matrix_isNilpotent_iff_pow_card_eq_zero {n K : Type*} [Fintype n] [Decid
   have := Matrix.aeval_self_charpoly A
   rwa [hc, map_pow, Polynomial.aeval_X] at this
 
-/-- **Idempotents of the upper triangular matrix ring** `T_m(K)`: the upper triangular matrices
-acting on `Kᵐ` as the projection onto a subspace along a complement. -/
-theorem upperTri_isIdempotentElem_iff_exists_projection {m : ℕ} {K : Type*} [CommRing K]
-    (x : UpperTri.UT m K) :
-    IsIdempotentElem x ↔
-      ∃ (p q : Submodule K (Fin m → K)) (h : IsCompl p q),
-        Matrix.toLin' (x : Matrix (Fin m) (Fin m) K) = p.projection q h :=
-  (isIdempotentElem_subring_iff _).trans (matrix_isIdempotentElem_iff_exists_projection _)
-
 /-- Nilpotency transports along a ring isomorphism. -/
 theorem mem_nilpotents_iff_of_ringEquiv {A B : Type*} [Ring A] [Ring B] (e : A ≃+* B) (x : A) :
     x ∈ nilpotents A ↔ e x ∈ nilpotents B :=

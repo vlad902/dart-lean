@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_119.LeftIdeals
+public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Rings.R_175.Subsets
 
 @[expose] public section
@@ -469,8 +470,8 @@ theorem R_119_idempotents_eq :
   Set.ext fun y => R_119_mem_idempotents_iff (e := y)
 
 /-- **DART's `SUBSET_000003` (nilpotents) for `RING_000119`**: the nilpotent elements are exactly
-the nilpotent finite matrices `emb N A`. -/
-theorem R_119_mem_nilpotents_iff (z : R_119) :
+the images `emb N A` of nilpotent finite matrices. -/
+theorem R_119_mem_nilpotents_iff_isNilpotent (z : R_119) :
     z ∈ nilpotents R_119 ↔ ∃ (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ),
       IsNilpotent A ∧ z = emb N A := by
   constructor
@@ -492,11 +493,20 @@ theorem R_119_mem_nilpotents_iff (z : R_119) :
     refine ⟨k + 1, ?_⟩
     rw [← emb_pow_succ, pow_succ, hk, zero_mul, map_zero]
 
+/-- The nilpotent elements are exactly the `emb N A` with `A ∈ M_N(ℚ)` of characteristic
+polynomial `X ^ N`. -/
+theorem R_119_mem_nilpotents_iff (z : R_119) :
+    z ∈ nilpotents R_119 ↔ ∃ (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ),
+      A.charpoly = Polynomial.X ^ N ∧ z = emb N A := by
+  simp only [R_119_mem_nilpotents_iff_isNilpotent, matrix_isNilpotent_iff_charpoly_eq_X_pow,
+    Fintype.card_fin]
+
 /-- `nilpotents R_119` as a set (`R_119_mem_nilpotents_iff`). -/
 @[dart_ring_fact]
 theorem R_119_nilpotents_eq :
     (nilpotents R_119 : Set R_119) =
-      {z : R_119 | ∃ (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ), IsNilpotent A ∧ z = emb N A} :=
+      {z : R_119 | ∃ (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ),
+        A.charpoly = Polynomial.X ^ N ∧ z = emb N A} :=
   Set.ext fun y => R_119_mem_nilpotents_iff (z := y)
 
 /-- **DART's `SUBSET_000009` (zero divisors) for `RING_000119`**: `z` is a zero divisor iff the
