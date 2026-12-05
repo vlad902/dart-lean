@@ -1588,3 +1588,190 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
 
 - **Wikipedia, *Excellent ring*, section "A quasi-excellent ring that is not excellent":** repeats the claim that Nagata's
   example is a G-ring, with no restriction on the field.
+
+## G. Puninski and R. Wisbauer, *Σ-injective modules over left duo and left distributive rings*, J. Pure Appl. Algebra 113 (1996), 55–66, Lemma 2.7 and Corollaries 2.9–2.11, pp. 58–59
+
+- **Result / Claim:** Corollary 2.9 (p. 59) has two parts, both instances of Lemma 2.7. Part (1) says that a principally
+  injective left module over a left distributive ring is distributive over its endomorphism ring. Part (2) deduces left
+  distributivity of the ring from distributivity over the endomorphism ring and cogeneration of every principal left
+  quotient. Corollary 2.10(1) applies part (2) to a faithful module, and Corollary 2.11 takes that module to be the ring:
+  “Every right p-injective right distributive ring is left distributive. Every right p-injective right uniserial ring is
+  left uniserial.” DaRT relevance: the first sentence is an implication between `PROP_000095` (principally injective)
+  and `PROP_000104` (distributive), refuted by the opposite of `R_102239`.
+  [Journal article](https://doi.org/10.1016/0022-4049(95)00153-0).
+- **Status:**
+  - **false**: the distributivity assertions in both parts of Lemma 2.7 and of Corollary 2.9, in Corollary 2.10(1), and
+    in the first sentence of Corollary 2.11. The ring counterexample (c) to Corollaries 2.10(1) and 2.11 is formalized
+    in Lean, sorry-free; the build passes. The module counterexamples (a) and (b) to the two parts of Lemma 2.7 and
+    Corollary 2.9 are informal, independently checked.
+  - **true, proof repaired**: the second sentence of Corollary 2.11 (uniserial rings) has a direct proof, and the
+    classification step in Theorems 4.2–4.3, which rests on Corollary 2.9, has a corrected proof. Both are informal,
+    independently checked.
+- **Definitions:** For a left module $M$, the paper writes $S=\operatorname{End}_R M$ with endomorphisms acting
+  on the right. A module is distributive if its submodule lattice is distributive. It is principally injective if
+  every map $Rr\to M$ extends to $R\to M$. Cogeneration of $R/Rr$ means its maps to $M$ separate its points.
+- **Defect:**
+  - *Lemma 2.7.* Remark 2.1 gives an order-reversing bijection between the two lattices of annihilator-closed
+    submodules. Lemma 2.7 invokes self-duality of distributivity and closure of the cyclic submodules on the side
+    being tested. But the join of two closed submodules is the double annihilator of their sum, and closure of the
+    cyclic submodules alone does not identify this join with their ordinary sum. Both parts already fail for
+    $N={}_RR$, where the conclusions are exactly those of Corollary 2.9.
+  - *Corollaries 2.10 and 2.11.* Corollary 2.10 correctly obtains cogeneration. By right principal injectivity the left
+    annihilator of the right annihilator of $r$ is $Rr$, so for $s\notin Rr$ some $t$ satisfies $rt=0$ and $st\ne0$.
+    For a faithful $M$, choose $m$ with $stm\ne0$; the map $x+Rr\mapsto xtm$ separates $s+Rr$ from zero. The gap is
+    the appeal to Corollary 2.9(2) to pass from this separation to distributivity. Corollary 2.11 then takes
+    $M={}_RR$.
+- **Counterexample:** (a) and (b) refute parts (1) and (2) of Lemma 2.7 and Corollary 2.9; (c) is a ring refuting
+  Corollaries 2.10(1) and 2.11.
+
+  **(a) Part (1)** (informal, independently checked). Let $R$ consist of the eventually constant
+  binary sequences with pointwise operations.
+  Its lattice of ideals is distributive. Partition the natural numbers into three infinite blocks $B_1,B_2,B_3$.
+  Let $M$ consist of the binary sequences eventually constant on each block whose three eventual values sum to
+  zero in $\mathbf F_2$. This is an $R$-module. Each principal ideal of the Boolean ring $R$ is a direct summand,
+  so $M$ is principally injective. For $f\in\operatorname{End}_R M$, the singleton projections force
+  $f(m)_j=s_jm_j$ for a fixed scalar $s_j$ at each coordinate, since $M$ contains each singleton vector.
+  Applying $f$ to the indicator of $B_1\cup B_2$ forces $s$ to be eventually constant on both blocks with the
+  same value. Testing $B_1\cup B_3$ forces the same value on the third block. Thus $s\in R$, and every such
+  multiplier acts on $M$. Consequently $S=R$. Modulo the finitely supported sequences, $M$ is the
+  two-dimensional even-parity plane, acted on through the eventual-value map $S\to\mathbf F_2$. Its three lines
+  give a nondistributive submodule lattice in this quotient of $M_S$.
+
+  **(b) Part (2)** (informal, independently checked). Take $R=\mathbf F_2[x,y]/(x,y)^2$ and $M=\bigoplus_L R/L$, with $L$ running
+  through the three lines in $\mathfrak m=(x,y)$. These are all the proper nonzero principal ideals. Each $R/L$
+  is a summand of $M$, and $R$ itself embeds diagonally into $M$ since the lines intersect in zero. This
+  verifies cogeneration of every principal quotient, including the zero quotient. Write $e_L\in S$ for the
+  summand projection. Every $S$-submodule $U$ decomposes as $\bigoplus_L Ue_L$. Each $Ue_L$ is stable under
+  $e_LSe_L\cong\operatorname{End}_R(R/L)\cong R/L$, whose regular module has the three-element ideal chain of
+  $\mathbf F_2[\varepsilon]/(\varepsilon^2)$. The coordinate map $U\mapsto(Ue_L)_L$ is injective and preserves
+  ordinary sums and intersections. Hence $M_S$ is distributive. The three lines in $\mathfrak m$ give a diamond
+  of ideals in $R$. Although $M$ is faithful, $R$ fails the additional principal-injectivity hypothesis of
+  Corollary 2.10 because the annihilator of any of the lines is $\mathfrak m$, whose annihilator is again $\mathfrak m$.
+
+  **(c) Corollaries 2.10(1) and 2.11** (formalized in Lean as `R_102239`, see **Lean**). $R$ is a left distributive,
+  left principally injective ring with a quotient $B$ whose right ideals contain a diamond. Then $R^{\mathrm{op}}$
+  refutes Corollary 2.11 in its printed orientation. Its faithful regular left module refutes Corollary 2.10(1),
+  since the endomorphisms act on that module by right multiplication.
+
+  **The quotient.** Let $K=\mathbb Q(s_i\mid i\in\mathbb Z)$ with algebraically independent $s_i$, let
+  $D=\mathbb Q(s_i\mid i\ge0)$, and let $\sigma$ shift each $s_i$ to $s_{i+1}$. Put $B=D\oplus De$ with
+  $e^2=0$ and $ed=\sigma(d)e$. Elements outside $De$ are units, and every nonzero $he$ generates $De$ on
+  the left. Thus $B$ is left uniserial. On the right $(he)B=h\sigma(D)e$. The generators $e,s_0e,(1+s_0)e$
+  give three distinct lines over $\sigma(D)$ in the same plane, hence a right-ideal diamond.
+
+  **The coordinates.** Set $F=\mathbb Q(s_i\mid i\ne-1)$, so $K=F(s_{-1})$. Let $O_v$ range over the
+  valuation rings at the monic irreducibles of $F[s_{-1}]$ and at infinity. Their intersection is $F$,
+  since a nonconstant rational function has a pole. Also $F\cap D(s_{-1})=D$ by transcendence of $s_{-1}$
+  over $F$. Thus for $c\in D$, membership of $\sigma^{-1}(c)$ in every $O_v$ is equivalent to $c\in\sigma(D)$.
+
+  In the skew Laurent series division ring $Q=K((t;\sigma^{-1}))$, use left coefficients and $tk=\sigma^{-1}(k)t$.
+  For each $v$, let $V=V_v$ consist of zero, all series of positive order, and all series of order zero with
+  constant coefficient in $O_v$. Orders add, and order-zero leading coefficients multiply as in $K$. Thus
+  $V$ is a subring, and $q\in V$ or $q^{-1}\in V$ for every $q\in Q^\times$. Put $C_v=V\ltimes(Q/V)$,
+  using the additive quotient as a $V$-bimodule and the product $(a,m)(b,n)=(ab,an+mb)$.
+
+  Each $C_v$ is left uniserial. For $a\ne0$, its principal left ideal generated by $(a,m)$ is $Va\oplus(Q/V)$,
+  since right multiplication by $a$ on $Q/V$ is surjective. A generator $(0,m)$ gives $0\oplus Vm$.
+  Comparing $pq^{-1}$ and $qp^{-1}$ for nonzero representatives $p,q\in Q$ orders the principal left
+  ideals of $V$ and likewise the cyclic left submodules of $Q/V$. Comparability of all principal left ideals
+  orders arbitrary left ideals as well.
+
+  Write $\ell$ and $r$ for left and right annihilators. Principal injectivity on the left means
+  $r(\ell(x))=xC_v$, by applying the extension property to the map $ux\mapsto uy$ for $y\in r(\ell(x))$.
+  To check it, first take $x=(a,m)$ with $a\ne0$. Then $(0,a^{-1}+V)$ kills $x$ on the left, so
+  $y=(d,n)\in r(\ell(x))$ gives $z=a^{-1}d\in V$. Left multiplication by $a$ on $Q/V$ is surjective,
+  so choose $u$ with $au=n-mz$. Then $y=x(z,u)$. For $x=(0,q+V)\ne0$ use $q^{-1}\in V$.
+  Since $(q^{-1},0)x=0$, any $y=(d,p+V)\in r(\ell(x))$ has $d=0$ and $q^{-1}p\in V$.
+  Thus $y=x(q^{-1}p,0)$. The case $x=0$ and the inclusion $xC_v\subseteq r(\ell(x))$ are immediate.
+
+  **Right multiples detected by all coordinates.** The map $j_v(d+he)=(d,ht^{-1}+V_v)$ embeds $B$ in $C_v$.
+  Indeed, $D\subset F\subset O_v$, $t^{-1}d=\sigma(d)t^{-1}$, and $ht^{-1}$ has negative order for $h\ne0$.
+  For nonzero $h,k\in D$, membership of $j_v(ke)$ in $j_v(he)C_v$ requires $kt^{-1}-ht^{-1}z\in V_v$ for
+  some $z\in V_v$. Multiplying on the left by $th^{-1}$ shows $\sigma^{-1}(k/h)-z\in th^{-1}V_v\subset V_v$,
+  hence $\sigma^{-1}(k/h)\in V_v\cap K=O_v$. Conversely that scalar itself works as $z$.
+  It follows that if $j_v(d)\in j_v(b)C_v$ for every $v$, then $d\in bB$. For $b=he\ne0$ membership forces
+  the constant term of $d$ to vanish, and for $d=ke\ne0$ the pole test gives $k/h\in\sigma(D)$. The cases
+  $b=0$, $b$ a unit, and $d=0$ follow directly.
+
+  **The ring.** Repeat each $C_v$ countably often, embed $B$ diagonally by $j(b)_{v,n}=j_v(b)$, and let
+  $R=j(B)+\bigoplus_{v,n}C_v$ inside the product. The common diagonal value outside finitely many coordinates
+  is unique and gives a unital surjection $R\to B$. Pulling back the right-ideal diamond proves failure of
+  right distributivity.
+
+  For $x,y\in R$, choose $s,t,u$ with $sx=ty$ and $(1-s)y=ux$, first in $B$ for their eventual values and then
+  in each exceptional coordinate. Each choice is possible by left comparability, taking $s=1$ when $x$ is
+  a left multiple of $y$ and $s=0$ otherwise. Finite changes of the diagonal coefficients give solutions in $R$.
+  For left ideals $H,J,L$ and an element $x+y\in H$ with $x\in J$ and $y\in L$, its multiples by $s$ and
+  $1-s$ therefore lie in $H\cap L$ and $H\cap J$, respectively. Their sum proves left distributivity.
+
+  Finally, suppose $\ell_R(x)y=0$. Testing annihilators supported at each single coordinate $i$ and using
+  principal injectivity of that coordinate gives $y_i\in x_iC_v$. Write $b,d\in B$ for the eventual values of
+  $x,y$. Each valuation has a copy outside the exceptional set, so $j_v(d)\in j_v(b)C_v$ for every $v$.
+  The preceding test gives $d=bz$ in $B$. Patch $j(z)$ at the exceptional coordinates using solutions of
+  $x_i z_i=y_i$ to obtain $y\in xR$. This proves left principal injectivity of $R$.
+
+  **The failed separator.** The Lean argument uses $a=j(e)$ and $b=j(s_0e)$. A separating
+  coefficient $c$ would give $bc\in aR$ and $a(1-c)\in bR$ by principal injectivity. If the eventual value
+  of $c$ is $d+he$, the first membership forces $s_0\sigma(d)\in\sigma(D)$, hence $d=0$. The second
+  then forces $1\in s_0\sigma(D)$, which contradicts $s_0\notin\sigma(D)$.
+- **Repair:** no corrected form of the false distributivity assertions is known. The two surviving results have the
+  following proofs (both informal, independently checked).
+
+  **Corollary 2.11, second sentence.** If $A$ is right uniserial and right principally injective, the
+  right annihilators $r(a)$ and $r(b)$ are comparable. Their left annihilators $Aa$ and $Ab$ are consequently
+  comparable by principal injectivity. Incomparable left ideals would contain elements generating incomparable
+  principal left ideals, so $A$ is left uniserial.
+
+  **Classification step (Theorems 4.2–4.3, pp. 63–64).** The left distributive case of Theorem 4.2
+  uses Corollary 2.9 to apply Lemma 3.7 to an indecomposable Σ-injective module $E$. Here $E$ is injective.
+  Write $S=\operatorname{End}_R E$ and identify $E_S$ with $\operatorname{Hom}_R(R,E)_S$ by evaluation at $1$.
+  For a left ideal $A$, let $H(A)$ be the maps vanishing on $A$. Then $H(A+B)=H(A)\cap H(B)$, and
+  $H(A\cap B)=H(A)+H(B)$. Indeed, for $f\in H(A\cap B)$, the rule $a+b\mapsto f(a)$ on $A+B$ is
+  well defined. Extend it to $h:R\to E$ by injectivity. Then $h\in H(B)$ and $f-h\in H(A)$.
+  Thus the image of $H$ is a distributive sublattice under the ordinary operations, as it is a lattice image
+  of the dual of the distributive left-ideal lattice.
+
+  Every finitely generated $S$-submodule $\sum_{i=1}^n f_iS$ equals $H(\bigcap_i\ker f_i)$. Indeed, any
+  $g$ vanishing on this common kernel factors through the image of $(f_1,\ldots,f_n):R\to E^n$.
+  Extend the induced map from that image to $E^n\to E$ by injectivity. Its restrictions to the coordinates
+  express $g$ as a sum of postcompositions of the $f_i$. For arbitrary submodules $U,V,W$ and
+  $z\in U\cap(V+W)$, write $z=v+w$ with $v\in V,w\in W$ and apply distributivity in the image of $H$
+  to $zS,vS,wS$. This gives $z\in(U\cap V)+(U\cap W)$.
+
+  An indecomposable injective has local endomorphism ring, so Remark 2.6(2) makes $E_S$ uniserial. The nonzero
+  submodules $r^\perp=\{e\in E:re=0\}$ therefore have nonzero finite intersections. Corollary 2.5 gives DCC on
+  these intersections by Σ-injectivity. This supplies the input to Lemma 3.7 used in Theorem 4.2 and hence in
+  Theorem 4.3's classification. Corollary 2.11 assumes only principal injectivity, which provides neither of the
+  two extensions used in this repair.
+- **Lean:** `DartLean/Slop/Rings/R_102239/Properties.lean`, sorry-free; the build passes. `DartLean.R_102239` is
+  counterexample (c), built from the Ore fraction division ring of skew power series and all coefficient valuation
+  subrings containing the tail field.
+  - `DartLean.P_95_left_R_102239`, `DartLean.P_95_right_R_102239`: `P_95` (principally injective) holds on both sides.
+  - `DartLean.P_104_left_R_102239`: `P_104` (distributive ideal lattice) holds on the left.
+  - `DartLean.not_P_104_right_R_102239`: `P_104` fails on the right.
+
+  Counterexamples (a) and (b), the uniserial proof and the Theorem 4.2–4.3 repair are not formalized.
+- **Published errata / prior reports:** F. Gholami, Z. Habibi and A. Najafizadeh, *On the generalized principally
+  injective modules*, Bull. Korean Math. Soc. 61 (2024), 301–315, §5, pp. 313–314, discuss this paper in a section
+  titled “A correction.” Remarks 5.5(2) and 5.6(2) propose an extension condition on the diagrams in Lemma 2.7(1)
+  and on cyclic submodules in Corollary 2.9(1). The Boolean example satisfies even this condition. For
+  $u:Rm\to M$, the singleton projections force $u(m)$ to vanish off the support of $m$. Its even-parity block
+  pattern is therefore either zero or the pattern of $m$: every nonzero pattern has exactly two nonzero blocks.
+  Hence $u(m)$ has either finite support or finite difference from $m$. Multiplication by a finite or cofinite
+  indicator agrees with $u$ on $m$ and extends it to all of $M$. The 2024 paper restates direction (2) in
+  Lemma 5.3(2) and Corollary 5.4(2) and proposes no change to it. Its correction addresses the extension
+  hypothesis and leaves the lattice step above unresolved. No standalone corrigendum to the 1996 article was
+  located. [Published correction discussion](https://doi.org/10.4134/BKMS.b220786).
+
+### Downstream citations
+
+- G. Puninski, R. Wisbauer and M. F. Yousif, *On p-injective rings*, Glasgow Math. J. 37 (1995), 373–378,
+  proof of Corollary 4.2, p. 377, invokes the distributive ring implication from Corollary 2.10 of the 1994
+  preprint. The corresponding statement in the final 1996 publication is Corollary 2.11. The downstream
+  corollary has an independent proof under its stronger hypotheses. In a right duo, right principally injective
+  ring, the right annihilator $r(a)$ is two-sided, so its left annihilator is a two-sided ideal too. By the
+  principal double-annihilator identity, that left annihilator is $Ra$. Every left ideal is a sum of such
+  principal ideals, so the ring is also left duo. In Corollary 4.2 the ring is completely right principally
+  injective, so Theorem 4.1 makes the two-sided ideal lattice distributive. That lattice is now the ideal
+  lattice on each side.
+  [Journal article](https://doi.org/10.1017/S0017089500031657).

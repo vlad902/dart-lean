@@ -4085,6 +4085,13 @@ public import DartLean.Slop.Rings.R_101715.Union
 public import DartLean.Slop.Rings.R_102.Def
 public import DartLean.Slop.Rings.R_102.Properties
 public import DartLean.Slop.Rings.R_102.Subsets
+public import DartLean.Slop.Rings.R_102239.Coefficients
+public import DartLean.Slop.Rings.R_102239.Def
+public import DartLean.Slop.Rings.R_102239.Eventual
+public import DartLean.Slop.Rings.R_102239.Idealization
+public import DartLean.Slop.Rings.R_102239.Properties
+public import DartLean.Slop.Rings.R_102239.Quotient
+public import DartLean.Slop.Rings.R_102239.Series
 public import DartLean.Slop.Rings.R_103.Def
 public import DartLean.Slop.Rings.R_103.Dimension
 public import DartLean.Slop.Rings.R_103.Localizations
