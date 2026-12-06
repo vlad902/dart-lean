@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.ChainConditions.BezoutGoldiePrimeRadicalQuotient
 public import DartLean.Slop.RingProperties.P_94.Meta
-public import DartLean.Slop.RingTheorems.T_100921
+public import DartLean.Slop.Divisibility.SemiperfectBezoutOre
 
 @[expose] public section
 
@@ -32,7 +32,7 @@ theorem T_101764 : P_86.left R ∧ P_67.left R ∧ P_88.right R → P_94.left R 
     obtain ⟨hb', hacc', hcases⟩ := hA i
     rcases hcases with ⟨h11, hg', _⟩ | h25
     · exact ⟨GoldieSemiprime.oreSet h11 hg'⟩
-    · exact T_100921 ⟨h25, hb', hacc'⟩
+    · exact SemiperfectBezoutOre.leftOre h25 hb' hacc'
   · have : IsEmpty (Fin n) := not_nonempty_iff.mp hn
     have : Subsingleton R := e.injective.subsingleton
     exact ⟨GoldieSemiprime.oreSet (fun _ _ => Subsingleton.elim _ _)

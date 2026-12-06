@@ -1,6 +1,8 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101346
+public import DartLean.Slop.Injectivity.PerfectSimpleInjectiveCountable
+public import DartLean.Slop.RingTheorems.T_463
+public import DartLean.Slop.RingTheorems.T_618
 public import DartLean.Slop.RingTheorems.T_101158
 public import DartLean.Slop.RingTheorems.T_100002
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
@@ -21,7 +23,7 @@ inheriting all hypotheses, and QF is closed under finite products (`MP_5_P_19`).
 
 For a local factor `A` (with `J = J(A)`) it suffices to find `x ≠ 0` with `J x = 0`: then the
 left socle is nonzero, `A` is left Kasch (`T_252_mirror`), left perfect (`T_101028`, `T_105`),
-left simple-injective (`T_159`) and `T_101346` gives QF.  Suppose instead (`H`) that every
+left simple-injective (`T_159`) and the countable perfect-ring argument gives QF.  Suppose instead (`H`) that every
 `x ≠ 0` has `t ∈ J` with `t x ≠ 0`.
 
 * Left FI gives `r(l(x)) = xA`, left uniformity, and right duo (`t a ∈ a A`, using
@@ -451,7 +453,12 @@ theorem P_19_of_local (h149 : P_149 A) : P_19 A := by
   have h81 : P_81.left A := T_252_mirror ⟨h23, h100⟩
   have h97 : P_97.left A := T_101028 ⟨hfi, h81, h88⟩
   have h24 : P_24 A := (T_100596.mpr (T_95 h23)).1
-  exact T_101346 ⟨h149, T_105.mpr ⟨h97, h24⟩, h81, T_159 hfi⟩
+  have h107 := T_159 hfi
+  have h20 := PerfectSICountable.P_20_of_P_107_left_of_P_82_left h149 h107
+    (T_105.mpr ⟨h97, h24⟩) h81
+  have h80 := T_463 ⟨h20, h107⟩
+  exact (SymmetricRingProperty.symmetric_iff' A P_19).mpr (T_618 (R := Aᵐᵒᵖ)
+    ⟨P_149.symmetric h149, (RingProperty.left_iff_right_op A).mp h80⟩)
 
 end T101345
 

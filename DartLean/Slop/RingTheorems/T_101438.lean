@@ -4,7 +4,7 @@ public import DartLean.Slop.FPF.FPFSameSideOre
 public import DartLean.Slop.FPF.FPFHereditaryNoetherian
 public import DartLean.RingProperties.P_3.Def
 public import DartLean.Slop.RingTheorems.T_100621.VRingSocleDuality
-public import DartLean.Slop.RingTheorems.T_101063
+public import DartLean.Slop.FPF.FPFRegularCore
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
 public import DartLean.Slop.RingTheorems.T_100737
 
@@ -83,7 +83,7 @@ private theorem eq_top_of_leftFractions {A S : Type u} [Ring A] [Ring S] [IsSimp
   have htc' : φ t = φ c := by simpa using htc
   have hcu : IsUnit (φ c) := htc' ▸ ht
   rcases hV with hV | hV
-  · exact T101063.eq_top_of_vRing hV hI hc fun r hr =>
+  · exact FPFRegularCore.eq_top_of_vRing hV hI hc fun r hr =>
       hinj (by
         have hh := congrArg φ hr
         rw [map_mul, map_zero] at hh
@@ -91,7 +91,7 @@ private theorem eq_top_of_leftFractions {A S : Type u} [Ring A] [Ring S] [IsSimp
   · have hIt : I.IsTwoSided := ⟨fun y hx => hI _ hx y⟩
     let J := I.toTwoSided.op.asIdeal
     have hcJ : MulOpposite.op c ∈ J := TwoSidedIdeal.mem_asIdealOpposite.mpr (by simpa using hc)
-    have htop : J = ⊤ := T101063.eq_top_of_vRing
+    have htop : J = ⊤ := FPFRegularCore.eq_top_of_vRing
       ((RingProperty.right_iff_left_op A).mp hV) (fun x hx y => J.mul_mem_right y hx)
       hcJ fun r hr => by
         apply MulOpposite.unop_injective

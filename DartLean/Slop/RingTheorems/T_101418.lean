@@ -2,7 +2,7 @@ module
 
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.FPF.FPFDeltaStar
-public import DartLean.Slop.RingTheorems.T_101288
+public import DartLean.Slop.RingTheorems.T_101287
 
 @[expose] public section
 
@@ -14,7 +14,7 @@ the image cyclic. Its generator has zero left annihilator by finite uniform dime
 the coefficients of `1` and `q` satisfy the Ore equation and generate the unit left ideal.
 This last fact and regularity of `s` ensure the denominator also has zero right annihilator.
 
-The cross-side result gives both Ore conclusions by `T_101288`, with the same hypotheses.
+The cross-side result gives both Ore conclusions by the Bézout Ore saturation criterion.
 The implication is proved here. The embedding theorem used is T. G. Faticoni, *Localization in finite dimensional FPF rings*, Pacific J. Math.
 134 (1988), 79–99, Theorem 2.6.
 -/
@@ -132,13 +132,16 @@ theorem T_101418 : P_79.{u}.right R ∧ P_85.right R ∧ P_67.right R →
     P_94.left R ∧ P_94.right R :=
   fun ⟨h79, h85, h67⟩ =>
     have hleft := (RingProperty.left_iff_right_op R).mpr (right_ore h79 h85 h67)
-    ⟨hleft, T_101288_right ⟨h67, h85, hleft⟩⟩
+    have : IsBezout Rᵐᵒᵖ := h67
+    ⟨hleft, BezoutOre.P_94_left_of_saturation (R := Rᵐᵒᵖ) h85
+      (BezoutOre.H_of_P_94_right ((RingProperty.left_iff_right_op R).mp hleft))⟩
 
 /-- The opposite-ring form of the Bézout FPF Ore theorem. -/
 theorem T_101418_mirror : P_79.{u}.left R ∧ P_85.left R ∧ P_67.left R →
     P_94.left R ∧ P_94.right R :=
   fun ⟨h79, h85, h67⟩ =>
     have hright := right_ore h79 h85 h67
-    ⟨T_101288 ⟨h67, h85, hright⟩, hright⟩
+    have : IsBezout R := h67
+    ⟨BezoutOre.P_94_left_of_saturation h85 (BezoutOre.H_of_P_94_right hright), hright⟩
 
 end DartLean

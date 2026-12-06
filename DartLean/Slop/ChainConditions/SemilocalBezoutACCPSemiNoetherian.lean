@@ -10,7 +10,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100874` — left Bezout ∧ right ACCP ∧ semilocal ⟹ right semi-Noetherian
+/-! # Left Bezout ∧ right ACCP ∧ semilocal ⟹ right semi-Noetherian
 
 **Proof.**  Own proof; no literature source is known.  Let `J = J(R)` and `N` a nonzero right ideal.
 
@@ -62,7 +62,7 @@ theorem exists_eq_mul_of_mem_smul [IsBezout R] (N : Ideal Rᵐᵒᵖ) {x : Rᵐ�
     · rw [unop_add, hx, hy, ← ht₁, ← ht₂]
       noncomm_ring
 
-/-- **T_100874 core**: left Bezout ∧ right ACCP ∧ semilocal ⟹ right semi-Noetherian. -/
+/-- A semilocal left Bézout ring with right ACCP is right semi-Noetherian. -/
 theorem P_176_right (h67 : P_67.left R) (h88 : P_88.right R) (h24 : P_24 R) :
     P_176.right R := by
   have : IsBezout R := h67
@@ -87,19 +87,5 @@ theorem P_176_right (h67 : P_67.left R) (h88 : P_88.right R) (h24 : P_24 R) :
   · exact SerialRightACCP.exists_maximal_of_not_le_jacobson_smul N h
 
 end BezoutACCPSemiNoetherian
-
-variable {R : Type u} [Ring R]
-
-/-- **T_100874** (DaRT side codes `2 ∧ 3 ∧ 0 ⟹ 3`): *left Bezout ∧ right ACCP ∧ semilocal ⟹ right
-semi-Noetherian*. -/
-@[dart_ring_theorem]
-theorem T_100874 : P_67.left R ∧ P_88.right R ∧ P_24 R → P_176.right R :=
-  fun ⟨h67, h88, h24⟩ => BezoutACCPSemiNoetherian.P_176_right h67 h88 h24
-
-/-- The mirror of **T_100874**: *right Bezout ∧ left ACCP ∧ semilocal ⟹ left semi-Noetherian*. -/
-theorem T_100874_mirror : P_67.right R ∧ P_88.left R ∧ P_24 R → P_176.left R :=
-  fun ⟨h67, h88, h24⟩ => (RingProperty.left_iff_right_op R).mpr
-    (T_100874 (R := Rᵐᵒᵖ) ⟨h67, RingProperty.right_op_of_left R h88,
-      (SymmetricRingProperty.symmetric_iff' R P_24).mp h24⟩)
 
 end DartLean

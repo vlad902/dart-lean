@@ -2,7 +2,9 @@ module
 
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingTheorems.T_100278
-public import DartLean.Slop.RingTheorems.T_100817
+public import DartLean.Slop.Injectivity.Essential
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.RingTheorems.T_460
 
 @[expose] public section
@@ -28,6 +30,22 @@ universe u
 variable {R : Type u} [Ring R]
 
 namespace CSUniqueGenerator
+
+/-- If `R c ≤ₑ R e`, `c w = 0` and `w ∈ e R`, then `l(w)` is essential. -/
+private theorem essential_of_mul_eq_zero {e c w : R}
+    (hc : IsEssentialIn (Ideal.span {c} : Ideal R) (Ideal.span {e})) (hew : e * w = w)
+    (hcw : c * w = 0) : ∀ x : R, x ≠ 0 → ∃ r : R, r * x ≠ 0 ∧ r * x * w = 0 := by
+  intro x hx
+  by_cases hxe : x * e = 0
+  · exact ⟨1, by rwa [one_mul], by rw [one_mul, ← hew, ← mul_assoc, hxe, zero_mul]⟩
+  · obtain ⟨r, hr0, hrc⟩ := exists_smul_mem_of_isEssentialIn hc
+      (Ideal.mem_span_singleton'.mpr ⟨x, rfl⟩) hxe
+    obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.mp hrc
+    simp only [smul_eq_mul] at hr0 hd
+    refine ⟨r, fun h => hr0 (by rw [← mul_assoc, h, zero_mul]), ?_⟩
+    calc r * x * w = r * (x * e) * w := by nth_rw 1 [← hew]; noncomm_ring
+      _ = d * (c * w) := by rw [← hd, mul_assoc]
+      _ = 0 := by rw [hcw, mul_zero]
 
 /-- A simple top puts the left singular ideal in the Jacobson radical. -/
 theorem singularIdeal_le_jacobson_of_simple_top (h : P_29 R) :
@@ -115,7 +133,7 @@ theorem right_ugp_of_principal_cs_of_singular_le_jacobson
   have hess : IsEssential (leftAnnihilator {w}) :=
     TauCeti.isEssential_iff_forall_exists_smul.mpr
       (fun z hz => by
-        obtain ⟨r, hr, hzero⟩ := T100817.essential_of_mul_eq_zero hae hew haw z hz
+        obtain ⟨r, hr, hzero⟩ := essential_of_mul_eq_zero hae hew haw z hz
         exact ⟨r, mem_leftAnnihilator_singleton.mpr hzero, hr⟩) |>.to_dartLean
   have hwJ : w ∈ Ring.jacobson R := hZ (TwoSidedIdeal.mem_asIdeal.mpr (mem_singularIdeal.mpr hess))
   have hunit : IsUnit (1 + w) := by

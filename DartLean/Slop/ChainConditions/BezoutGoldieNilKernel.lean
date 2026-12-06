@@ -17,7 +17,7 @@ public import DartLean.Slop.RingTheorems.T_100
 public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingProperties.P_86.Meta
-public import DartLean.Slop.RingTheorems.T_101264
+public import DartLean.Slop.ChainConditions.SemiperfectBezoutACCP
 public import DartLean.Slop.RingTheorems.T_101608
 public import Mathlib.RingTheory.Noetherian.Orzech
 
@@ -444,7 +444,7 @@ theorem chainConditions_of_quotient {S : Type u} [Ring S]
       obtain ⟨hb', hacc', hcases⟩ := hA i
       rcases hcases with ⟨_, h86', h89'⟩ | h25
       · exact ⟨h86', h89'⟩
-      · have h66 := T_101264 ⟨hacc', hb', h25⟩
+      · have h66 := BezoutACCP.isPrincipalIdealRing_of_semiperfect h25 hb' hacc'
         exact ⟨T_10 ((T_49.mp h66).1), T_101608 ⟨h66, T_100 h25.1⟩⟩
     refine ⟨PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_86 A η (fun i => (hfac i).1), ?_⟩
     exact PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_89 (fun i => (A i)ᵐᵒᵖ)

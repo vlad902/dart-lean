@@ -3,9 +3,9 @@ module
 public import DartLean.Slop.ChainConditions.BezoutGoldiePrimeRadicalQuotient
 public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingTheorems.T_562
-public import DartLean.Slop.RingTheorems.T_101265
-public import DartLean.Slop.RingTheorems.T_101361
-public import DartLean.Slop.RingTheorems.T_100874
+public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
+public import DartLean.Slop.ChainConditions.SemiprimeBezoutRightACCPSemiNoetherian
+public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
 
 @[expose] public section
 
@@ -36,9 +36,14 @@ theorem T_101762 : P_86.left R ∧ P_67.left R ∧ P_88.right R →
     have hfac (i : Fin n) : P_176.left (A i) ∧ P_176.right (A i) := by
       obtain ⟨hb', hacc', hcases⟩ := hA i
       rcases hcases with ⟨h11, hg', _⟩ | h25
-      · exact ⟨T_101265 ⟨h11, hg', hacc', hb'⟩, T_101361 ⟨h11, Or.inl hg', hb', hacc'⟩⟩
-      · exact ⟨T_562 (T_49.mp (T_101264 ⟨hacc', hb', h25⟩)).1,
-          T_100874 ⟨hb', hacc', h25.1⟩⟩
+      · have : IsBezout (A i) := hb'
+        have hns := Goldie.isLeftNonsingular_of_semiprime h11 hg'.2
+        exact ⟨BezoutACCP.P_176_left_of_forall_covBy fun N hN =>
+            BezoutACCP.exists_covBy_of_bezout_accp h11 hns hg'.1 hacc' N hN,
+          BezoutACCP.P_176_left_of_forall_covBy (R := (A i)ᵐᵒᵖ) fun N hN =>
+            SemiprimeBezoutACCPSemiNoetherian.exists_covBy h11 (Or.inl hg') hacc' N hN⟩
+      · exact ⟨T_562 (T_49.mp (BezoutACCP.isPrincipalIdealRing_of_semiperfect h25 hb' hacc')).1,
+          BezoutACCPSemiNoetherian.P_176_right hb' hacc' h25.1⟩
     have hprod : MP_5 P_176 := MP_5_of_MP_6 MP_6_P_176
     exact ⟨PIRNIDecomposition.left_of_ringEquiv_pi hprod A e fun i => (hfac i).1,
       PIRNIDecomposition.left_of_ringEquiv_pi hprod (fun i => (A i)ᵐᵒᵖ)

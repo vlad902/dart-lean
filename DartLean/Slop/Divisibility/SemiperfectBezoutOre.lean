@@ -14,7 +14,7 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100921` — semiperfect ∧ left Bezout ∧ right ACCP ⟹ left Ore
+/-! # semiperfect ∧ left Bezout ∧ right ACCP ⟹ left Ore
 
 **Citation.**  None: this project's own argument (DaRT's publications and the held texts on Ore,
 Bezout and serial rings were searched; no source states the rule).  Background: by R. B. Warfield
@@ -213,11 +213,9 @@ end SemiperfectBezoutOre
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100921** (`LOG.yaml`, DaRT side codes `0:25 ∧ 2:67 ∧ 3:88 ⟹ 2:94`): *semiperfect ∧ left
-Bezout ∧ ACC on principal right ideals ⟹ left Ore*. -/
-@[dart_ring_theorem]
-theorem T_100921 : P_25 R ∧ P_67.left R ∧ P_88.right R → P_94.left R := by
-  rintro ⟨h25, h67, h88⟩
+/-- A semiperfect left Bézout ring with right ACCP is left Ore. -/
+theorem SemiperfectBezoutOre.leftOre (h25 : P_25 R) (h67 : P_67.left R)
+    (h88 : P_88.right R) : P_94.left R := by
   have : IsBezout R := h67
   have : IsArtinianRing (R ⧸ Ring.jacobson R) := h25.1
   obtain ⟨κ, _, e, he, hcu⟩ := NoethSerial.exists_family_left (T_100836 ⟨h25, h67⟩)
@@ -226,11 +224,5 @@ theorem T_100921 : P_25 R ∧ P_67.left R ∧ P_88.right R → P_94.left R := by
     fun d y _ hyd w hw => ?_
   exact SemiperfectBezoutOre.rightReg_of_leftReg he hcu hB h88 y
     (fun z hz => (mem_nonZeroDivisors_iff.mp hyd).2 z (by rw [← mul_assoc, hz, zero_mul])) w hw
-
-/-- The mirror of `T_100921`: *semiperfect ∧ right Bezout ∧ ACC on principal left ideals ⟹
-right Ore*. -/
-theorem T_100921_right : P_25 R ∧ P_67.right R ∧ P_88.left R → P_94.right R :=
-  fun ⟨h25, h67, h88⟩ => T_100921 (R := Rᵐᵒᵖ)
-    ⟨P_25.symmetric h25, h67, (RingProperty.left_iff_right_op R).mp h88⟩
 
 end DartLean

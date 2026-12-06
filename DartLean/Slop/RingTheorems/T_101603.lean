@@ -9,7 +9,8 @@ public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.RingTheorems.T_143
 public import DartLean.Slop.RingTheorems.T_272
 public import DartLean.Slop.RingTheorems.T_100058
-public import DartLean.Slop.RingTheorems.T_101063
+public import DartLean.Slop.FPF.FPFRegularCore
+public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 
 @[expose] public section
 
@@ -51,7 +52,7 @@ private theorem isSemisimpleRing_of_fullySemiprime_fpf_accp (h16 : P_16 R)
     exact hnu (isUnit_of_mul_eq_one_of_mem_nonZeroDivisors hd ht)
   have hI : I ≠ ⊤ := fun ht => hL (top_unique (ht ▸ hIL))
   have hsquare := mul_self_eq_of_P_16 h16 I hI
-  obtain ⟨c, hc, hcI⟩ := T101063.exists_reg_core hsp hns hdim h79 hd
+  obtain ⟨c, hc, hcI⟩ := FPFRegularCore.exists_reg_core hsp hns hdim h79 hd
   let J (x : R) : {K : Ideal Rᵐᵒᵖ // K.IsPrincipal} :=
     ⟨Ideal.span {MulOpposite.op x}, ⟨MulOpposite.op x, rfl⟩⟩
   have hmem {x y : R} : MulOpposite.op x ∈ (J y).val ↔ ∃ z : R, y * z = x := by

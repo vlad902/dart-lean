@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.NCAdicCompletion.SemilocalBezout
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
 public import DartLean.Slop.ChainConditions.BezoutRadicalDivisibility
-public import DartLean.Slop.RingTheorems.T_100874
+public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
 public import DartLean.Slop.Divisibility.PIRJohnson
 public import DartLean.Slop.Divisibility.PIRSemiprimeSplit
 public import DartLean.Slop.Radicals.JacobsonQuasiRegular

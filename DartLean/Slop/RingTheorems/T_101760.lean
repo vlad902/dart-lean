@@ -39,7 +39,7 @@ theorem T_101760 : P_86.left R ∧ P_67.left R ∧ P_88.right R →
       obtain ⟨hb', hacc', hcases⟩ := hA i
       rcases hcases with ⟨h11, hg', hann⟩ | h25
       · exact ⟨T_60 (T_100122_left ⟨h11, hb', hg'⟩), hann⟩
-      · have hpir := T_101264 ⟨hacc', hb', h25⟩
+      · have hpir := BezoutACCP.isPrincipalIdealRing_of_semiperfect h25 hb' hacc'
         exact ⟨T_11 (T_49.mp hpir).1, T_101608 ⟨hpir, T_100 h25.1⟩⟩
     exact ⟨PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_87 A e fun i => (hfac i).1,
       PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_89 (fun i => (A i)ᵐᵒᵖ)

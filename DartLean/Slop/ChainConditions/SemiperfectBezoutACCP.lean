@@ -1,6 +1,10 @@
 module
 
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
+public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
+public import DartLean.Slop.RingTheorems.T_100836
+public import DartLean.RingProperties.P_66.Def
+public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 public import DartLean.Slop.Distributive.BezoutSerial
 public import DartLean.Slop.RingProperties.P_25.Meta
@@ -9,8 +13,6 @@ public import DartLean.Slop.TauCetiBridge.Semiperfect
 @[expose] public section
 
 /-! # Semiperfect left Bezout rings with ACC on principal right ideals are left semi-Noetherian
-
-The engine of `T_101264`.
 
 * `eq_bot_of_noMaxSub_local` — **local case.**  In a local ring whose principal left ideals form a
   chain and which has ACC on principal right ideals (in the elementwise form `MaxRight`), every
@@ -563,5 +565,14 @@ theorem P_176_left_of_semiperfect [IsBezout R] (h25 : P_25 R)
   exact Submodule.zero_mem _
 
 end Main
+
+/-- A semiperfect left Bézout ring with right ACCP is a left principal ideal ring. -/
+theorem isPrincipalIdealRing_of_semiperfect {R : Type*} [Ring R]
+    (h25 : P_25 R) (h67 : P_67.left R) (h88 : P_88.right R) : P_66.left R := by
+  have : IsBezout R := h67
+  have hsemi := P_176_left_of_semiperfect h25 h88
+  obtain ⟨ι, f, -, hsup, hch⟩ := T_100836 ⟨h25, h67⟩
+  have := SemiNoetherianRadical.isNoetherianRing_of_chain_decomposition hsemi hsup hch
+  exact ⟨fun I => IsBezout.isPrincipal_of_FG I (IsNoetherian.noetherian I)⟩
 
 end DartLean.BezoutACCP

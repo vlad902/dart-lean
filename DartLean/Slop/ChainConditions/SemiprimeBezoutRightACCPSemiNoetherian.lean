@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.ChainConditions.BezoutACCPStarElement
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
-public import DartLean.Slop.RingTheorems.T_100874
+public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_86.Def
@@ -15,12 +15,11 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101361` — semiprime ∧ Goldie (L or R) ∧ Bezout (L) ∧ ACC principal (R) ⟹ semi-Noetherian (R)
+/-! # Semiprime ∧ Goldie (L or R) ∧ Bezout (L) ∧ ACC principal (R) ⟹ semi-Noetherian (R)
 
 DaRT sides: `P_67` (Bezout) is on the **left**; `P_88` (ACC on principal ideals) and the
 conclusion `P_176` (semi-Noetherian: every nonzero right ideal has a maximal submodule) are on the
-**right**; `P_86` (Goldie) is on **either** side (side code `4`).  It is the right-hand twin of
-`T_101265` (same hypotheses with Goldie on the left, conclusion on the left).
+**right**; `P_86` (Goldie) is on **either** side (side code `4`).
 
 **Proof.**  This project's own argument.  Suppose some nonzero right ideal has no maximal
 submodule, and let `I` be the sum of all such right ideals.
@@ -59,7 +58,7 @@ open MulOpposite BezoutACCP
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101361 core**, stated over `A = Rᵐᵒᵖ`: every nonzero right ideal of `R` has a maximal
+/-- Stated over `A = Rᵐᵒᵖ`: every nonzero right ideal of `R` has a maximal
 submodule. -/
 theorem exists_covBy (h11 : P_11 R) (h86 : P_86.left R ∨ P_86.right R) [IsBezout R]
     (h88 : P_88.right R) (N : Ideal Rᵐᵒᵖ) (hN : N ≠ ⊥) : ∃ C, C ⋖ N := by
@@ -128,25 +127,5 @@ theorem exists_covBy (h11 : P_11 R) (h86 : P_86.left R ∨ P_86.right R) [IsBezo
     exact hImax C hC
 
 end SemiprimeBezoutACCPSemiNoetherian
-
-variable {R : Type u} [Ring R]
-
-/-- **T_101361** (DaRT sides): semiprime ∧ Goldie (left or right) ∧ left Bezout ∧ ACC on principal
-right ideals ⟹ right semi-Noetherian. -/
-@[dart_ring_theorem]
-theorem T_101361 : P_11 R ∧ (P_86.left R ∨ P_86.right R) ∧ P_67.left R ∧ P_88.right R →
-    P_176.right R := by
-  rintro ⟨h11, h86, h67, h88⟩
-  have : IsBezout R := h67
-  exact BezoutACCP.P_176_left_of_forall_covBy (R := Rᵐᵒᵖ) fun N hN =>
-    SemiprimeBezoutACCPSemiNoetherian.exists_covBy h11 h86 h88 N hN
-
-/-- The mirror of `T_101361`: semiprime ∧ Goldie (left or right) ∧ right Bezout ∧ ACC on principal
-left ideals ⟹ left semi-Noetherian. -/
-theorem T_101361_mirror : P_11 R ∧ (P_86.left R ∨ P_86.right R) ∧ P_67.right R ∧ P_88.left R →
-    P_176.left R :=
-  fun ⟨h11, h86, h67, h88⟩ => (RingProperty.left_iff_right_op R).mpr (T_101361 (R := Rᵐᵒᵖ)
-    ⟨P_11.symmetric h11, h86.symm.imp id (RingProperty.right_op_of_left R), h67,
-      RingProperty.right_op_of_left R h88⟩)
 
 end DartLean

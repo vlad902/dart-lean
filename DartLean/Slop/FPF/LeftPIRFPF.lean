@@ -6,7 +6,7 @@ public import DartLean.Slop.RingTheorems.T_100774
 public import DartLean.Slop.RingTheorems.T_101077
 public import DartLean.Slop.Distributive.PIRDistributive
 public import DartLean.Slop.RingTheorems.T_101221
-public import DartLean.Slop.RingTheorems.T_101213
+public import DartLean.Slop.Divisibility.LeftPIRCS
 public import DartLean.Slop.RingTheorems.T_101216
 public import DartLean.Slop.RingTheorems.T_100568
 
@@ -553,7 +553,7 @@ theorem fpf_of_P_77_right (h66 : P_66.left R) (h77 : P_77.right R) :
     P_79.left R ∧ P_79.right R := by
   have : IsPrincipalIdealRing R := h66
   have h67r : P_67.right R := T_100568_right ⟨h77, (inferInstance : IsBezout R)⟩
-  have h87 : P_87.right R := T_101213 ⟨h66, T_101216 ⟨h66, h67r⟩⟩
+  have h87 : P_87.right R := (LeftPIRCS.concl (isCSRing_of_P_110 (R := Rᵐᵒᵖ) (T_101216 ⟨h66, h67r⟩))).1
   exact fpf_of_decomposition h66 h87 P_77 MP_100001_P_77 h77
     fun B _ _ hQ h => fpf_factor_serial hQ h
 

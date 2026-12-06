@@ -4,7 +4,7 @@ public import DartLean.Slop.Distributive.SerialOre
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
 public import DartLean.Slop.RingTheorems.T_100445
-public import DartLean.Slop.RingTheorems.T_100921
+public import DartLean.Slop.Divisibility.SemiperfectBezoutOre
 
 /-! # Left Ore conditions for one-sided McCoy serial rings
 
