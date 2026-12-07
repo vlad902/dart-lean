@@ -119,7 +119,7 @@ theorem jacobson_mul_eq_zero {w : R} (hw : PInjACC.MinL w) {j : R} (hj : j ∈ R
     j * w = 0 := by
   by_contra h
   obtain ⟨s, hs⟩ := hw.2 j h
-  have hu := isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_left _ s hj)
+  have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_left _ s hj)
   apply hw.1
   have : (1 - s * j) * w = 0 := by rw [sub_mul, one_mul, mul_assoc, ← hs, sub_self]
   exact hu.mul_right_eq_zero.mp this

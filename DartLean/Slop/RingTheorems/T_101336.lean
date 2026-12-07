@@ -46,6 +46,6 @@ theorem T_101336 {R : Type u} [Ring R] :
     P_50 R ∧ P_79.right R ∧ P_87.left R ∧ P_29 R → P_30 R := by
   rintro ⟨h50, h79, h87, h29⟩
   exact ⟨h29, FPFSimpleTop.isArtinianRing_of_fg_ker_mulRight h50 h79 h29
-    (FPFSimpleTop.fg_ker_mulRight_of_P_87 h87)⟩
+    (DartLean.R_223.P87.fg_ker_mulRight_of_coherent h87)⟩
 
 end DartLean

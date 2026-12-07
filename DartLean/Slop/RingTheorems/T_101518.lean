@@ -547,9 +547,9 @@ private theorem exists_unit_of_mutual (hpi : P_51 R) (hfi : P_108.left R) {a b v
     abel
   have huunit : IsUnit u := by
     have h₁' : IsUnit (u * u') := by
-      simpa using isUnit_one_sub_of_mem_jacobson ((hker _).1 h₁)
+      simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((hker _).1 h₁)
     have h₂' : IsUnit (u' * u) := by
-      simpa using isUnit_one_sub_of_mem_jacobson ((hker _).1 h₂)
+      simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((hker _).1 h₂)
     obtain ⟨x, hx⟩ := h₁'.exists_right_inv
     obtain ⟨y, hy⟩ := h₂'.exists_left_inv
     exact isUnit_iff_exists_and_exists.2 ⟨⟨u' * x, by rwa [← mul_assoc]⟩,

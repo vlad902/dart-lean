@@ -56,7 +56,7 @@ theorem exists_cs_in_summand {A : Type*} [Ring A] (hcs : IsCSRing A)
       rw [← mul_assoc, ← mul_assoc, hxH, hxg, hxH]
     · exact le_inf (span_mono hh heh) (span_mono hg heg')
   have hNK : N ⊔ K ⊓ H = N := by
-    rw [(isCompl_span_singleton_idempotent hh).symm.inf_eq_bot, sup_bot_eq]
+    rw [(IsIdempotentElem.isCompl_span_singleton_one_sub hh).symm.inf_eq_bot, sup_bot_eq]
   change N ≤ H at hN
   have hess := hND.inf_of_le (W := H ⊓ (Ideal.span {g} : Ideal A)) inf_le_right
   have hEq' : (N ⊔ K) ⊓ (H ⊓ (Ideal.span {g} : Ideal A)) = N := by

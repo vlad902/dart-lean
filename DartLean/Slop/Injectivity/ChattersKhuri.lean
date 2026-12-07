@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Regular.VonNeumannRegular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -39,7 +40,7 @@ def IsLeftCononsingular (R : Type*) [Ring R] : Prop :=
 theorem isLeftNonsingular_of_P_7 (h7 : P_7 R) : IsLeftNonsingular R := by
   intro x hx
   obtain ⟨e, he, hL⟩ := (P7.isCompl_iff_eq_span _).mp (h7 {x})
-  have hc := isCompl_span_singleton_idempotent he
+  have hc := IsIdempotentElem.isCompl_span_singleton_one_sub he
   rw [← hL] at hc
   have h1 : (1 : R) - e = 0 := by
     by_contra hne
@@ -79,7 +80,7 @@ theorem isCSRing_of_P_7_of_isLeftCononsingular (h7 : P_7 R) (hcon : IsLeftConons
   have hf1 : IsIdempotentElem (1 - f) := hf.one_sub
   have hfV : ∀ v ∈ V, v * f = 0 := fun v hv => (hr f).mpr hf.eq v hv
   refine ⟨Ideal.span {1 - f}, ⟨Ideal.span {f}, by
-    simpa using isCompl_span_singleton_idempotent hf1⟩, fun v hv => ?_, ?_⟩
+    simpa using IsIdempotentElem.isCompl_span_singleton_one_sub hf1⟩, fun v hv => ?_, ?_⟩
   · exact Ideal.mem_span_singleton'.mpr ⟨v, by rw [mul_sub, mul_one, hfV v hv, sub_zero]⟩
   intro W hWD hW0 hVW
   obtain ⟨K, hVK, hKmax⟩ := exists_maximal_disjoint_of_le (a := V) (b := W)

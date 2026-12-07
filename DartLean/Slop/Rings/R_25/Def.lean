@@ -99,8 +99,6 @@ lemma aug_apply (x : A) : aug x = x.coeff.sum fun _ c => c := GroupAlgebraF2.aug
 @[simp] lemma aug_single (m : QuaternionGroup 2) (c : ZMod 2) :
     aug (single m c : A) = c := GroupAlgebraF2.aug_single m c
 
-lemma sq_mul_self : ∀ r : ZMod 2, r * r = r := GroupAlgebraF2.sq_mul_self
-
 /-- Modulo `τ · F₂[Q₈]`, squaring is the augmentation. -/
 lemma sq_eq (x : A) : ∃ w, x * x = aug x • (1 : A) + τ * w := GroupAlgebraF2.sq_eq data x
 

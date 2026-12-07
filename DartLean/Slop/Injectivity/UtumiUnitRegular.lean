@@ -261,9 +261,9 @@ theorem exists_linearEquiv_of_isCompl (hinj : Module.Injective R R)
     obtain ⟨ρ₁⟩ := nonempty_linearEquiv_prod_sup (h₁.disjoint.mono_right hXB)
     obtain ⟨ρ₂⟩ := nonempty_linearEquiv_prod_sup (h₂.disjoint.mono_right hYB)
     have hc₁ : IsCompl (B₁ ⊓ Z : Submodule R R) (Ideal.span {1 - e'}) := by
-      rw [hX'eq]; exact isCompl_span_singleton_idempotent he'
+      rw [hX'eq]; exact IsIdempotentElem.isCompl_span_singleton_one_sub he'
     have hc₂ : IsCompl (B₂ ⊓ W : Submodule R R) (Ideal.span {1 - f'}) := by
-      rw [hY'eq]; exact isCompl_span_singleton_idempotent hf'
+      rw [hY'eq]; exact IsIdempotentElem.isCompl_span_singleton_one_sub hf'
     exact ⟨((Submodule.quotientEquivOfIsCompl _ _ hPX').symm.trans
       (Submodule.quotientEquivOfIsCompl _ _ hc₁)).symm.trans
       ((ρ₁.symm.trans ((LinearEquiv.prodCongr e hmax.1.equiv).trans ρ₂)).trans

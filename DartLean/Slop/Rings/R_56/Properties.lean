@@ -180,7 +180,7 @@ theorem P_148_right_R_56 (prm : R_56.Param.{u}) : P_148.right (R_56 prm) := by
   change P_148.left (TrivSqZeroExt (R_56.S prm) prm.D)ᵐᵒᵖ
   refine MarkovMaxPI.P_148_left_of_quotient_of_isLeftTNilpotent (RingHom.ker f)
     (P_148.well_defined (RingHom.quotientKerEquivOfSurjective hsurj).symm hmax) ?_
-  intro g hg
+  refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
   refine ⟨1, ?_⟩
   simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
   have h0 : (g 0).unop.fst = 0 := by

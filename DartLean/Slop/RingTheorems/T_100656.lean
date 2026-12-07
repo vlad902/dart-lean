@@ -157,7 +157,7 @@ theorem fg_jacobson (h28 : P_28 R) (h87 : P_87.left R) : (Ring.jacobson R).FG :=
       obtain ⟨a, ha, hae⟩ := (Ideal.mem_map_iff_of_surjective π hπ).mp this
       have h1a : 1 - a ∈ J := by
         rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, hae, sub_self]
-      obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson h1a
+      obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson h1a
       have hu' : (u : R) = a := by rw [hu]; abel
       apply hy₀
       have := ha y₀ hy₀Y

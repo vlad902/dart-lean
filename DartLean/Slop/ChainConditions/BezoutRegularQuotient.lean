@@ -124,7 +124,9 @@ theorem isArtinianRing_quotient (f : R →+* S) (hf : Function.Surjective f)
   let : IsBezout S := IsBezout.of_surjective f hf
   have hbez : IsBezout (S ⧸ I) := IsBezout.of_surjective (Ideal.Quotient.mk I) Ideal.Quotient.mk_surjective
   have hdcc := isDCCPrincipalRight_op_quotient f hf hker hb hacc g hg I ha haI
-  have hperf : P_82.right (S ⧸ I) := isLeftPerfectRing_iff_isArtinianRing.mp hdcc.isLeftPerfectRing
+  have hperf : P_82.right (S ⧸ I) :=
+    ⟨(isLeftPerfectRing_iff_isArtinianRing.mp hdcc.isLeftPerfectRing).1,
+      isLeftTNilpotent_iff_old.mp (isLeftPerfectRing_iff_isArtinianRing.mp hdcc.isLeftPerfectRing).2⟩
   exact T_101050 ⟨T_100836 ⟨T_106 (Or.inr hperf), hbez⟩, hperf.2⟩
 
 

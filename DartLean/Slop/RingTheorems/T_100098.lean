@@ -45,16 +45,19 @@ theorem T_100098_left : P_170.left R ∧ P_97.right R → P_63.left R := by
   rintro ⟨hlc, hT⟩
   have h : IsLinearlyCompact R R := hlc
   have := isSemisimpleRing_quotient_jacobson h
-  exact h.isArtinian_of_isRightTNilpotent (isRightTNilpotent_of_isLeftTNilpotent_op hT)
+  exact h.isArtinian_of_isRightTNilpotent
+    (isRightTNilpotent_of_isLeftTNilpotent_op (isLeftTNilpotent_iff_old.mpr hT))
 
 /-- Left-handed `T_100098_2`: left linearly compact ∧ `P_97.left` ⟹ left Artinian. -/
 theorem T_100098_2_left : P_170.left R ∧ P_97.left R → P_63.left R := by
   rintro ⟨hlc, hT⟩
   have h : IsLinearlyCompact R R := hlc
   have hss := isSemisimpleRing_quotient_jacobson h
-  have hnoeth : IsNoetherianRing R := h.isNoetherian_of_isLeftTNilpotent hss hT
+  have hnoeth : IsNoetherianRing R :=
+    h.isNoetherian_of_isLeftTNilpotent hss (isLeftTNilpotent_iff_old.mpr hT)
   have : IsSemiprimaryRing R :=
-    ⟨hss, Levitzki.isNilpotent_jacobson fun _ ha => IsLeftTNilpotent.isNilpotent hT ha⟩
+    ⟨hss, Levitzki.isNilpotent_jacobson fun _ ha =>
+      TauCeti.IsLeftTNilpotent.isNilpotent (isLeftTNilpotent_iff_old.mpr hT) ha⟩
   exact IsSemiprimaryRing.isNoetherian_iff_isArtinian.mp hnoeth
 
 /-- **T_100098, first row, generalized** (derivable, no LOG row; sides `3, 3 ⟹ 3`): *right linearly compact ∧

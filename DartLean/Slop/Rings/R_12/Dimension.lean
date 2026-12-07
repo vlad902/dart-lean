@@ -31,7 +31,7 @@ theorem R_12_length_op_eq (prm : R_12.Param) :
   have : NeZero prm.n := ⟨by have := prm.one_lt_n; omega⟩
   change Module.length (Matrix (Fin prm.n) (Fin prm.n) ℚ)ᵐᵒᵖ
     (Matrix (Fin prm.n) (Fin prm.n) ℚ)ᵐᵒᵖ = prm.n
-  exact length_matrix_op_eq_of_field
+  exact length_matrix_op_eq_of_divisionRing
 
 /-! # `DIM_000006` (uniform dimension) for `RING_000012`
 

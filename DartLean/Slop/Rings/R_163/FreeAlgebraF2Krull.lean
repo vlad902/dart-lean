@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.OreExtension.SkewPolynomialDomain
 public import DartLean.Slop.OreExtension.SkewPolynomialMap
 public import Mathlib.Algebra.MvPolynomial.Rename
@@ -65,10 +65,10 @@ theorem shift_iterate_t {m : ℕ} (k : ℕ) (i : ZMod m) :
     congr 1; push_cast; ring
 
 noncomputable instance (m : ℕ) : MulSemiringAction (Multiplicative ℕ) (Tm m) :=
-  iterateAction (shift m)
+  (shift m).powersMulSemiringAction
 
 theorem phi_eq (m : ℕ) : (SkewPolynomial.φ : Tm m →+* Tm m) = shift m :=
-  iterateAction_phi_eq (shift m)
+  phi_powersMulSemiringAction (shift m)
 
 /-- `Bₘ = Tₘ[y; σₘ]`. -/
 abbrev Bm (m : ℕ) : Type := SkewPolynomial (Tm m)

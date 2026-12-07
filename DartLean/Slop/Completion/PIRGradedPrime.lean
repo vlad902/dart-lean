@@ -4,6 +4,7 @@ public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.NCAdicCompletion.PrincipalEngine
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 public import Mathlib.RingTheory.Length
+public import TauCeti.RingTheory.Semisimple.Regular
 
 @[expose] public section
 
@@ -191,14 +192,6 @@ theorem exists_mul_eq_self (M : Submodule Q Q) : ∃ g ∈ M, ∀ x ∈ M, x * g
   rw [hxl, eq_comm, sub_eq_zero] at hxl'
   exact hxl'.symm
 
-/-- Every element of a semisimple ring is von Neumann regular. -/
-theorem exists_mul_mul_eq (x : Q) : ∃ q, x * q * x = x := by
-  obtain ⟨g, hg, hgx⟩ := exists_mul_eq_self (Submodule.span Q {x})
-  obtain ⟨q, rfl⟩ := Submodule.mem_span_singleton.mp hg
-  refine ⟨q, ?_⟩
-  rw [mul_assoc]
-  exact hgx x (Submodule.mem_span_singleton_self x)
-
 /-- For an injective (not necessarily unital) ring endomorphism `φ` of a semisimple ring,
 `M ↦ Q φ(M)` is strictly monotone on left ideals. -/
 theorem strictMono_span_image_of_nonUnital (φ : Q →ₙ+* Q) (hφ : Function.Injective φ) :
@@ -339,7 +332,7 @@ theorem gradedStab_of_prime {R : Type*} [Ring R] [IsPrincipalIdealRing R] (P : I
     rw [heq]; exact Ideal.mem_span_singleton_self _
   obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.mp hmem
   -- `τ λₘ` is regular
-  obtain ⟨q, hq⟩ := exists_mul_mul_eq (ι (mk (c m)))
+  obtain ⟨q, hq⟩ := IsSemisimpleRing.exists_mul_mul_eq_self (ι (mk (c m)))
   have hreg' : τ (mk (c m)) * τh q * τ (mk (c m)) = τ (mk (c m)) := by
     have := congrArg τh hq
     rwa [map_mul, map_mul, lift_ι] at this

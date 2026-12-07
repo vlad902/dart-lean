@@ -85,7 +85,7 @@ theorem not_P_63_left_R_40 (prm : R_40.Param.{u}) : ¬ P_63.left (R_40 prm) := b
   intro h
   have hfd := SkewSquareZero.isArtinianRing_dual_iff.mp
     (show IsArtinianRing (SkewSquareZero.Dual (R_40A prm)) from h)
-  rw [iterateAction_phi_eq] at hfd
+  rw [phi_powersMulSemiringAction] at hfd
   exact prm.infinite_index hfd
 
 end
@@ -128,7 +128,7 @@ theorem not_P_95_left_matrix_R_40 (prm : R_40.Param.{u}) :
     ¬ P_95.left (Matrix (Fin 2) (Fin 2) (R_40 prm)) := by
   refine SkewSquareZero.not_P_95_left_matrix_dual ?_
   refine SkewSquareZero.not_surjective_of_not_finiteDimensional ?_
-  rw [iterateAction_phi_eq]
+  rw [phi_powersMulSemiringAction]
   exact prm.infinite_index
 
 end

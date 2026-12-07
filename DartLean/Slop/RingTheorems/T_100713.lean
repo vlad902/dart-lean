@@ -39,29 +39,6 @@ variable {R : Type u} [Ring R]
 
 namespace DistributiveSerial
 
-/-- **Stephenson's criterion** (Tuganbaev 1.17), one instance: in a left distributive ring, for
-any `a, b` there is `r` with `r b ∈ Ra` and `(1 - r) a ∈ Rb`. -/
-theorem exists_stephenson (h104 : P_104.left R) (a b : R) :
-    ∃ r : R, r * b ∈ (Ideal.span {a} : Ideal R) ∧ (1 - r) * a ∈ (Ideal.span {b} : Ideal R) := by
-  have hmem : a ∈ (Ideal.span {a} : Ideal R) ⊓ (Ideal.span {a - b} ⊔ Ideal.span {b}) := by
-    refine ⟨Ideal.mem_span_singleton_self a, ?_⟩
-    have h := Submodule.add_mem_sup (Ideal.mem_span_singleton_self (a - b))
-      (Ideal.mem_span_singleton_self b)
-    rwa [sub_add_cancel] at h
-  rw [h104] at hmem
-  obtain ⟨x, ⟨hxa, hxab⟩, y, ⟨-, hyb⟩, hxy⟩ := Submodule.mem_sup.mp hmem
-  obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hxab
-  refine ⟨r, ?_, ?_⟩
-  · have : r * b = r * a - r * (a - b) := by noncomm_ring
-    rw [this]
-    exact sub_mem (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self a)) hxa
-  · have : (1 - r) * a = y - r * b := calc
-      (1 - r) * a = a - r * a := by noncomm_ring
-      _ = (r * (a - b) + y) - r * a := by rw [hxy]
-      _ = y - r * b := by noncomm_ring
-    rw [this]
-    exact sub_mem hyb (Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self b))
-
 /-- If `e` is a central idempotent, `b ∈ R e`, and `c (e r e) = e`, then `b ∈ R (r b)`. -/
 theorem mem_span_of_corner_inv {e r b c : R} (hcen : ∀ x : R, e * x = x * e)
     (hbe : b * e = b) (hc : c * (e * r * e) = e) : b ∈ (Ideal.span {r * b} : Ideal R) := by
@@ -83,7 +60,7 @@ theorem chain_of_isLocalIdempotent (h104 : P_104.left R) {e : R} (hloc : IsLocal
   have key : ∀ a b : R, a * e = a → b * e = b →
       b ∈ (Ideal.span {a} : Ideal R) ∨ a ∈ (Ideal.span {b} : Ideal R) := by
     intro a b hae hbe
-    obtain ⟨r, hrb, hra⟩ := exists_stephenson h104 a b
+    obtain ⟨r, hrb, hra⟩ := DartLean.exists_mul_mem_span_of_distrib h104 a b
     have hspan : ∀ {x y : R}, x ∈ (Ideal.span {y} : Ideal R) →
         Ideal.span {x} ≤ (Ideal.span {y} : Ideal R) := fun hx =>
       (Ideal.span_singleton_le_iff_mem _).mpr hx

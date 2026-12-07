@@ -77,7 +77,7 @@ theorem nonempty_socle_equiv (hqf : P_19 R) (hqd : P_96.left R) :
     exact exists_linearEquiv_quotient_topKernel hcomp hmaxi ↥(S i)
   choose ν hν using hex
   have hspanInj : ∀ i, Module.Injective R ↥(Ideal.span {e i} : Ideal R) := fun i =>
-    injective_of_isCompl hinj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i))
+    injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub (hcomp.idem i))
   have hνinj : Function.Injective ν := by
     intro i j hij
     obtain ⟨φi⟩ := hν i

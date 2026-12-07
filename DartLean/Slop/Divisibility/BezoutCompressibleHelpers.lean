@@ -305,7 +305,7 @@ theorem lift_of_acc [IsBezout R] (hacc : P_89.left R) {e : R} (he : IsIdempotent
   have hxa : (1 - β * a - j) * a = 0 := by rw [sub_mul, hjw, sub_self]
   have hu : IsUnit (β * a + (1 - β * a - j)) := by
     rw [show β * a + (1 - β * a - j) = 1 - j by abel]
-    exact DartLean.isUnit_one_sub_of_mem_jacobson hj
+    exact TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
   obtain ⟨v, hv⟩ : ∃ v, v * (β * a + (1 - β * a - j)) = 1 := ⟨↑hu.unit⁻¹, hu.val_inv_mul⟩
   have ha2 : a = v * β * (a * a) := by
     calc a = v * (β * a + (1 - β * a - j)) * a := by rw [hv, one_mul]

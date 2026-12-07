@@ -70,7 +70,7 @@ localization of the regular ring `E^∧`
 theorem isRegularRing_fractionRing_tensor_localCompletion (E : Type u) [CommRing E]
     [IsRegularLocalRing E] (F : Type u) [Field F] [Algebra E F] [IsFractionRing E F] :
     IsRegularRing (F ⊗[E] localCompletion E) := by
-  have : IsRegularLocalRing (localCompletion E) := isRegularLocalRing_localCompletion E
+  have : IsRegularLocalRing (localCompletion E) := inferInstance
   have : IsRegularRing (localCompletion E) := isRegularRing_of_isRegularLocalRing _
   have : IsRegularRing (localCompletion E ⊗[E] F) :=
     TauCeti.IsRegularRing.of_isLocalization

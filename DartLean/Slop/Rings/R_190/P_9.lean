@@ -1044,6 +1044,41 @@ theorem append_index_inj_190 {j j' : ℕ} {ε ε' : Bool} {l l' : GL190} {s s' :
   obtain ⟨ha, hb⟩ := List.append_inj' hlist rfl
   exact ⟨hε, Subtype.ext ha, by simpa using hb, hs⟩
 
+/-- The `b`/`a` junction of a word ending in `a` against the block `X⁻⁽ᴷ⁺¹⁾`: every coefficient
+except the one at `X⁻⁽ᴷ⁺¹⁾` itself vanishes at `ω₀`. -/
+theorem wordAct_true_zero_190 {K : ℕ} {l : GL190} {ε : Bool} {ω₀ : Idx190 prm}
+    {ε₀ : Bool} {l₀ : GL190}
+    {hg₀ : (∀ i ∈ l₀.val ++ [K + 1], 0 < i) ∧ ¬ BadL190 (l₀.val ++ [K + 1])}
+    (hω₀ : ω₀ = some (ε₀, (⟨l₀.val ++ [K + 1], hg₀⟩ : GL190), false, one_S190 prm)) :
+    ∀ t' : SIdx190 prm, t' ≠ xinv_S190 prm (K + 1) →
+      (rhoR_190 prm (a_R190 prm ^ (cond ε 1 0 : ℕ))
+        (rhoR_190 prm (coreProd_190 prm l.val)
+          ((blockIdx190 t').elim 0 fun j' =>
+            consW190 j' nilGL190 false (one_S190 prm)))) ω₀ = 0 := by
+  intro t' ht'
+  cases hbi : blockIdx190 t' with
+  | none => simp
+  | some j' =>
+      have hj'pos : 0 < j' := blockIdx190_pos hbi
+      have hj'ne : j' ≠ K + 1 :=
+        fun hh => ht' (by rw [← hh]; exact blockIdx190_eq_some_190 hbi)
+      simp only [Option.elim]
+      by_cases hgj : (∀ i ∈ l.val ++ [j'], 0 < i) ∧ ¬ BadL190 (l.val ++ [j'])
+      · rw [wordPsi_190 prm ε l hj'pos hgj]
+        refine single_apply_ne_190 ?_ _
+        intro hc
+        rw [hω₀] at hc
+        obtain ⟨-, -, hjj, -⟩ := append_index_inj_190 hc
+        exact hj'ne hjj.symm
+      · rw [wordPsi_bad_190 prm ε l hj'pos (by
+          by_contra hbb
+          exact hgj ⟨fun i hi => by
+            rcases List.mem_append.mp hi with h | h
+            · exact l.property.1 i h
+            · simp only [List.mem_singleton] at h
+              omega, hbb⟩)]
+        rfl
+
 /-- **Normalising the left factor.**  Every nonzero `x ∈ ker aug` has a right multiple `x * z`
 that is again in `ker aug` and whose normal form has a monomial whose word *ends* in the letter
 `a`.  If `x` has no such monomial then every monomial of `x` ends in `b`, and right
@@ -1109,33 +1144,8 @@ theorem prime_reduce_right_190 {x : (R_190 prm)} (hx : augQ_190 prm x = 0) (hx0 
           | some (ε, l, true, s), hj =>
               have hgl : (∀ i ∈ l.val ++ [K + 1], 0 < i) ∧ ¬ BadL190 (l.val ++ [K + 1]) :=
                 bridge_good_190 (K := K) l nilGL190 (hlu hj) (by simp [nilGL190])
-              have hzero' : ∀ t' : SIdx190 prm, t' ≠ xinv_S190 prm (K + 1) →
-                  (rhoR_190 prm (a_R190 prm ^ (cond ε 1 0 : ℕ)) (rhoR_190 prm (coreProd_190 prm l.val)
-                    ((blockIdx190 t').elim 0 fun j' =>
-                      consW190 j' nilGL190 false (one_S190 prm)))) ω₀ = 0 := by
-                intro t' ht'
-                cases hbi : blockIdx190 t' with
-                | none => simp
-                | some j' =>
-                    have hj'pos : 0 < j' := blockIdx190_pos hbi
-                    have hj'ne : j' ≠ K + 1 :=
-                      fun hh => ht' (by rw [← hh]; exact blockIdx190_eq_some_190 hbi)
-                    simp only [Option.elim]
-                    by_cases hgj : (∀ i ∈ l.val ++ [j'], 0 < i) ∧ ¬ BadL190 (l.val ++ [j'])
-                    · rw [wordPsi_190 prm ε l hj'pos hgj]
-                      refine single_apply_ne_190 ?_ _
-                      intro hc
-                      rw [hω₀] at hc
-                      obtain ⟨-, -, hjj, -⟩ := append_index_inj_190 hc
-                      exact hj'ne hjj.symm
-                    · rw [wordPsi_bad_190 prm ε l hj'pos (by
-                        by_contra hbb
-                        exact hgj ⟨fun i hi => by
-                          rcases List.mem_append.mp hi with h | h
-                          · exact l.property.1 i h
-                          · simp only [List.mem_singleton] at h
-                            omega, hbb⟩)]
-                      rfl
+              have hzero' := wordAct_true_zero_190 (prm := prm) (K := K) (l := l) (ε := ε)
+                (ω₀ := ω₀) (hω₀ := hω₀)
               rw [wordAct_ba_190, lsumOf190_coeff_190 _ ω₀ (xinv_S190 prm (K + 1)) hzero',
                 blockIdx190_xinv prm hNpos]
               simp only [Option.elim]

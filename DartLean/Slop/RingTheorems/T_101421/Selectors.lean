@@ -28,7 +28,7 @@ theorem nonsingular_of_finite (hR : IsLeftRickartRing R) (hfin : P_85.right R) :
     exact ⟨fun hy => unop_injective ((hann y.unop).mp (congrArg unop hy)),
       fun hy => unop_injective ((hann y.unop).mpr (congrArg unop hy))⟩
   rw [hAnn] at hx
-  have hcomp := isCompl_span_singleton_idempotent heop
+  have hcomp := IsIdempotentElem.isCompl_span_singleton_one_sub heop
   have hbot := Classical.not_not.mp (fun hn => hx _ hn hcomp.inf_eq_bot)
   have htop := hcomp.sup_eq_top
   rw [hbot, sup_bot_eq] at htop
@@ -62,7 +62,7 @@ private theorem exists_selector (hcs : IsCSRing Rᵐᵒᵖ)
   · intro i hi
     change g * op (e i) ∈ singularIdeal Rᵐᵒᵖ
     apply mem_singularIdeal.mpr
-    have hc := isCompl_span_singleton_idempotent hg
+    have hc := IsIdempotentElem.isCompl_span_singleton_one_sub hg
     refine IsEssential.mono ?_ (isEssentialIn_top_iff.mp (hc.sup_eq_top ▸ hcl.sup_right hc.disjoint))
     rw [sup_le_iff]
     constructor
@@ -127,7 +127,7 @@ private theorem eq_zero_of_singular_idempotent {A : Type*} [Ring A] {e : A}
   rw [hAnn] at hess
   by_contra hne
   exact hess (Ideal.span {e}) (fun hb => hne (Ideal.span_singleton_eq_bot.mp hb))
-    (isCompl_span_singleton_idempotent he).symm.inf_eq_bot
+    (IsIdempotentElem.isCompl_span_singleton_one_sub he).symm.inf_eq_bot
 
 private theorem exists_orthogonal_in_summand (hcs : IsCSRing Rᵐᵒᵖ) {h : R}
     (hh : IsIdempotentElem h) (hinf : InfiniteIn (Ideal.span {op h})) :

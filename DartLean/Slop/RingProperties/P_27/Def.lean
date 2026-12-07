@@ -3,59 +3,38 @@ module
 public import DartLean.RingProperty
 public import Mathlib.Algebra.Group.Units.Opposite
 public import Mathlib.Tactic.NoncommRing
+public import TauCeti.RingTheory.StableRange
 
 @[expose] public section
 
 namespace DartLean
 
-/-- Vaserstein's theorem (1971): left stable range 1 implies right stable range 1.
+/-- The Bezout form of stable range one is TauCeti's `HasStableRangeLE · 1`.
 
-Given `a * x + b = 1`, apply the left condition to the trivial relation
-`x * a + (1 - x * a) = 1` to obtain `y` with `u := a + y * (1 - x * a)` a unit. Then the *same*
-`y` witnesses the right condition: `v := a + (1 - a * x) * y` is a unit, with explicit two-sided
-inverse `x + (1 - x * a) * u⁻¹ * (1 - y * x)`. This rests on four identities valid in every ring
-(writing `b = 1 - a * x`, `b' = 1 - x * a`, `c = 1 - y * x`, `d = 1 - x * y`):
-
-* `v * x = 1 - b * c` and `x * v = 1 - b' * d`;
-* `v * b' = b * u` and `c * v = u * d`.
-
-Then `v * (x + b' * u⁻¹ * c) = v * x + (v * b') * (u⁻¹ * c) = (1 - b * c) + b * (u * u⁻¹) * c = 1`,
-and `(x + b' * u⁻¹ * c) * v = x * v + (b' * u⁻¹) * (c * v) = (1 - b' * d) + b' * (u⁻¹ * u) * d = 1`.
-
-(Cf. Vaserstein, "Stable rank of rings and dimensionality of topological spaces", Funct. Anal.
-Appl. 5 (1971); Lam, *A First Course in Noncommutative Rings*, §20.) -/
-private theorem stableRangeOne_right_of_left {R : Type*} [Ring R]
-    (h : ∀ a b x : R, x * a + b = 1 → ∃ y : R, IsUnit (a + y * b))
-    (a b x : R) (hx : a * x + b = 1) : ∃ y : R, IsUnit (a + b * y) := by
-  obtain ⟨y, hy⟩ := h a (1 - x * a) x (by noncomm_ring)
-  obtain ⟨U, hU⟩ := hy
-  have hw1 : (a + y * (1 - x * a)) * ↑U⁻¹ = 1 := by rw [← hU]; exact U.mul_inv
-  have hw2 : (↑U⁻¹ : R) * (a + y * (1 - x * a)) = 1 := by rw [← hU]; exact U.inv_mul
-  have hb : b = 1 - a * x := by rw [← hx]; noncomm_ring
-  subst hb
-  have key1 : (a + (1 - a * x) * y) * (1 - x * a)
-      = (1 - a * x) * (a + y * (1 - x * a)) := by noncomm_ring
-  have key2 : (1 - y * x) * (a + (1 - a * x) * y)
-      = (a + y * (1 - x * a)) * (1 - x * y) := by noncomm_ring
-  refine ⟨y, ⟨⟨a + (1 - a * x) * y, x + (1 - x * a) * ↑U⁻¹ * (1 - y * x), ?_, ?_⟩, rfl⟩⟩
-  · calc (a + (1 - a * x) * y) * (x + (1 - x * a) * ↑U⁻¹ * (1 - y * x))
-        = (a + (1 - a * x) * y) * x
-            + ((a + (1 - a * x) * y) * (1 - x * a)) * (↑U⁻¹ * (1 - y * x)) := by noncomm_ring
-      _ = (a + (1 - a * x) * y) * x
-            + ((1 - a * x) * (a + y * (1 - x * a))) * (↑U⁻¹ * (1 - y * x)) := by rw [key1]
-      _ = (a + (1 - a * x) * y) * x
-            + (1 - a * x) * (((a + y * (1 - x * a)) * ↑U⁻¹) * (1 - y * x)) := by noncomm_ring
-      _ = (a + (1 - a * x) * y) * x + (1 - a * x) * (1 * (1 - y * x)) := by rw [hw1]
-      _ = 1 := by noncomm_ring
-  · calc (x + (1 - x * a) * ↑U⁻¹ * (1 - y * x)) * (a + (1 - a * x) * y)
-        = x * (a + (1 - a * x) * y)
-            + ((1 - x * a) * ↑U⁻¹) * ((1 - y * x) * (a + (1 - a * x) * y)) := by noncomm_ring
-      _ = x * (a + (1 - a * x) * y)
-            + ((1 - x * a) * ↑U⁻¹) * ((a + y * (1 - x * a)) * (1 - x * y)) := by rw [key2]
-      _ = x * (a + (1 - a * x) * y)
-            + (1 - x * a) * ((↑U⁻¹ * (a + y * (1 - x * a))) * (1 - x * y)) := by noncomm_ring
-      _ = x * (a + (1 - a * x) * y) + (1 - x * a) * (1 * (1 - x * y)) := by rw [hw2]
-      _ = 1 := by noncomm_ring
+The left-handed form `x * a + b = 1 → ∃ y, IsUnit (a + y * b)` is equivalent to TauCeti's
+unimodular-pair form by passing to the opposite ring: `HasStableRangeLE` is invariant under
+`R ↦ Rᵐᵒᵖ` (Vaserstein's second theorem, `TauCeti.hasStableRangeLE_mop_iff`), and the latter form
+reads back as the left-handed one after unapping. -/
+theorem isStableRange1_iff_hasStableRangeLE_one {R : Type*} [Ring R] :
+    (∀ a b x : R, x * a + b = 1 → ∃ y : R, IsUnit (a + y * b)) ↔
+      TauCeti.HasStableRangeLE R 1 := by
+  constructor
+  · intro h
+    rw [← TauCeti.hasStableRangeLE_mop_iff]
+    refine TauCeti.hasStableRangeLE_one_iff.mpr ?_
+    intro A B X Y hXY
+    have hXY' : X.unop * A.unop + Y.unop * B.unop = 1 := by
+      have := congrArg MulOpposite.unop hXY
+      simpa using this
+    obtain ⟨c, hc⟩ := h A.unop (Y.unop * B.unop) X.unop hXY'
+    exact ⟨MulOpposite.op (c * Y.unop), by simpa [mul_assoc] using hc.op⟩
+  · intro h
+    have hQ := TauCeti.hasStableRangeLE_one_iff.mp (TauCeti.hasStableRangeLE_mop_iff.mpr h)
+    intro a b x hx
+    have hrel : MulOpposite.op a * MulOpposite.op x + MulOpposite.op b * 1 = 1 := by
+      rw [mul_one, ← MulOpposite.op_mul, ← MulOpposite.op_add, hx, MulOpposite.op_one]
+    obtain ⟨C, hC⟩ := hQ (MulOpposite.op a) (MulOpposite.op b) (MulOpposite.op x) 1 hrel
+    exact ⟨C.unop, by simpa using hC.unop⟩
 
 /-- DART's `PROP_000027`, "stable range 1": if `x * a + b = 1` then there is a `y` such that
 `a + y * b` is a unit.
@@ -66,7 +45,8 @@ the left), so per this project's convention it is a plain `RingProperty` applied
 
 Stable range 1 is a classical left/right symmetric condition, matching DART's `symmetric = true`.
 This is a genuine theorem of Vaserstein rather than a formal `Rᵐᵒᵖ` unfolding; the `symmetric`
-field is discharged by `stableRangeOne_right_of_left` above. -/
+field is discharged through `isStableRange1_iff_hasStableRangeLE_one` and TauCeti's invariance of
+`HasStableRangeLE` under `R ↦ Rᵐᵒᵖ`. -/
 @[dart_property]
 def P_27 : SymmetricRingProperty where
   toPred R := ∀ a b x : R, x * a + b = 1 → ∃ y : R, IsUnit (a + y * b)
@@ -79,14 +59,9 @@ def P_27 : SymmetricRingProperty where
     refine ⟨φ y, ?_⟩
     have := hy.map φ
     simpa using this
-  symmetric {R} _ h := by
-    intro a b x hx
-    have hx' : a.unop * x.unop + b.unop = 1 := by
-      have := congrArg MulOpposite.unop hx
-      simpa using this
-    obtain ⟨y, hy⟩ := stableRangeOne_right_of_left h a.unop b.unop x.unop hx'
-    refine ⟨MulOpposite.op y, ?_⟩
-    simpa using hy.op
+  symmetric {R} _ h :=
+    isStableRange1_iff_hasStableRangeLE_one.mpr
+      (TauCeti.hasStableRangeLE_mop_iff.mpr (isStableRange1_iff_hasStableRangeLE_one.mp h))
 
 section
 

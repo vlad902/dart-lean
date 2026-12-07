@@ -4,6 +4,7 @@ public import DartLean.Slop.PI.PIMatrixRegev
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.Annihilators.Singular
 public import Mathlib.Data.List.ChainOfFn
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 
@@ -38,15 +39,6 @@ namespace DartLean
 variable {R : Type*} [Ring R]
 
 /-! ### Generic helpers -/
-
-/-- `(a w)^(k+1) = a (w a)^k w`. -/
-theorem mul_pow_succ_eq_mul_pow_mul (a w : R) (k : ℕ) :
-    (a * w) ^ (k + 1) = a * (w * a) ^ k * w := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ, ih, pow_succ]
-    simp only [mul_assoc]
 
 /-- If `b a = 0` then `(a+b)^(n+1) = a (a+b)^n + b^(n+1)`. -/
 theorem add_pow_succ_of_mul_eq_zero {a b : R} (hba : b * a = 0) (n : ℕ) :

@@ -39,7 +39,7 @@ private theorem join_fixers {a e : R} (ha : IsIdempotentElem a) (he : IsIdempote
     (hj : a * e ∈ Ring.jacobson R) :
     ∃ f ∈ (Ideal.span {a} ⊔ Ideal.span {e} : Ideal R),
       IsIdempotentElem f ∧ a * f = a ∧ e * f = e := by
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hj
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
   let v : R := ↑u⁻¹
   have huv : (1 - a * e) * v = 1 := by rw [← hu]; exact Units.mul_inv u
   have hvu : v * (1 - a * e) = 1 := by rw [← hu]; exact Units.inv_mul u

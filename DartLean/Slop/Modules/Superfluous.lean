@@ -18,8 +18,8 @@ GTM 131), §24, (24.1)–(24.4).  This file adds:
 
 * `IsSuperfluousIn N D`, superfluity inside a submodule `D`, and `IsSuperfluousIn.isSuperfluous`;
 * `isSuperfluous_jacobson_smul_top` (Nakayama, finitely generated / coatomic `M`);
-* `isSuperfluous_smul_top_of_isLeftTNilpotent` (arbitrary `M`, left T-nilpotent ideal), built on
-  `DartLean/Slop/Radicals/TNilpotent.lean`.
+* `TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top` (arbitrary `M`, left T-nilpotent ideal) is
+  used directly from Tau Ceti; see `DartLean/Slop/Radicals/TNilpotent.lean`.
 -/
 
 section Defs
@@ -59,24 +59,6 @@ variable {R : Type u} [Ring R] {M : Type v} [AddCommGroup M] [Module R M]
 theorem isSuperfluous_jacobson_smul_top [IsCoatomic (Submodule R M)] :
     TauCeti.IsSuperfluous ((Ring.jacobson R) • (⊤ : Submodule R M)) :=
   TauCeti.isSuperfluous_jacobson.mono (Ring.jacobson_smul_top_le R M)
-
-/-- **Nakayama for a left T-nilpotent ideal, superfluous form.**  If `J` is left T-nilpotent then
-`J · M` is superfluous in `M` for *every* module `M` — no finite generation.  Lam, *FCNR*,
-(24.2)(2), T-nilpotent case, on top of (23.16).  It generalizes
-`TauCeti.isSuperfluous_smul_top_of_isNilpotent`.
-
-This is the source of superfluous submodules over a left perfect ring. -/
-theorem isSuperfluous_smul_top_of_isLeftTNilpotent {J : Ideal R} (hT : IsLeftTNilpotent J) :
-    TauCeti.IsSuperfluous (J • (⊤ : Submodule R M)) := by
-  refine TauCeti.isSuperfluous_iff.mpr fun K hK => ?_
-  by_contra hne
-  have hnt : Nontrivial (M ⧸ K) := Submodule.Quotient.nontrivial_iff.mpr hne
-  refine smul_top_ne_top_of_isLeftTNilpotent (M := M ⧸ K) hT ?_
-  have h1 : Submodule.map K.mkQ (J • (⊤ : Submodule R M) ⊔ K) = ⊤ := by
-    rw [hK, Submodule.map_top, LinearMap.range_eq_top.mpr K.mkQ_surjective]
-  rw [Submodule.map_sup, Submodule.map_smul'', Submodule.map_top,
-    LinearMap.range_eq_top.mpr K.mkQ_surjective, Submodule.mkQ_map_self, sup_bot_eq] at h1
-  exact h1
 
 end Jacobson
 

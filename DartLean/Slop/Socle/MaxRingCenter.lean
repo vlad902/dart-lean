@@ -49,55 +49,8 @@ by the image of `1` from stage `0`. -/
 theorem span_gen_zero_eq_top {d : R} (hd : ∀ a : R, d * a = a * d)
     (hmax : ∀ (M : Type u) [AddCommGroup M] [Module R M],
       Nontrivial M → ∃ N : Submodule R M, IsCoatom N) :
-    Submodule.span R {Colim.gen d 0} = ⊤ := by
-  classical
-  set N : Submodule R (Colim d) := Submodule.span R {Colim.gen d 0} with hN_def
-  by_contra hN
-  have hnt : Nontrivial (Colim d ⧸ N) := Submodule.Quotient.nontrivial_iff.2 hN
-  obtain ⟨P, hP⟩ := hmax (Colim d ⧸ N) hnt
-  set v : ℕ → (Colim d ⧸ N) := fun n => N.mkQ (Colim.gen d n) with hv_def
-  have hv0 : v 0 ∈ P := by
-    have hz : v 0 = 0 := by
-      simp only [hv_def, Submodule.mkQ_apply]
-      exact (Submodule.Quotient.mk_eq_zero N).2 (Submodule.mem_span_singleton_self _)
-    rw [hz]; exact P.zero_mem
-  have hvd : ∀ n, d • v (n + 1) = v n := by
-    intro n
-    rw [hv_def]
-    simp only
-    rw [← map_smul, Colim.smul_gen_succ]
-  have hspan : ∀ z : Colim d ⧸ N, ∃ (n : ℕ) (x : R), x • v n = z := by
-    intro z
-    obtain ⟨w, rfl⟩ := N.mkQ_surjective z
-    obtain ⟨n, x, hx⟩ := Colim.exists_gen d w
-    exact ⟨n, x, by rw [hv_def]; simp only; rw [← map_smul, hx]⟩
-  have hex : ∃ n, v n ∉ P := by
-    by_contra hcon
-    have hall : ∀ n, v n ∈ P := fun n => not_not.1 fun h => hcon ⟨n, h⟩
-    refine hP.1 (eq_top_iff.2 fun z _ => ?_)
-    obtain ⟨n, x, hx⟩ := hspan z
-    exact hx ▸ P.smul_mem x (hall n)
-  obtain ⟨n, hn, hlt⟩ : ∃ n, v n ∉ P ∧ ∀ k, k < n → v k ∈ P :=
-    ⟨Nat.find hex, Nat.find_spec hex, fun k hk => not_not.1 (Nat.find_min hex hk)⟩
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := by
-    cases n with
-    | zero => exact absurd hv0 hn
-    | succ m => exact ⟨m, rfl⟩
-  have hvm : v m ∈ P := hlt m (Nat.lt_succ_self m)
-  have hsup : Submodule.span R {v (m + 1)} ⊔ P = ⊤ := by
-    refine hP.2 _ (lt_of_le_of_ne le_sup_right fun hcon => hn ?_)
-    rw [hcon]
-    exact Submodule.mem_sup_left (Submodule.mem_span_singleton_self _)
-  have hmem : v (m + 1 + 1) ∈ Submodule.span R {v (m + 1)} ⊔ P := by
-    rw [hsup]; exact Submodule.mem_top
-  rw [Submodule.mem_sup] at hmem
-  obtain ⟨y, hy, p, hp, hsum⟩ := hmem
-  obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 hy
-  refine hn ?_
-  have key : v (m + 1) = a • v m + d • p := by
-    rw [← hvd (m + 1), ← hsum, smul_add, smul_smul, hd a, ← smul_smul, hvd m]
-  rw [key]
-  exact P.add_mem (P.smul_mem a hvm) (P.smul_mem d hp)
+    Submodule.span R {Colim.gen d 0} = ⊤ :=
+  span_gen_zero_eq_top_of_normalizes (fun a => ⟨a, hd a⟩) hmax
 
 /-- In a left max ring, every central `d` satisfies `dᵏ = x dᵏ⁺¹` for some `k` and `x`. -/
 theorem exists_pow_eq_mul_pow_succ {d : R} (hd : ∀ a : R, d * a = a * d)
@@ -195,7 +148,7 @@ theorem center (h : P_148.left R) : P_148.left (Subring.center R) := by
   intro M _ _ hnt
   -- `nil(Z(R))` is left T-nilpotent.
   have hT : IsLeftTNilpotent (nilradical (Subring.center R)) := by
-    intro f hf
+    refine isLeftTNilpotent_of_forall_ofFn fun f hf => ?_
     have hJ : ∀ i, (f i : R) ∈ Ring.jacobson R := fun i =>
       mem_jacobson_of_isNilpotent_of_central (Subring.mem_center_iff.1 (f i).property)
         ((mem_nilradical.1 (hf i)).map (Subring.center R).subtype)

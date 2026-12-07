@@ -256,7 +256,7 @@ theorem isSmall_commutator (c h : K[X]) :
     · simp
     have := EuclideanDomain.div_add_mod F c
     rw [show h * F = c * (h * (F / c)) + h * (F % c) by linear_combination h * this.symm,
-      add_div_poly, mul_div_cancel_left₀ _ hc]
+      Polynomial.add_div, mul_div_cancel_left₀ _ hc]
     ring
   rw [e]
   rcases eq_or_ne c 0 with rfl | hc

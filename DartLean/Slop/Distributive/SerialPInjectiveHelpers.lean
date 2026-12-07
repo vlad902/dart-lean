@@ -150,7 +150,7 @@ theorem exists_jacobson_mul_eq_zero [IsArtinianRing R] {f : R} (hf : IsIdempoten
     by_contra h'; exact hnlt (lt_of_le_of_ne hle fun h => h' h.ge)
   obtain ⟨m, hm⟩ := Ideal.mem_span_singleton'.mp (hge (Ideal.subset_span rfl))
   have h0 : (1 - m * j) * y = 0 := by rw [sub_mul, one_mul, mul_assoc, hm, sub_self]
-  exact hy0 ((DartLean.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left m hj)).mul_right_eq_zero.mp h0)
+  exact hy0 ((TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left m hj)).mul_right_eq_zero.mp h0)
 
 /-- Mirror of `exists_jacobson_mul_eq_zero`: in a right Artinian ring every nonzero `e R`
 contains a nonzero `z` with `z J = 0`. -/
@@ -195,7 +195,7 @@ theorem mul_jacobson_eq_zero_of_jacobson_mul (h95 : P_95.left R) (hc1 : ∑ i, c
   obtain ⟨t, ht⟩ := hpi (y' * j) y' hl
   have h0 : y' * (1 - j * t) = 0 := by rw [mul_sub, mul_one, ← mul_assoc, ← ht, sub_self]
   have hy0 : y' = 0 :=
-    (DartLean.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right t hj)).mul_left_eq_zero.mp h0
+    (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right t hj)).mul_left_eq_zero.mp h0
   exact hne (by rw [hy0, zero_mul])
 
 /-! ### Socle types -/

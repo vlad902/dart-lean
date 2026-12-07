@@ -142,7 +142,7 @@ theorem MP_6_P_92 : MP_6.{u} P_92 := by
     have hidem : ∀ i, IsIdempotentElem (d i) := fun i => congrFun hdidem i
     have hex : ∀ i, ∃ C : Ideal (R i), IsCompl (Ideal.span ({u i} : Set (R i))) C := fun i =>
       (hR i).2 (Ideal.span {u i}) (Ideal.span {d i})
-        ⟨Ideal.span {1 - d i}, DartLean.isCompl_span_singleton_idempotent (hidem i)⟩
+        ⟨Ideal.span {1 - d i}, IsIdempotentElem.isCompl_span_singleton_one_sub (hidem i)⟩
         (PiCont.spanEquiv_of_ann_eq (hcoord i))
     choose C hC using hex
     refine ⟨Ideal.pi C, ?_⟩

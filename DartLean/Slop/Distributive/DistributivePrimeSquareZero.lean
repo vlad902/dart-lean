@@ -234,7 +234,7 @@ theorem sub_mem_Z {d z z' : R} (hz : z ∈ Z d) (hz' : z' ∈ Z d) : z - z' ∈ 
 
 /-- For `d ∈ J(R)`: `Z d · d ⊆ Z d`. -/
 theorem mul_mem_Z_self {d z : R} (hdJ : d ∈ Ring.jacobson R) (hz : z ∈ Z d) : z * d ∈ Z d := by
-  have hu : IsUnit (1 - d) := isUnit_one_sub_of_mem_jacobson hdJ
+  have hu : IsUnit (1 - d) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hdJ
   obtain ⟨u, hu⟩ := hu
   have h1 : z ∈ Z (d * u) := (mem_Z_mul_unit u).mpr hz
   have hcomm : d * (u : R) = (u : R) * d := by rw [hu]; noncomm_ring
@@ -274,7 +274,7 @@ theorem mul_unit_mem_Z {d z : R} (hdJ : d ∈ Ring.jacobson R) (hd : d ∉ Z d) 
 theorem mul_mem_Z_of_mem_jacobson {d z j : R} (hdJ : d ∈ Ring.jacobson R) (hd : d ∉ Z d)
     (hj : j ∈ Ring.jacobson R) (hz : z ∈ Z d) : z * j ∈ Z d := by
   obtain ⟨w, hw⟩ : IsUnit (1 + j) := by
-    simpa using isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hj)
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hj)
   have h := 𝓢.mul_unit_mem_Z hdJ hd w hz
   rw [hw] at h
   have : z * j = z * (1 + j) - z := by noncomm_ring

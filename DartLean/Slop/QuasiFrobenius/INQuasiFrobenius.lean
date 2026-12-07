@@ -272,7 +272,7 @@ the DCC on principal right ideals makes every nonzero `aR` contain a *simple* ri
 `jb = 0`.  Hence `r(J)` is essential in `R_R`, which is exactly Lemma 1.48's hypothesis. -/
 theorem p81_left_of_p82_left_of_IN (hp : P_82.left R) (_hl : P_106.left R)
     (hr : P_106.right R) : P_81.left R := by
-  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr hp
+  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hp.1, isLeftTNilpotent_iff_old.mpr hp.2⟩
   have hdcc : IsDCCPrincipalRight R := hperf.isDCCPrincipalRight
   have hsplitop : IsAnnSplitRing Rᵐᵒᵖ := IkedaNakayama.isAnnSplitRing_of_p106_left (R := Rᵐᵒᵖ) hr
   have hfin : OrthogonallyFinite R := hdcc.orthogonallyFinite
@@ -302,7 +302,7 @@ a simple one because `J(R)` is left T-nilpotent, i.e. `J(Rᵐᵒᵖ)` is right T
 (N&Y Theorem B.32, (2) ⟹ (3)). -/
 theorem p81_right_of_p82_left_of_IN (hp : P_82.left R) (_hl : P_106.left R)
     (hr : P_106.right R) : P_81.right R := by
-  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr hp
+  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hp.1, isLeftTNilpotent_iff_old.mpr hp.2⟩
   have hfin : OrthogonallyFinite R := hperf.isDCCPrincipalRight.orthogonallyFinite
   have hsplitop : IsAnnSplitRing Rᵐᵒᵖ := IkedaNakayama.isAnnSplitRing_of_p106_left (R := Rᵐᵒᵖ) hr
   have hco : P_83.right R := p83_right_of_isLeftPerfectRing hperf
@@ -311,7 +311,7 @@ theorem p81_right_of_p82_left_of_IN (hp : P_82.left R) (_hl : P_106.left R)
   have hss : IsSemisimpleRing (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :=
     isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr h24
   have hT : NakayamaKasch.IsRightTNilpotent (Ring.jacobson Rᵐᵒᵖ) :=
-    NakayamaKasch.isRightTNilpotent_op_of_isLeftTNilpotent hp.2
+    NakayamaKasch.isRightTNilpotent_op_of_isLeftTNilpotent (isLeftTNilpotent_iff_old.mpr hp.2)
   exact NakayamaKasch.p81_left_of_annSplit (S := Rᵐᵒᵖ) hsplitop (DartLean.OrthogonallyFinite.op hfin) hco
     (fun L hL => NakayamaKasch.exists_isSimpleModule_le_of_isRightTNilpotent hT hL)
 
@@ -405,7 +405,7 @@ Kasch condition from left artinianness by an elementary argument, so `p19_of_p82
 below is proved from it with no further gaps. -/
 theorem isArtinianRing_of_p82_left_of_IN (hp : P_82.left R) (hl : P_106.left R)
     (hr : P_106.right R) : IsArtinianRing R := by
-  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr hp
+  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hp.1, isLeftTNilpotent_iff_old.mpr hp.2⟩
   have hfin : OrthogonallyFinite R := hperf.isDCCPrincipalRight.orthogonallyFinite
   have hsplitop : IsAnnSplitRing Rᵐᵒᵖ := IkedaNakayama.isAnnSplitRing_of_p106_left (R := Rᵐᵒᵖ) hr
   have hco : P_83.right R := p83_right_of_isLeftPerfectRing hperf
@@ -414,7 +414,7 @@ theorem isArtinianRing_of_p82_left_of_IN (hp : P_82.left R) (hl : P_106.left R)
   have hss : IsSemisimpleRing (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :=
     isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr h24
   have hT : NakayamaKasch.IsRightTNilpotent (Ring.jacobson Rᵐᵒᵖ) :=
-    NakayamaKasch.isRightTNilpotent_op_of_isLeftTNilpotent hp.2
+    NakayamaKasch.isRightTNilpotent_op_of_isLeftTNilpotent (isLeftTNilpotent_iff_old.mpr hp.2)
   have hkl : P_81.left R := p81_left_of_p82_left_of_IN hp hl hr
   have hkr : P_81.right R := p81_right_of_p82_left_of_IN hp hl hr
   have hL : P_91.left R := IkedaNakayama.p91_left_of_IN_of_kasch hl hr hkl
@@ -444,7 +444,7 @@ artinian into left Noetherian, and Lam (15.1) (`P_19_of_isNoetherianRing_of_dual
 theorem p19_of_p82_left_of_IN (hp : P_82.left R) (hl : P_106.left R) (hr : P_106.right R) :
     P_19 R := by
   have hart : IsArtinianRing R := isArtinianRing_of_p82_left_of_IN hp hl hr
-  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr hp
+  have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hp.1, isLeftTNilpotent_iff_old.mpr hp.2⟩
   have hfin : OrthogonallyFinite R := hperf.isDCCPrincipalRight.orthogonallyFinite
   have : IsArtinianRing R := hart
   have : IsSemiprimaryRing R := inferInstance
@@ -525,13 +525,13 @@ theorem isSemiprimary_of_IN_of_orthogonallyFinite_of_p83_right (_hl : P_106.left
     isNilpotent_of_wellFoundedGT_leftAnnihilator
       (wellFoundedGT_leftAnnihilatorPoset (R := Rᵐᵒᵖ) hacc)
       (fun a ha r => Ideal.mul_mem_right r _ ha) hJZ
-  refine isLeftPerfectRing_iff_isArtinianRing.mp ⟨?_, ?_⟩
-  · -- `R ⧸ J(R)` is semisimple, by symmetry of `P_24`.
+  refine ⟨?_, ?_⟩
+  · -- `R ⧸ J(R)` is Artinian, by symmetry of `P_24`.
     have hart : IsArtinianRing (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :=
       (isSemiperfectRing_iff_isArtinianRing.mp hsp).1
-    have h24 : P_24 R := (SymmetricRingProperty.symmetric_iff' R P_24).mpr hart
-    exact isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr h24
-  · exact isLeftTNilpotent_of_isNilpotent (isNilpotent_jacobson_of_op hnilop)
+    exact (SymmetricRingProperty.symmetric_iff' R P_24).mpr hart
+  · exact isLeftTNilpotent_iff_old.mp
+      (isLeftTNilpotent_of_isNilpotent (isNilpotent_jacobson_of_op hnilop))
 
 /-- **N&Y Corollary 6.40, first half**, with I-finiteness derived from the ACC on right
 annihilators (`orthogonallyFinite_of_p89_right`). -/

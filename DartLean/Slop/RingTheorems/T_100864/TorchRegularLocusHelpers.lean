@@ -249,32 +249,7 @@ theorem eq_of_isRegularLocalRing (h : IsTorch R) {P₀ : Ideal R} (hP₀ : P₀.
   have hD0 : D ≠ 0 := fun h => hrhs (by rw [← heq, h]; ring)
   have hDE0 : D - E ≠ 0 := fun h => hrhs (by rw [← heq, h]; ring)
   -- compare additive valuations
-  let v := IsDiscreteValuationRing.addVal (Localization.AtPrime Q)
-  have hvB : v B = 1 := hwb
-  have hvA : v A' = 0 := hw_unit a haQ
-  have hfin : ∀ z : Localization.AtPrime Q, z ≠ 0 → ∃ n : ℕ, v z = n := fun z hz =>
-    ENat.ne_top_iff_exists.mp (fun h => hz (IsDiscreteValuationRing.addVal_eq_top_iff.mp h)) |>.imp
-      fun _ h => h.symm
-  obtain ⟨i, hi⟩ := hfin D hD0
-  obtain ⟨j, hj⟩ := hfin E hE0
-  obtain ⟨k, hk⟩ := hfin (D - E) hDE0
-  have hval := congrArg v heq
-  simp only [v, IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_pow] at hval
-  change v B + v D + v (D - E) = v A' + 2 • v E at hval
-  rw [hvB, hvA, hi, hj, hk] at hval
-  have u1 : min (v D) (v E) ≤ v (D - E) := AddValuation.map_sub v D E
-  have u2 : min (v (D - E)) (v E) ≤ v D := by
-    simpa using AddValuation.map_add v (D - E) E
-  have u3 : min (v D) (v (D - E)) ≤ v E := by
-    simpa using AddValuation.map_sub v D (D - E)
-  rw [hi, hj, hk] at u1 u2 u3
-  rw [zero_add, nsmul_eq_mul] at hval
-  have e1 : 1 + i + k = 2 * j := by exact_mod_cast hval
-  rw [min_le_iff] at u1 u2 u3
-  have e2 : i ≤ k ∨ j ≤ k := by exact_mod_cast u1
-  have e3 : k ≤ i ∨ j ≤ i := by exact_mod_cast u2
-  have e4 : i ≤ j ∨ k ≤ j := by exact_mod_cast u3
-  omega
+  exact false_of_addVal_eq B D E A' hwb (hw_unit a haQ) hD0 hE0 hDE0 heq
 
 /-- **The regular locus of a torch ring is the single point `P`** (its minimal prime). -/
 theorem regularLocus_eq_singleton (h : IsTorch R) :

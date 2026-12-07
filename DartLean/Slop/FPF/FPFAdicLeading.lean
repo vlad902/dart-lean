@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
 public import Mathlib.RingTheory.SimpleRing.Congr
 public import DartLean.Slop.Injectivity.FaithPage
+public import DartLean.Slop.Annihilators.PIRNilDomain
 
 /-! # Denominators and leading terms for adic filtrations -/
 
@@ -506,11 +507,6 @@ open OreLocalization
 
 variable {R : Type*} [Ring R] (M : Ideal R) [M.IsTwoSided]
 
-theorem mul_mem_pow_add {a b : R} {i j : ℕ} (ha : a ∈ M ^ i) (hb : b ∈ M ^ j) :
-    a * b ∈ M ^ (i + j) := by
-  rw [Ideal.IsTwoSided.pow_add]
-  exact Ideal.mul_mem_mul ha hb
-
 /-- Multiplication on either side by a good leading element shifts the adic
 filtration and induces a surjection in every associated degree. -/
 structure Good (d : ℕ) (s : R) : Prop where
@@ -562,7 +558,7 @@ theorem mul (hs : Good M d s) (ht : Good M e t) : Good M (d + e) (s * t) where
     refine ⟨c, hc, ?_⟩
     have hsum := (M ^ (d + e + n + 1)).add_mem
       (by simpa only [Nat.add_assoc] using hab)
-      (by simpa only [Nat.add_assoc] using mul_mem_pow_add M hs.mem_pow hbc)
+      (by simpa only [Nat.add_assoc] using DartLean.PIRNilDomain.mul_mem_pow M hs.mem_pow hbc)
     convert hsum using 1; noncomm_ring
   rightLead := by
     intro n a ha
@@ -573,7 +569,7 @@ theorem mul (hs : Good M d s) (ht : Good M e t) : Good M (d + e) (s * t) where
     have hsum := (M ^ (d + e + n + 1)).add_mem
       (by simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using hab)
       (by simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using
-        mul_mem_pow_add M hbc ht.mem_pow)
+        DartLean.PIRNilDomain.mul_mem_pow M hbc ht.mem_pow)
     convert hsum using 1; noncomm_ring
 
 omit [M.IsTwoSided] in
@@ -592,9 +588,9 @@ theorem regular (hsep : (⨅ n : ℕ, M ^ n) = ⊥) (hs : Good M d s) :
 /-- A perturbation by higher terms preserves the good leading coefficient. -/
 theorem congr (hs : Good M d s) (h : t - s ∈ M ^ (d + 1)) : Good M d t := by
   have htl (n : ℕ) (a : R) (ha : a ∈ M ^ n) : (t - s) * a ∈ M ^ (d + n + 1) := by
-    simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using mul_mem_pow_add M h ha
+    simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using DartLean.PIRNilDomain.mul_mem_pow M h ha
   have htr (n : ℕ) (a : R) (ha : a ∈ M ^ n) : a * (t - s) ∈ M ^ (d + n + 1) := by
-    simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using mul_mem_pow_add M ha h
+    simpa only [Nat.add_assoc, Nat.add_left_comm, Nat.add_comm] using DartLean.PIRNilDomain.mul_mem_pow M ha h
   refine ⟨?_, ?_, ?_, ?_⟩
   · intro n a
     induction n with
@@ -671,9 +667,9 @@ theorem cancelRight (hM : M ≠ ⊤) (hst : Good M d (s * t)) (ht : Good M e t) 
         have hat := (ht.rightShift n a).mpr ha
         obtain ⟨b, _, hb⟩ := ht.leftLead n hat
         have hsbt : s * (a * t - t * b) ∈ M ^ (d + (n + 1)) := by
-          convert mul_mem_pow_add M hs0 hb using 1; congr 1; omega
+          convert DartLean.PIRNilDomain.mul_mem_pow M hs0 hb using 1; congr 1; omega
         have hsat : s * a * t ∈ M ^ (d + (n + 1)) := by
-          convert mul_mem_pow_add M hsa ht.mem_pow using 1; congr 1; omega
+          convert DartLean.PIRNilDomain.mul_mem_pow M hsa ht.mem_pow using 1; congr 1; omega
         have hstb : (s * t) * b ∈ M ^ (d + (n + 1)) := by
           convert (M ^ (d + (n + 1))).sub_mem hsat hsbt using 1; noncomm_ring
         have hbn : b ∈ M ^ (n + 1) := (hst.leftShift _ _).mp hstb
@@ -681,7 +677,7 @@ theorem cancelRight (hM : M ≠ ⊤) (hst : Good M d (s * t)) (ht : Good M e t) 
           convert (M ^ (e + (n + 1))).add_mem hb ((ht.leftShift _ _).mpr hbn) using 1;
             noncomm_ring
         exact (ht.rightShift _ _).mp hat'
-    · exact mul_mem_pow_add M hs0
+    · exact DartLean.PIRNilDomain.mul_mem_pow M hs0
   · intro n a ha
     have hat : a * t ∈ M ^ (d + n) := by
       have e' : e + (k + n) = d + n := by omega
@@ -691,7 +687,7 @@ theorem cancelRight (hM : M ≠ ⊤) (hst : Good M d (s * t)) (ht : Good M e t) 
     obtain ⟨c, hc, hbc⟩ := ht.rightLead n ((ht.leftShift _ _).mpr hb)
     refine ⟨c, hc, (ht.rightShift _ _).mp ?_⟩
     have hsb : s * (t * b - c * t) ∈ M ^ (d + n + 1) := by
-      convert mul_mem_pow_add M hs0 hbc using 1; congr 1; omega
+      convert DartLean.PIRNilDomain.mul_mem_pow M hs0 hbc using 1; congr 1; omega
     have hsab := (M ^ (d + n + 1)).add_mem hab hsb
     have e' : e + (k + n + 1) = d + n + 1 := by omega
     rw [e']
@@ -747,7 +743,7 @@ noncomputable def localizationData :
   filtration := fun n => M ^ n
   anti := fun _ _ h => Ideal.pow_le_pow_right h
   zero_eq := Ideal.one_eq_top
-  mul_mem := mul_mem_pow_add M
+  mul_mem := DartLean.PIRNilDomain.mul_mem_pow M
   degree := degree M
   degree_one := (degree_good M 1).degree_unique hM Good.one
   degree_mul := fun s t => (degree_good M (s * t)).degree_unique hM

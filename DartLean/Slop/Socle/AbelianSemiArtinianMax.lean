@@ -136,7 +136,7 @@ variable {T : Type u} [Ring T]
 theorem P_148_left_of_P_177_right_of_trivial_idempotents (hsa : P_177.right T)
     (hid : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1) : P_148.left T := by
   intro M _ _ hnt
-  have hT : IsLeftTNilpotent (Ring.jacobson T) := T_555 hsa
+  have hT : IsLeftTNilpotent (Ring.jacobson T) := isLeftTNilpotent_iff_old.mpr (T_555 hsa)
   have hidop : ∀ e : Tᵐᵒᵖ, IsIdempotentElem e → e = 0 ∨ e = 1 := by
     intro e he
     have he' : IsIdempotentElem e.unop := by

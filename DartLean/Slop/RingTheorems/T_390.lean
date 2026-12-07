@@ -26,7 +26,7 @@ Proof: `exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent` in `DartLean/
 theorem T_390_perfect_imp_max : P_82.left R → P_148.left R := by
   dsimp [P_82, P_148, RingProperty.left]
   rintro ⟨hsemi, hT⟩ M _ _ hnt
-  exact exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent hsemi hT M
+  exact exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent hsemi (isLeftTNilpotent_iff_old.mpr hT) M
 
 /-- DART `LOG_000390`: *"ring is perfect on the right `<==>` ring is π-regular AND ring is max
 ring on the right AND ring is orthogonally finite."*
@@ -74,7 +74,8 @@ theorem T_390_mirror : P_82.left R ↔ P_46 R ∧ P_148.left R ∧ P_39 R := by
   · rintro ⟨hsemi, hT⟩
     refine ⟨?_, ?_, T_593 (R := R) hsemi⟩
     · -- `perfect ⟹ π-regular`, via Dischinger's hard step
-      have hperf : IsLeftPerfectRing R := isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hsemi, hT⟩
+      have hperf : IsLeftPerfectRing R :=
+        isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hsemi, isLeftTNilpotent_iff_old.mpr hT⟩
       exact isPiRegular_of_exists_pow_eq_pow_succ_mul
         (IsLeftPerfectRing.exists_pow_eq_pow_succ_mul hperf)
     · -- `perfect ⟹ left max ring`: Lam (23.16) + semisimplicity of `R ⧸ J(R)`.

@@ -45,23 +45,6 @@ namespace PrimeGoldieMaxPrimitive
 
 variable {A : Type u} [Ring A]
 
-/-- An injective left module is divisible by every element with zero left annihilator. -/
-theorem exists_smul_eq {E : Type u} [AddCommGroup E] [Module A E] [Module.Injective A E]
-    {c : A} (hc : ∀ r : A, r * c = 0 → r = 0) (e : E) : ∃ e' : E, c • e' = e := by
-  have hinj : Function.Injective (LinearMap.toSpanSingleton A A c) := by
-    intro r s hrs
-    have : (r - s) * c = 0 := by
-      simp only [LinearMap.toSpanSingleton_apply, smul_eq_mul] at hrs
-      rw [sub_mul, hrs, sub_self]
-    exact sub_eq_zero.mp (hc _ this)
-  obtain ⟨h, hh⟩ := Module.Injective.extension_property (R := A) (M := E) (P := A) (P' := A) _ hinj
-    (LinearMap.toSpanSingleton A E e)
-  refine ⟨h 1, ?_⟩
-  have := congrArg (fun φ => φ 1) hh
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.toSpanSingleton_apply,
-    one_smul] at this
-  rw [← this, ← map_smul, smul_eq_mul, mul_one]
-
 /-- **A left max ring in which every nonzero two-sided ideal contains an element with zero left
 annihilator is left primitive.** -/
 theorem P_74_left [Nontrivial A] (h148 : P_148.left A)
@@ -92,7 +75,7 @@ theorem P_74_left [Nontrivial A] (h148 : P_148.left A)
   have : Nontrivial (E ⧸ N) := IsSimpleModule.nontrivial A _
   obtain ⟨v, hv⟩ := exists_ne (0 : E ⧸ N)
   obtain ⟨e, rfl⟩ := N.mkQ_surjective v
-  obtain ⟨e', he'⟩ := exists_smul_eq hc e
+  obtain ⟨e', he'⟩ := Module.Injective.exists_smul_eq hc e
   apply hv
   rw [← he', map_smul]
   exact hcI _

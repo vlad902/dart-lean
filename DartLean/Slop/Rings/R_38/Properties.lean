@@ -73,7 +73,7 @@ theorem P_63_right_R_38 (prm : R_38.Param.{u}) : P_63.right (R_38 prm) := by
   have e : (R_38 prm)ᵐᵒᵖ ≃+* SkewSquareZero.Dual prm.k :=
     (RingEquiv.op (R_38EquivOpDual prm)).trans (RingEquiv.opOp _).symm
   refine P_63.well_defined e.symm (SkewSquareZero.isArtinianRing_dual_iff.mpr ?_)
-  rw [iterateAction_phi_eq]
+  rw [phi_powersMulSemiringAction]
   exact prm.finiteDimensional
 
 end
@@ -105,7 +105,7 @@ theorem not_P_76_right_R_38 (prm : R_38.Param.{u}) : ¬ P_76.right (R_38 prm) :=
     (RingEquiv.op (R_38EquivOpDual prm)).trans (RingEquiv.opOp _).symm
   refine SkewSquareZero.not_dual_ideal_total ?_ (P_76.well_defined e h)
   refine SkewSquareZero.not_surjective_of_one_lt_finrank ?_
-  rw [iterateAction_phi_eq]
+  rw [phi_powersMulSemiringAction]
   exact prm.one_lt_finrank
 
 end

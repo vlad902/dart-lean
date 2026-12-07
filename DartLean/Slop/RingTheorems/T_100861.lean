@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Divisibility.PIRBlocksHelpers
 public import DartLean.Slop.Distributive.BezoutSerial
 public import DartLean.RingProperties.P_67.Def
+public import DartLean.Slop.CSContinuous.CSHalving
 
 @[expose] public section
 
@@ -37,11 +38,6 @@ namespace BezoutKasch
 open PIRSerial ContKasch
 
 variable {R : Type u} [Ring R]
-
-/-- If `x f = x` then `R x ≤ R f`. -/
-theorem span_le_span_of_mul_eq {x f : R} (h : x * f = x) : Ideal.span {x} ≤ Ideal.span {f} := by
-  rw [Ideal.span_le, Set.singleton_subset_iff]
-  exact Ideal.mem_span_singleton'.mpr ⟨x, h⟩
 
 variable [IsBezout R] [IsArtinianRing (R ⧸ Ring.jacobson R)]
 

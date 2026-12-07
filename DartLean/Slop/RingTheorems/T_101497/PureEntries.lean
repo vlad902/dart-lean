@@ -4,6 +4,8 @@ public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Distributive.SerialHelpers
 public import DartLean.Slop.Divisibility.PIRSerial
 public import DartLean.Slop.RingProperties.P_106.Def
+public import DartLean.Slop.Divisibility.LeftOrePrincipalRight
+public import DartLean.Slop.Distributive.OreDomainDistributive
 
 @[expose] public section
 
@@ -23,9 +25,7 @@ variable {R : Type u} [Ring R]
 
 abbrev ann (a : R) : Ideal R := leftAnnihilator {a}
 
-abbrev rightSpan (a : R) : Ideal Rᵐᵒᵖ := Ideal.span {op a}
-
-theorem mem_rightSpan {a x : R} : op x ∈ rightSpan a ↔ ∃ r : R, x = a * r := by
+theorem mem_rightSpan {a x : R} : op x ∈ DartLean.LeftOrePRI.rs a ↔ ∃ r : R, x = a * r := by
   constructor
   · intro hx
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hx
@@ -33,19 +33,19 @@ theorem mem_rightSpan {a x : R} : op x ∈ rightSpan a ↔ ∃ r : R, x = a * r 
   · rintro ⟨r, rfl⟩
     exact Ideal.mem_span_singleton'.mpr ⟨op r, rfl⟩
 
-abbrev overlap (a b : R) : Ideal Rᵐᵒᵖ := rightSpan a ⊓ rightSpan b
+abbrev overlap (a b : R) : Ideal Rᵐᵒᵖ := DartLean.LeftOrePRI.rs a ⊓ DartLean.LeftOrePRI.rs b
 
 abbrev overlapAnn (a b : R) : Ideal R :=
   leftAnnihilator (unop '' (overlap a b : Set Rᵐᵒᵖ))
 
 abbrev Pure {ι : Type*} (e : ι → R) (a : R) : Prop := ∃ j, a * e j = a
 
-theorem row_of_mem_rightSpan {e a x : R} (ha : e * a = a) (hx : op x ∈ rightSpan a) :
+theorem row_of_mem_rightSpan {e a x : R} (ha : e * a = a) (hx : op x ∈ DartLean.LeftOrePRI.rs a) :
     e * x = x := by
   obtain ⟨r, rfl⟩ := mem_rightSpan.mp hx
   rw [← mul_assoc, ha]
 
-theorem ann_le_of_mem_rightSpan {a p : R} (hp : op p ∈ rightSpan a) : ann a ≤ ann p := by
+theorem ann_le_of_mem_rightSpan {a p : R} (hp : op p ∈ DartLean.LeftOrePRI.rs a) : ann a ≤ ann p := by
   obtain ⟨r, rfl⟩ := mem_rightSpan.mp hp
   intro x hx
   rw [mem_leftAnnihilator_singleton, ← mul_assoc, mem_leftAnnihilator_singleton.mp hx, zero_mul]
@@ -75,7 +75,7 @@ theorem overlapAnn_eq (hIN : P_106.right R) {a b : R} (h : ann a ≤ ann b) :
   · intro x hx
     have hx' : ∀ y ∈ overlap a b, y * op x = 0 := fun y hy =>
       unop_injective (hx y.unop ⟨y, hy, rfl⟩)
-    obtain ⟨r, s, hr, hs, heq⟩ := (hIN (rightSpan a) (rightSpan b) (op x)).mp hx'
+    obtain ⟨r, s, hr, hs, heq⟩ := (hIN (DartLean.LeftOrePRI.rs a) (DartLean.LeftOrePRI.rs b) (op x)).mp hx'
     have hra : r.unop ∈ ann a := mem_leftAnnihilator_singleton.mpr
       (congrArg unop (hr _ (Ideal.mem_span_singleton_self _)))
     have hsb : s.unop ∈ ann b := mem_leftAnnihilator_singleton.mpr
@@ -85,10 +85,10 @@ theorem overlapAnn_eq (hIN : P_106.right R) {a b : R} (h : ann a ≤ ann b) :
     exact (ann b).add_mem (h hra) hsb
   · rintro x hx _ ⟨p, hp, rfl⟩
     exact mem_leftAnnihilator_singleton.mp
-      (ann_le_of_mem_rightSpan (show op p.unop ∈ rightSpan b from by simpa using hp.2) hx)
+      (ann_le_of_mem_rightSpan (show op p.unop ∈ DartLean.LeftOrePRI.rs b from by simpa using hp.2) hx)
 
 theorem overlapAnn_comm (a b : R) : overlapAnn a b = overlapAnn b a := by
-  change leftAnnihilator (unop '' ((rightSpan a ⊓ rightSpan b : Ideal Rᵐᵒᵖ) : Set Rᵐᵒᵖ)) = _
+  change leftAnnihilator (unop '' ((DartLean.LeftOrePRI.rs a ⊓ DartLean.LeftOrePRI.rs b : Ideal Rᵐᵒᵖ) : Set Rᵐᵒᵖ)) = _
   rw [inf_comm]
 
 /-- A compressed multiplier fixing a nonzero pure product has a left inverse in its corner.
@@ -204,10 +204,6 @@ theorem pure_compare {ι : Type*} {e : ι → R} (he : ∀ i, IsIdempotentElem (
     exact Or.inr (compare_ordered (he i) (hcu i) (hcu k) hb ha hk
       (by simp only [h, mul_assoc, (he k).eq]) hp0 hbs har hhs hor.symm)
 
-theorem mul_column_mem {I : Ideal Rᵐᵒᵖ} {p : R} (hp : op p ∈ I) (x : R) :
-    op (p * x) ∈ I :=
-  I.mul_mem_left (op x) hp
-
 theorem annihilates_of_components {ι : Type*} [Fintype ι] {e : ι → R}
     (he : ∑ j, e j = 1) {x y : R} (h : ∀ j, x * (y * e j) = 0) : x * y = 0 := by
   calc
@@ -222,13 +218,13 @@ private theorem principal_row_of_pure_compare {ι : Type*} [Fintype ι] {e : ι 
   classical
   have hz : Pure e 0 := ⟨i, zero_mul _⟩
   have hgen (x : R) (hx : e i * x = x) :
-      ∃ a, e i * a = a ∧ Pure e a ∧ op a ∈ rightSpan x ∧ op x ∈ rightSpan a := by
+      ∃ a, e i * a = a ∧ Pure e a ∧ op a ∈ DartLean.LeftOrePRI.rs x ∧ op x ∈ DartLean.LeftOrePRI.rs a := by
     suffices hs : ∀ s : Finset ι, ∃ a, e i * a = a ∧ Pure e a ∧
-        op a ∈ rightSpan x ∧ ∀ j ∈ s, op (x * e j) ∈ rightSpan a by
+        op a ∈ DartLean.LeftOrePRI.rs x ∧ ∀ j ∈ s, op (x * e j) ∈ DartLean.LeftOrePRI.rs a by
       obtain ⟨a, ha, hap, hax, hcomp⟩ := hs Finset.univ
       refine ⟨a, ha, hap, hax, ?_⟩
       have heq : x = ∑ j, x * e j := by rw [← Finset.mul_sum, he.complete, mul_one]
-      have hm := (rightSpan a).sum_mem (t := Finset.univ)
+      have hm := (DartLean.LeftOrePRI.rs a).sum_mem (t := Finset.univ)
         (fun j hj => hcomp j hj)
       exact heq ▸ (by simpa only [← MulOpposite.opAddEquiv_apply, ← map_sum] using hm)
     intro s
@@ -239,9 +235,9 @@ private theorem principal_row_of_pure_compare {ι : Type*} [Fintype ι] {e : ι 
       let b := x * e j
       have hb : e i * b = b := by change _ = x * e j; rw [← mul_assoc, hx]
       have hbp : Pure e b := ⟨j, by change (x * e j) * e j = _; rw [mul_assoc, (he.idem j).eq]⟩
-      have hbx : op b ∈ rightSpan x := mem_rightSpan.mpr ⟨e j, rfl⟩
+      have hbx : op b ∈ DartLean.LeftOrePRI.rs x := mem_rightSpan.mpr ⟨e j, rfl⟩
       rcases hcmp a b ha hb hap hbp with ⟨r, hr⟩ | ⟨r, hr⟩
-      · have hab : rightSpan a ≤ rightSpan b :=
+      · have hab : DartLean.LeftOrePRI.rs a ≤ DartLean.LeftOrePRI.rs b :=
           (Ideal.span_singleton_le_iff_mem _).mpr (mem_rightSpan.mpr ⟨r, hr⟩)
         refine ⟨b, hb, hbp, hbx, fun k hk => ?_⟩
         rcases Finset.mem_insert.mp hk with rfl | hk

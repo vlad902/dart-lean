@@ -62,7 +62,7 @@ end R_21
 @[dart_ring_property]
 theorem not_P_27_R_21 (prm : R_21.Param.{u}) : ¬ P_27 (R_21 prm) := by
   have hφ : Function.Injective (SkewPolynomial.φ : prm.k →+* prm.k) := by
-    rw [iterateAction_phi_eq]
+    rw [phi_powersMulSemiringAction]
     exact R_21.param_σ_injective prm
   refine StableRangeRefute.not_isStableRange1_of_witness (R := R_21 prm)
     (SkewPolynomial.X : SkewPolynomial prm.k) (1 + SkewPolynomial.X * SkewPolynomial.X)
@@ -83,16 +83,16 @@ left cell is proved here, matching DaRT exactly — there is no discrepancy to r
 `R_21 prm = SkewPolynomial prm.k` is a domain (already an instance on `R_21`, `prm.k` being a
 division ring and `prm.σ` injective), and a left principal ideal ring by
 `SkewPolynomial.isPrincipalIdealRing_of_injective`, which needs `Function.Injective
-(SkewPolynomial.φ : prm.k →+* prm.k)`.  Under the `r21Action prm := iterateAction prm.σ` instance
+(SkewPolynomial.φ : prm.k →+* prm.k)`.  Under the `r21Action prm := prm.σ.powersMulSemiringAction` instance
 that gives `R_21 prm` its ring structure, `SkewPolynomial.φ = prm.σ`
-(`DartLean.iterateAction_phi_eq`), so this reduces to `R_21.param_σ_injective`. -/
+(`DartLean.phi_powersMulSemiringAction`), so this reduces to `R_21.param_σ_injective`. -/
 
 @[dart_ring_property]
 theorem P_65_left_R_21 (prm : R_21.Param.{u}) : P_65.left (R_21 prm) := by
   dsimp only [P_65, RingProperty.left]
   refine ⟨inferInstance, ?_⟩
   have hφ : Function.Injective (SkewPolynomial.φ : prm.k →+* prm.k) := by
-    rw [iterateAction_phi_eq]
+    rw [phi_powersMulSemiringAction]
     exact R_21.param_σ_injective prm
   exact SkewPolynomial.isPrincipalIdealRing_of_injective hφ
 
@@ -102,11 +102,11 @@ section
 
 theorem R_21.phi_injective (prm : R_21.Param.{u}) :
     Function.Injective (SkewPolynomial.φ : prm.k →+* prm.k) := by
-  rw [iterateAction_phi_eq]; exact R_21.param_σ_injective prm
+  rw [phi_powersMulSemiringAction]; exact R_21.param_σ_injective prm
 
 theorem R_21.phi_not_surjective (prm : R_21.Param.{u}) :
     ¬ Function.Surjective (SkewPolynomial.φ : prm.k →+* prm.k) := by
-  rw [iterateAction_phi_eq]; exact R_21.param_σ_not_surjective prm
+  rw [phi_powersMulSemiringAction]; exact R_21.param_σ_not_surjective prm
 
 /-- **`RING_000021` is left primitive (`PROP_000074`)**: `k` with `x` acting by `σ` is a faithful
 simple left `k[x; σ]`-module; every nonzero ideal contains some `xᵈ`, which acts nontrivially
@@ -173,7 +173,7 @@ theorem not_P_94_right_R_21 (prm : R_21.Param.{u}) : ¬ P_94.right (R_21 prm) :=
     push Not at hcon
     refine R_21.param_σ_not_surjective prm fun c => ?_
     obtain ⟨e, he⟩ := hcon c
-    rw [iterateAction_phi_eq] at he
+    rw [phi_powersMulSemiringAction] at he
     exact ⟨e, he⟩
   have hnz : ∀ z : R_21 prm, z ≠ 0 → MulOpposite.op z ∈ nonZeroDivisors (R_21 prm)ᵐᵒᵖ := by
     intro z hz

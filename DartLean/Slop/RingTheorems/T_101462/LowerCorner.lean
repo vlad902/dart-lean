@@ -88,7 +88,7 @@ theorem lowerCorner_P109 (hzero : ∀ r : S, (1 - e) * r * e = 0) (hQC : IsQC S 
     refine ⟨⟨x.val, Ideal.mem_span_singleton'.mpr ⟨x.val, Corner.val_mul he x⟩⟩, ?_⟩
     exact Subtype.ext (hF _)
   let E := (Submodule.orderIsoMapComapOfBijective F hbij).symm
-  have hD := QCTypes.isQC_sub hQC (isCompl_span_singleton_idempotent he)
+  have hD := QCTypes.isQC_sub hQC (IsIdempotentElem.isCompl_span_singleton_one_sub he)
   have hS (X : Submodule he.Corner he.Corner) : IsSummand X ↔ IsSummand (E X) := by
     constructor
     · rintro ⟨Y, hY⟩
@@ -110,8 +110,8 @@ theorem lowerCorner_P109 (hzero : ∀ r : S, (1 - e) * r * e = 0) (hQC : IsQC S 
       apply (hS _).mpr
       rw [E.map_sup]
       apply hD.c3 _ _
-        ((hS _).mp ⟨_, isCompl_span_singleton_idempotent ha⟩)
-        ((hS _).mp ⟨_, isCompl_span_singleton_idempotent hb⟩)
+        ((hS _).mp ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub ha⟩)
+        ((hS _).mp ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hb⟩)
       rw [disjoint_iff, ← E.map_inf, hab, E.map_bot]
   exact P_109.well_defined (RingEquiv.opOp he.Corner) hc
 

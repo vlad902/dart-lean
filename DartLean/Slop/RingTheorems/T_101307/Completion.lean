@@ -125,7 +125,7 @@ theorem exists_filtration_le_sup_jacobson (hsp : P_25 R) :
     have hbDm : b ∈ D m := hN m (le_max_right n N) ▸ hbD
     obtain ⟨v, hv, hvπ⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).mp hbDm
     have hj : e - v ∈ J := Ideal.Quotient.eq.mp (heπ'.trans hvπ.symm)
-    obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson ((J).mul_mem_left e hj)).exists_right_inv
+    obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((J).mul_mem_left e hj)).exists_right_inv
     have heu : e * (1 - e * (e - v)) = e * v := by
       rw [mul_sub, mul_one, ← mul_assoc, he.eq, mul_sub, he.eq, sub_sub_cancel]
     apply filtration_antitone R (le_max_left n N)

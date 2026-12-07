@@ -1,8 +1,10 @@
 module
 
 public import Mathlib.FieldTheory.IsRealClosed.Basic
+public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Algebra.QuadraticDiscriminant
 public import Mathlib.FieldTheory.Galois.Sylow
+public import TauCeti.FieldTheory.RealClosure.QuadraticExtension
 
 @[expose] public section
 
@@ -13,8 +15,8 @@ public import Mathlib.FieldTheory.Galois.Sylow
 * `PolySumSq.isSumSq_eq_zero_or` — over a semireal field a nonzero sum of squares of polynomials
   has even degree and leading coefficient a sum of squares; `PolySumSq.mul_self_add_ne_zero`.
 * `mem_adjoin_of_mul_self_eq` — if `α² ∈ F`, every element of `F⟮α⟯` is `a + bα`.
-* `isAlgClosed_of_isRealClosed` — **algebraic FTA**: `F` real closed, `[L : F] = 2`, `i² = -1` in
-  `L`; then `L` is algebraically closed (Sylow intermediate fields).
+* `isAlgClosed_of_isRealClosed` — **algebraic FTA**: `F` real closed and `[L : F] = 2`; then `L`
+  is algebraically closed (TauCeti's `RealClosure.isAlgClosed_of_isQuadraticExtension`).
 -/
 
 noncomputable section
@@ -103,20 +105,6 @@ end PolySumSq
 
 end Semireal
 
-
-/-- If every element of `L` is a square (and `2 ≠ 0`), every quadratic over `L` has a root. -/
-theorem exists_isRoot_of_natDegree_eq_two {L : Type*} [Field L] [NeZero (2 : L)]
-    (hsq : ∀ z : L, IsSquare z) {p : L[X]} (hp : p.natDegree = 2) : ∃ x, p.IsRoot x := by
-  have hp0 : p ≠ 0 := by rintro rfl; simp at hp
-  have ha : p.coeff 2 ≠ 0 := by
-    rw [← hp]; exact leadingCoeff_ne_zero.mpr hp0
-  obtain ⟨s, hs⟩ := hsq (discrim (p.coeff 2) (p.coeff 1) (p.coeff 0))
-  obtain ⟨x, hx⟩ := exists_quadratic_eq_zero ha ⟨s, hs⟩
-  refine ⟨x, ?_⟩
-  rw [IsRoot, eval_eq_sum_range, hp]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero]
-  linear_combination hx
-
 /-- If `α² ∈ F`, every element of `F⟮α⟯` has the form `a + bα`. -/
 theorem mem_adjoin_of_mul_self_eq {F L : Type*} [Field F] [Field L] [Algebra F L] {α : L} {e : F}
     (he : α * α = algebraMap F L e) {y : L} (hy : y ∈ F⟮α⟯) :
@@ -148,156 +136,15 @@ theorem notMem_range_of_mul_self_eq_neg_one {L : Type*} [Field L] [Algebra F L] 
   have : c * c = -1 := (algebraMap F L).injective (by simpa using hi)
   rw [← this]; exact IsSumSq.mul_self c
 
-theorem adjoin_eq_top_of_finrank_eq_two {L : Type*} [Field L] [Algebra F L]
-    (hL : finrank F L = 2) {i : L} (hi : i * i = -1) : F⟮i⟯ = ⊤ := by
-  have : FiniteDimensional F L := Module.finite_of_finrank_eq_succ hL
-  have hne : finrank F F⟮i⟯ ≠ 1 := by
-    rw [Ne, IntermediateField.finrank_eq_one_iff]
-    intro h
-    have : i ∈ (⊥ : IntermediateField F L) := h ▸ mem_adjoin_simple_self F i
-    exact notMem_range_of_mul_self_eq_neg_one hi (mem_bot.mp this)
-  have hd : finrank F F⟮i⟯ ∣ 2 := hL ▸ Dvd.intro _ (finrank_mul_finrank F F⟮i⟯ L)
-  rcases (Nat.dvd_prime Nat.prime_two).mp hd with h | h
-  · exact absurd h hne
-  · exact eq_of_le_of_finrank_eq le_top (by rw [h, finrank_top', hL])
-
-/-- In `L = F(i)`, `F` real closed, every element is a square. -/
-theorem isSquare_of_finrank_eq_two {L : Type*} [Field L] [Algebra F L]
-    (hL : finrank F L = 2) {i : L} (hi : i * i = -1) (z : L) : IsSquare z := by
-  have hz : z ∈ F⟮i⟯ := by rw [adjoin_eq_top_of_finrank_eq_two hL hi]; trivial
-  obtain ⟨a, b, rfl⟩ := mem_adjoin_of_mul_self_eq (e := -1) (by simpa using hi) hz
-  by_cases hb : b = 0
-  · subst hb
-    rcases IsRealClosed.isSquare_or_isSquare_neg a with ⟨c, hc⟩ | ⟨c, hc⟩
-    · exact ⟨algebraMap F L c, by simp [hc]⟩
-    · refine ⟨algebraMap F L c * i, ?_⟩
-      have h' := congrArg (algebraMap F L) hc
-      simp only [map_neg, map_mul] at h'
-      simp only [map_zero, zero_mul, add_zero]
-      linear_combination -h' - (algebraMap F L c * algebraMap F L c) * hi
-  have hN : IsSquare (a * a + b * b) := by
-    rcases IsRealClosed.isSquare_or_isSquare_neg (a * a + b * b) with h | ⟨c, hc⟩
-    · exact h
-    · exfalso
-      by_cases hc0 : c = 0
-      · subst hc0
-        exact mul_self_add_isSumSq_ne_zero hb (IsSumSq.mul_self a) (by linear_combination -hc)
-      · exact mul_self_add_isSumSq_ne_zero hc0 (IsSumSq.sq_add a (IsSumSq.mul_self b))
-          (by linear_combination -hc)
-  obtain ⟨r, hr⟩ := hN
-  have key : ∀ r c : F, a * a + b * b = r * r → (a + r) / 2 = c * c →
-      IsSquare (algebraMap F L a + algebraMap F L b * i) := by
-    intro r c hr hc
-    have hc0 : c ≠ 0 := by
-      rintro rfl
-      apply hb
-      have : b * b = 0 := by linear_combination hr + 2 * (r - a) * hc
-      exact mul_self_eq_zero.mp this
-    refine ⟨algebraMap F L c + algebraMap F L (b / (2 * c)) * i, ?_⟩
-    have hd : b / (2 * c) * (2 * c) = b := div_mul_cancel₀ b (mul_ne_zero two_ne_zero hc0)
-    have h1 : c * c - (b / (2 * c)) * (b / (2 * c)) = a := by
-      have h4 : (c * c - (b / (2 * c)) * (b / (2 * c)) - a) * (4 * (c * c)) = 0 := by
-        linear_combination (-(4 * (c * c) + 4 * ((a + r) / 2) - 4 * a)) * hc - hr -
-          (b / (2 * c) * (2 * c) + b) * hd
-      have := (mul_eq_zero.mp h4).resolve_right (mul_ne_zero (by norm_num) (mul_ne_zero hc0 hc0))
-      linear_combination this
-    have h2 : 2 * c * (b / (2 * c)) = b := by field_simp
-    have h1' := congrArg (algebraMap F L) h1
-    have h2' := congrArg (algebraMap F L) h2
-    simp only [map_sub, map_mul, map_ofNat] at h1' h2'
-    linear_combination -h1' - i * h2' -
-      algebraMap F L (b / (2 * c)) * algebraMap F L (b / (2 * c)) * hi
-  rcases IsRealClosed.isSquare_or_isSquare_neg ((a + r) / 2) with ⟨c, hc⟩ | ⟨c, hc⟩
-  · exact key r c hr hc
-  · have hc0 : c ≠ 0 := by
-      rintro rfl
-      apply hb
-      have : b * b = 0 := by linear_combination hr - 2 * (r - a) * hc
-      exact mul_self_eq_zero.mp this
-    refine key (-r) (b / (2 * c)) (by linear_combination hr) ?_
-    have hd : b / (2 * c) * (2 * c) = b := div_mul_cancel₀ b (mul_ne_zero two_ne_zero hc0)
-    have h4 : ((a + -r) / 2 - b / (2 * c) * (b / (2 * c))) * (4 * (c * c)) = 0 := by
-      linear_combination -2 * (a - r) * hc - hr - (b / (2 * c) * (2 * c) + b) * hd
-    have := (mul_eq_zero.mp h4).resolve_right (mul_ne_zero (by norm_num) (mul_ne_zero hc0 hc0))
-    linear_combination this
-
-/-- A finite extension of odd degree of a real closed field is trivial. -/
-theorem finrank_eq_one_of_odd (E : Type*) [Field E] [Algebra F E] [FiniteDimensional F E]
-    (h : Odd (finrank F E)) : finrank F E = 1 := by
-  obtain ⟨α, hα⟩ := Field.exists_primitive_element F E
-  rw [← (Field.primitive_element_iff_minpoly_natDegree_eq F α).mp hα] at h ⊢
-  have hirr := minpoly.irreducible (IsIntegral.of_finite F α)
-  obtain ⟨x, hx⟩ := IsRealClosed.exists_isRoot_of_odd_natDegree h
-  exact natDegree_eq_of_degree_eq_some (degree_eq_one_of_irreducible_of_root hirr hx)
-
-/-- A finite Galois extension of a real closed field has degree a power of two. -/
-theorem exists_finrank_eq_two_pow (M : Type*) [Field M] [Algebra F M] [FiniteDimensional F M]
-    [IsGalois F M] : ∃ n, finrank F M = 2 ^ n := by
-  obtain ⟨k, m, hm, hkm⟩ := Nat.exists_eq_two_pow_mul_odd (finrank_pos (R := F) (M := M)).ne'
-  obtain ⟨E, hE⟩ := IsGalois.exists_intermediateField_finrank_pow_prime (K := F) (L := M)
-    Nat.prime_two (n := k) ⟨m, hkm⟩
-  have htower := finrank_mul_finrank F E M
-  rw [hE, hkm, mul_comm] at htower
-  have hEm : finrank F E = m := Nat.eq_of_mul_eq_mul_left (pow_pos two_pos k) htower
-  refine ⟨k, ?_⟩
-  rw [hkm, ← hEm, finrank_eq_one_of_odd E (hEm ▸ hm), mul_one]
-
-/-- A finite Galois extension `M` of a real closed field `F` receiving `L = F(i)` is `L`. -/
-theorem finrank_eq_two_of_algHom {L : Type*} [Field L] [Algebra F L] (hL : finrank F L = 2)
-    {i : L} (hi : i * i = -1) (M : Type*) [Field M] [Algebra F M] [FiniteDimensional F M]
-    [IsGalois F M] (φ : L →ₐ[F] M) : finrank F M = 2 := by
-  let _ : Algebra L M := φ.toRingHom.toAlgebra
-  have : IsScalarTower F L M := IsScalarTower.of_algebraMap_eq fun x => (φ.commutes x).symm
-  have : FiniteDimensional L M := FiniteDimensional.right F L M
-  have : IsGalois L M := IsGalois.tower_top_of_isGalois F L M
-  have : CharZero L := charZero_of_injective_algebraMap (algebraMap F L).injective
-  obtain ⟨n, hn⟩ := exists_finrank_eq_two_pow (F := F) M
-  have htower := finrank_mul_finrank F L M
-  rw [hL, hn] at htower
-  rcases n with _ | n
-  · omega
-  have hLM : finrank L M = 2 ^ n := by
-    rw [pow_succ'] at htower
-    exact Nat.eq_of_mul_eq_mul_left two_pos htower
-  rcases n with _ | n
-  · rw [hn]; rfl
-  exfalso
-  obtain ⟨E, hE⟩ := IsGalois.exists_intermediateField_finrank_pow_prime (K := L) (L := M)
-    Nat.prime_two (n := n) (by rw [hLM]; exact pow_dvd_pow 2 n.le_succ)
-  have h2 : finrank L E = 2 := by
-    have htw := finrank_mul_finrank L E M
-    rw [hE, hLM, pow_succ, mul_comm] at htw
-    exact Nat.eq_of_mul_eq_mul_left (pow_pos two_pos n) htw
-  obtain ⟨α, hα⟩ := Field.exists_primitive_element L E
-  have hdeg := (Field.primitive_element_iff_minpoly_natDegree_eq L α).mp hα
-  rw [h2] at hdeg
-  obtain ⟨x, hx⟩ := exists_isRoot_of_natDegree_eq_two (isSquare_of_finrank_eq_two hL hi) hdeg
-  have := natDegree_eq_of_degree_eq_some
-    (degree_eq_one_of_irreducible_of_root (minpoly.irreducible (IsIntegral.of_finite L α)) hx)
-  exact absurd (hdeg.symm.trans this) (by norm_num)
-
 universe u
 
 /-- **Algebraic fundamental theorem of algebra.** If `F` is real closed and `L/F` is a quadratic
-extension containing a square root `i` of `-1`, then `L` is algebraically closed. -/
-theorem isAlgClosed_of_isRealClosed {L : Type u} [Field L] [Algebra F L] (hL : finrank F L = 2)
-    {i : L} (hi : i * i = -1) : IsAlgClosed L := by
-  have : FiniteDimensional F L := Module.finite_of_finrank_eq_succ hL
-  refine IsAlgClosed.of_finiteDimensional_imp_finrank_eq_one L fun l _ _ _ => ?_
-  let _ : Algebra F l := ((algebraMap L l).comp (algebraMap F L)).toAlgebra
-  have : IsScalarTower F L l := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  have : FiniteDimensional F l := FiniteDimensional.trans F L l
-  let f : l →ₐ[F] AlgebraicClosure F := IsAlgClosed.lift
-  let M := normalClosure F l (AlgebraicClosure F)
-  have : IsGalois F M := ⟨⟩
-  let g : l →ₐ[F] M := f.codRestrict _ fun x => f.fieldRange_le_normalClosure ⟨x, rfl⟩
-  have h2 := finrank_eq_two_of_algHom hL hi M (g.comp (IsScalarTower.toAlgHom F L l))
-  have hle : finrank F l ≤ finrank F M :=
-    LinearMap.finrank_le_finrank_of_injective (f := g.toLinearMap) g.injective
-  have htower := finrank_mul_finrank F L l
-  have hpos : 0 < finrank L l := finrank_pos
-  rw [hL] at htower
-  omega
+extension, then `L` is algebraically closed (TauCeti's
+`TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension`). -/
+theorem isAlgClosed_of_isRealClosed {L : Type u} [Field L] [Algebra F L] (hL : finrank F L = 2) :
+    IsAlgClosed L := by
+  have hq : Algebra.IsQuadraticExtension F L := ⟨hL⟩
+  exact @TauCeti.RealClosure.isAlgClosed_of_isQuadraticExtension F L _ _ _ _ hq
 
 end RealClosed
 

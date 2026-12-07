@@ -32,7 +32,7 @@ variable {R : Type u} [CommRing R]
 /-- **A nil ideal `N` of a J-2 ring with `N ≤ N * N` is zero.** -/
 theorem eq_bot_of_isJ2_of_le_mul (hJ : IsJ2 R) {N : Ideal R} (hnil : ∀ x ∈ N, IsNilpotent x)
     (hle : N ≤ N * N) : N = ⊥ := by
-  have hT : IsLeftTNilpotent N := fun f hf =>
+  have hT : IsLeftTNilpotent N := isLeftTNilpotent_of_forall_ofFn fun f hf =>
     hJ.exists_prod_eq_zero_of_isNilpotent f fun i => hnil _ (hf i)
   exact eq_of_le_sup_smul (X := R) hT bot_le (by rwa [bot_sup_eq, Ideal.smul_eq_mul])
 

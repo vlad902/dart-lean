@@ -8,6 +8,7 @@ public import DartLean.Slop.Modules.PrincipalProjective
 public import DartLean.Slop.RingTheorems.T_59
 public import DartLean.Slop.RingTheorems.T_61
 public import TauCeti.Algebra.Module.Projective.Complement
+public import DartLean.Slop.CSContinuous.PInjUniformCSHelpers
 
 @[expose] public section
 
@@ -67,20 +68,6 @@ theorem mul_eq_of_mem {ι : Type*} [DecidableEq ι] {f : ι → Ideal R} (hindep
     simpa [hi, sub_eq_zero] using this
   · have := key j (Finset.mem_insert_self j s)
     simpa [hj] using this
-
-/-- A finitely generated submodule of a uniserial left ideal is cyclic. -/
-theorem exists_eq_span_of_fg {U : Ideal R}
-    (hU : ∀ J K : Ideal R, J ≤ U → K ≤ U → J ≤ K ∨ K ≤ J) (K : Ideal R) (hK : K.FG) :
-    K ≤ U → ∃ z, K = Ideal.span {z} := by
-  induction K, hK using Submodule.fg_induction with
-  | singleton x => exact fun _ => ⟨x, rfl⟩
-  | sup N₁ N₂ _ _ ih₁ ih₂ =>
-    intro hle
-    obtain ⟨z₁, rfl⟩ := ih₁ (le_sup_left.trans hle)
-    obtain ⟨z₂, rfl⟩ := ih₂ (le_sup_right.trans hle)
-    rcases hU _ _ (le_sup_left.trans hle) (le_sup_right.trans hle) with h | h
-    · exact ⟨z₂, sup_eq_right.mpr h⟩
-    · exact ⟨z₁, sup_eq_left.mpr h⟩
 
 /-- A pairwise comparable finite family of ideals has a largest member. -/
 theorem exists_max_of_chain {ι : Type*} (g : ι → Ideal R) (s : Finset ι) (hs : s.Nonempty)

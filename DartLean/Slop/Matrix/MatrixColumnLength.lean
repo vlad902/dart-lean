@@ -97,15 +97,11 @@ theorem length_matrix_eq_of_divisionRing [NeZero n] :
     (isSimpleModule_matrixModule_pi (n := n) (K := K)))]
   simp
 
-alias length_matrix_eq_of_field := length_matrix_eq_of_divisionRing
-
 /-- Transposing and applying the opposite-ring operation entrywise gives the analogous
 length formula on the right. -/
 theorem length_matrix_op_eq_of_divisionRing [NeZero n] :
     Module.length (Matrix (Fin n) (Fin n) K)ᵐᵒᵖ (Matrix (Fin n) (Fin n) K)ᵐᵒᵖ = n := by
   rw [← length_eq_of_ringEquiv (RingEquiv.mopMatrix (m := Fin n) (α := K))]
   exact length_matrix_eq_of_divisionRing
-
-alias length_matrix_op_eq_of_field := length_matrix_op_eq_of_divisionRing
 
 end DartLean

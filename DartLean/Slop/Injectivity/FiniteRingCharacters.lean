@@ -4,6 +4,7 @@ public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.LinearAlgebra.Matrix.Trace
+public import TauCeti.Algebra.Module.CharacterModule
 
 @[expose] public section
 
@@ -14,8 +15,8 @@ Frobenius ring (J. A. Wood, *Duality for modules over finite rings and applicati
 theory*, Amer. J. Math. 121 (1999) 555–575).  Mathlib's `CharacterModule` needs a commutative
 base ring, so the left module structure on `R̂ = Hom_ℤ(R, ℚ/ℤ)` is built here by hand.
 
-* `FinChar.card_hom` — `|Hom(A, ℚ/ℤ)| = |A|` for a finite abelian group `A` (via Mathlib's
-  `AddChar.card_eq` for complex characters).
+* `FinChar.Dl.card` — `|Hom(A, ℚ/ℤ)| = |A|` for a finite abelian group `A`, from TauCeti's
+  `TauCeti.natCard_characterModule`.
 * `FinChar.exists_isGen_of_isSemisimpleRing` — a semisimple ring has a *generating character*: an
   additive `ν : S → ℚ/ℤ` whose kernel contains no nonzero left ideal (Artin–Wedderburn plus
   `μ ∘ trace` on each matrix factor).
@@ -31,62 +32,6 @@ namespace FinChar
 
 /-- `ℚ/ℤ`. -/
 abbrev Q := AddCircle (1 : ℚ)
-
-/-- The inclusion `ℚ/ℤ → ℝ/ℤ`. -/
-noncomputable def toReal : Q →+ AddCircle (1 : ℝ) :=
-  QuotientAddGroup.map _ _ (Rat.castHom ℝ).toAddMonoidHom (by
-    intro q hq
-    obtain ⟨k, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hq
-    exact AddSubgroup.mem_zmultiples_iff.mpr ⟨k, by simp⟩)
-
-theorem toReal_injective : Function.Injective toReal := by
-  refine (injective_iff_map_eq_zero _).mpr fun x hx => ?_
-  induction x using QuotientAddGroup.induction_on with
-  | H q =>
-    have h : ((q : ℝ) : AddCircle (1 : ℝ)) = 0 := hx
-    rw [AddCircle.coe_eq_zero_iff] at h
-    obtain ⟨k, hk⟩ := h
-    rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_zmultiples_iff]
-    refine ⟨k, ?_⟩
-    have : ((k : ℚ) : ℝ) = (q : ℝ) := by simpa using hk
-    simpa using (Rat.cast_injective this)
-
-/-- `|Hom(A, ℚ/ℤ)| ≤ |A|` for a finite abelian group: compose with `ℚ/ℤ → S¹ ⊆ ℂ`. -/
-theorem card_hom_le (A : Type u) [AddCommGroup A] [Finite A] :
-    Finite (A →+ Q) ∧ Nat.card (A →+ Q) ≤ Nat.card A := by
-  have : Fintype A := Fintype.ofFinite A
-  let Φ : (A →+ Q) → AddChar A ℂ := fun χ =>
-    { toFun := fun a => ((AddCircle.toCircle (toReal (χ a)) : Circle) : ℂ)
-      map_zero_eq_one' := by simp
-      map_add_eq_mul' := fun a b => by simp [AddCircle.toCircle_add] }
-  have hΦ : Function.Injective Φ := by
-    intro χ χ' h
-    ext a
-    have h1 : ((AddCircle.toCircle (toReal (χ a)) : Circle) : ℂ) =
-        ((AddCircle.toCircle (toReal (χ' a)) : Circle) : ℂ) := congrArg (fun ψ : AddChar A ℂ => ψ a) h
-    exact toReal_injective (AddCircle.injective_toCircle one_ne_zero (Subtype.ext h1))
-  have hfin : Finite (A →+ Q) := Finite.of_injective Φ hΦ
-  refine ⟨hfin, ?_⟩
-  calc Nat.card (A →+ Q) ≤ Nat.card (AddChar A ℂ) := Nat.card_le_card_of_injective Φ hΦ
-    _ = Nat.card A := by rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, AddChar.card_eq]
-
-/-- **Pontryagin counting.**  `|Hom(A, ℚ/ℤ)| = |A|` for a finite abelian group `A`. -/
-theorem card_hom (A : Type u) [AddCommGroup A] [Finite A] : Nat.card (A →+ Q) = Nat.card A := by
-  obtain ⟨hfin, hle⟩ := card_hom_le A
-  refine le_antisymm hle ?_
-  let ev : A → ((A →+ Q) →+ Q) := fun a =>
-    { toFun := fun χ => χ a, map_zero' := rfl, map_add' := fun _ _ => rfl }
-  have hev : Function.Injective ev := by
-    intro a b hab
-    by_contra hne
-    obtain ⟨c, hc⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero (sub_ne_zero.mpr hne)
-    have h1 : c a = c b := congrArg (fun f : (A →+ Q) →+ Q => f c) hab
-    exact hc (by rw [map_sub]; exact sub_eq_zero.mpr h1)
-  have := card_hom_le (A →+ Q)
-  calc Nat.card A ≤ Nat.card ((A →+ Q) →+ Q) := by
-        have : Finite ((A →+ Q) →+ Q) := this.1
-        exact Nat.card_le_card_of_injective ev hev
-    _ ≤ Nat.card (A →+ Q) := this.2
 
 /-! ### Generating characters of semisimple rings -/
 
@@ -221,9 +166,9 @@ theorem baer_Dl : Module.Baer R (Dl R) := by
     rw [← map_smul]; rfl
   rw [h2, Dl.smul_apply, one_mul]
 
-theorem Dl.finite [Finite R] : Finite (Dl R) := (card_hom_le R).1
+theorem Dl.finite [Finite R] : Finite (Dl R) := inferInstanceAs (Finite (CharacterModule R))
 
-theorem Dl.card [Finite R] : Nat.card (Dl R) = Nat.card R := card_hom R
+theorem Dl.card [Finite R] : Nat.card (Dl R) = Nat.card R := TauCeti.natCard_characterModule R
 
 end FinChar
 

@@ -78,9 +78,6 @@ theorem mul_right_of_mem (he : e * e = e) (h : e * a * e = a) : a * e = a := by
   conv_lhs => rw [← h, mul_assoc, he]
   exact h
 
-theorem mem_of_mul (h₁ : e * a = a) (h₂ : a * e = a) : e * a * e = a := by
-  rw [h₁, h₂]
-
 end CornerAlgebra
 
 /-! ## Presenting a corner by a ring

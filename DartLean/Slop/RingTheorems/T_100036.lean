@@ -12,6 +12,7 @@ public import DartLean.Slop.Dimension.KrullDimZero
 public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.LocalProperties.Reduced
+public import DartLean.Slop.Excellence.NotJ2Constructions
 
 @[expose] public section
 
@@ -128,28 +129,6 @@ theorem nontrivial_of_ringClassicalKrullDim_ne_bot [Ring R]
 
 variable [CommRing R]
 
-/-- **Every element of a prime ideal of a reduced zero-dimensional commutative ring is
-annihilated by something outside that prime.**
-
-This is Goodearl's (c) ⟹ (b) step (*Von Neumann Regular Rings*, Theorem 1.16, p. 7): the
-localization `R_p` is reduced, local and still zero-dimensional, hence a field, so `a ∈ p` dies
-in `R_p`. -/
-theorem exists_notMem_mul_eq_zero_of_isReduced [IsReduced R] [Ring.KrullDimLE 0 R]
-    {p : Ideal R} [p.IsPrime] {a : R} (ha : a ∈ p) : ∃ s ∉ p, s * a = 0 := by
-  have hmin : p ∈ minimalPrimes R := p.mem_minimalPrimes_of_krullDimLE_zero
-  have : Ring.KrullDimLE 0 (Localization.AtPrime p) :=
-    Ring.KrullDimLE.of_isLocalization p hmin _
-  have hfield : IsField (Localization.AtPrime p) := Ring.KrullDimLE.isField_of_isReduced
-  have hnu : ¬ IsUnit (algebraMap R (Localization.AtPrime p) a) := fun hu =>
-    (IsLocalization.AtPrime.isUnit_to_map_iff _ p a).mp hu ha
-  have hz : algebraMap R (Localization.AtPrime p) a = 0 := by
-    by_contra hne
-    obtain ⟨b, hb⟩ := hfield.mul_inv_cancel hne
-    exact hnu ⟨⟨_, b, hb, by rw [mul_comm]; exact hb⟩, rfl⟩
-  obtain ⟨⟨s, hs⟩, hsa⟩ :=
-    (IsLocalization.map_eq_zero_iff p.primeCompl (Localization.AtPrime p) a).mp hz
-  exact ⟨s, hs, hsa⟩
-
 /-- **A reduced commutative ring of Krull dimension `0` is von Neumann regular.**
 
 Goodearl, *Von Neumann Regular Rings*, Theorem 1.16 (c) ⟹ (a), p. 7.  Given `a`, the ideal
@@ -163,7 +142,7 @@ theorem isVonNeumannRegular_of_isReduced_of_krullDimLE_zero
     obtain ⟨m, hm, hle⟩ := Ideal.exists_le_maximal _ hne
     have hmp : m.IsPrime := hm.isPrime
     have ham : a ∈ m := hle (Ideal.mem_sup_left (Ideal.mem_span_singleton_self a))
-    obtain ⟨s, hs, hsa⟩ := exists_notMem_mul_eq_zero_of_isReduced (p := m) ham
+    obtain ⟨s, hs, hsa⟩ := DartLean.NotJ2.exists_notMem_mul_eq_zero m ham
     refine hs (hle (Ideal.mem_sup_right ?_))
     exact Submodule.mem_annihilator_span_singleton _ _ |>.mpr (by simpa [smul_eq_mul] using hsa)
   obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp (htop ▸ Submodule.mem_top (x := (1 : R)))

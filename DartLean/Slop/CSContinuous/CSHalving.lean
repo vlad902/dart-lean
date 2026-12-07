@@ -8,6 +8,17 @@ public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 universe u
 
+namespace DartLean.BezoutKasch
+
+variable {R : Type u} [Ring R]
+
+/-- If `x f = x` then `R x ≤ R f`. -/
+theorem span_le_span_of_mul_eq {x f : R} (h : x * f = x) : Ideal.span {x} ≤ Ideal.span {f} := by
+  rw [Ideal.span_le, Set.singleton_subset_iff]
+  exact Ideal.mem_span_singleton'.mpr ⟨x, h⟩
+
+end DartLean.BezoutKasch
+
 namespace DartLean
 
 /-! # Goodearl 13.15 for a *continuous* regular ring, without the maximal quotient ring
@@ -52,13 +63,6 @@ directed unions with no coherence bookkeeping (`Good`, `exists_maximal_good`).
 variable {R : Type u} [Ring R]
 
 /-! ### Idempotents and the left ideals they generate -/
-
-/-- `R e ≤ R f` as soon as `e f = e`. -/
-theorem span_singleton_le_of_mul_eq {e f : R} (hf : IsIdempotentElem f) (h : e * f = e) :
-    (Ideal.span {e} : Ideal R) ≤ Ideal.span {f} := by
-  intro x hx
-  obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hx
-  exact (TauCeti.mem_span_singleton_iff_mul_eq_self hf).mpr (by rw [mul_assoc, h])
 
 /-- Orthogonality on one side already makes the two left ideals disjoint. -/
 theorem disjoint_span_of_mul_eq_zero {e f : R} (he : IsIdempotentElem e)
@@ -175,10 +179,10 @@ theorem exists_orthogonal_of_disjoint (hreg : IsVonNeumannRegular R) {e f : R}
   obtain ⟨haa, hab0⟩ := hkey a haD ha
   obtain ⟨hbb, hba0⟩ := hkey' b hbD hb
   refine ⟨a, b, haa, hbb, hab0, hba0, ?_, ?_⟩
-  · refine le_antisymm (span_singleton_le_of_mul_eq he ((TauCeti.mem_span_singleton_iff_mul_eq_self he).mp ha))
+  · refine le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq ((TauCeti.mem_span_singleton_iff_mul_eq_self he).mp ha))
       (fun z hz => ?_)
     exact (TauCeti.mem_span_singleton_iff_mul_eq_self haa).mpr (hkey z (Submodule.mem_sup_left hz) hz).1
-  · refine le_antisymm (span_singleton_le_of_mul_eq hf ((TauCeti.mem_span_singleton_iff_mul_eq_self hf).mp hb))
+  · refine le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq ((TauCeti.mem_span_singleton_iff_mul_eq_self hf).mp hb))
       (fun z hz => ?_)
     exact (TauCeti.mem_span_singleton_iff_mul_eq_self hbb).mpr (hkey' z (Submodule.mem_sup_right hz) hz).1
 
@@ -401,7 +405,7 @@ theorem exists_partial_isometry_of_matching (hreg : IsVonNeumannRegular R) (hcs 
       ∀ x : R, x * g = x → x * c = 0 → x = 0 := by
     intro c hc x hxg hxc
     by_contra hx0
-    have hK : (Ideal.span {x} : Ideal R) ≤ Ideal.span {g} := span_singleton_le_of_mul_eq hg hxg
+    have hK : (Ideal.span {x} : Ideal R) ≤ Ideal.span {g} := DartLean.BezoutKasch.span_le_span_of_mul_eq hxg
     have hKne : (Ideal.span {x} : Ideal R) ≠ ⊥ := by
       intro hcon
       exact hx0 (by simpa [hcon] using (Ideal.mem_span_singleton_self x : x ∈ Ideal.span {x}))
@@ -425,7 +429,7 @@ theorem exists_partial_isometry_of_matching (hreg : IsVonNeumannRegular R) (hcs 
     obtain ⟨h, hh, -, -, hspan⟩ := exists_isIdempotentElem_span_singleton_eq hreg (g * c)
     have hle : (Ideal.span {h} : Ideal R) ≤ Ideal.span {c} := by
       rw [← hspan]
-      exact span_singleton_le_of_mul_eq hc (by rw [mul_assoc, hc.eq])
+      exact DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [mul_assoc, hc.eq])
     have hsub : proj1 G ≤ Ideal.span {h} := by
       intro a ha
       obtain ⟨x, hx, rfl⟩ := mem_proj1.mp ha
@@ -443,7 +447,7 @@ theorem exists_partial_isometry_of_matching (hreg : IsVonNeumannRegular R) (hcs 
     obtain ⟨h, hh, -, -, hspan⟩ := exists_isIdempotentElem_span_singleton_eq hreg (g * e₂)
     have hle : (Ideal.span {h} : Ideal R) ≤ Ideal.span {e₂} := by
       rw [← hspan]
-      exact span_singleton_le_of_mul_eq he₂ (by rw [mul_assoc, he₂.eq])
+      exact DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [mul_assoc, he₂.eq])
     have hsub : proj2 G ≤ Ideal.span {h} := by
       intro a ha
       obtain ⟨x, hx, rfl⟩ := mem_proj2.mp ha
@@ -527,7 +531,7 @@ theorem exists_sqZero_mem (hreg : IsVonNeumannRegular R)
       push Not at hnab
       obtain ⟨δ, hδ, hδε, hδc⟩ := hnab
       refine ⟨δ, hδ, ?_, ?_⟩
-      · refine le_trans (span_singleton_le_of_mul_eq hε hδε) ?_
+      · refine le_trans (DartLean.BezoutKasch.span_le_span_of_mul_eq hδε) ?_
         rw [Ideal.span_le, Set.singleton_subset_iff]; exact hεM
       · by_contra hcon
         push Not at hcon
@@ -758,10 +762,10 @@ theorem exists_good_into_of_ne_bot (hreg : IsVonNeumannRegular R)
   refine exists_good_into_of_ne_bot' hreg he₁ he₂ he₃ he₁₃ hsplit hb1 hba hnogood
     (fun M' hM' hM'0 => ?_) hM hM0
   obtain ⟨p, hpM, hp0, hp2⟩ := exists_sqZero_mem hreg hsemi hw hno
-    (hM'.trans (span_singleton_le_of_mul_eq hw he₃w)) hM'0
+    (hM'.trans (DartLean.BezoutKasch.span_le_span_of_mul_eq he₃w)) hM'0
   obtain ⟨p', hp'⟩ := hreg p
   have hpw : p * w = p := (TauCeti.mem_span_singleton_iff_mul_eq_self hw).mp
-    (hM'.trans (span_singleton_le_of_mul_eq hw he₃w) hpM)
+    (hM'.trans (DartLean.BezoutKasch.span_le_span_of_mul_eq he₃w) hpM)
   refine ⟨p, p', hpM, hp0, hp2, hp'.symm, ?_⟩
   calc p * p' * w = p * (w * p') := by rw [mul_assoc, Semigroup.mem_center_iff.mp hwc p']
     _ = p * p' := by rw [← mul_assoc, hpw]
@@ -795,7 +799,6 @@ theorem no_good_inside {G : Submodule R (R × R)} {w e₁ e₂ e₃ : R}
     (hGmax : Maximal (Good (Ideal.span {w}) (Ideal.span {w})) G)
     (h1 : proj1 G ≤ Ideal.span {e₁}) (h2 : proj2 G ≤ Ideal.span {e₂})
     (he₁ : IsIdempotentElem e₁) (he₂ : IsIdempotentElem e₂) (he₃ : IsIdempotentElem e₃)
-    (hw : IsIdempotentElem w)
     (h31 : e₃ * e₁ = 0) (h32 : e₃ * e₂ = 0) (h13 : e₁ * e₃ = 0) (h23 : e₂ * e₃ = 0)
     (h21 : e₂ * e₁ = 0) (h3w : e₃ * w = e₃)
     (H : Submodule R (R × R)) (hH : Good (Ideal.span {e₃}) (Ideal.span {e₃}) H) : H = ⊥ := by
@@ -808,7 +811,7 @@ theorem no_good_inside {G : Submodule R (R × R)} {w e₁ e₂ e₃ : R}
   have hHe2 : ∀ x ∈ H, x.2 * e₃ = x.2 := fun x hx =>
     (TauCeti.mem_span_singleton_iff_mul_eq_self he₃).mp (hH.mem2 x hx)
   have he₃w' : (Ideal.span {e₃} : Ideal R) ≤ Ideal.span {w} :=
-    span_singleton_le_of_mul_eq hw h3w
+    DartLean.BezoutKasch.span_le_span_of_mul_eq h3w
   have hgood : Good (Ideal.span {w}) (Ideal.span {w}) (G ⊔ H) := by
     refine ⟨fun x hx hx1 => ?_, fun x hx hx2 => ?_, fun x hx y hy hxy => ?_,
       fun x hx => ?_, fun x hx => ?_⟩
@@ -1042,7 +1045,7 @@ theorem exists_sqZero_sum_of_no_abelian_central_summand (hreg : IsVonNeumannRegu
   -- Maximality of the first exhaustion: `R e₃` carries no matching at all.
   have hnogood : ∀ H : Submodule R (R × R),
       Good (Ideal.span {e₃}) (Ideal.span {e₃}) H → H = ⊥ :=
-    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ hw h31 h32 h13 h23 h21 h3w
+    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ h31 h32 h13 h23 h21 h3w
   -- **Second exhaustion**: match `R e₃` into `R e₁`, i.e. Goodearl's `K ≲ I`.
   have hstep : ∀ M : Ideal R, M ≤ Ideal.span {e₃} → M ≠ ⊥ →
       ∃ H' : Submodule R (R × R),
@@ -1067,7 +1070,7 @@ theorem exists_sqZero_sum_of_no_abelian_central_summand (hreg : IsVonNeumannRegu
     nth_rewrite 1 [hfdef]
     rw [show (1 - e₃) * f₂ * f = (1 - e₃) * (f₂ * f) by noncomm_ring, hf₂f, ← hfdef]
   have hspanf : (Ideal.span {f} : Ideal R) = Ideal.span {f₂} :=
-    le_antisymm (span_singleton_le_of_mul_eq hf₂ hff₂) (span_singleton_le_of_mul_eq hf hf₂f)
+    le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq hff₂) (DartLean.BezoutKasch.span_le_span_of_mul_eq hf₂f)
   have h3f : e₃ * f = 0 := by
     rw [hfdef, show e₃ * ((1 - e₃) * f₂) = (e₃ - e₃ * e₃) * f₂ by noncomm_ring, he₃.eq,
       sub_self, zero_mul]

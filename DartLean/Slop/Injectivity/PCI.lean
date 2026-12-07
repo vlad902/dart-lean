@@ -454,31 +454,6 @@ section FaithProp2
 
 variable {R : Type u} [Ring R]
 
-/-- **An injective module is divisible by every left-regular element.**
-
-If `z : R` is left regular (`r * z = 0 → r = 0`) then `r ↦ r * z` is an injective endomorphism of
-`R`, so any `R`-linear map out of `R` extends along it; applying this to `r ↦ r • m` for `m : M`
-and evaluating at `1` produces `m' : M` with `z • m' = m`.
-
-This is the module-theoretic content of Faith, *When are proper cyclics injective?*, Pacific
-J. Math. **45** (1973), Lemma 1 ("an injective module `E` is divisible by any right regular
-element"), mirrored to the left. -/
-theorem exists_smul_eq_of_injective {M : Type u} [AddCommGroup M] [Module R M]
-    (hM : Module.Injective R M) {z : R} (hz : ∀ r : R, r * z = 0 → r = 0) (m : M) :
-    ∃ m' : M, z • m' = m := by
-  have hf : Function.Injective (LinearMap.toSpanSingleton R R z) := by
-    intro r s hrs
-    simp only [LinearMap.toSpanSingleton_apply, smul_eq_mul] at hrs
-    have hsub : (r - s) * z = 0 := by rw [sub_mul, hrs, sub_self]
-    exact sub_eq_zero.1 (hz _ hsub)
-  obtain ⟨g, hg⟩ := hM.out (LinearMap.toSpanSingleton R R z) hf (LinearMap.toSpanSingleton R M m)
-  refine ⟨g 1, ?_⟩
-  have h1 := hg 1
-  simp only [LinearMap.toSpanSingleton_apply, one_smul] at h1
-  rw [← h1, ← map_smul]
-  congr 1
-  simp
-
 /-- **Faith's Lemma 1**, mirrored to the left: if `J` is a *proper* left ideal with `R ⧸ J`
 injective, then no two-sided ideal `B ≤ J` contains a left-regular element.
 
@@ -491,7 +466,8 @@ theorem exists_ne_zero_mul_eq_zero_of_le_of_injective {B J : Ideal R} [B.IsTwoSi
   push Not at hcon
   have hz' : ∀ r : R, r * z = 0 → r = 0 := fun r hr ↦ by
     by_contra hr0; exact hcon r hr0 hr
-  obtain ⟨m', hm'⟩ := exists_smul_eq_of_injective hinj hz'
+  have : Module.Injective R (R ⧸ J) := hinj
+  obtain ⟨m', hm'⟩ := Module.Injective.exists_smul_eq (n := z) hz'
     (Submodule.Quotient.mk (1 : R) : R ⧸ J)
   obtain ⟨r, rfl⟩ := Submodule.Quotient.mk_surjective J m'
   have hzero : z • (Submodule.Quotient.mk r : R ⧸ J) = 0 := by
@@ -696,7 +672,7 @@ theorem isSemisimpleRing_of_isLeftPCIRing_of_vonNeumannRegular [Nontrivial R]
     fun I hI ↦ h I fun he ↦ hI (hbot I he)
   by_cases hidem : ∃ e : R, IsIdempotentElem e ∧ e ≠ 0 ∧ e ≠ 1
   · obtain ⟨e, hei, he0, he1⟩ := hidem
-    have hcompl := isCompl_span_singleton_idempotent hei
+    have hcompl := IsIdempotentElem.isCompl_span_singleton_one_sub hei
     have hne : (Ideal.span {e} : Ideal R) ≠ ⊥ := by
       intro hb
       exact he0 (by simpa [hb] using Ideal.mem_span_singleton_self e)

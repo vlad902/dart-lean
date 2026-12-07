@@ -50,7 +50,7 @@ theorem P_148_left_R_56 (prm : R_56.Param.{u}) : P_148.left (R_56 prm) := by
     (RingHom.ker (R_56.fstRingHom prm))
     (P_148.well_defined
       (RingHom.quotientKerEquivOfSurjective (R_56.fstRingHom_surjective prm)).symm hmaxS) ?_
-  intro g hg
+  refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
   refine ⟨1, ?_⟩
   simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
   have h0 : (g 0).fst = 0 := hg 0

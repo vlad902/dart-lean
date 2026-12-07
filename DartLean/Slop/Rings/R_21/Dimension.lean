@@ -39,7 +39,7 @@ theorem R_21_krullDim_eq (prm : R_21.Param.{u}) :
     ringClassicalKrullDim (R_21 prm) = 1 := by
   change ringClassicalKrullDim (SkewPolynomial prm.k) = 1
   refine SkewKrullOne.ringClassicalKrullDim_eq_one_of_not_surjective ?_
-  rw [iterateAction_phi_eq]
+  rw [phi_powersMulSemiringAction]
   exact R_21.param_σ_not_surjective prm
 
 end DartLean

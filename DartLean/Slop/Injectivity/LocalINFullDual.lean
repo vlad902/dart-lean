@@ -42,8 +42,8 @@ theorem inf_ne_bot (h106 : P_106.left R) {B C : Ideal R} (hB : B ≠ ⊥) (hC : 
     (Ideal.mem_bot).mpr (hu.mul_left_eq_zero.mp (hb x hx)))
   have hcu : ¬ IsUnit c := fun hu => hC (eq_bot_iff.mpr fun x hx =>
     (Ideal.mem_bot).mpr (hu.mul_left_eq_zero.mp (hc x hx)))
-  have : b + c ∈ Ring.jacobson R := add_mem (mem_jac.mpr hbu) (mem_jac.mpr hcu)
-  rw [← h1, mem_jac] at this
+  have : b + c ∈ Ring.jacobson R := add_mem (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr hbu) (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr hcu)
+  rw [← h1, TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit] at this
   exact this isUnit_one
 
 /-- **Unique socle line.**  In a local left IN ring, `J z = 0` and `s₀ ≠ 0` give `z ∈ R s₀`. -/
@@ -59,7 +59,7 @@ theorem exists_eq_mul (h106 : P_106.left R) {s₀ : R} (hs0 : s₀ ≠ 0) {z : R
   obtain ⟨q, hq⟩ := Ideal.mem_span_singleton'.mp (Submodule.mem_inf.mp hw).2
   have hu : IsUnit q := by
     by_contra hn
-    exact hw0 (by rw [← hq, hz q (mem_jac.mpr hn)])
+    exact hw0 (by rw [← hq, hz q (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr hn)])
   obtain ⟨v, rfl⟩ := hu
   refine ⟨↑v⁻¹ * p, ?_⟩
   calc z = ↑v⁻¹ * (↑v * z) := by rw [← mul_assoc, Units.inv_mul, one_mul]

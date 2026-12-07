@@ -50,8 +50,17 @@ theorem finite_center_of_semisimple {S : Type u} [Ring S] [IsSemisimpleRing S]
     { toFun := e
       map_add' := e.map_add
       map_smul' := fun c a => by
+        have hec : ∀ (c : ↥(Subring.center S)) (i : Fin n),
+            ((ec c : C) i : M i) = e (c : S) i := by
+          intro c i
+          rw [show (ec c : C) = centerPiRingEquiv M (Subring.centerCongr e c) from rfl,
+            centerPiRingEquiv_apply_coe]
+          exact congrFun (Subring.centerCongr_apply_coe e c) i
         ext i j k
-        exact congrFun (congrFun (congrFun (e.map_mul (c : S) a) i) j) k }
+        change e ((c : S) * a) i j k = (((ec c : C) i : M i) * e a i) j k
+        rw [hec c i]
+        simpa only [Pi.mul_apply] using
+          congrFun (congrFun (congrFun (e.map_mul (c : S) a) i) j) k }
   have : RingHomSurjective ec.toRingHom := ⟨ec.surjective⟩
   exact (f.finite_iff_of_bijective e.bijective).mpr (Module.Finite.pi (h := hcomponents))
 

@@ -124,7 +124,7 @@ theorem extend_fixer {F Q σ : R} (hF : F * F = F) (hQ : Q * Q = Q) (hσQ : σ *
 `σ` has `σ Q = Q` and `σ F = 0` (`F` idempotent). -/
 theorem exists_sigma {F Q w : R} (hF : F * F = F) (hQ : Q * Q = Q)
     (hj : Q - Q * w * (1 - F) * Q ∈ Ring.jacobson R) : ∃ σ : R, σ * Q = Q ∧ σ * F = 0 := by
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hj
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
   have ht : Q * w * (1 - F) * Q = (u : R) * Q := by
     rw [hu, sub_mul, one_mul, sub_mul, hQ, mul_assoc (Q * w * (1 - F)) Q Q, hQ, sub_sub_cancel]
   refine ⟨Q * ↑u⁻¹ * (Q * w * (1 - F)), ?_, ?_⟩
@@ -342,7 +342,7 @@ theorem false_of_fg (hreg : IsVonNeumannRegular (R ⧸ Ring.jacobson R))
       rw [← Ideal.Quotient.eq_zero_iff_mem]
       change π (1 - a₀) = 0
       rw [map_sub, map_one, ha₀, he1, sub_self]
-    obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hJ
+    obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
     rw [sub_sub_cancel] at hu
     have h0 := (hmemK a₀).mp ha₀K
     rw [← hu] at h0
@@ -410,27 +410,28 @@ theorem isArtinianRing_of_fg_ker_mulRight (h50 : P_50 R) (h79 : P_79.right R) (h
     exists_ne_zero_of_fpf h79 hS.prop fun a ha => mem_jacobson_of_maximal hlift hreg hna hS ha
   exact false_of_fg hreg hS.prop hx0 hxS (hfg x)
 
-/-- Over a left coherent ring every left annihilator `l(x)` is finitely generated: it is the
-kernel of `R → R x`, and `R x` is finitely presented. -/
-theorem fg_ker_mulRight_of_P_87 (h87 : P_87.left R) (x : R) :
-    (LinearMap.ker (LinearMap.mulRight R x)).FG := by
-  have : Module.FinitePresentation R (Ideal.span {x} : Ideal R) :=
-    h87 _ (Submodule.fg_span_singleton x)
-  let l : R →ₗ[R] (Ideal.span {x} : Ideal R) := LinearMap.codRestrict _ (LinearMap.mulRight R x)
-    fun r => Ideal.mul_mem_left _ r (Ideal.mem_span_singleton_self x)
-  have hl : Function.Surjective l := by
-    rintro ⟨z, hz⟩
-    obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.mp hz
-    exact ⟨a, rfl⟩
-  have := Module.FinitePresentation.fg_ker l hl
-  have hk : LinearMap.ker l = LinearMap.ker (LinearMap.mulRight R x) := by
-    ext a
-    rw [LinearMap.mem_ker, LinearMap.mem_ker]
-    exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
-  rwa [hk] at this
-
 end Main
 
 end FPFSimpleTop
 
 end DartLean
+
+namespace DartLean.R_223.P87
+
+/-- **Chase**: over a ring in which every finitely generated left ideal is finitely presented,
+the left annihilator `ker (r ↦ r * b)` of any element `b` is finitely generated. -/
+theorem fg_ker_mulRight_of_coherent {R : Type*} [Ring R]
+    (h : ∀ I : Ideal R, I.FG → Module.FinitePresentation R I) (b : R) :
+    (LinearMap.ker (LinearMap.mulRight R b)).FG := by
+  set I : Ideal R := Submodule.span R {b}
+  have hfp : Module.FinitePresentation R I := h I (Submodule.fg_span_singleton b)
+  let f : R →ₗ[R] I := LinearMap.codRestrict I (LinearMap.mulRight R b)
+    (fun r => by simpa using Submodule.smul_mem I r (Submodule.mem_span_singleton_self b))
+  have hsurj : Function.Surjective f := by
+    rintro ⟨x, hx⟩
+    obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hx
+    exact ⟨a, rfl⟩
+  have := Module.FinitePresentation.fg_ker f hsurj
+  rwa [LinearMap.ker_codRestrict] at this
+
+end DartLean.R_223.P87

@@ -51,7 +51,7 @@ theorem isEssential_leftAnnihilator_of_mem_jacobson_of_p92 (hc : P_92.left R) {x
       rw [← h2, mul_sub, mul_one, h1, sub_self]
     exact Subtype.ext this
   obtain ⟨I', hI'⟩ := hC2 (LinearMap.range φ) (Ideal.span {1 - e})
-    ⟨Ideal.span {e}, (isCompl_span_singleton_idempotent he).symm⟩
+    ⟨Ideal.span {e}, (IsIdempotentElem.isCompl_span_singleton_one_sub he).symm⟩
     ⟨(LinearEquiv.ofInjective φ hφinj).symm⟩
   obtain ⟨f, hf, hfr⟩ := exists_isIdempotentElem_span_eq_of_isCompl hI'
   have hfJ : f ∈ Ring.jacobson R := by

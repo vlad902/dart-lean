@@ -1000,7 +1000,7 @@ theorem isCSRing_UT (hm : 0 < m) : IsCSRing (UT m K) := by
   have hi0 : ∀ i : Fin m, i0 ≤ i := fun i => Nat.zero_le _
   refine ⟨Ideal.span {csIdem I i0},
     ⟨Ideal.span {1 - csIdem I i0},
-      isCompl_span_singleton_idempotent (csIdem_isIdempotentElem I i0)⟩,
+      IsIdempotentElem.isCompl_span_singleton_one_sub (csIdem_isIdempotentElem I i0)⟩,
     le_span_csIdem hi0, ?_⟩
   intro J hJ hJ0 hcon
   -- a nonzero `y ∈ J` has a nonzero row, which `e_{i0 i}` moves into row `i0`, inside `I`
@@ -1069,7 +1069,7 @@ theorem baer_UT (X : Set (UT m K)) : ∃ N : Ideal (UT m K), IsCompl (leftAnnihi
       rw [hrow]
       exact hmemV.mp (flagProj_mem V (c.val i)) x hx
   rw [heq]
-  exact ⟨_, isCompl_span_singleton_idempotent (Subtype.ext (flagMat_mul_self V))⟩
+  exact ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub (Subtype.ext (flagMat_mul_self V))⟩
 
 end CS
 

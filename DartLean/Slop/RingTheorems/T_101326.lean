@@ -45,8 +45,8 @@ representation `HullSemisimpleRep.exists_rep_primeRadical` and LCC idempotents c
 from its semisimple right quotient ring); (G2) the layers `Pᵏ / Pᵏ⁺¹` have finite uniform dimension
 (`layer_finite`). -/
 
-theorem mul_mem_pow_succ {k : ℕ} {p y : R} (hp : p ∈ primeRadical R) (hy : y ∈ Pp R ^ k) :
-    p * y ∈ Pp R ^ (k + 1) := by
+theorem mul_mem_pow_succ {k : ℕ} {p y : R} (hp : p ∈ primeRadical R) (hy : y ∈ DartLean.Small.nilRad R ^ k) :
+    p * y ∈ DartLean.Small.nilRad R ^ (k + 1) := by
   rw [Ideal.IsTwoSided.pow_succ]
   exact Ideal.mul_mem_mul (TwoSidedIdeal.mem_asIdeal.mpr hp) hy
 
@@ -63,20 +63,20 @@ theorem exists_eq_mul_of_mem (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
     rw [hπ, Ideal.Quotient.eq_zero_iff_mem, TwoSidedIdeal.mem_asIdeal]
   have h86 := P_86_left_quotient hb hg
   have h11 : P_11 (R ⧸ P.asIdeal) := MarkovMaxPICore.P_11_quotient_primeRadical
-  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (Pp R)
+  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (DartLean.Small.nilRad R)
     (fun x hx => isNilpotent_of_mem_primeRadical (TwoSidedIdeal.mem_asIdeal.mp hx))
   rw [Ideal.zero_eq_bot] at hh
   -- the statement for `Pᵏ`
-  let St : ℕ → Prop := fun k => ∀ p ∈ Pp R ^ k, ∃ p' ∈ Pp R ^ k, p = p' * s
+  let St : ℕ → Prop := fun k => ∀ p ∈ DartLean.Small.nilRad R ^ k, ∃ p' ∈ DartLean.Small.nilRad R ^ k, p = p' * s
   have step : ∀ k, 1 ≤ k → St (k + 1) → St k := by
     intro k hk IH
-    set N := Pp R ^ k
-    set K : Submodule R ↥N := Submodule.comap N.subtype (Pp R ^ (k + 1))
-    have hN' : Pp R ^ (k + 1) ≤ N := Ideal.pow_le_pow_right (by omega)
+    set N := DartLean.Small.nilRad R ^ k
+    set K : Submodule R ↥N := Submodule.comap N.subtype (DartLean.Small.nilRad R ^ (k + 1))
+    have hN' : DartLean.Small.nilRad R ^ (k + 1) ≤ N := Ideal.pow_le_pow_right (by omega)
     let g : ↥N →ₗ[R] ↥N := (LinearMap.mulRight R s).restrict
       (fun y hy => Ideal.mul_mem_right s N hy)
     have hgK : K ≤ K.comap g := fun y hy => by
-      change (y : R) * s ∈ Pp R ^ (k + 1)
+      change (y : R) * s ∈ DartLean.Small.nilRad R ^ (k + 1)
       exact Ideal.mul_mem_right s _ hy
     let f := K.mapQ K g hgK
     have hf : Function.Injective f := by
@@ -87,7 +87,7 @@ theorem exists_eq_mul_of_mem (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
       have : (y : R) = p' := sub_eq_zero.mp (hs.2 _ (by
         rw [sub_mul]; exact sub_eq_zero.mpr hps))
       rw [Submodule.Quotient.mk_eq_zero]
-      change (y : R) ∈ Pp R ^ (k + 1)
+      change (y : R) ∈ DartLean.Small.nilRad R ^ (k + 1)
       rw [this]; exact hp'
     have hI : ∀ p ∈ P, ∀ m : ↥N ⧸ K, p • m = 0 := by
       intro p hp m
@@ -108,8 +108,8 @@ theorem exists_eq_mul_of_mem (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
         obtain ⟨y₂, rfl⟩ := Submodule.Quotient.mk_surjective K m₂
         simp only [← Submodule.Quotient.mk_smul] at hm
         rw [Submodule.Quotient.eq] at hm ⊢
-        change c * (y₁ : R) - c * y₂ ∈ Pp R ^ (j + 1 + 1) at hm
-        change (y₁ : R) - y₂ ∈ Pp R ^ (j + 1 + 1)
+        change c * (y₁ : R) - c * y₂ ∈ DartLean.Small.nilRad R ^ (j + 1 + 1) at hm
+        change (y₁ : R) - y₂ ∈ DartLean.Small.nilRad R ^ (j + 1 + 1)
         rw [← mul_sub] at hm
         obtain ⟨z, hz, hcz⟩ := exists_mul_eq_of_mem_pow hb hg hcP (j + 1) hm
         have : (y₁ : R) - y₂ = z := (sub_eq_zero.mp (BezoutGoldieOre.eq_zero_of_mul_eq_zero hb hg P
@@ -129,7 +129,7 @@ theorem exists_eq_mul_of_mem (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
     obtain ⟨y, hy⟩ := hsurj (Submodule.Quotient.mk ⟨p, hp⟩)
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective K y
     rw [Submodule.mapQ_apply, Submodule.Quotient.eq] at hy
-    change (y : R) * s - p ∈ Pp R ^ (k + 1) at hy
+    change (y : R) * s - p ∈ DartLean.Small.nilRad R ^ (k + 1) at hy
     obtain ⟨z, hz, hzs⟩ := IH _ hy
     refine ⟨y - z, Submodule.sub_mem _ y.property (hN' hz), ?_⟩
     rw [sub_mul, ← hzs]; abel

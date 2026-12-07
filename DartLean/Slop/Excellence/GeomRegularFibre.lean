@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_133.Def
 public import DartLean.Slop.Completion.AdicCompletionProduct
-public import DartLean.Slop.Completion.RegularCompletion
+public import TauCeti.RingTheory.AdicCompletion.LocalRing
 public import DartLean.Slop.Completion.CohenFiniteSubring
 public import DartLean.Slop.Excellence.GenericFibreDerivation
 public import Mathlib.FieldTheory.PurelyInseparable.Basic
@@ -24,8 +24,8 @@ open IsLocalRing
 
 This file collects the *assembly* steps of Grothendieck's theorem that a Noetherian complete
 local ring is a G-ring (Stacks [07PS](https://stacks.math.columbia.edu/tag/07PS)).  The
-mathematical inputs — 07NY, 07N9, 032D, 07PF/07PG, 07PH — live in
-`DartLean/Slop/Completion/RegularCompletion.lean`, `CompletionQuotient.lean`, `AdicCompletionProduct.lean`,
+mathematical inputs — 07NY, 07N9, 032D, 07PF/07PG, 07PH — live in TauCeti's
+`AdicCompletion.LocalRing`, `CompletionQuotient.lean`, `AdicCompletionProduct.lean`,
 `CohenFiniteSubring.lean`, `RegularityDerivations.lean` and `DerivationExistence*.lean`.
 -/
 
@@ -395,7 +395,7 @@ theorem genericFibreGeomRegular_of_charZero (A : Type u) [CommRing A] [IsRegular
     [CharZero A] (𝔭 : Ideal A) [𝔭.IsPrime] : GenericFibreGeomRegular A 𝔭 := by
   intro D _ _ _ _ K _ _ _ L _ _ _ _ hfin
   have : IsRegularLocalRing D := IsRegularLocalRing.of_isLocalization A 𝔭 D
-  have : IsRegularLocalRing (localCompletion D) := isRegularLocalRing_localCompletion D
+  have : IsRegularLocalRing (localCompletion D) := inferInstance
   have : IsRegularRing (localCompletion D) := isRegularRing_of_isRegularLocalRing _
   have hAD : Function.Injective (algebraMap A D) :=
     IsLocalization.injective D (𝔭.primeCompl_le_nonZeroDivisors)
@@ -429,7 +429,7 @@ theorem genericFibreGeomRegular_of_charZero_of_isRegularRing (A : Type u) [CommR
   have : IsRegularLocalRing D :=
     IsRegularLocalRing.of_ringEquiv
       (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) D).toRingEquiv
-  have : IsRegularLocalRing (localCompletion D) := isRegularLocalRing_localCompletion D
+  have : IsRegularLocalRing (localCompletion D) := inferInstance
   have : IsRegularRing (localCompletion D) := isRegularRing_of_isRegularLocalRing _
   have hAD : Function.Injective (algebraMap A D) :=
     IsLocalization.injective D (𝔭.primeCompl_le_nonZeroDivisors)
@@ -688,7 +688,7 @@ theorem genericFibreGeomRegular_charP (A : Type u) [CommRing A] [IsDomain A]
   have : IsRegularLocalRing E :=
     IsRegularLocalRing.of_ringEquiv
       (IsLocalization.algEquiv 𝔭.primeCompl (Localization.AtPrime 𝔭) E).toRingEquiv
-  have : IsRegularLocalRing (localCompletion E) := isRegularLocalRing_localCompletion E
+  have : IsRegularLocalRing (localCompletion E) := inferInstance
   have : IsRegularRing (localCompletion E) := isRegularRing_of_isRegularLocalRing _
   have : Algebra.IsAlgebraic K L := Algebra.IsAlgebraic.of_finite K L
   have : IsPurelyInseparable ↥(separableClosure K L) L :=

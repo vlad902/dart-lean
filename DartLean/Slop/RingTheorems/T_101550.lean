@@ -115,7 +115,7 @@ private theorem inf_span_ne_bot (h : P_106.left R) (h11 : P_11 R) (h38 : P_38 R)
       exact ⟨e, he0, d, hd.trans (by noncomm_ring)⟩
   have hj : a * b * d ∈ Ring.jacobson R :=
     Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ ha)
-  obtain ⟨z, hz⟩ := (isUnit_one_sub_of_mem_jacobson hj).exists_right_inv
+  obtain ⟨z, hz⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).exists_right_inv
   have hvzero : v * (1 - a * b * d) = 0 := by rw [mul_sub, mul_one, sub_eq_zero]; exact hd
   apply hv
   calc
@@ -140,7 +140,7 @@ private theorem jacobson_singular (h : P_106.left R) (h25 : P_25 R) (h11 : P_11 
     rcases hloc.mem_jacobson_or_isUnit a (one_mul a) (mul_one a) with ha | ⟨c, -, -, hc, hc'⟩
     · right
       have hb : 1 - a = b := by rw [← hab, add_comm, add_sub_cancel_right]
-      exact hb ▸ isUnit_one_sub_of_mem_jacobson ha
+      exact hb ▸ TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ha
     · exact Or.inl ⟨⟨a, c, hc, hc'⟩, rfl⟩
   have htop : spanSup l = ⊤ := by
     have hone : (1 : R) ∈ spanSup l := hsum ▸ sum_mem_spanSup l

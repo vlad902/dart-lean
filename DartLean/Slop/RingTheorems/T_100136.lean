@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
+public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section
 
@@ -25,7 +26,7 @@ Proof (left-handed core, `T_100136Aux.core`), with `S = soc(_R R)`:
   minimal left ideal; as it lies in the semisimple `S` it is `0`, and `S` essential forces
   `Z_l = 0`;
 * for `R e` minimal, `e R` is a minimal right ideal (semiprime corner argument,
-  `DartLean.SimpleInjectiveRules.isAtom_op_of_isAtom`), so each `r e R` is zero or minimal: `S ⊆ soc(R_R)`;
+  `DartLean.FPFSemiArtinian.isAtom_span_singleton_op_of_semiprime`), so each `r e R` is zero or minimal: `S ⊆ soc(R_R)`;
 * `l(S) ∩ S = 0` by semiprimeness, so `l(S) = 0`: every `x ≠ 0` has `0 ≠ x s ∈ x R ∩ S`, hence
   `soc(R_R) ⊇ S` is right essential; the right-hand nonsingularity is the left one in `Rᵐᵒᵖ`. -/
 

@@ -8,6 +8,7 @@ public import DartLean.Slop.Distributive.DistributiveMaxDuo
 public import DartLean.Slop.RingTheorems.T_74
 public import DartLean.Slop.Distributive.SerialAnnihilator
 public import DartLean.Slop.Matrix.CornerMorita
+public import DartLean.Slop.RingTheorems.T_82.Cofaithful
 
 @[expose] public section
 
@@ -114,23 +115,19 @@ theorem exists_eq_span_of_fg (hM : ∀ N₁ N₂ : Submodule B M, N₁ ≤ N₂ 
   · exact ⟨b, sup_eq_right.2 h⟩
   · exact ⟨a, sup_eq_left.2 h⟩
 
-/-- The annihilator of `y`, as a left ideal. -/
-def ann (B : Type u) [Ring B] {M : Type u} [AddCommGroup M] [Module B M] (y : M) : Ideal B :=
-  LinearMap.ker (LinearMap.toSpanSingleton B M y)
-
-theorem mem_ann {y : M} {b : B} : b ∈ ann B y ↔ b • y = 0 := Iff.rfl
+theorem mem_ann {y : M} {b : B} : b ∈ DartLean.elemAnn B y ↔ b • y = 0 := Iff.rfl
 
 /-- In a left duo ring, `y' ∈ B y` makes `ann B y ≤ ann B y'`. -/
 theorem ann_le_of_mem (hduo : ∀ I : Ideal B, I.IsTwoSided) {y y' : M}
-    (h : y' ∈ Submodule.span B {y}) : ann B y ≤ ann B y' := by
+    (h : y' ∈ Submodule.span B {y}) : DartLean.elemAnn B y ≤ DartLean.elemAnn B y' := by
   obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.1 h
   intro b hb
   rw [mem_ann, smul_smul]
-  have : b * s ∈ ann B y := (hduo (ann B y)).mul_mem_of_left s hb
+  have : b * s ∈ DartLean.elemAnn B y := (hduo (DartLean.elemAnn B y)).mul_mem_of_left s hb
   exact this
 
 /-- `B ⧸ ann y ≃ B y`. -/
-noncomputable def annEquiv (y : M) : (B ⧸ ann B y) ≃ₗ[B] Submodule.span B {y} :=
+noncomputable def annEquiv (y : M) : (B ⧸ DartLean.elemAnn B y) ≃ₗ[B] Submodule.span B {y} :=
   (LinearMap.quotKerEquivRange (LinearMap.toSpanSingleton B M y)).trans
     (LinearEquiv.ofEq _ _ (LinearMap.span_singleton_eq_range B M y).symm)
 
@@ -138,7 +135,7 @@ noncomputable def annEquiv (y : M) : (B ⧸ ann B y) ≃ₗ[B] Submodule.span B 
 kernel as a map `X → B ⧸ ann y`. -/
 theorem exists_quot {X : Type u} [AddCommGroup X] [Module B X] (f : X →ₗ[B] M) (y : M)
     (hy : LinearMap.range f = Submodule.span B {y}) :
-    ∃ g : X →ₗ[B] B ⧸ ann B y, ∀ x, g x = 0 ↔ f x = 0 := by
+    ∃ g : X →ₗ[B] B ⧸ DartLean.elemAnn B y, ∀ x, g x = 0 ↔ f x = 0 := by
   have hmem : ∀ x, f x ∈ Submodule.span B {y} := fun x => hy ▸ LinearMap.mem_range_self f x
   refine ⟨(annEquiv y).symm.toLinearMap.comp (f.codRestrict _ hmem), fun x => ?_⟩
   simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
@@ -151,13 +148,13 @@ a uniserial Noetherian module has only finitely many element annihilators. -/
 theorem finite_ann [IsNoetherianRing B] (hduo : ∀ I : Ideal B, I.IsTwoSided)
     (hB : ∀ I J : Ideal B, I ≤ J ∨ J ≤ I) [IsNoetherian B M]
     (hM : ∀ N₁ N₂ : Submodule B M, N₁ ≤ N₂ ∨ N₂ ≤ N₁) :
-    (Set.range (ann B : M → Ideal B)).Finite := by
+    (Set.range (DartLean.elemAnn B : M → Ideal B)).Finite := by
   classical
-  set s := Set.range (ann B : M → Ideal B)
+  set s := Set.range (DartLean.elemAnn B : M → Ideal B)
   have hc : IsChain (· < ·) s := fun I _ J _ hIJ =>
     (hB I J).imp (fun h => lt_of_le_of_ne h hIJ) (fun h => lt_of_le_of_ne h hIJ.symm)
   let := hc.linearOrder
-  have hy : ∀ μ : s, ∃ y : M, ann B y = μ.val := fun μ => μ.property
+  have hy : ∀ μ : s, ∃ y : M, DartLean.elemAnn B y = μ.val := fun μ => μ.property
   choose y hyμ using hy
   have hanti : StrictAnti fun μ : s => Submodule.span B {y μ} := by
     intro μ ν hμν
@@ -304,7 +301,7 @@ theorem hasDCC (hB : ∀ I J : Ideal B, I ≤ J ∨ J ≤ I) (hduo : ∀ I : Ide
     simp only [hr] at h2
     omega
   -- the finitely many annihilators strictly above `I`
-  set S : Set (Ideal B) := {μ | ∃ y : B ⧸ I, μ = ann B y ∧ I < μ}
+  set S : Set (Ideal B) := {μ | ∃ y : B ⧸ I, μ = DartLean.elemAnn B y ∧ I < μ}
   have hS : S.Finite := (finite_ann hduo hB (quot_chain hB I)).subset fun μ ⟨y, hy, _⟩ =>
     ⟨y, hy.symm⟩
   have hSdcc : ∀ μ ∈ S, HasDCC μ := fun μ ⟨_, _, hlt⟩ => ih μ hlt
@@ -317,17 +314,17 @@ theorem hasDCC (hB : ∀ I J : Ideal B, I ≤ J ∨ J ≤ I) (hduo : ∀ I : Ide
         (IsNoetherian.noetherian (LinearMap.range f'))
       obtain ⟨m₀, hm₀⟩ : y ∈ LinearMap.range f' := hy ▸ Submodule.mem_span_singleton_self y
       obtain ⟨c, hc, hcm⟩ := htors (T + s) (Nat.le_add_right T s) m₀.val m₀.property
-      have hcy : c ∈ ann B y := by
+      have hcy : c ∈ DartLean.elemAnn B y := by
         rw [mem_ann, ← hm₀]
         change c • f m₀.val = 0
         rw [← map_smul]
         exact hf hcm
       have hcP : c ∉ P := fun h => hPtop ((Ideal.eq_top_iff_one P).2 (hc.1 1 (by simpa using h)))
-      have hlt : P < ann B y :=
-        (hB (ann B y) P).elim (fun h => absurd (h hcy) hcP)
+      have hlt : P < DartLean.elemAnn B y :=
+        (hB (DartLean.elemAnn B y) P).elim (fun h => absurd (h hcy) hcP)
           fun h => lt_of_le_of_ne h fun h' => hcP (h' ▸ hcy)
       obtain ⟨g, hg⟩ := exists_quot f' y hy
-      refine ⟨ann B y, ⟨y, rfl, lt_of_le_of_lt hIP hlt⟩, g, fun z hz => ?_, fun h => hfx ?_⟩
+      refine ⟨DartLean.elemAnn B y, ⟨y, rfl, lt_of_le_of_lt hIP hlt⟩, g, fun z hz => ?_, fun h => hfx ?_⟩
       · exact (hg z).2 (hf hz)
       · exact (hg x).1 h
   refine ⟨T + s₀, fun t ht => ?_⟩
@@ -469,7 +466,7 @@ theorem dcc_lAnn (h77 : P_77.left R) [IsNoetherianRing R] (S : ℕ → Set R) (h
         · exact Or.inl (key a b r hr)
         · exact Or.inr (key b a r hr)
     set Sl : Set (Ideal he.Corner) :=
-      ⋃ i, Set.range (ann he.Corner : ↥(colSub he (x i)) → Ideal he.Corner)
+      ⋃ i, Set.range (DartLean.elemAnn he.Corner : ↥(colSub he (x i)) → Ideal he.Corner)
     have hSl : Sl.Finite := Set.finite_iUnion fun i => finite_ann hduo hBA (hchM i)
     obtain ⟨T, hT⟩ := stable_of_finite hSl (fun μ _ => hasDCC hBA hduo μ)
       (fun t => rowSub he (lAnn (S t))) (fun a b hab w hw => lAnn_anti (hS hab) hw)
@@ -499,7 +496,7 @@ theorem dcc_lAnn (h77 : P_77.left R) [IsNoetherianRing R] (S : ℕ → Set R) (h
         obtain ⟨y, hy⟩ :=
           exists_eq_span_of_fg (B := he.Corner) (M := ↥(colSub he (x i))) (hchM i) hfg
         obtain ⟨g, hg⟩ := exists_quot φ y hy
-        refine ⟨ann he.Corner y, Set.mem_iUnion.2 ⟨i, y, rfl⟩, g, fun z hz => ?_, fun h => hi ?_⟩
+        refine ⟨DartLean.elemAnn he.Corner y, Set.mem_iUnion.2 ⟨i, y, rfl⟩, g, fun z hz => ?_, fun h => hi ?_⟩
         · refine (hg z).2 (Subtype.ext (Subtype.ext ?_))
           change z.val * s * x i = 0
           rw [show z.val * s = 0 from hz s hs, zero_mul]

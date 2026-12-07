@@ -10,6 +10,7 @@ public import DartLean.Slop.Completion.AdicCompletionLinearlyCompact
 public import DartLean.Slop.RingTheorems.T_531
 public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.Data.Nat.Choose.Multinomial
+public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 
 @[expose] public section
 
@@ -192,6 +193,6 @@ theorem MP_13_P_164 : MP_13 P_164 := fun {R} _ I _ _ h => by
   obtain ⟨⟨_, h171⟩, ⟨_, h173⟩⟩ := T_531.mpr h
   have e := adicCompletionEquivOfP_170 h171 I
   refine T_531.mp ⟨⟨inferInstance, P_170.well_defined e (P_170_left_quotient h171 _)⟩,
-    P_173.well_defined e ⟨inferInstance, DartLean.Kaplansky.preValuationRing_quotient _⟩⟩
+    P_173.well_defined e ⟨inferInstance, TauCeti.PreValuationRing.instPreValuationRingQuotientIdeal_tauCeti _⟩⟩
 
 end DartLean

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.OreExtension.OrePolynomial
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.OreExtension.SkewPolynomialDegree
 public import DartLean.Slop.OreExtension.SkewPolynomialMap
 public import Mathlib.Algebra.Field.ULift
@@ -280,9 +280,9 @@ theorem rho_sigma (a : Base k) : rho (sigma a) = sigma (rho a) := by
 reads its endomorphism off.  Registered on `Base k` — our own type — so it leaks nowhere. -/
 @[instance_reducible]
 noncomputable instance instBaseAction : MulSemiringAction (Multiplicative ℕ) (Base k) :=
-  iterateAction sigma
+  sigma.powersMulSemiringAction
 
-theorem phi_eq_sigma : (SkewPolynomial.φ : Base k →+* Base k) = sigma := rfl
+theorem phi_eq_sigma : (SkewPolynomial.φ : Base k →+* Base k) = sigma := phi_powersMulSemiringAction sigma
 
 /-- **Cozzens' `D = 𝔨[Y; σ]`**, the twisted polynomial ring in `Y` over `𝔨`.
 

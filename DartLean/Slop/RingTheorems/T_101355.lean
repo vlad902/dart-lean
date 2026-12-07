@@ -117,7 +117,7 @@ theorem col {ι : Type*} [Fintype ι] {f : ι → S} (hfi : ∀ l, IsIdempotentE
   by_cases hinj : ∀ y : S, y * e = y → y * t = 0 → y = 0
   · -- `S t ≅ S e` is a summand, hence `S t = S e`
     have hD : IsCompl (Ideal.span {e} : Ideal S) (Ideal.span {1 - e}) :=
-      isCompl_span_singleton_idempotent he
+      IsIdempotentElem.isCompl_span_singleton_one_sub he
     let F := (LinearMap.mulRight S t).domRestrict (Ideal.span {e} : Ideal S)
     have hFinj : Function.Injective F := by
       rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
@@ -201,7 +201,7 @@ theorem core {ι κ : Type*} [Fintype ι] [Fintype κ] {f : ι → S}
   have key : ∀ i, ∃ c, b * e i = a * c := by
     intro i
     have hε : IsIdempotentElem (e i) := he.idem i
-    have hD := isCompl_span_singleton_idempotent hε
+    have hD := IsIdempotentElem.isCompl_span_singleton_one_sub hε
     have hRI := relInj_of_isSummand hQC (A := Ideal.span {1 - e i}) (B := Ideal.span {e i})
       ⟨_, hD⟩ hD.disjoint.symm
     obtain ⟨φ, hφ⟩ := exists_map a (b * e i)

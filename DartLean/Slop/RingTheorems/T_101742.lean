@@ -45,7 +45,7 @@ private theorem orth_span_of_sqFree_central {e f : R} (he : IsIdempotentElem e)
       rwa [map_smul, hx] at hh
     exact (TauCeti.mem_span_singleton_iff_mul_eq_self he).mpr
       ((Semigroup.mem_center_iff.mp hc y).trans hey)
-  exact hsq X Y hXe hYe ((isCompl_span_singleton_idempotent hf).disjoint.mono hX hY) hXY
+  exact hsq X Y hXe hYe ((IsIdempotentElem.isCompl_span_singleton_one_sub hf).disjoint.mono hX hY) hXY
 
 private theorem injective_corner_of_relInj {v : R} (hv : IsIdempotentElem v)
     (hc : v ∈ Set.center R)

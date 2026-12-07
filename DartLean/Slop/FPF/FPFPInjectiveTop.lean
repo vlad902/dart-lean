@@ -275,7 +275,7 @@ theorem injective_of_rotationCondition (hfpf : P_79.{u}.left R) (hpi : P_95.left
         refine ⟨LinearMap.mulRight R (unop c) ∘ₗ θ, ?_⟩
         rw [LinearMap.comp_apply, LinearMap.mulRight_apply, ha, smul_eq_mul, unop_mul] }
   obtain ⟨x, ⟨θ, hθx⟩, hx⟩ := hr n d L hd fun i k hk => hθ i k hk
-  obtain ⟨u, hu⟩ : IsUnit x := by simpa using isUnit_one_sub_of_mem_jacobson hx
+  obtain ⟨u, hu⟩ : IsUnit x := by simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hx
   refine ⟨LinearMap.toSpanSingleton R R (↑u⁻¹ : R) ∘ₗ θ, fun s => ?_⟩
   rw [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply,
     show j s = s • j 1 by rw [← map_smul, smul_eq_mul, mul_one], map_smul, hθx, unop_op, ← hu,

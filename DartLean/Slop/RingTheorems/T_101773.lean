@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.FPF.FPFSimpleTop
 public import DartLean.Slop.RingProperties.P_72.Def
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -56,7 +57,7 @@ private theorem finite_left_annihilator (h : P_72.left R) (F : Finset R) :
 theorem T_101773 : P_72.left R ∧ P_87.right R → P_72.right R := by
   classical
   rintro ⟨hRickart, hCoherent⟩ x
-  obtain ⟨F, hF⟩ := FPFSimpleTop.fg_ker_mulRight_of_P_87 hCoherent x
+  obtain ⟨F, hF⟩ := DartLean.R_223.P87.fg_ker_mulRight_of_coherent hCoherent x
   let K := LinearMap.ker (LinearMap.mulRight Rᵐᵒᵖ x)
   change Submodule.span _ (F : Set Rᵐᵒᵖ) = K at hF
   change ∃ p, IsCompl K p
@@ -84,7 +85,7 @@ theorem T_101773 : P_72.left R ∧ P_87.right R → P_72.right R := by
       change ((1 - op e) * x).unop = (0 : R)
       simp [mul_sub, hxe]
   rw [hgen]
-  exact ⟨_, isCompl_span_singleton_idempotent hg⟩
+  exact ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hg⟩
 
 /-- Right Rickart and left coherent rings are left Rickart. -/
 theorem T_101773_mirror : P_72.right R ∧ P_87.left R → P_72.left R :=

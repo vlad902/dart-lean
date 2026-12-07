@@ -6,6 +6,7 @@ public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingTheorems.T_75
 public import DartLean.Slop.Radicals.FisherNilSubring
+public import DartLean.Slop.RingTheorems.T_101042
 
 /-! # `T_101338` — right serial ∧ left Kasch ∧ ACC on left annihilators ⟹ semiprimary
 
@@ -97,26 +98,23 @@ section Core
 
 variable {ι : Type*} (s : Finset ι) (e : ι → R)
 
-/-- Tail products `x k * x (k+1) * ⋯ * x (k+n-1)`. -/
-noncomputable def tp (x : ℕ → R) (k n : ℕ) : R := (List.ofFn fun i : Fin n => x (k + i)).prod
+theorem tp_zero (x : ℕ → R) (k : ℕ) : DartLean.LCFinCogACCP.seg x k 0 = 1 := by simp [DartLean.LCFinCogACCP.seg]
 
-theorem tp_zero (x : ℕ → R) (k : ℕ) : tp x k 0 = 1 := by simp [tp]
-
-theorem tp_succ (x : ℕ → R) (k n : ℕ) : tp x k (n + 1) = x k * tp x (k + 1) n := by
-  simp only [tp, List.ofFn_succ, List.prod_cons, Fin.val_zero, add_zero, Fin.val_succ]
+theorem tp_succ (x : ℕ → R) (k n : ℕ) : DartLean.LCFinCogACCP.seg x k (n + 1) = x k * DartLean.LCFinCogACCP.seg x (k + 1) n := by
+  simp only [DartLean.LCFinCogACCP.seg, List.ofFn_succ, List.prod_cons, Fin.val_zero, add_zero, Fin.val_succ]
   congr 2; ext i; simp only [add_assoc, add_comm 1]
 
-theorem tp_succ' (x : ℕ → R) (k n : ℕ) : tp x k (n + 1) = tp x k n * x (k + n) := by
-  simp only [tp, List.ofFn_succ', List.prod_concat, Fin.val_castSucc, Fin.val_last]
+theorem tp_succ' (x : ℕ → R) (k n : ℕ) : DartLean.LCFinCogACCP.seg x k (n + 1) = DartLean.LCFinCogACCP.seg x k n * x (k + n) := by
+  simp only [DartLean.LCFinCogACCP.seg, List.ofFn_succ', List.prod_concat, Fin.val_castSucc, Fin.val_last]
 
-theorem tp_eq_zero_mono (x : ℕ → R) {p : R} {k n N : ℕ} (h : p * tp x k n = 0) (hN : n ≤ N) :
-    p * tp x k N = 0 := by
+theorem tp_eq_zero_mono (x : ℕ → R) {p : R} {k n N : ℕ} (h : p * DartLean.LCFinCogACCP.seg x k n = 0) (hN : n ≤ N) :
+    p * DartLean.LCFinCogACCP.seg x k N = 0 := by
   induction N, hN using Nat.le_induction with
   | base => exact h
   | succ N _ ih => rw [tp_succ', ← mul_assoc, ih, zero_mul]
 
 /-- `p` survives every tail product from position `k`. -/
-def Good (x : ℕ → R) (p : R) (k : ℕ) : Prop := ∀ n, p * tp x k n ≠ 0
+def Good (x : ℕ → R) (p : R) (k : ℕ) : Prop := ∀ n, p * DartLean.LCFinCogACCP.seg x k n ≠ 0
 
 theorem exists_good (hsum : ∑ i ∈ s, e i = 1) (x : ℕ → R) {p : R} {k : ℕ}
     (h : Good x p k) : ∃ i ∈ s, Good x (p * e i) k := by
@@ -126,7 +124,7 @@ theorem exists_good (hsum : ∑ i ∈ s, e i = 1) (x : ℕ → R) {p : R} {k : �
   simp only [Good, ne_eq, not_forall, not_not] at hne
   choose! n hn using hne
   apply h (s.sup n)
-  calc p * tp x k (s.sup n) = ∑ i ∈ s, p * e i * tp x k (s.sup n) := by
+  calc p * DartLean.LCFinCogACCP.seg x k (s.sup n) = ∑ i ∈ s, p * e i * DartLean.LCFinCogACCP.seg x k (s.sup n) := by
         rw [← Finset.sum_mul, ← Finset.mul_sum, hsum, mul_one]
     _ = 0 := Finset.sum_eq_zero fun i hi =>
         tp_eq_zero_mono x (hn i hi) (Finset.le_sup hi)
@@ -142,7 +140,7 @@ theorem isLeftTNilpotent (hacc : P_89.left R) (hsum : ∑ i ∈ s, e i = 1)
     (hk : ∀ i ∈ s, e i ≠ 0 → ∃ v : R, v ≠ 0 ∧ e i * v = v ∧ ∀ j ∈ J, j * v = 0) :
     IsLeftTNilpotent J := by
   classical
-  intro x hxJ
+  refine isLeftTNilpotent_of_forall_ofFn fun x hxJ => ?_
   by_contra hne
   push Not at hne
   -- essentiality inside each `e i R`
@@ -166,7 +164,7 @@ theorem isLeftTNilpotent (hacc : P_89.left R) (hsum : ∑ i ∈ s, e i = 1)
     | succ n =>
       rw [one_mul]
       convert hne n using 2
-      simp [tp]
+      simp [DartLean.LCFinCogACCP.seg]
   obtain ⟨i0, hi0, hg0⟩ := exists_good s e hsum x hgood0
   rw [one_mul] at hg0
   -- choice of the next idempotent

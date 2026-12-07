@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_79.Def
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import DartLean.Slop.FPF.FPFPiRegularPatch
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 
@@ -220,7 +221,7 @@ include hJ
 theorem exists_not_isNilpotent_mul_left {z : S} (hz : z ≠ 0) : ∃ w, ¬ IsNilpotent (w * z) := by
   obtain ⟨w, hw⟩ := exists_not_isNilpotent_mul hJ hz
   refine ⟨w, fun ⟨k, hk⟩ => hw ⟨k + 1, ?_⟩⟩
-  rw [mul_pow_succ_eq, hk, mul_zero, zero_mul]
+  rw [DartLean.mul_pow_succ_eq_mul_pow_mul, hk, mul_zero, zero_mul]
 
 /-- Semiprimeness: `x S x = 0 ⇒ x = 0`. -/
 theorem eq_zero_of_mul_mul {x : S} (h : ∀ t, x * t * x = 0) : x = 0 := by
@@ -229,14 +230,6 @@ theorem eq_zero_of_mul_mul {x : S} (h : ∀ t, x * t * x = 0) : x = 0 := by
   exact hw ⟨2, by rw [pow_two, ← mul_assoc, h w, zero_mul]⟩
 
 end Basic
-
-theorem pow_mul_of_mul {x h : S} (hx : x * h = x) {n : ℕ} (hn : 0 < n) : x ^ n * h = x ^ n := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  rw [pow_succ, mul_assoc, hx]
-
-theorem mul_pow_of_mul {x h : S} (hx : h * x = x) {n : ℕ} (hn : 0 < n) : h * x ^ n = x ^ n := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  rw [pow_succ', ← mul_assoc, hx]
 
 theorem pow_mem {K : TwoSidedIdeal S} {x : S} (hx : x ∈ K) {n : ℕ} (hn : 0 < n) : x ^ n ∈ K := by
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
@@ -257,14 +250,14 @@ theorem exists_idem_mul_ne_zero {K : TwoSidedIdeal S} {h z v : S} (hh : IsIdempo
     rintro ⟨k, hk⟩
     apply ht
     refine ⟨k + 1, ?_⟩
-    rw [show t * (z * v) = (t * z) * v by rw [mul_assoc], mul_pow_succ_eq, ← hxdef, hk,
+    rw [show t * (z * v) = (t * z) * v by rw [mul_assoc], DartLean.mul_pow_succ_eq_mul_pow_mul, ← hxdef, hk,
       mul_zero, zero_mul]
   have hxK : x ∈ K := by rw [hxdef]; exact K.mul_mem_left _ _ (K.mul_mem_left _ _ hz)
   have hxh : x * h = x := by rw [hxdef, mul_assoc, mul_assoc t, hzh']
   have hhx : h * x = x := by rw [hxdef, ← mul_assoc, hv]
   obtain ⟨b, n, hn, hb⟩ := h46 x
-  have hxnh := pow_mul_of_mul hxh hn
-  have hhxn := mul_pow_of_mul hhx hn
+  have hxnh := DartLean.corner_pow_mul hxh hn
+  have hhxn := DartLean.corner_mul_pow hhx hn
   have key : x ^ n * (h * b * h) * x ^ n = x ^ n := by
     calc x ^ n * (h * b * h) * x ^ n = (x ^ n * h) * b * (h * x ^ n) := by simp only [mul_assoc]
       _ = x ^ n := by rw [hxnh, hhxn, hb]
@@ -386,8 +379,8 @@ theorem exists_mul_eq_of_min {q x : S} (hq : IsMinIdem q) (hx : x * q = x) (hx0 
   have hqa : q * a = a := by rw [hadef, ← mul_assoc, hqi.eq]
   have haq : a * q = a := by rw [hadef, mul_assoc, mul_assoc t, huq]
   obtain ⟨b, n, hn, hb⟩ := h46 a
-  have hanq := pow_mul_of_mul haq hn
-  have hqan := mul_pow_of_mul hqa hn
+  have hanq := DartLean.corner_pow_mul haq hn
+  have hqan := DartLean.corner_mul_pow hqa hn
   obtain ⟨g, hgdef⟩ : ∃ g, g = q * b * q * a ^ n := ⟨_, rfl⟩
   have hgi : IsIdempotentElem g := by
     rw [IsIdempotentElem]
@@ -732,7 +725,7 @@ theorem run (h79 : P_79.{u}.left R) (h46 : P_46 R) [Countable R] {L : R}
     ∃ p : 𝒮, IsIdempotentElem p ∧ p ∈ KL L ∧ Stuck (KL L) p ∧
       (¬ Stuck (KL L) (π L) → ∃ q, IsMinIdem q ∧ q ∈ KL L) := by
   classical
-  have hJ : Ring.jacobson 𝒮 = ⊥ := FPFPiRegularNil.jacobson_quotient_eq_bot
+  have hJ : Ring.jacobson 𝒮 = ⊥ := (Ring.jacobson_quotient_jacobson R)
   have h46S : P_46 𝒮 := FPFPiRegularNil.P_46_quotient h46
   have : Countable 𝒮 := Function.Surjective.countable Ideal.Quotient.mk_surjective
   obtain ⟨en, hen⟩ := exists_surjective_nat 𝒮
@@ -941,7 +934,7 @@ theorem exists_lift (h46 : P_46 R) {q : 𝒮} (hq : IsIdempotentElem q) :
 theorem exists_good_of_not_central (h79 : P_79.{u}.left R) (h46 : P_46 R) [Countable R]
     {e l : 𝒮} (he : IsIdempotentElem e) (hec : ∀ x, x * e = e * x) (hl : IsIdempotentElem l) (hle : e * l * e = l)
     (hlc : ¬ ∀ x, x * l = l * x) : ∃ c, Good e c := by
-  have hJ : Ring.jacobson 𝒮 = ⊥ := FPFPiRegularNil.jacobson_quotient_eq_bot
+  have hJ : Ring.jacobson 𝒮 = ⊥ := (Ring.jacobson_quotient_jacobson R)
   have h46S : P_46 𝒮 := FPFPiRegularNil.P_46_quotient h46
   obtain ⟨L, hL, rfl⟩ := exists_lift h46 hl
   have hLK : π L ∈ KL L := mk_mem_imageIdeal (TwoSidedIdeal.subset_span rfl)
@@ -965,7 +958,7 @@ theorem exists_good_of_not_central (h79 : P_79.{u}.left R) (h46 : P_46 R) [Count
 in the socle. -/
 theorem exists_good (h79 : P_79.{u}.left R) (h46 : P_46 R) [Countable R] {e : 𝒮}
     (he : IsIdempotentElem e) (hec : ∀ x, x * e = e * x) (he0 : e ≠ 0) : ∃ c, Good e c := by
-  have hJ : Ring.jacobson 𝒮 = ⊥ := FPFPiRegularNil.jacobson_quotient_eq_bot
+  have hJ : Ring.jacobson 𝒮 = ⊥ := (Ring.jacobson_quotient_jacobson R)
   have h46S : P_46 𝒮 := FPFPiRegularNil.P_46_quotient h46
   by_contra hno
   refine no_descent h79 h46

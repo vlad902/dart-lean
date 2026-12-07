@@ -60,9 +60,9 @@ theorem MP_14_P_115 : MP_14 P_115 := by
   exact ⟨inferInstance, PowerSeries.isRegularLocalRing_of_isRegularLocalRing⟩
 
 /-- **`MP_13` (adic completion) is TRUE for `P_115` (regular local).**  DART-unrecorded.  For a
-regular local `R` and any proper `I`, `R̂_I` is Noetherian, local and flat over `R` with closed
-fibre the residue field, so it is regular by the flat local criterion
-(`isRegularLocalRing_adicCompletion_of_ne_top`, `DartLean/Slop/Completion/RegularCompletionIdeal.lean`). -/
+regular local `R` and any proper `I`, `R̂_I` is a regular local ring by Stacks 07NY
+(`isRegularLocalRing_adicCompletion_of_ne_top`, `DartLean/Slop/Completion/RegularCompletionIdeal.lean`,
+itself TauCeti's `AdicCompletion.isRegularLocalRing_iff`). -/
 @[dart_metaproperty]
 theorem MP_13_P_115 : MP_13 P_115 := by
   intro R _ I _ hI hR

@@ -43,7 +43,7 @@ theorem exists_unit_solution (hduo : P_84.left R) (hchain : P_76.right R) :
       exact ⟨t.unop, congrArg unop ht⟩
     have hcol (k : Fin p) : ∃ t, t * a = A k j₀ := by
       obtain ⟨t, ht⟩ := hent k j₀
-      exact Ideal.mem_span_singleton'.mp (ht ▸ mul_mem_span_of_P_84_left hduo a t)
+      exact Ideal.mem_span_singleton'.mp (ht ▸ DartLean.DuoDistributive.mul_mem_span_of_duo hduo a t)
     choose r hr using hcol
     choose c hc using fun u : Fin n => hent k₀ (j₀.succAbove u)
     let B : Fin p → Fin n → R := fun k u => A k (j₀.succAbove u) - r k * A k₀ (j₀.succAbove u)

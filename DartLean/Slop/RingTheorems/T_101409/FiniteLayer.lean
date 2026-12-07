@@ -39,16 +39,16 @@ private theorem mul_notMem_of_nonzero_classes {n : ℕ} (hn : P ^ n ≠ ⊥) (hP
   have hallY (z : R) (hz : z ∈ P ^ j) : x * z ∈ P ^ (i + j + 1) := by
     by_cases hz' : z ∈ P ^ (j + 1)
     · rw [Nat.add_assoc]
-      exact FPFAdicLeading.mul_mem_pow_add P hx hz'
+      exact DartLean.PIRNilDomain.mul_mem_pow P hx hz'
     obtain ⟨a, b, ha, hb, he⟩ := H.common_right_multiple j hjn hP hy hz hy0 hz'
-    apply H.right_regular (i + j) hijn hP (FPFAdicLeading.mul_mem_pow_add P hx hz) hb
+    apply H.right_regular (i + j) hijn hP (DartLean.PIRNilDomain.mul_mem_pow P hx hz) hb
     rw [mul_assoc, ← he, ← mul_assoc]
     exact Ideal.mul_mem_right _ _ hxy
   have hall (w : R) (hw : w ∈ P ^ i) (z : R) (hz : z ∈ P ^ j) :
       w * z ∈ P ^ (i + j + 1) := by
     by_cases hw' : w ∈ P ^ (i + 1)
     · rw [show i + j + 1 = i + 1 + j by omega]
-      exact FPFAdicLeading.mul_mem_pow_add P hw' hz
+      exact DartLean.PIRNilDomain.mul_mem_pow P hw' hz
     obtain ⟨a, b, ha, hb, he⟩ := H.common_right_multiple i hin hP hx hw hx0 hw'
     obtain ⟨v, hv, hvz⟩ := H.left_divides hb (j - 1) z (by rwa [Nat.sub_add_cancel hj])
     rw [Nat.sub_add_cancel hj] at hv
@@ -174,7 +174,7 @@ theorem right_surjective_layer {n i : ℕ}
     obtain ⟨z, rfl⟩ := mk_surjective P i z
     have hzy : z.val * y ∈ P ^ n := by
       rw [← Nat.add_sub_of_le hin.le]
-      exact FPFAdicLeading.mul_mem_pow_add P z.property hy
+      exact DartLean.PIRNilDomain.mul_mem_pow P z.property hy
     obtain ⟨c, hc, hcz⟩ := H.left_torsion_terminal (by omega) hP hn hmax _ hzy
     have hczL : c * z.val ∈ L := mem_leftAnnihilator_singleton.mpr (by rw [mul_assoc, hcz])
     have hU' := hG ⟨c * z.val, hczL⟩

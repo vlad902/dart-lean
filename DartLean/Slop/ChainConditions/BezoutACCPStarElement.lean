@@ -325,9 +325,11 @@ theorem exists_covBy_of_not_le_smul (T : Ideal A) [T.IsTwoSided]
       rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]
       exact Submodule.smul_mem_smul ht Submodule.mem_top
   let _ := hTor.module
-  obtain ⟨hss, hnil⟩ := hT.isLeftPerfectRing
+  have hnil : IsLeftTNilpotent (Ring.jacobson (A ⧸ T)) := hT.isLeftPerfectRing.isLeftTNilpotent
   obtain ⟨C', hC'⟩ := exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent
-    (R := A ⧸ T) inferInstance hnil (N ⧸ L)
+    (R := A ⧸ T)
+    (isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mp
+      hT.isLeftPerfectRing.isSemisimpleRing) hnil (N ⧸ L)
   have h1 : IsCoatom (Submodule.comap hTor.semilinearMap C') :=
     (Submodule.isCoatom_comap_iff (f := hTor.semilinearMap) Function.surjective_id).mpr hC'
   have h2 : IsCoatom (Submodule.comap L.mkQ (Submodule.comap hTor.semilinearMap C')) :=

@@ -19,34 +19,6 @@ namespace DartLean
 
 /-! ## `MP_2` (matrix rings) and `MP_1` (Morita) — **REFUTED** -/
 
-/-! ## `MP_12` (polynomial rings) and `MP_14` (power series) — **REFUTED**
-
-DART-unrecorded.  Witness `M₂(ℤ)` (`DartLean/Slop/Annihilators/MatrixIntBaer.lean`), the same one that refutes
-`MP_12`/`MP_14` for `P_7`: `M₂(ℤ)` is left Rickart (Small: `ℤ` is semihereditary,
-`isLeftRickartRing_matrix`), while in `M₂(ℤ)[X] ≅ M₂(ℤ[X])` and `M₂(ℤ)⟦X⟧ ≅ M₂(ℤ⟦X⟧)` the left
-annihilator `ker (· * A)` of `A = !![X, 0; -2, 0]` is not a direct summand (`2, X` coprime but not
-comaximal, `MatrixAnnihilator.not_exists_isCompl`).  Lam, *Lectures on Modules and Rings*, GTM
-**189**, (7.55)/(7.63). -/
-
-/-- `M₂(ℤ)` is left Rickart. -/
-theorem P_72_left_matrix_intU.{u} :
-    P_72.left (Matrix (Fin 2) (Fin 2) MatrixIntBaer.IntU.{u}) :=
-  T_100045Aux.p_72_left_iff_isLeftRickartRing.mpr
-    (isLeftRickartRing_matrix MatrixIntBaer.isLeftSemihereditaryRing_intU 2)
-
-@[dart_metaproperty]
-theorem not_MP_14_P_72.{u} : ¬ MP_14.{u} P_72 := fun h => by
-  have h2 : P_72.left (Matrix (Fin 2) (Fin 2) (PowerSeries MatrixIntBaer.IntU.{u})) :=
-    P_72.well_defined (matrixPowerSeriesRingEquiv (Fin 2) MatrixIntBaer.IntU.{u}).symm
-      (h P_72_left_matrix_intU)
-  obtain ⟨p, hp⟩ := h2 (MatrixAnnihilator.A (PowerSeries.C (2 : MatrixIntBaer.IntU.{u}))
-    PowerSeries.X)
-  rw [MatrixAnnihilator.ker_mulRight_A] at hp
-  exact MatrixAnnihilator.not_exists_isCompl _ _
-    (MatrixIntBaer.hcop_C_X MatrixIntBaer.two_ne_zero_intU)
-    (fun h0 => MatrixIntBaer.two_ne_zero_intU.{u} (by simpa using congrArg PowerSeries.constantCoeff h0))
-    (MatrixIntBaer.hone_C_X MatrixIntBaer.not_isUnit_two_intU) ⟨p, hp⟩
-
 /-- **`MP_13` fails for `P_72`** (Rickart).  DART-unrecorded.  Witness: the domain
 `R = ℤ + ℤX + X²ℚ[X]` completed at `(2)` (`DartLean/Slop/Rings/R_100190/AdicSquareZeroWitness.lean`): `X² ∈ 2ⁿR`
 for every `n` while `X ∉ 2R`, so the image of `X` is a nonzero square-zero element of `R̂`, which a

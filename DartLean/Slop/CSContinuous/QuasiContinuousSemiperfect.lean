@@ -151,7 +151,7 @@ theorem exists_corner_leftInv_of_p83 (hco : P_83.left S) {e a : S} (hei : IsIdem
     (hker : (Ideal.span {e} : Ideal S) ⊓ leftAnnihilator {a} = ⊥) :
     ∃ b : S, e * b = b ∧ b * e = b ∧ b * a = e := by
   have hcompl : IsCompl (Ideal.span {e} : Ideal S) (Ideal.span {(1 : S) - e}) :=
-    isCompl_span_singleton_idempotent hei
+    IsIdempotentElem.isCompl_span_singleton_one_sub hei
   set u : S := a + 1 - e with hu
   have hue : u * e = a := by
     rw [hu, sub_mul, add_mul, one_mul, hae, hei.eq]
@@ -267,7 +267,7 @@ theorem exists_mul_eq_of_annSplit_principal (h : IsAnnSplitRing S) {e : S}
     have hsv : s * v = 0 := hann s hsw
     rw [← hs, mul_sub, hsw, hsv, sub_zero]
   obtain ⟨D, hBD, hDmax⟩ := exists_maximal_disjoint_of_le (a := B) (b := M₂) hdisj
-  have hcompl : IsCompl M₂ (Ideal.span {e}) := (isCompl_span_singleton_idempotent hei).symm
+  have hcompl : IsCompl M₂ (Ideal.span {e}) := (IsIdempotentElem.isCompl_span_singleton_one_sub hei).symm
   obtain ⟨g, hg, hM₂g, hDg⟩ := exists_isIdempotentElem_of_maximal_disjoint h hDmax
     (IkedaNakayama.maximal_disjoint_symm hcompl hDmax)
   have hwvD : w - v ∈ D := hBD (Ideal.mem_span_singleton_self _)
@@ -390,7 +390,7 @@ theorem isSemiperfectRing_and_jacobson_le_singular (h : IsAnnSplitRing S)
         have hxeq : c * x * a * x = x := by
           calc c * x * a * x = c * (x * a * x) := by simp [mul_assoc]
             _ = x := hc
-        have hunit : IsUnit ((1 : S) - c * x * a) := isUnit_one_sub_of_mem_jacobson hjac
+        have hunit : IsUnit ((1 : S) - c * x * a) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hjac
         have hzero : ((1 : S) - c * x * a) * x = 0 := by rw [sub_mul, one_mul, hxeq, sub_self]
         obtain ⟨u, hu⟩ := hunit.exists_left_inv
         have : x = 0 := by
@@ -411,7 +411,7 @@ theorem isSemiperfectRing_and_jacobson_le_singular (h : IsAnnSplitRing S)
           (w := x * a * b) (v := x) (by rw [mul_assoc, hib.eq]) hxb hann
         have hjac : a * b * d ∈ Ring.jacobson S :=
           Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _ ha)
-        have hunit : IsUnit ((1 : S) - a * b * d) := isUnit_one_sub_of_mem_jacobson hjac
+        have hunit : IsUnit ((1 : S) - a * b * d) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hjac
         have hzero : x * ((1 : S) - a * b * d) = 0 := by
           rw [mul_sub, mul_one]
           rw [sub_eq_zero]

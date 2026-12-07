@@ -10,6 +10,7 @@ public import DartLean.Slop.Socle.SocleDivisionQuotient
 public import DartLean.Slop.Socle.Brauer
 public import DartLean.Slop.Modules.SemisimpleCancellation
 public import DartLean.Slop.Socle.IsotypicBlocks
+public import DartLean.Slop.ChainConditions.BezoutNilSupports
 
 @[expose] public section
 
@@ -67,7 +68,7 @@ theorem defect_of_hull [IsBezout R] {Q : Type u} [Ring Q] (π : R →+* Q)
     (hm : (M.comap π).IsMaximal) (hD : HullData (M.comap π) I f u)
     (hf : π f = 0) :
     ∃ a b c : Q, a * b = 1 ∧ (1 - b * a) * c ∉ M := by
-  obtain ⟨z, k, l, p, q, hk, hl, hz⟩ := BezoutNonsingularOre.left_bezout_pair (1 - f) u
+  obtain ⟨z, k, l, p, q, hk, hl, hz⟩ := DartLean.BezoutNilSupports.exists_left_gcd (inferInstance) (1 - f) u
   have huf : u * f = u := hD.mul_f u hD.u_mem
   have hu : π u = 0 := by rw [← huf, map_mul, hf, mul_zero]
   have hkl : π k * π z = 1 := by rw [← map_mul, ← hk, map_sub, map_one, hf, sub_zero]

@@ -249,7 +249,7 @@ theorem exists_local_trace_cover (hF : P_79.left R) (h0 : P_48 R)
         simp only [mul_add, ← mul_assoc, add_mul]
         rw [hc k (w * r k) (Ideal.mul_mem_right _ _ hw)]
       _ = w := by rw [hsum, mul_one]
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson hJ).exists_right_inv
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ).exists_right_inv
   refine ⟨s, i * u, fun h hh => ⟨(hs h hh).1.1,
     right_ann_detects hL (hs h hh).2.1 (hs h hh).2.2 (hs h hh).1.2⟩,
     A.mul_mem_right _ _ hiA, fun w hw => ?_⟩

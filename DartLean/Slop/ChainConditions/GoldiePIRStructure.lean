@@ -412,7 +412,8 @@ theorem prime_or_isSemiprimaryRing [IsPrincipalIdealRing R]
 theorem P_176_right_of_isSemiprimaryRing {S : Type u} [Ring S] (h : IsSemiprimaryRing S) :
     P_176.right S := by
   have : IsSemiprimaryRing Sᵐᵒᵖ := (SymmetricRingProperty.symmetric_iff' S P_20).mp h
-  obtain ⟨hss, hnil⟩ := IsSemiprimaryRing.isLeftPerfectRing (R := Sᵐᵒᵖ)
+  have hnil : IsLeftTNilpotent (Ring.jacobson Sᵐᵒᵖ) :=
+    (IsSemiprimaryRing.isLeftPerfectRing (R := Sᵐᵒᵖ)).isLeftTNilpotent
   refine BezoutACCP.P_176_left_of_forall_covBy (R := Sᵐᵒᵖ) fun N hN => ?_
   have : Nontrivial N := Submodule.nontrivial_iff_ne_bot.mpr hN
   obtain ⟨C, hC⟩ := exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent

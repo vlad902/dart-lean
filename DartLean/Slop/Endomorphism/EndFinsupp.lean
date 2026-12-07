@@ -197,7 +197,7 @@ theorem jacobson_eq_bot_of_rankOne (hφ : Function.Injective φ)
     rw [map_mul, mul_apply_eq_comp, hy, rankOne_apply, smul_smul,
       mul_inv_cancel₀ hi, one_smul]
   obtain ⟨u, hu⟩ : IsUnit (1 - y * x) :=
-    isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_left _ y hx)
+    TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_left _ y hx)
   have hinv : ((u⁻¹ : Sˣ) : S) * (1 - y * x) = 1 := by rw [← hu, u.inv_mul]
   have hv0 : v = 0 := by
     have h1 : φ (((u⁻¹ : Sˣ) : S) * (1 - y * x)) v = v := by

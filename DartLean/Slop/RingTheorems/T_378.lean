@@ -15,14 +15,6 @@ namespace T_378
 
 variable {R : Type u} [Ring R]
 
-/-- The *left* form of the exchange condition, obtained from DART's (right-handed) `P_47` by
-Nicholson's left-right symmetry theorem, already proved element-wise in
-`DartLean.Slop.RingProperties.P_47.Def`: for `a + b = 1` there are `r, s` with `r * a` and `s * b`
-idempotent and `r * a + s * b = 1`. -/
-theorem leftExchange (h : P_47 R) (a b : R) (hab : a + b = 1) :
-    ∃ r s : R, IsIdempotentElem (r * a) ∧ IsIdempotentElem (s * b) ∧ r * a + s * b = 1 :=
-  P47.left_exchange_of_right hab (h a b hab)
-
 /-- If `a ∉ J(R)` then some left multiple `r * a` has `1 - r * a` **not** left invertible.
 
 `J(R)` is the intersection of the maximal left ideals (`Ring.jacobson_eq_sInf_isMaximal`), so
@@ -61,7 +53,7 @@ theorem i0_of_exchange (h : P_47 R) :
     push Not at hc
     exact hI hc
   obtain ⟨r, hr⟩ := exists_not_leftInvertible haJ
-  obtain ⟨x, y, hx, -, hsum⟩ := leftExchange h (r * a) (1 - r * a) (by abel)
+  obtain ⟨x, y, hx, -, hsum⟩ := P47.left_exchange_of_right (by abel) (h (r * a) (1 - r * a) (by abel))
   refine ⟨x * (r * a), ?_, hx, ?_⟩
   · rw [← mul_assoc]
     exact I.mul_mem_left _ haI
@@ -84,7 +76,7 @@ theorem liftRad_of_exchange (h : P_47 R) : P146.LiftRad R := by
   have hxJ : x - x * x ∈ Ring.jacobson R := by
     have := neg_mem hx
     simpa [neg_sub] using this
-  obtain ⟨r, s, he, -, hsum⟩ := leftExchange h x (1 - x) (by abel)
+  obtain ⟨r, s, he, -, hsum⟩ := P47.left_exchange_of_right (by abel) (h x (1 - x) (by abel))
   refine ⟨r * x, he, ?_⟩
   have hrx : r * x = 1 - s * (1 - x) := eq_sub_of_add_eq hsum
   -- `e - e * x = r * (x - x * x) ∈ J(R)`

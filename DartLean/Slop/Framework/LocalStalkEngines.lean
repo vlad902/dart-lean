@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.Products.PiSpectrum
 public import DartLean.Slop.Regular.VonNeumannRegular
+public import DartLean.Slop.Excellence.ExcellenceRulesBasic
 
 @[expose] public section
 
@@ -140,28 +141,13 @@ theorem isField_of_isVonNeumannRegular_of_isLocalRing {K : Type u} [CommRing K] 
   · exact absurd (by rw [hb, mul_assoc, h0, mul_zero] : a = 0) ha
   · exact ⟨b, by rw [mul_comm]; exact h1⟩
 
-/-- **Every stalk of a commutative von Neumann regular ring is a field.** -/
-theorem isField_localizationAtPrime_of_isVonNeumannRegular {B : Type u} [CommRing B]
-    (hB : IsVonNeumannRegular B) (𝔭 : Ideal B) [𝔭.IsPrime] :
-    IsField (Localization.AtPrime 𝔭) := by
-  refine isField_of_isVonNeumannRegular_of_isLocalRing fun z => ?_
-  induction z using Localization.induction_on with
-  | _ y =>
-    obtain ⟨r, s⟩ := y
-    obtain ⟨b, hb⟩ := hB r
-    refine ⟨Localization.mk (b * s) 1, ?_⟩
-    rw [Localization.mk_mul, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-    refine ⟨1, ?_⟩
-    simp only [Submonoid.coe_mul, OneMemClass.coe_one, one_mul, mul_one]
-    linear_combination ((s : B) * s) * hb
-
 /-- **The von Neumann regular `MP_11` refutation.**  If `P` holds for every field and fails for
 some nontrivial commutative von Neumann regular ring, `MP_11 P` is false. -/
 theorem not_MP_11_of_vonNeumannRegular_witness {P : RingProperty} {B : Type u} [CommRing B]
     [Nontrivial B] (hB : IsVonNeumannRegular B)
     (hfield : ∀ {K : Type u} [CommRing K], IsField K → P.toPred K)
     (hnot : ¬ P.toPred B) : ¬ MP_11 P := fun hmp =>
-  hnot (hmp fun 𝔭 => hfield (isField_localizationAtPrime_of_isVonNeumannRegular hB 𝔭))
+  hnot (hmp fun 𝔭 => hfield (DartLean.ExcellenceRulesBasic.isField_localization_of_isVonNeumannRegular hB 𝔭))
 
 /-- Von Neumann regularity transfers along ring isomorphisms (e.g. to a `ULift`). -/
 theorem IsVonNeumannRegular.of_ringEquiv {R S : Type*} [Ring R] [Ring S] (e : R ≃+* S)

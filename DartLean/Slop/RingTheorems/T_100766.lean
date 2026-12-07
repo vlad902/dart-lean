@@ -21,7 +21,8 @@ Arch. Math. 76 (2001) 406–415), and the left socle of a finite left Bezout rin
 every left ideal is finitely generated.
 
 **Proof.**  Let `R̂ = Hom_ℤ(R, ℚ/ℤ)` with `(r χ)(x) = χ(x r)`: an injective left module
-(`FinChar.baer_Dl`) of cardinality `|R|` (`FinChar.card_hom`).  Write `J = J(R)`, `R̄ = R/J`
+(`FinChar.baer_Dl`) of cardinality `|R|` (`TauCeti.natCard_characterModule`).  Write `J = J(R)`,
+`R̄ = R/J`
 (semisimple), and `soc(_R R) = R s` (Bezout).
 1. `x̄ ↦ x s` maps `R̄` onto the socle; a complement of its kernel gives an `R`-linear embedding
    `σ : soc → R̄`.  `R̄` has a generating character `ν` (Artin–Wedderburn, `μ ∘ trace` on matrix
@@ -190,8 +191,8 @@ theorem P_18_of_finite_of_isBezout : P_18 R := by
     exact congrArg (fun χ : Dl R => χ y) h1
   have : Finite (Ring.socle R) := Subtype.finite
   have hcard : Nat.card (R ⧸ J) ≤ Nat.card (Ring.socle R) := by
-    rw [← card_hom (R ⧸ J)]
-    have := (card_hom_le (R ⧸ J)).1
+    rw [← TauCeti.natCard_characterModule (R ⧸ J)]
+    have := FinChar.Dl.finite (R := R ⧸ J)
     exact Nat.card_le_card_of_injective g hg
   -- the surjection `R ⧸ J → soc` is an isomorphism
   let pS : (R ⧸ J) →ₗ[R] Ring.socle R :=

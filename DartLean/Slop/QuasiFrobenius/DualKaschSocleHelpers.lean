@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.RingTheorems.T_100168
 public import DartLean.Slop.Socle.LoewyLength
+public import DartLean.Slop.QuasiFrobenius.UtumiArtinianQF
 
 @[expose] public section
 
@@ -33,11 +34,6 @@ namespace DualKaschSocle
 open MulOpposite MinInjKasch SimpleInjectiveQF
 
 variable {R : Type u} [Ring R]
-
-/-- `1 - c * j` is a unit for `j ∈ J`. -/
-theorem isUnit_one_sub_mul {j : R} (hj : j ∈ Ring.jacobson R) (c : R) : IsUnit (1 - c * j) := by
-  have := (TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hj) (-c)
-  simpa [sub_eq_add_neg] using this
 
 /-- **Right dual ⟹ `l(J)` is essential in `_RR`** (Zhou 2002, Thm 3.2(2)), elementwise.  If
 `l(aJ) = l(a)` then right duality at the right ideal `aJ` gives `a ∈ rl(aJ) = aJ`, so `a = aj`
@@ -77,7 +73,7 @@ theorem exists_mul_ne_zero_mul_jacobson (h91 : P_91.right R) {a : R} (ha : a ≠
     rw [← op_unop y, ← op_mul, this, op_zero]
   obtain ⟨j, hj, hja⟩ := hB _ hmem
   have h0 : a * (1 - j) = 0 := by rw [mul_sub, mul_one, ← hja, unop_op, sub_self]
-  obtain ⟨u, hu⟩ := isUnit_one_sub_mul hj 1
+  obtain ⟨u, hu⟩ := UtumiQF.isUnit_one_sub_mul (s := 1) hj
   rw [one_mul] at hu
   apply ha
   calc a = a * (1 - j) * ↑u⁻¹ := by rw [← hu, mul_assoc, Units.mul_inv, mul_one]
@@ -119,7 +115,7 @@ theorem exists_mul_ne_zero_jacobson_mul (h91 : P_91.right R) (h81 : P_81.left R)
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hu
   have hvy : v * y = 0 := by simpa using hv
   have hv' : v = 1 - c * j := by rw [← huv]; abel
-  obtain ⟨w, hw⟩ := isUnit_one_sub_mul hj c
+  obtain ⟨w, hw⟩ := UtumiQF.isUnit_one_sub_mul (s := c) hj
   apply hy
   calc y = ↑w⁻¹ * (v * y) := by rw [hv', ← hw, ← mul_assoc, Units.inv_mul, one_mul]
     _ = 0 := by rw [hvy, mul_zero]
@@ -170,89 +166,13 @@ theorem P_101_left_of_P_91_right_of_P_81_left (h91 : P_91.right R) (h81 : P_81.l
 /-- The counting half of `MinInjKasch.P_81_left_of_P_25` (N-Y Theorem 3.12(1), mirrored): a
 semilocal left mininjective ring in which every maximal right ideal is `r(k)` for a minimal left
 ideal `Rk` is left Kasch.  (`P_81_left_of_P_25` gets `hex` from semiperfectness and essential
-left socle; the counting itself only needs `P_24`.) -/
+left socle; the counting itself only needs `P_24`.)  The proof is
+`MinInjKasch.P_81_left_of_P_24_of_rightAnn`. -/
 theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : MinInjective R)
     (hex : ∀ T : Ideal Rᵐᵒᵖ, T.IsMaximal →
       ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T) :
-    P_81.left R := by
-  classical
-  let cR : Ideal Rᵐᵒᵖ → Set R := fun T => {x | ∀ r : Rᵐᵒᵖ, op x * r ∈ T}
-  let tL : R → Set R := fun k => {x | ∀ r, x * r * k = 0}
-  let X : Set (Set R) := {P | ∃ T : Ideal Rᵐᵒᵖ, T.IsMaximal ∧ P = cR T}
-  let L : Set (Set R) := {P | ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ P = tL k}
-  have hXfin : X.Finite := by
-    refine (finite_setOf_coreL h24).subset ?_
-    rintro _ ⟨T, hT, rfl⟩
-    obtain ⟨m, hm, hmT⟩ := exists_isMaximal_coreL_eq h24 hT
-    exact ⟨m, hm, Set.ext fun x => (hmT x).symm⟩
-  have hLX : L ⊆ X := by
-    rintro _ ⟨k, hk, rfl⟩
-    obtain ⟨T, hT, hmT⟩ := exists_isMaximal_coreR_eq h24 (isMaximal_leftAnnihilator_of_isAtom hk)
-    refine ⟨T, hT, Set.ext fun x => ?_⟩
-    change (∀ r, x * r * k = 0) ↔ ∀ r : Rᵐᵒᵖ, op x * r ∈ T
-    rw [← hmT x]
-    simp [mul_assoc]
-  have hch : ∀ P : L, ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ (P : Set R) = tL k :=
-    fun P => P.property
-  choose κ hκa hκ using hch
-  have htR : ∀ k : R, IsAtom (Ideal.span ({k} : Set R)) →
-      {x : R | ∀ r, k * r * x = 0} ∈ X := by
-    intro k hk
-    refine ⟨leftAnnihilator ({op k} : Set Rᵐᵒᵖ),
-      isMaximal_leftAnnihilator_of_isAtom (isAtom_op hmi hk), Set.ext fun x => ?_⟩
-    simp only [cR, Set.mem_ofPred_eq, mem_leftAnnihilator, Set.mem_singleton_iff, forall_eq]
-    refine ⟨fun hx r => ?_, fun hx r => ?_⟩
-    · rw [← op_unop r, ← op_mul, ← op_mul, ← mul_assoc, hx, op_zero]
-    · simpa [← op_mul, mul_assoc] using hx (op r)
-  let g : L → X := fun P => ⟨_, htR _ (hκa P)⟩
-  have hgsurj : Function.Surjective g := by
-    rintro ⟨_, T, hT, rfl⟩
-    obtain ⟨k, hk, hkT⟩ := hex T hT
-    refine ⟨⟨tL k, k, hk, rfl⟩, Subtype.ext (Set.ext fun x => ?_)⟩
-    set P : L := ⟨tL k, k, hk, rfl⟩
-    have hsame : ∀ y : R, (∀ r, y * r * κ P = 0) ↔ ∀ r, y * r * k = 0 := fun y => by
-      have := congrArg (fun S : Set R => y ∈ S) (hκ P)
-      simp only [P, tL, Set.mem_ofPred_eq] at this
-      exact Iff.of_eq this.symm
-    have key := typeR_eq_of_typeL_eq hmi h24 (hκa P) hk hsame x
-    simp only [g, cR, Set.mem_ofPred_eq]
-    rw [key]
-    refine ⟨fun hx r => ?_, fun hx r => ?_⟩
-    · rw [← op_unop r, ← op_unop (op x * op r.unop), ← hkT]
-      simpa [mul_assoc] using hx r.unop
-    · have := (hkT (r * x)).2 (by simpa [mul_assoc] using hx (op r))
-      rwa [← mul_assoc] at this
-  have : Finite X := hXfin.to_subtype
-  have hLeq : L = X := by
-    refine Set.eq_of_subset_of_ncard_le hLX ?_ hXfin
-    rw [← Nat.card_coe_set_eq, ← Nat.card_coe_set_eq]
-    have : Finite L := (hXfin.subset hLX).to_subtype
-    exact Nat.card_le_card_of_surjective g hgsurj
-  intro M _ _ hM
-  have := IsSimpleModule.nontrivial R M
-  obtain ⟨w₀, hw₀⟩ := exists_ne (0 : M)
-  set m : Ideal R := LinearMap.ker (LinearMap.toSpanSingleton R M w₀)
-  have hφ : Function.Surjective (LinearMap.toSpanSingleton R M w₀) := by
-    rw [← LinearMap.range_eq_top, ← LinearMap.span_singleton_eq_range]
-    exact (eq_bot_or_eq_top _).resolve_left (by simpa using hw₀)
-  have hm : m.IsMaximal := by
-    have : IsSimpleModule R (R ⧸ m) :=
-      IsSimpleModule.congr (LinearMap.quotKerEquivOfSurjective _ hφ)
-    exact ⟨isSimpleModule_iff_isCoatom.1 this⟩
-  obtain ⟨T, hT, hmT⟩ := exists_isMaximal_coreR_eq h24 hm
-  have hmem : cR T ∈ L := hLeq ▸ ⟨T, hT, rfl⟩
-  obtain ⟨k, hk, hkeq⟩ := hmem
-  obtain ⟨w, hw, hw0, hwm⟩ := exists_mem_span_leftAnn_eq h24 hm hk fun x => by
-    rw [hmT x]
-    have := congrArg (fun S : Set R => x ∈ S) hkeq
-    simpa [cR, tL] using this
-  have hwatom : IsAtom (Ideal.span ({w} : Set R)) := by
-    rw [le_antisymm (span_singleton_le_iff.2 hw)
-      (span_singleton_le_iff.2 (mem_span_of_isAtom hk hw hw0))]
-    exact hk
-  refine ⟨_, isSimpleModule_iff_isAtom.2 hwatom, nonempty_linearEquiv_span hw₀ fun y => ?_⟩
-  rw [hwm]
-  simp [m]
+    P_81.left R :=
+  MinInjKasch.P_81_left_of_P_24_of_rightAnn h24 hmi hex
 
 /-- **Right dual ∧ right mininjective: every maximal right ideal is `r(k)` with `Rk` minimal.**
 Right duality gives `l(T) ≠ 0`; for `0 ≠ k ∈ l(T)`, `T ⊆ r(k) ≠ R`, so `r(k) = T` and `kR ≅ R ⧸ T`

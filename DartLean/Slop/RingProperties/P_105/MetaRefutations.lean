@@ -98,7 +98,7 @@ here — this is the same `n = 2` break as the indecomposability family, not the
 /-- **`ℚ × ℚ` is not uniform.**  `A·(1,0)` and `A·(0,1)` are nonzero and disjoint. -/
 theorem not_P_105_piPairWitness : ¬ P_105.left PiPairWitness.{u} := by
   rintro ⟨-, h⟩
-  have hcompl := DartLean.isCompl_span_singleton_idempotent pairIdem_isIdempotentElem
+  have hcompl := IsIdempotentElem.isCompl_span_singleton_one_sub pairIdem_isIdempotentElem
   refine h (Ideal.span {pairIdem.{u}}) (Ideal.span {1 - pairIdem.{u}}) ?_ ?_
     (by simpa [disjoint_iff] using hcompl.disjoint)
   · simpa [Submodule.span_singleton_eq_bot] using pairIdem_ne_zero.{u}

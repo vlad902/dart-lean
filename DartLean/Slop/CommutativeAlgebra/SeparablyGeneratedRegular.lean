@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
 
 public import DartLean.Slop.Excellence.GeomRegularFibre
 public import DartLean.Slop.CommutativeAlgebra.RegularityDescent
+public import TauCeti.RingTheory.Flat.Noetherian
 
 @[expose] public section
 
@@ -57,48 +58,28 @@ theorem isRegularRing_tensor_fractionRing_mvPolynomial (K : Type u) [Field K] (�
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-/-- **Regularity descends along a module-finite free faithfully flat extension.**  This is the
-global form of `DartLean.IsRegularLocalRing.of_module_finite_free`: localize at each prime `p`
-of `R`, note that `R_p ⊗[R] T` is a localization of `T` (hence regular) and is finite free over
-`R_p` (base change of a basis). -/
+/-- **Regularity descends along a module-finite free faithfully flat extension.**  Noetherianity
+comes from `IsNoetherianRing.of_faithfullyFlat`, using that a nonzero free algebra (the basis is
+nonempty and `R` is nontrivial) is faithfully flat. -/
 theorem isNoetherianRing_of_basis (R S : Type u) [CommRing R] [CommRing S] [Algebra R S]
     [IsNoetherianRing S] {ι : Type*} [Nonempty ι] (b : Module.Basis ι R S) :
     IsNoetherianRing R := by
-  have hfree : Module.Free R S := Module.Free.of_basis b
   rcases subsingleton_or_nontrivial R with _ | _
   · infer_instance
   · have : Nontrivial S := nontrivial_of_ne _ _ (b.ne_zero (Classical.arbitrary ι))
-    have hff : Module.FaithfullyFlat R S := inferInstance
-    have hn : IsNoetherian S (S ⊗[R] R) :=
-      isNoetherian_of_linearEquiv (Algebra.TensorProduct.rid R S S).symm.toLinearEquiv
-    exact Submodule.IsNoetherian.of_isNoetherian_tensorProduct_of_faithfullyFlat hn
+    let : Module.Free R S := Module.Free.of_basis b
+    have : Module.FaithfullyFlat R S := inferInstance
+    exact IsNoetherianRing.of_faithfullyFlat S
 
-/-- **Regularity descends along a module-finite free faithfully flat extension.**  This is the
-global form of `DartLean.IsRegularLocalRing.of_module_finite_free`: localize at each prime `p`
-of `R`, note that `R_p ⊗[R] T` is a localization of `T` (hence regular) and is finite free over
-`R_p` (base change of a basis). -/
+/-- **Regularity descends along a module-finite free faithfully flat extension.**  A nonzero free
+algebra is faithfully flat, so this is `TauCeti.IsRegularRing.of_faithfullyFlat`. -/
 theorem IsRegularRing.of_basis (R T : Type u) [CommRing R] [Nontrivial R]
     [CommRing T] [Algebra R T] [IsRegularRing T] {ι : Type*} [Finite ι] [Nonempty ι]
     (b : Module.Basis ι R T) : IsRegularRing R := by
-  have : Module.Finite R T := Module.Finite.of_basis b
-  have : Module.Free R T := Module.Free.of_basis b
-  have : IsNoetherianRing R := isNoetherianRing_of_basis R T b
-  rw [isRegularRing_iff]
-  intro p hp
-  have := hp
-  have hloc : IsLocalization (Algebra.algebraMapSubmonoid T p.primeCompl)
-      (Localization.AtPrime p ⊗[R] T) := IsLocalization.tensorRight _ _
-  have hreg : IsRegularRing (Localization.AtPrime p ⊗[R] T) :=
-    TauCeti.IsRegularRing.of_isLocalization (Algebra.algebraMapSubmonoid T p.primeCompl) _
-  have hfin : Module.Finite (Localization.AtPrime p) (Localization.AtPrime p ⊗[R] T) :=
-    inferInstance
-  have hfree : Module.Free (Localization.AtPrime p) (Localization.AtPrime p ⊗[R] T) :=
-    inferInstance
-  have hb := b.baseChange (Localization.AtPrime p)
-  have : Nontrivial (Localization.AtPrime p ⊗[R] T) :=
-    nontrivial_of_ne _ _ (hb.ne_zero (Classical.arbitrary ι))
-  exact IsRegularLocalRing.of_module_finite_free (Localization.AtPrime p)
-    (Localization.AtPrime p ⊗[R] T)
+  have : Nontrivial T := nontrivial_of_ne _ _ (b.ne_zero (Classical.arbitrary ι))
+  let : Module.Free R T := Module.Free.of_basis b
+  have : Module.FaithfullyFlat R T := inferInstance
+  exact TauCeti.IsRegularRing.of_faithfullyFlat (S := T)
 
 /-! ## Base change along a separably generated extension -/
 

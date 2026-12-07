@@ -6,6 +6,7 @@ public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.Annihilators.ReducedAnnihilator
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Annihilators.Singular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -48,7 +49,7 @@ theorem P_10_and_P_72_right_of_P_72_left_of_P_40 (h72 : P_72.left R) (hab : P_40
   have he' : IsIdempotentElem (op e) := by
     simpa [IsIdempotentElem, ← op_mul] using congrArg op he.eq
   refine ⟨Ideal.span {1 - op e}, ?_⟩
-  convert isCompl_span_singleton_idempotent he'
+  convert IsIdempotentElem.isCompl_span_singleton_one_sub he'
   ext z
   simp only [LinearMap.mem_ker, LinearMap.mulRight_apply]
   rw [Ideal.mem_span_singleton']

@@ -178,7 +178,7 @@ theorem isRightTNilpotent_op_of_isLeftTNilpotent (h : IsLeftTNilpotent (Ring.jac
   intro a ha
   have hgJ : ∀ i, (a i).unop ∈ Ring.jacobson R := fun i =>
     TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mp (by simpa using ha i)
-  obtain ⟨n, hn⟩ := h (fun i => (a i).unop) hgJ
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp h) (fun i => (a i).unop) hgJ
   refine ⟨n, ?_⟩
   have key : ∀ m : ℕ, revProd a m = MulOpposite.op (fwdProd (fun i => (a i).unop) m) := by
     intro m

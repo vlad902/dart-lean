@@ -498,7 +498,7 @@ theorem exists_mul_of_isBezout_op [IsArtinianRing A] [Nontrivial A] (hbez : IsBe
     have k2 : v1 * (p1 * q2) + v2 * (p2 * q2) = 0 := by
       rw [← mul_assoc, ← mul_assoc, ← add_mul, hv, zero_mul]
     have u11 : IsUnit (p1 * q1) := by
-      have := DartLean.isUnit_one_sub_of_mem_jacobson (j := 1 - p1 * q1) (by rw [← neg_sub]; exact neg_mem h11)
+      have := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (x := 1 - p1 * q1) (by rw [← neg_sub]; exact neg_mem h11)
       rwa [sub_sub_cancel] at this
     obtain ⟨U, hU⟩ := u11
     have hv1 : v1 = -(v2 * (p2 * q1)) * ↑U⁻¹ := by
@@ -508,7 +508,7 @@ theorem exists_mul_of_isBezout_op [IsArtinianRing A] [Nontrivial A] (hbez : IsBe
       have hmem : (1 - p2 * q2) + p2 * q1 * ↑U⁻¹ * (p1 * q2) ∈ J :=
         add_mem (by rw [← neg_sub]; exact neg_mem h22)
           ((Ring.jacobson A).mul_mem_right _ ((Ring.jacobson A).mul_mem_right _ h21))
-      have := DartLean.isUnit_one_sub_of_mem_jacobson hmem
+      have := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hmem
       convert this using 1
       noncomm_ring
     have hv2 : v2 = 0 := by

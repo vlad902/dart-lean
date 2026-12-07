@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_101715.Union
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import DartLean.Slop.Products.PiCentralIdempotent
 
 @[expose] public section
 
@@ -108,18 +109,11 @@ theorem layerR_mul_layerR (n : ℕ) (a c : B S n) :
 
 /-! ### The Blair–Tsutsui step -/
 
-theorem exists_mem_ne_zero_of_ne_bot {A : Type*} [Ring A] {J : TwoSidedIdeal A} (hJ : J ≠ ⊥) :
-    ∃ x ∈ J, x ≠ 0 := by
-  by_contra h
-  push Not at h
-  exact hJ (TwoSidedIdeal.ext fun x => ⟨fun hx => (TwoSidedIdeal.mem_bot _).2 (h x hx),
-    fun hx => ((TwoSidedIdeal.mem_bot _).1 hx).symm ▸ J.zero_mem⟩)
-
 /-- **Blair–Tsutsui step.** Every nonzero two-sided ideal of `Rₙ₊₁ = Rₙ ⊕ Bₙ yₙ` contains the
 layer `Iₙ = Bₙ yₙ`. -/
 theorem layerElt_mem_of_ne_bot {n : ℕ} {J : TwoSidedIdeal (Rstage S (n + 1))} (hJ : J ≠ ⊥)
     (b : B S n) : layerElt S n b ∈ J := by
-  obtain ⟨x, hxJ, hx0⟩ := exists_mem_ne_zero_of_ne_bot hJ
+  obtain ⟨x, hxJ, hx0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hJ
   set x' := ((extEquiv S n).symm x : B S n)
   have hx' : x' ≠ 0 := extEquiv_symm_ne_zero S hx0
   let K : TwoSidedIdeal (B S n) := TwoSidedIdeal.mk'
@@ -178,7 +172,7 @@ theorem P_le_of_layerR_mem {T : TwoSidedIdeal (R S)} {j : ℕ}
 
 /-- Every nonzero two-sided ideal of `R` contains some `Pⱼ`. -/
 theorem exists_P_le_of_ne_bot {T : TwoSidedIdeal (R S)} (hT : T ≠ ⊥) : ∃ j, P S j ≤ T := by
-  obtain ⟨x, hxT, hx0⟩ := exists_mem_ne_zero_of_ne_bot hT
+  obtain ⟨x, hxT, hx0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hT
   obtain ⟨N, hN⟩ := exists_mem_Rsub S x
   exact ⟨N, P_le_of_layerR_mem S fun m hm b => layerR_mem_of_mem_Rsub S hxT hx0 hN hm b⟩
 

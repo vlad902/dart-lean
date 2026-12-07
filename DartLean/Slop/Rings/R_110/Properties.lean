@@ -69,7 +69,7 @@ theorem not_P_63_right_R_110 (prm : R_110.Param.{u}) : ¬ P_63.right (R_110 prm)
   have e : (R_110 prm)ᵐᵒᵖ ≃+* SkewSquareZero.Dual (R_110A prm) :=
     (RingEquiv.op (R_110EquivOpDual prm)).trans (RingEquiv.opOp _).symm
   have hfd := SkewSquareZero.isArtinianRing_dual_iff.mp (P_63.well_defined e h)
-  rw [iterateAction_phi_eq] at hfd
+  rw [phi_powersMulSemiringAction] at hfd
   exact prm.infinite_index hfd
 
 end

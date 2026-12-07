@@ -46,7 +46,7 @@ theorem isNilpotent_primeRadical_of_left {R : Type*} [Ring R]
       refine ⟨op (g (k + 1)), (hmemJ _).mpr (hg _), _, ?_, rfl⟩
       simpa using ih
   apply FisherNil.isNilpotent_of_isLeftTNilpotent hacc
-  intro g hg
+  refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
   refine ⟨n, ?_⟩
   have hz : _ ∈ (⊥ : TwoSidedIdeal Rᵐᵒᵖ) := hn (hprod g hg n)
   exact op_injective (by simpa using hz)

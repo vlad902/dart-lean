@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_46.Def
 public import Mathlib.RingTheory.Jacobson.Ideal
 public import Mathlib.RingTheory.Nilpotent.Basic
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 /-! # Matrix units in semiprimitive π-regular rings
 
@@ -31,11 +32,6 @@ open Finset
 
 variable {S : Type*} [Ring S]
 
-theorem mul_pow_succ_eq (y z : S) (k : ℕ) : (y * z) ^ (k + 1) = y * (z * y) ^ k * z := by
-  induction k with
-  | zero => simp
-  | succ k ih => rw [pow_succ, ih, pow_succ]; simp only [mul_assoc]
-
 /-- In a ring with zero Jacobson radical, a nonzero `z` has a non-nilpotent multiple `z * w`. -/
 theorem exists_not_isNilpotent_mul (hJ : Ring.jacobson S = ⊥) {z : S} (hz : z ≠ 0) :
     ∃ w, ¬ IsNilpotent (z * w) := by
@@ -46,7 +42,7 @@ theorem exists_not_isNilpotent_mul (hJ : Ring.jacobson S = ⊥) {z : S} (hz : z 
     intro y
     have hn : IsNilpotent (y * z) := by
       obtain ⟨k, hk⟩ := h y
-      exact ⟨k + 1, by rw [mul_pow_succ_eq, hk, mul_zero, zero_mul]⟩
+      exact ⟨k + 1, by rw [DartLean.mul_pow_succ_eq_mul_pow_mul, hk, mul_zero, zero_mul]⟩
     have hu : IsUnit (y * z + 1) := IsNilpotent.isUnit_add_one hn
     refine ⟨↑hu.unit⁻¹, ?_⟩
     have h1 : (↑hu.unit⁻¹ : S) * (y * z + 1) = 1 := hu.val_inv_mul

@@ -5,6 +5,7 @@ public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Injectivity.PInjective
 public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.Noetherian.Basic
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -344,7 +345,7 @@ theorem P_7_of_semiprime [IsPrincipalIdealRing B] [IsNoetherianRing Bᵐᵒᵖ] 
       intro x hx
       have hhx := hfix x fun l hl => hl x hx
       rw [← hhx, ← mul_assoc, sub_mul, one_mul, hh.eq, sub_self, zero_mul]
-  exact ⟨span {h}, by rw [hLh]; simpa using (isCompl_span_singleton_idempotent hh).symm⟩
+  exact ⟨span {h}, by rw [hLh]; simpa using (IsIdempotentElem.isCompl_span_singleton_one_sub hh).symm⟩
 
 /-- A semiprime two-sided Noetherian left principal ideal ring is **left cononsingular**: if
 `B a` has zero right annihilator then `a` is regular, so `B a` is essential. -/

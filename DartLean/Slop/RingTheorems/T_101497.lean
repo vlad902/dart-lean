@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingProperties.P_87.Def
+public import DartLean.Slop.Divisibility.LeftOrePrincipalRight
 
 @[expose] public section
 
@@ -71,9 +72,9 @@ theorem T_101497 :
   apply serial_right_of_attainment hserial hIN
   intro ι _ e he hcu i a b ha _ _ _ _ _
   apply attain_of_fg he (hcu i) ha
-  let : Module.IsCoherent Rᵐᵒᵖ (rightSpan a) :=
+  let : Module.IsCoherent Rᵐᵒᵖ (DartLean.LeftOrePRI.rs a) :=
     Module.IsCoherent.of_fg_submodule (Submodule.fg_span_singleton _)
-  let : Module.IsCoherent Rᵐᵒᵖ (rightSpan b) :=
+  let : Module.IsCoherent Rᵐᵒᵖ (DartLean.LeftOrePRI.rs b) :=
     Module.IsCoherent.of_fg_submodule (Submodule.fg_span_singleton _)
   exact (Submodule.isCoherent_iff_fg).mp inferInstance
 

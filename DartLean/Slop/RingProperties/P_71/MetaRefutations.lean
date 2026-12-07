@@ -34,29 +34,6 @@ theorem not_MP_10_P_71.{u} : ¬ MP_10.{u} P_71 :=
   R_100151.not_MP_10_of (P_71.ulift_iff.mpr R_100151.P_71_left_W)
     (fun h => not_P_71_left_R_207 (P_71.ulift_iff.mp h))
 
-/-! ### Power series rings (`MP_14`) — **REFUTED**
-
-DART-unrecorded (`METAPROP_000014` has no record for `PROP_000071`).  **`MP_14 P_71` is false**, and the witness is the smallest possible one:
-any **DVR**.  Take `PSDvrWitness = (ULift ℚ)⟦t⟧` (`DartLean/Slop/PowerSeries/PowerSeriesPrincipal.lean`), a
-discrete valuation ring, hence a PID — so it is a principal ideal ring, a Bézout domain, left
-hereditary, semihereditary and a free ideal ring all at once.  Its power series ring
-`k⟦t⟧⟦X⟧ = k⟦t, X⟧` is a **two**-dimensional regular local ring, and the finitely generated ideal
-`(t, X)` is not principal (`not_isPrincipal_psBadIdeal`) — the exact power-series analogue of
-"`(2, X)` is not principal in `ℤ[X]`", reflecting the dimension jump `dim R⟦X⟧ = dim R + 1`.
-
-**A field is *not* a witness here**, unlike almost everywhere else in this column: `k⟦X⟧` is a DVR,
-so every property in this family survives over a field.  The failure genuinely needs a base ring of
-Krull dimension `≥ 1`. -/
-
-/-- **Power series rings — REFUTED.**  Same witness and same mechanism as `not_MP_14_P_70`; the
-offending ideal `(t, X)` is finitely generated (`psBadIdeal_fg`), so semihereditariness is already
-enough to be contradicted. -/
-@[dart_metaproperty]
-theorem not_MP_14_P_71 : ¬ MP_14.{u} P_71 := by
-  intro h
-  have hW : P_71.left PSDvrWitness.{u} := fun I _ => projective_ideal_of_isPrincipalIdealRing I
-  exact not_projective_psBadIdeal (h (R := PSDvrWitness.{u}) hW psBadIdeal psBadIdeal_fg)
-
 /-! ### Adic completion (`MP_13`) — **FALSE**
 
 Witness: DART's `R_168` (eventually constant sequences in `ℤ`) completed at `(2)`

@@ -31,7 +31,7 @@ theorem not_MP_13_P_84.{u} : ¬ MP_13.{u} P_84 := by
   intro h
   let prm : R_110.Param.{u} := R_110.Param.nonempty.some
   have hφ : ¬ Function.Surjective ⇑(SkewPolynomial.φ : R_110A prm →+* R_110A prm) := by
-    rw [iterateAction_phi_eq]
+    rw [phi_powersMulSemiringAction]
     exact R_110.param_σ_not_surjective prm
   obtain ⟨a, ha⟩ : ∃ a : R_110A prm, SkewPolynomial.φ a ≠ a := by
     by_contra hc

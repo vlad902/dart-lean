@@ -7,6 +7,7 @@ public import Mathlib.CategoryTheory.Preadditive.Projective.Preserves
 public import Mathlib.Algebra.Module.FinitePresentation
 public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Matrix.CornerMetaProperty
+public import DartLean.Slop.Socle.Brauer
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import Batteries.Linter.Basic
 public import Batteries.Linter.Misc
@@ -78,7 +79,7 @@ Essential-submodule-shaped properties (nonsingular, uniform dimension) need a *d
 `Corner.essentialIn_spanIdeal_of_essential` shows a full idempotent's `spanIdeal` sends ideals of
 `eRe` essential *in themselves* to ideals essential *inside* `Re = Ideal.span {e}` (elementary, via
 `eq_of_smul_eq`, no equivalence/category theory needed — see its docstring), and
-`DartLean.isCompl_span_singleton_idempotent` supplies the (fullness-free) direct sum `R = Re ⊕ R(1-e)` needed to
+`IsIdempotentElem.isCompl_span_singleton_one_sub` supplies the (fullness-free) direct sum `R = Re ⊕ R(1-e)` needed to
 glue that onto essentiality in all of `R`. Together these give `MP_8` for `P_73` (nonsingular) —
 see `DartLean/Slop/RingProperties/P_73/Meta.lean`'s `MP_8_P_73`.
 
@@ -1083,13 +1084,9 @@ semiperfect/serial/Nakayama argument. -/
 
 variable {R : Type*} [Ring R] {e : R}
 
-/-- Membership in the principal **left** ideal `R y`. -/
-theorem mem_span_singleton_iff' {x y : R} : x ∈ Ideal.span ({y} : Set R) ↔ ∃ a : R, a * y = x :=
-  Submodule.mem_span_singleton
-
 theorem coe_mem_span_singleton_e (he : IsIdempotentElem e) (q : he.Corner) :
     q.val ∈ Ideal.span ({e} : Set R) :=
-  mem_span_singleton_iff'.mpr ⟨q.val, Corner.coe_mul_e he q⟩
+  mem_span_singleton_iff.mpr ⟨q.val, Corner.coe_mul_e he q⟩
 
 theorem span_singleton_coe_le (he : IsIdempotentElem e) (q : he.Corner) :
     Ideal.span ({q.val} : Set R) ≤ Ideal.span ({e} : Set R) :=
@@ -1110,7 +1107,7 @@ theorem isUnit_of_mem_span_singleton (he : IsIdempotentElem e) (hne : e ≠ 0)
     (hchain : ∀ J K : Ideal R, J ≤ Ideal.span ({e} : Set R) → K ≤ Ideal.span ({e} : Set R) →
       J ≤ K ∨ K ≤ J)
     {q : he.Corner} (hq : e ∈ Ideal.span ({q.val} : Set R)) : IsUnit q := by
-  obtain ⟨r, hr⟩ := mem_span_singleton_iff'.mp hq
+  obtain ⟨r, hr⟩ := mem_span_singleton_iff.mp hq
   -- `b := e r e` is a left inverse of `q` in `eRe`.
   set b : he.Corner := Corner.embed he r with hb
   have hbq : b * q = 1 := Corner.val_inj he <| by
@@ -1126,8 +1123,8 @@ theorem isUnit_of_mem_span_singleton (he : IsIdempotentElem e) (hne : e ≠ 0)
   have hind : ∀ z : R, z ∈ Ideal.span ({f.val} : Set R) →
       z ∈ Ideal.span ({(1 - f : he.Corner).val} : Set R) → z = 0 := by
     intro z hz hz'
-    obtain ⟨a, rfl⟩ := mem_span_singleton_iff'.mp hz
-    obtain ⟨c, hc⟩ := mem_span_singleton_iff'.mp hz'
+    obtain ⟨a, rfl⟩ := mem_span_singleton_iff.mp hz
+    obtain ⟨c, hc⟩ := mem_span_singleton_iff.mp hz'
     calc a * f.val = a * f.val * f.val := by rw [mul_assoc, hfval]
       _ = c * (1 - f : he.Corner).val * f.val := by rw [hc]
       _ = 0 := by
@@ -1185,7 +1182,7 @@ theorem exists_isIdempotentElem_isLocalRing {ι : Type*} (f : ι → Ideal R)
   have hg : IsIdempotentElem g := hgi g hgmem
   have hspan : Ideal.span ({g} : Set R) = f i := by
     refine le_antisymm ((Submodule.span_singleton_le_iff_mem _ _).mpr hgmem) fun a ha => ?_
-    exact mem_span_singleton_iff'.mpr ⟨a, hgi a ha⟩
+    exact mem_span_singleton_iff.mpr ⟨a, hgi a ha⟩
   refine ⟨g, hg, hspan, isLocalRing_corner_of_chain hg (fun h0 => hne ?_) ?_⟩
   · rw [← hspan, h0, Ideal.span_singleton_eq_bot.mpr rfl]
   · rw [hspan]; exact hchain i
@@ -1815,11 +1812,6 @@ theorem injective_matrix_of_index {n : ℕ} (i₀ : Fin n) (h : Module.Injective
     infer_instance
   exact (Module.Baer.of_equiv (matrixColEquiv i₀).symm (Module.Baer.of_injective h4)).injective
 
-/-- `Mₙ(R)` is left self-injective whenever `R` is and `n > 0`. -/
-theorem injective_matrix {n : ℕ} (hn : 0 < n) (h : Module.Injective R R) :
-    Module.Injective (Matrix (Fin n) (Fin n) R) (Matrix (Fin n) (Fin n) R) :=
-  injective_matrix_of_index ⟨0, hn⟩ h
-
 end MatrixInjective
 
 end Corner
@@ -1985,7 +1977,7 @@ ideals — essentiality, complements, ... — transfers along it.
 
 This is the concrete, elementary form of the fact that `Corner.equivalence` matches the left
 `eRe`-module `eRe` with the direct summand `Re` of the left `R`-module `R`
-(`DartLean.isCompl_span_singleton_idempotent`).  Combined with the extending-module lemmas above it gives
+(`IsIdempotentElem.isCompl_span_singleton_one_sub`).  Combined with the extending-module lemmas above it gives
 `Corner.isCSRing`, i.e. `MP_8` for `P_110`, and (at the call sites, via
 `isCompl_sup_of_inf_sup_eq` / `inf_sup_eq_of_isCompl_of_le`) `MP_8` for `P_92` and `P_109`. -/
 
@@ -2097,7 +2089,7 @@ theorem spanIdeal_inf (K K' : Ideal he.Corner) :
 (`spanIdeal_sup`, `spanIdeal_top`), and `R = Re ⊕ R(1-e)`. -/
 theorem isCompl_spanIdeal {D D' : Ideal he.Corner} (h : IsCompl D D') :
     IsCompl (spanIdeal he D) (spanIdeal he D' ⊔ Ideal.span ({(1 : R) - e} : Set R)) := by
-  refine isCompl_sup_of_inf_sup_eq (DartLean.isCompl_span_singleton_idempotent he) ?_ ?_
+  refine isCompl_sup_of_inf_sup_eq (IsIdempotentElem.isCompl_span_singleton_one_sub he) ?_ ?_
   · rw [← spanIdeal_inf he hfull, h.inf_eq_bot, spanIdeal_bot]
   · rw [← spanIdeal_sup, h.sup_eq_top, spanIdeal_top]
 
@@ -2160,7 +2152,7 @@ direct summand of `R`, so this is `exists_isEssentialIn_inf_sup_of_isCS` transpo
 theorem isCSRing (h : IsCSRing R) : IsCSRing he.Corner := by
   intro K
   obtain ⟨E, E₂, hess, h1, h2⟩ := exists_isEssentialIn_inf_sup_of_isCS h
-    (DartLean.isCompl_span_singleton_idempotent he) (spanIdeal_le_span_self he K)
+    (IsIdempotentElem.isCompl_span_singleton_one_sub he) (spanIdeal_le_span_self he K)
   have hE : E ≤ Ideal.span ({e} : Set R) := h2 ▸ le_sup_left
   have hE₂ : E₂ ≤ Ideal.span ({e} : Set R) := h2 ▸ le_sup_right
   exact ⟨cornerIdeal he E, ⟨cornerIdeal he E₂, isCompl_cornerIdeal he hfull hE hE₂ h1 h2⟩,

@@ -470,7 +470,7 @@ theorem mul_mul_mem_jacobson_of_maximal (hinj : Module.Injective R R)
     (z : R) : e' * z * f' ∈ Ring.jacobson R := by
   set x : R := e' * z * f' with hxdef
   have hxf : x * f' = x := by rw [hxdef, mul_assoc, hf'.eq]
-  have hcompl := isCompl_span_singleton_idempotent he'
+  have hcompl := IsIdempotentElem.isCompl_span_singleton_one_sub he'
   set L : Ideal R := leftAnnihilator {x} ⊓ Ideal.span {e'} with hL
   have hLdisj : Disjoint L (Ideal.span {1 - e'} : Ideal R) :=
     hcompl.disjoint.mono_left (inf_le_right)

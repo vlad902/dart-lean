@@ -94,7 +94,7 @@ theorem abelian_of_singular_subset_jacobson [IsBezout R] (hm : P_156.left R)
     apply hJ
     rw [mem_singularIdeal]
     exact isEssential_leftAnnihilator_mul_right (hsa ▸ isEssential_leftAnnihilator_mul hs p.s) b
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson habJ
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson habJ
   have hzero : (1 - a * b) * q = 0 := by rw [sub_mul, one_mul, hab, sub_self]
   apply hx
   change q = 0

@@ -5,6 +5,7 @@ public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.QuasiFrobenius.Kasch
 public import DartLean.Slop.Regular.VonNeumannRegular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ theorem T_460_C2 (hkasch : P_81.left R) :
       exact Ideal.mem_span_singleton'.mpr ⟨MulOpposite.op a, congrArg MulOpposite.op hgg⟩
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact Ideal.mem_span_singleton'.mpr ⟨MulOpposite.op b, rfl⟩
-  exact ⟨_, hIab ▸ isCompl_span_singleton_idempotent hidem⟩
+  exact ⟨_, hIab ▸ IsIdempotentElem.isCompl_span_singleton_one_sub hidem⟩
 
 /-- DART `LOG_000460`: *"ring is CS on the left AND ring is Kasch on the right `===>` ring is
 continuous on the left."*

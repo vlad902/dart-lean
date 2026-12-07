@@ -163,7 +163,7 @@ commutative ring the two orders agree, by `list_prod_reverse_of_comm`. -/
 theorem isLeftTNilpotent_jacobson_of_semiArtinian_of_comm
     (hcomm : ∀ a b : R, a * b = b * a) (hsa : P_177.left R) :
     IsLeftTNilpotent (Ring.jacobson R) := by
-  intro g hg
+  refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
   obtain ⟨n, hn⟩ := exists_reverse_prod_eq_zero_of_semiArtinian hsa g hg
   exact ⟨n, by rwa [list_prod_reverse_of_comm hcomm] at hn⟩
 

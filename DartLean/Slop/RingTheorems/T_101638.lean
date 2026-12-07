@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingTheorems.T_101639
 public import DartLean.Slop.Divisibility.BezoutOreHelpers
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
+public import DartLean.Slop.ChainConditions.BezoutNilSupports
 
 @[expose] public section
 
@@ -54,7 +55,7 @@ theorem leftOre_of_syzygy [IsBezout R] [IsDedekindFiniteMonoid R]
       r * c + y * α = 0 → r * q + y * β = 1 → c ∈ nonZeroDivisors R) :
     P_94.left R := by
   refine ⟨T_254Aux.oreSetOfExists fun a s => ?_⟩
-  obtain ⟨d, x, y, α, β, ha, hs, hd⟩ := left_bezout_pair a (s : R)
+  obtain ⟨d, x, y, α, β, ha, hs, hd⟩ := DartLean.BezoutNilSupports.exists_left_gcd (inferInstance) a (s : R)
   have hyd : y * d ∈ nonZeroDivisors R := hs ▸ s.property
   have hy := hfactor hyd
   have hxy : α * x + β * y = 1 := by

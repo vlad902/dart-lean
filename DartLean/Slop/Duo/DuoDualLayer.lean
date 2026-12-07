@@ -90,12 +90,12 @@ theorem exists_eq_mul_of_duo_dual [IsLocalRing R] (hJ : IsNilpotent (Ring.jacobs
     · have : t ^ N * z = 0 := by rw [← hpow, hjN, mul_zero]
       rw [(htu.pow N).mul_right_eq_zero.mp this, zero_mul]
     · rw [ht]
-      exact hz t (mem_jac.mpr htu)
+      exact hz t (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr htu)
   have hmem : z ∈ (Ideal.span {s₀} : Set R) := by
     rw [← h91 (Ideal.span {s₀})]
     intro y hy
     have hsy : s₀ * y = 0 := hy s₀ (Ideal.mem_span_singleton_self s₀)
-    exact hzJ y (mem_jac.mpr fun hu => hs0 (hu.mul_left_eq_zero.mp hsy))
+    exact hzJ y (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr fun hu => hs0 (hu.mul_left_eq_zero.mp hsy))
   obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.mp hmem
   exact ⟨t, ht.symm⟩
 

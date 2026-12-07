@@ -48,7 +48,7 @@ derivable. -/
 @[dart_ring_theorem]
 theorem T_100407 : P_87.right R ∧ P_82.left R → P_89.left R := fun ⟨hcoh, hperf⟩ =>
   Bjork.P_89_left_of_coherent_op_of_isDCCPrincipalRight hcoh
-    (isLeftPerfectRing_iff_isArtinianRing.mpr hperf).isDCCPrincipalRight
+    (isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hperf.1, isLeftTNilpotent_iff_old.mpr hperf.2⟩).isDCCPrincipalRight
 
 /-- Left-handed core: right coherent ∧ left perfect ∧ left self-injective ⟹ QF. -/
 theorem P_19_of_coherent_right_of_perfect_left_of_injective (hcoh : P_87.right R)

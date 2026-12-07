@@ -88,7 +88,7 @@ theorem false_of_radical_chain {R : Type*} [Ring R] (hacc : P_88.left R) (a c : 
     exact Ideal.mem_span_singleton'.mpr ⟨c n, (hstep n).symm⟩
   · intro n h
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp h
-    have hu := isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left r (hc n))
+    have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left r (hc n))
     apply hne (n + 1) (hu.mul_right_eq_zero.mp ?_)
     rw [sub_mul, one_mul, mul_assoc, ← hstep, hr, sub_self]
 

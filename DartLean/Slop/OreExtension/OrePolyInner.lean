@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.OreExtension.OrePolynomial
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.OreExtension.SkewPolynomialNotRightPrincipal
 
 @[expose] public section
@@ -247,7 +247,7 @@ end OrePoly
 
 /-! ### Consequences for `k[t; σ, δ]` with `δ` inner and `k` a division ring
 
-Stated without any `MulSemiringAction` in sight: each proof registers `iterateAction σ` locally,
+Stated without any `MulSemiringAction` in sight: each proof registers `σ.powersMulSemiringAction` locally,
 transports along `equivSkewOfInner`, and uses the `SkewPolynomial` theory. -/
 
 namespace OrePoly
@@ -258,8 +258,8 @@ include hδ
 
 /-- `k[t; σ, δ]` is a **domain** when `δ` is inner and `k` is a division ring. -/
 theorem isDomain_of_inner : IsDomain (OrePoly δ) := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   have : IsDomain (SkewPolynomial k) :=
     SkewPolynomial.isDomain_of_injective (by rw [hφ]; exact σ.injective)
   exact (equivSkewOfInner hφ hδ).toMulEquiv.isDomain_iff.mpr inferInstance
@@ -267,8 +267,8 @@ theorem isDomain_of_inner : IsDomain (OrePoly δ) := by
 /-- `k[t; σ, δ]` is a **left principal ideal ring** when `δ` is inner and `k` is a division
 ring. -/
 theorem isPrincipalIdealRing_of_inner : IsPrincipalIdealRing (OrePoly δ) := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   have : IsPrincipalIdealRing (SkewPolynomial k) :=
     SkewPolynomial.isPrincipalIdealRing_of_injective (by rw [hφ]; exact σ.injective)
   exact IsPrincipalIdealRing.of_surjective (equivSkewOfInner hφ hδ).symm
@@ -278,16 +278,16 @@ theorem isPrincipalIdealRing_of_inner : IsPrincipalIdealRing (OrePoly δ) := by
 ring: it corresponds to `SkewPolynomial.X` under `equivSkewOfInner`, which is a nonzero non-unit
 of `k[Y; σ]` since `σ` (a ring hom out of a division ring) is injective. -/
 theorem X_add_C_ne_zero : (X δ + C δ c : OrePoly δ) ≠ 0 := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   intro hc
   refine SkewPolynomial.X_ne_zero (R := k) ?_
   have := congrArg (toSkew hφ hδ) hc
   rwa [map_add, toSkew_X, toSkew_C, sub_add_cancel, map_zero] at this
 
 theorem not_isUnit_X_add_C : ¬ IsUnit (X δ + C δ c : OrePoly δ) := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   intro h
   refine SkewPolynomial.not_isUnit_X (R := k) (by rw [hφ]; exact σ.injective) ?_
   have hu := h.map (toSkew hφ hδ)
@@ -297,8 +297,8 @@ theorem not_isUnit_X_add_C : ¬ IsUnit (X δ + C δ c : OrePoly δ) := by
 not surjective. -/
 theorem not_isPrincipalIdealRing_op_of_inner (hσ : ¬ Function.Surjective σ) :
     ¬ IsPrincipalIdealRing (OrePoly δ)ᵐᵒᵖ := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   intro hPIR
   refine SkewPolynomial.not_isPrincipalIdealRing_op_of_not_surjective (D := k) ?_ ?_
   · rw [hφ]; exact hσ

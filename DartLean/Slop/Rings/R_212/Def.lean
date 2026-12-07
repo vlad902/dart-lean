@@ -6,6 +6,7 @@ public import DartLean.Slop.Localization.PrimeComplMonoid
 public import Mathlib.Algebra.Field.ULift
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import DartLean.Attributes
+public import TauCeti.RingTheory.MvPolynomial.Ideal
 
 @[expose] public section
 
@@ -141,7 +142,7 @@ theorem Q_212_eq_ker (prm : R_212.Param.{u}) : Q_212 prm = RingHom.ker (evQ_212 
   · obtain ⟨f, rfl⟩ := π_212_surjective prm a
     have hf : f ∈ RingHom.ker (eval (φ_212 prm)) := by
       simpa [RingHom.mem_ker] using RingHom.mem_ker.mp ha
-    rw [ker_eval] at hf
+    rw [MvPolynomial.ker_eval] at hf
     have hmem := Ideal.mem_map_of_mem (π_212 prm) hf
     rw [Ideal.map_span, ← Set.range_comp] at hmem
     have hcomp : (π_212 prm ∘ fun i => X i - C (φ_212 prm i))

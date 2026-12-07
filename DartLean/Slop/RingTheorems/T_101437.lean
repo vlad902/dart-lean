@@ -37,7 +37,7 @@ private theorem principal_multiplier_of_qc (hq : IsQC S S) {e a b : S}
   let A : Ideal S := Ideal.span {a}
   let E : Ideal S := Ideal.span {e}
   let D : Ideal S := Ideal.span {1 - e}
-  have hD : IsCompl E D := isCompl_span_singleton_idempotent he
+  have hD : IsCompl E D := IsIdempotentElem.isCompl_span_singleton_one_sub he
   have hRI := relInj_of_isSummand hq (A := D) (B := E) ⟨_, hD⟩ hD.disjoint.symm
   obtain ⟨f, hf⟩ := SerialContPInj.exists_map a b hker
   have hle : A ⊓ D ≤ A := inf_le_left

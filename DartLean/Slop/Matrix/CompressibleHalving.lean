@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Regular.VonNeumannRegular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -372,7 +373,7 @@ theorem exists_forall_mul_eq_mul_of_subIso (hreg : IsVonNeumannRegular R) (hcs :
     by_contra hne
     have hne' : (1 : R) - m ≠ 0 := fun h => hne (sub_eq_zero.mp h).symm
     have hbot : (Ideal.span {m} : Ideal R) ⊓ Ideal.span {1 - m} = ⊥ :=
-      (isCompl_span_singleton_idempotent hm).inf_eq_bot
+      (IsIdempotentElem.isCompl_span_singleton_one_sub hm).inf_eq_bot
     refine hMess (Ideal.span {1 - m}) ?_ ?_
     · rw [Submodule.ne_bot_iff]
       exact ⟨1 - m, Ideal.mem_span_singleton_self _, hne'⟩

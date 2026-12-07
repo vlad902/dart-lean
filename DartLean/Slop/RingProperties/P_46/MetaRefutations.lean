@@ -58,7 +58,7 @@ has `A(a)` cofinite for every `a`. -/
 /-- Every finite ring is π-regular: the powers of any element repeat, `aᵐ = aᵐ⁺ᵖ`, and then
 `aᵐ = aᵐ·aᵏᵖ⁻ᵐ·aᵐ` once `kp ≥ m`. -/
 theorem P_46_nilFactor (i : PiNilIndex.NilIdx.{u}) : P_46.left (PiNilIndex.NilFactor.{u} i) :=
-  fun a => PiNilIndex.exists_pow_mul_mul_pow a
+  fun a => DartLean.T_241Aux.T_241_piRegular_of_isArtinianRing _ a
 
 /-- **`∏_{i ∈ ℕ} ℤ/2^{i+1}` is not π-regular.**  `(2)ᵢⁿ·x·(2)ᵢⁿ = (2)ᵢⁿ` is `(2)ᵢⁿ = (2)ᵢⁿ·z`
 with `z = x·(2)ᵢⁿ` in the radical, forcing `(2)ᵢⁿ = 0`, which fails in coordinate `i = n`. -/

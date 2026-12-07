@@ -316,7 +316,7 @@ theorem not_biorthogonal (hreg : IsVonNeumannRegular R) (hbaer : IsLeftBaerIdem 
   -- perspectivities `X ≅ Y ≅ X'`
   obtain ⟨c, hc, hCs⟩ := hbaer SC
   have hCW : IsCompl (leftAnnihilator SC) (Ideal.span {1 - c}) :=
-    hCs ▸ isCompl_span_singleton_idempotent hc
+    hCs ▸ IsIdempotentElem.isCompl_span_singleton_one_sub hc
   let W := Ideal.span {(1 - c : R)}
   have h1 := isCompl_sup_of hXZ.1 hXZ.2 hCW
   have h2 := isCompl_sup_of hYZ.1 hYZ.2 hCW
@@ -541,7 +541,7 @@ theorem exists_extension (hreg : IsVonNeumannRegular R) (hbaer : IsLeftBaerIdem 
   have hABC : A ⊔ (B : Ideal R) = C := by
     have := congrArg Subtype.val hB.sup_eq_top
     simpa using this
-  have hCW : IsCompl C (Ideal.span {1 - c}) := isCompl_span_singleton_idempotent hc
+  have hCW : IsCompl C (Ideal.span {1 - c}) := IsIdempotentElem.isCompl_span_singleton_one_sub hc
   have h := isCompl_sup_of hAB hABC hCW
   refine ⟨LinearMap.ofIsCompl h (f ∘ₗ Submodule.inclusion inf_le_left) 0, fun x hx => ?_⟩
   have hcxT : c * x ∈ T := T.smul_mem c hx

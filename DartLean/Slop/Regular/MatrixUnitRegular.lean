@@ -57,11 +57,6 @@ theorem isIdempotentElem_single {k : ι} {a : T} (ha : IsIdempotentElem a) :
   change Matrix.single k k a * Matrix.single k k a = Matrix.single k k a
   rw [single_mul_single_eq, ha.eq]
 
-/-- Blocks in distinct diagonal slots are orthogonal. -/
-theorem single_orthogonal {k l : ι} (h : k ≠ l) (a b : T) :
-    (Matrix.single k k a : Matrix ι ι T) * Matrix.single l l b = 0 :=
-  single_mul_single_eq_zero h a b
-
 /-- The block embedding `T → Mᵢ(T)` at slot `k` preserves Murray–von Neumann equivalence. -/
 theorem idemEquiv_single {k : ι} {a b : T} (h : DartLean.IsoIdemElem a b) :
     DartLean.IsoIdemElem (Matrix.single k k a : Matrix ι ι T) (Matrix.single k k b) := by
@@ -261,13 +256,13 @@ theorem idemEquiv_one_sub_matrix (hR : IsUnitRegular R)
       (Matrix.single (0 : Fin 3) 0 e + Matrix.single (2 : Fin 3) 2 (1 - e) :
         Matrix (Fin 3) (Fin 3) Tn)
       (Matrix.single (0 : Fin 3) 0 f + Matrix.single (2 : Fin 3) 2 (1 - e)) :=
-    DartLean.IsoIdemElem.add hse hse2 hsf hse2 (single_orthogonal h02 _ _) (single_orthogonal h02.symm _ _)
-      (single_orthogonal h02 _ _) (single_orthogonal h02.symm _ _) hC (DartLean.IsoIdemElem.refl hse2)
+    DartLean.IsoIdemElem.add hse hse2 hsf hse2 (DartLean.single_mul_single_eq_zero h02 _ _) (DartLean.single_mul_single_eq_zero h02.symm _ _)
+      (DartLean.single_mul_single_eq_zero h02 _ _) (DartLean.single_mul_single_eq_zero h02.symm _ _) hC (DartLean.IsoIdemElem.refl hse2)
   have hII : DartLean.IsoIdemElem (Matrix.single (0 : Fin 3) 0 (1 : Tn) : Matrix (Fin 3) (Fin 3) Tn)
       (Matrix.single (0 : Fin 3) 0 f + Matrix.single (2 : Fin 3) 2 (1 - e)) :=
     DartLean.IsoIdemElem.trans hζ
       (IsIdempotentElem.add hsf hse2
-        (by rw [single_orthogonal h02, single_orthogonal h02.symm, add_zero])) hA hD
+        (by rw [DartLean.single_mul_single_eq_zero h02, DartLean.single_mul_single_eq_zero h02.symm, add_zero])) hA hD
   -- add the third slot to each
   have hIII : DartLean.IsoIdemElem
       (Matrix.single (0 : Fin 3) 0 (1 : Tn) + Matrix.single (1 : Fin 3) 1 (1 - f) :
@@ -276,11 +271,11 @@ theorem idemEquiv_one_sub_matrix (hR : IsUnitRegular R)
         + Matrix.single (1 : Fin 3) 1 (1 - f)) := by
     refine DartLean.IsoIdemElem.add hζ hsf1
       (IsIdempotentElem.add hsf hse2
-        (by rw [single_orthogonal h02, single_orthogonal h02.symm, add_zero])) hsf1
-      (single_orthogonal h01 _ _) (single_orthogonal h01.symm _ _) ?_ ?_ hII
+        (by rw [DartLean.single_mul_single_eq_zero h02, DartLean.single_mul_single_eq_zero h02.symm, add_zero])) hsf1
+      (DartLean.single_mul_single_eq_zero h01 _ _) (DartLean.single_mul_single_eq_zero h01.symm _ _) ?_ ?_ hII
       (DartLean.IsoIdemElem.refl hsf1)
-    · rw [add_mul, single_orthogonal h01 _ _, single_orthogonal h12.symm _ _, add_zero]
-    · rw [mul_add, single_orthogonal h01.symm _ _, single_orthogonal h12 _ _, add_zero]
+    · rw [add_mul, DartLean.single_mul_single_eq_zero h01 _ _, DartLean.single_mul_single_eq_zero h12.symm _ _, add_zero]
+    · rw [mul_add, DartLean.single_mul_single_eq_zero h01.symm _ _, DartLean.single_mul_single_eq_zero h12 _ _, add_zero]
   have hI : DartLean.IsoIdemElem
       (Matrix.single (0 : Fin 3) 0 (1 : Tn) + Matrix.single (2 : Fin 3) 2 (1 - e) :
         Matrix (Fin 3) (Fin 3) Tn)
@@ -288,11 +283,11 @@ theorem idemEquiv_one_sub_matrix (hR : IsUnitRegular R)
         + Matrix.single (2 : Fin 3) 2 (1 - e)) := by
     refine DartLean.IsoIdemElem.add hζ hse2
       (IsIdempotentElem.add hsf hsf1
-        (by rw [single_orthogonal h01, single_orthogonal h01.symm, add_zero])) hse2
-      (single_orthogonal h02 _ _) (single_orthogonal h02.symm _ _) ?_ ?_ hB
+        (by rw [DartLean.single_mul_single_eq_zero h01, DartLean.single_mul_single_eq_zero h01.symm, add_zero])) hse2
+      (DartLean.single_mul_single_eq_zero h02 _ _) (DartLean.single_mul_single_eq_zero h02.symm _ _) ?_ ?_ hB
       (DartLean.IsoIdemElem.refl hse2)
-    · rw [add_mul, single_orthogonal h02 _ _, single_orthogonal h12 _ _, add_zero]
-    · rw [mul_add, single_orthogonal h02.symm _ _, single_orthogonal h12.symm _ _, add_zero]
+    · rw [add_mul, DartLean.single_mul_single_eq_zero h02 _ _, DartLean.single_mul_single_eq_zero h12 _ _, add_zero]
+    · rw [mul_add, DartLean.single_mul_single_eq_zero h02.symm _ _, DartLean.single_mul_single_eq_zero h12.symm _ _, add_zero]
   -- the two right-hand sides agree
   have hswapRHS : (Matrix.single (0 : Fin 3) 0 f + Matrix.single (2 : Fin 3) 2 (1 - e)
         + Matrix.single (1 : Fin 3) 1 (1 - f) : Matrix (Fin 3) (Fin 3) Tn)
@@ -305,16 +300,16 @@ theorem idemEquiv_one_sub_matrix (hR : IsUnitRegular R)
       (Matrix.single (0 : Fin 3) 0 (1 : Tn) + Matrix.single (1 : Fin 3) 1 (1 - f)) :=
     DartLean.IsoIdemElem.trans
       (IsIdempotentElem.add hζ hse2
-        (by rw [single_orthogonal h02, single_orthogonal h02.symm, add_zero]))
+        (by rw [DartLean.single_mul_single_eq_zero h02, DartLean.single_mul_single_eq_zero h02.symm, add_zero]))
       (IsIdempotentElem.add hζ hsf1
-        (by rw [single_orthogonal h01, single_orthogonal h01.symm, add_zero]))
+        (by rw [DartLean.single_mul_single_eq_zero h01, DartLean.single_mul_single_eq_zero h01.symm, add_zero]))
       hI hIII.symm
   -- cancel the free block
   have hcancel : DartLean.IsoIdemElem (Matrix.single (2 : Fin 3) 2 (1 - e) : Matrix (Fin 3) (Fin 3) Tn)
       (Matrix.single (1 : Fin 3) 1 (1 - f)) :=
     hasCancel1_single_one hsr (0 : Fin 3) _ _ hse2 hsf1
-      (single_orthogonal h02 _ _) (single_orthogonal h02.symm _ _)
-      (single_orthogonal h01 _ _) (single_orthogonal h01.symm _ _) hIV
+      (DartLean.single_mul_single_eq_zero h02 _ _) (DartLean.single_mul_single_eq_zero h02.symm _ _)
+      (DartLean.single_mul_single_eq_zero h01 _ _) (DartLean.single_mul_single_eq_zero h01.symm _ _) hIV
   -- move `1 - f` back to slot 2 and descend
   have hfinal : DartLean.IsoIdemElem (Matrix.single (2 : Fin 3) 2 (1 - e) : Matrix (Fin 3) (Fin 3) Tn)
       (Matrix.single (2 : Fin 3) 2 (1 - f)) :=

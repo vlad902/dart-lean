@@ -92,7 +92,7 @@ theorem isUniformSubmodule_span_of_isPrimitiveIdempotent (hinj : Module.Injectiv
     (he : TauCeti.IsPrimitiveIdempotent e) :
     IsUniformSubmodule (Ideal.span {e} : Submodule R R) := by
   have hcompl : IsCompl (Ideal.span {e} : Ideal R) (Ideal.span {1 - e}) :=
-    isCompl_span_singleton_idempotent he.isIdempotentElem
+    IsIdempotentElem.isCompl_span_singleton_one_sub he.isIdempotentElem
   have hinjE : Module.Injective R (Ideal.span {e} : Ideal R) := injective_of_isCompl hinj hcompl
   have huni : IsUniformModule R (Ideal.span {e} : Ideal R) :=
     isUniformModule_of_isIndecomposableModule hinjE he.isIndecomposableModule

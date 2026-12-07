@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Attributes
 public import DartLean.Slop.Rings.R_73.CyclotomicResidue
 
@@ -167,10 +167,11 @@ theorem alphaRat_iterate_mem_bergmanO (k : ℕ) {r : RatFunc ℚ} (hr : r ∈ be
 /-- The action of `Multiplicative ℕ` on `ℚ(X)` by powers of `α`, as Mathlib's `SkewPolynomial`
 requires.  `α` is only an endomorphism, so this cannot be routed through `RingAut`. -/
 noncomputable instance ratFuncAlphaAction : MulSemiringAction (Multiplicative ℕ) (RatFunc ℚ) :=
-  iterateAction alphaRat
+  alphaRat.powersMulSemiringAction
 
 theorem smul_ratFunc_def (m : Multiplicative ℕ) (r : RatFunc ℚ) :
-    m • r = (⇑alphaRat)^[m.toAdd] r := rfl
+    m • r = (⇑alphaRat)^[m.toAdd] r := by
+  simpa using RingHom.powersMulSemiringAction_smul alphaRat m.toAdd r
 
 /-- `A = ℚ(X)[Y; α]`, Bergman's ambient skew polynomial ring: `Y · d = α(d) · Y`. -/
 noncomputable abbrev BergmanA : Type := SkewPolynomial (RatFunc ℚ)

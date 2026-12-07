@@ -872,14 +872,6 @@ theorem exists_apply_eq_one {ψ : V →ₗ[K] K} (hψ : ψ ≠ 0) : ∃ w : V, �
     exact hψ (LinearMap.ext hc)
   exact ⟨(ψ w)⁻¹ • w, by rw [map_smul, smul_eq_mul, inv_mul_cancel₀ hw]⟩
 
-theorem smulRight_ne_zero' {ψ : V →ₗ[K] K} {u : V} (hψ : ψ ≠ 0) (hu : u ≠ 0) :
-    ψ.smulRight u ≠ 0 := by
-  obtain ⟨w, hw⟩ := exists_apply_eq_one hψ
-  intro h
-  have := LinearMap.congr_fun h w
-  simp only [LinearMap.smulRight_apply, hw, one_smul, LinearMap.zero_apply] at this
-  exact hu this
-
 variable (P : (V →ₗ[K] K) → Prop)
 
 /-- A rank-one element `ψ ⊗ u` (`ψ` admissible) generates a minimal left ideal when `S` acts
@@ -888,7 +880,7 @@ theorem isAtom_span_smulRight (hinj : Function.Injective φ)
     (htrans : ∀ w : V, w ≠ 0 → ∀ t : V, ∃ d : S, φ d w = t)
     {r : S} {ψ : V →ₗ[K] K} {u : V} (hψ : ψ ≠ 0) (hu : u ≠ 0) (hr : φ r = ψ.smulRight u) :
     IsAtom (Ideal.span ({r} : Set S)) := by
-  refine isAtom_span_singleton (fun h => smulRight_ne_zero' hψ hu (by rw [← hr, h, map_zero]))
+  refine isAtom_span_singleton (fun h => DartLean.EndFinsupp.smulRight_ne_zero hψ hu (by rw [← hr, h, map_zero]))
     (fun y hy hy0 => ?_)
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hy
   have hφy : φ (c • r) = ψ.smulRight (φ c u) := by
@@ -911,7 +903,7 @@ theorem isAtom_span_smulRight_op (hinj : Function.Injective φ)
     {r : S} {ψ : V →ₗ[K] K} {u : V} (hψP : P ψ) (hψ : ψ ≠ 0) (hu : u ≠ 0)
     (hr : φ r = ψ.smulRight u) :
     IsAtom (Ideal.span ({MulOpposite.op r} : Set Sᵐᵒᵖ)) := by
-  refine isAtom_span_singleton (fun h => smulRight_ne_zero' hψ hu (by
+  refine isAtom_span_singleton (fun h => DartLean.EndFinsupp.smulRight_ne_zero hψ hu (by
       rw [← hr, show r = 0 by simpa using congrArg MulOpposite.unop h, map_zero]))
     (fun y hy hy0 => ?_)
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hy

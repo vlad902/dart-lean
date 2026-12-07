@@ -69,7 +69,7 @@ private theorem offDiagonal_eq_zero (hb : IsBezout R) (f : R →+* S)
           mul_assoc t, mul_sub x, mul_one, hxe, sub_zero]
         noncomm_ring
   have hj : e * b * t ∈ Ring.jacobson R := hker _ (by rw [map_mul, hb0, zero_mul])
-  exact (DartLean.isUnit_one_sub_of_mem_jacobson hj).mul_right_eq_zero.mp
+  exact (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).mul_right_eq_zero.mp
     (by rw [sub_mul, one_mul, ← hx', sub_self])
 
 /-- An idempotent with central image under a map with radical kernel into a Dedekind-finite

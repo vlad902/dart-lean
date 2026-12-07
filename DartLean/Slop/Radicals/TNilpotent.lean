@@ -3,10 +3,12 @@ module
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Jacobson.Radical
+public import TauCeti.RingTheory.Jacobson.TNilpotent
 
 /-! # Left T-nilpotence
 
-`IsLeftTNilpotent`, Nakayama for it.
+`IsLeftTNilpotent` is `TauCeti.IsLeftTNilpotent` on the underlying set of an ideal, plus
+Nakayama's lemma for it.
 -/
 
 @[expose] public section
@@ -18,81 +20,54 @@ namespace DartLean
 variable {R : Type u} [Ring R]
 
 /-- **Left T-nilpotence** of an ideal `J`, spelled exactly as in `P_97.left`: for every sequence
-`f : ℕ → J` there is an `n` with `f 0 * f 1 * ⋯ * f n = 0` (products in *index* order).
+`f : ℕ → J` there is an `n` with `f 0 * f 1 * ⋯ * f (n - 1) = 0` (products in *index* order).
 
-This is the same predicate `P_97` states inline, factored out
-so that the Nakayama-type lemmas below can be stated for a general ideal. -/
-def IsLeftTNilpotent (J : Ideal R) : Prop :=
-  ∀ f : ℕ → R, (∀ i, f i ∈ J) → ∃ n : ℕ, (List.ofFn (fun i : Fin (n + 1) => f i)).prod = 0
+This is `TauCeti.IsLeftTNilpotent` on the underlying set of `J`, so the Nakayama-type lemmas below
+can be stated for a general ideal. -/
+abbrev IsLeftTNilpotent (J : Ideal R) : Prop := TauCeti.IsLeftTNilpotent (J : Set R)
 
-/-- One step of the "descend into `J • M`" recursion: if `J • M = M` and `a • z ≠ 0`, then the
-product `a * b` still acts nontrivially on some element, for a suitable `b ∈ J`.
+/-- `DartLean.IsLeftTNilpotent` is Tau Ceti's `TauCeti.IsLeftTNilpotent` on the underlying set. -/
+theorem isLeftTNilpotent_iff_tc {J : Ideal R} :
+    IsLeftTNilpotent J ↔ TauCeti.IsLeftTNilpotent (J : Set R) := Iff.rfl
 
-Proof: `z` lies in `J • ⊤`, so it is a finite sum `Σ bᵢ • wᵢ` with `bᵢ ∈ J`; if every
-`(a * bᵢ) • wᵢ` vanished then `a • z = 0`. -/
-theorem exists_mem_smul_ne_zero {M : Type v} [AddCommGroup M] [Module R M] {J : Ideal R}
-    (hJM : J • (⊤ : Submodule R M) = ⊤) {a : R} {z : M} (haz : a • z ≠ 0) :
-    ∃ (b : R) (w : M), b ∈ J ∧ (a * b) • w ≠ 0 := by
-  have hz : z ∈ J • (⊤ : Submodule R M) := by rw [hJM]; exact Submodule.mem_top
-  have key : ∀ y ∈ J • (⊤ : Submodule R M),
-      a • y = 0 ∨ ∃ (b : R) (w : M), b ∈ J ∧ (a * b) • w ≠ 0 := by
-    intro y hy
-    refine Submodule.smul_induction_on hy ?_ ?_
-    · intro b hb w _
-      by_cases h : (a * b) • w = 0
-      · exact Or.inl (by rw [← mul_smul]; exact h)
-      · exact Or.inr ⟨b, w, hb, h⟩
-    · rintro x y (hx | hx) (hy | hy)
-      · exact Or.inl (by rw [smul_add, hx, hy, add_zero])
-      · exact Or.inr hy
-      · exact Or.inr hx
-      · exact Or.inr hx
-  exact (key z hz).resolve_left haz
+/-- Spec lemma: the `n + 1`-indexed spelling of left T-nilpotence, as `P_97.left` states it.
+The existential absorbs the shift between `Fin (n + 1)` and `List.range n` products. -/
+theorem isLeftTNilpotent_iff_old {J : Ideal R} :
+    IsLeftTNilpotent J ↔
+      ∀ f : ℕ → R, (∀ i, f i ∈ J) → ∃ n : ℕ,
+        (List.ofFn (fun i : Fin (n + 1) => f i)).prod = 0 := by
+  constructor
+  · intro h f hf
+    obtain ⟨n, hn⟩ := (TauCeti.isLeftTNilpotent_iff.mp h) f hf
+    refine ⟨n, ?_⟩
+    rw [show (List.ofFn (fun i : Fin (n + 1) => f i)).prod
+        = ((List.range (n + 1)).map f).prod by rw [List.ofFn_eq_pmap, List.pmap_eq_map],
+      List.range_succ, List.map_append, List.prod_append, hn]
+    simp
+  · intro h
+    refine TauCeti.isLeftTNilpotent_iff.mpr fun f hf => ?_
+    obtain ⟨n, hn⟩ := h f hf
+    refine ⟨n + 1, ?_⟩
+    rw [← show (List.ofFn (fun i : Fin (n + 1) => f i)).prod
+        = ((List.range (n + 1)).map f).prod by rw [List.ofFn_eq_pmap, List.pmap_eq_map]]
+    exact hn
+
+/-- Introduction rule for `IsLeftTNilpotent` from the `n + 1`-indexed spelling. -/
+theorem isLeftTNilpotent_of_forall_ofFn {J : Ideal R}
+    (h : ∀ f : ℕ → R, (∀ i, f i ∈ J) → ∃ n : ℕ,
+      (List.ofFn (fun i : Fin (n + 1) => f i)).prod = 0) : IsLeftTNilpotent J :=
+  isLeftTNilpotent_iff_old.mpr h
 
 /-- **Nakayama's lemma for a left T-nilpotent ideal** (no finite generation needed).
 
 Lam, *A First Course in Noncommutative Rings* (2nd ed., GTM 131), Theorem (23.16), p. 342,
 implication (1) ⟹ (2), mirrored to this repo's left-handed convention: if `J` is left T-nilpotent
-then `J • M ≠ M` for every nonzero left module `M`.
-
-Proof: if `J • M = M`, start from `1 • x ≠ 0` for some `x ≠ 0` and iterate
-`exists_mem_smul_ne_zero`, producing `bᵢ ∈ J` with every initial product
-`b₀ b₁ ⋯ bₙ` acting nontrivially on some element, hence nonzero — contradicting left
-T-nilpotence. -/
+then `J • M ≠ M` for every nonzero left module `M`. -/
 theorem smul_top_ne_top_of_isLeftTNilpotent {J : Ideal R} (hT : IsLeftTNilpotent J)
     {M : Type v} [AddCommGroup M] [Module R M] [Nontrivial M] :
-    J • (⊤ : Submodule R M) ≠ ⊤ := by
-  intro hJM
-  obtain ⟨x, hx⟩ := exists_ne (0 : M)
-  -- pairs `(a, z)` with `a • z ≠ 0`
-  choose b w hbJ hbw using fun q : {q : R × M // q.1 • q.2 ≠ 0} =>
-    exists_mem_smul_ne_zero hJM q.property
-  set next : {q : R × M // q.1 • q.2 ≠ 0} → {q : R × M // q.1 • q.2 ≠ 0} :=
-    fun q => ⟨(q.val.1 * b q, w q), hbw q⟩ with hnext
-  set q₀ : {q : R × M // q.1 • q.2 ≠ 0} := ⟨(1, x), by simpa using hx⟩ with hq₀
-  set seq : ℕ → {q : R × M // q.1 • q.2 ≠ 0} := fun n => next^[n] q₀ with hseqdef
-  have hstep : ∀ n, (seq (n + 1)).val.1 = (seq n).val.1 * b (seq n) := by
-    intro n
-    rw [hseqdef]
-    simp only [Function.iterate_succ_apply', hnext]
-  set f : ℕ → R := fun n => b (seq n) with hf
-  have hfJ : ∀ i, f i ∈ J := fun i => hbJ (seq i)
-  have hq₀val : (seq 0).val.1 = 1 := by rw [hseqdef]; simp [hq₀]
-  have hprod : ∀ n : ℕ,
-      (seq (n + 1)).val.1 = (List.ofFn (fun i : Fin (n + 1) => f i)).prod := by
-    intro n
-    induction n with
-    | zero => rw [hstep 0, hq₀val, one_mul]; simp [hf]
-    | succ n ih =>
-      have hlast : (List.ofFn (fun i : Fin (n + 1 + 1) => f i)).prod
-          = (List.ofFn (fun i : Fin (n + 1) => f i)).prod * f (n + 1) := by
-        rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
-        simp
-      rw [hstep (n + 1), ih, hlast]
-  obtain ⟨n, hn⟩ := hT f hfJ
-  have hne := (seq (n + 1)).property
-  rw [hprod n, hn, zero_smul] at hne
-  exact hne rfl
+    J • (⊤ : Submodule R M) ≠ ⊤ := fun hJM =>
+  not_subsingleton_iff_nontrivial.mpr inferInstance
+    (TauCeti.IsLeftTNilpotent.subsingleton_of_smul_top_eq_top hT hJM)
 
 /-- A **left perfect ring is a left max ring**: if `R ⧸ J(R)` is Artinian (semilocal, `P_24`) and
 `J(R)` is left T-nilpotent (`P_97.left`), then every nonzero left `R`-module has a maximal

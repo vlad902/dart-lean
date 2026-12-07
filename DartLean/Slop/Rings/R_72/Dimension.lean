@@ -354,7 +354,7 @@ theorem length_quotient_jacobson :
   have e : (R_72 ⧸ Ring.jacobson R_72) ≃+* Matrix (Fin 2) (Fin 2) (ZMod 2) × ZMod 2 :=
     (Ideal.quotEquivOfEq ker_toProd.symm).trans
       (RingHom.quotientKerEquivOfSurjective toProd_surjective)
-  rw [length_eq_of_ringEquiv e, length_prod_ring, length_matrix_eq_of_field,
+  rw [length_eq_of_ringEquiv e, length_prod_ring, length_matrix_eq_of_divisionRing,
     length_self_eq_one_of_divisionRing]
   rfl
 
@@ -400,7 +400,7 @@ theorem length_quotient_jacobson_op :
   have e : (R_72ᵐᵒᵖ ⧸ Ring.jacobson R_72ᵐᵒᵖ) ≃+* (Matrix (Fin 2) (Fin 2) (ZMod 2) × ZMod 2)ᵐᵒᵖ :=
     (Ideal.quotEquivOfEq ker_toProdOp.symm).trans
       (RingHom.quotientKerEquivOfSurjective toProdOp_surjective)
-  rw [length_eq_of_ringEquiv e, length_prod_ring_op, length_matrix_op_eq_of_field,
+  rw [length_eq_of_ringEquiv e, length_prod_ring_op, length_matrix_op_eq_of_divisionRing,
     length_self_eq_one_of_divisionRing]
   rfl
 

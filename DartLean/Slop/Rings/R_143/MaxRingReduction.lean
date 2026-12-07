@@ -26,7 +26,7 @@ namespace R_143
 
 theorem isLeftTNilpotent_of_sqZero {R S : Type} [Ring R] [Ring S] (f : R →+* S)
     (hsq : ∀ a b, f a = 0 → f b = 0 → a * b = 0) : IsLeftTNilpotent (RingHom.ker f) := by
-  intro g hg
+  refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
   refine ⟨1, ?_⟩
   simp only [List.ofFn_succ, List.ofFn_zero, List.prod_cons, List.prod_nil, mul_one]
   exact hsq _ _ (hg 0) (hg 1)

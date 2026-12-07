@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_188.Dimension
 public import DartLean.Slop.Dimension.OsofskyExact
+public import DartLean.Slop.Rings.R_188.P_74
 
 @[expose] public section
 
@@ -29,11 +30,8 @@ open R_188
 
 variable (prm : R_188.Param.{u})
 
-/-- The commutative group algebra `ℚ[A]`. -/
-abbrev BA : Type u := MonoidAlgebra ℚ (Multiplicative (A prm))
-
 /-- `e_λ = (1 + a_{0λ})/2 ∈ ℚ[A]`. -/
-noncomputable def eA (l : Lam prm) : BA prm :=
+noncomputable def eA (l : Lam prm) : DartLean.R_188.P74.KA prm :=
   MonoidAlgebra.single 1 (1 / 2) + MonoidAlgebra.single (a prm 0 l) (1 / 2)
 
 theorem eA_idem (l : Lam prm) : IsIdempotentElem (eA prm l) := by
@@ -62,7 +60,7 @@ theorem chi_a (V : Finset (Lam prm)) (l : Lam prm) :
   split_ifs <;> simp [ZMod.val_one]
 
 /-- `χ_V` extended to `ℚ[A] → ℚ`. -/
-noncomputable def psi (V : Finset (Lam prm)) : BA prm →+* ℚ :=
+noncomputable def psi (V : Finset (Lam prm)) : DartLean.R_188.P74.KA prm →+* ℚ :=
   (MonoidAlgebra.lift ℚ ℚ (Multiplicative (A prm)) (chi prm V)).toRingHom
 
 open Classical in
@@ -72,7 +70,7 @@ theorem psi_eA (V : Finset (Lam prm)) (l : Lam prm) :
   split_ifs <;> norm_num
 
 /-- `ℚ[A] → ℚ[A ⋊ H]`. -/
-noncomputable def incl : BA prm →+* R_188 prm :=
+noncomputable def incl : DartLean.R_188.P74.KA prm →+* R_188 prm :=
   MonoidAlgebra.mapDomainRingHom ℚ (SemidirectProduct.inl : Multiplicative (A prm) →* G prm)
 
 theorem incl_injective : Function.Injective (incl prm) :=

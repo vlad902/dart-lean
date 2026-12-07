@@ -104,7 +104,7 @@ theorem T_335 : (P_63.left R ∧ P_63.right R) ∧ P_1 R ↔
       dsimp [P_63, RingProperty.left]
       dsimp [P_87, P_82, P_1, RingProperty.left] at h87 hcomm h82
       let : CommRing R := IsMulCommutative.instCommRing
-      exact isArtinianRing_of_coherent_of_perfect h87 h82.1 h82.2
+      exact isArtinianRing_of_coherent_of_perfect h87 h82.1 (isLeftTNilpotent_iff_old.mpr h82.2)
     exact ⟨⟨hart, RingProperty.right_of_isMulCommutative hcomm hart⟩, hcomm⟩
 
 end DartLean

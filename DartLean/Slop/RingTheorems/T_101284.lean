@@ -5,6 +5,7 @@ public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Completion.LinearCompact
 public import DartLean.Slop.Duo.DuoTransferHelpers
+public import DartLean.Slop.FPF.DuoBezoutFPF
 
 @[expose] public section
 
@@ -304,18 +305,6 @@ theorem P_79_left_of_chain (hL : ∀ a b : R, a * b ∈ Ideal.span {a})
     (by simp), Pi.single_eq_same, hzi, mul_one]
 
 
-/-- Left duo: `a R ⊆ R a`. -/
-theorem mul_mem_span_of_P_84_left (hduo : P_84.left R) (a b : R) : a * b ∈ Ideal.span {a} := by
-  have := hduo (Ideal.span {a})
-  exact Ideal.mul_mem_right b _ (Ideal.mem_span_singleton_self a)
-
-/-- Right duo: `R a ⊆ a R`. -/
-theorem exists_mul_eq_of_P_84_right (hduo : P_84.right R) (a b : R) : ∃ c, b * a = a * c := by
-  have := hduo (Ideal.span {op a})
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp
-    (Ideal.mul_mem_right (op b) _ (Ideal.mem_span_singleton_self (op a)))
-  exact ⟨unop c, by simpa using congrArg unop hc.symm⟩
-
 /-- Under left duo, a chain of right ideals makes the left ideals a chain. -/
 theorem P_76_left_of_duo (hduo : P_84.left R) (h76 : P_76.right R) : P_76.left R := by
   intro I J
@@ -326,7 +315,7 @@ theorem P_76_left_of_duo (hduo : P_84.left R) (h76 : P_76.right R) : P_76.left R
 /-- Left-handed core of `T_101284`. -/
 theorem P_79_left_of_duo_chain_lc (hL : P_84.left R) (hR : P_84.right R) (h76 : P_76.left R)
     (hlc : P_170.right R) : P_79.{u}.left R :=
-  P_79_left_of_chain (mul_mem_span_of_P_84_left hL) (exists_mul_eq_of_P_84_right hR) h76 hlc
+  P_79_left_of_chain (DartLean.DuoDistributive.mul_mem_span_of_duo hL) (DartLean.DuoBezoutFPF.rightDuo_elem hR) h76 hlc
 
 end DuoChainFPF
 

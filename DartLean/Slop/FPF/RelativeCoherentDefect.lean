@@ -139,7 +139,7 @@ theorem not_fg_reduced_annihilator_of_mem_core (hreg : IsVonNeumannRegular B)
     (Ideal.mem_map_iff_of_surjective π Ideal.Quotient.mk_surjective).mp (hspan _ (hsub F hFS))
   have hJ : F - a ∈ Ring.jacobson R := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, haπ, sub_self]
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hJ
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   have hz : (↑u : R) * x = 0 := by
     rw [hu, sub_mul, sub_mul, one_mul, hFx, (hmemK _).mp haK, sub_zero, sub_self]
   exact hx0 ((Units.mul_right_eq_zero u).mp hz)
@@ -200,7 +200,7 @@ theorem false_of_coherent (hreg : IsVonNeumannRegular B) (hfpf : P_79.right R)
     (hfix : ∀ y : R, op y ∈ S → ∃ F : R, op F ∈ S ∧ F * y = y)
     (havoid : ∀ v ∈ I, v ≠ 0 → ∃ b : B, ∀ s : R, op s ∈ S → π s ≠ b * v) : False :=
   false_of_good_radical_ideals hreg hfpf
-    (fun _ ⟨x, hx, hx0⟩ _ => ⟨x, hx, hx0, Ideal.FG.map (FPFSimpleTop.fg_ker_mulRight_of_P_87 hcoh x) π⟩)
+    (fun _ ⟨x, hx, hx0⟩ _ => ⟨x, hx, hx0, Ideal.FG.map (DartLean.R_223.P87.fg_ker_mulRight_of_coherent hcoh x) π⟩)
     S I hne hsub hess hfix havoid
 
 end DartLean.FPFRelativeCoherentDefect

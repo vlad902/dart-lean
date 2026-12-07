@@ -1,6 +1,7 @@
 module
 
 public import DartLean.RingMetaProperty
+public import Mathlib.RingTheory.EssentialFiniteness
 public import DartLean.Slop.RingProperties.P_134.Def
 public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerCommQuotient
@@ -143,6 +144,15 @@ theorem MP_15_P_134 : MP_15 P_134 := by
   obtain ⟨hcomm, hJ⟩ := h
   let _ : CommRing R := IsMulCommutative.instCommRing
   exact ⟨inferInstance, hJ.of_finiteType ‹_›⟩
+
+/-- **J-2 ascends to essentially finite type algebras.**  An essentially finite type `R`-algebra
+`B` is the localization of a finite-type `R`-subalgebra `B₀ ⊆ B`, so `B₀` is J-2 by
+`IsJ2.of_finiteType` and `B` is J-2 by `IsJ2.of_isLocalization`.  Stacks
+[07P7](https://stacks.math.columbia.edu/tag/07P7). -/
+theorem IsJ2.of_essFiniteType {R B : Type u} [CommRing R] [CommRing B] [Algebra R B]
+    (h : IsJ2 R) [Algebra.EssFiniteType R B] : IsJ2 B :=
+  (h.of_finiteType (A := Algebra.EssFiniteType.subalgebra R B) inferInstance).of_isLocalization
+    (Algebra.EssFiniteType.submonoid R B) B
 
 /-! ### Quotients (`MP_4`) -/
 

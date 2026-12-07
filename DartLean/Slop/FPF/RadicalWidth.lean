@@ -95,7 +95,7 @@ theorem exists_lifts_mul_eq_one {a b : R ⧸ J} (hab : a * b = 1) :
   obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective b
   have hJ : 1 - x * y ∈ J := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, map_mul, hx, hy, hab, sub_self]
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hJ
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   rw [sub_sub_cancel] at hu
   have huπ : π (u : R) = 1 := by rw [hu, map_mul, hx, hy, hab]
   have hinv : π (↑u⁻¹ : R) = 1 := by

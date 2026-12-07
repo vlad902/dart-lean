@@ -8,6 +8,7 @@ public import DartLean.Slop.RingTheorems.T_66
 public import DartLean.Slop.Injectivity.ZModSelfInjective
 public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.Rings.R_100207.Def
+public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
 
 @[expose] public section
 
@@ -45,7 +46,7 @@ abbrev B : Type u := ULift.{u} (ℕ × ℕ → ZMod 2)
 def supp (b : B.{u}) : Set (ℕ × ℕ) := {i | b.down i ≠ 0}
 
 theorem B_idem (b : B.{u}) : b * b = b := by
-  ext i; exact DartLean.R_100207.zmod2_mul_self _
+  ext i; exact DartLean.GroupAlgebraF2.sq_mul_self _
 
 /-- The indicators of cofinite sets. -/
 def S : Submonoid B.{u} where

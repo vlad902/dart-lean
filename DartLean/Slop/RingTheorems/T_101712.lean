@@ -86,7 +86,7 @@ private theorem all_regular_are_units (hT : P_97.left R) (hS : P_29 R) (hV : P_3
   have hsd : 1 - s * d ∈ A := mem_rightAnnihilatorIdeal.mpr fun z hz =>
     (mem_nonZeroDivisors_iff.mp hs).2 _ (by rw [mul_assoc, mem_leftAnnihilator.mp hz _ hdefect])
   have hu : IsUnit (s * d) := by
-    simpa only [sub_sub_cancel] using isUnit_one_sub_of_mem_jacobson (hAJ hsd)
+    simpa only [sub_sub_cancel] using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (hAJ hsd)
   obtain ⟨u, hu⟩ := hu.exists_right_inv
   exact isUnit_of_mul_eq_one_of_mem_nonZeroDivisors' hs (by rw [← mul_assoc, hu])
 

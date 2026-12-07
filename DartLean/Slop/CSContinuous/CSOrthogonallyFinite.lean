@@ -124,7 +124,7 @@ theorem inf_ne_bot_of_le_span_of_indecomposable (hcs : IsCSRing R) {f : R}
   have hCne : C ≠ ⊥ := fun h0 => hA0 (le_bot_iff.mp (h0 ▸ hAC))
   have hCN' : C = N := by
     rw [hCeq] at hCN hCne ⊢
-    exact hind (isCompl_span_singleton_idempotent hg) hCN hCne
+    exact hind (IsIdempotentElem.isCompl_span_singleton_one_sub hg) hCN hCne
   apply hB0
   rw [← le_bot_iff, ← hBC.eq_bot]
   exact le_inf le_rfl (hCN' ▸ hB)

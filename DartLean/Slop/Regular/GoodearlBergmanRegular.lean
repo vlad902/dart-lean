@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Regular.GoodearlBergman
 public import DartLean.Slop.Regular.RegularIdeal
 public import DartLean.Slop.Regular.EndVonNeumannRegular
+public import DartLean.Slop.TauCetiBridge.VonNeumannRegular
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.HahnSeries.Summable
@@ -79,41 +80,12 @@ section Jac
 
 variable {R : Type u} [Ring R]
 
-/-- A von Neumann regular ring is semiprimitive.  If `x ∈ J(R)` and `x = x * y * x`, then
-`e = y * x` is an idempotent in `J(R)`, so `R * (1 - e) = R` (otherwise a maximal left ideal would
-contain both `1 - e` and `e`), and `a * (1 - e) = 1` gives `e = a * (1 - e) * e = 0`; hence
-`x = x * e = 0`. -/
+/-- A von Neumann regular ring is semiprimitive: this is
+`TauCeti.IsVonNeumannRegularRing.jacobson_eq_bot`, transported across the bridge. -/
 theorem jacobson_eq_bot_of_isVonNeumannRegular (h : IsVonNeumannRegular R) :
     Ring.jacobson R = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  obtain ⟨y, hy⟩ := h x
-  set e : R := y * x with he
-  have hej : e ∈ Ring.jacobson R := Ideal.mul_mem_left _ y hx
-  have hidem : e * e = e := by
-    calc e * e = y * (x * y * x) := by rw [he]; noncomm_ring
-      _ = y * x := by rw [← hy]
-      _ = e := rfl
-  have htop : Ideal.span ({1 - e} : Set R) = ⊤ := by
-    by_contra hne
-    obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ hne
-    have h1 : (1 - e) ∈ M := hle (Ideal.subset_span rfl)
-    have h2 : e ∈ M := by
-      have := Ring.jacobson_eq_sInf_isMaximal (R := R) ▸ hej
-      exact (Submodule.mem_sInf.mp this) M hM
-    exact hM.ne_top ((Ideal.eq_top_iff_one M).mpr (by simpa using M.add_mem h1 h2))
-  have hone : (1 : R) ∈ Ideal.span ({1 - e} : Set R) := htop ▸ Submodule.mem_top
-  obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.mp hone
-  have hae : a * (1 - e) = 1 := by simpa [smul_eq_mul] using ha
-  have hzero : e = 0 := by
-    calc e = (a * (1 - e)) * e := by rw [hae, one_mul]
-      _ = a * (e - e * e) := by noncomm_ring
-      _ = 0 := by rw [hidem]; simp
-  have : x = 0 := by
-    calc x = x * y * x := hy
-      _ = x * e := by rw [he, mul_assoc]
-      _ = 0 := by rw [hzero, mul_zero]
-  simp [this]
+  have : TauCeti.IsVonNeumannRegularRing R := (isVonNeumannRegular_iff_tc R).mp h
+  exact TauCeti.IsVonNeumannRegularRing.jacobson_eq_bot
 
 /-- **Regularity from a surjection onto a regular ring with regular kernel.**  A packaged form of
 `isVonNeumannRegular_of_quotient` (Goodearl, Lemma 1.3): no quotient ring needs to be exhibited,

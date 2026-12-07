@@ -97,7 +97,7 @@ theorem IsInertiallyGenerated.of_isUnramifiedOver [IsAlgClosed K]
   refine ⟨φ x, N₀', ⟨x, hxN₀, rfl⟩, hx.of_comap hW, ?_, hc.of_ringEquiv e.toRingEquiv heR, ?_, ?_⟩
   · -- density
     rintro _ ⟨z₀, hz₀, rfl⟩ ε hε
-    obtain ⟨c, hc0, h1, h2⟩ := exists_eq_mul_unit_of_divisible O hdiv T W hW ε hε
+    obtain ⟨c, hc0, h1, h2⟩ := DartLean.exists_eq_mul_unit_aux O hdiv W hW ε hε
     obtain ⟨w₀, hw₀, hw₀'⟩ := hdense z₀ hz₀ c hc0
     have hmem : φ w₀ ∈ IntermediateField.adjoin K {φ x} := by
       have : φ w₀ ∈ (IntermediateField.adjoin K {x}).map φ := ⟨w₀, hw₀, rfl⟩

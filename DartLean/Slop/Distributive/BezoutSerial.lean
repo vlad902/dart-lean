@@ -126,7 +126,7 @@ theorem chain_span {e : R} (he : IsIdempotentElem e) (hmax : (topKernel R e).IsM
     obtain ⟨l, hl, z, hz, hlz⟩ := Submodule.mem_sup.mp h1
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hz
     obtain ⟨j, hj, hjl⟩ := hl
-    obtain ⟨g, hg⟩ := DartLean.isUnit_one_sub_of_mem_jacobson hj
+    obtain ⟨g, hg⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
     have : (g : R) * p = c * (w * p) := by
       rw [hg, sub_mul, one_mul, ← hjl, sub_eq_iff_eq_add, ← mul_assoc, ← add_mul, add_comm, hlz,
         one_mul]

@@ -129,7 +129,7 @@ theorem isCSRing (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R) : IsCSRing he
     | zero => simp
     | add x y _ _ hx hy => rw [add_mul, hx, hy]
     | smul a x _ hx => rw [smul_eq_mul, mul_assoc, hx]
-  refine ⟨Ideal.span {p}, ⟨Ideal.span {1 - p}, isCompl_span_singleton_idempotent hpidem⟩,
+  refine ⟨Ideal.span {p}, ⟨Ideal.span {1 - p}, IsIdempotentElem.isCompl_span_singleton_one_sub hpidem⟩,
     ⟨fun k hk => ?_, fun N hN hN0 => ?_⟩⟩
   · rw [hmemp]
     have hkAK : k.val ∈ AK := Ideal.subset_span ⟨k, hk, rfl⟩

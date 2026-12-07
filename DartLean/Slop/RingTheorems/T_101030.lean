@@ -62,7 +62,7 @@ theorem P_20_of_P_107_right_of_P_82_left (h149 : P_149 R) (h107 : P_107.right R)
   have h81S : P_81.left Rᵐᵒᵖ := (T_100171_core h25S h107S h101S).1.1
   obtain ⟨X, hXJ, hXspan⟩ := exists_fg_of_countable h107S h25S h81S
   have hnil : IsNilpotent (Ring.jacobson R) := by
-    refine isNilpotent_of_fg (X := X.image unop) ?_ h82.2 ?_
+    refine isNilpotent_of_fg (X := X.image unop) ?_ (isLeftTNilpotent_iff_old.mpr h82.2) ?_
     · intro r hr
       obtain ⟨x, hx, rfl⟩ := Finset.mem_image.mp hr
       exact TauCeti.Ring.mem_jacobson_mulOpposite_iff.mp (hXJ x hx)

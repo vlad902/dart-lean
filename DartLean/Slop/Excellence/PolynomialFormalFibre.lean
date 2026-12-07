@@ -358,7 +358,7 @@ theorem isRegularLocalRing_localCompletion_polynomial :
   have : IsRegularLocalRing E :=
     IsRegularLocalRing.of_ringEquiv
       (IsLocalization.algEquiv 𝔮.primeCompl (Localization.AtPrime 𝔮) E).toRingEquiv
-  exact isRegularLocalRing_localCompletion E
+  exact inferInstance
 
 omit [IsDomain A] [IsScalarTower A A[X] E] in
 include 𝔮 in

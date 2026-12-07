@@ -28,7 +28,7 @@ private theorem T_104_of_left (h : P_82.left R) : P_45 R := by
   dsimp [P_82, P_45] at h ⊢
   obtain ⟨hsemilocal, hTnil⟩ := h
   exact fun x =>
-    (isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hsemilocal, hTnil⟩).exists_pow_eq_pow_succ_mul x
+    (isLeftPerfectRing_iff_isArtinianRing.mpr ⟨hsemilocal, isLeftTNilpotent_iff_old.mpr hTnil⟩).exists_pow_eq_pow_succ_mul x
 
 /-- DART `LOG_000104`: *"ring is perfect on the left or right ===> ring is strongly π-regular."*
 

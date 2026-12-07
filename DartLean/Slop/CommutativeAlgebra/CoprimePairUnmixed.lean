@@ -7,6 +7,7 @@ public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import MathlibPRs.PR26957.RingTheory.CohenMacaulay.Unmixed
+public import TauCeti.RingTheory.Ideal.Height
 
 @[expose] public section
 
@@ -25,37 +26,14 @@ namespace CoprimePair
 
 variable {R : Type*} [CommRing R]
 
-/-- A prime ideal of a UFD containing a relatively prime pair has height at least `2`. -/
-theorem two_le_height [IsDomain R] [UniqueFactorizationMonoid R] {p : Ideal R} [hp : p.IsPrime]
-    {f g : R} (hf : f ∈ p) (hg : g ∈ p) (hfg : IsRelPrime f g) : 2 ≤ p.height := by
-  have hne : p ≠ ⊥ := by
-    rintro rfl
-    have h0 : f = 0 := hf
-    subst h0
-    exact hp.ne_top (Ideal.eq_top_of_isUnit_mem _ hg (isRelPrime_zero_left.mp hfg))
-  obtain ⟨q, hqp, hq⟩ := hp.exists_mem_prime_of_ne_bot hne
-  have hqprime : (Ideal.span {q} : Ideal R).IsPrime := (Ideal.span_singleton_prime hq.ne_zero).2 hq
-  have h1 : (⊥ : Ideal R) < Ideal.span {q} := by
-    rw [bot_lt_iff_ne_bot, Ne, Ideal.span_singleton_eq_bot]; exact hq.ne_zero
-  have h2 : Ideal.span {q} < p := by
-    refine lt_of_le_of_ne ((Ideal.span_singleton_le_iff_mem _).2 hqp) fun h => ?_
-    rw [← h, Ideal.mem_span_singleton] at hf hg
-    exact hq.not_isUnit (hfg hf hg)
-  have a1 := Ideal.height_add_one_le_of_lt_of_isPrime h1
-  have a2 := Ideal.height_add_one_le_of_lt_of_isPrime h2
-  rw [Ideal.height_bot, zero_add] at a1
-  calc (2 : ℕ∞) = 1 + 1 := by norm_num
-    _ ≤ (Ideal.span {q}).height + 1 := by gcongr
-    _ ≤ p.height := a2
-
 /-- In a UFD, the ideal of a relatively prime pair has height at least `2`. -/
 theorem two_le_height_span [IsDomain R] [UniqueFactorizationMonoid R] {f g : R}
     (hfg : IsRelPrime f g) : 2 ≤ (Ideal.span {f, g} : Ideal R).height := by
   rw [Ideal.height_eq_inf_minimalPrimes]
   refine le_iInf₂ fun Q hQ => ?_
   have := hQ.1.1
-  exact two_le_height (hQ.1.2 (Ideal.subset_span (by simp)))
-    (hQ.1.2 (Ideal.subset_span (by simp))) hfg
+  exact Ideal.two_le_height_of_isRelPrime hfg (hQ.1.2 (Ideal.subset_span (by simp)))
+    (hQ.1.2 (Ideal.subset_span (by simp)))
 
 /-- **Unmixedness for a coprime pair.**  In a Noetherian Cohen–Macaulay UFD, if `a ∉ (f, g)`
 for a relatively prime pair `f, g`, then all `s` with `s a ∈ (f, g)` lie in one minimal prime

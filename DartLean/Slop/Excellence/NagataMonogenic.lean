@@ -59,35 +59,52 @@ theorem isIntegral_subalgebra_of_forall_mem {S A L : Type*} [CommRing S] [CommRi
   refine ⟨q, hqm, ?_⟩
   rw [← eval_map, hq, eval_map, hp]
 
-/-- Auxiliary lemma for `isN2_of_isAlgebraic_of_adjoin_eq_top`: if `M` is the submodule
-underlying the integral closure of `S` in `L`, then it is spanned over `S` by products of a
-spanning set of the integral closure of `R` and one of the integral closure of `S'`.  Keeping
-this argument in a separate declaration gives it its own heartbeat budget. -/
-private theorem integralClosure_eq_span_mul {S A L : Type u} [CommRing S] [CommRing A]
+/-- Let `S → L` and `S' ⊆ L` be such that `S` maps into `S'`, and let `G ⊆ L` be a set of
+elements integral over `S` whose `S`-span `N` contains `1` and `S'` and is closed under
+multiplication.  If `H` spans the integral closure of `S'` in `L` over `S'`, then the integral
+closure of `S` in `L` is spanned over `S` by the products `G * H`.  (Step 4 of
+`isN2_of_isAlgebraic_of_adjoin_eq_top`, where `G` generates `R'` over `R`.) -/
+private theorem integralClosure_eq_span_mul {S A L : Type*} [CommRing S] [CommRing A]
     [CommRing L] [Nontrivial L] [Algebra S L] [Algebra A L]
-    (M : Submodule S L) (hMmem : ∀ z : L, z ∈ M ↔ IsIntegral S z)
     (S' : Subalgebra A L) (hSS' : ∀ s : S, algebraMap S L s ∈ S')
-    (N : Submodule S L) (G : Set L) (hS'N : ∀ z ∈ S', z ∈ N)
-    (φ : integralClosure S' L →ₗ[S'] L) (hφ : ∀ a, φ a = (a : L))
+    (G : Set L) (hGint : ∀ a ∈ G, IsIntegral S a)
+    (h1N : (1 : L) ∈ Submodule.span S G)
+    (hNmul : Submodule.span S G * Submodule.span S G ≤ Submodule.span S G)
+    (hS'N : ∀ z ∈ S', z ∈ Submodule.span S G)
     (H : Finset (integralClosure S' L))
-    (hH : Submodule.span S' (H : Set (integralClosure S' L)) = ⊤)
-    (HL : Set L) (hHL : HL = φ '' (H : Set (integralClosure S' L)))
-    (h1N : (1 : L) ∈ N)
-    (hNH : N * Submodule.span S HL ≤ Submodule.span S (G * HL))
-    (hNM : N * Submodule.span S (G * HL) ≤ Submodule.span S (G * HL))
-    (hGint : ∀ a ∈ G, IsIntegral S a)
-    (hS'int : ∀ t : S', IsIntegral S (algebraMap S' L t)) :
-    M = Submodule.span S (G * HL) := by
+    (hH : Submodule.span S' (H : Set (integralClosure S' L)) = ⊤) :
+    Subalgebra.toSubmodule (integralClosure S L) =
+      Submodule.span S (G * ((integralClosure S' L).val '' (H : Set (integralClosure S' L)))) := by
+  set N := Submodule.span S G
+  -- `φ` and `HL` are phrased via a linear map so that `Submodule.map_span` applies directly
+  let φ : integralClosure S' L →ₗ[S'] L := (integralClosure S' L).val.toLinearMap
+  set HL : Set L := φ '' (H : Set (integralClosure S' L)) with hHL
+  have hNint : ∀ z ∈ N, IsIntegral S z := fun z hz => by
+    induction hz using Submodule.span_induction with
+    | mem a ha => exact hGint a ha
+    | zero => exact isIntegral_zero
+    | add a b _ _ ha hb => exact ha.add hb
+    | smul s a _ ha => exact ha.smul s
+  have hS'int : ∀ t : S', IsIntegral S (algebraMap S' L t) := fun t =>
+    hNint _ (hS'N t.val t.property)
+  have hNH : N * Submodule.span S HL ≤ Submodule.span S (G * HL) := by
+    rw [Submodule.span_mul_span]
+  have hNM : N * Submodule.span S (G * HL) ≤ Submodule.span S (G * HL) := by
+    rw [Submodule.span_mul_span, Submodule.span_le]
+    rintro _ ⟨a, ha, _, ⟨b, hb, h, hh, rfl⟩, rfl⟩
+    change a * (b * h) ∈ _
+    rw [← mul_assoc]
+    exact hNH (Submodule.mul_mem_mul (hNmul (Submodule.mul_mem_mul (Submodule.subset_span ha)
+      (Submodule.subset_span hb))) (Submodule.subset_span hh))
+  change _ = Submodule.span S (G * HL)
   refine le_antisymm (fun z hz => ?_) ?_
-  · have hzint : IsIntegral S z := (hMmem z).mp hz
-    have hz' : IsIntegral S' z := isIntegral_subalgebra_of_forall_mem S' hSS' hzint
+  · have hz' : IsIntegral S' z :=
+      isIntegral_subalgebra_of_forall_mem S' hSS' ((mem_integralClosure_iff S L).mp hz)
     have h0 : (⟨z, hz'⟩ : integralClosure S' L) ∈ Submodule.span S' (H : Set _) := by
       rw [hH]; trivial
-    have h1 : z ∈ (Submodule.span S' (H : Set (integralClosure S' L))).map φ :=
-      ⟨⟨z, hz'⟩, h0, hφ _⟩
-    rw [Submodule.map_span] at h1
-    rw [← hHL] at h1
-    clear h0 hzint hz' hz
+    have h1 : z ∈ (Submodule.span S' (H : Set (integralClosure S' L))).map φ := ⟨_, h0, rfl⟩
+    rw [Submodule.map_span, ← hHL] at h1
+    clear h0 hz' hz
     induction h1 using Submodule.span_induction with
     | mem h hh =>
       have h2 := hNH (Submodule.mul_mem_mul h1N (Submodule.subset_span hh))
@@ -97,12 +114,10 @@ private theorem integralClosure_eq_span_mul {S A L : Type u} [CommRing S] [CommR
     | smul a v _ hv =>
       rw [Algebra.smul_def]
       exact hNM (Submodule.mul_mem_mul (hS'N a.val a.property) hv)
-  · rw [hHL, Submodule.span_le]
-    rintro _ ⟨a, ha, b, ⟨b', hb', hb_eq⟩, rfl⟩
-    have ha' : IsIntegral S a := hGint a ha
-    have hb' : IsIntegral S (b' : L) := isIntegral_of_isIntegral_of_forall hS'int b'.property
-    rw [← hb_eq, hφ]
-    exact (hMmem _).mpr (ha'.mul hb')
+  · rw [Submodule.span_le]
+    rintro _ ⟨a, ha, _, ⟨b', -, rfl⟩, rfl⟩
+    exact (mem_integralClosure_iff S L).mpr
+      ((hGint a ha).mul (isIntegral_of_isIntegral_of_forall hS'int b'.property))
 
 /-- **Stacks 0334, Step 4.**  A domain `S` generated by one element `x` algebraic over a Nagata
 domain `R ⊆ S` is N-2. -/
@@ -200,17 +215,6 @@ theorem isN2_of_isAlgebraic_of_adjoin_eq_top {R S : Type u} [CommRing R] [IsDoma
     | algebraMap r => exact hR'N r
     | add a b _ _ ha hb => exact N.add_mem ha hb
     | mul a b _ _ ha hb => exact hNmul (Submodule.mul_mem_mul ha hb)
-  -- the integral closure of `S` in `L`, packaged as a submodule to avoid expensive defeq checks
-  set M : Submodule S L := Subalgebra.toSubmodule (integralClosure S L) with hM
-  have hMmem : ∀ z : L, z ∈ M ↔ IsIntegral S z := by
-    intro z
-    rw [hM]
-    exact Iff.rfl
-  have hNle : N ≤ M := by
-    rw [Submodule.span_le]
-    rintro _ ⟨a, -, rfl⟩
-    exact (hMmem _).mpr ((a.property : IsIntegral R (a : L)).tower_top)
-  have hS'int : ∀ t : S', IsIntegral S (algebraMap S' L t) := fun t => hNle (hS'N t.val t.property)
   have hSS' : ∀ s : S, algebraMap S L s ∈ S' := by
     intro s
     have hs : s ∈ Algebra.adjoin R {x} := hx ▸ Algebra.mem_top
@@ -225,22 +229,10 @@ theorem isN2_of_isAlgebraic_of_adjoin_eq_top {R S : Type u} [CommRing R] [IsDoma
     | mul a b _ _ ha hb => rw [map_mul]; exact S'.mul_mem ha hb
   -- the integral closure of `S` in `L` is spanned by `G * H`
   obtain ⟨H, hH⟩ := (Module.Finite.fg_top : (⊤ : Submodule S' (integralClosure S' L)).FG)
-  let φ : integralClosure S' L →ₗ[S'] L := (Subalgebra.val (integralClosure S' L)).toLinearMap
-  set HL : Set L := φ '' (H : Set (integralClosure S' L)) with hHL
-  have hNH : N * Submodule.span S HL ≤ Submodule.span S (G * HL) := by
-    rw [Submodule.span_mul_span]
-  have hNM : N * Submodule.span S (G * HL) ≤ Submodule.span S (G * HL) := by
-    rw [Submodule.span_mul_span, Submodule.span_le]
-    rintro _ ⟨a, ha, _, ⟨b, hb, h, hh, rfl⟩, rfl⟩
-    change a * (b * h) ∈ _
-    rw [← mul_assoc]
-    exact hNH (Submodule.mul_mem_mul (hNmul (Submodule.mul_mem_mul (Submodule.subset_span ha)
-      (Submodule.subset_span hb))) (Submodule.subset_span hh))
-  have hclosure : M = Submodule.span S (G * HL) :=
-    integralClosure_eq_span_mul M hMmem S' hSS' N G hS'N φ (fun _ => rfl) H hH HL hHL
-      (hR'N 1) hNH hNM (fun a ha => hNle (Submodule.subset_span ha)) hS'int
-  have hfg : M.FG :=
-    hclosure ▸ Submodule.fg_span ((g.finite_toSet.image _).mul (H.finite_toSet.image _))
+  have hfg : (Subalgebra.toSubmodule (integralClosure S L)).FG :=
+    integralClosure_eq_span_mul S' hSS' G (by rintro _ ⟨a, -, rfl⟩; exact a.property.tower_top)
+      (hR'N 1) hNmul hS'N H hH ▸
+      Submodule.fg_span ((g.finite_toSet.image _).mul (H.finite_toSet.image _))
   exact Module.Finite.iff_fg.mpr hfg
 
 /-- **Stacks 0334, Steps 3–4.**  A domain `S` generated by one element over a Nagata domain

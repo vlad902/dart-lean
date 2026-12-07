@@ -66,7 +66,7 @@ theorem exists_unit_of_idem (hpi : P_95.left R) (hab : P_40 R) {a b v w e : R} {
       simp only [u, u']; noncomm_ring
     rw [hexp, h1, h2, h3, h4]
     simp only [z]; noncomm_ring
-  obtain ⟨t', ht'⟩ := (huu' ▸ isUnit_one_sub_of_mem_jacobson hzJ :
+  obtain ⟨t', ht'⟩ := (huu' ▸ TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hzJ :
     IsUnit (u * u')).exists_right_inv
   -- `u` is right invertible: `u * s = 1`
   obtain ⟨s, hus⟩ : ∃ s, u * s = 1 := ⟨u' * t', by rw [← mul_assoc, ht']⟩

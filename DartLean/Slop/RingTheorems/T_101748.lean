@@ -80,7 +80,7 @@ theorem T_101748 : P_29 R ∧ P_98.right R ∧ P_88.left R → P_23 R := by
   have hJ (j : R) (hj : j ∈ Ring.jacobson R) : rightSocleAction j = 0 := by
     by_contra h
     obtain ⟨b, -, hb⟩ := inverse_in_rightSocleAction hacc h
-    have hu := isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right b hj)
+    have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right b hj)
     exact (hu.map rightSocleAction).ne_zero (by rw [map_sub, map_one, hb, sub_self])
   let f := Ideal.Quotient.lift (Ring.jacobson R) rightSocleAction hJ
   have hinj := (IsSimpleRing.injective_ringHom_or_subsingleton_codomain f).resolve_right
@@ -89,8 +89,8 @@ theorem T_101748 : P_29 R ∧ P_98.right R ∧ P_88.left R → P_23 R := by
     Ideal.Quotient.eq_zero_iff_mem.mp (hinj (by simpa [f] using ha))
   have hunit (a : R) (ha : rightSocleAction a ≠ 0) : IsUnit a := by
     obtain ⟨b, hb, hb'⟩ := inverse_in_rightSocleAction hacc ha
-    have h₁ := isUnit_one_sub_of_mem_jacobson (hker (1 - a * b) (by rw [map_sub, map_one, hb', sub_self]))
-    have h₂ := isUnit_one_sub_of_mem_jacobson (hker (1 - b * a) (by rw [map_sub, map_one, hb, sub_self]))
+    have h₁ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (hker (1 - a * b) (by rw [map_sub, map_one, hb', sub_self]))
+    have h₂ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (hker (1 - b * a) (by rw [map_sub, map_one, hb, sub_self]))
     exact NCAdicCompletion.isUnit_of_isUnit_mul_of_isUnit_mul (v := b)
       (by simpa using h₁) (by simpa using h₂)
   change IsLocalRing R

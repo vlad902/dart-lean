@@ -149,7 +149,7 @@ private theorem offdiag_eq_zero (hπ : P_46 R) {p s t a b : R} (hp : IsIdempoten
     dsimp [m]
     rw [← mul_assoc t, ← mul_assoc t, htb, zero_mul, zero_mul]
   obtain ⟨y, hy⟩ := regular_offdiag hπ hts hsp hps hpm hmp htm
-  have hunit : IsUnit (1 - y * m) := isUnit_one_sub_of_mem_jacobson
+  have hunit : IsUnit (1 - y * m) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     (Ideal.mul_mem_left (Ring.jacobson R) y hmJ)
   have hm0 : m = 0 := hunit.mul_left_eq_zero.mp (by rw [mul_sub, mul_one, ← mul_assoc, hy, sub_self])
   have hm' := congrArg (a * ·) hm0
@@ -192,7 +192,7 @@ theorem false_of_central_defect_support (hπ : P_46 R) (hfpf : P_79.left R)
   have hunit : IsUnit (T₀ * S) := by
     have hmem : 1 - T₀ * S ∈ Ring.jacobson hp.Corner := by
       rw [← Corner.ker_quotHom hp, RingHom.mem_ker, map_sub, map_one, htS, sub_self]
-    simpa using isUnit_one_sub_of_mem_jacobson hmem
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hmem
   obtain ⟨u, hu⟩ := hunit
   let T : hp.Corner := ↑u⁻¹ * T₀
   have hTS : T * S = 1 := by rw [show T = ↑u⁻¹ * T₀ from rfl, mul_assoc, ← hu, Units.inv_mul]
@@ -245,7 +245,7 @@ theorem false_of_central_defect_support (hπ : P_46 R) (hfpf : P_79.left R)
       rw [hmap, hwmap, hc.eq, hc.eq, hmap_one]
     have hrad : 1 - hp.compress w ∈ Ring.jacobson hp.Corner := by
       rw [← Corner.ker_quotHom hp, RingHom.mem_ker, map_sub, map_one, hz, sub_self]
-    simpa using isUnit_one_sub_of_mem_jacobson hrad
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hrad
   obtain ⟨i, hi⟩ := hW.exists_left_inv
   have hfull : 1 ∈ Igen f := hi ▸ (Igen f).smul_mem i (by simpa only [one_mul] using hmem w hw 1)
   obtain ⟨k, a, b, hab, ha, hb⟩ := exists_dual_pairs_of_full_defect hTS hfull

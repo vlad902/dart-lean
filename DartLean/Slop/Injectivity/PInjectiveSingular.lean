@@ -76,7 +76,7 @@ theorem isEssential_leftAnnihilator_of_mem_jacobson_of_pInjective (hpi : P_95.le
     rw [mul_one]
     simpa using hmem
   obtain ⟨t, ht⟩ := exists_sub_mul_mem_rightAnnihilator hpi a b 1 hx
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     (Ideal.mul_mem_right t _ ha)).exists_right_inv
   have hb0 : b = 0 := by
     calc b = b * ((1 - a * t) * u) := by rw [hu, mul_one]

@@ -4,6 +4,8 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import DartLean.RingProperty
 public import DartLean.Slop.Completion.AdicCompletion
 public import DartLean.RingProperties.P_111.Def -- `isMulCommutative_ulift_iff`
+public import DartLean.Slop.RingProperties.P_118.Def
+public import TauCeti.RingTheory.Localization.Normal
 
 @[expose] public section
 
@@ -32,16 +34,15 @@ def IsNormalRing (A : Type u) [CommRing A] : Prop :=
   ∀ (p : Ideal A) (_hp : p.IsPrime),
     IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)
 
-/-- Normality of a ring transfers along a ring isomorphism. -/
+/-- Normality of a ring transfers along a ring isomorphism
+(TauCeti's `RingEquiv.forall_isDomain_and_isIntegrallyClosed`). -/
 theorem IsNormalRing.of_ringEquiv' {A B : Type*} [CommRing A] [CommRing B] (ψ : A ≃+* B)
-    (h : IsNormalRing A) : IsNormalRing B := by
-  intro q hq
-  have hp : (Ideal.comap (ψ : A →+* B) q).IsPrime := Ideal.comap_isPrime _ _
-  obtain ⟨hdom, hic⟩ := h (Ideal.comap (ψ : A →+* B) q) hp
-  let e : Localization.AtPrime (Ideal.comap (ψ : A →+* B) q) ≃+* Localization.AtPrime q :=
-    IsLocalization.ringEquivOfRingEquiv (M := (Ideal.comap (ψ : A →+* B) q).primeCompl) _ _ ψ
-      (RingEquiv.map_primeCompl_comap_eq ψ q)
-  exact ⟨e.isDomain_iff.mp hdom, IsIntegrallyClosed.of_equiv e⟩
+    (h : IsNormalRing A) : IsNormalRing B :=
+  RingEquiv.forall_isDomain_and_isIntegrallyClosed ψ h
+
+/-- `IsNormalRing` and `P_118` are the same predicate on commutative rings. -/
+theorem isNormalRing_iff_P_118 (A : Type u) [CommRing A] : IsNormalRing A ↔ P_118 A :=
+  ⟨fun h ↦ ⟨inferInstance, h⟩, fun ⟨_, h⟩ ↦ h⟩
 
 /-- DART `PROP_000119` ("analytically normal"): *a local ring whose completion is a normal ring*.
 

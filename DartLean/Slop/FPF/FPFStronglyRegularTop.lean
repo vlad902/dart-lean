@@ -173,7 +173,7 @@ theorem injective_of_fpf (hfpf : P_79.left R)
   set q := ∑ i, d i * a i with hq
   have hq1 : 1 - q ∈ Ring.jacobson R := claimG _ fun j => ha j (Finset.mem_univ j)
   obtain ⟨u, hu⟩ : ∃ u : R, q * u = 1 := by
-    obtain ⟨w, hw⟩ := isUnit_one_sub_of_mem_jacobson hq1
+    obtain ⟨w, hw⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hq1
     refine ⟨((w⁻¹ : Rˣ) : R), ?_⟩
     have : q = 1 - (1 - q) := by abel
     rw [this, ← hw, Units.mul_inv]

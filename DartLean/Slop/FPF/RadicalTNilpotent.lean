@@ -43,7 +43,7 @@ theorem isStablyFiniteRing_of_left (hreg : IsVonNeumannRegular (R ⧸ J))
   | succ n =>
     exact mul_eq_zero_of_first_layer (FPFRegular.one_sub_mul_idem hxy)
       (fun r hr => matrix_mul_defect_mem_radical_sq hwidth 0 hxy hr)
-      (MP_2_P_97 (n + 1) (Nat.succ_pos n) hT) hj
+      (isLeftTNilpotent_iff_old.mpr (MP_2_P_97 (n + 1) (Nat.succ_pos n) hT)) hj
 
 /-- Right FPF, a regular Jacobson quotient, a right T-nilpotent radical, and
 finite right uniform dimension of the first radical layer imply stable finiteness. -/

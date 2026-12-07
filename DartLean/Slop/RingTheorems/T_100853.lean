@@ -492,7 +492,7 @@ theorem P_21_of_P_51_of_P_22_of_P_89_left (hpi : P_51 R) (hnil : P_22 R) (hacc :
       refine ⟨op (g (k + 1)), (hmemJ _).mpr (hg _), _, ?_, rfl⟩
       simpa using ih g hg
   have hT : IsLeftTNilpotent (Ring.jacobson R) := by
-    intro g hg
+    refine isLeftTNilpotent_of_forall_ofFn fun g hg => ?_
     refine ⟨n, ?_⟩
     have : _ ∈ (⊥ : TwoSidedIdeal Rᵐᵒᵖ) := hn (hprod n g hg)
     rw [TwoSidedIdeal.mem_bot] at this

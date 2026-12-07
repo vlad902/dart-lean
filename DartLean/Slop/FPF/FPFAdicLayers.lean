@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Matrix.MatrixColumnLength
 public import DartLean.Slop.FPF.FPFAdicLeading
+public import DartLean.Slop.Annihilators.PIRNilDomain
 
 /-! # Adic layers of a maximal ideal and their localizations -/
 
@@ -568,7 +569,7 @@ def residueLeft (n : ℕ) : Residue M →+* Module.End ℤ (Layer M n) :=
     rw [← map_smul, mk_eq_zero_iff]
     change r * (x : R) ∈ M ^ (n + 1)
     rw [show n + 1 = 1 + n by omega]
-    exact FPFAdicLeading.mul_mem_pow_add M (by simpa only [Submodule.pow_one] using hr) x.property
+    exact DartLean.PIRNilDomain.mul_mem_pow M (by simpa only [Submodule.pow_one] using hr) x.property
 
 instance leftModule (n : ℕ) : Module (Residue M) (Layer M n) :=
   Module.compHom (Layer M n) (residueLeft M n)
@@ -623,7 +624,7 @@ def residueRight (n : ℕ) : Residue M →+* (Module.End R (Layer M n))ᵐᵒᵖ
     obtain ⟨x, rfl⟩ := mk_surjective M n z
     change rightMul M n r (mk M n x) = 0
     rw [rightMul_mk, mk_eq_zero_iff]
-    exact FPFAdicLeading.mul_mem_pow_add M x.property (by simpa only [Submodule.pow_one] using hr)
+    exact DartLean.PIRNilDomain.mul_mem_pow M x.property (by simpa only [Submodule.pow_one] using hr)
 
 noncomputable instance rightModule (n : ℕ) : Module (Residue M)ᵐᵒᵖ (Layer M n) :=
   Module.compHom (Layer M n) ((RingEquiv.opOp _).symm.toRingHom.comp (residueRight M n).op)
@@ -1464,7 +1465,7 @@ private def leftGradeMul (n : ℕ) : Layer M n →ₗ[(Residue M)ᵐᵒᵖ] Laye
   toFun z := Quotient.liftOn' z
     (fun y : (M ^ n : Ideal R) =>
       mk M (n + 1) ⟨x * (y : R), by
-        simpa only [Nat.add_comm] using mul_mem_pow_add M (i := 1)
+        simpa only [Nat.add_comm] using DartLean.PIRNilDomain.mul_mem_pow M (i := 1)
           (by simpa only [Submodule.pow_one] using hx) y.property⟩)
     (by
       intro a b he
@@ -1472,7 +1473,7 @@ private def leftGradeMul (n : ℕ) : Layer M n →ₗ[(Residue M)ᵐᵒᵖ] Laye
       apply (mk_eq_mk_iff M (n + 1)).mpr
       change x * (a : R) - x * (b : R) ∈ M ^ (n + 1 + 1)
       rw [← mul_sub]
-      simpa only [Nat.add_comm] using mul_mem_pow_add M (i := 1)
+      simpa only [Nat.add_comm] using DartLean.PIRNilDomain.mul_mem_pow M (i := 1)
         (by simpa only [Submodule.pow_one] using hx) hab)
   map_add' a b := by
     obtain ⟨u, rfl⟩ := mk_surjective M n a
@@ -1496,7 +1497,7 @@ private def leftGradeMul (n : ℕ) : Layer M n →ₗ[(Residue M)ᵐᵒᵖ] Laye
 private def rightGradeMul (n : ℕ) : Layer M n →ₗ[Residue M] Layer M (n + 1) where
   toFun z := Quotient.liftOn' z
     (fun y : (M ^ n : Ideal R) =>
-      mk M (n + 1) ⟨(y : R) * x, mul_mem_pow_add M y.property
+      mk M (n + 1) ⟨(y : R) * x, DartLean.PIRNilDomain.mul_mem_pow M y.property
         (by simpa only [Submodule.pow_one] using hx)⟩)
     (by
       intro a b he
@@ -1504,7 +1505,7 @@ private def rightGradeMul (n : ℕ) : Layer M n →ₗ[Residue M] Layer M (n + 1
       apply (mk_eq_mk_iff M (n + 1)).mpr
       change (a : R) * x - (b : R) * x ∈ M ^ (n + 1 + 1)
       rw [← sub_mul]
-      exact mul_mem_pow_add M hab (by simpa only [Submodule.pow_one] using hx))
+      exact DartLean.PIRNilDomain.mul_mem_pow M hab (by simpa only [Submodule.pow_one] using hx))
   map_add' a b := by
     obtain ⟨u, rfl⟩ := mk_surjective M n a
     obtain ⟨v, rfl⟩ := mk_surjective M n b
@@ -1531,7 +1532,7 @@ private theorem leftLeadFromGen
   · obtain ⟨r, hr⟩ := hgen y hy
     refine ⟨r * z, (M ^ n).mul_mem_left _ hz, ?_⟩
     rw [← mul_assoc, ← sub_mul]
-    convert mul_mem_pow_add M hr hz using 2
+    convert DartLean.PIRNilDomain.mul_mem_pow M hr hz using 2
     omega
   · obtain ⟨r, hr, her⟩ := ha
     obtain ⟨s, hs, hes⟩ := hb
@@ -1548,7 +1549,7 @@ private theorem rightLeadFromGen
   · obtain ⟨r, hr⟩ := hgen z hz
     refine ⟨y * r, (M ^ n).mul_mem_right _ hy, ?_⟩
     rw [mul_assoc, ← mul_sub]
-    simpa only [Nat.add_assoc] using mul_mem_pow_add M hy hr
+    simpa only [Nat.add_assoc] using DartLean.PIRNilDomain.mul_mem_pow M hy hr
   · obtain ⟨r, hr, her⟩ := ha
     obtain ⟨s, hs, hes⟩ := hb
     refine ⟨r + s, (M ^ n).add_mem hr hs, ?_⟩
@@ -1603,7 +1604,7 @@ theorem good_of_rank_one [IsNoetherianRing (Residue M)] [IsNoetherianRing (Resid
         apply (mk_eq_zero_iff M n (x := ⟨a, ha0⟩)).mp (hlinj n ?_)
         rw [map_zero]
         exact (mk_eq_zero_iff M (n + 1)).mpr ha
-    · exact mul_mem_pow_add M (by simpa only [Submodule.pow_one] using hx)
+    · exact DartLean.PIRNilDomain.mul_mem_pow M (by simpa only [Submodule.pow_one] using hx)
         |> fun h hb => Nat.add_comm 1 n ▸ h hb
   · intro n a
     rw [Nat.add_comm 1 n]
@@ -1616,7 +1617,7 @@ theorem good_of_rank_one [IsNoetherianRing (Residue M)] [IsNoetherianRing (Resid
         apply (mk_eq_zero_iff M n (x := ⟨a, ha0⟩)).mp (hrinj n ?_)
         rw [map_zero]
         exact (mk_eq_zero_iff M (n + 1)).mpr ha
-    · exact fun ha => mul_mem_pow_add M ha (by simpa only [Submodule.pow_one] using hx)
+    · exact fun ha => DartLean.PIRNilDomain.mul_mem_pow M ha (by simpa only [Submodule.pow_one] using hx)
   · simpa only [Nat.add_comm 1] using hlLead
   · simpa only [Nat.add_comm 1] using hrLead
 

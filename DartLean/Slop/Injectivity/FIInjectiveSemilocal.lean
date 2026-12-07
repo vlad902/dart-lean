@@ -109,7 +109,7 @@ theorem p85_left (h24 : P_24 R) (hL : P_108.left R) : P_85.left R := by
     · rw [unop_op, hg0 n i (Nat.ne_of_lt hi), mul_zero]
     · obtain ⟨j, hj, hjx⟩ := h n (Nat.lt_succ_self n)
       rw [unop_op, hg1] at hjx
-      obtain ⟨v, hv⟩ := (isUnit_one_sub_of_mem_jacobson hj).exists_right_inv
+      obtain ⟨v, hv⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).exists_right_inv
       apply hx0 n
       calc x n = x n * ((1 - j) * v) := by rw [hv, mul_one]
         _ = (x n - x n * j) * v := by noncomm_ring
@@ -204,7 +204,7 @@ theorem exists_shift_of_not_mem (hL : P_108.left S) {a : S} (ha : a ∉ Ring.jac
     simpa using hmem
   obtain ⟨c, hcs, hcc, hbc, h1, h2⟩ := exists_shift hL hdisj
   refine ⟨c, hcs, hcc, fun hc => hb0 ?_, h1, h2⟩
-  obtain ⟨v, hv⟩ := (isUnit_one_sub_of_mem_jacobson hc).exists_right_inv
+  obtain ⟨v, hv⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hc).exists_right_inv
   calc b = b * ((1 - c) * v) := by rw [hv, mul_one]
     _ = (b - b * c) * v := by noncomm_ring
     _ = 0 := by rw [hbc, sub_self, zero_mul]
@@ -305,7 +305,7 @@ theorem exists_idem_of_corner {g a b : R} (hg : IsIdempotentElem g) (hag : a * g
   set q := b * a with hqdef
   have hgq : g * q = q := by rw [hqdef, ← mul_assoc, hgb]
   have hU : IsUnit (1 - g + q) := by
-    have := isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hba)
+    have := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hba)
     rwa [show 1 - -(b * a - g) = 1 - g + q by rw [hqdef]; abel] at this
   set U := hU.unit
   have hUg : (U : R) * g = q := by

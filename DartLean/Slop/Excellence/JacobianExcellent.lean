@@ -209,7 +209,7 @@ theorem isRegularRing_fiber_localCompletion_of_hasWeakJacobianCondition
   set A := Localization.AtPrime 𝔭
   set C := localCompletion A
   have : IsRegularLocalRing A := IsRegularRing.isRegularLocalRing_localization 𝔭
-  have : IsRegularLocalRing C := isRegularLocalRing_localCompletion A
+  have : IsRegularLocalRing C := inferInstance
   have : IsRegularRing C := isRegularRing_of_isRegularLocalRing C
   set P : Ideal R := q.comap (algebraMap R A) with hPdef
   have hP : P.IsPrime := Ideal.comap_isPrime _ _

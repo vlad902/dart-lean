@@ -73,7 +73,7 @@ theorem exists_mul_ne_zero_mul_jacobson (hN : IsNoetherianRing Rᵐᵒᵖ) (hpi 
       exact hne hjm
   obtain ⟨c, hc⟩ := (P_95_iff R).mp hpi (y * x * j) (y * x) hle
   have hu : IsUnit (1 - j * c) :=
-    isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_right c _ hj)
+    TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_right c _ hj)
   have h0 : y * x * (1 - j * c) = 0 := by
     rw [mul_sub, mul_one, ← mul_assoc, ← hc, sub_self]
   exact hyx (hu.mul_left_eq_zero.mp h0)

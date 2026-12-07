@@ -47,7 +47,7 @@ private theorem eq_zero_of_eq_radical_smul {v : M} {k : D} (hk : k ∈ Ring.jaco
     rw [sub_smul, one_smul, ← he, sub_self]
   have hw : IsUnit (1 - op k : Dᵐᵒᵖ) := by
     rw [← op_one, ← op_sub, isUnit_op]
-    exact isUnit_one_sub_of_mem_jacobson hk
+    exact TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hk
   obtain ⟨U, hU⟩ := hw
   rw [← hU] at hz
   have := congrArg (fun z : M => (↑U⁻¹ : Dᵐᵒᵖ) • z) hz

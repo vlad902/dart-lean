@@ -82,7 +82,7 @@ theorem mem_topKer_of_mul_eq_zero {x r : R} (h : r * x = 0) : r ∈ topKer x :=
 /-- If `1 ∈ topKer x` then `x = 0` (elementwise Nakayama). -/
 theorem eq_zero_of_one_mem_topKer {x : R} (h : (1 : R) ∈ topKer x) : x = 0 := by
   obtain ⟨j, hj, hjx⟩ := h
-  refine (DartLean.isUnit_one_sub_of_mem_jacobson hj).mul_right_eq_zero.mp ?_
+  refine (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).mul_right_eq_zero.mp ?_
   rw [sub_mul, one_mul, ← hjx, one_mul, sub_self]
 
 /-- For an idempotent `e`, `topKer e` is the left ideal `{r | r e ∈ J}` (`topKernel R e`). -/
@@ -319,7 +319,7 @@ theorem chain_of_le_span {e : R} (he : IsIdempotentElem e) (hmax : (topKernel R 
     obtain ⟨l, hl, z, hz, hlz⟩ := Submodule.mem_sup.mp h1
     obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hz
     obtain ⟨j, hj, hjl⟩ := hl
-    obtain ⟨g, hg⟩ := DartLean.isUnit_one_sub_of_mem_jacobson hj
+    obtain ⟨g, hg⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
     have : (g : R) * p = c * (w * p) := by
       rw [hg, sub_mul, one_mul, ← hjl, sub_eq_iff_eq_add, ← mul_assoc, ← add_mul, add_comm, hlz,
         one_mul]
@@ -921,70 +921,8 @@ theorem rAnn_wcovBy' (hR : IsSemiperfectRing R) (hEQ : EQCond R) {K L : Ideal R}
   rwa [sub_add_cancel] at this
 
 /-- **Dieudonné condition: left annihilators turn covers of right ideals into weak covers.** -/
-theorem lAnn_wcovBy' (hR : IsSemiperfectRing R) (hEQop : EQCond Rᵐᵒᵖ) {T T' : Submodule Rᵐᵒᵖ R} (h : T ⋖ T') : lAnn T' ⩿ lAnn T := by
-  refine ⟨lAnn_antitone h.le, fun N hLN hNK => ?_⟩
-  obtain ⟨t, htT, htK⟩ := exists_mem_notMem_of_lt h.lt
-  have hsmul : ∀ {x : R} (r : R), x ∈ T' → x * r ∈ T' := fun r hx => by
-    have := T'.smul_mem (op r) hx
-    rwa [MulOpposite.smul_eq_mul_unop, unop_op] at this
-  -- the annihilator of `t + T` is a maximal right ideal, i.e. a maximal ideal of `Rᵐᵒᵖ`
-  let m : Ideal Rᵐᵒᵖ := Submodule.comap (LinearMap.toSpanSingleton Rᵐᵒᵖ R t) T
-  have hmem : ∀ r : Rᵐᵒᵖ, r ∈ m ↔ t * r.unop ∈ T := fun r => by
-    simp [m, LinearMap.toSpanSingleton_apply, MulOpposite.smul_eq_mul_unop]
-  have hm : m.IsMaximal := by
-    rw [Ideal.isMaximal_iff]
-    refine ⟨fun h1 => htK (by simpa using (hmem 1).mp h1), fun I r hmI hrm hrI => ?_⟩
-    obtain ⟨k, hk, s, hs⟩ := mem_sup_span_of_covBy_op h (hsmul r.unop htT)
-      ((hmem r).not.mp hrm) htT
-    have h1 : 1 - op s * r ∈ m := (hmem _).mpr (by
-      simp only [unop_sub, unop_one, unop_mul, unop_op]
-      rw [mul_sub, mul_one, ← mul_assoc, sub_eq_iff_eq_add.mpr hs]; exact hk)
-    simpa using I.add_mem (hmI h1) (I.mul_mem_left (op s) hrI)
-  obtain ⟨ε, he, h1e, -⟩ := exists_local_of_isMaximal (isSemiperfectRing_op hR) hm
-  set e := ε.unop with hedef
-  have hee : e * e = e := by
-    rw [hedef, ← unop_mul, he.isIdempotentElem.eq]
-  have h1et : t * (1 - e) ∈ T := by simpa using (hmem _).mp h1e
-  set t' := t * e with ht'
-  have ht'T : t' ∈ T' := hsmul e htT
-  have ht'K : t' ∉ T := fun h0 => htK (by
-    simpa [mul_sub, ht'] using T.add_mem h1et h0)
-  have hJt : ∀ j ∈ Ring.jacobson R, t' * j ∈ T := by
-    intro j hj
-    by_contra hjt
-    obtain ⟨k, hk, s, hs⟩ := mem_sup_span_of_covBy_op h (hsmul j ht'T) hjt ht'T
-    obtain ⟨u, hu⟩ := isUnit_one_sub_mul' (s := s) hj
-    have hut : t' * (u : R) = k := by
-      rw [hu, mul_sub, mul_one, ← mul_assoc]; exact sub_eq_iff_eq_add.mpr hs
-    exact ht'K (by
-      have := T.smul_mem (op (↑u⁻¹ : R)) (hut ▸ hk : t' * (u : R) ∈ T)
-      rwa [MulOpposite.smul_eq_mul_unop, unop_op, mul_assoc, Units.mul_inv, mul_one] at this)
-  have key : ∀ w ∈ lAnn T, w * t' = 0 → w ∈ lAnn T' := fun w hw htw x hx => by
-    obtain ⟨k, hk, a, rfl⟩ := mem_sup_span_of_covBy_op h ht'T ht'K hx
-    rw [mul_add, hw k hk, ← mul_assoc, htw, zero_mul, zero_add]
-  obtain ⟨y, hyN, hyL⟩ := exists_mem_notMem_of_lt hLN
-  have hyK : y ∈ lAnn T := hNK.le hyN
-  have hty : y * t' ≠ 0 := fun h0 => hyL (key y hyK h0)
-  refine hNK.not_ge fun z hz => ?_
-  obtain ⟨c, hc⟩ := hEQop (a := op (y * t')) (b := op (z * t')) he
-    (fun h0 => hty (op_injective (h0.trans op_zero.symm)))
-    (by
-      apply unop_injective
-      rw [unop_mul, unop_op, ← hedef, ht', mul_assoc, mul_assoc, hee])
-    fun j hj => by
-      apply unop_injective
-      have hj' : j.unop ∈ Ring.jacobson R :=
-        TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mp (by simpa using hj)
-      rw [unop_mul, unop_op, unop_zero, mul_assoc, hz _ (hJt _ hj')]
-  have hc' : z * t' = c.unop * (y * t') := by
-    have := congrArg unop hc
-    rw [unop_mul, unop_mul, unop_op, unop_op, ← hedef, ht', mul_assoc, mul_assoc, hee] at this
-    rw [ht']; exact this
-  have hyc : c.unop * y ∈ N := N.smul_mem _ hyN
-  have hzyc : z - c.unop * y ∈ lAnn T' := key _ (Submodule.sub_mem _ hz (hNK.le hyc))
-    (by rw [sub_mul, hc', mul_assoc, sub_self])
-  have := N.add_mem (hLN.le hzyc) hyc
-  rwa [sub_add_cancel] at this
+theorem lAnn_wcovBy' (hR : IsSemiperfectRing R) (hEQop : EQCond Rᵐᵒᵖ) {T T' : Submodule Rᵐᵒᵖ R} (h : T ⋖ T') : lAnn T' ⩿ lAnn T :=
+  UtumiQF.lAnn_wcovBy_of hR (fun _ε _a _b he ha0 hea hbJ => hEQop he ha0 hea hbJ) h
 
 
 /-- **Dieudonné's criterion, elementwise**: a two-sided Artinian ring satisfying `EQCond` on

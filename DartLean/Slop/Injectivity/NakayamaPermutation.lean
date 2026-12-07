@@ -42,7 +42,7 @@ Write `J = Ring.jacobson R`, so `J` is nilpotent and `R ⧸ J` is semisimple.
    idempotent to be primitive (`isPrimitiveIdempotent_of_isMaximal_topKernel`), so each `R (e i)`
    is an indecomposable module (TauCeti's `IsPrimitiveIdempotent.isIndecomposableModule`).
 2. **Simple essential socles.**  `R (e i)` is a direct summand of `_R R` (`R = Re ⊕ R(1-e)`,
-   `DartLean.isCompl_span_singleton_idempotent`), hence injective; indecomposable + injective ⟹ uniform
+   `IsIdempotentElem.isCompl_span_singleton_one_sub`), hence injective; indecomposable + injective ⟹ uniform
    (`DartLean.isUniformModule_of_isIndecomposableModule`), and a nonzero module over a semiprimary
    ring contains a simple submodule (`exists_isSimpleModule_le_of_isSemiprimaryRing`), which
    uniformity makes essential
@@ -472,7 +472,7 @@ theorem exists_isSimpleModule_isEssentialIn (inj : Module.Injective R R) {e : R}
     (hprim : TauCeti.IsPrimitiveIdempotent e) :
     ∃ S : Ideal R, IsSimpleModule R ↥S ∧ IsEssentialIn S (Ideal.span {e}) := by
   have hinj : Module.Injective R ↥(Ideal.span {e} : Ideal R) :=
-    injective_of_isCompl inj (DartLean.isCompl_span_singleton_idempotent hprim.isIdempotentElem)
+    injective_of_isCompl inj (IsIdempotentElem.isCompl_span_singleton_one_sub hprim.isIdempotentElem)
   have huni : IsUniformModule R ↥(Ideal.span {e} : Ideal R) :=
     isUniformModule_of_isIndecomposableModule hinj hprim.isIndecomposableModule
   have hmem : e ∈ (Ideal.span {e} : Ideal R) := Ideal.subset_span rfl
@@ -497,7 +497,7 @@ theorem exists_nakayama_data (inj : Module.Injective R R) :
   have hprim : ∀ i, TauCeti.IsPrimitiveIdempotent (e i) := fun i =>
     isPrimitiveIdempotent_of_isMaximal_topKernel (hcomp.idem i) (hmaxi i)
   have hLinj : ∀ i, Module.Injective R ↥(Ideal.span {e i} : Ideal R) := fun i =>
-    injective_of_isCompl inj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i))
+    injective_of_isCompl inj (IsIdempotentElem.isCompl_span_singleton_one_sub (hcomp.idem i))
   choose S hSsimple hSess using fun i => exists_isSimpleModule_isEssentialIn inj (hprim i)
   have hφex : ∀ i, ∃ k, Nonempty ((R ⧸ topKernel R (e k)) ≃ₗ[R] ↥(S i)) := by
     intro i

@@ -9,6 +9,18 @@ public import DartLean.Slop.RingTheorems.T_263
 
 universe u
 
+namespace DartLean.SerialIN
+
+open MulOpposite
+
+variable {R : Type u} [Ring R]
+
+theorem mul_column_mem {I : Ideal Rᵐᵒᵖ} {p : R} (hp : op p ∈ I) (x : R) :
+    op (p * x) ∈ I :=
+  I.mul_mem_left (op x) hp
+
+end DartLean.SerialIN
+
 namespace DartLean
 
 /-! # Ore domains with distributive right ideals
@@ -98,11 +110,6 @@ section Max
 variable {M : Ideal Rᵐᵒᵖ}
 
 omit [IsDomain R] in
-/-- A maximal right ideal is closed under right multiplication (it is a right ideal). -/
-theorem rmul (r : R) {m : R} (hm : op m ∈ M) : op (m * r) ∈ M := by
-  simpa using M.smul_mem (op r) hm
-
-omit [IsDomain R] in
 /-- A maximal right ideal of a right quasi-duo ring is closed under left multiplication. -/
 theorem lmul (hqd : P_96.right R) (hM : M.IsMaximal) (r : R) {m : R} (hm : op m ∈ M) :
     op (r * m) ∈ M :=
@@ -141,7 +148,7 @@ theorem core (hd : P_104.right R) (hqd : P_96.right R) (hM : M.IsMaximal) {a b Q
   have hbQ : b * Q₁ = a * (1 - Q₀) := by rw [mul_sub, mul_one]; exact (sub_eq_of_eq_add' hab).symm
   obtain ⟨t'', q, ht'', hq⟩ := ore hd hqd hM ht Q₁
   have hqM : op q ∈ M := by
-    rcases mem_or_mem hqd hM (hq ▸ rmul t'' hQ₁ : op (t * q) ∈ M) with h | h
+    rcases mem_or_mem hqd hM (hq ▸ DartLean.SerialIN.mul_column_mem hQ₁ t'' : op (t * q) ∈ M) with h | h
     · exact absurd h ht
     · exact h
   have key : (1 - Q₀) * t'' = w * q := by

@@ -82,7 +82,7 @@ theorem mul_one_sub_eq_zero [IsBezout R] [IsNoetherianRing (R ⧸ Ring.jacobson 
       _ = (1 - c) * α * c * (γ * a) + (1 - c) * β * c * (δ * a) := by
           rw [hγ, hδ]; noncomm_ring
       _ = j₀ * a := by rw [hj₀def]; noncomm_ring
-  have hu := DartLean.isUnit_one_sub_of_mem_jacobson hj₀
+  have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj₀
   set v : R := ↑hu.unit⁻¹ with hv
   have ha' : a = v * (c * a) := by
     have : (1 - j₀) * a = c * a := by
@@ -222,7 +222,7 @@ theorem exists_central_of_lift [IsBezout R] (h24 : P_24 R) {e : R} (he : IsIdemp
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub]
     change π u - π s' = 0
     rw [hπs', sub_self]
-  have hu1 := DartLean.isUnit_one_sub_of_mem_jacobson hj
+  have hu1 := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj
   have hus : u * (1 - (u - s')) = u * s' := by
     rw [mul_sub, mul_one, mul_sub, hui.eq]; abel
   have : u = u * s' * ↑hu1.unit⁻¹ := by

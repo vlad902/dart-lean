@@ -34,7 +34,7 @@ Stated below in this repo's left-handed mirror (both atoms mirrored together): *
 left ⟹ ACC principal on the left"*.  The literal right-handed original is `T_162_dart`. -/
 @[dart_ring_theorem]
 theorem T_162 : P_82.left R → P_88.left R :=
-  fun h => (isLeftPerfectRing_iff_isArtinianRing.mpr h).wellFoundedGT_isPrincipal
+  fun h => (isLeftPerfectRing_iff_isArtinianRing.mpr ⟨h.1, isLeftTNilpotent_iff_old.mpr h.2⟩).wellFoundedGT_isPrincipal
 
 /-- DART's literal right-handed reading of `LOG_000162`: *"perfect on the right ⟹ ACC principal on
 the right"*, obtained from `T_162` at `Rᵐᵒᵖ`. -/

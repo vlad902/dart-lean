@@ -203,7 +203,7 @@ private theorem uniserial_graph {ι : Type*} [Fintype ι] {e : ι → R}
         (by rw [mul_assoc, (he.idem _).eq]) with ⟨r, hr⟩ | ⟨r, hr⟩
     · exact Or.inl ⟨r, by simpa only [mul_assoc r, k x hx, k y hy] using congrArg (· * d) hr⟩
     · exact Or.inr ⟨r, by simpa only [mul_assoc r, k x hx, k y hy] using congrArg (· * d) hr⟩
-  refine ⟨D, ⟨_, isCompl_span_singleton_idempotent hd⟩, hUD, fun V hVD hV => ?_⟩
+  refine ⟨D, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hd⟩, hUD, fun V hVD hV => ?_⟩
   rcases SerialHelpers.chain_of_cu hd hCU U V hUD hVD with h | h
   · rw [inf_eq_left.mpr h]
     exact hU.ne_bot

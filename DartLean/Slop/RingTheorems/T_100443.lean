@@ -123,7 +123,7 @@ theorem isCSRing_of_P_25_of_duo_of_P_95 (h25 : P_25 R) (hduo : P_84.left R)
   have hmemf : ∀ x : R, (∀ i ∉ S, x * ε i = 0) → x = x * f := fun x hx => by
     conv_lhs => rw [hdecomp x]
     rw [Finset.mul_sum, ← Finset.sum_subset (Finset.subset_univ S) fun i _ hi => hx i hi]
-  refine ⟨Ideal.span {f}, ⟨_, DartLean.isCompl_span_singleton_idempotent hf⟩, fun x hx => ?_, ?_⟩
+  refine ⟨Ideal.span {f}, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hf⟩, fun x hx => ?_, ?_⟩
   · rw [hmemf x fun i hi => by
       by_contra h
       exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, x, hx, h⟩)]

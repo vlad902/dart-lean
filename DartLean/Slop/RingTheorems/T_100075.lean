@@ -73,7 +73,7 @@ theorem isNilpotent_jacobson (hT : P_97.left R) (hacc : P_89.left R) :
   have hall := leftAnn_pow_stable (J := J) (N := N) (fun x hx => hN hx)
   refine ⟨N + 1, ?_⟩
   have hbot : (J ^ (N + 1) : Ideal R) = ⊥ := by
-    refine T_100004Aux.eq_bot_of_leftAnn_mul_self hT (A := J ^ (N + 1))
+    refine T_100004Aux.eq_bot_of_leftAnn_mul_self (isLeftTNilpotent_iff_old.mpr hT) (A := J ^ (N + 1))
       (Ideal.pow_le_self (Nat.succ_ne_zero N)) fun x hx => ?_
     refine hall (N + 1) x fun y hy => hx y ?_
     rwa [← Ideal.IsTwoSided.pow_add]

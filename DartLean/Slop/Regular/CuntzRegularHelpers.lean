@@ -478,7 +478,7 @@ theorem exists_good_of_mul_ne (hreg : IsVonNeumannRegular R) {P Q : Ideal R}
       rw [hudef, show t * s * κ * m = t * s * (κ * m) by noncomm_ring, ← htdef, hsts]
     rw [← this, h0, zero_mul]
   have huspan : (Ideal.span {u} : Ideal R) ≤ Ideal.span {κ} :=
-    span_singleton_le_of_mul_eq hκ huκ
+    DartLean.BezoutKasch.span_le_span_of_mul_eq huκ
   have hQmem : ∀ z : R, z * u = z → z * m ∈ (Ideal.span {lam} : Ideal R) := by
     intro z _
     refine Ideal.mem_span_singleton'.mpr ⟨z * r, ?_⟩
@@ -643,7 +643,7 @@ theorem exists_central_comparison (hreg : IsVonNeumannRegular R) (hcs : IsCSRing
             rw [htdef]; noncomm_ring
         _ = 0 := by rw [h0]; simp
     obtain ⟨H, hH, hH0, hH1, hH2⟩ := exists_good_of_mul_ne hreg hdisj hc
-      (span_singleton_le_of_mul_eq he hce) (span_singleton_le_of_mul_eq hk hddk) hr
+      (DartLean.BezoutKasch.span_le_span_of_mul_eq hce) (DartLean.BezoutKasch.span_le_span_of_mul_eq hddk) hr
     exact hH0 (eq_bot_of_maximal_good hdisj hGmax hH hH1 hKG hH2 hLG)
   -- embeddings of the closures
   have E₁₂ : Embeds e₁' e₂' :=
@@ -772,7 +772,7 @@ theorem exists_central_pInf (hbaer : Module.Baer R R) (hreg : IsVonNeumannRegula
   obtain ⟨q, hq, hessq⟩ := exists_idem_isEssentialIn hcs N
   have hNd : N ≤ Ideal.span {d} := sSup_le fun L hL => by
     obtain ⟨g, -, hgd, -, rfl⟩ := h𝓛.1 L hL
-    exact span_singleton_le_of_mul_eq hd hgd
+    exact DartLean.BezoutKasch.span_le_span_of_mul_eq hgd
   have hqd : q * d = q := (TauCeti.mem_span_singleton_iff_mul_eq_self hd).mp
     (le_span_of_isEssentialIn hns hessq hd hNd (Ideal.mem_span_singleton_self q))
   have hdq : d * q = q := by rw [← hdcomm, hqd]
@@ -799,7 +799,7 @@ theorem exists_central_pInf (hbaer : Module.Baer R R) (hreg : IsVonNeumannRegula
       · rcases hL with rfl | hL
         · exact ⟨g, hg, hgd, hiso.symm, rfl⟩
         · exact h𝓛.1 L hL
-      · exact (hdisjqk.mono_left (span_singleton_le_of_mul_eq hk hgk)).mono_right hNq
+      · exact (hdisjqk.mono_left (DartLean.BezoutKasch.span_le_span_of_mul_eq hgk)).mono_right hNq
     have hgmem : Ideal.span {g} ∈ 𝓛 := h𝓛max.2 hgS (Set.subset_insert _ _) (Set.mem_insert _ _)
     have hgq : g * q = g := mul_eq_of_isEssentialIn_le hq hessq
       (le_sSup hgmem (Ideal.mem_span_singleton_self g))
@@ -808,7 +808,7 @@ theorem exists_central_pInf (hbaer : Module.Baer R R) (hreg : IsVonNeumannRegula
     exact hf0 (by rw [← hαβ, ← hαg, hg0]; simp)
   -- comparability between `R f` and `R k`
   obtain ⟨u, hu, huc, hE₁, hE₂⟩ := exists_central_comparison hreg hcs hns hf hk
-    (hdisjqk.symm.mono_left (span_singleton_le_of_mul_eq hq hfq))
+    (hdisjqk.symm.mono_left (DartLean.BezoutKasch.span_le_span_of_mul_eq hfq))
   have hdf' : d * f = f := by rw [← hdcomm, hfd]
   by_cases hud : u * d = 0
   · refine hnot ?_

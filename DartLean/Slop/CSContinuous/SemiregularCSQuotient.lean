@@ -122,77 +122,10 @@ theorem isCSRing_quotient_jacobson_of_isSemiregularRing (hcs : IsCSRing R)
     Ideal.Quotient.mk_surjective
   intro Tq
   -- a maximal directed set of idempotents whose images sit inside `Tq`
-  obtain ⟨S, hSmax⟩ : ∃ S : Set R, Maximal (fun S : Set R => (0 : R) ∈ S ∧
-      (∀ g ∈ S, IsIdempotentElem g ∧
-        (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) g} : Ideal (R ⧸ Ring.jacobson R)) ≤ Tq) ∧
-      DirectedOn (fun g h : R => (Ideal.span {g} : Ideal R) ≤ Ideal.span {h}) S) S := by
-    apply zorn_subset (Set.ofPred _)
-    intro c hc hchain
-    rcases c.eq_empty_or_nonempty with rfl | hne
-    · refine ⟨{0}, ⟨rfl, ?_, ?_⟩, by simp⟩
-      · intro g hg
-        rw [Set.mem_singleton_iff] at hg
-        subst hg
-        refine ⟨by change (0 : R) * 0 = 0; rw [mul_zero], ?_⟩
-        simp
-      · intro g hg h hh
-        exact ⟨g, hg, le_refl _, by rw [Set.mem_singleton_iff.mp hg, Set.mem_singleton_iff.mp hh]⟩
-    · refine ⟨⋃₀ c, ⟨?_, ?_, ?_⟩, fun s hs => Set.subset_sUnion_of_mem hs⟩
-      · obtain ⟨s, hs⟩ := hne
-        exact ⟨s, hs, (hc hs).1⟩
-      · rintro g ⟨s, hs, hgs⟩
-        exact (hc hs).2.1 g hgs
-      · rintro g ⟨s, hs, hgs⟩ h ⟨t, ht, hht⟩
-        rcases eq_or_ne s t with rfl | hne2
-        · obtain ⟨k, hk, h1, h2⟩ := (hc hs).2.2 g hgs h hht
-          exact ⟨k, ⟨s, hs, hk⟩, h1, h2⟩
-        · rcases hchain hs ht hne2 with hst | hts
-          · obtain ⟨k, hk, h1, h2⟩ := (hc ht).2.2 g (hst hgs) h hht
-            exact ⟨k, ⟨t, ht, hk⟩, h1, h2⟩
-          · obtain ⟨k, hk, h1, h2⟩ := (hc hs).2.2 g hgs h (hts hht)
-            exact ⟨k, ⟨s, hs, hk⟩, h1, h2⟩
-  obtain ⟨h0S, hSid, hSdir⟩ := hSmax.prop
-  -- the directed union `T'` and its image
-  set T' : Ideal R := sSup ((fun g : R => (Ideal.span {g} : Ideal R)) '' S) with hT'def
-  have hdirSet : DirectedOn (· ≤ ·) ((fun g : R => (Ideal.span {g} : Ideal R)) '' S) := by
-    rintro _ ⟨g, hg, rfl⟩ _ ⟨h, hh, rfl⟩
-    obtain ⟨k, hk, hgk, hhk⟩ := hSdir g hg h hh
-    exact ⟨Ideal.span {k}, ⟨k, hk, rfl⟩, hgk, hhk⟩
-  have hne_img : ((fun g : R => (Ideal.span {g} : Ideal R)) '' S).Nonempty :=
-    ⟨_, Set.mem_image_of_mem _ h0S⟩
-  have hmemT' : ∀ x : R, x ∈ T' ↔ ∃ g ∈ S, x ∈ (Ideal.span {g} : Ideal R) := by
-    intro x
-    rw [hT'def, Submodule.mem_sSup_of_directed hne_img hdirSet]
-    constructor
-    · rintro ⟨_, ⟨g, hg, rfl⟩, hx⟩
-      exact ⟨g, hg, hx⟩
-    · rintro ⟨g, hg, hx⟩
-      exact ⟨Ideal.span {g}, ⟨g, hg, rfl⟩, hx⟩
-  set Timg : Ideal (R ⧸ Ring.jacobson R) :=
-    Ideal.map (Ideal.Quotient.mk (Ring.jacobson R)) T' with hTimgdef
-  have hTimg_le : Timg ≤ Tq := by
-    rw [hTimgdef, Ideal.map_le_iff_le_comap]
-    intro x hx
-    obtain ⟨g, hg, hxg⟩ := (hmemT' x).mp hx
-    exact (hSid g hg).2 (by
-      obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hxg
-      rw [smul_eq_mul, map_mul]
-      exact Submodule.smul_mem _ _ (Ideal.mem_span_singleton_self _))
-  -- disjointness lifts: this is where directedness of `S` is used
-  have hlift_disj : ∀ η : R, IsIdempotentElem η →
-      Disjoint (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) η}) Timg →
-      Disjoint (Ideal.span {η} : Ideal R) T' := by
-    intro η hη hdisj
-    rw [Submodule.disjoint_def]
-    intro z hzη hzT
-    obtain ⟨g, hg, hzg⟩ := (hmemT' z).mp hzT
-    have hgimg : (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) g} :
-        Ideal (R ⧸ Ring.jacobson R)) ≤ Timg := by
-      rw [Ideal.span_le, Set.singleton_subset_iff, hTimgdef]
-      exact Ideal.mem_map_of_mem _ ((hmemT' g).mpr ⟨g, hg, Ideal.mem_span_singleton_self g⟩)
-    have := (split_spans_of_disjoint_quotient hreg hη (hSid g hg).1
-      (hdisj.mono_right hgimg)).1
-    exact (Submodule.disjoint_def.mp this) z hzη hzg
+  obtain ⟨S, T', Timg, hSmax, hmemT', hTimgdef, hTimg_le, hlift_disj⟩ :=
+    exists_maximal_directed_idempotents_of_quotient (R := R) Tq
+      (fun e f he hf h => (split_spans_of_disjoint_quotient (e := e) (f := f) hreg he hf h).1)
+  obtain ⟨-, hSid, -⟩ := hSmax.prop
   -- C1 upstairs
   obtain ⟨D, ⟨D', hD⟩, hDess⟩ := hcs T'
   obtain ⟨π, hπ, hDπ⟩ := exists_isIdempotentElem_span_eq_of_isCompl hD
@@ -229,81 +162,14 @@ theorem isCSRing_quotient_jacobson_of_isSemiregularRing (hcs : IsCSRing R)
       have : x ∈ Timg ⊓ K := ⟨hx.1, heK hx.2⟩
       rw [hcon] at this
       exact this
-    -- so `S ∪ {η} ∪ {g ⊔ η}` is a strictly larger admissible set
-    have hdisjT' : Disjoint (Ideal.span {η} : Ideal R) T' := hlift_disj η hη hdisjimg
-    -- Every finite extension by a disjoint top summand splits upstairs.
-    have hpick : ∀ g ∈ S, ∃ k : R, IsIdempotentElem k ∧
-        (Ideal.span {g} : Ideal R) ⊔ Ideal.span {η} = Ideal.span {k} := by
-      intro g hg
-      have hgimg : (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) g} :
-          Ideal (R ⧸ Ring.jacobson R)) ≤ Timg := by
-        rw [Ideal.span_le, Set.singleton_subset_iff, hTimgdef]
-        exact Ideal.mem_map_of_mem _ ((hmemT' g).mpr ⟨g, hg, Ideal.mem_span_singleton_self g⟩)
-      exact (split_spans_of_disjoint_quotient hreg (hSid g hg).1 hη
-        (hdisjimg.symm.mono_left hgimg)).2
-    choose! pick hpickid hpickspan using hpick
-    set S' : Set R := S ∪ (pick '' S) ∪ {η} with hS'
-    have hS'mem : S ⊆ S' := fun x hx => Or.inl (Or.inl hx)
-    have hgen : ∀ x ∈ S', IsIdempotentElem x ∧
-        (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) x} :
-          Ideal (R ⧸ Ring.jacobson R)) ≤ Tq := by
-      have hηTq : (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) η} :
-          Ideal (R ⧸ Ring.jacobson R)) ≤ Tq := by
-        rw [hηe]
-        exact le_trans heK hK
-      rintro x ((hx | ⟨g, hg, rfl⟩) | hx)
-      · exact hSid x hx
-      · refine ⟨hpickid g hg, ?_⟩
-        have : (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) (pick g)} :
-            Ideal (R ⧸ Ring.jacobson R))
-            = Ideal.map (Ideal.Quotient.mk (Ring.jacobson R)) (Ideal.span {pick g}) := by
-          rw [Ideal.map_span, Set.image_singleton]
-        rw [this, ← hpickspan g hg, Ideal.map_sup, Ideal.map_span, Ideal.map_span]
-        simp only [Set.image_singleton]
-        exact sup_le ((hSid g hg).2) hηTq
-      · rw [Set.mem_singleton_iff] at hx
-        subst hx
-        exact ⟨hη, hηTq⟩
-    have hS'dir : DirectedOn (fun g h : R => (Ideal.span {g} : Ideal R) ≤ Ideal.span {h}) S' := by
-      have hle_pick : ∀ g ∈ S, (Ideal.span {g} : Ideal R) ≤ Ideal.span {pick g} ∧
-          (Ideal.span {η} : Ideal R) ≤ Ideal.span {pick g} := by
-        intro g hg
-        rw [← hpickspan g hg]
-        exact ⟨le_sup_left, le_sup_right⟩
-      have hmono : ∀ g ∈ S, ∀ g' ∈ S, (Ideal.span {g} : Ideal R) ≤ Ideal.span {g'} →
-          (Ideal.span {pick g} : Ideal R) ≤ Ideal.span {pick g'} := by
-        intro g hg g' hg' hle
-        rw [← hpickspan g hg]
-        exact sup_le (le_trans hle (hle_pick g' hg').1) (hle_pick g' hg').2
-      -- reduce every element of `S'` to a `pick g`
-      have hcover : ∀ x ∈ S', ∃ g ∈ S, (Ideal.span {x} : Ideal R) ≤ Ideal.span {pick g} := by
-        rintro x ((hx | ⟨g, hg, rfl⟩) | hx)
-        · exact ⟨x, hx, (hle_pick x hx).1⟩
-        · exact ⟨g, hg, le_refl _⟩
-        · rw [Set.mem_singleton_iff] at hx
-          subst hx
-          exact ⟨0, h0S, (hle_pick 0 h0S).2⟩
-      intro x hx y hy
-      obtain ⟨g, hg, hxg⟩ := hcover x hx
-      obtain ⟨g', hg', hyg'⟩ := hcover y hy
-      obtain ⟨g'', hg'', h1, h2⟩ := hSdir g hg g' hg'
-      refine ⟨pick g'', Or.inl (Or.inr ⟨g'', hg'', rfl⟩), ?_, ?_⟩
-      · exact le_trans hxg (hmono g hg g'' hg'' h1)
-      · exact le_trans hyg' (hmono g' hg' g'' hg'' h2)
-    have hS'mem𝒟 : (0 : R) ∈ S' ∧ (∀ g ∈ S', IsIdempotentElem g ∧
-        (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) g} :
-          Ideal (R ⧸ Ring.jacobson R)) ≤ Tq) ∧
-        DirectedOn (fun g h : R => (Ideal.span {g} : Ideal R) ≤ Ideal.span {h}) S' :=
-      ⟨hS'mem h0S, hgen, hS'dir⟩
-    have hSS' : S' ⊆ S := hSmax.2 hS'mem𝒟 hS'mem
-    -- but `η ∈ S'`, so `R∙η ≤ T'`, contradicting disjointness
-    have hηS : η ∈ S := hSS' (Or.inr rfl)
-    have hηT' : η ∈ T' := (hmemT' η).mpr ⟨η, hηS, Ideal.mem_span_singleton_self η⟩
-    have hη0 : η = 0 := (Submodule.disjoint_def.mp hdisjT') η
-      (Ideal.mem_span_singleton_self η) hηT'
-    rw [hη0] at hηe
-    simp only [map_zero] at hηe
-    exact he0 hηe.symm
+    exact false_of_maximal_directed_idempotents hSmax hmemT' hlift_disj hη he0 hηe hK heK hdisjimg
+      (fun g hg => by
+        have hgimg : (Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) g} :
+            Ideal (R ⧸ Ring.jacobson R)) ≤ Timg := by
+          rw [Ideal.span_le, Set.singleton_subset_iff, hTimgdef]
+          exact Ideal.mem_map_of_mem _ ((hmemT' g).mpr ⟨g, hg, Ideal.mem_span_singleton_self g⟩)
+        exact (split_spans_of_disjoint_quotient hreg (hSid g hg).1 hη
+          (hdisjimg.symm.mono_left hgimg)).2)
   -- the image of `T'` is essential in `R̄ ∙ π̄`
   have hTimg_le_π : Timg ≤ Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) π} := by
     rw [hTimgdef, Ideal.map_le_iff_le_comap]
@@ -401,7 +267,7 @@ theorem isCSRing_quotient_jacobson_of_isSemiregularRing (hcs : IsCSRing R)
     rw [ht']
     exact Submodule.smul_mem _ _ (Ideal.mem_span_singleton_self _)
   exact ⟨Ideal.span {Ideal.Quotient.mk (Ring.jacobson R) π},
-    ⟨_, isCompl_span_singleton_idempotent hπq⟩,
+    ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hπq⟩,
     hTimg_ess_π.mono_left hTimg_ess.le hTq_le⟩
 
 end DartLean

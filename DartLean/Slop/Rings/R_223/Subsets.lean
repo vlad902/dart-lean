@@ -297,7 +297,7 @@ theorem constantCoeff_ent (f : R_223) (i j : ℕ) :
 theorem mem_jacobson_iff (f : R_223) :
     f ∈ Ring.jacobson R_223 ↔ ∀ i, constantCoeff (ent f i i) = 0 := by
   change f ∈ Ring.jacobson R_222⟦X⟧ ↔ _
-  rw [mem_jacobson_powerSeries_iff, R_222.jacobson_eq, RingHom.mem_ker, funext_iff]
+  rw [mem_jacobson_powerSeries_iff, DartLean.R_222_jacobson_eq, RingHom.mem_ker, funext_iff]
   simp only [constantCoeff_ent, R_222.diagHom_eq_e, Pi.zero_apply]
 
 theorem isUnit_iff (f : R_223) : IsUnit f ↔ ∀ i, constantCoeff (ent f i i) ≠ 0 := by

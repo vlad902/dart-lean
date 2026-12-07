@@ -395,7 +395,7 @@ theorem descent (hreg : IsVonNeumannRegular R) (hinj : Module.Injective R R)
   have hef : e * f = e := by rw [hedef, mul_assoc, he₀f]
   have hfe : f * e = e := by rw [hedef, ← mul_assoc, hf.eq]
   have hspan : (Ideal.span {e} : Ideal R) = Ideal.span {e₀} := by
-    refine le_antisymm (span_singleton_le_of_mul_eq he₀ ?_) (span_singleton_le_of_mul_eq he ?_)
+    refine le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq ?_) (DartLean.BezoutKasch.span_le_span_of_mul_eq ?_)
     · rw [hedef, mul_assoc, he₀.eq]
     · rw [hedef, ← mul_assoc, he₀f, he₀.eq]
   have hess : IsEssentialIn D (Ideal.span {e}) := hspan ▸ hess₀
@@ -433,7 +433,7 @@ theorem descent (hreg : IsVonNeumannRegular R) (hinj : Module.Injective R R)
         change (z : R) * a * g = z * a
         rw [mul_assoc, hag])
     have hA'f : LinearMap.range ψ' ≤ Ideal.span {f} :=
-      hA'g.trans (span_singleton_le_of_mul_eq hf hgf)
+      hA'g.trans (DartLean.BezoutKasch.span_le_span_of_mul_eq hgf)
     have hA'0 : LinearMap.range ψ' ≠ ⊥ := by
       rw [Submodule.ne_bot_iff]
       refine ⟨ψ' ⟨h, Ideal.mem_span_singleton_self h⟩, LinearMap.mem_range_self _ _, ?_⟩
@@ -523,10 +523,10 @@ theorem descent (hreg : IsVonNeumannRegular R) (hinj : Module.Injective R R)
     intro z hz
     obtain ⟨v, hv⟩ := hDj hz
     exact ⟨v, Subtype.ext hv⟩
-  have hYinj : Module.Injective R Y := injective_of_isCompl hinj (isCompl_span_singleton_idempotent hh)
-  have hEinj : Module.Injective R E := injective_of_isCompl hinj (isCompl_span_singleton_idempotent he)
+  have hYinj : Module.Injective R Y := injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub hh)
+  have hEinj : Module.Injective R E := injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub he)
   have hFinj : Module.Injective R (Ideal.span {f} : Ideal R) :=
-    injective_of_isCompl hinj (isCompl_span_singleton_idempotent hf)
+    injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub hf)
   -- `R f ↪ R e × R h`
   set κ : (Ideal.span {f} : Ideal R) →ₗ[R] E × Y :=
     (LinearMap.codRestrict E (LinearMap.toSpanSingleton R R e ∘ₗ (Ideal.span {f}).subtype)
@@ -551,7 +551,7 @@ theorem descent (hreg : IsVonNeumannRegular R) (hinj : Module.Injective R R)
     have hfz : (z : R) * f = z * (e + g) := congrArg (fun t => (z : R) * t) hfeg
     rw [← hzf, hfz, mul_add, h1, ← habg, ← mul_assoc, h2, zero_mul, add_zero]
   obtain ⟨⟨φ, hφ⟩, hnot⟩ := copies_step hEinj hYinj j' hj'inj hj'ess κ hκ
-    (Submodule.inclusion (span_singleton_le_of_mul_eq hf hef : E ≤ Ideal.span {f}))
+    (Submodule.inclusion (DartLean.BezoutKasch.span_le_span_of_mul_eq hef : E ≤ Ideal.span {f}))
     (Submodule.inclusion_injective _)
   refine ⟨𝒜, ⟨φ, hφ⟩, fun ⟨Φ, hΦ⟩ => ?_⟩
   obtain ⟨χ, hχ⟩ := hnot ⟨Φ, hΦ⟩

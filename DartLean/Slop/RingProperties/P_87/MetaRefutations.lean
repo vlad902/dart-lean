@@ -177,17 +177,6 @@ theorem not_MP_7_P_87.{u} : ¬ MP_7.{u} P_87 :=
   cohCornerB_cornerOf_MC.not_MP_7 (P_87.ulift_iff.mpr R_100159.P_87_left_MC)
     (fun h => R_100159.not_P_87_left_B (P_87.ulift_iff.mp h))
 
-/-- DaRT-unrecorded: `PROP_000087` (coherent) does not satisfy `METAPROP_000014` (power series).
-Witness `RING_000052`, the Boolean ring of eventually constant `𝔽₂`-sequences: von Neumann regular,
-hence coherent (`P_87_left_R_52`), while in `R_52⟦X⟧` the annihilator of `f = Σ e_{2i} Xⁱ` is not
-finitely generated — its constant terms are an ideal inside `{x | x(2n) = 0}` containing every odd
-`e_{2k+1}` (`R_100168.not_fg_ann`). -/
-@[dart_metaproperty]
-theorem not_MP_14_P_87.{u} : ¬ MP_14.{u} P_87 :=
-  (show PowerSeriesOf (PowerSeries R_52) R_52 from ⟨RingEquiv.refl _⟩).not_MP_14
-    (P_87.ulift_iff.mpr P_87_left_R_52)
-    (fun h => R_100168.not_P_87_left_powerSeries_R_52 (P_87.ulift_iff.mp h))
-
 /-- **`MP_11` ("is local") is FALSE for `P_87` (coherent).**  DART-unrecorded.  Witness
 `R = ℚ[x] ×_ℚ S` (`R_100076`, `DartLean/Slop/Rings/R_100076/Def.lean`), the affine line
 with a countable discrete family of points glued at the origin:

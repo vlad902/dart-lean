@@ -9,6 +9,7 @@ public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingTheorems.T_165
 public import DartLean.Slop.RingTheorems.T_101309
+public import DartLean.Slop.Annihilators.SimpleMcCoyHelpers
 
 @[expose] public section
 
@@ -116,12 +117,9 @@ theorem exists_mul_eq_zero_of_isNilpotent [Nontrivial B] {p : B} (hp : IsNilpote
   rw [← pow_succ, ← hk]
   exact Nat.find_spec hP
 
-/-- The set of left zero-divisors. -/
-def Z (B : Type u) [Ring B] : Set B := {x | ∃ y : B, y ≠ 0 ∧ y * x = 0}
-
 /-- **Step 1** (additivity): in a left uniform ring, `Z` is closed under addition. -/
-theorem mem_Z_add (hU : P_105.toPred B) {x x' : B} (hx : x ∈ Z B) (hx' : x' ∈ Z B) :
-    x + x' ∈ Z B := by
+theorem mem_Z_add (hU : P_105.toPred B) {x x' : B} (hx : x ∈ DartLean.SimpleMcCoy.RZ B) (hx' : x' ∈ DartLean.SimpleMcCoy.RZ B) :
+    x + x' ∈ DartLean.SimpleMcCoy.RZ B := by
   obtain ⟨y, hy, hyx⟩ := hx
   obtain ⟨y', hy', hyx'⟩ := hx'
   obtain ⟨a, b, hab, hne⟩ := exists_mul_eq hU hy hy'
@@ -129,7 +127,7 @@ theorem mem_Z_add (hU : P_105.toPred B) {x x' : B} (hx : x ∈ Z B) (hx' : x' �
   rw [mul_add, mul_assoc, hyx, mul_zero, zero_add, hab, mul_assoc, hyx', mul_zero]
 
 /-- **Step 1** (left multiples): in a left uniform ring, `x ∈ Z ⟹ r x ∈ Z`. -/
-theorem mem_Z_mul_left (hU : P_105.toPred B) {x : B} (hx : x ∈ Z B) (r : B) : r * x ∈ Z B := by
+theorem mem_Z_mul_left (hU : P_105.toPred B) {x : B} (hx : x ∈ DartLean.SimpleMcCoy.RZ B) (r : B) : r * x ∈ DartLean.SimpleMcCoy.RZ B := by
   have := hU.1
   obtain ⟨y, hy, hyx⟩ := hx
   by_cases hr : r = 0
@@ -139,7 +137,7 @@ theorem mem_Z_mul_left (hU : P_105.toPred B) {x : B} (hx : x ∈ Z B) (r : B) : 
   rw [← mul_assoc, hab, mul_assoc, hyx, mul_zero]
 
 /-- **Step 1** (right multiples): `x ∈ Z ⟹ x r ∈ Z`. -/
-theorem mem_Z_mul_right {x : B} (hx : x ∈ Z B) (r : B) : x * r ∈ Z B := by
+theorem mem_Z_mul_right {x : B} (hx : x ∈ DartLean.SimpleMcCoy.RZ B) (r : B) : x * r ∈ DartLean.SimpleMcCoy.RZ B := by
   obtain ⟨y, hy, hyx⟩ := hx
   exact ⟨y, hy, by rw [← mul_assoc, hyx, zero_mul]⟩
 
@@ -147,7 +145,7 @@ variable {R : Type u} [Ring R]
 
 /-- `Z R`, transported to a two-sided ideal of `Rᵐᵒᵖ`. -/
 def opZ (hU : P_105.left R) : Ideal Rᵐᵒᵖ where
-  carrier := {x | unop x ∈ Z R}
+  carrier := {x | unop x ∈ DartLean.SimpleMcCoy.RZ R}
   add_mem' {a b} ha hb := by
     simp only [Set.mem_ofPred_eq, unop_add] at ha hb ⊢; exact mem_Z_add hU ha hb
   zero_mem' := by
@@ -157,7 +155,7 @@ def opZ (hU : P_105.left R) : Ideal Rᵐᵒᵖ where
     simp only [Set.mem_ofPred_eq, smul_eq_mul, unop_mul] at ha ⊢
     exact mem_Z_mul_right ha _
 
-theorem mem_opZ (hU : P_105.left R) {x : Rᵐᵒᵖ} : x ∈ opZ hU ↔ unop x ∈ Z R := Iff.rfl
+theorem mem_opZ (hU : P_105.left R) {x : Rᵐᵒᵖ} : x ∈ opZ hU ↔ unop x ∈ DartLean.SimpleMcCoy.RZ R := Iff.rfl
 
 instance (hU : P_105.left R) : (opZ hU).IsTwoSided :=
   ⟨fun {a} b ha => by
@@ -181,10 +179,10 @@ theorem T_101083 : P_64.right R ∧ P_105.right R ∧ P_105.left R → P_94.righ
   -- ACC on right annihilators of `R` = ACC on left annihilators of `Rᵐᵒᵖ`.
   have haccOp : P_89.toPred Rᵐᵒᵖ := DistributiveNoetherianDuo.P_89_left_of_noetherian hN
   -- Step 2: elements of `Z` are nilpotent.
-  have hnil : ∀ x ∈ Z R, IsNilpotent x := fun x ⟨y, hy, hyx⟩ =>
+  have hnil : ∀ x ∈ DartLean.SimpleMcCoy.RZ R, IsNilpotent x := fun x ⟨y, hy, hyx⟩ =>
     isNilpotent_of_mul_eq_zero hUl hacc hy hyx
   -- Step 4: elements outside `Z` are regular.
-  have hreg0 : ∀ t : R, t ∉ Z R → t ∈ nonZeroDivisors R := by
+  have hreg0 : ∀ t : R, t ∉ DartLean.SimpleMcCoy.RZ R → t ∈ nonZeroDivisors R := by
     intro t ht
     refine mem_nonZeroDivisors_iff.mpr ⟨fun x hx => ?_, fun x hx => ?_⟩
     · by_contra hx0
@@ -202,7 +200,7 @@ theorem T_101083 : P_64.right R ∧ P_105.right R ∧ P_105.left R → P_94.righ
   refine PIROre.P_94_left_of_regMod (A := Rᵐᵒᵖ) (opZ hUl) (K := K) hK ?_ ?_
   · -- `Rᵐᵒᵖ ⧸ Z` is reduced.
     intro x hx
-    have h2 : unop x * unop x ∈ Z R := by
+    have h2 : unop x * unop x ∈ DartLean.SimpleMcCoy.RZ R := by
       have := hx 1
       rw [mul_one, mem_opZ, unop_mul] at this
       exact this
@@ -210,7 +208,7 @@ theorem T_101083 : P_64.right R ∧ P_105.right R ∧ P_105.left R → P_94.righ
     rw [mem_opZ]
     exact exists_mul_eq_zero_of_isNilpotent ⟨2 * k, by rw [pow_mul, sq, hk]⟩
   · intro c hc
-    have hc1 : unop c ∉ Z R := fun h => by
+    have hc1 : unop c ∉ DartLean.SimpleMcCoy.RZ R := fun h => by
       have := hc.1 1 (by rw [mul_one]; exact h)
       obtain ⟨y, hy, hy1⟩ := this
       exact hy (by simpa using hy1)

@@ -20,13 +20,6 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-theorem right_split (hd : P_104.right R) (x y : R) :
-    ∃ e a b : R, x * e = y * a ∧ y * (1 - e) = x * b := by
-  obtain ⟨e, a, b, h₁, h₂⟩ := DistributiveHelpers.exists_stephenson
-    (R := Rᵐᵒᵖ) hd (MulOpposite.op x) (MulOpposite.op y)
-  exact ⟨e.unop, a.unop, b.unop, by simpa using congrArg MulOpposite.unop h₁,
-    by simpa using congrArg MulOpposite.unop h₂⟩
-
 /-- Common assumptions needed to study the powers of a nilpotent ideal with domain quotient. -/
 structure DomainLayers (P : Ideal R) [P.IsTwoSided] : Prop where
   distrib : P_104.right R
@@ -53,7 +46,7 @@ theorem left_divides {c : R} (hc : c ∉ P) (n : ℕ) (x : R) (hx : x ∈ P ^ (n
     intro x hx
     have hc0 : π c ≠ 0 := fun h => hc (Ideal.Quotient.eq_zero_iff_mem.mp h)
     have hx0 : π x = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hx
-    obtain ⟨e, a, b, he, hb⟩ := right_split H.distrib c x
+    obtain ⟨e, a, b, he, hb⟩ := DartLean.PIRDistributive.exists_stephenson_right H.distrib c x
     have heP : e ∈ P := Ideal.Quotient.eq_zero_iff_mem.mp
       ((mul_eq_zero.mp (show π c * π e = 0 by rw [← map_mul, he, map_mul, hx0, zero_mul])).resolve_left hc0)
     have hbP : b ∈ P := Ideal.Quotient.eq_zero_iff_mem.mp
@@ -99,7 +92,7 @@ private theorem right_torsion_mul {x c : R} {n : ℕ} (hx : x ∈ P ^ n) (hc : c
     (by rw [map_sub, map_mul, map_pow, hab, map_mul, hr, sub_self])
   have hp : x * (c * r) ∈ P ^ (n + 1) := by rw [← mul_assoc]; exact Ideal.mul_mem_right _ _ hxc
   have hxP : x * (a * c ^ k - c * r) ∈ P ^ (n + 1) := by
-    exact FPFAdicLeading.mul_mem_pow_add P hx (by simpa only [Submodule.pow_one] using hdef)
+    exact DartLean.PIRNilDomain.mul_mem_pow P hx (by simpa only [Submodule.pow_one] using hdef)
   rw [mul_sub] at hxP
   rw [mul_assoc]
   simpa using (P ^ (n + 1)).add_mem hxP hp
@@ -119,7 +112,7 @@ private theorem exists_right_torsionfree (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥)
   obtain ⟨c, hc, hac⟩ := h a ha
   obtain ⟨v, hv, hvb⟩ := H.left_divides hc 0 b (by simpa only [Nat.zero_add, Submodule.pow_one] using hb)
   rw [← hvb, ← mul_assoc]
-  exact FPFAdicLeading.mul_mem_pow_add P hac hv
+  exact DartLean.PIRNilDomain.mul_mem_pow P hac hv
 
 include H in
 /-- A nonterminal layer is right torsion-free. -/
@@ -127,7 +120,7 @@ theorem right_regular (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥) {h : ℕ} (hP : P ^ (
     {x c : R} (hx : x ∈ P ^ n) (hc : c ∉ P) (hxc : x * c ∈ P ^ (n + 1)) :
     x ∈ P ^ (n + 1) := by
   obtain ⟨y, hy, hyreg⟩ := H.exists_right_torsionfree n hn hP
-  obtain ⟨e, a, b, hxe, hyb⟩ := right_split H.distrib x y
+  obtain ⟨e, a, b, hxe, hyb⟩ := DartLean.PIRDistributive.exists_stephenson_right H.distrib x y
   have hkill (d f : R) (heq : x * d = y * f) : f ∈ P := by
     by_contra hf
     obtain ⟨v, hv, hdv⟩ := H.right_torsion_mul hx hc hxc d
@@ -143,9 +136,9 @@ theorem right_regular (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥) {h : ℕ} (hP : P ^ (
     exact hyreg _ hfv hdv
   have ha := hkill e a hxe
   have he : (1 - e) ∈ P := hkill b (1 - e) hyb.symm
-  have hmem₁ : x * e ∈ P ^ (n + 1) := hxe ▸ FPFAdicLeading.mul_mem_pow_add P hy
+  have hmem₁ : x * e ∈ P ^ (n + 1) := hxe ▸ DartLean.PIRNilDomain.mul_mem_pow P hy
     (by simpa only [Submodule.pow_one] using ha)
-  have hmem₂ : x * (1 - e) ∈ P ^ (n + 1) := FPFAdicLeading.mul_mem_pow_add P hx
+  have hmem₂ : x * (1 - e) ∈ P ^ (n + 1) := DartLean.PIRNilDomain.mul_mem_pow P hx
     (by simpa only [Submodule.pow_one] using he)
   have hs := add_mem hmem₁ hmem₂
   rwa [← mul_add, add_sub_cancel, mul_one] at hs
@@ -156,7 +149,7 @@ theorem common_right_multiple (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥) {h : ℕ}
     (hP : P ^ (h + 1) = ⊥) {x y : R} (hx : x ∈ P ^ n) (hy : y ∈ P ^ n)
     (hx0 : x ∉ P ^ (n + 1)) (hy0 : y ∉ P ^ (n + 1)) :
     ∃ a b : R, a ∉ P ∧ b ∉ P ∧ x * a = y * b := by
-  obtain ⟨e, a, b, he, hb⟩ := right_split H.distrib x y
+  obtain ⟨e, a, b, he, hb⟩ := DartLean.PIRDistributive.exists_stephenson_right H.distrib x y
   by_cases heP : e ∈ P
   · have hne : (1 - e) ∉ P := by
       intro h
@@ -166,12 +159,12 @@ theorem common_right_multiple (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥) {h : ℕ}
     intro hbP
     apply hy0 (H.right_regular n hn hP hy hne ?_)
     rw [hb]
-    exact FPFAdicLeading.mul_mem_pow_add P hx (by simpa only [Submodule.pow_one] using hbP)
+    exact DartLean.PIRNilDomain.mul_mem_pow P hx (by simpa only [Submodule.pow_one] using hbP)
   · refine ⟨e, a, heP, ?_, he⟩
     intro haP
     apply hx0 (H.right_regular n hn hP hx heP ?_)
     rw [he]
-    exact FPFAdicLeading.mul_mem_pow_add P hy (by simpa only [Submodule.pow_one] using haP)
+    exact DartLean.PIRNilDomain.mul_mem_pow P hy (by simpa only [Submodule.pow_one] using haP)
 
 include H in
 theorem left_regular (n : ℕ) (hn : P ^ (n + 1) ≠ ⊥) {h : ℕ}

@@ -13,8 +13,8 @@ universe u
 theorem R_110_card_eq (prm : R_110.Param.{u}) : Cardinal.mk (R_110 prm) = Cardinal.aleph0 := by
   have hns : ¬ Function.Surjective prm.σ := by
     have h := SkewSquareZero.not_surjective_of_not_finiteDimensional (k := prm.k)
-      (by rw [iterateAction_phi_eq]; exact prm.infinite_index)
-    rwa [iterateAction_phi_eq] at h
+      (by rw [phi_powersMulSemiringAction]; exact prm.infinite_index)
+    rwa [phi_powersMulSemiringAction] at h
   have hinf : Infinite prm.k := infinite_of_endo_not_surjective hns
   rw [Cardinal.mk_congr (R_110EquivOpDual prm).toEquiv,
     show Cardinal.mk (SkewSquareZero.Dual prm.k)ᵐᵒᵖ = Cardinal.mk (SkewSquareZero.Dual prm.k) from

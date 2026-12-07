@@ -4,6 +4,7 @@ public import DartLean.Slop.Completion.LinearCompact
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.Filtration
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
+public import TauCeti.RingTheory.Length
 
 @[expose] public section
 
@@ -83,15 +84,6 @@ theorem mem_of_forall_mem_sup_maximalIdeal_pow [IsNoetherianRing R] [IsLocalRing
 
 /-! ### Artinian quotients and a minimality principle -/
 
-/-- A Noetherian local ring modulo a power of its maximal ideal is Artinian: `m` is the unique
-prime of `R` containing `m ^ n`, so it is a minimal prime over it. -/
-theorem isArtinianRing_quotient_maximalIdeal_pow [IsNoetherianRing R] [IsLocalRing R] {n : ℕ}
-    (hn : n ≠ 0) : IsArtinianRing (R ⧸ maximalIdeal R ^ n) :=
-  IsLocalRing.quotient_artinian_of_mem_minimalPrimes_of_isLocalRing _ <| by
-    refine ⟨⟨inferInstance, Ideal.pow_le_self hn⟩, ?_⟩
-    rintro q ⟨hq, hq2⟩ -
-    exact @Ideal.IsPrime.le_of_pow_le _ _ _ _ hq _ hq2
-
 /-- A downward directed family of ideals all containing a fixed ideal `K` with `R ⧸ K` Artinian
 has a least member.
 
@@ -164,7 +156,7 @@ theorem isLinearlyCompact_of_isAdicComplete (R : Type u) [CommRing R] [IsNoether
     have hart : IsArtinianRing (R ⧸ m ^ n) := by
       rcases Nat.eq_zero_or_pos n with rfl | hpos
       · rw [pow_zero, Ideal.one_eq_top]; infer_instance
-      · exact isArtinianRing_quotient_maximalIdeal_pow hpos.ne'
+      · exact inferInstance
     have hdir : ∀ s t : Finset ι, ∃ u : Finset ι, J u ⊔ m ^ n ≤ J s ⊔ m ^ n ∧
         J u ⊔ m ^ n ≤ J t ⊔ m ^ n := by
       intro s t

@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Valuation.Kaplansky
+public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 
 @[expose] public section
 
@@ -237,7 +238,7 @@ theorem isAlmostMaximalValuation_localization {S : Type u} [CommRing S]
     have haI : a ∈ I := haK
     rw [hbot, Submodule.mem_bot] at haI
     exact ha0 haI
-  have : PreValuationRing (S ⧸ I) := preValuationRing_quotient I
+  have : PreValuationRing (S ⧸ I) := TauCeti.PreValuationRing.instPreValuationRingQuotientIdeal_tauCeti I
   have hcs : CongruenceSolvable (S ⧸ I) := hS.2 I hI0
   have e : (T ⧸ I.map (algebraMap S T)) ≃+* (T ⧸ K) := Ideal.quotEquivOfEq hKmap
   have : Nontrivial (T ⧸ I.map (algebraMap S T)) := by

@@ -71,7 +71,7 @@ theorem baer_mul (hinj : Module.Injective S S) {ι : Type u} (v w : ι → S)
 theorem isJ_of_mem_jacobson {t : S} (ht : t ∈ Ring.jacobson S) : IsJ t := fun a b => by
   have hm : -(a * t * b) ∈ Ring.jacobson S :=
     Submodule.neg_mem _ (Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ ht))
-  simpa [sub_eq_add_neg] using isUnit_one_sub_of_mem_jacobson hm
+  simpa [sub_eq_add_neg] using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hm
 
 section Hyp0
 
@@ -113,7 +113,7 @@ theorem compare (a b : S) :
   · calc b * e = b * f := by rw [← hef]
       _ = b * y * (e * s * e) := by simp only [f, mul_assoc]
       _ = a * (r' * (e * s * e)) := by rw [hr', mul_assoc]
-  · obtain ⟨U, hU⟩ := isUnit_one_sub_of_mem_jacobson hJ
+  · obtain ⟨U, hU⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
     have hxe : x * (1 - e) = (1 - e) * (1 - y * (1 - e)) := by
       calc x * (1 - e) = (1 - e) - y * (1 - e) := by rw [hy]; noncomm_ring
         _ = (1 - e) - (1 - e) * y * (1 - e) := by

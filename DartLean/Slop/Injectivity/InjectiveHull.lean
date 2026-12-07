@@ -4,6 +4,7 @@ public import DartLean.Slop.ChainConditions.UniformDimension
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 public import TauCeti.Algebra.Module.Injective.Basic
 public import TauCeti.Algebra.Module.Injective.Envelope.Existence
+public import TauCeti.Algebra.Module.Injective.Envelope.Indecomposable
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 
 @[expose] public section
@@ -49,10 +50,9 @@ builds the hull of `D` *inside* `M`.  Consequently:
 `IsInjectiveHull ι` packages "`ι : A →ₗ[R] E` is injective, `E` is an injective module, and
 `range ι` is essential in `E`".  On top of it:
 
-* **`exists_isInjectiveHull`** — *every* module has an injective hull.  Mathlib's
-  `EnoughInjectives (ModuleCat.{u} R)` supplies an embedding into *some* injective module
-  (repackaged as `exists_injective_embedding`), and the relative construction above turns that
-  into a hull.
+* **`exists_isInjectiveHull`** — *every* module has an injective hull, as
+  `TauCeti.exists_isInjectiveEnvelope` restated for the `IsInjectiveHull` predicate.  The
+  standalone embedding into an injective module is `exists_injective_embedding`.
 * **`IsInjectiveHull.linearEquiv`** — Eckmann–Schopf uniqueness: any two injective hulls of `A`
   are isomorphic **over `A`**.
 
@@ -318,12 +318,9 @@ theorem exists_injective_embedding (A : Type u) [AddCommGroup A] [Module R A] :
   · rw [Module.injective_iff_injective_object, ModuleCat.of_coe]
     infer_instance
 
-/-- **Eckmann–Schopf: every module has an injective hull.**  Embed `A` in an injective module `W`
-(`exists_injective_embedding`), then take the injective hull of `range ι` inside `W`
-(`exists_isCompl_isEssentialIn_of_injective`).
-
-Together with `IsInjectiveHull.linearEquiv` (uniqueness) this is the full injective-envelope
-theorem. -/
+/-- **Eckmann–Schopf: every module has an injective hull.**  This is
+`TauCeti.exists_isInjectiveEnvelope` in the `IsInjectiveHull` spelling; together with
+`IsInjectiveHull.linearEquiv` (uniqueness) it is the full injective-envelope theorem. -/
 theorem exists_isInjectiveHull (A : Type u) [AddCommGroup A] [Module R A] :
     ∃ (E : Type u) (_ : AddCommGroup E) (_ : Module R E) (ι : A →ₗ[R] E), IsInjectiveHull ι := by
   obtain ⟨E, _, _, ι, h⟩ := TauCeti.exists_isInjectiveEnvelope R A
@@ -344,22 +341,12 @@ def IsUniformModule : Prop :=
 
 variable {R M}
 
-/-- **An indecomposable injective module is uniform.**
-
-If `0 ≠ K` were disjoint from some `0 ≠ N`, the injective hull of `K` inside `M` would be a
-nonzero proper direct summand: nonzero because it contains `K`, proper because `K` is essential
-in it while `K ⊓ N = ⊥`. -/
+/-- **An indecomposable injective module is uniform**, as
+`TauCeti.IsIndecomposableModule.isEssential_of_ne_bot` restated for `IsUniformModule`. -/
 theorem isUniformModule_of_isIndecomposableModule (hM : Module.Injective R M)
     (h : TauCeti.IsIndecomposableModule R M) : IsUniformModule R M := by
-  refine ⟨h.nontrivial, fun N hN K hK hcon => ?_⟩
-  obtain ⟨E, hKE, _, ⟨E', hE'⟩, _⟩ := exists_isCompl_isEssentialIn_of_injective hM K
-  have hEne : E ≠ ⊥ := fun hc => hK (le_bot_iff.mp (hc ▸ hKE.le))
-  have hE'bot : E' = ⊥ := (h.eq_bot_or_eq_bot hE').resolve_left hEne
-  have hEtop : E = ⊤ := by
-    have := hE'.sup_eq_top
-    rwa [hE'bot, sup_bot_eq] at this
-  -- `K` is then essential in all of `M`, contradicting `K ⊓ N = ⊥` with `N ≠ ⊥`.
-  exact hKE.2 N (by rw [hEtop]; exact le_top) hN (by rwa [inf_comm] at hcon)
+  have hM' : Module.Injective R M := hM
+  exact ⟨h.nontrivial, fun N hN => (h.isEssential_of_ne_bot hN).to_dartLean⟩
 
 /-- **The injective hull of a uniform module is indecomposable.**  (Converse direction of
 `isUniformModule_of_isIndecomposableModule`, for an injective module in which some uniform

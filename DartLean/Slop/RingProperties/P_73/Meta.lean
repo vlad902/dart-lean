@@ -124,7 +124,7 @@ theorem MP_2_P_73 : MP_2 P_73 := by
 (`IsEssentialIn.mono_left`) to give `l_R(y) ⊓ Re` essential in `Re`. Also `R(1-e) ≤ l_R(y)`
 (elementary: `y = e*y` forces `(1-e)*y = 0`) and `R(1-e)` is trivially essential in itself, so
 `(l_R(y) ⊓ Re) ⊔ R(1-e)` is essential in `Re ⊔ R(1-e) = R` (`IsEssentialIn.sup_disjoint`,
-`DartLean.isCompl_span_singleton_idempotent` for the direct sum decomposition — true for *any* idempotent).
+`IsIdempotentElem.isCompl_span_singleton_one_sub` for the direct sum decomposition — true for *any* idempotent).
 That sup is `≤ l_R(y)`, so `l_R(y)` itself is essential in `R` (`mono_left` again). -/
 @[dart_metaproperty]
 theorem MP_8_P_73 : MP_8 P_73 := by
@@ -145,7 +145,7 @@ theorem MP_8_P_73 : MP_8 P_73 := by
     rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, mem_leftAnnihilator_singleton]
     have hey : e * y.val = y.val := ((Subsemigroup.mem_corner_iff idem).1 y.property).1
     rw [sub_mul, one_mul, hey, sub_self]
-  have hdirect := DartLean.isCompl_span_singleton_idempotent idem
+  have hdirect := IsIdempotentElem.isCompl_span_singleton_one_sub idem
   have hstep1 : IsEssentialIn (leftAnnihilator ({y.val} : Set R) ⊓ Ideal.span ({e} : Set R))
       (Ideal.span ({e} : Set R)) :=
     hEss.mono_left (le_inf hsub hEss.le) inf_le_right

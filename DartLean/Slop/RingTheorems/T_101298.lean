@@ -47,7 +47,7 @@ theorem T_101298 {R : Type*} [Ring R] :
     abel
   have hb : IsUnit b := by
     rw [← sub_sub_cancel 1 b]
-    apply DartLean.isUnit_one_sub_of_mem_jacobson
+    apply TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     rw [← Ideal.Quotient.eq_zero_iff_mem]
     change π (1 - b) = 0
     rw [map_sub, map_one, hbπ, sub_self]

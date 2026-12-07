@@ -379,7 +379,7 @@ theorem isEssential_ker_of_mem_jacobson (hcs : IsCSRing R) (hC2 : IsC2Ring R) {j
   have hinj : ∀ u ∈ Ideal.span {1 - g}, u * j = 0 → u = 0 := by
     intro u hu huj
     have hmem : u ∈ Ideal.span {g} ⊓ Ideal.span {1 - g} := ⟨hLD.1 ((hmemL u).mpr huj), hu⟩
-    rwa [(isCompl_span_singleton_idempotent hg).inf_eq_bot, Submodule.mem_bot] at hmem
+    rwa [(IsIdempotentElem.isCompl_span_singleton_one_sub hg).inf_eq_bot, Submodule.mem_bot] at hmem
   obtain ⟨I', hI'⟩ := KaschCS.isCompl_of_inj hC2 hg.one_sub hinj
   obtain ⟨h, hh, hheq⟩ := exists_isIdempotentElem_span_eq_of_isCompl hI'
   have hhJ : h ∈ Ring.jacobson R := by

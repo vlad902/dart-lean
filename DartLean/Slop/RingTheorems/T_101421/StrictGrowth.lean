@@ -53,7 +53,7 @@ theorem isEssentialIn_span_op_of_left_support (hCS : IsCSRing Rᵐᵒᵖ) {p a :
     IsEssentialIn (Ideal.span {op a}) (Ideal.span {op p}) := by
   have hp' : IsIdempotentElem (op p) := (congrArg op hp.eq : op (p * p) = op p)
   obtain ⟨q, hq, hqp, -, hess⟩ :=
-    HereditaryCS.exists_cs_in_summand hCS hp' (span_singleton_le_of_mul_eq hp' (congrArg op hpa))
+    HereditaryCS.exists_cs_in_summand hCS hp' (DartLean.BezoutKasch.span_le_span_of_mul_eq (congrArg op hpa))
   have hqa := (TauCeti.mem_span_singleton_iff_mul_eq_self hq).mp
     (hess.le (Ideal.mem_span_singleton_self _))
   have hqpa : (1 - q.unop) * a = 0 := by
@@ -151,7 +151,7 @@ theorem exists_strict_cs_singular_product (hR : IsLeftHereditaryRing R)
   have hopP : IsIdempotentElem (op p) := (congrArg op hp.eq : op (p * p) = op p)
   have hfop0 : op f ≠ 0 := fun h => hf0 (congrArg unop h)
   have hmeet := hess.2 (Ideal.span {op f})
-    (span_singleton_le_of_mul_eq hopP (congrArg op hfp))
+    (DartLean.BezoutKasch.span_le_span_of_mul_eq (congrArg op hfp))
     (fun h => hfop0 (Ideal.span_singleton_eq_bot.mp h))
   obtain ⟨y, hy, hy0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hmeet
   obtain ⟨t', ht'⟩ := Ideal.mem_span_singleton'.mp hy.1

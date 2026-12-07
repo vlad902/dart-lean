@@ -370,7 +370,6 @@ public import DartLean.Slop.Completion.PIRGradedPrime
 public import DartLean.Slop.Completion.PolynomialCompletionBase
 public import DartLean.Slop.Completion.PrincipalMaximalCompletion
 public import DartLean.Slop.Completion.PuiseuxAlgebra
-public import DartLean.Slop.Completion.RegularCompletion
 public import DartLean.Slop.Completion.RegularCompletionIdeal
 public import DartLean.Slop.Completion.SelfInjectivePrincipalAdic
 public import DartLean.Slop.Completion.SequenceSpaceLinearCompact
@@ -1184,7 +1183,6 @@ public import DartLean.Slop.OreExtension.SkewLaurentNoetherian
 public import DartLean.Slop.OreExtension.SkewLaurentRightDiv
 public import DartLean.Slop.OreExtension.SkewLaurentSimple
 public import DartLean.Slop.OreExtension.SkewLaurentStar
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
 public import DartLean.Slop.OreExtension.SkewPolynomialConstantCoeff
 public import DartLean.Slop.OreExtension.SkewPolynomialDegree
 public import DartLean.Slop.OreExtension.SkewPolynomialDomain
@@ -4156,7 +4154,6 @@ public import DartLean.Slop.Rings.R_100157.Def
 public import DartLean.Slop.Rings.R_100159.Def
 public import DartLean.Slop.Rings.R_100161.Def
 public import DartLean.Slop.Rings.R_100162.Def
-public import DartLean.Slop.Rings.R_100164.Def
 public import DartLean.Slop.Rings.R_100166.AtomicClosureComaximal
 public import DartLean.Slop.Rings.R_100166.Def
 public import DartLean.Slop.Rings.R_100168.Def
@@ -6325,10 +6322,15 @@ public import DartLean.Slop.Socle.VRingRightNonsingularHelpers
 public import DartLean.Slop.Socle.VRingSimpleInjective
 public import DartLean.Slop.TauCetiBridge.Catenary
 public import DartLean.Slop.TauCetiBridge.Excellence
+public import DartLean.Slop.TauCetiBridge.GeometricallyNormal
 public import DartLean.Slop.TauCetiBridge.Homological
 public import DartLean.Slop.TauCetiBridge.Nagata
 public import DartLean.Slop.TauCetiBridge.RegularLocal
 public import DartLean.Slop.TauCetiBridge.Semiperfect
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
+public import DartLean.Slop.TauCetiBridge.StableRange
+public import DartLean.Slop.TauCetiBridge.VonNeumannRegular
+public import DartLean.Slop.TauCetiBridge.GringExcellent
 public import DartLean.Slop.Triangular.CenterTwoLocal
 public import DartLean.Slop.Triangular.DecidedLeftovers
 public import DartLean.Slop.Triangular.TriangularArtinian
@@ -6436,7 +6438,6 @@ public import MathlibPRs.PR41028
 public import MathlibPRs.PR41102
 public import MathlibPRs.PR43706
 public import MathlibPRs.PR43707
-public import MathlibPRs.PR43708
 public import MathlibPRs.PR43710
 public import MathlibPRs.PR43711
 public import MathlibPRs.PR44551

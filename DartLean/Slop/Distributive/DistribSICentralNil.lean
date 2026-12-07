@@ -118,7 +118,7 @@ theorem centralNil_le_jacobson (h : Hyp0 R) {x : R} (hx : x ∈ centralNil h) :
       exact (Ring.jacobson R).mul_mem_left t
         (DistribSITwoPrimal.mem_jacobson_of_isNilpotent h hxd)
     have hdz : d * (1 - d) = 0 := hd.mul_one_sub
-    exact hd0 ((isUnit_one_sub_of_mem_jacobson hdJ).mul_left_eq_zero.mp hdz)
+    exact hd0 ((TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hdJ).mul_left_eq_zero.mp hdz)
   simpa only [he0, sub_zero, mul_one] using heJ
 
 abbrev CentralNilQuotient (h : Hyp0 R) := R ⧸ (centralNil h).asIdeal

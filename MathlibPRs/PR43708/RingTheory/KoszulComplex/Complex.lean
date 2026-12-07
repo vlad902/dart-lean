@@ -54,7 +54,7 @@ The Koszul complex of a sequence `f₁, …, fᵣ` of elements of `R` is the spe
 
 universe u v
 
-theorem Fin.removeNth_comp {M N : Type*} (f : M → N) (i : ℕ)
+private theorem fin_removeNth_comp {M N : Type*} (f : M → N) (i : ℕ)
     (v : Fin (i + 1) → M) (x : Fin (i + 1)) : x.removeNth (f ∘ v) = f ∘ x.removeNth v := rfl
 
 open CategoryTheory Category Limits Module ExteriorAlgebra ModuleCat
@@ -120,7 +120,7 @@ lemma map_dAlternating_apply (f : M →ₗ[R] N) (φ' : N →ₗ[R] R) (h : φ' 
     ((koszulComplex.dAlternating φ' i) (f ∘ v) : ⋀[R]^i N) =
       exteriorPower.map i f ((koszulComplex.dAlternating φ i) v) := by
   subst h
-  simp [dAlternating_apply, exteriorPower.map_apply_ιMulti, Fin.removeNth_comp]
+  simp [dAlternating_apply, exteriorPower.map_apply_ιMulti, fin_removeNth_comp]
 
 lemma map_d_comm (f : M →ₗ[R] N) (φ' : N →ₗ[R] R) (h : φ' ∘ₗ f = φ) (i : ℕ) :
     ofHom (exteriorPower.map (i + 1) f) ≫ ofHom (koszulComplex.d φ' i) =

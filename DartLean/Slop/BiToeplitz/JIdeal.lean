@@ -244,7 +244,7 @@ theorem E_apply {k : ℕ} (hk : 0 < k) (f : V K k) :
     rw [modByMonic_eq_of_dvd_sub (C.monic_χ k) (p₂ := (X : K[X]) * F - Polynomial.C c * C.χ k)
       ⟨Polynomial.C c, by ring⟩, (modByMonic_eq_self_iff (C.monic_χ k)).2 (by rwa [C.degree_χ])]
   have hdiv : (X * F - Polynomial.C c * C.χ k) / X = F - c • (C.χ k / (X : K[X])) := by
-    rw [sub_eq_add_neg, add_div_poly, mul_div_cancel_left₀ _ X_ne_zero,
+    rw [sub_eq_add_neg, Polynomial.add_div, mul_div_cancel_left₀ _ X_ne_zero,
       show -(Polynomial.C c * C.χ k) = (-c) • C.χ k by rw [smul_eq_C_mul, C_neg, neg_mul],
       smul_div_poly, neg_smul, ← sub_eq_add_neg]
   have hμ : C.μ k 1 f = c := by

@@ -136,7 +136,7 @@ theorem exists_rankOne (hL : P_108.left R) (hS : P_101.left R) {x : R}
     · rw [mul_sub, ← mul_assoc, haK κ hκ, zero_mul, sub_zero]
     · rw [mul_sub, ← mul_assoc, hma, hma, sub_self]
   · intro haJ
-    obtain ⟨v, hv⟩ := (isUnit_one_sub_of_mem_jacobson haJ).exists_right_inv
+    obtain ⟨v, hv⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson haJ).exists_right_inv
     apply hkx
     calc m = m * ((1 - a) * v) := by rw [hv, mul_one]
       _ = (m - m * a) * v := by noncomm_ring

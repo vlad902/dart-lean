@@ -163,8 +163,8 @@ theorem not_isDedekindFiniteMonoid_of_orthogonal_iso_family (hcs : IsCSRing R)
     have hessC : IsEssential (C ⊔ Ideal.span {1 - g}) := by
       have h2 : IsEssentialIn (C ⊔ Ideal.span {1 - g})
           ((Ideal.span {g} : Ideal R) ⊔ Ideal.span {1 - g}) :=
-        hess.sup_disjoint (isEssentialIn_self _) (isCompl_span_singleton_idempotent hg).disjoint
-      rw [(isCompl_span_singleton_idempotent hg).sup_eq_top] at h2
+        hess.sup_disjoint (isEssentialIn_self _) (IsIdempotentElem.isCompl_span_singleton_one_sub hg).disjoint
+      rw [(IsIdempotentElem.isCompl_span_singleton_one_sub hg).sup_eq_top] at h2
       exact isEssentialIn_top_iff.mp h2
     have := hns _ (IsEssential.mono hle hessC)
     rwa [sub_eq_zero] at this

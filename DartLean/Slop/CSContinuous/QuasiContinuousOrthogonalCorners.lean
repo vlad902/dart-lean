@@ -54,7 +54,7 @@ private theorem isUnit_one_sub_sub_of_orth (hQC : IsQC R R) {e m n : R}
   have hf : IsIdempotentElem f := he.one_sub
   let A : Ideal R := Ideal.span {e}
   let B : Ideal R := Ideal.span {f}
-  have hc : IsCompl A B := isCompl_span_singleton_idempotent he
+  have hc : IsCompl A B := IsIdempotentElem.isCompl_span_singleton_one_sub he
   have hme : m * e = 0 := by rw [mul_sub, mul_one, sub_eq_self] at hmf; exact hmf
   have hen : e * n = 0 := by rw [sub_mul, one_mul, sub_eq_self] at hfn; exact hfn
   have hmm : m * m = 0 := by nth_rewrite 2 [← hem]; rw [← mul_assoc, hme, zero_mul]
@@ -182,6 +182,6 @@ are orthogonal. -/
 theorem QCTypes.orth_span_of_squareFree_top (h : SqFree (⊤ : Ideal R))
     {e : R} (he : IsIdempotentElem e) : Orth (Ideal.span {e}) (Ideal.span {1 - e}) := by
   intro U V hU hV hEq
-  exact h U V le_top le_top ((isCompl_span_singleton_idempotent he).disjoint.mono hU hV) hEq
+  exact h U V le_top le_top ((IsIdempotentElem.isCompl_span_singleton_one_sub he).disjoint.mono hU hV) hEq
 
 end DartLean

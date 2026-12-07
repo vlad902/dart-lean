@@ -146,7 +146,7 @@ private theorem cohopfian_of_local_fpf [IsLocalRing R] (hf : P_79.{u}.left R)
   obtain ⟨r, hr⟩ := hmax w ⟨hw, hwne⟩ ⟨d, hwd.symm⟩
   have hdiff : w * (1 - d * r) = 0 := by
     rw [mul_sub, mul_one, ← mul_assoc, hwd, ← hr, sub_self]
-  exact hwne ((isUnit_one_sub_of_mem_jacobson
+  exact hwne ((TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     ((Ring.jacobson R).mul_mem_right _ hJ)).mul_right_cancel (by simpa using hdiff))
 
 /-- A local left FPF non-domain with right ACCP is left self-injective and left co-Hopfian. -/

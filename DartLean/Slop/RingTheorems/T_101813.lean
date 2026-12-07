@@ -20,6 +20,7 @@ public import DartLean.Slop.RingTheorems.T_85
 public import DartLean.Slop.RingTheorems.T_88
 public import DartLean.Slop.RingTheorems.T_90
 public import DartLean.Slop.Modules.ProjectiveCover
+public import DartLean.Slop.ChainConditions.BezoutNilSupports
 
 @[expose] public section
 
@@ -54,7 +55,7 @@ theorem eq_zero_of_block_mul_of_mul_compl [IsBezout R] {B C : Type u} [Ring B] [
   let ψ := φ.toRingHom.comp (Ideal.Quotient.mk (Ring.jacobson R))
   let p := (RingHom.fst B C).comp ψ
   have hp : p e = 1 := congrArg Prod.fst hφ
-  obtain ⟨z, a, b, u, v, ha, hb, hz⟩ := BezoutNonsingularOre.left_bezout_pair e x
+  obtain ⟨z, a, b, u, v, ha, hb, hz⟩ := DartLean.BezoutNilSupports.exists_left_gcd (inferInstance) e x
   have hze : z * e = u * e := by
     rw [hz, add_mul, mul_assoc u, mul_assoc v, he.eq, hxe, mul_zero, add_zero]
   have hau : a * (u * e) = e := by rw [← hze, ← mul_assoc, ← ha, he.eq]

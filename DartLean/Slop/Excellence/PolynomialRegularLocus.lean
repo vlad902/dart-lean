@@ -4,6 +4,7 @@ public import Mathlib.RingTheory.RegularLocalRing.Polynomial
 public import DartLean.Slop.RingProperties.P_141.Def
 public import TauCeti.RingTheory.RegularLocalRing.Descent
 public import DartLean.Slop.Excellence.RegularLocusCriterion
+public import DartLean.Slop.RingProperties.P_130.KrullPolynomial
 
 @[expose] public section
 
@@ -100,13 +101,6 @@ theorem preimage_regularLocus_subset_regularLocus_polynomial (R : Type u) [CommR
   intro p hp
   exact isRegularLocalRing_localizationAtPrime_polynomial p.asIdeal hp
 
-/-- `𝔮[X] ∩ R = 𝔮`: the extension of an ideal to `R[X]` contracts back to itself. -/
-theorem comap_C_map_C (R : Type u) [CommRing R] (q : Ideal R) :
-    (q.map (C : R →+* R[X])).comap (C : R →+* R[X]) = q := by
-  refine le_antisymm (fun a ha ↦ ?_) Ideal.le_comap_map
-  have := (Ideal.mem_map_C_iff).mp (Ideal.mem_comap.mp ha) 0
-  simpa using this
-
 /-- **Pointwise descent of regularity along `R → R[X]`, at the extended prime `𝔮[X]`.**
 
 If `R[X]_{𝔮[X]}` is a regular local ring then so is `R_𝔮`.
@@ -195,6 +189,6 @@ theorem comap_C_surjective (R : Type u) [CommRing R] :
   intro q
   have : q.asIdeal.IsPrime := q.isPrime
   refine ⟨⟨q.asIdeal.map (C : R →+* R[X]), inferInstance⟩, ?_⟩
-  exact PrimeSpectrum.ext (comap_C_map_C R q.asIdeal)
+  exact PrimeSpectrum.ext (DartLean.KrullPoly.comap_C_map_C q.asIdeal)
 
 end DartLean

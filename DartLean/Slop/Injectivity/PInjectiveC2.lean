@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.Injectivity.PInjective
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -68,6 +69,6 @@ theorem isC2Ring_of_P_95_left (hp : P_95.left R) : IsC2Ring R := by
       rw [← mul_assoc, ← hc, hea]
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact Ideal.mem_span_singleton'.mpr ⟨c, rfl⟩
-  exact ⟨Ideal.span {1 - c * a}, by rw [hIa, hspan]; exact isCompl_span_singleton_idempotent hf⟩
+  exact ⟨Ideal.span {1 - c * a}, by rw [hIa, hspan]; exact IsIdempotentElem.isCompl_span_singleton_one_sub hf⟩
 
 end DartLean

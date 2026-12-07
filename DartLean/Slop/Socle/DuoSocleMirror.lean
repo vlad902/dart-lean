@@ -2,6 +2,7 @@ module
 
 public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.Socle.Socle
+public import TauCeti.Order.CompactlyGenerated
 
 @[expose] public section
 
@@ -72,16 +73,6 @@ theorem op_mem_socle_iff (hl : P_84.left R) (hr : P_84.right R) (x : R) :
   rw [← orderIso_socle (opIdealOrderIso hl hr)]
   rfl
 
-/-- Compactness is an order-theoretic notion, so an order isomorphism preserves it. -/
-theorem _root_.OrderIso.isCompactElement_apply {α β : Type*} [Preorder α] [Preorder β]
-    (e : α ≃o β) {k : α} (hk : IsCompactElement k) : IsCompactElement (e k) := by
-  intro s u hs hd hlub hku
-  have hlub' : IsLUB (e.symm '' s) (e.symm u) := e.symm.isLUB_image'.mpr hlub
-  have hd' : DirectedOn (· ≤ ·) (e.symm '' s) :=
-    hd.mono_comp (fun _ _ h => e.symm.monotone h)
-  obtain ⟨_, ⟨x, hx, rfl⟩, hkx⟩ := hk _ _ (hs.image _) hd' hlub' (e.le_symm_apply.mpr hku)
-  exact ⟨x, hx, e.le_symm_apply.mp hkx⟩
-
 /-- The four socle conditions transfer along any order isomorphism of left-ideal lattices. -/
 theorem socle_ne_bot_of_orderIso {S : Type*} [Ring S] (e : Ideal R ≃o Ideal S)
     (h : Ring.socle R ≠ ⊥) : Ring.socle S ≠ ⊥ := by
@@ -97,7 +88,7 @@ theorem isSimpleModule_socle_of_orderIso {S : Type*} [Ring S] (e : Ideal R ≃o 
 theorem socle_fg_of_orderIso {S : Type*} [Ring S] (e : Ideal R ≃o Ideal S)
     (h : (Ring.socle R).FG) : (Ring.socle S).FG := by
   have hc : IsCompactElement (Ring.socle R) := (Submodule.fg_iff_compact _).mp h
-  have := e.isCompactElement_apply hc
+  have := OrderIso.isCompactElement e hc
   rw [orderIso_socle e] at this
   exact (Submodule.fg_iff_compact (Ring.socle S)).mpr this
 

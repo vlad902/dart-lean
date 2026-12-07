@@ -28,7 +28,7 @@ extending"* — Dung–Huynh–Smith–Wisbauer, *Extending Modules*, Pitman RN 
 * `Corner.cornerIdeal` and the lattice correspondence around it — for a **full** idempotent `e`,
   `K ↦ R·K` and `N ↦ N ∩ eRe` are mutually inverse monotone maps between `Ideal (eRe)` and the
   interval `[⊥, Re]` of `Ideal R`, and `Re` is a direct summand of `R`
-  (`DartLean.isCompl_span_singleton_idempotent`).
+  (`IsIdempotentElem.isCompl_span_singleton_one_sub`).
 
 Note that this is a genuinely *corner*-only statement: DART itself records `MP_1` (Morita) and
 `MP_2` (matrix rings) as **false** for the closely related `PROP_000092` (continuous), witnessed

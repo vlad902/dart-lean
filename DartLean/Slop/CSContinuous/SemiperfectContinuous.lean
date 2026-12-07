@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.RingProperties.P_83.Def
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -149,7 +150,7 @@ theorem isC2Ring_of_isSemiregularRing (hsr : IsSemiregularRing R)
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact hfa
   rw [this]
-  exact isCompl_span_singleton_idempotent hf
+  exact IsIdempotentElem.isCompl_span_singleton_one_sub hf
 
 /-- **C2 + Dedekind-finite ⟹ `P_83.left`**: if `l(x) = 0` then `R x ≅ R` is a summand `R g`
 with `g = z x`; `x = x g = x z x` and `l(x) = 0` give `x z = 1`, hence `z x = 1`. -/

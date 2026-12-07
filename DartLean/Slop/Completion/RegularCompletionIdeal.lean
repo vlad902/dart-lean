@@ -1,6 +1,8 @@
 module
 
 public import TauCeti.RingTheory.RegularLocalRing.Flat
+public import TauCeti.RingTheory.AdicCompletion.LocalRing
+public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.Henselian
 public import MathlibPRs.PR29802.RingTheory.RegularLocalRing.Localization
 public import MathlibPRs.PR38331.RingTheory.AdicCompletion.Noetherian
@@ -10,14 +12,11 @@ public import MathlibPRs.PR38331.RingTheory.AdicCompletion.Noetherian
 /-! # Completing a regular local ring at an arbitrary proper ideal
 
 `isRegularLocalRing_adicCompletion_of_ne_top`: if `R` is a regular local ring and `I ≠ ⊤`, the
-`I`-adic completion `R̂` is again a regular local ring.  (The `I = 𝔪` case is
-TauCeti's `IsRegularLocalRing (AdicCompletion (maximalIdeal R) R)` instance.)
-
-Proof: `R̂` is Noetherian (mathlib PR #38331) and flat over `R` (`AdicCompletion.flat_of_isNoetherian`);
-it is local because `R̂ ⧸ I R̂ ≅ R ⧸ I` is local and `I R̂` lies in the Jacobson radical
-(`R̂` is `I`-adically complete); `𝔪 R̂` is maximal (`AdicCompletion.isMaximal_map_of_le`), so
-`R → R̂` is a local homomorphism whose closed fibre `R̂ ⧸ 𝔪 R̂` is a field.  The flat local
-criterion (`isRegularLocalRing_of_flat_of_quotient`, Stacks 10.112.8) finishes. -/
+`I`-adic completion `R̂` is again a regular local ring (Stacks 07NY).  Both ingredients are
+TauCeti's: `TauCeti.AdicCompletion.isLocalRing_of_le` makes `R̂` local, and
+`TauCeti.AdicCompletion.isRegularLocalRing_iff` identifies regularity of `R̂` with that of `R`.
+The Noetherian instance for the completion comes from `TauCeti.RingTheory.AdicCompletion.Noetherian`
+(which subsumes the vendored `PR38331` instance kept in the imports below; the two agree). -/
 
 namespace DartLean
 
@@ -29,39 +28,13 @@ variable {R : Type u} [CommRing R]
 
 /-- The `I`-adic completion of a local ring at a proper finitely generated ideal is local. -/
 theorem isLocalRing_adicCompletion_of_ne_top [IsLocalRing R] (I : Ideal R) (hI : I ≠ ⊤)
-    (hfg : I.FG) : IsLocalRing (AdicCompletion I R) := by
-  let S := AdicCompletion I R
-  let J : Ideal S := I.map (algebraMap R S)
-  have : IsAdicComplete J S := AdicCompletion.isAdicComplete_self I hfg
-  have : Nontrivial (R ⧸ I) := Ideal.Quotient.nontrivial_iff.mpr hI
-  have : IsLocalRing (R ⧸ I) := IsLocalRing.of_surjective' _ Ideal.Quotient.mk_surjective
-  let e : S ⧸ J ≃+* R ⧸ I :=
-    (Ideal.quotEquivOfEq (AdicCompletion.ker_evalOneₐ_eq_map I hfg).symm).trans
-      (RingHom.quotientKerEquivOfSurjective (AdicCompletion.evalOneₐ_surjective I))
-  have : Nontrivial (S ⧸ J) := e.toEquiv.nontrivial
-  have : IsLocalRing (S ⧸ J) := IsLocalRing.of_surjective' e.symm.toRingHom e.symm.surjective
-  have : IsLocalHom (Ideal.Quotient.mk J) :=
-    isLocalHom_of_le_jacobson (IsAdicComplete.le_jacobson J)
-  have : Nontrivial S := (Ideal.Quotient.mk J).domain_nontrivial
-  exact (Ideal.Quotient.mk J).domain_isLocalRing
+    (hfg : I.FG) : IsLocalRing (AdicCompletion I R) :=
+  TauCeti.AdicCompletion.isLocalRing_of_le (IsLocalRing.le_maximalIdeal hI) hfg
 
 /-- **Completing a regular local ring at any proper ideal gives a regular local ring.** -/
 theorem isRegularLocalRing_adicCompletion_of_ne_top [IsRegularLocalRing R] (I : Ideal R)
-    (hI : I ≠ ⊤) : IsRegularLocalRing (AdicCompletion I R) := by
-  let S := AdicCompletion I R
-  have hfg : I.FG := Ideal.fg_of_isNoetherianRing I
-  have hIm : I ≤ maximalIdeal R := IsLocalRing.le_maximalIdeal hI
-  have : IsLocalRing S := isLocalRing_adicCompletion_of_ne_top I hI hfg
-  have hmax : ((maximalIdeal R).map (algebraMap R S)).IsMaximal :=
-    AdicCompletion.isMaximal_map_of_le I _ hIm hfg
-  have : IsLocalHom (algebraMap R S) := by
-    refine ⟨fun x hx => ?_⟩
-    by_contra hx'
-    have hxm : x ∈ maximalIdeal R := (IsLocalRing.mem_maximalIdeal x).mpr hx'
-    exact hmax.ne_top (Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hxm) hx)
-  let _ : Field (S ⧸ (maximalIdeal R).map (algebraMap R S)) := Ideal.Quotient.field _
-  have : IsRegularLocalRing (S ⧸ (maximalIdeal R).map (algebraMap R S)) := inferInstance
-  exact TauCeti.IsRegularLocalRing.of_hasGoingDown_of_quotient_map_maximalIdeal (R := R) (S := S)
+    (hI : I ≠ ⊤) : IsRegularLocalRing (AdicCompletion I R) :=
+  (TauCeti.AdicCompletion.isRegularLocalRing_iff (IsLocalRing.le_maximalIdeal hI)).mpr ‹_›
 
 /-- **Regularity from the closed fibres at maximal ideals.**  If `C` is regular, `N` is Noetherian
 and flat over `C`, and for every *maximal* `𝔫 ⊆ N` the closed fibre of `C_𝔠 → N_𝔫`
@@ -137,5 +110,10 @@ theorem isRegularRing_adicCompletion [IsRegularRing R] (I : Ideal R) :
   let _ : Field (Localization.AtPrime M ⧸ maximalIdeal (Localization.AtPrime M)) :=
     Ideal.Quotient.field _
   infer_instance
+
+/-- **Noetherianity of the adic completion.** The vendored `PR38331` instance is kept; TauCeti's
+`Ideal.isNoetherianRing_adicCompletion` proves the same statement, so either resolves it. -/
+example [IsNoetherianRing R] (I : Ideal R) : IsNoetherianRing (AdicCompletion I R) :=
+  Ideal.isNoetherianRing_adicCompletion I
 
 end DartLean

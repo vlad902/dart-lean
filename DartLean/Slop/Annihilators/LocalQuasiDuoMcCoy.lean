@@ -443,7 +443,7 @@ theorem exists_pow_eq_zero_of_isLeftTNilpotent {J : Ideal R} (hT : IsLeftTNilpot
         rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
         simp
       rw [hstep (n + 1), ih, hlast]
-  obtain ⟨n, hn⟩ := hT f hfJ
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) f hfJ
   exact ne_zero_of_hasLongWords (seq (n + 1)).property (by rw [hprod n, hn])
 
 /-- Words over `op '' G` in `Rᵐᵒᵖ` are the `op`s of reversed words over `G`. -/
@@ -464,7 +464,7 @@ theorem P_156_and_right_of_P_23_of_P_97 (h23 : P_23 R) (h97 : P_97.left R ∨ P_
   have : IsLocalRing R := h23
   refine P_156_and_right_of_locallyNilpotent ?_
   rcases h97 with hl | hr
-  · exact fun G hG => exists_pow_eq_zero_of_isLeftTNilpotent hl G hG
+  · exact fun G hG => exists_pow_eq_zero_of_isLeftTNilpotent (isLeftTNilpotent_iff_old.mpr hl) G hG
   · intro G hG
     classical
     have : IsLocalRing Rᵐᵒᵖ := P_23.symmetric (R := R) h23
@@ -474,7 +474,8 @@ theorem P_156_and_right_of_P_23_of_P_97 (h23 : P_23 R) (h97 : P_97.left R ∨ P_
       obtain ⟨y, hy, rfl⟩ := Finset.mem_image.mp hx
       refine IsLocalRing.mem_jacobson_of_not_isUnit fun hu => ?_
       exact DartLean.RadicalShape.not_isUnit_of_mem_jacobson (hG y hy) (isUnit_op.mp hu)
-    obtain ⟨N, hN⟩ := exists_pow_eq_zero_of_isLeftTNilpotent (J := Ring.jacobson Rᵐᵒᵖ) hr G' hG'J
+    obtain ⟨N, hN⟩ := exists_pow_eq_zero_of_isLeftTNilpotent (J := Ring.jacobson Rᵐᵒᵖ)
+      (isLeftTNilpotent_iff_old.mpr hr) G' hG'J
     refine ⟨N, fun y hy => MulOpposite.op_injective ?_⟩
     rw [MulOpposite.op_zero]
     refine hN _ ?_

@@ -614,7 +614,7 @@ theorem projective_of_isLeftPerfectRing (hR : IsLeftSemihereditaryRing R)
   have hK3 : LinearMap.ker f ≤ Ring.jacobson R • LinearMap.ker f := fun x hx =>
     ker_inf_smul_le_smul_ker hR f (Ring.jacobson R) ⟨hx, hK2 ▸ hK1 hx⟩
   have hK4 : LinearMap.ker f = ⊥ :=
-    eq_of_le_sup_smul hperf.2 bot_le (by simpa using hK3)
+    eq_of_le_sup_smul hperf.isLeftTNilpotent bot_le (by simpa using hK3)
   have hbij : Function.Bijective f :=
     ⟨LinearMap.ker_eq_bot.mp hK4, hf.surjective⟩
   exact Module.Projective.of_equiv (LinearEquiv.ofBijective f hbij)

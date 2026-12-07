@@ -145,7 +145,7 @@ theorem exists_mul_notMem_of_isSimpleRing (hs : IsSimpleRing (R ⧸ Ring.jacobso
   · have : π e ∈ I.map π := Ideal.mem_map_of_mem π heI
     rw [h, Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem] at this
     apply he0
-    refine (DartLean.isUnit_one_sub_of_mem_jacobson this).mul_right_eq_zero.mp ?_
+    refine (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson this).mul_right_eq_zero.mp ?_
     rw [sub_mul, one_mul, he.eq, sub_self]
   · have : (1 : R ⧸ Ring.jacobson R) ∈ I.map π := h ▸ Submodule.mem_top
     obtain ⟨a, ha, hae⟩ := (Ideal.mem_map_iff_of_surjective π hπ).mp this
@@ -167,7 +167,7 @@ theorem exists_mul_mul_eq_of_isMaximal_topKer {z c : R} (hmax : (topKer z).IsMax
   obtain ⟨l, hl, t, ht, hlt⟩ := Submodule.mem_sup.mp h1
   obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp ht
   obtain ⟨j, hj, hjl⟩ := hl
-  obtain ⟨b, hb⟩ := (DartLean.isUnit_one_sub_of_mem_jacobson hj).exists_left_inv
+  obtain ⟨b, hb⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).exists_left_inv
   refine ⟨b * s, ?_⟩
   have hz : (1 - j) * z = s * (c * z) := by
     have : z = l * z + s * c * z := by rw [← add_mul, hlt, one_mul]

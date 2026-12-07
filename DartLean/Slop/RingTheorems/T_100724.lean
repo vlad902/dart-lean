@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
 public import DartLean.Slop.Socle.MaxRingSemiArtinian
+public import DartLean.Slop.FPF.FPFStronglyRegularTop
 
 @[expose] public section
 
@@ -89,17 +90,12 @@ section Reduced
 variable (hred : MaxRingSA.ReducedModJ R)
 include hred
 
-theorem rev {a b : R} (h : a * b ∈ Ring.jacobson R) : b * a ∈ Ring.jacobson R :=
-  hred _ (by
-    rw [show b * a * (b * a) = b * (a * b) * a by noncomm_ring]
-    exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ h))
-
 theorem semi {a b : R} (r : R) (h : a * b ∈ Ring.jacobson R) :
     a * r * b ∈ Ring.jacobson R :=
   hred _ (by
     rw [show a * r * b * (a * r * b) = a * r * (b * a) * r * b by noncomm_ring]
     exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_right _ _
-      (Ideal.mul_mem_left _ _ (rev hred h))))
+      (Ideal.mul_mem_left _ _ (DartLean.FPFTopSR.mul_mem_jacobson_comm hred h))))
 
 /-- With `R ⧸ J` reduced and `J` inside a minimal prime `P₀`, `P₀` is completely prime. -/
 theorem mul_mem_of_minimal {P : TwoSidedIdeal R} (hP : Minimal IsPrimeIdeal P)
@@ -123,10 +119,10 @@ theorem mul_mem_of_minimal {P : TwoSidedIdeal R} (hP : Minimal IsPrimeIdeal P)
       refine ⟨c * r * d, hr, fun z hz => ?_⟩
       have h1 : z * s * d ∈ Ring.jacobson R := hdt (z * s) (by rwa [mul_assoc])
       have h2 : d * z * s ∈ Ring.jacobson R := by
-        rw [mul_assoc]; exact rev hred h1
+        rw [mul_assoc]; exact DartLean.FPFTopSR.mul_mem_jacobson_comm hred h1
       have h3 : d * (z * c) ∈ Ring.jacobson R := by
         rw [← mul_assoc]; exact hcs _ h2
-      have h4 := semi hred r (rev hred h3)
+      have h4 := semi hred r (DartLean.FPFTopSR.mul_mem_jacobson_comm hred h3)
       rw [show z * (c * r * d) = z * c * r * d by noncomm_ring]
       exact h4
   have hM : IsMSystem (Submonoid.closure C : Set R) := fun a ha b hb =>

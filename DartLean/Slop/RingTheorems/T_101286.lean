@@ -33,7 +33,8 @@ private theorem quotient_decomposition_of_injective [IsDomain R] {b : R}
     (hI : Module.Injective R (R ⧸ Ideal.span {b})) {g : R} (hg : g ≠ 0) (m : R) :
     ∃ u v : R, m = u * b + g * v := by
   let I : Ideal R := Ideal.span {b}
-  obtain ⟨q, hq⟩ := exists_smul_eq_of_injective hI
+  have : Module.Injective R (R ⧸ Ideal.span {b}) := hI
+  obtain ⟨q, hq⟩ := Module.Injective.exists_smul_eq (n := g)
     (fun r hr => (mul_eq_zero.mp hr).resolve_right hg) (I.mkQ m)
   obtain ⟨v, rfl⟩ := I.mkQ_surjective q
   have hmem : m - g * v ∈ I := by

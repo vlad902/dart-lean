@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Polynomial.ShiftField
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.Idealization.SkewSquareZero
 public import DartLean.Attributes
 
@@ -71,7 +71,7 @@ abbrev R_40A (prm : R_40.Param.{u}) : Type u := prm.k
 twist appearing in DaRT's multiplication rule. -/
 noncomputable instance r40Action (prm : R_40.Param.{u}) :
     MulSemiringAction (Multiplicative ℕ) (R_40A prm) :=
-  iterateAction prm.s
+  prm.s.powersMulSemiringAction
 
 /-- **DART `RING_000040`**: `R = k × k` with `(x, y)(x', y') = (xx', s(x)y' + yx')`. -/
 @[implicit_reducible]

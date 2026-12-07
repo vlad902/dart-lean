@@ -65,8 +65,8 @@ theorem exists_mono_of_equiv (h109 : P_109.left R) (hdf : IsDedekindFiniteMonoid
   have hess : IsEssentialIn (Ideal.span {e} : Ideal R) (Ideal.span {e}) :=
     ⟨le_rfl, fun K hK hK0 => by rwa [inf_eq_right.mpr hK]⟩
   obtain ⟨χ⟩ := nonempty_equiv_compl_of_essential (isQC_of_P_109 h109)
-    (modDF_of_isDedekindFiniteMonoid hdf) (isCompl_span_singleton_idempotent he)
-    (isCompl_span_singleton_idempotent hf) hess hIS ψ
+    (modDF_of_isDedekindFiniteMonoid hdf) (IsIdempotentElem.isCompl_span_singleton_one_sub he)
+    (IsIdempotentElem.isCompl_span_singleton_one_sub hf) hess hIS ψ
   obtain ⟨a', b', hab, hba⟩ := exists_mul_eq_of_linearEquiv he' hf' χ
   -- `a = ψ e`, so `ψ x = x * a` on `R e`
   have hem : e ∈ (Ideal.span {e} : Ideal R) := Ideal.mem_span_singleton_self e
@@ -147,7 +147,7 @@ theorem exists_mono_of_equiv (h109 : P_109.left R) (hdf : IsDedekindFiniteMonoid
       simpa [smul_eq_mul] using I.smul_mem (f * v) haI
     have hIeq : I = Ideal.span {f} := le_antisymm hIS.le (by
       rw [Ideal.span_le, Set.singleton_subset_iff]; exact hfI)
-    exact ⟨Ideal.span {1 - f}, hIeq ▸ isCompl_span_singleton_idempotent hf⟩
+    exact ⟨Ideal.span {1 - f}, hIeq ▸ IsIdempotentElem.isCompl_span_singleton_one_sub hf⟩
 
 /-- **Mohamed–Müller Lemma 3.14, ring case under left co-Hopfian.**  A left quasi-continuous,
 left co-Hopfian ring satisfies left C2. -/

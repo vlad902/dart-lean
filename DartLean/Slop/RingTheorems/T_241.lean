@@ -6,6 +6,7 @@ public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.RingProperties.P_46.Def
 public import Mathlib.RingTheory.HopkinsLevitzki
+public import DartLean.Slop.Products.PiNilpotencyIndex
 
 @[expose] public section
 
@@ -14,70 +15,6 @@ namespace DartLean
 namespace T_241Aux
 
 variable {R : Type*} [Ring R]
-
-/-- The descending chain of left ideals `R * a ⊇ R * a² ⊇ ⋯`, packaged for
-`IsArtinian.monotone_stabilizes`. Right multiplication (`LinearMap.mulRight`) is an endomorphism
-of `R` as a **left** `R`-module (`(r • x) * a = r • (x * a)` is just associativity); its range is
-the left ideal `R * a` and its kernel is the left annihilator `{c | c * a = 0}`, so the two chains
-below are chains of left ideals — exactly what left DCC/ACC control. -/
-def T_241_imgChain (a : R) : ℕ →o (Submodule R R)ᵒᵈ where
-  toFun m := LinearMap.range (LinearMap.mulRight R (a ^ m))
-  monotone' i j hij := by
-    rintro _ ⟨x, rfl⟩
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
-    exact ⟨x * a ^ k, by
-      simp only [LinearMap.mulRight_apply, mul_assoc, ← pow_add, Nat.add_comm k i]⟩
-
-/-- The ascending chain of left annihilators `l.ann a ⊆ l.ann a² ⊆ ⋯`, packaged for
-`monotone_stabilizes_iff_noetherian`. -/
-def T_241_annChain (a : R) : ℕ →o Submodule R R where
-  toFun m := LinearMap.ker (LinearMap.mulRight R (a ^ m))
-  monotone' i j hij := by
-    intro c hc
-    obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hij
-    simp only [LinearMap.mem_ker, LinearMap.mulRight_apply] at hc ⊢
-    rw [pow_add, ← mul_assoc, hc, zero_mul]
-
-/-- **A left Artinian ring is π-regular.**
-
-Fitting's lemma applied to right multiplication by `a` on `R` as a left module. Left DCC makes
-`R * aᵐ` stabilize and left ACC (Hopkins–Levitzki: left Artinian ⟹ left Noetherian) makes
-`l.ann aᵐ` stabilize; at a common index `N ≥ 1` we get `a^N = w * a^N * a^N` from the first, and
-then `(1 - a^N * w) * a^(2N) = 0` forces `(1 - a^N * w) * a^N = 0` by the second, i.e.
-`a^N * w * a^N = a^N`. -/
-theorem T_241_piRegular_of_isArtinianRing (R : Type*) [Ring R] [IsArtinianRing R] (a : R) :
-    ∃ (x : R) (n : ℕ), 0 < n ∧ a ^ n * x * a ^ n = a ^ n := by
-  obtain ⟨n₁, h₁⟩ := IsArtinian.monotone_stabilizes (T_241_imgChain a)
-  obtain ⟨n₂, h₂⟩ :=
-    monotone_stabilizes_iff_noetherian.mpr (inferInstance : IsNoetherianRing R) (T_241_annChain a)
-  set N := max (max n₁ n₂) 1
-  have hN1 : n₁ ≤ N := le_trans (le_max_left _ _) (le_max_left _ _)
-  have hN2 : n₂ ≤ N := le_trans (le_max_right _ _) (le_max_left _ _)
-  have hNpos : 0 < N := lt_of_lt_of_le Nat.zero_lt_one (le_max_right _ _)
-  -- the two stabilizations, between index `N` and index `N + N`
-  -- (`(Submodule R R)ᵒᵈ` is definitionally `Submodule R R`, so these retype silently)
-  have himg : LinearMap.range (LinearMap.mulRight R (a ^ N))
-      = LinearMap.range (LinearMap.mulRight R (a ^ (N + N))) := by
-    change T_241_imgChain a N = T_241_imgChain a (N + N)
-    rw [← h₁ N hN1, h₁ (N + N) (hN1.trans (Nat.le_add_right _ _))]
-  have hann : LinearMap.ker (LinearMap.mulRight R (a ^ N))
-      = LinearMap.ker (LinearMap.mulRight R (a ^ (N + N))) := by
-    change T_241_annChain a N = T_241_annChain a (N + N)
-    rw [← h₂ N hN2, h₂ (N + N) (hN2.trans (Nat.le_add_right _ _))]
-  -- `a ^ N ∈ R * a ^ (N + N)`, i.e. `a ^ N = w * a ^ N * a ^ N` for some `w`
-  have hmem : a ^ N ∈ LinearMap.range (LinearMap.mulRight R (a ^ (N + N))) := by
-    rw [← himg]
-    exact ⟨1, by simp⟩
-  obtain ⟨w, hw⟩ := hmem
-  simp only [LinearMap.mulRight_apply, pow_add] at hw
-  refine ⟨w, N, hNpos, ?_⟩
-  -- `c := 1 - a ^ N * w` kills `a ^ (N + N)`, hence (by `hann`) already kills `a ^ N`
-  have hc : (1 - a ^ N * w) * a ^ (N + N) = 0 := by
-    rw [pow_add, sub_mul, one_mul, mul_assoc (a ^ N) w, hw, sub_self]
-  have key : (1 - a ^ N * w) * a ^ N = 0 :=
-    LinearMap.mem_ker.mp (by rw [hann]; exact LinearMap.mem_ker.mpr hc)
-  rw [sub_mul, one_mul] at key
-  exact (sub_eq_zero.mp key).symm
 
 /-- **In a π-regular ring every element of the Jacobson radical is nilpotent.**
 
@@ -94,7 +31,7 @@ theorem T_241_isNilpotent_of_mem_jacobson (R : Type*) [Ring R]
   have hemem : a ^ n * x ∈ Ring.jacobson R := Ideal.mul_mem_right _ _ hpow
   have hidem : (a ^ n * x) * (a ^ n * x) = a ^ n * x := by
     rw [← mul_assoc, hx]
-  have hunit : IsUnit (1 - a ^ n * x) := isUnit_one_sub_of_mem_jacobson hemem
+  have hunit : IsUnit (1 - a ^ n * x) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hemem
   have hzero : (a ^ n * x) * (1 - a ^ n * x) = 0 := by
     rw [mul_sub, mul_one, hidem, sub_self]
   have he : a ^ n * x = 0 := by

@@ -4,6 +4,7 @@ public import DartLean.Slop.Rings.R_196.WGDFree
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Batteries.Linter.Basic
 public import Batteries.Linter.Misc
+public import DartLean.Slop.Radicals.RatHomCentral
 
 @[expose] public section
 
@@ -31,7 +32,7 @@ open FreeField R196 TensorProduct TrivSqZeroExt MulOpposite
 
 /-- `W` as a `ℚ`-algebra, through `ℚ → A8 → W`. -/
 noncomputable scoped instance algW : Algebra ℚ W :=
-  (toW.comp (algebraMap ℚ A8)).toAlgebra' (ratHom_commute _)
+  (toW.comp (algebraMap ℚ A8)).toAlgebra' (DartLean.rat_commute _)
 
 theorem algebraMap_W (q : ℚ) : algebraMap ℚ W q = toW (algebraMap ℚ A8 q) := rfl
 

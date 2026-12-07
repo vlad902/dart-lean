@@ -15,15 +15,17 @@ public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.RingTheory.Jacobson.Basic
 import TauCeti.RingTheory.LocalRing.Basic
+import TauCeti.RingTheory.StableRange.Semilocal
 public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Stable range 1, unit-regular, clean and exchange rings
 
 None of these four ring classes exists in Mathlib (no `stableRange`,
-`UnitRegular`, `IsClean` or exchange predicate anywhere in `Mathlib/`, and none in TauCeti
-either), so this file builds them together with the web of transfer lemmas between them, in the
-spirit of `VonNeumannRegular.lean`.
+`UnitRegular`, `IsClean` or exchange predicate anywhere in `Mathlib/`), so this file builds them
+together with the web of transfer lemmas between them, in the spirit of
+`VonNeumannRegular.lean`. TauCeti now supplies stable range (`TauCeti.HasStableRangeLE`), which
+this file bridges to through `isStableRange1_iff_hasStableRangeLE_one`.
 
 All four are *already* DART properties, and this file's definitions are chosen to be
 **definitionally equal** to the corresponding `RingProperty` predicates, so a theorem file can
@@ -41,7 +43,7 @@ move between the two spellings by `Iff.rfl`:
 
 * `isStableRange1_of_isUnitRegular` — unit regular ⟹ stable range 1 (Fuchs/Kaplansky), via the
   `a = w * e` normal form and a square-zero unit.
-* `isDedekindFiniteMonoid_of_isStableRange1` — stable range 1 ⟹ Dedekind finite.
+* `isDedekindFiniteMonoid_of_isStableRange1` — stable range 1 ⟹ Dedekind finite (TauCeti).
 * `isExchange_of_isClean` — clean ⟹ exchange (Nicholson), by explicit witnesses.
 * `isClean_of_isExchange_of_isAbelianRing` — an *abelian* exchange ring is clean (Nicholson).
 * `IsExchange.exists_isIdempotentElem_map_eq` — idempotents lift along any surjection out of an
@@ -51,9 +53,9 @@ move between the two spellings by `Iff.rfl`:
   needs idempotents to lift, which the previous item supplies for exchange rings).
 * `sq_eq_zero_of_quasiDuo` — a left quasi-duo ring has *reduced* `R ⧸ J(R)`: every maximal left
   ideal is two-sided, so each `R ⧸ M` is a division ring.
-* `isUnitRegular_of_isSemisimpleRing` / `isStableRange1_of_isSemisimpleRing` — Bass' half of
-  "semilocal ⟹ stable range 1": via Artin–Wedderburn, unit regularity of `Mₙ(D)`, and
+* `isUnitRegular_of_isSemisimpleRing` — via Artin–Wedderburn, unit regularity of `Mₙ(D)`, and
   unit regularity of the endomorphism ring of a finite-dimensional vector space.
+* `isStableRange1_of_isSemisimpleRing` — Bass' half of "semilocal ⟹ stable range 1" (TauCeti).
 
 The main consumer is `RingTheorems/T_196` (exchange ∧ quasi-duo ⟹ clean); `T_99`, `T_101`, `T_123`,
 `T_135`, `T_197` and `T_232` all state their remaining gaps in terms of the notions defined here.
@@ -182,30 +184,11 @@ theorem isStableRange1_of_isUnitRegular (h : IsUnitRegular R) : IsStableRange1 R
 
 /-! ## Stable range 1 ⟹ Dedekind finite -/
 
-/-- **Stable range 1 implies Dedekind finiteness.**
-
-If `a * b = 1` then `b * a + (1 - b * a) = 1`, so stable range 1 produces `y` with
-`u := a + y * (1 - b * a)` a unit; then `u * b = 1`, so `b = u⁻¹`, `a = u` and `b * a = 1`. -/
+/-- **Stable range 1 implies Dedekind finiteness** (TauCeti's
+`TauCeti.HasStableRangeLE.isDedekindFiniteMonoid`). -/
 theorem isDedekindFiniteMonoid_of_isStableRange1 (h : IsStableRange1 R) :
-    IsDedekindFiniteMonoid R where
-  mul_eq_one_symm {a b} hab := by
-    obtain ⟨y, hy⟩ := h a (1 - b * a) b (by simp)
-    set u := a + y * (1 - b * a) with hu
-    have key : (1 - b * a) * b = 0 := by
-      rw [sub_mul, one_mul, mul_assoc, hab, mul_one, sub_self]
-    have hub : u * b = 1 := by
-      rw [hu, add_mul, mul_assoc, key, mul_zero, add_zero, hab]
-    obtain ⟨v, hvu⟩ := hy.exists_left_inv
-    have hbv : b = v := by
-      calc b = v * u * b := by rw [hvu, one_mul]
-        _ = v * (u * b) := by rw [mul_assoc]
-        _ = v := by rw [hub, mul_one]
-    have hbu : b * u = 1 := by rw [hbv, hvu]
-    have hau : a = u := by
-      calc a = a * (b * u) := by rw [hbu, mul_one]
-        _ = a * b * u := by rw [mul_assoc]
-        _ = u := by rw [hab, one_mul]
-    rw [hau]; exact hbu
+    IsDedekindFiniteMonoid R :=
+  TauCeti.HasStableRangeLE.isDedekindFiniteMonoid (isStableRange1_iff_hasStableRangeLE_one.mp h)
 
 /-! ## Clean ⟹ exchange -/
 
@@ -391,29 +374,10 @@ theorem isClean_of_isLocalRing [IsLocalRing R] : IsClean R := by
   · refine ⟨1, a - 1, IsIdempotentElem.one, ?_, by abel⟩
     simpa using hu.neg
 
-/-- **Every local ring has stable range 1** (`PROP_000023 ⟹ PROP_000027`), Bass' observation.
-
-Given `x * a + b = 1`, locality says `x * a` or `b` is a unit.
-
-* If `b = u` is a unit, `y := (1 - a) * u⁻¹` gives `a + y * b = 1`.
-* If `x * a` is a unit, say `v * (x * a) = 1`, then `a` has the left inverse `v * x`, hence is
-  itself a unit because a local ring is Dedekind finite; take `y := 0`.
-
-(Cf. Bass, *K-theory and stable algebra*, Publ. IHÉS 22 (1964); Lam, *A crash course on stable
-range, cancellation, substitution and exchange*, J. Algebra Appl. 3 (2004), §2.) -/
-theorem isStableRange1_of_isLocalRing [IsLocalRing R] : IsStableRange1 R := by
-  intro a b x hx
-  rcases IsLocalRing.isUnit_or_isUnit_of_add_one hx with hu | hu
-  · obtain ⟨v, hv⟩ := hu.exists_left_inv
-    refine ⟨0, ?_⟩
-    rw [zero_mul, add_zero]
-    exact isUnit_of_mul_eq_one_left_of_isLocalRing (w := v * x) (by rw [mul_assoc]; exact hv)
-  · obtain ⟨U, rfl⟩ := hu
-    refine ⟨(1 - a) * ((U⁻¹ : Rˣ) : R), ?_⟩
-    have key : a + (1 - a) * ((U⁻¹ : Rˣ) : R) * (U : R) = 1 := by
-      rw [mul_assoc, U.inv_mul, mul_one]; abel
-    rw [key]
-    exact isUnit_one
+/-- **Every local ring has stable range 1** (`PROP_000023 ⟹ PROP_000027`), Bass' observation
+(TauCeti's `TauCeti.hasStableRangeLE_one_of_isLocalRing`). -/
+theorem isStableRange1_of_isLocalRing [IsLocalRing R] : IsStableRange1 R :=
+  isStableRange1_iff_hasStableRangeLE_one.mpr (TauCeti.hasStableRangeLE_one_of_isLocalRing R)
 
 /-! ## Transport along surjections and the Jacobson radical -/
 
@@ -664,10 +628,11 @@ theorem isUnitRegular_of_isSemisimpleRing (A : Type u) [Ring A] [IsSemisimpleRin
     φ.symm
 
 /-- **Semisimple rings have stable range 1** — the substantive half of Bass' theorem
-"semilocal ⟹ stable range 1" (`RingTheorems/T_99`). -/
+"semilocal ⟹ stable range 1" (`RingTheorems/T_99`), from TauCeti's
+`IsSemisimpleRing.hasStableRangeLE_one`. -/
 theorem isStableRange1_of_isSemisimpleRing (A : Type u) [Ring A] [IsSemisimpleRing A] :
     IsStableRange1 A :=
-  isStableRange1_of_isUnitRegular (isUnitRegular_of_isSemisimpleRing A)
+  isStableRange1_iff_hasStableRangeLE_one.mpr (IsSemisimpleRing.hasStableRangeLE_one A)
 
 /-! ## Cleanness: transport, and the reduction of the semisimple case
 

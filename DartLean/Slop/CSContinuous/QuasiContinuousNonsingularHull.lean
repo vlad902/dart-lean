@@ -247,7 +247,7 @@ theorem isCSRing_Q : IsCSRing (Module.End R E)ᵐᵒᵖ := by
   have hpq : IsIdempotentElem (MulOpposite.op p) := by
     change MulOpposite.op p * MulOpposite.op p = MulOpposite.op p
     rw [← MulOpposite.op_mul, hpp.eq]
-  refine ⟨Ideal.span {MulOpposite.op p}, ⟨_, isCompl_span_singleton_idempotent hpq⟩, ?_, ?_⟩
+  refine ⟨Ideal.span {MulOpposite.op p}, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hpq⟩, ?_, ?_⟩
   · intro x hx
     have hf : x.unop ∈ T := hx
     have hpf : p * x.unop = x.unop := by

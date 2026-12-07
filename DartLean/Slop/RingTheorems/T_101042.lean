@@ -5,6 +5,7 @@ public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.RingProperties.P_103.Def
 public import DartLean.Slop.RingProperties.P_170.Def
 public import DartLean.Slop.RingTheorems.T_521
+public import DartLean.Slop.QuasiFrobenius.LocalPerfectINHelpers
 
 @[expose] public section
 
@@ -62,15 +63,6 @@ theorem seg_add (a : ℕ → R) (k n m : ℕ) : seg a k (n + m) = seg a k n * se
   | zero => simp [seg_zero]
   | succ m ih => rw [← add_assoc, seg_succ', ih, seg_succ', mul_assoc, add_assoc]
 
-theorem op_mem_span_op_iff {c x : R} :
-    op x ∈ (Ideal.span {op c} : Ideal Rᵐᵒᵖ) ↔ ∃ r, x = c * r := by
-  rw [Ideal.mem_span_singleton']
-  constructor
-  · rintro ⟨b, hb⟩
-    exact ⟨b.unop, by simpa using (congrArg unop hb).symm⟩
-  · rintro ⟨r, rfl⟩
-    exact ⟨op r, by simp⟩
-
 /-- The right ideal `r(a) ∩ c R`, as an ideal of `Rᵐᵒᵖ`. -/
 def solIdeal (a c : R) : Ideal Rᵐᵒᵖ where
   carrier := {z | a * z.unop = 0 ∧ ∃ r, z.unop = c * r}
@@ -104,7 +96,7 @@ theorem exists_seg_eq_zero (hLC : P_170.toPred Rᵐᵒᵖ) (hFC : P_103.toPred R
       rw [eq_bot_iff]
       intro z hz
       rw [Submodule.mem_iInf] at hz
-      have h0 : z.unop = 0 := h _ fun n => op_mem_span_op_iff.mp (by simpa using hz ⟨n⟩)
+      have h0 : z.unop = 0 := h _ fun n => DartLean.LocalPerfectIN.op_mem_span_iff.mp (by simpa using hz ⟨n⟩)
       rw [Submodule.mem_bot, ← op_unop z, h0, op_zero]
     obtain ⟨s, hs⟩ := hFC _ N hN
     obtain ⟨M, hM⟩ : ∃ M, ∀ i ∈ s, i.down ≤ M :=
@@ -113,7 +105,7 @@ theorem exists_seg_eq_zero (hLC : P_170.toPred Rᵐᵒᵖ) (hFC : P_103.toPred R
       simp only [Submodule.mem_iInf]
       intro i hi
       obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (hM i hi)
-      exact op_mem_span_op_iff.mpr ⟨seg a (k + i.down) d, by rw [hd, seg_add]⟩
+      exact DartLean.LocalPerfectIN.op_mem_span_iff.mpr ⟨seg a (k + i.down) d, by rw [hd, seg_add]⟩
     rw [hs, Submodule.mem_bot, op_eq_zero_iff] at hmem
     exact hne k M hmem
   -- Step 2: `a k • V (k + 1) ⊇ V k`.

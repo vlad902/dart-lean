@@ -382,7 +382,7 @@ theorem isEssential_leftAnnihilator_of_mem_jacobson (inj : Module.Injective R R)
   obtain ⟨b, hb⟩ := exists_forall_mul_mul_eq_of_disjoint inj (a := a) (C := K)
     (disjoint_iff.mpr hcon)
   have hmemJ : a * b ∈ Ring.jacobson R := Ideal.mul_mem_right _ _ ha
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson hmemJ).exists_right_inv
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hmemJ).exists_right_inv
   refine hK (eq_bot_iff.mpr fun k hk => ?_)
   have h0 : k * (1 - a * b) = 0 := by
     rw [mul_sub, mul_one, ← mul_assoc, hb k hk, sub_self]
@@ -707,7 +707,7 @@ end P50
 namespace FPFKasch
 
 theorem isUnit_of_one_sub_mem {a : R} (ha : 1 - a ∈ Ring.jacobson R) : IsUnit a := by
-  simpa using isUnit_one_sub_of_mem_jacobson ha
+  simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ha
 
 end FPFKasch
 

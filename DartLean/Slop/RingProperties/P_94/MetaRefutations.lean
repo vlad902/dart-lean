@@ -63,15 +63,4 @@ theorem not_MP_12_P_94.{u} : ¬ MP_12.{u} P_94 :=
     (P_94.ulift_iff.mpr R_100081.P_94_left)
     (fun h => R_100081.not_P_94_left_polynomial (P_94.ulift_iff.mp h))
 
-/-- **Power series rings — REFUTED** (`METAPROP_000014`, DaRT-unrecorded).  J. W. Kerr, *The power
-series ring over an Ore domain need not be Ore*, J. Algebra 75 (1982) 175–177, mirrored to the left:
-`R_100229.Rinf` (inside the free field on `x_{ij}`) is an Ore domain but `Rinf⟦t⟧` is not Ore
-(`R_100229.exists_witness`). The witness is a domain; the same ring refutes `MP_14 P_69`. -/
-@[dart_metaproperty]
-theorem not_MP_14_P_94.{u} : ¬ MP_14.{u} P_94 := by
-  obtain ⟨R, _, h1, h2⟩ := R_100229.exists_witness
-  exact (show PowerSeriesOf (PowerSeries R) R from ⟨RingEquiv.refl _⟩).not_MP_14
-    (P_94.ulift_iff.mpr h1.2)
-    (fun h => h2 (P_94.ulift_iff.mp h))
-
 end DartLean

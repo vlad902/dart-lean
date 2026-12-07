@@ -210,7 +210,7 @@ and `S := R ⧸ J`.
 * `FPFPiRegularNil.isNilpotent_of_mem_jacobson`: `J` is nil.
 * `FPFPiRegularNil.P_46_quotient`, `FPFPiRegularNil.P_51_quotient`: `S` is π-regular, and PI when
   `R` is (both pass to any surjective image: `P_46_of_surjective`).
-* `FPFPiRegularNil.jacobson_quotient_eq_bot`: `Ring.jacobson S = ⊥`.
+* `Ring.jacobson_quotient_jacobson`: `Ring.jacobson S = ⊥`.
 * `FPFPiRegularNil.idempotentsLiftModJacobson`: idempotents of `S` lift to `R`.
 * `FPFPiRegularNil.exists_orthogonal_lift`: every finite orthogonal family of idempotents of `S`
   lifts to an orthogonal family of idempotents of `R`.
@@ -254,9 +254,6 @@ theorem P_46_quotient (h46 : P_46 R) : P_46 (R ⧸ Ring.jacobson R) :=
 
 theorem P_51_quotient (h51 : P_51 R) : P_51 (R ⧸ Ring.jacobson R) :=
   P_51_of_surjective _ Ideal.Quotient.mk_surjective h51
-
-theorem jacobson_quotient_eq_bot : Ring.jacobson (R ⧸ Ring.jacobson R) = ⊥ :=
-  Ring.jacobson_quotient_jacobson R
 
 /-- **Idempotents lift modulo `J`** (`J` is nil). -/
 theorem idempotentsLiftModJacobson (h46 : P_46 R) : IdempotentsLiftModJacobson R :=

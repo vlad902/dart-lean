@@ -161,7 +161,7 @@ def IsRightTNilpotent (J : Ideal R) : Prop :=
 theorem isRightTNilpotent_jacobson_of_op (R : Type u) [Ring R]
     (h : IsLeftTNilpotent (Ring.jacobson Rᵐᵒᵖ)) : IsRightTNilpotent (Ring.jacobson R) := by
   intro g hg
-  obtain ⟨n, hn⟩ := h (fun i => MulOpposite.op (g i))
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp h) (fun i => MulOpposite.op (g i))
     (fun i => TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr (hg i))
   refine ⟨n, ?_⟩
   have hu : ((List.ofFn (fun i : Fin (n + 1) => MulOpposite.op (g i))).prod).unop = 0 := by
@@ -173,7 +173,7 @@ theorem isRightTNilpotent_jacobson_of_op (R : Type u) [Ring R]
 theorem isRightTNilpotent_jacobson_mulOpposite (R : Type u) [Ring R]
     (h : IsLeftTNilpotent (Ring.jacobson R)) : IsRightTNilpotent (Ring.jacobson Rᵐᵒᵖ) := by
   intro f hf
-  obtain ⟨n, hn⟩ := h (fun i => (f i).unop)
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp h) (fun i => (f i).unop)
     (fun i => TauCeti.Ring.mem_jacobson_mulOpposite_iff.mp (hf i))
   refine ⟨n, ?_⟩
   have hu : ((List.ofFn (fun i : Fin (n + 1) => f i)).reverse.prod).unop = 0 := by

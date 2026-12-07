@@ -93,7 +93,7 @@ theorem jacobson_mul_mem {k : ℕ} {x j : R_222}
   rwa [← map_smul, smul_eq_mul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at h'
 
 theorem E_mem_jacobson {i j : ℕ} (h : i < j) : E i j ∈ Ring.jacobson R_222 := by
-  rw [R_222.jacobson_eq, RingHom.mem_ker]
+  rw [DartLean.R_222_jacobson_eq, RingHom.mem_ker]
   funext k
   rw [R_222.diagHom_eq_e, e_E h.le]
   simp only [Pi.zero_apply]

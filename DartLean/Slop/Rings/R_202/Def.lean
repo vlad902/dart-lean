@@ -36,11 +36,7 @@ theorem finSuccEquiv_f_202 : MvPolynomial.finSuccEquiv ℝ 2 f_202 = g_202 := by
     MvPolynomial.finSuccEquiv_X_succ, map_sub, map_add, map_pow, map_pow, map_one]
   ring
 
-/-- The prime `(y² + z² − 1) ⊆ ℝ[y, z]` at which `g_202` is Eisenstein: the circle equation,
-which `R_91` proves prime. -/
-noncomputable def q_202 : Ideal (MvPolynomial (Fin 2) ℝ) := Ideal.span {f_91}
-
-instance q_202_isPrime : q_202.IsPrime :=
+instance q_202_isPrime : DartLean.I_91.IsPrime :=
   (Ideal.span_singleton_prime f_91_ne_zero).mpr f_91_prime
 
 theorem g_202_monic : g_202.Monic := Polynomial.monic_X_pow_add_C _ (by norm_num)
@@ -53,7 +49,7 @@ theorem g_202_coeff_zero : g_202.coeff 0 = f_91 := by
 theorem g_202_coeff_one : g_202.coeff 1 = 0 := by
   simp [g_202, Polynomial.coeff_X_pow]
 
-theorem g_202_isEisensteinAt : g_202.IsEisensteinAt q_202 where
+theorem g_202_isEisensteinAt : g_202.IsEisensteinAt DartLean.I_91 where
   leading := by
     rw [g_202_monic.leadingCoeff]
     intro h
@@ -61,12 +57,12 @@ theorem g_202_isEisensteinAt : g_202.IsEisensteinAt q_202 where
   mem {n} hn := by
     rw [g_202_natDegree] at hn
     interval_cases n
-    · rw [g_202_coeff_zero, q_202]
+    · rw [g_202_coeff_zero, DartLean.I_91]
       exact Ideal.mem_span_singleton_self _
     · rw [g_202_coeff_one]
       exact Submodule.zero_mem _
   notMem := by
-    rw [g_202_coeff_zero, q_202, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
+    rw [g_202_coeff_zero, DartLean.I_91, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
     rintro ⟨c, hc⟩
     have h : f_91 * (1 - f_91 * c) = 0 := by rw [pow_two] at hc; linear_combination hc
     rcases mul_eq_zero.mp h with h0 | h0

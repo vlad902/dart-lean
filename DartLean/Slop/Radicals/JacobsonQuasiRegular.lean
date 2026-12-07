@@ -13,9 +13,4 @@ Mathlib only has this for the commutative `Ideal.jacobson`; here it is read off 
 
 namespace DartLean
 
-/-- Quasi-regularity of the Jacobson radical (any ring): `1 - j` is a unit for `j ∈ J(R)`. -/
-theorem isUnit_one_sub_of_mem_jacobson {R : Type*} [Ring R] {j : R}
-    (hj : j ∈ Ring.jacobson R) : IsUnit (1 - j) := by
-  simpa [sub_eq_add_neg] using TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left.mp hj (-1)
-
 end DartLean

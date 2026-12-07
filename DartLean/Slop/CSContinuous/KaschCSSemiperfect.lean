@@ -155,7 +155,7 @@ theorem isCompl_of_inj
     · intro hy
       obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hy
       exact ⟨⟨r * e, Ideal.mem_span_singleton'.mpr ⟨r, rfl⟩⟩, by simp [f, mul_assoc]⟩
-  exact hC2 _ _ ⟨_, isCompl_span_singleton_idempotent he⟩
+  exact hC2 _ _ ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub he⟩
     ⟨((LinearEquiv.ofInjective f hf).trans (LinearEquiv.ofEq _ _ hrange)).symm⟩
 
 /-- **N–Y Lemma 4.1 (in effect)**: `e` is a local idempotent. -/

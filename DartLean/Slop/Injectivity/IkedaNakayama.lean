@@ -155,7 +155,7 @@ theorem exists_mul_eq_of_annSplit (h : IsAnnSplitRing R) {e : R} (he : IsIdempot
     have : x = 0 := Subtype.ext hx0
     rw [this, map_zero]
   obtain ⟨D, hBD, hDmax⟩ := exists_maximal_disjoint_of_le (a := B) (b := M₂) hdisj
-  have hcompl : IsCompl M₂ (Ideal.span {e}) := (isCompl_span_singleton_idempotent he).symm
+  have hcompl : IsCompl M₂ (Ideal.span {e}) := (IsIdempotentElem.isCompl_span_singleton_one_sub he).symm
   obtain ⟨g, hg, hM₂g, hDg⟩ :=
     exists_isIdempotentElem_of_maximal_disjoint h hDmax (maximal_disjoint_symm hcompl hDmax)
   refine ⟨g, fun x => ?_⟩
@@ -245,7 +245,7 @@ theorem eq_zero_of_rAnn_le_jacobson_of_disjoint (h : P_106.left R) {L : Ideal R}
   have hcu : IsUnit c := by
     have hcb : c = 1 - b := by rw [eq_sub_iff_add_eq, add_comm, ← hbc]
     rw [hcb]
-    exact isUnit_one_sub_of_mem_jacobson hbJ
+    exact TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hbJ
   have h2 : x * c = 0 := hc x (Submodule.mem_span_singleton_self x)
   obtain ⟨u, hu⟩ := hcu
   have : x * c * (↑u⁻¹ : R) = 0 := by rw [h2, zero_mul]

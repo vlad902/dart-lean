@@ -258,7 +258,7 @@ theorem hasBaerAt_of_embedding (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
   have hEd : E * d = E := by rw [hEdef, mul_assoc, hd.eq]
   have hdE : d * E = d := by rw [hEdef, ← mul_assoc, hdu, hd.eq]
   have hspanE : (Ideal.span {E} : Ideal R) = Ideal.span {d} :=
-    le_antisymm (span_singleton_le_of_mul_eq hd hEd) (span_singleton_le_of_mul_eq hE hdE)
+    le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq hEd) (DartLean.BezoutKasch.span_le_span_of_mul_eq hdE)
   have hEu : E * u = E := by rw [hEdef, mul_assoc, hdu]
   have hessE : IsEssentialIn A (Ideal.span {E}) := by rw [hspanE]; exact hessd
   set p : R := E * p₀ with hpdef
@@ -286,7 +286,7 @@ theorem hasBaerAt_of_embedding (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
     exact (Submodule.mem_bot R).mpr (by rw [← h1, h2])
   have hone : IsIdempotentElem (1 - E) := IsIdempotentElem.one_sub hE
   obtain ⟨xx, hxx⟩ := exists_mul_eq_of_isEssentialIn hreg hcs hns hE hone
-    (isCompl_span_singleton_idempotent hE).disjoint hessE
+    (IsIdempotentElem.isCompl_span_singleton_one_sub hE).disjoint hessE
     ((LinearMap.mulRight R (1 - E)).comp w) (fun a => by
       change w a * (1 - E) * (1 - E) = w a * (1 - E)
       rw [mul_assoc, hone.eq])
@@ -356,7 +356,7 @@ theorem injective_of_isCSRing_of_no_abelian_central (hreg : IsVonNeumannRegular 
     rw [he₃def, show z * e₁ + z * e₂ + z * (1 - e₁ - e₂) = z * 1 by noncomm_ring, hz]
   have hnogood : ∀ H : Submodule R (R × R),
       Good (Ideal.span {e₃}) (Ideal.span {e₃}) H → H = ⊥ :=
-    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ hw h31 h32 h13 h23 h21 h3w
+    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ h31 h32 h13 h23 h21 h3w
   -- **Second exhaustion**: `R e₃ ≲ R e₁`.
   have hstep : ∀ M : Ideal R, M ≤ Ideal.span {e₃} → M ≠ ⊥ →
       ∃ H' : Submodule R (R × R),
@@ -380,7 +380,7 @@ theorem injective_of_isCSRing_of_no_abelian_central (hreg : IsVonNeumannRegular 
     nth_rewrite 1 [hfdef]
     rw [show (1 - e₃) * f₂ * f = (1 - e₃) * (f₂ * f) by noncomm_ring, hf₂f, ← hfdef]
   have hspanf : (Ideal.span {f} : Ideal R) = Ideal.span {f₂} :=
-    le_antisymm (span_singleton_le_of_mul_eq hf₂ hff₂) (span_singleton_le_of_mul_eq hf hf₂f)
+    le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq hff₂) (DartLean.BezoutKasch.span_le_span_of_mul_eq hf₂f)
   have h3f : e₃ * f = 0 := by
     rw [hfdef, show e₃ * ((1 - e₃) * f₂) = (e₃ - e₃ * e₃) * f₂ by noncomm_ring, he₃.eq,
       sub_self, zero_mul]

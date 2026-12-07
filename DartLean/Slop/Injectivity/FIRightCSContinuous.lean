@@ -317,7 +317,7 @@ theorem isCSRing (hL : P_108.left R) (hcs : P_110.right R) (h48 : P_48 R) : IsCS
   obtain ⟨C, hCmax⟩ := exists_maximal_disjoint (M := R) N
   obtain ⟨D, hND, hDmax⟩ := exists_maximal_disjoint_of_le (a := N) (b := C) hCmax.1.symm
   obtain ⟨s, hs, rfl⟩ := exists_eq_span hL hcs h48 hDmax
-  refine ⟨Ideal.span {s}, ⟨Ideal.span {1 - s}, isCompl_span_singleton_idempotent hs⟩, ?_⟩
+  refine ⟨Ideal.span {s}, ⟨Ideal.span {1 - s}, IsIdempotentElem.isCompl_span_singleton_one_sub hs⟩, ?_⟩
   exact isEssentialIn_of_disjoint_of_isEssential_sup
     (isEssential_sup_of_maximal_disjoint hCmax) hND hDmax.1
 

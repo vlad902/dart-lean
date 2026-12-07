@@ -67,15 +67,6 @@ theorem div_eq_of_eq_mul_add {f g q r : K[X]} (hg : g ≠ 0) (h : f = g * q + r)
   · rw [h, mul_assoc, ← mul_assoc (C c⁻¹), ← C_mul, inv_mul_cancel₀ hc, C_1, one_mul, add_comm]
   · rwa [degree_mul_leadingCoeff_inv _ hg]
 
-theorem add_div_poly {p q g : K[X]} : (p + q) / g = p / g + q / g := by
-  rcases eq_or_ne g 0 with rfl | hg
-  · simp
-  refine div_eq_of_eq_mul_add hg (r := p % g + q % g) ?_
-    ((degree_add_le _ _).trans_lt (max_lt (degree_mod_lt _ hg) (degree_mod_lt _ hg)))
-  have h1 := EuclideanDomain.div_add_mod p g
-  have h2 := EuclideanDomain.div_add_mod q g
-  linear_combination -h1 - h2
-
 theorem smul_div_poly (c : K) (p g : K[X]) : (c • p) / g = c • (p / g) := by
   rcases eq_or_ne g 0 with rfl | hg
   · simp
@@ -88,7 +79,7 @@ theorem smul_div_poly (c : K) (p g : K[X]) : (c • p) / g = c • (p / g) := by
 /-- `· / g` as a `K`-linear map. -/
 noncomputable def divHom (g : K[X]) : K[X] →ₗ[K] K[X] where
   toFun p := p / g
-  map_add' _ _ := add_div_poly
+  map_add' _ _ := Polynomial.add_div _ _ g
   map_smul' c p := smul_div_poly c p g
 
 theorem degree_mul_lt_degree_mul_left {a b c : K[X]} (hc : c ≠ 0) (hab : a.degree < b.degree) :

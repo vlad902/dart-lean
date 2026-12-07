@@ -95,7 +95,7 @@ theorem exists_fg_annihilator_witness (P : TwoSidedIdeal R) [IsReduced P.ringCon
   have hfg : J.FG := by
     change (leftAnnihilator {a ^ supportExponent n h}).FG
     rw [← ker_mulRight_eq_leftAnnihilator]
-    exact FPFSimpleTop.fg_ker_mulRight_of_P_87 hcoh _
+    exact DartLean.R_223.P87.fg_ker_mulRight_of_coherent hcoh _
   refine ⟨J.map π, hfg.map π, ?_, ?_⟩
   · intro y hy
     obtain ⟨x, hx, rfl⟩ := (Ideal.mem_map_iff_of_surjective π P.ringCon.mk'_surjective).mp hy
@@ -497,7 +497,7 @@ theorem left_torsion_of_square_zero (P : TwoSidedIdeal R)
       fun hc => mul_eq_zero_of_square_zero P hP hc hp⟩
   have hfg : P.asIdeal.FG := by
     rw [← hAnn, ← ker_mulRight_eq_leftAnnihilator]
-    exact FPFSimpleTop.fg_ker_mulRight_of_P_87 hcoh p
+    exact DartLean.R_223.P87.fg_ker_mulRight_of_coherent hcoh p
   have : Module.Finite R P.asIdeal := Module.Finite.of_fg_top
     ((Submodule.fg_top P.asIdeal).mpr hfg)
   have hn : (⊥ : Submodule R P.asIdeal) ≠ ⊤ := by

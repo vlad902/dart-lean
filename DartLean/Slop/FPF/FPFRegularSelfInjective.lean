@@ -314,12 +314,12 @@ theorem exists_abelianIdem_of_atom (hfpf : P_79.left R) (hreg : IsVonNeumannRegu
       rw [show (d - k) * (d - k) = d * d - d * k - k * d + k * k by noncomm_ring, hd.eq, hdk, hkd,
         hk.eq]
       abel
-    refine ⟨Ideal.span {d - k}, span_singleton_le_of_mul_eq hd (by
+    refine ⟨Ideal.span {d - k}, DartLean.BezoutKasch.span_le_span_of_mul_eq (by
       rw [sub_mul, hd.eq, hkd]), ?_, ?_⟩
     · exact disjoint_iff.mp (disjoint_span_of_mul_eq_zero hk hdk' (by rw [sub_mul, hdk, hk.eq,
         sub_self]))
-    · refine le_antisymm (sup_le (span_singleton_le_of_mul_eq hd hkd)
-        (span_singleton_le_of_mul_eq hd (by rw [sub_mul, hd.eq, hkd]))) ?_
+    · refine le_antisymm (sup_le (DartLean.BezoutKasch.span_le_span_of_mul_eq hkd)
+        (DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [sub_mul, hd.eq, hkd]))) ?_
       rw [Ideal.span_le, Set.singleton_subset_iff]
       have := Submodule.add_mem_sup (Ideal.mem_span_singleton_self k)
         (Ideal.mem_span_singleton_self (d - k))
@@ -331,7 +331,7 @@ theorem exists_abelianIdem_of_atom (hfpf : P_79.left R) (hreg : IsVonNeumannRegu
   obtain ⟨f, hf, rfl, hfd⟩ := hstep m hmd
   refine ⟨f, hf, fun h => hatm.1 (by rw [h, Ideal.span_singleton_eq_bot]), hfd, ?_⟩
   intro g hg hfg hgf s
-  rcases hatm.le_iff.mp (span_singleton_le_of_mul_eq hf hgf) with h | h
+  rcases hatm.le_iff.mp (DartLean.BezoutKasch.span_le_span_of_mul_eq hgf) with h | h
   · rw [Ideal.span_singleton_eq_bot.mp h, zero_mul, mul_zero]
   · have hfmem : f ∈ (Ideal.span {g} : Ideal R) := h ▸ Ideal.mem_span_singleton_self f
     have : f = g := by

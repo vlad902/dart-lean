@@ -96,6 +96,68 @@ theorem comparable (hR : ∀ a b : R, (∃ c, b * c = a) ∨ (∃ c, a * c = b))
     calc q = DartLean.GoldieQuotient.ι r * p * q⁻¹ * q := by rw [this, one_mul]
       _ = DartLean.GoldieQuotient.ι r * p := by rw [mul_assoc, inv_mul_cancel₀ hq, mul_one]
 
+/-- **Clearing denominators of a `D`-linear functional.**  Let `lc : Rᵏ ↠ M` be a surjection with
+`g i₀ = lc e₀`, let `f : Dᵏ → D` be a `D`-linear functional that kills the `D`-span `W` of the
+image of `ker lc` and is nonzero at `e₀`, and let `d ≠ 0` be a common right denominator of the
+values `f(eⱼ)`, with numerators `aⱼ` (`f(eⱼ) * ι d = ι aⱼ`).  Then the functional
+`c ↦ ∑ cⱼ aⱼ` descends along `lc` to an `R`-linear `Λ : M → R` with `Λ (g i₀) = a i₀ ≠ 0`. -/
+theorem exists_lift_functional {M : Type*} [AddCommGroup M] [Module R M] {k : ℕ}
+    (lc : (Fin k → R) →ₗ[R] M) (g : Fin k → M) (i₀ : Fin k)
+    (f : (Fin k → R[R⁰⁻¹]) →ₗ[R[R⁰⁻¹]] R[R⁰⁻¹])
+    (W : Submodule R[R⁰⁻¹] (Fin k → R[R⁰⁻¹]))
+    (hWmem : ∀ c : Fin k → R, c ∈ LinearMap.ker lc →
+      (fun i => DartLean.GoldieQuotient.ι (c i)) ∈ W)
+    (hWf : W ≤ LinearMap.ker f)
+    (hfv : ∀ v : Fin k → R[R⁰⁻¹], f v = ∑ j, v j * f (Pi.single j 1))
+    (hsurj : Function.Surjective lc)
+    (hlc : ∀ c, lc c = ∑ i, c i • g i)
+    (a : Fin k → R) (d : R) (hd0 : d ≠ 0)
+    (hcv0 : f (Pi.single i₀ 1) ≠ 0)
+    (ha : ∀ j, f (Pi.single j 1) * DartLean.GoldieQuotient.ι d =
+      DartLean.GoldieQuotient.ι (a j)) :
+    ∃ Λ : M →ₗ[R] R, Λ (g i₀) = a i₀ ∧ a i₀ ≠ 0 := by
+  have ha₀ : a i₀ ≠ 0 := by
+    intro h0
+    apply hcv0
+    have := ha i₀
+    rw [h0, map_zero] at this
+    exact (mul_eq_zero.mp this).resolve_right (ι_ne_zero hd0)
+  set Ψ : (Fin k → R) →ₗ[R] R := Fintype.linearCombination R a
+  have hker : LinearMap.ker lc ≤ LinearMap.ker Ψ := by
+    intro c hc
+    have hW : (fun i => DartLean.GoldieQuotient.ι (c i)) ∈ W := hWmem c hc
+    have h0 : f (fun i => DartLean.GoldieQuotient.ι (c i)) = 0 := hWf hW
+    rw [hfv] at h0
+    have h1 : (∑ j, DartLean.GoldieQuotient.ι (c j) * f (Pi.single j 1)) *
+        DartLean.GoldieQuotient.ι d = DartLean.GoldieQuotient.ι (∑ j, c j * a j) := by
+      rw [Finset.sum_mul, map_sum]
+      refine Finset.sum_congr rfl fun j _ => ?_
+      rw [mul_assoc, ha j, map_mul]
+    rw [h0, zero_mul] at h1
+    rw [LinearMap.mem_ker, Fintype.linearCombination_apply]
+    apply DartLean.GoldieQuotient.ι_injective
+    rw [map_zero, h1]
+    simp only [smul_eq_mul]
+  have hgi : g i₀ = lc (Pi.single i₀ 1) := by
+    rw [hlc, Finset.sum_eq_single i₀]
+    · rw [Pi.single_eq_same, one_smul]
+    · intro b _ hb
+      rw [Pi.single_eq_of_ne hb, zero_smul]
+    · intro h
+      exact absurd (Finset.mem_univ _) h
+  set Λ : M →ₗ[R] R := (LinearMap.ker lc).liftQ Ψ hker ∘ₗ
+    (lc.quotKerEquivOfSurjective hsurj).symm.toLinearMap
+  have hΛ : Λ (g i₀) = a i₀ := by
+    simp only [Λ, LinearMap.comp_apply, hgi, LinearEquiv.coe_toLinearMap,
+      LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
+    rw [Fintype.linearCombination_apply, Finset.sum_eq_single i₀]
+    · rw [Pi.single_eq_same, smul_eq_mul, one_mul]
+    · intro b _ hb
+      rw [Pi.single_eq_of_ne hb, zero_smul]
+    · intro h
+      exact absurd (Finset.mem_univ _) h
+  exact ⟨Λ, hΛ, ha₀⟩
+
 end Ore
 
 /-- **A faithful f.g. module over a bounded domain has a generator with zero annihilator.** -/

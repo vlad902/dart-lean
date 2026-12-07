@@ -38,7 +38,7 @@ theorem sq_eq_zero_quotient_jacobson_of_semicommutative_of_coHopfian
   apply hch
   intro b hb
   have hv : IsUnit (1 - x * x * (t * t)) :=
-    isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_right _ _ hz)
+    TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (Ideal.mul_mem_right _ _ hz)
   apply hv.mul_left_eq_zero.mp
   calc
     b * (1 - x * x * (t * t)) = b * (1 - x * t) + (b * x * (1 - x * t)) * t := by

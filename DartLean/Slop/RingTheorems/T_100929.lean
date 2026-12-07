@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
+public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section
 
@@ -94,7 +95,7 @@ theorem exists_central (hsemi : P_11 R) (h : IsAtom (Ring.socle R)) :
     exact h0.symm
   have hc : ∀ x : R, e * x = x * e := fun x => (h2 x).symm.trans (h3 x)
   have hA : IsAtom (Ideal.span ({e} : Set R)) := hS ▸ h
-  have hAop := DartLean.SimpleInjectiveRules.isAtom_op_of_isAtom hsemi he hA
+  have hAop := DartLean.FPFSemiArtinian.isAtom_span_singleton_op_of_semiprime hsemi he hA
   have hsoc : Ring.socle Rᵐᵒᵖ = Ideal.span {MulOpposite.op e} := by
     refine le_antisymm (TauCeti.socle_le fun m hm => ?_)
       (TauCeti.le_socle (isSimpleModule_iff_isAtom.mpr hAop))

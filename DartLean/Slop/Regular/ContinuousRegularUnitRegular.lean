@@ -91,7 +91,7 @@ for central rather than full idempotents; `MP_7 P_110` itself is false). -/
 theorem isCSRing_of_central (h : IsCSRing R) : IsCSRing he.Corner := by
   intro K
   obtain ⟨E, E₂, hess, h1, h2⟩ := exists_isEssentialIn_inf_sup_of_isCS h
-    (DartLean.isCompl_span_singleton_idempotent he) (spanIdeal_le_span_self he K)
+    (IsIdempotentElem.isCompl_span_singleton_one_sub he) (spanIdeal_le_span_self he K)
   have hE : E ≤ Ideal.span ({e} : Set R) := h2 ▸ le_sup_left
   have hE₂ : E₂ ≤ Ideal.span ({e} : Set R) := h2 ▸ le_sup_right
   exact ⟨cornerIdeal he E, ⟨cornerIdeal he E₂, isCompl_cornerIdeal_of_central he hc hE hE₂ h1 h2⟩,

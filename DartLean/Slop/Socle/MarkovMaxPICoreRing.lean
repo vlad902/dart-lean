@@ -138,7 +138,7 @@ theorem P_45_of_lift (K : TwoSidedIdeal R) (n : ℕ)
 /-- A two-sided ideal all of whose `n`-fold products vanish (`n ≥ 1`) is left T-nilpotent. -/
 theorem isLeftTNilpotent_of_prod (K : TwoSidedIdeal R) (n : ℕ)
     (hnil : ∀ l : List R, (∀ x ∈ l, x ∈ K) → l.length = n + 1 → l.prod = 0) :
-    IsLeftTNilpotent K.asIdeal := fun f hf =>
+    IsLeftTNilpotent K.asIdeal := isLeftTNilpotent_of_forall_ofFn fun f hf =>
   ⟨n, hnil _ (fun x hx => by
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
     exact (TwoSidedIdeal.mem_asIdeal).mp (hf i)) (by simp)⟩

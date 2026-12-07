@@ -58,7 +58,7 @@ private theorem exists_block_test (h : P_24 R) :
     have hJ : 1 - unop w ∈ Ring.jacobson R := Ideal.Quotient.eq_zero_iff_mem.mp (by
       change π (1 - unop w) = 0
       rw [map_sub, map_one, hw', sub_self])
-    obtain ⟨u, hu⟩ := (by simpa using isUnit_one_sub_of_mem_jacobson hJ : IsUnit (unop w))
+    obtain ⟨u, hu⟩ := (by simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ : IsUnit (unop w))
     apply hI
     rw [eq_bot_iff]
     intro x hx

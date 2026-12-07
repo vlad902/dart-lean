@@ -8,6 +8,18 @@ public import DartLean.Slop.Dimension.ClassicalKrullDimension
 
 namespace DartLean
 
+variable {R : Type*} [Ring R]
+
+/-- `(a w)^(k+1) = a (w a)^k w`. -/
+theorem mul_pow_succ_eq_mul_pow_mul (a w : R) (k : ℕ) :
+    (a * w) ^ (k + 1) = a * (w * a) ^ k * w := by
+  induction k with
+  | zero => simp
+  | succ k ih =>
+    rw [pow_succ, ih, pow_succ]
+    simp only [mul_assoc]
+
+
 /-! # NI rings whose nilpotents lie in every prime are 2-primal
 
 If the nilpotent elements of `R` form an ideal (`P_33`, NI) and that ideal is contained in every
@@ -23,17 +35,9 @@ open T_195
 
 variable {R : Type*} [Ring R]
 
-/-- `(y x)^(n+1) = y (x y)^n x`. -/
-theorem pow_succ_mul_swap (x y : R) (n : ℕ) : (y * x) ^ (n + 1) = y * (x * y) ^ n * x := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, ih, pow_succ]
-    simp only [mul_assoc]
-
 theorem isNilpotent_mul_swap {x y : R} (h : IsNilpotent (x * y)) : IsNilpotent (y * x) := by
   obtain ⟨n, hn⟩ := h
-  exact ⟨n + 1, by rw [pow_succ_mul_swap, hn, mul_zero, zero_mul]⟩
+  exact ⟨n + 1, by rw [DartLean.mul_pow_succ_eq_mul_pow_mul, hn, mul_zero, zero_mul]⟩
 
 /-- In an NI ring, `x * y` nilpotent forces `x * z * y` nilpotent for every `z`:
 `(x z y)² = (x z) (y x) (z y)` and `y x` is nilpotent with `x y`. -/

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_102239.Coefficients
 public import DartLean.Slop.Idealization.SkewSquareZero
-public import DartLean.Slop.OreExtension.SkewPolynomialAction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
 
 @[expose] public section
@@ -25,7 +25,7 @@ noncomputable def shift : tail →+* tail where
   map_add' x y := Subtype.ext (map_add σ (x : K) (y : K))
   map_mul' x y := Subtype.ext (map_mul σ (x : K) (y : K))
 
-noncomputable instance : MulSemiringAction (Multiplicative ℕ) tail := iterateAction shift
+noncomputable instance : MulSemiringAction (Multiplicative ℕ) tail := shift.powersMulSemiringAction
 
 abbrev B := (SkewSquareZero.Dual tail)ᵐᵒᵖ
 
@@ -49,7 +49,7 @@ theorem pair_mul (a b c d : tail) :
     pair a b * pair c d = pair (a * c) (a * d + b * shift c) := by
   apply unop_injective
   change SkewSquareZero.pair c d * SkewSquareZero.pair a b = _
-  rw [SkewSquareZero.pair_mul, iterateAction_phi_eq shift]
+  rw [SkewSquareZero.pair_mul, phi_powersMulSemiringAction shift]
   congr 1 <;> ring
 
 theorem isUnit_pair {a b : tail} (ha : a ≠ 0) : IsUnit (pair a b) :=
@@ -63,7 +63,7 @@ theorem left_comparable (x y : B) : (∃ z, z * y = x) ∨ ∃ z, z * x = y := b
 theorem not_distributive_right : ¬ P_104.right B := by
   intro hd
   have hn : ¬ Function.Surjective ⇑(SkewPolynomial.φ : tail →+* tail) := by
-    rw [iterateAction_phi_eq shift]
+    rw [phi_powersMulSemiringAction shift]
     intro h
     obtain ⟨a, ha⟩ := h ⟨variableAt 0, zeroVar_mem_tail⟩
     exact zeroVar_not_shift_tail ⟨a, a.property, congrArg Subtype.val ha⟩

@@ -432,9 +432,6 @@ open GoldieSemiprime BezoutIdempotents
 
 variable {R : Type u} [Ring R]
 
-/-- The prime radical as a (two-sided) left ideal, for its powers `Pᵏ`. -/
-abbrev Pp (R : Type u) [Ring R] : Ideal R := (primeRadical R).asIdeal
-
 /-- **`R ⧸ P` is semiprime right Goldie** for `R` left Goldie and right Bézout (through the
 semisimple representation `HullSemisimpleRep.exists_rep_primeRadical`). -/
 theorem P_86_right_quotient (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
@@ -451,7 +448,7 @@ theorem P_86_left_quotient (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) :
 /-- `c Pᵏ⁺¹ = Pᵏ⁺¹` for `c` left cancellable modulo `P`. -/
 theorem exists_mul_eq_of_mem_pow (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {c : R}
     (hc : ∀ x, c * x ∈ primeRadical R → x ∈ primeRadical R) (k : ℕ) {z : R}
-    (hz : z ∈ Pp R ^ (k + 1)) : ∃ z' ∈ Pp R ^ (k + 1), c * z' = z := by
+    (hz : z ∈ DartLean.Small.nilRad R ^ (k + 1)) : ∃ z' ∈ DartLean.Small.nilRad R ^ (k + 1), c * z' = z := by
   have : IsDedekindFiniteMonoid R := BezoutGoldieOre.isDedekindFiniteMonoid_of_P_85_left hg.1
   rw [Ideal.IsTwoSided.pow_succ] at hz ⊢
   refine Submodule.smul_induction_on hz (fun m hm n hn => ?_) (fun x y ⟨x', hx', hx⟩ ⟨y', hy', hy⟩ =>
@@ -464,7 +461,7 @@ theorem exists_mul_eq_of_mem_pow (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {
 /-- An element left cancellable modulo `P` acts injectively on every layer `Pʲ ⧸ Pʲ⁺¹`. -/
 theorem mem_pow_succ_of_mul_mem (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {c : R}
     (hc : ∀ x, c * x ∈ primeRadical R → x ∈ primeRadical R) {j : ℕ} {y : R}
-    (hcy : c * y ∈ Pp R ^ (j + 1)) : y ∈ Pp R ^ (j + 1) := by
+    (hcy : c * y ∈ DartLean.Small.nilRad R ^ (j + 1)) : y ∈ DartLean.Small.nilRad R ^ (j + 1) := by
   obtain ⟨z, hz, hcz⟩ := exists_mul_eq_of_mem_pow hb hg hc j hcy
   have : y - z = 0 := BezoutGoldieOre.eq_zero_of_mul_eq_zero hb hg (primeRadical R)
     (fun x hx => isNilpotent_of_mem_primeRadical hx) hc (by rw [mul_sub, hcz, sub_self])
@@ -495,7 +492,7 @@ theorem leftCanc_add_one_sub {e : R} (he : IsIdempotentElem e)
 
 /-- `x` lies in `Pʲ` and `x P ⊆ Pʲ⁺²`: its class in the layer `Pʲ ⧸ Pʲ⁺¹` is killed by the first
 layer. -/
-def IsTerm (j : ℕ) (x : R) : Prop := x ∈ Pp R ^ j ∧ ∀ p ∈ primeRadical R, x * p ∈ Pp R ^ (j + 2)
+def IsTerm (j : ℕ) (x : R) : Prop := x ∈ DartLean.Small.nilRad R ^ j ∧ ∀ p ∈ primeRadical R, x * p ∈ DartLean.Small.nilRad R ^ (j + 2)
 
 theorem IsTerm.mul_left {j : ℕ} {x : R} (hx : IsTerm j x) (r : R) : IsTerm j (r * x) :=
   ⟨Ideal.mul_mem_left _ r hx.1, fun p hp => by rw [mul_assoc]; exact Ideal.mul_mem_left _ r (hx.2 p hp)⟩
@@ -513,10 +510,10 @@ Proof: a right gcd `γ` of `1 - e, x, m` gives `g = e γ` with `x, m ∈ g R`, a
 quotient ring), whence `β v ≡ α u` modulo `P` with `v` regular modulo `P`.  Then
 `m v ≡ x u (mod Pʲ⁺¹)` and `m P = m v P ⊆ x u P + Pʲ⁺² ⊆ Pʲ⁺²`. -/
 theorem row_dichotomy (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {e : R} (he : IsIdempotentElem e)
-    (hrow : RowSimple (κ (Ideal.Quotient.mk (Pp R) e))) {j : ℕ} {x m : R} (hx : IsTerm j x)
-    (hex : e * x = x) (hx1 : x ∉ Pp R ^ (j + 1)) (hm : m ∈ Pp R ^ j) (hem : e * m = m) :
+    (hrow : RowSimple (κ (Ideal.Quotient.mk (DartLean.Small.nilRad R) e))) {j : ℕ} {x m : R} (hx : IsTerm j x)
+    (hex : e * x = x) (hx1 : x ∉ DartLean.Small.nilRad R ^ (j + 1)) (hm : m ∈ DartLean.Small.nilRad R ^ j) (hem : e * m = m) :
     IsTerm j m := by
-  set π : R →+* R ⧸ Pp R := Ideal.Quotient.mk (Pp R) with hπ
+  set π : R →+* R ⧸ DartLean.Small.nilRad R := Ideal.Quotient.mk (DartLean.Small.nilRad R) with hπ
   have hπ0 : ∀ y, π y = 0 ↔ y ∈ primeRadical R := fun y => by
     rw [hπ, Ideal.Quotient.eq_zero_iff_mem, TwoSidedIdeal.mem_asIdeal]
   refine ⟨hm, fun p hp => ?_⟩
@@ -534,7 +531,7 @@ theorem row_dichotomy (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {e : R} (he 
   have hg' : g = x * a 1 + m * a 2 := by
     rw [hgdef, hγ, mul_add, mul_add, ← mul_assoc, hee, zero_mul, zero_add, ← mul_assoc, hex,
       ← mul_assoc, hem]
-  have hgP : g ∈ Pp R ^ j := by
+  have hgP : g ∈ DartLean.Small.nilRad R ^ j := by
     rw [hg']; exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ hx.1) (Ideal.mul_mem_right _ _ hm)
   set w := r₀ * (1 - e) * γ with hwdef
   have hγr : γ * r₀ = 1 - e := h₀.symm
@@ -557,7 +554,7 @@ theorem row_dichotomy (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {e : R} (he 
     rw [← mul_assoc, hgε, hgdef, mul_assoc, ← h₂, hem]
   have hαP : α ∉ primeRadical R := fun h => hx1 (by rw [hxα]; exact mem_pow_succ_of_mul_right (primeRadical R) hgP h)
   by_cases hβP : β ∈ primeRadical R
-  · have : m ∈ Pp R ^ (j + 1) := by rw [hmβ]; exact mem_pow_succ_of_mul_right (primeRadical R) hgP hβP
+  · have : m ∈ DartLean.Small.nilRad R ^ (j + 1) := by rw [hmβ]; exact mem_pow_succ_of_mul_right (primeRadical R) hgP hβP
     exact mem_pow_succ_of_mul_right (primeRadical R) this hp
   -- rank one in `A`
   have hba : π ((1 - e) * γ) * π (r₀ * (1 - e)) = 1 - π e := by
@@ -573,7 +570,7 @@ theorem row_dichotomy (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {e : R} (he 
   obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective c
   have hvu : β * v - α * u ∈ primeRadical R := by
     rw [← hπ0, map_sub, map_mul, map_mul]; exact sub_eq_zero.mpr hsc
-  have hmx : m * v - x * u ∈ Pp R ^ (j + 1) := by
+  have hmx : m * v - x * u ∈ DartLean.Small.nilRad R ^ (j + 1) := by
     have key : m * v - x * u = g * (β * v - α * u) := by
       rw [hmβ, hxα]; simp only [mul_sub, mul_assoc]
     rw [key]
@@ -596,19 +593,19 @@ theorem row_dichotomy (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) {e : R} (he 
 LCC modulo `P`, whose images in the classical right quotient ring of `A = R ⧸ P` have simple
 rows (lifts of conjugates of diagonal matrix units, as in
 `BezoutGoldieQuotient.P_86_left_quotient_of_P_86_right`). -/
-theorem exists_family [IsDedekindFiniteMonoid (RightQuotient (R ⧸ Pp R))] (hb : IsBezout Rᵐᵒᵖ) :
+theorem exists_family [IsDedekindFiniteMonoid (RightQuotient (R ⧸ DartLean.Small.nilRad R))] (hb : IsBezout Rᵐᵒᵖ) :
     ∃ (ι : Type u) (_ : Fintype ι) (e : ι → R), CompleteOrthogonalIdempotents e ∧
       (∀ k, ∀ c y : R, e k * c * e k = c → c ∉ primeRadical R → e k * y = y →
         c * y ∈ primeRadical R → y ∈ primeRadical R) ∧
-      ∀ k, RowSimple (κ (Ideal.Quotient.mk (Pp R) (e k))) := by
+      ∀ k, RowSimple (κ (Ideal.Quotient.mk (DartLean.Small.nilRad R) (e k))) := by
   classical
-  set π : R →+* R ⧸ Pp R := Ideal.Quotient.mk (Pp R) with hπ
+  set π : R →+* R ⧸ DartLean.Small.nilRad R := Ideal.Quotient.mk (DartLean.Small.nilRad R) with hπ
   have hπ0 : ∀ y, π y = 0 ↔ y ∈ primeRadical R := fun y => by
     rw [hπ, Ideal.Quotient.eq_zero_iff_mem, TwoSidedIdeal.mem_asIdeal]
   obtain ⟨ι, _, ε, hε, hεc⟩ :=
-    exists_completeOrthogonalIdempotents_hasCornerInverses (R := RightQuotient (R ⧸ Pp R))
+    exists_completeOrthogonalIdempotents_hasCornerInverses (R := RightQuotient (R ⧸ DartLean.Small.nilRad R))
   obtain ⟨s, hs, hx⟩ := exists_common_denom_right Finset.univ ε
-  obtain ⟨u, hf⟩ := exists_conj_eq κ (BezoutGoldieQuotient.exists_right_gcd_quotient hb (Pp R)) hε
+  obtain ⟨u, hf⟩ := exists_conj_eq κ (BezoutGoldieQuotient.exists_right_gcd_quotient hb (DartLean.Small.nilRad R)) hε
     (isUnit_κ hs) (fun k => hx k (Finset.mem_univ k))
   choose f hf using hf
   have hfco : CompleteOrthogonalIdempotents f :=
@@ -639,33 +636,33 @@ for some such `y`.  By `row_dichotomy` each row `k ∈ G` has `e_k Pʲ` terminal
 elements act injectively on the layers), a symmetric relation, so `E = Σ_G e_k` is central modulo
 `P`, hence central (`BezoutIdempotents.mul_comm_of_central_mod`).  Then `Pʲ⁺¹ E = 0` and
 `x E = E x ∉ Pʲ⁺¹`, since `(1 - E) x ∈ Pʲ⁺¹`. -/
-theorem exists_detect_of_isTerm [IsDedekindFiniteMonoid (R ⧸ Pp R)] (hb : IsBezout Rᵐᵒᵖ)
+theorem exists_detect_of_isTerm [IsDedekindFiniteMonoid (R ⧸ DartLean.Small.nilRad R)] (hb : IsBezout Rᵐᵒᵖ)
     (hg : P_86.left R) {ι : Type*} [Fintype ι] {e : ι → R} (he : CompleteOrthogonalIdempotents e)
     (hL : ∀ k, ∀ c y : R, e k * c * e k = c → c ∉ primeRadical R → e k * y = y →
         c * y ∈ primeRadical R → y ∈ primeRadical R)
-    (hrow : ∀ k, RowSimple (κ (Ideal.Quotient.mk (Pp R) (e k))))
-    {j : ℕ} {x : R} (hx : IsTerm j x) (hx1 : x ∉ Pp R ^ (j + 1)) :
-    ∃ u, (∀ y ∈ Pp R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
+    (hrow : ∀ k, RowSimple (κ (Ideal.Quotient.mk (DartLean.Small.nilRad R) (e k))))
+    {j : ℕ} {x : R} (hx : IsTerm j x) (hx1 : x ∉ DartLean.Small.nilRad R ^ (j + 1)) :
+    ∃ u, (∀ y ∈ DartLean.Small.nilRad R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
   classical
   have hidem : ∀ k, e k * e k = e k := fun k => (he.idem k).eq
   have hidem' : ∀ k X, e k * (e k * X) = e k * X := fun k X => by rw [← mul_assoc, hidem]
-  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (Pp R)
+  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (DartLean.Small.nilRad R)
     (fun x hx => isNilpotent_of_mem_primeRadical (TwoSidedIdeal.mem_asIdeal.mp hx))
   rw [Ideal.zero_eq_bot] at hh
-  have h11 : P_11 (R ⧸ Pp R) := MarkovMaxPICore.P_11_quotient_primeRadical
+  have h11 : P_11 (R ⧸ DartLean.Small.nilRad R) := MarkovMaxPICore.P_11_quotient_primeRadical
   have hsemi : ∀ a : R, (∀ r, a * r * a ∈ primeRadical R) → a ∈ primeRadical R := fun a ha => by
     rw [← TwoSidedIdeal.mem_asIdeal, ← Ideal.Quotient.eq_zero_iff_mem]
     refine h11 _ fun r => ?_
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective r
     rw [← map_mul, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, TwoSidedIdeal.mem_asIdeal]
     exact ha r
-  let G : ι → Prop := fun k => ∃ y, IsTerm j y ∧ e k * y ∉ Pp R ^ (j + 1)
+  let G : ι → Prop := fun k => ∃ y, IsTerm j y ∧ e k * y ∉ DartLean.Small.nilRad R ^ (j + 1)
   -- rows in `G` kill `Pʲ⁺¹`
-  have hzero : ∀ k, G k → ∀ z ∈ Pp R ^ (j + 1), e k * z = 0 := by
+  have hzero : ∀ k, G k → ∀ z ∈ DartLean.Small.nilRad R ^ (j + 1), e k * z = 0 := by
     rintro k ⟨y, hy, hky⟩ z hz
-    have hterm : ∀ m ∈ Pp R ^ j, e k * m = m → IsTerm j m := fun m hm hem =>
+    have hterm : ∀ m ∈ DartLean.Small.nilRad R ^ j, e k * m = m → IsTerm j m := fun m hm hem =>
       row_dichotomy hb hg (he.idem k) (hrow k) (hy.mul_left (e k)) (hidem' k y) hky hm hem
-    have step1 : ∀ z ∈ Pp R ^ (j + 1), e k * z ∈ Pp R ^ (j + 2) := by
+    have step1 : ∀ z ∈ DartLean.Small.nilRad R ^ (j + 1), e k * z ∈ DartLean.Small.nilRad R ^ (j + 2) := by
       intro z hz
       rw [Ideal.IsTwoSided.pow_add, Submodule.pow_one] at hz
       refine Submodule.mul_induction_on hz (fun a ha b hb' => ?_)
@@ -673,14 +670,14 @@ theorem exists_detect_of_isTerm [IsDedekindFiniteMonoid (R ⧸ Pp R)] (hb : IsBe
       rw [← mul_assoc]
       exact (hterm _ (Ideal.mul_mem_left _ _ ha) (hidem' k a)).2 b
         (TwoSidedIdeal.mem_asIdeal.mp hb')
-    have step2 : ∀ t, ∀ z ∈ Pp R ^ (j + 1 + t), e k * z ∈ Pp R ^ (j + 2 + t) := by
+    have step2 : ∀ t, ∀ z ∈ DartLean.Small.nilRad R ^ (j + 1 + t), e k * z ∈ DartLean.Small.nilRad R ^ (j + 2 + t) := by
       intro t z hz
       rw [Ideal.IsTwoSided.pow_add] at hz
       rw [Ideal.IsTwoSided.pow_add]
       refine Submodule.mul_induction_on hz (fun a ha b hb' => ?_)
         (fun a b ha hb' => by rw [mul_add]; exact Ideal.add_mem _ ha hb')
       rw [← mul_assoc]; exact Ideal.mul_mem_mul (step1 a ha) hb'
-    have step3 : ∀ n, e k * z ∈ Pp R ^ (j + 1 + n) := by
+    have step3 : ∀ n, e k * z ∈ DartLean.Small.nilRad R ^ (j + 1 + n) := by
       intro n
       induction n with
       | zero => exact Ideal.mul_mem_left _ _ hz
@@ -688,7 +685,7 @@ theorem exists_detect_of_isTerm [IsDedekindFiniteMonoid (R ⧸ Pp R)] (hb : IsBe
         rw [← hidem' k z]
         have := step2 n _ ih
         rwa [show j + 2 + n = j + 1 + (n + 1) by omega] at this
-    have hle : Pp R ^ (j + 1 + h) ≤ Pp R ^ h := Ideal.pow_le_pow_right (by omega)
+    have hle : DartLean.Small.nilRad R ^ (j + 1 + h) ≤ DartLean.Small.nilRad R ^ h := Ideal.pow_le_pow_right (by omega)
     have := hle (step3 h)
     rwa [hh, Submodule.mem_bot] at this
   -- `G` is closed under `e_l R e_k ⊄ P`
@@ -752,12 +749,12 @@ theorem exists_detect_of_isTerm [IsDedekindFiniteMonoid (R ⧸ Pp R)] (hb : IsBe
       simp only [mul_sub, sub_mul, mul_one, one_mul, mul_assoc]; abel
     rw [this]; exact (primeRadical R).sub_mem h1 h2
   have hEc := mul_comm_of_central_mod hb (primeRadical R) hh hEidem hcent
-  have hEz : ∀ z ∈ Pp R ^ (j + 1), E * z = 0 := by
+  have hEz : ∀ z ∈ DartLean.Small.nilRad R ^ (j + 1), E * z = 0 := by
     intro z hz
     rw [hEdef, Finset.sum_mul]
     exact Finset.sum_eq_zero fun k hk => hzero k (Finset.mem_filter.mp hk).2 z hz
   refine ⟨E, fun y hy => by rw [← hEc]; exact hEz y hy, fun hxE => hx1 ?_⟩
-  have h1 : (1 - E) * x ∈ Pp R ^ (j + 1) := by
+  have h1 : (1 - E) * x ∈ DartLean.Small.nilRad R ^ (j + 1) := by
     rw [hcomp, Finset.sum_mul]
     refine sum_mem fun k hk => ?_
     by_contra hkx
@@ -780,27 +777,27 @@ ring, every `x ∈ Pʲ ∖ Pʲ⁺¹` has `x u ≠ 0` for some `u` with `Pʲ⁺¹
 Downward induction on `j`: if `x p ∉ Pʲ⁺²` for some `p ∈ P`, take `u = p v` with `v` detecting
 `x p`; otherwise `x` is terminal and `exists_detect_of_isTerm` applies. -/
 theorem exists_detect (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) (j : ℕ) {x : R}
-    (hx : x ∈ Pp R ^ j) (hx1 : x ∉ Pp R ^ (j + 1)) :
-    ∃ u, (∀ y ∈ Pp R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
-  have h11 : P_11 (R ⧸ Pp R) := MarkovMaxPICore.P_11_quotient_primeRadical
+    (hx : x ∈ DartLean.Small.nilRad R ^ j) (hx1 : x ∉ DartLean.Small.nilRad R ^ (j + 1)) :
+    ∃ u, (∀ y ∈ DartLean.Small.nilRad R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
+  have h11 : P_11 (R ⧸ DartLean.Small.nilRad R) := MarkovMaxPICore.P_11_quotient_primeRadical
   have h86r := P_86_right_quotient hb hg
   let := oreSetRight h11 h86r
   have := isSemisimpleRing_rightQuotient h11 h86r
   have := isDedekindFiniteMonoid_rightQuotient h11 h86r
-  have : IsDedekindFiniteMonoid (R ⧸ Pp R) := ⟨fun {a b} hab => κ_injective (by
+  have : IsDedekindFiniteMonoid (R ⧸ DartLean.Small.nilRad R) := ⟨fun {a b} hab => κ_injective (by
     rw [map_mul, map_one]; exact mul_eq_one_symm (by rw [← map_mul, hab, map_one]))⟩
   obtain ⟨ι, _, e, he, hL, hrow⟩ := exists_family hb
-  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (Pp R)
+  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (DartLean.Small.nilRad R)
     (fun x hx => isNilpotent_of_mem_primeRadical (TwoSidedIdeal.mem_asIdeal.mp hx))
   rw [Ideal.zero_eq_bot] at hh
-  have key : ∀ n j, h ≤ j + 1 + n → ∀ x ∈ Pp R ^ j, x ∉ Pp R ^ (j + 1) →
-      ∃ u, (∀ y ∈ Pp R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
+  have key : ∀ n j, h ≤ j + 1 + n → ∀ x ∈ DartLean.Small.nilRad R ^ j, x ∉ DartLean.Small.nilRad R ^ (j + 1) →
+      ∃ u, (∀ y ∈ DartLean.Small.nilRad R ^ (j + 1), y * u = 0) ∧ x * u ≠ 0 := by
     intro n
     induction n with
     | zero =>
       intro j hj x _ hx1
       refine ⟨1, fun y hy => ?_, ?_⟩
-      · have : y ∈ Pp R ^ h := Ideal.pow_le_pow_right (by omega) hy
+      · have : y ∈ DartLean.Small.nilRad R ^ h := Ideal.pow_le_pow_right (by omega) hy
         rw [hh, Submodule.mem_bot] at this
         rw [this, zero_mul]
       · rw [mul_one]
@@ -808,7 +805,7 @@ theorem exists_detect (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) (j : ℕ) {x
         exact hx1 (Submodule.zero_mem _)
     | succ n ih =>
       intro j hj x hx hx1
-      by_cases hX : ∀ p ∈ primeRadical R, x * p ∈ Pp R ^ (j + 2)
+      by_cases hX : ∀ p ∈ primeRadical R, x * p ∈ DartLean.Small.nilRad R ^ (j + 2)
       · exact exists_detect_of_isTerm hb hg he hL hrow ⟨hx, hX⟩ hx1
       · push Not at hX
         obtain ⟨p, hp, hxp⟩ := hX
@@ -824,8 +821,8 @@ dimension**: each embeds in `R` by `x ↦ x u` for a single `u`
 with `Pᵏ⁺¹ u = 0` (`exists_detect`, `hasFiniteUniformDimension_quotient_of_detect`). -/
 theorem layer_finite (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R) (k : ℕ) :
     HasFiniteUniformDimension R
-      (↥(Pp R ^ k) ⧸ Submodule.comap (Pp R ^ k).subtype (Pp R ^ (k + 1))) := by
-  have h11 : P_11 (R ⧸ Pp R) := MarkovMaxPICore.P_11_quotient_primeRadical
+      (↥(DartLean.Small.nilRad R ^ k) ⧸ Submodule.comap (DartLean.Small.nilRad R ^ k).subtype (DartLean.Small.nilRad R ^ (k + 1))) := by
+  have h11 : P_11 (R ⧸ DartLean.Small.nilRad R) := MarkovMaxPICore.P_11_quotient_primeRadical
   refine hasFiniteUniformDimension_quotient_of_detect (primeRadical R) hb h11
     (P_86_left_quotient hb hg) hg.1 (fun c hc z hcz => ?_) _ _ (fun p hp x hx => ?_)
     (fun x hx hx1 => exists_detect hb hg k hx hx1)

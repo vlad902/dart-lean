@@ -73,7 +73,7 @@ theorem P_110_left_of_P_104_left_of_P_110_right (hd : P_104.left R) (hcs : P_110
   intro L _
   obtain ⟨e, he, hI, hess⟩ :=
     T_100901.exists_idempotent_of_P_110_right hcs (Ideal.span (op '' (L : Set R)))
-  refine ⟨Ideal.span {e}, ⟨_, isCompl_span_singleton_idempotent he⟩, fun l hl => ?_,
+  refine ⟨Ideal.span {e}, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub he⟩, fun l hl => ?_,
     fun K hK hK0 hLK => ?_⟩
   · have hel : e * l = l := by simpa using hI (op l) (Ideal.subset_span ⟨l, hl, rfl⟩)
     exact Ideal.mem_span_singleton'.mpr ⟨l, by rw [← hab e he l, hel]⟩

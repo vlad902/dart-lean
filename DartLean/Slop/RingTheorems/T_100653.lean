@@ -52,7 +52,7 @@ theorem exists_idempotent_mul (hL : P_108.left R) (h26 : P_26 R) {a : R}
   have hfjf : f * j * f ∈ Ring.jacobson R :=
     Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ hjJ)
   have hU : IsUnit (1 + f * j * f) := by
-    have := isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hfjf)
+    have := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).neg_mem hfjf)
     rwa [sub_neg_eq_add] at this
   set U := hU.unit with hUdef
   set v : R := ((U⁻¹ : Rˣ) : R) with hv

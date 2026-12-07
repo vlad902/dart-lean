@@ -246,7 +246,7 @@ theorem isCSRing_op (hE : Module.Injective R E) : IsCSRing Qᵐᵒᵖ := by
     change op (π p) * op (π p) = op (π p)
     rw [← op_mul, hπp.eq]
   let J := (Ideal.span {op (π p)} : Ideal Qᵐᵒᵖ)
-  refine ⟨J, ⟨_, isCompl_span_singleton_idempotent hop⟩, ?_, ?_⟩
+  refine ⟨J, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hop⟩, ?_, ?_⟩
   · intro x hx
     obtain ⟨f, hf⟩ := Ideal.Quotient.mk_surjective (unop x)
     have hx' : op (π f) = x := congrArg op hf

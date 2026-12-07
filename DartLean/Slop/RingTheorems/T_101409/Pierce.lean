@@ -184,7 +184,7 @@ theorem right_surjective_of_domain_stalks (P : TwoSidedIdeal R)
           (left_rickart_quotient P hd hpi hcoh hP) hd M hM
       have hfg : ∀ r : R, (leftAnnihilator {r}).FG := fun r => by
         rw [← ker_mulRight_eq_leftAnnihilator]
-        exact FPFSimpleTop.fg_ker_mulRight_of_P_87 hcoh r
+        exact DartLean.R_223.P87.fg_ker_mulRight_of_coherent hcoh r
       obtain ⟨y, hy, hyq⟩ := hdom J hdom' (PIRDistributive.P_104_right_of_surjective q hq hd)
         (P51.P_51_of_surjective q hq hpi) (fg_leftAnnihilator_pierce M hM hfg)
         hpow (q s) (regular_mk_pierce M hM hs) (q x) (Ideal.mem_toTwoSided.mpr (Ideal.mem_map_of_mem q hx))

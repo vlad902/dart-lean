@@ -70,10 +70,10 @@ theorem alphaO_injective : Function.Injective (alphaO : BergO prm →+* BergO pr
   val_injective (alphaRat_injective (congrArg val h))
 
 /-- `𝒪[Y; α]`: powers of `Y` act on `𝒪` by iterates of `α`. -/
-noncomputable instance : MulSemiringAction (Multiplicative ℕ) (BergO prm) := iterateAction alphaO
+noncomputable instance : MulSemiringAction (Multiplicative ℕ) (BergO prm) := alphaO.powersMulSemiringAction
 
 theorem phi_bergO : (SkewPolynomial.φ : BergO prm →+* BergO prm) = alphaO :=
-  iterateAction_phi_eq alphaO
+  phi_powersMulSemiringAction alphaO
 
 theorem phi_bergO_injective : Function.Injective (SkewPolynomial.φ : BergO prm →+* BergO prm) := by
   rw [phi_bergO]; exact alphaO_injective

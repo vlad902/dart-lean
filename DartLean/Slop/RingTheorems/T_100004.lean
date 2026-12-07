@@ -129,7 +129,7 @@ theorem eq_bot_of_leftAnn_mul_self {J : Ideal R} (hT : IsLeftTNilpotent J) {A : 
         rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
         simp
       rw [hstepval (n + 1), ih, hlast]
-  obtain ⟨n, hn⟩ := hT f hfJ
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) f hfJ
   obtain ⟨z, hzA, hz⟩ := (seq (n + 1)).property
   rw [hprod n, hn, zero_mul] at hz
   exact hz rfl
@@ -235,7 +235,7 @@ open T_100004Aux in
 /-- The same-sided, left-handed core of `T_100004_2`: orthogonally finite + left Rickart + left
 T-nilpotent radical ⟹ nilpotent radical. -/
 theorem T_100004_2_left (horth : P_39 R) (hrick : P_72.left R) (hT : P_97.left R) : P_21 R :=
-  isNilpotent_jacobson_of_isLeftRickartRing horth hT (T_100045Aux.p_72_left_iff_isLeftRickartRing.mp hrick)
+  isNilpotent_jacobson_of_isLeftRickartRing horth (isLeftTNilpotent_iff_old.mpr hT) (T_100045Aux.p_72_left_iff_isLeftRickartRing.mp hrick)
 
 /-- **Second half** (`LOG_2.yaml`): *"ring is orthogonally finite AND ring is Rickart on
 the left or right AND ring is T-nilpotent radical on the left or right ===> ring is nilpotent

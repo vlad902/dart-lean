@@ -231,7 +231,7 @@ theorem isReduced_of (hsp : P_11 B) (hfpf : P_79.{u}.left B) (K : TwoSidedIdeal 
 /-- An idempotent in the Jacobson radical is zero. -/
 theorem eq_zero_of_mem_jacobson {A : Type*} [Ring A] {e : A} (he : e ∈ Ring.jacobson A)
     (hee : e * e = e) : e = 0 := by
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson he).exists_left_inv
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson he).exists_left_inv
   calc e = u * (1 - e) * e := by rw [hu, one_mul]
     _ = 0 := by rw [mul_assoc, sub_mul, one_mul, hee, sub_self, mul_zero]
 

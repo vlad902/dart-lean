@@ -85,7 +85,7 @@ theorem left_torsion_terminal {n : ℕ} (hn : 0 < n) (hP : P ^ (n + 1) = ⊥)
     ext c
     rw [mem_leftAnnihilator_singleton]
     refine ⟨fun hc => by_contra fun hcP => h c hcP hc, fun hc => ?_⟩
-    have : c * p ∈ P ^ (1 + n) := FPFAdicLeading.mul_mem_pow_add P (by simpa only [Submodule.pow_one] using hc) hp
+    have : c * p ∈ P ^ (1 + n) := DartLean.PIRNilDomain.mul_mem_pow P (by simpa only [Submodule.pow_one] using hc) hp
     rw [Nat.add_comm, hP, Submodule.mem_bot] at this
     exact this
   have hfg : P.FG := hAnn ▸ H.fg_ann p
@@ -95,7 +95,7 @@ theorem left_torsion_terminal {n : ℕ} (hn : 0 < n) (hP : P ^ (n + 1) = ⊥)
 omit [IsDomain (R ⧸ P)] in
 private theorem mul_terminal_eq_zero {n : ℕ} (hP : P ^ (n + 1) = ⊥) {x z : R}
     (hx : x ∈ P ^ n) (hz : z ∈ P) : x * z = 0 := by
-  have h := FPFAdicLeading.mul_mem_pow_add P hx (show z ∈ P ^ 1 by simpa only [Submodule.pow_one] using hz)
+  have h := DartLean.PIRNilDomain.mul_mem_pow P hx (show z ∈ P ^ 1 by simpa only [Submodule.pow_one] using hz)
   rwa [hP, Submodule.mem_bot] at h
 
 include H in
@@ -162,7 +162,7 @@ theorem right_surjective_terminal {n : ℕ} (hn : 0 < n) (hP : P ^ (n + 1) = ⊥
   obtain ⟨c, hc, hcp⟩ := H.left_torsion_terminal hn hP hnz hmax p hp
   obtain ⟨v, hv, hcv⟩ := H.left_divides hc (n - 1) p (by rwa [Nat.sub_add_cancel hn])
   rw [Nat.sub_add_cancel hn] at hv
-  obtain ⟨e, a, b, hea, heb⟩ := right_split H.distrib p (v * q)
+  obtain ⟨e, a, b, hea, heb⟩ := DartLean.PIRDistributive.exists_stephenson_right H.distrib p (v * q)
   obtain ⟨a', ha', _⟩ := hq a
   have heK : op e ∈ K := ⟨v * a', Ideal.mul_mem_right _ _ hv, by
     rw [← htransport hv ha', ← hea]; rfl⟩

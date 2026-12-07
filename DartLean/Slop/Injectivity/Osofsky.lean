@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.Injectivity.OsofskySmith
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -48,7 +49,7 @@ theorem fg_of_isUniformSubmodule_of_vonNeumannRegular (hreg : IsVonNeumannRegula
   obtain ⟨e, he, hspan⟩ :=
     exists_isIdempotentElem_span_eq_of_fg hreg (Ideal.span {x}) (Submodule.fg_span_singleton x)
   have hcompl : IsCompl (Ideal.span {e} : Ideal R) (Ideal.span {1 - e}) :=
-    isCompl_span_singleton_idempotent he
+    IsIdempotentElem.isCompl_span_singleton_one_sub he
   have hxle : (Ideal.span {e} : Ideal R) ≤ U := by
     rw [← hspan, Ideal.span_le, Set.singleton_subset_iff]; exact hxU
   have hene : (Ideal.span {e} : Ideal R) ≠ ⊥ := by
@@ -95,7 +96,7 @@ theorem isNoetherianRing_of_vonNeumannRegular_of_hasFiniteUniformDimension
   have hFfg : F.FG := fg_of_isUniformSum_of_vonNeumannRegular hreg n F hF
   obtain ⟨e, he, hspan⟩ := exists_isIdempotentElem_span_eq_of_fg hreg F hFfg
   have hcompl : IsCompl (Ideal.span {e} : Ideal R) (Ideal.span {1 - e}) :=
-    isCompl_span_singleton_idempotent he
+    IsIdempotentElem.isCompl_span_singleton_one_sub he
   have hFle : F ≤ I := hess.le
   have hinf : I ⊓ (Ideal.span {1 - e} : Ideal R) = ⊥ := by
     by_contra hne

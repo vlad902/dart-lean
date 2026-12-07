@@ -67,7 +67,7 @@ private theorem injective_of_projective_of_small_kernel {S : Type u} [Ring S]
     calc p g = p (p g) := (hfix _ (hp g)).symm
       _ = j • p g := by rw [congrArg p hpg, map_smul]
   have hzero : (1 - j) • p g = 0 := by rw [sub_smul, one_smul, ← hrel, sub_self]
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson hj).exists_left_inv
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hj).exists_left_inv
   have hpg0 : p g = 0 := by
     calc p g = (u * (1 - j)) • p g := by rw [hu, one_smul]
       _ = 0 := by rw [mul_smul, hzero, smul_zero]
@@ -160,7 +160,7 @@ theorem exists_essential_summand_of_frame (hFI : P_108.left R) {B K : Ideal R}
     ∃ E : Ideal R, IsCompl E K ∧ IsEssentialIn B E := by
   obtain ⟨e, he, hKe, hBe⟩ := exists_idempotent_of_frame hFI hB hmax hinjective
   have hBK : B ≤ Ideal.span {e} := fun b hb => Ideal.mem_span_singleton'.mpr ⟨b, hBe b hb⟩
-  have hcompl := isCompl_span_singleton_idempotent he
+  have hcompl := IsIdempotentElem.isCompl_span_singleton_one_sub he
   have hK : K = Ideal.span {1 - e} := by
     have hle : K ≤ Ideal.span {1 - e} := fun k hk =>
       Ideal.mem_span_singleton'.mpr ⟨k, by rw [mul_sub, mul_one, hKe k hk, sub_zero]⟩

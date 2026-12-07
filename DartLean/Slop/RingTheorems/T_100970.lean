@@ -4,6 +4,7 @@ public import DartLean.Slop.Socle.SplittingSet
 public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingProperties.P_110.Def
+public import DartLean.Slop.CSContinuous.CSIsotypicComponentAction
 
 @[expose] public section
 
@@ -46,9 +47,6 @@ def treeSet (R : Type u) [Ring R] : Set R :=
 theorem mul_eq_of_mem_span {x y : R} (hy : y * y = y) (hx : x ∈ Ideal.span {y}) : x * y = x := by
   obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.mp hx
   rw [mul_assoc, hy]
-
-theorem mem_span_of_mul_eq {x y : R} (hx : x * y = x) : x ∈ Ideal.span {y} :=
-  Ideal.mem_span_singleton'.mpr ⟨x, hx⟩
 
 /-- In a left CS ring, `treeSet R` is a splitting set. -/
 theorem isSplittingSet_treeSet (hcs : P_110.left R) : IsSplittingSet (treeSet R) := by
@@ -105,11 +103,11 @@ theorem isSplittingSet_treeSet (hcs : P_110.left R) : IsSplittingSet (treeSet R)
   -- `A ≤ R c ≤ R e`
   have hAc : A ≤ Ideal.span {c} := by
     intro x hx
-    refine mem_span_of_mul_eq ?_
+    refine DartLean.KaschCSPI.mul_mem_span_of_mul_eq ?_
     have hxe : x * e = x := mul_eq_of_mem_span he' (hKD.le (le_sup_left (b := Ideal.span {1 - g}) hx))
     rw [hc, ← mul_assoc, hxe, mul_eq_of_mem_span hgg (hAg hx)]
   have hcD : Ideal.span {c} ≤ Ideal.span {e} := by
-    rw [Ideal.span_le, Set.singleton_subset_iff]; exact mem_span_of_mul_eq hceq
+    rw [Ideal.span_le, Set.singleton_subset_iff]; exact DartLean.KaschCSPI.mul_mem_span_of_mul_eq hceq
   -- `R c ⊓ B = 0`
   have hcB : Ideal.span {c} ⊓ B = ⊥ := by
     by_contra hne
@@ -130,7 +128,7 @@ theorem isSplittingSet_treeSet (hcs : P_110.left R) : IsSplittingSet (treeSet R)
       have h := mul_eq_of_mem_span hgg (hBg hx)
       rw [show g = c + d by rw [hd]; abel, mul_add, hxd, add_zero] at h
       exact h
-    have : x ∈ Ideal.span {c} ⊓ B := ⟨mem_span_of_mul_eq hx', hx⟩
+    have : x ∈ Ideal.span {c} ⊓ B := ⟨DartLean.KaschCSPI.mul_mem_span_of_mul_eq hx', hx⟩
     rw [hcB] at this
     exact this
   set φ : R →ₗ[R] R := LinearMap.toSpanSingleton R R d
@@ -170,7 +168,7 @@ theorem isSplittingSet_treeSet (hcs : P_110.left R) : IsSplittingSet (treeSet R)
     rw [(Submodule.mem_bot R).mp this, map_zero]
   · intro n
     rintro _ ⟨x, -, rfl⟩
-    exact mem_span_of_mul_eq (by rw [hφ, mul_assoc, hdd])
+    exact DartLean.KaschCSPI.mul_mem_span_of_mul_eq (by rw [hφ, mul_assoc, hdd])
 
 end CSSemiArtinian
 

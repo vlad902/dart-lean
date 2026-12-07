@@ -54,7 +54,7 @@ theorem mem_jacobson_of_mul_eq_zero (h32 : P_32 R) (h29 : P_29 R) {c b : R} (hcb
   have hJ : 1 - w ∈ Ring.jacobson R := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, hπw, map_one, sub_self]
   have hu : IsUnit w := by
-    simpa using DartLean.isUnit_one_sub_of_mem_jacobson hJ
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   exact hb ((hu.mul_right_eq_zero).mp hwb)
 
 /-- Left UGP from semicommutative ∧ top simple. -/
@@ -74,10 +74,10 @@ theorem P_157_left (h32 : P_32 R) (h29 : P_29 R) : P_157.left R := by
   have h2 : (1 - r * t) * a = 0 := by
     rw [sub_mul, one_mul, mul_assoc, ← ht, ← hr, sub_self]
   have htr : IsUnit (t * r) := by
-    simpa using DartLean.isUnit_one_sub_of_mem_jacobson
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
       (mem_jacobson_of_mul_eq_zero h32 h29 h1 hb)
   have hrt : IsUnit (r * t) := by
-    simpa using DartLean.isUnit_one_sub_of_mem_jacobson
+    simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
       (mem_jacobson_of_mul_eq_zero h32 h29 h2 ha)
   exact ⟨r, NCAdicCompletion.isUnit_of_isUnit_mul_of_isUnit_mul hrt htr, hr⟩
 

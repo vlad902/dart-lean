@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.Regular.Semiregular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -97,7 +98,7 @@ theorem isC2Ring_of_isVonNeumannRegular (hreg : IsVonNeumannRegular R) : IsC2Rin
     · rw [Ideal.span_le, Set.singleton_subset_iff]
       exact (φ.symm ⟨e, heD⟩).property
   obtain ⟨f, hf, -, -, hspan⟩ := exists_isIdempotentElem_span_singleton_eq hreg a
-  exact ⟨Ideal.span {1 - f}, by rw [hIa, hspan]; exact isCompl_span_singleton_idempotent hf⟩
+  exact ⟨Ideal.span {1 - f}, by rw [hIa, hspan]; exact IsIdempotentElem.isCompl_span_singleton_one_sub hf⟩
 
 /-- For a von Neumann regular ring, DART's `PROP_000092` ("continuous") is just C1. -/
 theorem p92_iff_isCSRing_of_isVonNeumannRegular (hreg : IsVonNeumannRegular R) :
@@ -437,7 +438,7 @@ theorem isCSRing_of_split
   obtain ⟨e, he, -, hDe⟩ :=
     exists_isIdempotentElem_of_split hDmax hCmax' (h C D hDmax hCmax')
   refine ⟨D, ⟨Ideal.span {e}, ?_⟩, ?_⟩
-  · have := isCompl_span_singleton_idempotent he.one_sub
+  · have := IsIdempotentElem.isCompl_span_singleton_one_sub he.one_sub
     rw [sub_sub_cancel] at this
     rw [hDe]
     exact this
@@ -510,7 +511,7 @@ theorem isC3Ring_of_annSplit (h : IsAnnSplitRing R) : IsC3Ring R := by
       exact ⟨c * e, Submodule.mem_span_singleton.mpr ⟨c, rfl⟩, b * f,
         Submodule.mem_span_singleton.mpr ⟨b, rfl⟩, hw ▸ rfl⟩
   rw [hsup]
-  exact isCompl_span_singleton_idempotent hww
+  exact IsIdempotentElem.isCompl_span_singleton_one_sub hww
 
 /-- **Nicholson–Yousif, Theorem 6.31, (4) ⟹ (1)**: an `IsAnnSplitRing` is left quasi-continuous,
 i.e. satisfies DART's `PROP_000109`. -/

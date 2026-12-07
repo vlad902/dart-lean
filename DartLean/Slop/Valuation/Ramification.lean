@@ -496,7 +496,7 @@ theorem natCast_eq_zero_of_pow_eq_one (hdiv : HasDivisibleValueGroup O) [FiniteD
       intro i; rw [hbdef, map_sub, pow_succ, AlgEquiv.mul_apply]
     rw [Finset.sum_congr rfl (fun i _ => this i), Finset.sum_range_sub' (fun i => (σ ^ i) a),
       pow_zero, hℓ, AlgEquiv.one_apply, sub_self]
-  obtain ⟨c, hc, hbc, hcb⟩ := exists_eq_mul_unit_of_divisible O hdiv E W hW b hb
+  obtain ⟨c, hc, hbc, hcb⟩ := DartLean.exists_eq_mul_unit_aux O hdiv W hW b hb
   have hc' : algebraMap N E c ≠ 0 := (map_ne_zero_iff _ (algebraMap N E).injective).2 hc
   set U : W := ⟨b / algebraMap N E c, hbc⟩
   have hU : IsUnit U := isUnit_iff_exists_inv.2 ⟨⟨_, hcb⟩, Subtype.ext (by

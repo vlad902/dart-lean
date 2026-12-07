@@ -8,6 +8,7 @@ public import DartLean.Slop.RingTheorems.T_100002
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.RingProperties.P_88.Meta
+public import DartLean.Slop.QuasiFrobenius.DualKaschSocleHelpers
 
 @[expose] public section
 
@@ -46,13 +47,8 @@ open IdealHomExtension
 
 variable {A : Type u} [Ring A]
 
-/-- Elements of `J` give units `1 - r t`. -/
-theorem isUnit_one_sub {t : A} (ht : t ∈ Ring.jacobson A) (r : A) : IsUnit (1 - r * t) := by
-  have := (TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left (R := A)).mp ht (-r)
-  simpa [sub_eq_add_neg] using this
-
 theorem eq_zero_of_eq_mul {t z r : A} (ht : t ∈ Ring.jacobson A) (h : z = r * t * z) : z = 0 := by
-  obtain ⟨u, hu⟩ := isUnit_one_sub ht r
+  obtain ⟨u, hu⟩ := DartLean.UtumiQF.isUnit_one_sub_mul (s := r) ht
   have h0 : (1 - r * t) * z = 0 := by rw [sub_mul, one_mul, ← h, sub_self]
   rw [← hu] at h0
   simpa using congrArg (fun w => (↑u⁻¹ : A) * w) h0
@@ -102,7 +98,7 @@ theorem mem_of_mul_eq_zero {x d : A} (hx : x ≠ 0) (h : x * d = 0) : d ∈ Ring
   exact hx (by simpa using congrArg (· * (↑u⁻¹ : A)) h)
 
 theorem one_notMem : (1 : A) ∉ Ring.jacobson A := fun h => by
-  have := isUnit_one_sub h 1
+  have := DartLean.UtumiQF.isUnit_one_sub_mul (s := 1) h
   simp at this
 
 variable (hfi : P_108.left A)
@@ -421,7 +417,7 @@ theorem false_of : False := by
       calc t ^ (n + 1) = t * (y * r) := by rw [pow_succ', hr]
         _ = x * r := by rw [hy, mul_assoc]
         _ = t ^ (n + 1) * (t * (r'' * r)) := by rw [hr'', pow_succ, mul_assoc, mul_assoc]
-    obtain ⟨u, hu⟩ := isUnit_one_sub (Ideal.mul_mem_right (r'' * r) _ ht) 1
+    obtain ⟨u, hu⟩ := DartLean.UtumiQF.isUnit_one_sub_mul (s := 1) (Ideal.mul_mem_right (r'' * r) _ ht)
     apply hpow (n + 1)
     have h0 : t ^ (n + 1) * (1 - 1 * (t * (r'' * r))) = 0 := by
       rw [one_mul, mul_sub, mul_one, ← h1, sub_self]

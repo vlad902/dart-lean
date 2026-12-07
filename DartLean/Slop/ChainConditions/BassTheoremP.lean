@@ -176,8 +176,8 @@ The proof is Bass's: `M ⧸ J M` is semisimple, hence a direct sum of simple mod
 has a projective cover `R eᵢ ↠ Sᵢ` because `R` is semiperfect
 (`IsSemiperfectRing.exists_isProjectiveCover_of_isSimpleModule`); the direct sum of those covers
 covers `M ⧸ J M` with kernel inside `J • P`, which is superfluous because `J(R)` is left
-T-nilpotent (`isSuperfluous_smul_top_of_isLeftTNilpotent` — this is where no finite generation is
-needed); finally `J M` is superfluous in `M` for the same reason, so the cover of `M ⧸ J M` lifts
+T-nilpotent (`TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top` — this is where no finite generation
+is needed); finally `J M` is superfluous in `M` for the same reason, so the cover of `M ⧸ J M` lifts
 to a cover of `M` (`exists_isProjectiveCover_lift`). -/
 theorem IsLeftPerfectRing.exists_isProjectiveCover_dfinsupp (h : IsLeftPerfectRing R)
     (M : Type v) [AddCommGroup M] [Module R M] :
@@ -187,16 +187,17 @@ theorem IsLeftPerfectRing.exists_isProjectiveCover_dfinsupp (h : IsLeftPerfectRi
         LinearMap.ker f ≤ Ring.jacobson R •
           (⊤ : Submodule R (Π₀ i, ↥(Submodule.span R ({e i} : Set R)))) := by
   set N : Submodule R M := Ring.jacobson R • (⊤ : Submodule R M) with hN
-  have : IsSemisimpleModule R (M ⧸ N) := isSemisimpleModule_quotient_jacobson_smul_top h.1 M
+  have : IsSemisimpleModule R (M ⧸ N) := isSemisimpleModule_quotient_jacobson_smul_top h.isSemisimpleRing M
   obtain ⟨s, eqv, -, hsimple⟩ := IsSemisimpleModule.exists_linearEquiv_dfinsupp R (M ⧸ N)
   have : ∀ m : s, IsSimpleModule R ↥(m : Submodule R (M ⧸ N)) := hsimple
   obtain ⟨e, he, g, hprojP, hgsurj, hgker⟩ :=
     h.isSemiperfectRing.exists_surjective_of_linearEquiv_dfinsupp
       (fun m : s => ↥(m : Submodule R (M ⧸ N))) eqv
   have hcover : TauCeti.IsProjectiveCover g :=
-    ⟨hprojP, hgsurj, (isSuperfluous_smul_top_of_isLeftTNilpotent h.2).mono hgker⟩
+    ⟨hprojP, hgsurj, (TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top h.isLeftTNilpotent).mono hgker⟩
   obtain ⟨f, hf, hfker⟩ :=
-    exists_isProjectiveCover_lift (isSuperfluous_smul_top_of_isLeftTNilpotent (M := M) h.2) hcover
+    exists_isProjectiveCover_lift
+      (TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top (M := M) h.isLeftTNilpotent) hcover
   exact ⟨s, e, he, f, hf, hfker.trans hgker⟩
 
 /-- **Bass, (1) ⟹ (4)**, in the form the statement is usually quoted: every left module over a
@@ -363,7 +364,7 @@ theorem isLeftTNilpotent_of_forall_smul_top_ne_top {J : Ideal R}
       J • (⊤ : Submodule R M) ≠ ⊤) :
     IsLeftTNilpotent J := by
   classical
-  intro a ha
+  refine isLeftTNilpotent_of_forall_ofFn fun a ha => ?_
   set v : ℕ → (ℕ →₀ R) :=
     fun i => Finsupp.single i 1 - a i • Finsupp.single (i + 1) 1 with hv
   set S : Submodule R (ℕ →₀ R) := Submodule.span R (Set.range v) with hS
@@ -491,7 +492,7 @@ The chain `a₀R ⊇ a₀a₁R ⊇ ⋯` stabilises, so `a₀⋯aₙ = a₀⋯a�
 `1 - aₙ₊₁r` is a unit because `aₙ₊₁ ∈ J(R)`. -/
 theorem isLeftTNilpotent_jacobson_of_isDCCPrincipalRight (h : IsDCCPrincipalRight R) :
     IsLeftTNilpotent (Ring.jacobson R) := by
-  intro a ha
+  refine isLeftTNilpotent_of_forall_ofFn fun a ha => ?_
   set b : ℕ → R := fun n => (List.ofFn fun i : Fin n => a i).prod with hb
   have hstep : ∀ n, b (n + 1) = b n * a n := by
     intro n
@@ -610,8 +611,9 @@ a ring is left perfect **iff** every left module has a projective cover. -/
 theorem isLeftPerfectRing_iff_hasEnoughProjectiveCovers :
     IsLeftPerfectRing R ↔ HasEnoughProjectiveCovers R :=
   ⟨IsLeftPerfectRing.hasEnoughProjectiveCovers, fun h =>
-    ⟨isSemisimpleRing_quotient_jacobson_of_hasEnoughProjectiveCovers h,
-      isLeftTNilpotent_jacobson_of_hasEnoughProjectiveCovers h⟩⟩
+    { toIsSemilocalRing :=
+        ⟨isSemisimpleRing_quotient_jacobson_of_hasEnoughProjectiveCovers h⟩,
+      isLeftTNilpotent := isLeftTNilpotent_jacobson_of_hasEnoughProjectiveCovers h }⟩
 
 end SemisimpleFromCovers
 
@@ -775,7 +777,7 @@ theorem projective_quotient_bassKer (h : IsLeftPerfectRing R) (a : ℕ → R) :
   have hbot : LinearMap.ker θ = ⊥ := by
     by_contra hne
     have hnt : Nontrivial ↥(LinearMap.ker θ) := Submodule.nontrivial_iff_ne_bot.mpr hne
-    refine smul_top_ne_top_of_isLeftTNilpotent (M := ↥(LinearMap.ker θ)) h.2 ?_
+    refine smul_top_ne_top_of_isLeftTNilpotent (M := ↥(LinearMap.ker θ)) h.isLeftTNilpotent ?_
     refine eq_top_iff.mpr fun w _ => ?_
     have hw : (LinearMap.ker θ).subtype w ∈ Submodule.map (LinearMap.ker θ).subtype
         (Ring.jacobson R • (⊤ : Submodule R ↥(LinearMap.ker θ))) := by
@@ -957,7 +959,8 @@ theorem IsDCCPrincipalRight.isSemisimpleRing_quotient_jacobson (h : IsDCCPrincip
 With `IsLeftPerfectRing.isDCCPrincipalRight` this closes the loop (1) ⟺ (3) ⟺ (4). -/
 theorem IsDCCPrincipalRight.isLeftPerfectRing (h : IsDCCPrincipalRight R) :
     IsLeftPerfectRing R :=
-  ⟨h.isSemisimpleRing_quotient_jacobson, isLeftTNilpotent_jacobson_of_isDCCPrincipalRight h⟩
+  { toIsSemilocalRing := ⟨h.isSemisimpleRing_quotient_jacobson⟩,
+    isLeftTNilpotent := isLeftTNilpotent_jacobson_of_isDCCPrincipalRight h }
 
 /-- DCC on principal right ideals plus a *nilpotent* (not merely T-nilpotent) radical is exactly
 semiprimarity. -/

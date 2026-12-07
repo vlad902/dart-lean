@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_16.Def
 public import DartLean.Slop.RingProperties.P_17.Def
 public import DartLean.RingProperties.P_76.Def
+public import DartLean.Slop.FPF.DuoBezoutFPF
 
 @[expose] public section
 
@@ -54,12 +55,6 @@ theorem fullyPrime_of_chain (hsp : P_16 R)
     convert hba (r * s) using 1
     simp only [mul_assoc]
 
-/-- Uniserial (L) makes principal left ideals comparable. -/
-theorem chain_of_P_76 (h : P_76.toPred R) (a b : R) : (∃ s, s * b = a) ∨ (∃ s, s * a = b) := by
-  rcases h (Ideal.span {a}) (Ideal.span {b}) with hle | hle
-  · exact Or.inl (Ideal.mem_span_singleton'.mp (hle (Ideal.mem_span_singleton_self a)))
-  · exact Or.inr (Ideal.mem_span_singleton'.mp (hle (Ideal.mem_span_singleton_self b)))
-
 end FullyPrimeChain
 
 open FullyPrimeChain
@@ -70,12 +65,12 @@ variable {R : Type u} [Ring R]
 uniserial ring on the left ⟹ fully prime.* -/
 @[dart_ring_theorem]
 theorem T_100783 : P_16 R ∧ P_76.left R → P_17 R :=
-  fun ⟨hsp, h⟩ ↦ fullyPrime_of_chain hsp (chain_of_P_76 h)
+  fun ⟨hsp, h⟩ ↦ fullyPrime_of_chain hsp (DartLean.DuoBezoutFPF.leftChain_elem h)
 
 /-- **T_100783, mirror** (side codes `0:16 ∧ 3:76 ⟹ 0:17`). -/
 theorem T_100783_right : P_16 R ∧ P_76.right R → P_17 R := fun ⟨hsp, h⟩ ↦
   (SymmetricRingProperty.symmetric_iff' R P_17).mpr
     (fullyPrime_of_chain ((SymmetricRingProperty.symmetric_iff' R P_16).mp hsp)
-      (chain_of_P_76 h))
+      (DartLean.DuoBezoutFPF.leftChain_elem h))
 
 end DartLean

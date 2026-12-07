@@ -52,7 +52,7 @@ theorem exists_isCompl_of_fg_le_socle
     (Submodule.inclusion hPsoc) (Submodule.inclusion_injective _)
   have hpcompl : IsCompl P (Ideal.span {1 - e}) := by
     rw [show P = Ideal.span {e} from heT]
-    exact isCompl_span_singleton_idempotent he
+    exact IsIdempotentElem.isCompl_span_singleton_one_sub he
   let H := Submodule.comap P.subtype I
   obtain ⟨D, hD⟩ := exists_isCompl H
   let g : P →ₗ[A] I :=

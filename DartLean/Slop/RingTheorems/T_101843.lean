@@ -43,7 +43,7 @@ private theorem isUnit_of_regular_diagonal (hIN : P_106.left R) (hS : P_101.left
     have hta : t * a ∈ J := (Ring.jacobson R).mul_mem_right _ ht
     have hz : y * (1 - t * a) = 0 := by
       rw [mul_sub, mul_one, ← mul_assoc, ← ha, sub_self]
-    exact (isUnit_one_sub_of_mem_jacobson hta).mul_left_eq_zero.mp hz
+    exact (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hta).mul_left_eq_zero.mp hz
   have hf0 : f = 0 := by
     by_contra hf0
     have hspan : (Ideal.span {f} : Ideal R) ≠ ⊥ := by simpa using hf0
@@ -99,7 +99,7 @@ private theorem regular_units (h25 : P_25 R) (hIN : P_106.left R) (hS : P_101.le
   have ht : t ∈ J := Ideal.Quotient.eq_zero_iff_mem.mp (by
     dsimp [t]
     rw [map_mul, map_mul, hwbar, ← map_mul, hfe, map_zero, zero_mul])
-  have hB := isUnit_one_sub_of_mem_jacobson hb
+  have hB := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hb
   have hwt : w * (1 - b) = e + t := by
     have hwb : w * b = b := by
       dsimp [b]

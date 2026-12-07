@@ -31,7 +31,7 @@ private theorem exists_relative_closure (hcs : IsCSRing R) {g : R}
       IsEssentialIn N (Ideal.span {q}) := by
   let D : Ideal R := Ideal.span {1 - g}
   let G : Ideal R := Ideal.span {g}
-  have hcompl : IsCompl G D := isCompl_span_singleton_idempotent hg
+  have hcompl : IsCompl G D := IsIdempotentElem.isCompl_span_singleton_one_sub hg
   obtain ⟨e, he, hE⟩ := exists_idem_isEssentialIn hcs (N ⊔ D)
   have hde : (1 - g) * e = 1 - g :=
     span_fix he (hE.le (Submodule.mem_sup_right (Ideal.mem_span_singleton_self _)))

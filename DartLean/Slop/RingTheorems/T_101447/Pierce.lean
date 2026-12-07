@@ -182,7 +182,7 @@ theorem exists_full_radical_and_annL (h : Hyp0 R) {a x : R} (hax : NonDuoOn a x 
           x * (1 - f) * (j * c) = (x * j * c) * (1 - f) := by
             rw [mul_assoc, hf.one_sub.comm (j * c)]; noncomm_ring
           _ = x * (1 - f) := by rw [← hc, mul_assoc, hf.one_sub.mul_self]
-      exact (isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right c hjJ')).mul_left_eq_zero.mp hc'
+      exact (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right c hjJ')).mul_left_eq_zero.mp hc'
     have hf0 : 1 - f = 0 := hax (1 - f) hf.one_sub (mul_one _) ⟨0, by
       rw [mul_zero, sub_zero, mul_assoc, hz, mul_zero]⟩
     exact (sub_eq_zero.mp hf0).symm
@@ -241,7 +241,7 @@ theorem annR_annL_eq_centralNil (h : Hyp0 R) {j : R} (hjJ : j ∈ Ring.jacobson 
           _ = b * (1 - e) * j * c := by rw [mul_assoc (b * j), ← he.one_sub.comm c, ← mul_assoc, he.one_sub.mid b j]
           _ = _ := by rw [hbe]
       rw [mul_sub, mul_one, ← mul_assoc, ← hh', sub_self]
-    have ha0 := (isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right c hjJ)).mul_left_eq_zero.mp hbc
+    have ha0 := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_right c hjJ)).mul_left_eq_zero.mp hbc
     rw [he.split a, ha0, add_zero]
     exact hae
   · intro a ha

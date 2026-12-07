@@ -39,7 +39,7 @@ theorem exists_mul_eq [IsDedekindFiniteMonoid S] (hb : IsBezout R) (f : R →+* 
   have hb0 : f b = 0 := by
     have hsa := mul_eq_one_symm has
     rw [← mul_one (f b), ← hsa, ← mul_assoc, hb', zero_mul]
-  have hu : IsUnit (1 - b * t) := DartLean.isUnit_one_sub_of_mem_jacobson
+  have hu : IsUnit (1 - b * t) := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     (hker _ (by rw [map_mul, hb0, zero_mul]))
   refine ⟨↑hu.unit⁻¹ * b * s, by simp [hb0], ?_⟩
   have h : (1 - b * t) * m = (b * s) * d := by

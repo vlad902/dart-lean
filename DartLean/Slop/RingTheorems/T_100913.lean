@@ -202,7 +202,7 @@ theorem P_110_left_of_isReduced (hd : P_104.left R) (hf : P_85.left R) : P_110.l
     eq_zero_of_central hc' hx (by rw [sub_mul, one_mul, hax, sub_self])
       (B.mul_mem_left _ (hLB hl)) (by rw [← mul_assoc, he.one_sub.eq])
   have hspanB : (Ideal.span {a} : Ideal R) ≤ B := (Ideal.span_singleton_le_iff_mem B).mpr haB
-  refine ⟨Ideal.span {a}, ⟨_, isCompl_span_singleton_idempotent he⟩, fun l hl => ?_,
+  refine ⟨Ideal.span {a}, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub he⟩, fun l hl => ?_,
     fun K hK hK0 => hLess.2 K (hK.trans hspanB) hK0⟩
   have hl' : l = l * a := by
     have := h1aL l hl

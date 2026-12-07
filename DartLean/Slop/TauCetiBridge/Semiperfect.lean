@@ -1,13 +1,17 @@
 module
 
 public import DartLean.Slop.ChainConditions.LocalIdempotents
+public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.RingProperties.P_74.Def
+public import DartLean.Slop.RingProperties.P_82.Def
+public import DartLean.Slop.RingProperties.P_97.Def
 public import TauCeti.RingTheory.CentralIdempotent
 public import TauCeti.RingTheory.Ideal.Primitive
 public import TauCeti.RingTheory.Idempotents.Corner.Jacobson
+public import TauCeti.RingTheory.Jacobson.Semilocal
 public import TauCeti.RingTheory.Jacobson.Semiperfect
 
 
@@ -101,5 +105,26 @@ theorem P_38_iff_centralIdempotents :
       (TauCeti.mul_comm_of_mem_centralIdempotents he),
     fun h e he hc => h e (TauCeti.mem_centralIdempotents.mpr
       ⟨he, Subring.mem_center_iff.mpr fun x => (hc x).symm⟩)⟩
+
+/-- DaRT's `P_24` ("semilocal") is Tau Ceti's `IsSemilocalRing`: both say that the radical
+quotient is a semisimple ring, one phrased as Artinian, the other as semisimple. -/
+theorem P_24_iff_tc : P_24 R ↔ TauCeti.IsSemilocalRing R :=
+  (isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.symm).trans
+    (TauCeti.isSemilocalRing_iff R).symm
+
+/-- DaRT's `P_97.left` ("T-nilpotent radical") is Tau Ceti's `IsLeftTNilpotent` on `J(R)`. -/
+theorem P_97_left_iff_tc :
+    P_97.left R ↔ TauCeti.IsLeftTNilpotent (Ring.jacobson R : Set R) :=
+  isLeftTNilpotent_iff_old.symm.trans isLeftTNilpotent_iff_tc
+
+/-- Our `IsLeftPerfectRing` is Tau Ceti's class. -/
+theorem isLeftPerfectRing_iff_tc : IsLeftPerfectRing R ↔ TauCeti.IsLeftPerfectRing R := Iff.rfl
+
+/-- DaRT's `P_82.left` ("left perfect") is Tau Ceti's `IsLeftPerfectRing`. -/
+theorem P_82_left_iff_tc : P_82.left R ↔ TauCeti.IsLeftPerfectRing R :=
+  ⟨fun ⟨h24, hT⟩ =>
+      { toIsSemilocalRing := P_24_iff_tc.mp h24, isLeftTNilpotent := P_97_left_iff_tc.mp hT },
+    fun h =>
+      ⟨P_24_iff_tc.mpr h.toIsSemilocalRing, P_97_left_iff_tc.mpr h.isLeftTNilpotent⟩⟩
 
 end DartLean

@@ -70,7 +70,7 @@ theorem false_of_chain {J : Ideal R} (hT : IsLeftTNilpotent J)
         rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
         simp
       rw [ih, hlast, hx (n + 1), hc (n + 1), mul_assoc]
-  obtain ⟨n, hn⟩ := hT c hcJ
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) c hcJ
   exact h0 (by rw [key n, hn, zero_mul])
 
 /-- In a left duo ring, `x b = c x` gives `x bʲ = cʲ x`. -/
@@ -182,7 +182,8 @@ theorem P_88_right_of_P_84_left_of_P_82_left (h84 : P_84.left R) (h82 : P_82.lef
     (fun i => ((hco.idem i).Corner)ᵐᵒᵖ) eop fun i => ?_
   obtain ⟨_, hlocal⟩ := isLocalIdempotent_iff.mp (hloc i)
   have h82c : P_82.left (hco.idem i).Corner := MP_7_P_82 (hco.idem i) h82
-  exact P_88_right_of_isLocalRing (MP_7_P_84 (hco.idem i) h84) h82c.2
+  exact P_88_right_of_isLocalRing (MP_7_P_84 (hco.idem i) h84)
+    (isLeftTNilpotent_iff_old.mpr h82c.2)
 
 /-- A coatom of the submodule lattice of `↥I` gives a maximal proper subideal of `I`
 (the spelled-out form in `P_176`). -/
@@ -249,14 +250,14 @@ theorem P_176_right_of_P_84_left_of_P_148_left (h84 : P_84.left R) (h148 : P_148
   have hqd := T_111 h84
   obtain ⟨h31, h97⟩ := (YuQD.P_31_and_P_97_left_iff_P_148_left hqd).mpr h148
   have hred := YuQD.isReduced_quotient_jacobson_of_P_96_left hqd
-  have htr := transport h84 h97 hred h31
+  have htr := transport h84 (isLeftTNilpotent_iff_old.mpr h97) hred h31
   have h12 : P_12 (R ⧸ Ring.jacobson R) := ⟨h31, hred⟩
   have hmax : P_148.left (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :=
     P_148.well_defined (P50.opQuotJacobsonEquiv R) (T_386 h12).2
   intro I hI
   have hnt : Nontrivial I := Submodule.nontrivial_iff_ne_bot.mpr hI
   set N : Submodule Rᵐᵒᵖ I := Ring.jacobson Rᵐᵒᵖ • (⊤ : Submodule Rᵐᵒᵖ I) with hN
-  have hNtop : N ≠ ⊤ := smul_top_ne_top h97 htr I hI
+  have hNtop : N ≠ ⊤ := smul_top_ne_top (isLeftTNilpotent_iff_old.mpr h97) htr I hI
   have hnt' : Nontrivial (I ⧸ N) := Submodule.Quotient.nontrivial_iff.mpr hNtop
   have htors : Module.IsTorsionBySet Rᵐᵒᵖ (I ⧸ N) (Ring.jacobson Rᵐᵒᵖ : Set Rᵐᵒᵖ) := by
     rw [Module.isTorsionBySet_quotient_iff]

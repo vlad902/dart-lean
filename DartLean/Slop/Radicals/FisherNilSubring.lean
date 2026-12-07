@@ -298,7 +298,7 @@ theorem isNilpotent_of_isLeftTNilpotent (hacc : P_89.left R) (I : Ideal R) [I.Is
 /-- A nil left ideal that is not left T-nilpotent has an infinite chain starting at `1`. -/
 theorem hasChain_one_of_not (I : Ideal R) (hT : ¬ IsLeftTNilpotent I) :
     HasChain (I : Set R) 1 := by
-  unfold IsLeftTNilpotent at hT
+  rw [isLeftTNilpotent_iff_old] at hT
   push Not at hT
   obtain ⟨f, hfI, hf⟩ := hT
   refine ⟨f, hfI, fun n => ?_⟩

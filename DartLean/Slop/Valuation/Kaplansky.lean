@@ -5,6 +5,7 @@ public import DartLean.Slop.Modules.QuotientModuleBridge
 public import DartLean.Slop.RingProperties.P_165.Def
 public import Mathlib.RingTheory.Valuation.ValuationRing
 public import Mathlib.Algebra.Module.Injective
+public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 
 @[expose] public section
 
@@ -865,20 +866,11 @@ section Quotients
 
 variable {S : Type u} [CommRing S]
 
-theorem preValuationRing_quotient [PreValuationRing S] (I : Ideal S) :
-    PreValuationRing (S ⧸ I) := by
-  refine ⟨fun a b => ?_⟩
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective a
-  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective b
-  obtain ⟨c, hc | hc⟩ := PreValuationRing.cond x y
-  · exact ⟨Ideal.Quotient.mk I c, Or.inl (by rw [← map_mul, hc])⟩
-  · exact ⟨Ideal.Quotient.mk I c, Or.inr (by rw [← map_mul, hc])⟩
-
 /-- Being an almost maximal valuation ring passes to quotients. -/
 theorem IsAlmostMaximalValuation.quotient (h : IsAlmostMaximalValuation S) (I : Ideal S) :
     IsAlmostMaximalValuation (S ⧸ I) := by
   have hpv : PreValuationRing S := PreValuationRing.iff_ideal_total.mpr ⟨fun A B => h.1 A B⟩
-  have hpvq : PreValuationRing (S ⧸ I) := preValuationRing_quotient I
+  have hpvq : PreValuationRing (S ⧸ I) := TauCeti.PreValuationRing.instPreValuationRingQuotientIdeal_tauCeti I
   refine ⟨fun A B => ideal_le_total _ A B, fun J hJ => ?_⟩
   set J₀ := J.comap (Ideal.Quotient.mk I) with hJ₀
   have hIJ : I ≤ J₀ := by
@@ -1003,7 +995,7 @@ theorem isSumOfCyclics_of_span_range : ∀ (n : ℕ) (S : Type u) [CommRing S],
     have htor : Module.IsTorsionBySet S M I := Module.isTorsionBySet_annihilator S M
     let : Module (S ⧸ I) M := htor.module
     have : IsScalarTower S (S ⧸ I) M := htor.isScalarTower
-    have hQpv : PreValuationRing (S ⧸ I) := preValuationRing_quotient I
+    have hQpv : PreValuationRing (S ⧸ I) := TauCeti.PreValuationRing.instPreValuationRingQuotientIdeal_tauCeti I
     have hQam : IsAlmostMaximalValuation (S ⧸ I) := IsAlmostMaximalValuation.quotient hS I
     have hIne : I ≠ ⊤ := by
       intro h

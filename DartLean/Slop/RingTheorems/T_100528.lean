@@ -326,7 +326,7 @@ theorem P_94_left_of_P_25_of_P_79_left (h25 : P_25 R) (h79 : P_79.{u}.left R) :
         ← hc, smul_smul]
       exact ⟨fun h => by rw [h, zero_smul], fun h => hann _ h⟩
     have hJ' : y * c ∈ Ring.jacobson R := (Ring.jacobson R).mul_mem_left y hcJ
-    obtain ⟨w, hw⟩ := isUnit_one_sub_of_mem_jacobson hJ'
+    obtain ⟨w, hw⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ'
     have hxa : x * a = (w : R) := by rw [hw]; rw [← h1]; abel
     have hg : ((w⁻¹ : Rˣ) * x) * a = 1 := by rw [mul_assoc, hxa, Units.inv_mul]
     have hd'ι : d' = ι ((w⁻¹ : Rˣ) * x) := by

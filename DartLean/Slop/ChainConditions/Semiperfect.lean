@@ -2,6 +2,7 @@ module
 
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.RingTheory.Idempotents.Projective
+public import TauCeti.RingTheory.Jacobson.LeftPerfect
 public import DartLean.Slop.Modules.Superfluous
 public import TauCeti.Algebra.Module.ProjectiveCover.Basic
 
@@ -13,11 +14,11 @@ universe u v
 
 /-! # Semiperfect and left perfect rings
 
-Mathlib knows nothing about semiperfect or (Bass) perfect rings.  Tau Ceti has the class
-`TauCeti.IsSemiperfectRing` (bridged to `IsSemiperfectRing` below in
-`DartLean/Slop/TauCetiBridge/Semiperfect.lean`) but no perfect rings.  This file supplies the
-definitions, the elementary implications between them, and the first genuinely non-formal theorem
-of the layer:
+Mathlib knows nothing about semiperfect or (Bass) perfect rings.  Tau Ceti has the classes
+`TauCeti.IsSemiperfectRing` and `TauCeti.IsLeftPerfectRing` (bridged below and in
+`DartLean/Slop/TauCetiBridge/Semiperfect.lean`), and `IsLeftPerfectRing` is an abbreviation of
+the latter.  This file supplies the elementary implications between the notions and the first
+genuinely non-formal theorem of the layer:
 over a semiperfect ring every simple left module has a projective cover, with an explicit
 idempotent producing it.
 
@@ -48,9 +49,8 @@ def IsSemiperfectRing : Prop :=
 
 /-- A ring is **left perfect** if `R ⧸ J(R)` is semisimple and `J(R)` is left T-nilpotent
 (Bass; Lam, *FCNR*, (23.18), mirrored).  This is `P_82.left` up to
-`isLeftPerfectRing_iff_isArtinianRing`. -/
-def IsLeftPerfectRing : Prop :=
-  IsSemisimpleRing (R ⧸ Ring.jacobson R) ∧ IsLeftTNilpotent (Ring.jacobson R)
+`isLeftPerfectRing_iff_isArtinianRing`, and it is `TauCeti.IsLeftPerfectRing`. -/
+abbrev IsLeftPerfectRing : Prop := TauCeti.IsLeftPerfectRing R
 
 end Defs
 
@@ -72,8 +72,14 @@ theorem isSemisimpleRing_quotient_jacobson_iff_isArtinianRing :
 /-- `IsLeftPerfectRing` unfolded into DART's `P_82.left` shape. -/
 theorem isLeftPerfectRing_iff_isArtinianRing :
     IsLeftPerfectRing R ↔
-      IsArtinianRing (R ⧸ Ring.jacobson R) ∧ IsLeftTNilpotent (Ring.jacobson R) :=
-  and_congr_left' isSemisimpleRing_quotient_jacobson_iff_isArtinianRing
+      IsArtinianRing (R ⧸ Ring.jacobson R) ∧ IsLeftTNilpotent (Ring.jacobson R) := by
+  constructor
+  · intro h
+    exact ⟨isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mp h.isSemisimpleRing,
+      h.isLeftTNilpotent⟩
+  · rintro ⟨hart, hT⟩
+    refine { toIsSemilocalRing :=
+        ⟨isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr hart⟩, isLeftTNilpotent := hT }
 
 /-- `IsSemiperfectRing` unfolded into DART's `P_25 = P_24 ∧ P_26` shape. -/
 theorem isSemiperfectRing_iff_isArtinianRing :
@@ -88,14 +94,6 @@ theorem idempotentsLiftModJacobson_iff :
         ∃ e : R, IsIdempotentElem e ∧
           Ideal.Quotient.mk (Ring.jacobson R) e = Ideal.Quotient.mk (Ring.jacobson R) x := by
   simp only [IdempotentsLiftModJacobson, IsIdempotentElem, ← map_mul, Ideal.Quotient.eq]
-
-/-- A left T-nilpotent ideal is nil (apply the definition to a constant sequence).
-Lam, *FCNR*, (23.14). -/
-theorem IsLeftTNilpotent.isNilpotent {J : Ideal R} (hT : IsLeftTNilpotent J) {a : R}
-    (ha : a ∈ J) : IsNilpotent a := by
-  obtain ⟨n, hn⟩ := hT (fun _ => a) (fun _ => ha)
-  refine ⟨n + 1, ?_⟩
-  rw [← hn, List.ofFn_const, List.prod_replicate]
 
 /-- A product of `n` elements of an ideal `J`, taken in index order, lies in `J ^ n`. -/
 theorem prod_ofFn_mem_pow {J : Ideal R} {f : ℕ → R} (hf : ∀ i, f i ∈ J) (n : ℕ) :
@@ -113,7 +111,7 @@ theorem prod_ofFn_mem_pow {J : Ideal R} {f : ℕ → R} (hf : ∀ i, f i ∈ J) 
 theorem isLeftTNilpotent_of_isNilpotent {J : Ideal R} (h : IsNilpotent J) :
     IsLeftTNilpotent J := by
   obtain ⟨n, hn⟩ := h
-  intro f hf
+  refine isLeftTNilpotent_of_forall_ofFn fun f hf => ?_
   refine ⟨n, ?_⟩
   have hmem := prod_ofFn_mem_pow hf (n + 1)
   rw [Submodule.pow_succ, hn, Submodule.zero_eq_bot, Submodule.bot_mul] at hmem
@@ -121,8 +119,8 @@ theorem isLeftTNilpotent_of_isNilpotent {J : Ideal R} (h : IsNilpotent J) :
 
 /-- **A semiprimary ring is left perfect.**  Lam, *FCNR*, (23.19). -/
 theorem IsSemiprimaryRing.isLeftPerfectRing [IsSemiprimaryRing R] : IsLeftPerfectRing R :=
-  ⟨IsSemiprimaryRing.isSemisimpleRing, isLeftTNilpotent_of_isNilpotent
-    IsSemiprimaryRing.isNilpotent⟩
+  { toIsSemilocalRing := ⟨IsSemiprimaryRing.isSemisimpleRing⟩,
+    isLeftTNilpotent := isLeftTNilpotent_of_isNilpotent IsSemiprimaryRing.isNilpotent }
 
 /-- **Idempotents lift modulo a nil Jacobson radical.**  Lam, *FCNR*, (21.28); in Mathlib this is
 `exists_isIdempotentElem_eq_of_ker_isNilpotent`, which asks only that the *kernel* be nil. -/
@@ -137,7 +135,8 @@ theorem idempotentsLiftModJacobson_of_nil (h : ∀ y ∈ Ring.jacobson R, IsNilp
 /-- **A left perfect ring is semiperfect.**  Lam, *FCNR*, (23.19): left T-nilpotence of `J(R)`
 makes it nil, and idempotents lift along a nil ideal. -/
 theorem IsLeftPerfectRing.isSemiperfectRing (h : IsLeftPerfectRing R) : IsSemiperfectRing R :=
-  ⟨h.1, idempotentsLiftModJacobson_of_nil fun _ hy => h.2.isNilpotent hy⟩
+  ⟨h.isSemisimpleRing, idempotentsLiftModJacobson_of_nil fun _ hy =>
+    TauCeti.IsLeftTNilpotent.isNilpotent h.isLeftTNilpotent hy⟩
 
 /-- A semiprimary ring is semiperfect. -/
 theorem IsSemiprimaryRing.isSemiperfectRing [IsSemiprimaryRing R] : IsSemiperfectRing R :=
@@ -146,7 +145,10 @@ theorem IsSemiprimaryRing.isSemiperfectRing [IsSemiprimaryRing R] : IsSemiperfec
 /-- A semisimple ring is left perfect (its radical is `⊥`). -/
 theorem IsSemisimpleRing.isLeftPerfectRing [IsSemisimpleRing R] : IsLeftPerfectRing R := by
   have hbot : Ring.jacobson R = ⊥ := IsSemisimpleRing.jacobson_eq_bot R
-  refine ⟨isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr inferInstance, ?_⟩
+  have hsemilocal : TauCeti.IsSemilocalRing R :=
+    TauCeti.IsSemilocalRing.mk
+      (isSemisimpleRing_quotient_jacobson_iff_isArtinianRing.mpr inferInstance)
+  refine { toIsSemilocalRing := hsemilocal, isLeftTNilpotent := ?_ }
   exact isLeftTNilpotent_of_isNilpotent
     ⟨1, by rw [Submodule.pow_one, hbot, Submodule.zero_eq_bot]⟩
 
@@ -322,7 +324,7 @@ module `P`, finitely generated or not.  Lam, *FCNR*, (24.11)(1), T-nilpotent cas
 theorem IsLeftPerfectRing.isProjectiveCover_mkQ_jacobson_smul_top (h : IsLeftPerfectRing R)
     (P : Type v) [AddCommGroup P] [Module R P] [Module.Projective R P] :
     TauCeti.IsProjectiveCover (Submodule.mkQ (Ring.jacobson R • (⊤ : Submodule R P))) :=
-  TauCeti.isProjectiveCover_mkQ_iff.mpr (isSuperfluous_smul_top_of_isLeftTNilpotent h.2)
+  TauCeti.isProjectiveCover_mkQ_iff.mpr (TauCeti.IsLeftTNilpotent.isSuperfluous_smul_top h.isLeftTNilpotent)
 
 /-- Over a **semiperfect** ring, `P ↠ P ⧸ J(R) P` is a projective cover for every finitely
 generated projective module `P`.  Lam, *FCNR*, (24.11)(1), finitely generated case. -/

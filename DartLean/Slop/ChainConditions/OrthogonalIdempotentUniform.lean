@@ -58,7 +58,7 @@ theorem isUniformSum_span_add {e f : R} (he : IsIdempotentElem e) (hf : IsIdempo
     have hsplit : z = z * e + z * f := by rw [← mul_add, hz]
     rw [hsplit]
     exact Submodule.add_mem_sup hze hzf
-  · exact span_singleton_le_of_mul_eq hs (by rw [mul_add, he.eq, hef, add_zero])
-  · exact span_singleton_le_of_mul_eq hs (by rw [mul_add, hf.eq, hfe, zero_add])
+  · exact DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [mul_add, he.eq, hef, add_zero])
+  · exact DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [mul_add, hf.eq, hfe, zero_add])
 
 end DartLean

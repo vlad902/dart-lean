@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.Rings.R_39.Basic
 public import DartLean.Slop.Regular.VonNeumannRegular
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -160,6 +161,6 @@ theorem R_39_isLeftRickart : P_72.left (R_39 prm) := by
   obtain ⟨f, hfidem, hfeq⟩ := R_39.exists_isIdempotentElem_ker a n b
   refine ⟨Ideal.span {1 - f}, ?_⟩
   rw [hfeq]
-  exact isCompl_span_singleton_idempotent hfidem
+  exact IsIdempotentElem.isCompl_span_singleton_one_sub hfidem
 
 end DartLean

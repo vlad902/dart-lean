@@ -49,7 +49,7 @@ branching tree of nonzero words in a finite generating set. See `DartLean/Slop/D
 theorem T_226_isNilpotent_jacobson_left (hdist : P_104.left R) (hperf : P_82.left R) :
     IsNilpotent (Ring.jacobson R) :=
   isNilpotent_jacobson_of_distrib_of_isLeftTNilpotent hdist
-    (T_226_isSemisimpleRing_of_perfect (Or.inl hperf)) hperf.2
+    (T_226_isSemisimpleRing_of_perfect (Or.inl hperf)) (isLeftTNilpotent_iff_old.mpr hperf.2)
 
 /-- **`LOG_000226`, the nilpotency half, in all four side combinations.**
 
@@ -69,15 +69,15 @@ theorem T_226_isNilpotent_jacobson (hdist : P_104.left R ∨ P_104.right R)
   rcases hdist with hd | hd
   · refine isNilpotent_jacobson_of_distrib hd hss ?_
     rcases hperf with hp | hp
-    · exact Or.inl hp.2
-    · exact Or.inr (isRightTNilpotent_jacobson_of_op R hp.2)
+    · exact Or.inl (isLeftTNilpotent_iff_old.mpr hp.2)
+    · exact Or.inr (isRightTNilpotent_jacobson_of_op R (isLeftTNilpotent_iff_old.mpr hp.2))
   · refine (_root_.TauCeti.Ring.isNilpotent_jacobson_mulOpposite_iff R).mp ?_
     have hssop : IsSemisimpleRing (Rᵐᵒᵖ ⧸ Ring.jacobson Rᵐᵒᵖ) :=
       (_root_.TauCeti.Ring.isSemisimpleRing_quotient_jacobson_mulOpposite_iff R).mpr hss
     refine isNilpotent_jacobson_of_distrib hd hssop ?_
     rcases hperf with hp | hp
-    · exact Or.inr (isRightTNilpotent_jacobson_mulOpposite R hp.2)
-    · exact Or.inl hp.2
+    · exact Or.inr (isRightTNilpotent_jacobson_mulOpposite R (isLeftTNilpotent_iff_old.mpr hp.2))
+    · exact Or.inl (isLeftTNilpotent_iff_old.mpr hp.2)
 
 end T_226Aux
 

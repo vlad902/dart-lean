@@ -7,6 +7,7 @@ public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.Positivity.Finset
+public import DartLean.Slop.Radicals.RatHomCentral
 
 @[expose] public section
 
@@ -33,32 +34,14 @@ section Rat
 
 variable {S : Type*} [Ring S]
 
-/-- The image of a ring map out of `ℚ` is central. -/
-theorem ratHom_commute (χ : ℚ →+* S) (q : ℚ) (s : S) : χ q * s = s * χ q := by
-  have hden : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_nz
-  set c := χ (q.den : ℚ)
-  set c' := χ ((q.den : ℚ)⁻¹)
-  have hd : c * c' = 1 := by rw [← map_mul, mul_inv_cancel₀ hden, map_one]
-  have hd' : c' * c = 1 := by rw [← map_mul, inv_mul_cancel₀ hden, map_one]
-  have hc : ∀ t : S, c * t = t * c := fun t => by
-    simp only [c, map_natCast]; exact (Nat.cast_commute _ _)
-  have hinv : c' * s = s * c' := by
-    calc c' * s = c' * s * (c * c') := by rw [hd, mul_one]
-      _ = c' * (c * s) * c' := by rw [hc s]; simp only [mul_assoc]
-      _ = s * c' := by rw [← mul_assoc, hd', one_mul]
-  have hq : q = (q.num : ℚ) * (q.den : ℚ)⁻¹ := by rw [← div_eq_mul_inv, Rat.num_div_den]
-  rw [hq, map_mul, map_intCast]
-  change (q.num : S) * c' * s = s * ((q.num : S) * c')
-  rw [mul_assoc, hinv, ← mul_assoc, (Int.cast_commute q.num s).eq, mul_assoc]
-
 /-- The ring map `A8 → S` sending `xᵢ ↦ g i`, for a ring `S` receiving a map from `ℚ`. -/
 noncomputable def liftA8 (χ : ℚ →+* S) (g : Fin 8 → S) : A8 →+* S :=
-  letI : Algebra ℚ S := χ.toAlgebra' (ratHom_commute χ)
+  letI : Algebra ℚ S := χ.toAlgebra' (DartLean.rat_commute χ)
   (FreeAlgebra.lift ℚ g : A8 →ₐ[ℚ] S).toRingHom
 
 theorem liftA8_ι (χ : ℚ →+* S) (g : Fin 8 → S) (i : Fin 8) :
     liftA8 χ g (FreeAlgebra.ι ℚ i) = g i := by
-  let _ : Algebra ℚ S := χ.toAlgebra' (ratHom_commute χ)
+  let _ : Algebra ℚ S := χ.toAlgebra' (DartLean.rat_commute χ)
   exact FreeAlgebra.lift_ι_apply g i
 
 theorem liftA8_algebraMap (χ : ℚ →+* S) (g : Fin 8 → S) (q : ℚ) :

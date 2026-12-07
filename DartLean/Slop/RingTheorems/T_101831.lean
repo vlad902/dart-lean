@@ -100,7 +100,7 @@ private theorem mem_span_of_finite_detector (hc : P_92.left R) {ι : Type*} [Fin
     rw [← mul_assoc, hbe]
     exact Ideal.subset_span (Set.mem_range_self _)
   have hbmul : op (b * unop t) ∈ I := hmul ht
-  have hu := isUnit_one_sub_of_mem_jacobson hJ
+  have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   obtain ⟨u, hu⟩ := hu
   have hbu : b * (u : R) = b * unop t := by rw [hu, mul_sub, mul_one, mul_sub, hbe, sub_sub_cancel]
   have hbu' : op (b * (u : R)) ∈ I := hbu ▸ hbmul

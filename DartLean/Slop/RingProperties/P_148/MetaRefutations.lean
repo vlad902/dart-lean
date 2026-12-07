@@ -92,7 +92,7 @@ theorem P_148_qWitness : P_148.left QWitness.{u} := by
   intro M _ _ hnt
   have _ : Nontrivial M := hnt
   refine exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent
-    QWitness.quotient_jacobson_isArtinianRing (fun f hf => ⟨0, ?_⟩) M
+    QWitness.quotient_jacobson_isArtinianRing (isLeftTNilpotent_of_forall_ofFn fun f hf => ⟨0, ?_⟩) M
   have h0 : f 0 = 0 := by
     have h := hf 0
     rw [QWitness.jacobson_eq_bot, Ideal.mem_bot] at h
@@ -115,7 +115,8 @@ theorem not_MP_6_P_148.{v} : ¬ MP_6.{v} P_148 := fun h =>
     intro M _ _ hnt
     have : IsArtinianRing (PiNilIndex.NilFactor.{v} i ⧸ Ring.jacobson (PiNilIndex.NilFactor.{v} i)) :=
       isArtinian_of_finite
-    exact exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent this (P_97_nilFactor i) M))
+    exact exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent this
+      (isLeftTNilpotent_iff_old.mpr (P_97_nilFactor i)) M))
 
 /-- **`MP_13` (`I`-adic completion) is FALSE for `P_148` (max ring).**  DART-unrecorded.  The
 perfect ring `R = ℚ[x₀, x₁, …] ⧸ (xᵢxⱼ (i ≠ j), xᵢ^{i(i+1)+1})` of
@@ -130,7 +131,7 @@ theorem not_MP_13_P_148.{v} : ¬ MP_13.{v} P_148 := by
     dsimp [P_148, RingProperty.left]
     intro M _ _ hnt
     exact exists_isCoatom_of_isArtinianQuotient_of_isLeftTNilpotent
-      R_100198.P_82_left_R.1 R_100198.P_82_left_R.2 M
+      R_100198.P_82_left_R.1 (isLeftTNilpotent_iff_old.mpr R_100198.P_82_left_R.2) M
   obtain ⟨n, hn⟩ := T_388_mirror (P_148.well_defined
     (NCAdicCompletion.equivAdicCompletion R_100198.m) (h R_100198.m R_100198.m_ne_top hR))
     (fun _ => R_100198.z) fun _ => R_100198.z_mem_jacobson

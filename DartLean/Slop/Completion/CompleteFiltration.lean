@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Completion.AdicCompletionPowerSeries
 public import DartLean.Slop.Completion.AdicCompletionEngines
 public import Mathlib.RingTheory.PowerSeries.Trunc
+public import TauCeti.LinearAlgebra.Submodule.CompleteFiltration
 
 @[expose] public section
 
@@ -50,6 +51,11 @@ structure IsFiltComplete (I : Ideal A) (K : ℕ → Ideal A) : Prop where
   pow_le : ∀ n, I ^ n ≤ K n
   separated : ∀ x : A, (∀ n, x ∈ K n) → x = 0
   complete : ∀ x : ℕ → A, (∀ n, x (n + 1) - x n ∈ K n) → ∃ y, ∀ n, y - x n ∈ K n
+
+/-- Every `IsFiltComplete` filtration is TauCeti's `IsCompleteFiltration`. -/
+theorem IsFiltComplete.toIsCompleteFiltration {I : Ideal A} {K : ℕ → Ideal A}
+    (h : IsFiltComplete I K) : TauCeti.IsCompleteFiltration K :=
+  ⟨h.antitone, h.separated, h.complete⟩
 
 /-- The local-ring special case: `IsFiltComplete` relative to the maximal ideal. -/
 abbrev IsLocalFiltComplete (A : Type*) [CommRing A] [IsLocalRing A] (K : ℕ → Ideal A) : Prop :=

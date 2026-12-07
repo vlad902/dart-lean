@@ -45,7 +45,7 @@ theorem T_101246_left : P_73.left R ∧ P_109.left R ∧ P_110.right R → P_109
       exact ⟨⊥, ⟨⊤, isCompl_bot_top⟩, isEssentialIn_self ⊥⟩
     · exact hcs' N hN
   · obtain ⟨g, hg, hspan⟩ := hs'.exists_idempotent_span_sup he hf
-    exact ⟨_, hspan ▸ isCompl_span_singleton_idempotent hg⟩
+    exact ⟨_, hspan ▸ IsIdempotentElem.isCompl_span_singleton_one_sub hg⟩
 
 /-- **T_101246, as stated in DaRT**: right nonsingular ∧ right quasi-continuous ∧ left CS ⟹ left
 quasi-continuous. -/

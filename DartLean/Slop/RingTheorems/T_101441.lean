@@ -369,7 +369,7 @@ theorem exists_central_socle_idempotent [IsNoetherianRing R] (hsp : P_11 R) :
   obtain ⟨e, he, hs⟩ := exists_isIdempotentElem_socle hsp (IsNoetherian.noetherian _)
   have heSoc : e ∈ Ring.socle R := hs ▸ Submodule.mem_span_singleton_self e
   have hes (r : R) : e * r * e = e * r := by
-    apply (span_idem_mem he).mp
+    apply (DartLean.AraExchange.mem_span_idem he).mp
     rw [← hs]
     exact (Ring.socle R).mul_mem_right r heSoc
   have hfe (r : R) : (1 - e) * r * e = 0 := by

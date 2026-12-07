@@ -4,6 +4,7 @@ public import DartLean.Slop.Excellence.Excellence
 public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 public import DartLean.Slop.Excellence.UniversallyJapanese
 public import TauCeti.RingTheory.FiniteType.PointSeparation
+public import TauCeti.RingTheory.TensorProduct.Reduced
 
 @[expose] public section
 
@@ -68,37 +69,6 @@ Proof (via geometric reducedness, no Noether normalization):
    algebraically closed `K̄` of a reduced finite-type algebra with a reduced algebra, which is
    reduced by the Nullstellensatz (`isReduced_tensorProduct_of_isAlgClosed`). -/
 
-/-- The tensor product of a reduced finite-type algebra over an algebraically closed field with
-any reduced algebra is reduced.  This is a copy of TauCeti's
-`TauCeti.instIsReducedTensorProductOfIsAlgClosed`, whose file currently fails to build against
-this Mathlib (it uses the deprecated `TensorProduct.induction_on`). -/
-theorem isReduced_tensorProduct_of_isAlgClosed
-    (k : Type*) [Field k] [IsAlgClosed k]
-    (A : Type*) [CommRing A] [Algebra k A] [Algebra.FiniteType k A] [IsReduced A]
-    (B : Type*) [CommRing B] [Algebra k B] [IsReduced B] :
-    IsReduced (A ⊗[k] B) := by
-  classical
-  let b := Module.Free.chooseBasis k B
-  let c := b.baseChange A
-  refine ⟨fun x hx ↦ ?_⟩
-  apply c.repr.injective
-  ext i
-  simp only [map_zero, Finsupp.zero_apply]
-  apply TauCeti.eq_of_forall_algHom_apply_eq (k := k) (K := k)
-  intro f
-  let F : A ⊗[k] B →ₐ[k] B := Algebra.TensorProduct.lift
-    ((Algebra.ofId k B).comp f) (AlgHom.id k B) (fun _ _ ↦ Commute.all _ _)
-  have hcoord (z : A ⊗[k] B) : b.repr (F z) i = f (c.repr z i) := by
-    induction z using TensorProduct.inductionOn with
-    | add z z' hz hz' => simp [hz, hz']
-    | tmul a d =>
-      simp only [F, Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply,
-        Algebra.ofId_apply, AlgHom.id_apply, ← Algebra.smul_def, c,
-        Module.Basis.baseChange_repr_tmul]
-      simp [mul_comm]
-  have hzero : F x = 0 := (hx.map F).eq_zero
-  simpa [hzero] using (hcoord x).symm
-
 /-- For a finite separable field extension `L / K` and any field extension `F / K`,
 `F ⊗_K L` is reduced: it is finite and formally unramified over the field `F`. -/
 theorem isReduced_tensorProduct_of_isSeparable (K F L : Type*) [Field K] [Field F] [Field L]
@@ -138,7 +108,7 @@ theorem isReduced_tensorProduct_field_of_charZero (K E F : Type u) [Field K] [Ch
     (hF.of_injective B.val Subtype.val_injective)
   have : IsReduced (Kb ⊗[K] E) := isReduced_algebraicClosure_tensorProduct_of_perfectField K E
   have : IsReduced ((Kb ⊗[K] B) ⊗[Kb] (Kb ⊗[K] E)) :=
-    isReduced_tensorProduct_of_isAlgClosed Kb (Kb ⊗[K] B) (Kb ⊗[K] E)
+    TauCeti.instIsReducedTensorProductOfPerfectField Kb (Kb ⊗[K] B) (Kb ⊗[K] E)
   let e : (Kb ⊗[K] E) ⊗[K] B ≃ₐ[Kb] (Kb ⊗[K] B) ⊗[Kb] (Kb ⊗[K] E) :=
     (Algebra.TensorProduct.cancelBaseChange K Kb Kb (Kb ⊗[K] E) B).symm.trans
       (Algebra.TensorProduct.comm Kb _ _)

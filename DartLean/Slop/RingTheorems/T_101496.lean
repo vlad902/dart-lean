@@ -186,7 +186,7 @@ theorem exists_mul_eq_of_ann {e a : R} (he : IsPrim e)
       simp only [f, LinearMap.restrict_apply, LinearMap.mulRight_apply]
       ring
   obtain ⟨I', hI'⟩ := hC2 (Ideal.span {a * e}) (Ideal.span {e})
-    ⟨_, isCompl_span_singleton_idempotent he.1⟩ ⟨(LinearEquiv.ofBijective f hbij).symm⟩
+    ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub he.1⟩ ⟨(LinearEquiv.ofBijective f hbij).symm⟩
   have hle : (Ideal.span {a * e} : Ideal R) ≤ Ideal.span {e} := by
     rw [Ideal.span_le, Set.singleton_subset_iff]
     exact Ideal.mul_mem_left _ a (Ideal.mem_span_singleton_self e)

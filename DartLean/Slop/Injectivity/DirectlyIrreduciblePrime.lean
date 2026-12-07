@@ -69,8 +69,8 @@ theorem exists_central_isEssentialIn_of_mul_right_mem (hcs : IsCSRing R)
           show (1 - g) * g = 0 by rw [sub_mul, one_mul, hg.eq, sub_self], mul_zero, zero_mul]
     · have h2 : IsEssentialIn (A ⊔ Ideal.span {1 - g})
           ((Ideal.span {g} : Ideal R) ⊔ Ideal.span {1 - g}) :=
-        hess.sup_disjoint (isEssentialIn_self _) (isCompl_span_singleton_idempotent hg).disjoint
-      rw [(isCompl_span_singleton_idempotent hg).sup_eq_top] at h2
+        hess.sup_disjoint (isEssentialIn_self _) (IsIdempotentElem.isCompl_span_singleton_one_sub hg).disjoint
+      rw [(IsIdempotentElem.isCompl_span_singleton_one_sub hg).sup_eq_top] at h2
       exact isEssentialIn_top_iff.mp h2
   -- semiprimeness upgrades that to centrality
   have hsc' : ∀ r : R, (1 - g) * r * g = 0 := by

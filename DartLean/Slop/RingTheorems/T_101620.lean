@@ -85,7 +85,7 @@ private theorem envelope_mul_mem (h48 : P_48 R) {E : Ideal R}
     exact (Ring.jacobson R).mul_mem_right _ ((Ring.jacobson R).mul_mem_right _ (ht d hdE))
   have hzunit : z * (1 - d * g) = 0 := by
     rw [mul_sub, mul_one, ← mul_assoc, hzd, hzg', sub_self]
-  exact Ideal.mem_bot.mpr ((isUnit_one_sub_of_mem_jacobson hdg).mul_left_eq_zero.mp hzunit)
+  exact Ideal.mem_bot.mpr ((TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hdg).mul_left_eq_zero.mp hzunit)
 
 private theorem sup_span_hasIdemIdentities {E : Ideal R} (hE : HasIdemIdentities E)
     {e g : R} (he : IsIdempotentElem e) (hg : IsIdempotentElem g)

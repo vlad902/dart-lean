@@ -113,7 +113,7 @@ theorem exists_good_of_prime (hreg : IsVonNeumannRegular R)
       rw [hudef, show t * s * κ * m = t * s * (κ * m) by noncomm_ring, ← htdef, hsts]
     rw [← this, h0, zero_mul]
   have huspan : (Ideal.span {u} : Ideal R) ≤ Ideal.span {κ} :=
-    span_singleton_le_of_mul_eq hκ huκ
+    DartLean.BezoutKasch.span_le_span_of_mul_eq huκ
   have hQmem : ∀ z : R, z * u = z → z * m ∈ (Ideal.span {lam} : Ideal R) := by
     intro z hz
     refine Ideal.mem_span_singleton'.mpr ⟨z * r, ?_⟩
@@ -239,7 +239,7 @@ theorem comparable_of_disjoint (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
   · -- `R e₁` is all of `R e`
     have hspan : (Ideal.span {e} : Ideal R) = Ideal.span {e₁} :=
       le_antisymm (le_span_of_isEssentialIn hns hE he₁ hess1.le)
-        (span_singleton_le_of_mul_eq he he₁e)
+        (DartLean.BezoutKasch.span_le_span_of_mul_eq he₁e)
     have hee₁ : e * e₁ = e :=
       (TauCeti.mem_span_singleton_iff_mul_eq_self he₁).mp (hspan ▸ Ideal.mem_span_singleton_self e)
     refine Or.inl ⟨e * a, b, ?_, ?_, hbe, ?_⟩
@@ -249,7 +249,7 @@ theorem comparable_of_disjoint (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
   · -- `R e₂` is all of `R f`
     have hspan : (Ideal.span {f} : Ideal R) = Ideal.span {e₂} :=
       le_antisymm (le_span_of_isEssentialIn hns hE he₂ hess2.le)
-        (span_singleton_le_of_mul_eq hf he₂f)
+        (DartLean.BezoutKasch.span_le_span_of_mul_eq he₂f)
     have hfe₂ : f * e₂ = f :=
       (TauCeti.mem_span_singleton_iff_mul_eq_self he₂).mp (hspan ▸ Ideal.mem_span_singleton_self f)
     refine Or.inr ⟨f * b, a, ?_, ?_, haf, ?_⟩
@@ -266,6 +266,6 @@ theorem comparable_one_sub (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
     (∃ a b : R, e * a = a ∧ a * (1 - e) = a ∧ b * e = b ∧ a * b = e) ∨
       (∃ a b : R, (1 - e) * a = a ∧ a * e = a ∧ b * (1 - e) = b ∧ a * b = 1 - e) :=
   comparable_of_disjoint hreg hcs hns hprime he he.one_sub
-    (isCompl_span_singleton_idempotent he).disjoint
+    (IsIdempotentElem.isCompl_span_singleton_one_sub he).disjoint
 
 end DartLean

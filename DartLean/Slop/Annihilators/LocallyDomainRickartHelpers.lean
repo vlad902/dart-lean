@@ -10,6 +10,7 @@ public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 
@@ -208,7 +209,7 @@ theorem isCompl_ker_of_unit {a e : R} (heI : e ∈ ann a)
   obtain ⟨hidem, hspan⟩ := eq_span_of_unit heI he
   change IsCompl (ann a) _
   rw [hspan]
-  exact isCompl_span_singleton_idempotent hidem
+  exact IsIdempotentElem.isCompl_span_singleton_one_sub hidem
 
 /-- **T_100658 engine.** A locally-domain ring whose principal ideals are finitely presented is left
 Rickart. -/

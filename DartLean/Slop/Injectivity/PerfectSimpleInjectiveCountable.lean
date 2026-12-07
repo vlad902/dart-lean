@@ -141,7 +141,7 @@ theorem exists_words_eq_zero (hX : ∀ x ∈ X, x ∈ J) (hT : IsLeftTNilpotent 
       rw [List.ofFn_succ_last]
       simp only [Fin.val_castSucc, Fin.val_last]
       rw [← ih]
-  obtain ⟨n, hn⟩ := hT f fun i => hX _ (hnxtX _ (hgood i))
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) f fun i => hX _ (hnxtX _ (hgood i))
   obtain ⟨v, -, hv0, hne⟩ := hgood (n + 1) 0
   rw [List.length_eq_zero_iff] at hv0
   subst hv0
@@ -526,7 +526,7 @@ theorem P_20_of_P_107_left_of_P_82_left (h149 : P_149 R) (h107 : P_107.left R)
   have h25 : P_25 R := T_106 (Or.inl h82)
   obtain ⟨X, hXJ, hXspan⟩ := exists_fg_of_countable h107 h25 h81
   have hnil : IsNilpotent (Ring.jacobson R) := by
-    refine isNilpotent_of_fg_left hXJ h82.2 fun y hy => ?_
+    refine isNilpotent_of_fg_left hXJ (isLeftTNilpotent_iff_old.mpr h82.2) fun y hy => ?_
     obtain ⟨a, ha, q, hq, haq⟩ := Submodule.mem_sup.mp (hXspan hy)
     obtain ⟨g, -, hg⟩ := Submodule.mem_span_finset.mp ha
     refine ⟨g, ?_⟩

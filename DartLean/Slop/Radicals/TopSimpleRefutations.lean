@@ -111,14 +111,14 @@ theorem isLocalRing_of_divisionRing_quotient {D : Type*} [DivisionRing D] (f : R
       refine hker ?_
       simp [RingHom.mem_ker, hu, inv_mul_cancel₀ ha]
     refine NCAdicCompletion.isUnit_of_isUnit_mul_of_isUnit_mul (v := u) ?_ ?_
-    · simpa using DartLean.isUnit_one_sub_of_mem_jacobson h1
-    · simpa using DartLean.isUnit_one_sub_of_mem_jacobson h2
+    · simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson h1
+    · simpa using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson h2
   refine { __ := hnt, isUnit_or_isUnit_of_add_one := fun {a b} hab => ?_ }
   by_cases ha : f a = 0
   · refine Or.inr ?_
     have hb : b = 1 - a := by rw [← hab]; abel
     rw [hb]
-    exact DartLean.isUnit_one_sub_of_mem_jacobson (hker (by simpa [RingHom.mem_ker] using ha))
+    exact TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (hker (by simpa [RingHom.mem_ker] using ha))
   · exact Or.inl (key a ha)
 
 /-! ## Top simple -/

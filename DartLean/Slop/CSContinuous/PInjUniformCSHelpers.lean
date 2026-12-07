@@ -10,6 +10,28 @@ universe u
 
 open MulOpposite
 
+
+namespace DartLean.T_615Aux
+
+variable {R : Type u} [Ring R]
+
+/-- A finitely generated submodule of a uniserial left ideal is cyclic. -/
+theorem exists_eq_span_of_fg {U : Ideal R}
+    (hU : ∀ J K : Ideal R, J ≤ U → K ≤ U → J ≤ K ∨ K ≤ J) (K : Ideal R) (hK : K.FG) :
+    K ≤ U → ∃ z, K = Ideal.span {z} := by
+  induction K, hK using Submodule.fg_induction with
+  | singleton x => exact fun _ => ⟨x, rfl⟩
+  | sup N₁ N₂ _ _ ih₁ ih₂ =>
+    intro hle
+    obtain ⟨z₁, rfl⟩ := ih₁ (le_sup_left.trans hle)
+    obtain ⟨z₂, rfl⟩ := ih₂ (le_sup_right.trans hle)
+    rcases hU _ _ (le_sup_left.trans hle) (le_sup_right.trans hle) with h | h
+    · exact ⟨z₂, sup_eq_right.mpr h⟩
+    · exact ⟨z₁, sup_eq_left.mpr h⟩
+
+end DartLean.T_615Aux
+
+
 namespace DartLean
 
 /-! # Right P-injective rings whose indecomposable rows extend maps are left CS
@@ -533,25 +555,6 @@ theorem exists_eq_mul_base (hP : RPInj A) [IsSemisimpleRing (A ⧸ Ring.jacobson
     _ = ∑ k, c * yk k := by rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => hyk k
     _ = c * ∑ k, yk k := (Finset.mul_sum _ _ _).symm
 
-/-- A finitely generated submodule of a uniserial `A e` is cyclic. -/
-theorem exists_span_eq_of_lchain {e : A} (hch : PIRSerial.LChain e) {N : Ideal A}
-    (hN : N ≤ Ideal.span {e}) (hfg : N.FG) : ∃ w : A, N = Ideal.span {w} := by
-  classical
-  obtain ⟨S, rfl⟩ := hfg
-  induction S using Finset.induction_on with
-  | empty => exact ⟨0, by simp⟩
-  | insert a S haS ih =>
-    have hS : Submodule.span A (↑S : Set A) ≤ Ideal.span {e} :=
-      le_trans (Submodule.span_mono (by simp)) hN
-    obtain ⟨w, hw⟩ := ih hS
-    have ha : (Ideal.span {a} : Ideal A) ≤ Ideal.span {e} :=
-      le_trans (Submodule.span_mono (by simp)) hN
-    have hw' : Ideal.span (↑S : Set A) = Ideal.span {w} := hw
-    rw [Finset.coe_insert, Ideal.span_insert, hw']
-    rcases hch (Ideal.span {a}) (Ideal.span {w}) ha (hw ▸ hS) with h | h
-    · exact ⟨w, sup_eq_right.2 h⟩
-    · exact ⟨a, sup_eq_left.2 h⟩
-
 /-- **Extension for uniserial rows, mirrored.**  If `A εᵢ` is uniserial, `c ∈ A εᵢ`, `d ∈ A (1 - εᵢ)` and
 `l(c) ⊆ l(d)`, then `d ∈ c A`.  Induction on `k` with `J^k c = 0`: `J c = A z c` is cyclic, the
 induction hypothesis matches `z d`, and the correction `d - c y₁` is killed by `J`. -/
@@ -578,7 +581,7 @@ theorem exists_eq_mul_of_lchain (hP : RPInj A) [IsSemisimpleRing (A ⧸ Ring.jac
       refine (TauCeti.mem_span_singleton_iff_mul_eq_self (hε.idem i)).2 ?_
       simp only [LinearMap.toSpanSingleton_apply, smul_eq_mul]
       rw [mul_assoc, hce]
-    obtain ⟨w, hw⟩ := exists_span_eq_of_lchain hch hJc (IsNoetherian.noetherian Jc)
+    obtain ⟨w, hw⟩ := DartLean.T_615Aux.exists_eq_span_of_fg (U := Ideal.span {ε i}) hch Jc (IsNoetherian.noetherian Jc) hJc
     have hwJc : w ∈ Jc := hw ▸ Ideal.mem_span_singleton_self w
     obtain ⟨z, hz, hzw⟩ := Submodule.mem_map.1 hwJc
     have hzw' : z * c = w := hzw
@@ -621,7 +624,7 @@ theorem extProp_of_lchain (hP : RPInj A) [IsArtinianRing A]
     intro x hx
     obtain ⟨n, rfl⟩ := LinearMap.mem_range.1 hx
     exact (TauCeti.mem_span_singleton_iff_mul_eq_self (hε.idem i)).2 (hp n)
-  obtain ⟨c, hc⟩ := exists_span_eq_of_lchain hch hrange (IsNoetherian.noetherian _)
+  obtain ⟨c, hc⟩ := DartLean.T_615Aux.exists_eq_span_of_fg (U := Ideal.span {ε i}) hch (LinearMap.range p) (IsNoetherian.noetherian _) hrange
   have hcr : c ∈ LinearMap.range p := hc ▸ Ideal.mem_span_singleton_self c
   obtain ⟨n₀, hn₀⟩ := LinearMap.mem_range.1 hcr
   have hfac : ∀ n, ∃ a : A, p n = a * c ∧ f n = a * f n₀ := by

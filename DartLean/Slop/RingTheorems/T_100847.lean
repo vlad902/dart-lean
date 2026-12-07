@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_8.Def
 public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingProperties.P_148.Def
+public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 
 @[expose] public section
 
@@ -16,7 +17,7 @@ namespace DartLean
 **Proof** (left-handed; the right version is the left one at `Rᵐᵒᵖ`).  Let `D` be a domain whose
 nonzero left modules all have maximal submodules, and let `E ⊇ D` be an injective left module.
 
-1. *`E` is divisible by every `d ≠ 0`* (`DomainMaxPrimitive.exists_smul_eq`).  Given `e ∈ E`, the
+1. *`E` is divisible by every `d ≠ 0`* (`Module.Injective.exists_smul_eq`).  Given `e ∈ E`, the
    map `D → E`, `r ↦ r • e` factors through the injective map `D → D`, `r ↦ r d` (`D` is a
    domain), so by injectivity it extends to `h : D → E` with `h (r d) = r • e`; then
    `e = h d = d • h 1`.
@@ -28,23 +29,6 @@ nonzero left modules all have maximal submodules, and let `E ⊇ D` be an inject
 namespace DomainMaxPrimitive
 
 variable {R : Type u} [Ring R] [IsDomain R]
-
-/-- An injective left module over a domain is divisible by every nonzero element. -/
-theorem exists_smul_eq {E : Type u} [AddCommGroup E] [Module R E] [Module.Injective R E]
-    {d : R} (hd : d ≠ 0) (e : E) : ∃ e' : E, d • e' = e := by
-  have hinj : Function.Injective (LinearMap.toSpanSingleton R R d) := by
-    intro r s hrs
-    have : (r - s) * d = 0 := by
-      simp only [LinearMap.toSpanSingleton_apply, smul_eq_mul] at hrs
-      rw [sub_mul, hrs, sub_self]
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_right hd)
-  obtain ⟨h, hh⟩ := Module.Injective.extension_property (R := R) (M := E) (P := R) (P' := R) _ hinj
-    (LinearMap.toSpanSingleton R E e)
-  refine ⟨h 1, ?_⟩
-  have := congrArg (fun φ => φ 1) hh
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearMap.toSpanSingleton_apply,
-    one_smul] at this
-  rw [← this, ← map_smul, smul_eq_mul, mul_one]
 
 /-- **A left max domain is left primitive.** -/
 theorem P_74_left (h : P_148.left R) : P_74.left R := by
@@ -59,7 +43,11 @@ theorem P_74_left (h : P_148.left R) : P_74.left R := by
   have : Nontrivial (E ⧸ N) := IsSimpleModule.nontrivial R _
   obtain ⟨v, hv⟩ := exists_ne (0 : E ⧸ N)
   obtain ⟨e, rfl⟩ := N.mkQ_surjective v
-  obtain ⟨e', he'⟩ := exists_smul_eq hd e
+  have hn : (r - s) ∈ nonZeroDivisorsRight R := by
+    rw [mem_nonZeroDivisorsRight_iff]
+    intro y hy
+    exact (mul_eq_zero.mp hy).resolve_right hd
+  obtain ⟨e', he'⟩ := Module.Injective.exists_smul_eq hn e
   apply hv
   rw [← he', map_smul]
   exact hann _

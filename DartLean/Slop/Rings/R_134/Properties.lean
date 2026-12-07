@@ -15,6 +15,7 @@ public import DartLean.Slop.Rings.R_134.Subsets
 public import DartLean.Slop.FPF.FPFCharacterObstruction
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Triangular.TriangularCommCorners
+public import DartLean.Slop.Rings.R_71.Structure
 
 @[expose] public section
 
@@ -405,9 +406,6 @@ noncomputable def ebHom : R_134 →+ ZMod 2 := coB.comp (AddMonoidHom.mulRight a
 
 theorem ebHom_apply (x : R_134) : ebHom x = eb x := rfl
 
-theorem zmod2_eq_of_add_eq_zero {x y : ZMod 2} (h : x + y = 0) : x = y := by
-  revert x y; decide
-
 end R_134
 
 open R_134 in
@@ -442,7 +440,7 @@ theorem P_155_R_134 : P_155 R_134 := by
     have hnil : ∀ u s : R_134, χ₁ u = 0 → s ∈ N →
         coA (u * s) = eb u * coL s ∧ coB (u * s) = eb u * coL s := by
       intro u s hu hs
-      have hab : ea u = eb u := zmod2_eq_of_add_eq_zero (by rw [ea_add_eb, hu])
+      have hab : ea u = eb u := DartLean.zmod2_add_eq_zero (by rw [ea_add_eb, hu])
       rw [coA_mul_of_mem_N u hs, coB_mul_of_mem_N u hs, hab, coL_apply]
       constructor <;> ring
     -- step A: `λ(u s) = λ(s) χ₁(u)` for `s ∈ N`
@@ -465,7 +463,7 @@ theorem P_155_R_134 : P_155 R_134 := by
       have hcoords : ∀ u s : R_134, s ∈ N → coL s = 0 →
           coA (u * s) = coB s * χ₁ u ∧ coB (u * s) = coB s * χ₁ u := by
         intro u s hs hLs
-        have hAB : coA s = coB s := zmod2_eq_of_add_eq_zero hLs
+        have hAB : coA s = coB s := DartLean.zmod2_add_eq_zero hLs
         rw [coA_mul_of_mem_N u hs, coB_mul_of_mem_N u hs, ← ea_add_eb, hAB]
         constructor <;> ring
       by_cases hB : ∃ j₁, coB (g.coeff j₁) ≠ 0

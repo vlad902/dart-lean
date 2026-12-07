@@ -276,7 +276,7 @@ theorem exists_regular_image_element [IsPrincipalIdealRing C]
       refine PIRJohnson.mem_of_mul_pow_mem_of_prime_rel (P i) (hprime i) (f q) hqi 1 (f x) ?_
       simpa only [pow_one, map_mul] using (hπ i (x * q)).mp hx'
   · intro v j hj
-    obtain ⟨b, hb⟩ := (isUnit_one_sub_of_mem_jacobson
+    obtain ⟨b, hb⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
       (Ideal.mul_mem_left (Ring.jacobson R) v hq)).exists_right_inv
     let a := b * j
     use a

@@ -4,6 +4,7 @@ public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.RingProperties.P_99.Def
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.Tactic.Positivity.Finset
+public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
 
 @[expose] public section
 
@@ -51,10 +52,8 @@ def perSubring : Subring (ℕ → ZMod 2) where
 /-- The atomless Boolean ring of `2`-power-periodic `𝔽₂`-sequences. -/
 abbrev A : Type := perSubring
 
-theorem zmod2_mul_self : ∀ z : ZMod 2, z * z = z := by decide
-
 theorem mul_self (x : A) : x * x = x :=
-  Subtype.ext (funext fun n => zmod2_mul_self (x.val n))
+  Subtype.ext (funext fun n => DartLean.GroupAlgebraF2.sq_mul_self (x.val n))
 
 theorem two_pow_mod_ne (m k : ℕ) : (m + 2 ^ k) % 2 ^ (k + 1) ≠ m % 2 ^ (k + 1) := by
   intro h

@@ -129,12 +129,6 @@ variable [IsLocalRing R]
 
 noncomputable instance instDivisionRingK : DivisionRing (K R) := inferInstance
 
-theorem mem_jac {x : R} : x ∈ Ring.jacobson R ↔ ¬ IsUnit x :=
-  TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit
-
-theorem mk_eq_zero_iff {x : R} : (Ideal.Quotient.mk (Ring.jacobson R) x : K R) = 0 ↔ ¬ IsUnit x := by
-  rw [Ideal.Quotient.eq_zero_iff_mem, mem_jac]
-
 /-- **S0**: a nilpotent radical has a nonzero left-annihilated element (the last nonzero power). -/
 theorem exists_socle (hJ : IsNilpotent (Ring.jacobson R)) :
     ∃ s₀ : R, s₀ ≠ 0 ∧ ∀ j ∈ Ring.jacobson R, j * s₀ = 0 := by
@@ -168,7 +162,7 @@ theorem coord_mul {s₀ : R} (hs0 : s₀ ≠ 0) (t : R) :
   split_ifs with h
   swap
   · exact absurd ⟨t, rfl⟩ h
-  rw [Ideal.Quotient.eq, mem_jac]
+  rw [Ideal.Quotient.eq, TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit]
   intro hu
   have h' := h.choose_spec
   have : (h.choose - t) * s₀ = 0 := by rw [sub_mul, ← h', sub_self]
@@ -179,8 +173,8 @@ theorem coord_zero {s₀ : R} (hs0 : s₀ ≠ 0) : coord s₀ 0 = 0 := by
 
 theorem coord_eq_zero_iff {s₀ : R} (hs0 : s₀ ≠ 0) (hJs : ∀ j ∈ Ring.jacobson R, j * s₀ = 0)
     (t : R) : coord s₀ (t * s₀) = 0 ↔ t * s₀ = 0 := by
-  rw [coord_mul hs0, mk_eq_zero_iff]
-  exact ⟨fun h => hJs t (mem_jac.mpr h), fun h hu => hs0 (hu.mul_right_eq_zero.mp h)⟩
+  rw [coord_mul hs0, TauCeti.IsLocalRing.mk_jacobson_eq_zero_iff]
+  exact ⟨fun h => hJs t (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr h), fun h hu => hs0 (hu.mul_right_eq_zero.mp h)⟩
 
 /-! ### The setting and the maps `θ` -/
 
@@ -316,9 +310,9 @@ theorem exists_theta (h91 : P_91.left R) {k : ℕ} (φ : Layer R k →ₗ[K R] K
       rw [theta_apply]
       rw [hyH x.val ⟨x.property, hw⟩, coord_zero σ.hs0]
   have hθu : σ.theta ⟨y, hyC⟩ (Submodule.Quotient.mk x₀) ≠ 0 := by
-    rw [σ.theta_apply_of_eq _ _ ht, Ne, mk_eq_zero_iff, not_not]
+    rw [σ.theta_apply_of_eq _ _ ht, Ne, TauCeti.IsLocalRing.mk_jacobson_eq_zero_iff, not_not]
     by_contra hn
-    exact hy (by rw [ht]; exact σ.hJs t (mem_jac.mpr hn))
+    exact hy (by rw [ht]; exact σ.hJs t (TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr hn))
   have heq := eq_smul_of_ker_le hu hker
   set c := (φ (Submodule.Quotient.mk x₀))⁻¹ * σ.theta ⟨y, hyC⟩ (Submodule.Quotient.mk x₀)
   have hc : c ≠ 0 := mul_ne_zero (inv_ne_zero hu) hθu

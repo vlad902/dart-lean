@@ -39,8 +39,8 @@ theorem R_38_length_op_eq (prm : R_38.Param.{u}) :
   have e : (R_38 prm)ᵐᵒᵖ ≃+* SkewSquareZero.Dual prm.k :=
     (RingEquiv.op (R_38EquivOpDual prm)).trans (RingEquiv.opOp _).symm
   have hfr : FiniteDimensional ↥(SkewPolynomial.φ (R := prm.k)).fieldRange prm.k := by
-    rw [iterateAction_phi_eq]; exact prm.finiteDimensional
-  rw [length_eq_of_ringEquiv e, SkewSquareZero.length_dual_eq (k := prm.k), iterateAction_phi_eq]
+    rw [phi_powersMulSemiringAction]; exact prm.finiteDimensional
+  rw [length_eq_of_ringEquiv e, SkewSquareZero.length_dual_eq (k := prm.k), phi_powersMulSemiringAction]
   rfl
 
 /-! ## Cardinality (DaRT's `DIM_000003`)
@@ -58,8 +58,8 @@ infinite (just above). -/
 theorem R_38_card_eq (prm : R_38.Param.{u}) : Cardinal.mk (R_38 prm) = Cardinal.aleph0 := by
   have hns : ¬ Function.Surjective prm.σ := by
     have h := SkewSquareZero.not_surjective_of_one_lt_finrank (k := prm.k)
-      (by rw [iterateAction_phi_eq]; exact prm.one_lt_finrank)
-    rwa [iterateAction_phi_eq] at h
+      (by rw [phi_powersMulSemiringAction]; exact prm.one_lt_finrank)
+    rwa [phi_powersMulSemiringAction] at h
   have hinf : Infinite prm.k := infinite_of_endo_not_surjective hns
   rw [Cardinal.mk_congr (R_38EquivOpDual prm).toEquiv,
     show Cardinal.mk (SkewSquareZero.Dual prm.k)ᵐᵒᵖ = Cardinal.mk (SkewSquareZero.Dual prm.k) from
@@ -111,8 +111,8 @@ theorem R_38_udim_op_eq (prm : R_38.Param.{u}) :
   have e : (R_38 prm)ᵐᵒᵖ ≃+* SkewSquareZero.Dual prm.k :=
     (RingEquiv.op (R_38EquivOpDual prm)).trans (RingEquiv.opOp _).symm
   have hfr : FiniteDimensional ↥(SkewPolynomial.φ (R := prm.k)).fieldRange prm.k := by
-    rw [iterateAction_phi_eq]; exact prm.finiteDimensional
-  rw [udim_ringEquiv e, SkewSquareZero.udim_dual_eq (k := prm.k), iterateAction_phi_eq]
+    rw [phi_powersMulSemiringAction]; exact prm.finiteDimensional
+  rw [udim_ringEquiv e, SkewSquareZero.udim_dual_eq (k := prm.k), phi_powersMulSemiringAction]
   rfl
 
 end DartLean

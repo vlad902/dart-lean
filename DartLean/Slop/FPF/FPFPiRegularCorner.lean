@@ -95,7 +95,7 @@ theorem isEssential_of_sq (h : IsAnnSplitRing R) {b : R} (hb : b ∈ Ring.jacobs
   have hzero : x * (1 - -(b * u)) = 0 := by
     have : x * (1 - -(b * u)) = x * (1 + b) * u + (x - x * u) := by noncomm_ring
     rw [this, hgu, hxu, sub_self, add_zero]
-  obtain ⟨w, hw⟩ := (isUnit_one_sub_of_mem_jacobson
+  obtain ⟨w, hw⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson
     ((Ring.jacobson R).neg_mem (Ideal.mul_mem_right _ _ hb))).exists_right_inv
   exact hx0 (by rw [← mul_one x, ← hw, ← mul_assoc, hzero, zero_mul])
 
@@ -133,7 +133,7 @@ theorem mem_jacobson_of_isEssential (hlift : IdempotentsLiftModJacobson R)
   set x := e - w * b with hx
   have hexe : e * x * e ∈ Ring.jacobson R :=
     Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ hex)
-  obtain ⟨u, hu⟩ := (isUnit_one_sub_of_mem_jacobson hexe).exists_left_inv
+  obtain ⟨u, hu⟩ := (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hexe).exists_left_inv
   have heq : u * (e * (w * b) * e) = e := by
     have : e * (w * b) * e = (1 - e * x * e) * e := by
       have h3 : e * (w * b) * e = e * e * e - e * x * e := by rw [hx]; noncomm_ring

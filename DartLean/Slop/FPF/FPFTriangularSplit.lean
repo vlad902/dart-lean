@@ -74,16 +74,6 @@ theorem first_surjective : Function.Surjective (first he hfe) := fun r =>
 theorem second_surjective : Function.Surjective (second he hfe) := fun r =>
   ⟨r.val, Subtype.ext ((Subsemigroup.mem_corner_iff (idem_f he)).mp r.property).1⟩
 
-omit he hfe in
-theorem span_idem_mem {d r : R} (hd : IsIdempotentElem d) :
-    r ∈ Ideal.span {d} ↔ r * d = r := by
-  constructor
-  · intro h
-    obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.mp h
-    rw [mul_assoc, hd.eq]
-  · intro h
-    exact Ideal.mem_span_singleton'.mpr ⟨r, h⟩
-
 /-- The first corner of a triangular left FPF ring is left FPF. -/
 theorem first_FPF (hF : P_79.{u}.left R) : P_79.{u}.left he.Corner := by
   intro M _ _ hM hfaith
@@ -196,7 +186,7 @@ theorem mem_center_of_cogenerator [IsNoetherianRing R] (hFPF : P_79.{u}.left R)
     have hfCog := P_102.well_defined E₁.symm hCog
     obtain ⟨g, hg⟩ := hfCog L y hy
     let gA : L →ₗ[R] A :=
-      { toFun := fun x => ⟨(E₁ (g x)).val, (span_idem_mem he).mpr
+      { toFun := fun x => ⟨(E₁ (g x)).val, (DartLean.AraExchange.mem_span_idem he).mpr
           ((Subsemigroup.mem_corner_iff he).mp (E₁ (g x)).property).2⟩
         map_add' := fun x z => Subtype.ext (by
           simp only [map_add]; rfl)
@@ -256,8 +246,8 @@ theorem mem_center_of_cogenerator [IsNoetherianRing R] (hFPF : P_79.{u}.left R)
         rw [← mul_add, ← mul_add, add_sub_cancel, mul_one, mul_one] at h1
         exact h1
       · rintro ⟨a, b⟩
-        have ha := (span_idem_mem he).mp a.property
-        have hb := (span_idem_mem (idem_f he)).mp b.property
+        have ha := (DartLean.AraExchange.mem_span_idem he).mp a.property
+        have hb := (DartLean.AraExchange.mem_span_idem (idem_f he)).mp b.property
         have haf : (a : R) * e₂ = 0 := by rw [← ha, mul_assoc, ef he, mul_zero]
         have hbe : (b : R) * e = 0 := by rw [← hb, mul_assoc, fe he, mul_zero]
         refine ⟨(a : R) + b, Prod.ext (Subtype.ext ?_) (Subtype.ext ?_)⟩

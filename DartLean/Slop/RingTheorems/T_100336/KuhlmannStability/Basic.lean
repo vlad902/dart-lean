@@ -107,7 +107,7 @@ theorem IsGaussCompletion.value_eq_of_comap [IsAlgClosed K] (hN : IsGaussComplet
       x / algebraMap K E c ∈ W ∧ algebraMap K E c / x ∈ W := by
   intro x hx
   obtain ⟨c, hc0, h1, h2⟩ :=
-    exists_eq_mul_unit_of_divisible O hN.hasDivisibleValueGroup E W hW x hx
+    DartLean.exists_eq_mul_unit_aux O hN.hasDivisibleValueGroup W hW x hx
   obtain ⟨d, hd0, h3, h4⟩ := hN.value_eq c hc0
   have hd0' : algebraMap K N d ≠ 0 := (map_ne_zero_iff _ (algebraMap K N).injective).2 hd0
   have hc0' : algebraMap N E c ≠ 0 := (map_ne_zero_iff _ (algebraMap N E).injective).2 hc0
@@ -198,7 +198,7 @@ theorem IsGaussCompletion.of_span [IsAlgClosed K] (hN : IsGaussCompletion K N O)
     · exact hBalg w hw
   · intro z ε hε
     obtain ⟨c, hc0, hc1, hc2⟩ :=
-      exists_eq_mul_unit_of_divisible O hN.hasDivisibleValueGroup E W hW ε hε
+      DartLean.exists_eq_mul_unit_aux O hN.hasDivisibleValueGroup W hW ε hε
     have hzspan : z ∈ Submodule.span N (B : Set E) := hspan ▸ Submodule.mem_top
     obtain ⟨f, -, hf⟩ := (Submodule.mem_span_finset).1 hzspan
     have happ : ∀ b : E, ∃ w ∈ IntermediateField.adjoin K (s : Set N), (f b - w) / c ∈ O :=

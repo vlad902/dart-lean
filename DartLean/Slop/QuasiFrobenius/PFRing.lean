@@ -153,7 +153,7 @@ theorem exists_isSimpleModule_isEssentialIn_of_finitelyCogenerated
     (hprim : TauCeti.IsPrimitiveIdempotent e) :
     ∃ S : Ideal R, IsSimpleModule R ↥S ∧ IsEssentialIn S (Ideal.span {e}) := by
   have hI : Module.Injective R ↥(Ideal.span {e} : Ideal R) :=
-    injective_of_isCompl hinj (DartLean.isCompl_span_singleton_idempotent hprim.isIdempotentElem)
+    injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub hprim.isIdempotentElem)
   have huni : IsUniformModule R ↥(Ideal.span {e} : Ideal R) :=
     isUniformModule_of_isIndecomposableModule hI hprim.isIndecomposableModule
   have hmem : e ∈ (Ideal.span {e} : Ideal R) := Ideal.subset_span rfl
@@ -207,7 +207,7 @@ theorem exists_isEssentialIn_span_singleton_of_isSimpleModule
   obtain ⟨n, e, hcomp, hprim, hmaxi⟩ :=
     exists_completeOrthogonalIdempotents_of_injective_of_finitelyCogenerated hinj hfc
   have hLinj : ∀ i, Module.Injective R ↥(Ideal.span {e i} : Ideal R) := fun i =>
-    injective_of_isCompl hinj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i))
+    injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub (hcomp.idem i))
   choose S hSsimple hSess using fun i =>
     exists_isSimpleModule_isEssentialIn_of_finitelyCogenerated hinj hfc (hprim i)
   have hφex : ∀ i, ∃ k, Nonempty ((R ⧸ topKernel R (e k)) ≃ₗ[R] ↥(S i)) := by
@@ -447,7 +447,7 @@ theorem finitelyCogenerated_of_injective_of_kasch_of_hasFiniteUniformDimension
       (isLocalIdempotent_of_isPrimitiveIdempotent (isSemipotentRing_of_injective hinj) (hprim i))
   have huni : ∀ i, IsUniformModule R ↥(Ideal.span {e i} : Ideal R) := fun i =>
     isUniformModule_of_isIndecomposableModule
-      (injective_of_isCompl hinj (DartLean.isCompl_span_singleton_idempotent (hcomp.idem i)))
+      (injective_of_isCompl hinj (IsIdempotentElem.isCompl_span_singleton_one_sub (hcomp.idem i)))
       (hprim i).isIndecomposableModule
   have hstep : ∀ k : Fin n, ∃ (i : Fin n) (U : Ideal R), U ≤ Ideal.span {e i} ∧
       IsSimpleModule R ↥U ∧ Nonempty ((R ⧸ topKernel R (e k)) ≃ₗ[R] ↥U) := by
@@ -728,7 +728,7 @@ theorem exists_injective_isEssentialIn_of_isSimpleModule_of_p78 (h : P_78.left R
       IsEssentialIn S (Ideal.span {e}) ∧ Nonempty (M ≃ₗ[R] ↥S) := by
   obtain ⟨e, S, he, hSs, hSess, hiso⟩ :=
     exists_isEssentialIn_span_singleton_of_isSimpleModule h.1 h.2 M
-  exact ⟨e, S, he, injective_of_isCompl h.1 (DartLean.isCompl_span_singleton_idempotent he), hSs, hSess, hiso⟩
+  exact ⟨e, S, he, injective_of_isCompl h.1 (IsIdempotentElem.isCompl_span_singleton_one_sub he), hSs, hSess, hiso⟩
 
 end Osofsky
 

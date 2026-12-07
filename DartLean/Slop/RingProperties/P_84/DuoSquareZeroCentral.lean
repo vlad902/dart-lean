@@ -104,7 +104,7 @@ theorem exists_P_84_sq_zero_not_commute :
   refine ⟨(SkewSquareZero.Dual (R_110A prm))ᵐᵒᵖ, inferInstance, SkewSquareZero.op_dual_duo, ?_⟩
   refine SkewSquareZero.exists_sq_zero_not_commute_op_dual ?_
   refine SkewSquareZero.not_surjective_of_not_finiteDimensional ?_
-  rw [iterateAction_phi_eq]
+  rw [phi_powersMulSemiringAction]
   exact prm.infinite_index
 
 end DartLean

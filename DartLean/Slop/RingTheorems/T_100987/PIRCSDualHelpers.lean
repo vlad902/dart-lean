@@ -426,7 +426,7 @@ theorem exists_socle_elt {n : ℕ} {c : Fin n → R} (hc : CompleteOrthogonalIde
     have heq := (hA.le_iff.mp hle).resolve_left hne
     have hzmem : z ∈ Ideal.span {j * z} := heq ▸ hzA
     obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hzmem
-    have hunit := DartLean.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left r hj)
+    have hunit := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left r hj)
     apply hz0
     have h0 : (1 - r * j) * z = 0 := by rw [sub_mul, one_mul, mul_assoc, hr, sub_self]
     obtain ⟨v, hv⟩ := hunit.exists_left_inv

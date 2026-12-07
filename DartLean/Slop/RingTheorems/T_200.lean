@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_92.Def
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 
 @[expose] public section
@@ -56,30 +57,6 @@ theorem mem_mul_right_of_ann (hr : P_91.right R) (a b : R)
   obtain ⟨c, hc⟩ := Submodule.mem_span_singleton.mp hmem
   exact ⟨c.unop, by simpa [eq_comm] using congrArg MulOpposite.unop hc⟩
 
-/-- For an idempotent `f`, the left ideal `Rf` is a direct summand, complemented by `R(1 - f)`. -/
-theorem isCompl_span_idem {f : R} (hf : f * f = f) :
-    IsCompl (Ideal.span {f}) (Ideal.span {(1 : R) - f}) := by
-  constructor
-  · rw [disjoint_iff, eq_bot_iff]
-    intro x hx
-    obtain ⟨hx1, hx2⟩ := Submodule.mem_inf.mp hx
-    obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp hx1
-    obtain ⟨s, hs⟩ := Submodule.mem_span_singleton.mp hx2
-    have e1 : x * f = x := by
-      rw [← hr]; simp only [smul_eq_mul]; rw [mul_assoc, hf]
-    have e2 : x * f = 0 := by
-      rw [← hs]; simp only [smul_eq_mul]
-      rw [mul_assoc, sub_mul, one_mul, hf, sub_self, mul_zero]
-    rw [Submodule.mem_bot]
-    exact e1.symm.trans e2
-  · rw [codisjoint_iff, eq_top_iff]
-    intro x _
-    have hx : x * f + x * ((1 : R) - f) = x := by rw [mul_sub, mul_one]; abel
-    rw [← hx]
-    exact Submodule.add_mem _
-      (Submodule.mem_sup_left (Submodule.mem_span_singleton.mpr ⟨x, by rw [smul_eq_mul]⟩))
-      (Submodule.mem_sup_right (Submodule.mem_span_singleton.mpr ⟨x, by rw [smul_eq_mul]⟩))
-
 /-- **Condition C2 for a right dual ring**: a left ideal `I` isomorphic (as a left `R`-module) to
 a direct summand `D` of `R` is itself a direct summand.
 
@@ -132,7 +109,7 @@ theorem C2 (hr : P_91.right R) (I D : Submodule R R) (hD : ∃ D' : Submodule R 
       have hxa : x = (r * c) * a := by rw [← hrx, smul_eq_mul, mul_assoc]
       rw [hxa]
       exact I.smul_mem (r * c) haI
-  exact ⟨Ideal.span {(1 : R) - c * a}, by rw [hIeq]; exact isCompl_span_idem hff⟩
+  exact ⟨Ideal.span {(1 : R) - c * a}, by rw [hIeq]; exact IsIdempotentElem.isCompl_span_singleton_one_sub hff⟩
 
 end T_200
 

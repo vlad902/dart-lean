@@ -3,6 +3,7 @@ module
 public import DartLean.RingProperty
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import DartLean.RingProperties.P_111.Def -- `isMulCommutative_ulift_iff`
+public import TauCeti.RingTheory.Localization.Normal
 
 @[expose] public section
 
@@ -27,46 +28,17 @@ The condition is spelled out directly over `Localization.AtPrime`. -/
 def P_118 : SymmetricRingProperty := .ofCommRingProperty
   (fun R ↦ ∀ (p : Ideal R) [p.IsPrime],
     IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p))
-  (fun {R S} _ _ φ h ↦ by
-    intro q hq
-    -- Pull `q` back along `φ` and transport `R_(φ⁻¹ q) ≃+* S_q`.
-    obtain ⟨hdom, hic⟩ := h (q.comap (φ : R →+* S))
-    have hmap : (q.comap (φ : R →+* S)).primeCompl.map φ.toMonoidHom = q.primeCompl := by
-      ext x
-      constructor
-      · rintro ⟨y, hy, rfl⟩
-        exact hy
-      · intro hx
-        refine ⟨φ.symm x, fun hmem ↦ hx ?_, by simp⟩
-        simpa using Ideal.mem_comap.mp hmem
-    let e : Localization.AtPrime (q.comap (φ : R →+* S)) ≃+* Localization.AtPrime q :=
-      IsLocalization.ringEquivOfRingEquiv _ _ φ hmap
-    have := hic
-    exact ⟨e.toMulEquiv.isDomain_iff.mp hdom, IsIntegrallyClosed.of_equiv e⟩)
+  (fun {_ _} _ _ φ h ↦ RingEquiv.forall_isDomain_and_isIntegrallyClosed φ h)
 
 section
 
 universe v w
 
-theorem P_118_transfer {R S : Type*} [CommRing R] [CommRing S] (φ : R ≃+* S)
-    (h : ∀ (p : Ideal R) [p.IsPrime],
-      IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p)) :
-    ∀ (q : Ideal S) [q.IsPrime],
-      IsDomain (Localization.AtPrime q) ∧ IsIntegrallyClosed (Localization.AtPrime q) := by
-  intro q hq
-  obtain ⟨hdom, hic⟩ := h (q.comap (φ : R →+* S))
-  have hmap : (q.comap (φ : R →+* S)).primeCompl.map φ.toMonoidHom = q.primeCompl := by
-    ext x
-    constructor
-    · rintro ⟨y, hy, rfl⟩
-      exact hy
-    · intro hx
-      refine ⟨φ.symm x, fun hmem ↦ hx ?_, by simp⟩
-      simpa using Ideal.mem_comap.mp hmem
-  let e : Localization.AtPrime (q.comap (φ : R →+* S)) ≃+* Localization.AtPrime q :=
-    IsLocalization.ringEquivOfRingEquiv _ _ φ hmap
-  have := hic
-  exact ⟨e.toMulEquiv.isDomain_iff.mp hdom, IsIntegrallyClosed.of_equiv e⟩
+/-- `P_118` is the un-named normality predicate `∀ p, IsDomain R_p ∧ IsIntegrallyClosed R_p`. -/
+theorem P_118_iff (R : Type*) [CommRing R] :
+    P_118 R ↔ ∀ (p : Ideal R) [p.IsPrime],
+      IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p) :=
+  ⟨fun ⟨_, h⟩ ↦ h, fun h ↦ ⟨inferInstance, h⟩⟩
 
 theorem P_118.ulift_iff : RingPropertyULifts.{v, w} P_118 P_118 := fun {R : Type v} [Ring R] => by
   constructor
@@ -74,12 +46,12 @@ theorem P_118.ulift_iff : RingPropertyULifts.{v, w} P_118 P_118 := fun {R : Type
     let _ : CommRing (ULift.{w} R) := IsMulCommutative.instCommRing
     have hcommR : IsMulCommutative R := isMulCommutative_ulift_iff.mp hcomm
     let _ : CommRing R := IsMulCommutative.instCommRing
-    exact ⟨hcommR, P_118_transfer ULift.ringEquiv hpred⟩
+    exact ⟨hcommR, RingEquiv.forall_isDomain_and_isIntegrallyClosed ULift.ringEquiv hpred⟩
   · rintro ⟨hcomm, hpred⟩
     let _ : CommRing R := IsMulCommutative.instCommRing
     have hcommU : IsMulCommutative (ULift.{w} R) := isMulCommutative_ulift_iff.mpr hcomm
     let _ : CommRing (ULift.{w} R) := IsMulCommutative.instCommRing
-    exact ⟨hcommU, P_118_transfer ULift.ringEquiv.symm hpred⟩
+    exact ⟨hcommU, RingEquiv.forall_isDomain_and_isIntegrallyClosed ULift.ringEquiv.symm hpred⟩
 
 end
 

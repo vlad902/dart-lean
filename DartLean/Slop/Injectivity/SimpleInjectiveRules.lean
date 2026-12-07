@@ -11,6 +11,7 @@ public import DartLean.Slop.Injectivity.SimpleInjective
 public import DartLean.Slop.Socle.LoewySeries
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section
 
@@ -300,21 +301,6 @@ theorem op_mul_mul_op (e a : R) : op e * op a * op e = op (e * a * e) := by
   simp [← op_mul, mul_assoc]
 
 open MulOpposite in
-/-- **Semiprime: a minimal left ideal `R e` gives a minimal right ideal `e R`.** -/
-theorem isAtom_op_of_isAtom (h11 : P_11 R) {e : R} (he : IsIdempotentElem e)
-    (hI : IsAtom (Ideal.span ({e} : Set R))) :
-    IsAtom (Ideal.span ({op e} : Set Rᵐᵒᵖ)) := by
-  have he0 : e ≠ 0 := fun h => hI.1 (by rw [h]; simp)
-  refine isAtom_span_of_corner_semiprime (R := Rᵐᵒᵖ) (P_11.symmetric h11)
-    (congrArg op he.eq |>.symm.trans (op_mul e e) |>.symm) (by simpa using he0) ?_
-  intro a ha
-  have ha' : op e * a * op e = op (e * a.unop * e) := by
-    simpa using op_mul_mul_op e a.unop
-  have hane : e * a.unop * e ≠ 0 := fun h => ha (by rw [ha', h, op_zero])
-  obtain ⟨b, _, hb2⟩ := exists_corner_inverse he hI hane
-  exact ⟨op b, by rw [op_mul_mul_op, ha', ← op_mul, hb2]⟩
-
-open MulOpposite in
 /-- **Semiprime: a minimal right ideal `g R` gives a minimal left ideal `R g`.** -/
 theorem isAtom_of_isAtom_op (h11 : P_11 R) {g : R} (hg : IsIdempotentElem g)
     (hI : IsAtom (Ideal.span ({op g} : Set Rᵐᵒᵖ))) :
@@ -353,7 +339,7 @@ theorem op_mem_socle_op (h11 : P_11 R) {x : R} (hx : x ∈ Ring.socle R) : op x 
     refine span_singleton_le_iff.mpr ?_
     change op e ∈ Ring.socle Rᵐᵒᵖ
     rw [socle_eq_sSup_atoms]
-    exact (le_sSup (s := {p : Ideal Rᵐᵒᵖ | IsAtom p}) (isAtom_op_of_isAtom h11 he hI))
+    exact (le_sSup (s := {p : Ideal Rᵐᵒᵖ | IsAtom p}) (DartLean.FPFSemiArtinian.isAtom_span_singleton_op_of_semiprime h11 he hI))
       (Ideal.mem_span_singleton_self _)
   exact hle hx
 

@@ -898,7 +898,7 @@ theorem exists_family_surjective_of_bdd {R : Type u} [Ring R] (h79 : P_79.{u}.le
       (∀ s, (∀ i, f i * s = 0) → s = 0) ∧
       ∀ x : L → R ⧸ Ring.jacobson R, ∃ s, ∀ i, f i * s = f i * x i := by
   have h46S := FPFPiRegularNil.P_46_quotient h46
-  obtain ⟨X, hX1, hX2, hX3⟩ := exists_maximal_family FPFPiRegularNil.jacobson_quotient_eq_bot
+  obtain ⟨X, hX1, hX2, hX3⟩ := exists_maximal_family (Ring.jacobson_quotient_jacobson R)
     h46S hn
   let f : X → R ⧸ Ring.jacobson R := Subtype.val
   have hf : ∀ i : X, IsMatrixCornerSummand (f i) n := fun i => hX1 i i.property

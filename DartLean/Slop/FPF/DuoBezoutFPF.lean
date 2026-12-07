@@ -219,49 +219,11 @@ theorem P_79_left_of_bounded [IsBezout R] [OreSet R⁰]
         exact ⟨a * e, by rw [map_mul DartLean.GoldieQuotient.ι d e, ← mul_assoc, ha, ← map_mul]⟩
   obtain ⟨d, hd0, hd⟩ := hden Finset.univ
   choose a ha using fun j => hd j (Finset.mem_univ j)
-  have ha₀ : a i₀ ≠ 0 := by
-    intro h0
-    apply hf0
-    change cv i₀ = 0
-    have := ha i₀
-    rw [h0, map_zero] at this
-    exact (mul_eq_zero.mp this).resolve_right (ι_ne_zero hd0)
-  set Ψ : (Fin k → R) →ₗ[R] R := Fintype.linearCombination R a
-  have hker : LinearMap.ker lc ≤ LinearMap.ker Ψ := by
-    intro c hc
-    have hW : (fun i => DartLean.GoldieQuotient.ι (c i)) ∈ W := Submodule.subset_span ⟨⟨c, hc⟩, rfl⟩
-    have h0 : f (fun i => DartLean.GoldieQuotient.ι (c i)) = 0 := hWf hW
-    rw [hfv] at h0
-    have h1 : (∑ j, DartLean.GoldieQuotient.ι (c j) * cv j) * DartLean.GoldieQuotient.ι d = DartLean.GoldieQuotient.ι (∑ j, c j * a j) := by
-      rw [Finset.sum_mul, map_sum]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [mul_assoc, ha j, map_mul]
-    rw [h0, zero_mul] at h1
-    rw [LinearMap.mem_ker, Fintype.linearCombination_apply]
-    apply DartLean.GoldieQuotient.ι_injective
-    rw [map_zero, h1]
-    simp only [smul_eq_mul]
   have hsurj : Function.Surjective lc := by
     rw [← LinearMap.range_eq_top, hlcdef, Fintype.range_linearCombination]
     exact hg
-  set Λ : M →ₗ[R] R := (LinearMap.ker lc).liftQ Ψ hker ∘ₗ
-    (lc.quotKerEquivOfSurjective hsurj).symm.toLinearMap
-  have hΛ : Λ (g i₀) = a i₀ := by
-    have hgj : g i₀ = lc (Pi.single i₀ 1) := by
-      rw [hlc, Finset.sum_eq_single i₀]
-      · rw [Pi.single_eq_same, one_smul]
-      · intro b _ hb
-        rw [Pi.single_eq_of_ne hb, zero_smul]
-      · intro h
-        exact absurd (Finset.mem_univ _) h
-    simp only [Λ, LinearMap.comp_apply, hgj, LinearEquiv.coe_toLinearMap,
-      LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
-    rw [Fintype.linearCombination_apply, Finset.sum_eq_single i₀]
-    · rw [Pi.single_eq_same, smul_eq_mul, one_mul]
-    · intro b _ hb
-      rw [Pi.single_eq_of_ne hb, zero_smul]
-    · intro h
-      exact absurd (Finset.mem_univ _) h
+  obtain ⟨Λ, hΛ, ha₀⟩ := ChainDomainFPF.exists_lift_functional lc g i₀ f W
+    (fun c hc => Submodule.subset_span ⟨⟨c, hc⟩, rfl⟩) hWf hfv hsurj hlc a d hd0 hf0 ha
   -- the image of `Λ` is a nonzero f.g., hence principal, left ideal `R b`
   have hfg : (LinearMap.range Λ).FG := by
     rw [LinearMap.range_eq_map]

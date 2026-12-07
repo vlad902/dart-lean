@@ -46,7 +46,7 @@ private theorem exists_right_annihilator_growth (hR : IsLeftRickartRing R)
     have hpJ : p ∈ Ring.jacobson R := by
       rw [hc]
       exact (Ring.jacobson R).mul_mem_left c (Ideal.mul_mem_right p _ hz)
-    have hunit := isUnit_one_sub_of_mem_jacobson hpJ
+    have hunit := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hpJ
     have hzero : (1 - p) * p = 0 := by rw [sub_mul, one_mul, hp.eq, sub_self]
     exact hzp (by rw [hunit.mul_right_eq_zero.mp hzero, mul_zero])
   obtain ⟨t, hzt, ht⟩ := hfind

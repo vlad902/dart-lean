@@ -217,8 +217,9 @@ theorem mem_of_mul_mem_coprime {σ : Type*} (S : Set σ) {f₀ g₀ f g c a : Mv
   have hQ₀p := hQ₀.1.1
   have hQ₀eq : Q₀ = Q := by
     by_contra hne
-    have h2 := CoprimePair.two_le_height (hQ₀.1.2 (Ideal.subset_span (Set.mem_insert _ _)))
-      (hQ₀.1.2 (Ideal.subset_span (Set.mem_insert_of_mem _ rfl))) h₀'
+    have h2 := Ideal.two_le_height_of_isRelPrime h₀'
+      (hQ₀.1.2 (Ideal.subset_span (Set.mem_insert _ _)))
+      (hQ₀.1.2 (Ideal.subset_span (Set.mem_insert_of_mem _ rfl)))
     have h3 := Ideal.height_add_one_le_of_lt_of_isPrime (lt_of_le_of_ne hQ₀Q hne)
     rw [hQh] at h3
     have : (2 : ℕ∞) + 1 ≤ 2 := (by gcongr : (2 : ℕ∞) + 1 ≤ Q₀.height + 1).trans h3

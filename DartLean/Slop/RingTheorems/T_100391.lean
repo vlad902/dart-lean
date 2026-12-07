@@ -2,6 +2,7 @@ module
 
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.Slop.Excellence.Excellence
+public import DartLean.Slop.TauCetiBridge.GringExcellent
 
 @[expose] public section
 
@@ -9,12 +10,12 @@ universe u
 
 namespace DartLean
 
-/-- **A commutative Artinian ring is a G-ring.**  It is Noetherian, and each `R_p` is an Artinian
-local ring, whose maximal ideal is nilpotent, so it is complete; the formal fibres of a complete
-local ring are geometrically regular (`hasGeometricallyRegularFormalFibers_of_isAdicComplete`). -/
+/-- **A commutative Artinian ring is a G-ring.**  This is TauCeti's `IsGRing.of_isArtinianRing`
+through the bridge `isGrothendieckRing_iff_isGRing`: an Artinian ring is Noetherian and each
+`R_p` is its own completion, so its formal fibres are geometrically regular. -/
 theorem isGrothendieckRing_of_isArtinianRing (R : Type u) [CommRing R] [IsArtinianRing R] :
     IsGrothendieckRing R :=
-  ⟨inferInstance, fun _ _ => hasGeometricallyRegularFormalFibers_of_isAdicComplete _⟩
+  (isGrothendieckRing_iff_isGRing R).mpr inferInstance
 
 /-- **T_100391** (not a DaRT `LOG` id; the proposed row is `T_100391/LOG.yaml`): *"ring is
 commutative AND ring is Artinian on the left and right `===>` ring is Grothendieck."*

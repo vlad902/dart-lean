@@ -189,7 +189,8 @@ The *crossed* statement — left perfect ⟹ ACC on principal **right** ideals �
 `T_162_crossed_is_false` in `DartLean/Slop/RingTheorems/T_162.lean`. -/
 theorem IsLeftPerfectRing.wellFoundedGT_isPrincipal (h : IsLeftPerfectRing R) :
     WellFoundedGT {I : Ideal R // I.IsPrincipal} := by
-  obtain ⟨hss, hT⟩ := h
+  have hss : IsSemisimpleRing (R ⧸ Ring.jacobson R) := h.isSemisimpleRing
+  have hT : IsLeftTNilpotent (Ring.jacobson R) := h.isLeftTNilpotent
   rw [wellFoundedGT_iff_monotone_chain_condition]
   intro a
   set J : Ideal R := Ring.jacobson R with hJ

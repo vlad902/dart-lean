@@ -162,10 +162,8 @@ section Localization
 
 variable (S : Submonoid R) [IsDomain R] [Nontrivial (Localization S)]
 
-theorem le_nzd : S ≤ nonZeroDivisors R := le_nonZeroDivisors_of_nontrivial_localization S
-
 theorem injective_algebraMap : Function.Injective (algebraMap R (Localization S)) :=
-  IsLocalization.injective _ (le_nzd S)
+  IsLocalization.injective _ (DartLean.le_nonZeroDivisors_of_nontrivial_localization S)
 
 /-- Divisibility of images under `R → S⁻¹R`, cleared of denominators. -/
 theorem algebraMap_dvd_iff {B c : R} :
@@ -196,7 +194,7 @@ theorem mem_of_forall_dvd {J : Ideal (Localization S)} (hJ : IsDivisorialIdeal J
       (∀ j ∈ J, algebraMap R (Localization S) B ∣ algebraMap R (Localization S) A * j) →
       algebraMap R (Localization S) B ∣ y * algebraMap R (Localization S) A) :
     y ∈ J := by
-  have : IsDomain (Localization S) := IsLocalization.isDomain_localization (le_nzd S)
+  have : IsDomain (Localization S) := IsLocalization.isDomain_localization (DartLean.le_nonZeroDivisors_of_nontrivial_localization S)
   refine hJ y fun α β hβ hdvd => ?_
   obtain ⟨a, s, rfl⟩ := IsLocalization.exists_mk'_eq S α
   obtain ⟨b, t, rfl⟩ := IsLocalization.exists_mk'_eq S β

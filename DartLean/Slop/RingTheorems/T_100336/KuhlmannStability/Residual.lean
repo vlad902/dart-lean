@@ -93,7 +93,7 @@ theorem exists_basis_of_isDefectless (hO : IsRankOneComplete O) (hdiv : HasDivis
   · have := (Fintype.linearIndependent_iff.1 hli) c (by
       rw [← hz0]; exact Finset.sum_congr rfl fun i _ => Algebra.smul_def _ _)
     intro i; rw [this i, map_zero]; exact zero_lt_one
-  obtain ⟨d, hd0, h1, h2⟩ := exists_eq_mul_unit_of_divisible O hdiv Y W hW z hz0
+  obtain ⟨d, hd0, h1, h2⟩ := DartLean.exists_eq_mul_unit_aux O hdiv W hW z hz0
   have hd0' : algebraMap X Y d ≠ 0 := (_root_.map_ne_zero _).2 hd0
   have hdv : O.valuation d < 1 := by
     rw [← valuation_algebraMap_lt_one_iff hW]

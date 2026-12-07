@@ -7,6 +7,7 @@ public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.Localization.OpNonZeroDivisors
+public import DartLean.Slop.Products.PiCentralIdempotent
 
 @[expose] public section
 
@@ -51,11 +52,6 @@ namespace FullyPrimeMax
 
 variable {R : Type u} [Ring R]
 
-theorem exists_ne_zero_of_ne_bot {S : Type*} [Ring S] {I : TwoSidedIdeal S} (hI : I ≠ ⊥) :
-    ∃ x ∈ I, x ≠ 0 := by
-  by_contra! h
-  exact hI (eq_bot_iff.mpr fun x hx => (TwoSidedIdeal.mem_bot S).mpr (h x hx))
-
 /-- **Goldie's theorem for a nonzero ideal of a prime ring, either side Noetherian.**  A nonzero
 two-sided ideal of a prime ring that is left or right Noetherian contains a regular element. -/
 theorem exists_mem_nonZeroDivisors {S : Type*} [Ring S] (hp : P_9 S)
@@ -65,7 +61,7 @@ theorem exists_mem_nonZeroDivisors {S : Type*} [Ring S] (hp : P_9 S)
       ∀ {A : TwoSidedIdeal S}, A ≠ ⊥ → ∃ a ∈ A, a ∈ nonZeroDivisors S := by
     intro S _ hp hN A hA
     have hA' : A.asIdeal ≠ ⊥ := by
-      obtain ⟨x, hx, hx0⟩ := exists_ne_zero_of_ne_bot hA
+      obtain ⟨x, hx, hx0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hA
       intro h
       have : x ∈ A.asIdeal := TwoSidedIdeal.mem_asIdeal.mpr hx
       rw [h, Submodule.mem_bot] at this
@@ -79,7 +75,7 @@ theorem exists_mem_nonZeroDivisors {S : Type*} [Ring S] (hp : P_9 S)
   rcases hN with hN | hN
   · exact left hp hN hA
   · have hAop : A.op ≠ ⊥ := by
-      obtain ⟨x, hx, hx0⟩ := exists_ne_zero_of_ne_bot hA
+      obtain ⟨x, hx, hx0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hA
       intro h
       have : MulOpposite.op x ∈ A.op := TwoSidedIdeal.mem_op_iff.mpr hx
       rw [h, TwoSidedIdeal.mem_bot] at this
@@ -192,8 +188,8 @@ theorem inf_ne_bot (h17 : P_17 R) [Nontrivial R] {I J : TwoSidedIdeal R} (hI : I
     have : (1 : R) ∈ (⊥ : TwoSidedIdeal R) := h ▸ TwoSidedIdeal.mem_top _
     exact one_ne_zero ((TwoSidedIdeal.mem_bot R).mp this)
   have hp := (prime_quotient_iff _).mp (h17 ⊥ hbot)
-  obtain ⟨a, ha, ha0⟩ := exists_ne_zero_of_ne_bot hI
-  obtain ⟨b, hb, hb0⟩ := exists_ne_zero_of_ne_bot hJ
+  obtain ⟨a, ha, ha0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hI
+  obtain ⟨b, hb, hb0⟩ := DartLean.exists_ne_zero_of_twoSidedIdeal_ne_bot hJ
   intro h
   rcases hp a b (fun r => by
     rw [← h]

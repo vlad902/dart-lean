@@ -62,7 +62,7 @@ theorem singularIdeal_le_jacobson_of_simple_top (h : P_29 R) :
     have hzJ : z - 1 ∈ J := Ideal.Quotient.eq_zero_iff_mem.mp (by rw [map_sub, hzq, map_one, sub_self])
     have hzu : IsUnit z := by
       rw [show z = 1 - (1 - z) by abel]
-      exact isUnit_one_sub_of_mem_jacobson (by simpa [neg_sub] using J.neg_mem hzJ)
+      exact TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (by simpa [neg_sub] using J.neg_mem hzJ)
     let : Nontrivial R := (show Function.Surjective q from Ideal.Quotient.mk_surjective).nontrivial
     have hess := mem_singularIdeal.mp (TwoSidedIdeal.mem_asIdeal.mp hz)
     have hz0 : z ≠ 0 := hzu.ne_zero
@@ -137,7 +137,7 @@ theorem right_ugp_of_principal_cs_of_singular_le_jacobson
         exact ⟨r, mem_leftAnnihilator_singleton.mpr hzero, hr⟩) |>.to_dartLean
   have hwJ : w ∈ Ring.jacobson R := hZ (TwoSidedIdeal.mem_asIdeal.mpr (mem_singularIdeal.mpr hess))
   have hunit : IsUnit (1 + w) := by
-    simpa only [sub_neg_eq_add] using isUnit_one_sub_of_mem_jacobson (neg_mem hwJ)
+    simpa only [sub_neg_eq_add] using TauCeti.Ring.isUnit_one_sub_of_mem_jacobson (neg_mem hwJ)
   obtain ⟨v, hv⟩ := hunit
   have hxβ : x * β = e * (v : R) := by rw [hv, mul_add, mul_one, hew]; dsimp [w]; abel
   have hxy : x * (β * ((v⁻¹ : Rˣ) : R)) = e := by rw [← mul_assoc, hxβ, Units.mul_inv_cancel_right]

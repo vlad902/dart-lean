@@ -3,6 +3,7 @@ module
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_168.Def
 public import DartLean.Slop.Completion.AdicCompletionFGC
+public import DartLean.Slop.Products.PiFactor
 
 @[expose] public section
 
@@ -156,10 +157,6 @@ theorem single_one_mul (r : ∀ j, R j) (i : ι) :
   · simp
   · simp [Pi.single_eq_of_ne hj]
 
-theorem single_one_mul_single_one_of_ne {i j : ι} (h : i ≠ j) :
-    (Pi.single i 1 : ∀ k, R k) * (Pi.single j 1 : ∀ k, R k) = 0 := by
-  rw [single_one_mul, Pi.single_eq_of_ne h, Pi.single_zero]
-
 theorem sum_single_one [Fintype ι] : ∑ i : ι, (Pi.single i 1 : ∀ j, R j) = 1 :=
   Finset.univ_sum_single 1
 
@@ -238,7 +235,7 @@ theorem isInternal_evalSubmodule [Finite ι] :
       rw [← hfx, Finsupp.sum, Finset.smul_sum]
       refine Finset.sum_eq_zero fun j _ => ?_
       have hwj : (Pi.single j.val 1 : ∀ k, R k) • f j = f j := hf j
-      rw [← hwj, smul_smul, single_one_mul_single_one_of_ne R (Ne.symm j.property)]
+      rw [← hwj, smul_smul, PiFactor.single_mul_single_of_ne (R := R) (Ne.symm j.property)]
       simp
     change x ∈ (⊥ : Submodule (∀ j, R j) M)
     rw [Submodule.mem_bot, ← hxi', hstep]

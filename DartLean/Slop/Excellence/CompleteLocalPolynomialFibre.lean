@@ -407,7 +407,7 @@ theorem genericFibreGeomRegular_polynomial_quotient_charZero [CharZero A]
     have : IsRegularLocalRing E :=
       IsRegularLocalRing.of_ringEquiv
         (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q) E).toRingEquiv
-    have : IsRegularLocalRing (localCompletion E) := isRegularLocalRing_localCompletion _
+    have : IsRegularLocalRing (localCompletion E) := inferInstance
     have : IsRegularRing (localCompletion E) := isRegularRing_of_isRegularLocalRing _
     have := hCZ
     exact isRegularRing_tensorE_polynomial_fibre_of_separable A Q E (FractionRing A) L

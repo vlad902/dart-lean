@@ -75,34 +75,33 @@ theorem ι_comm (z : Z) (f : A) : ι z * f = f * ι z := by
   exact comm_of_coeff_comm (fun j t => by
     simp only [coeff_map]; exact Algebra.commutes _ t) s
 
-def qj : ℍ := ⟨0, 0, 1, 0⟩
 def qk : ℍ := ⟨0, 0, 0, 1⟩
 /-- `1/4`. -/
 noncomputable def q4 : ℍ := ⟨4⁻¹, 0, 0, 0⟩
 
 /-- The real-part operator `T f = ¼(f - i f i - j f j - k f k)`. -/
 noncomputable def T (f : A) : A :=
-  C2 q4 * (f - C2 DartLean.qI * f * C2 DartLean.qI - C2 qj * f * C2 qj - C2 qk * f * C2 qk)
+  C2 q4 * (f - C2 DartLean.qI * f * C2 DartLean.qI - C2 DartLean.qJ * f * C2 DartLean.qJ - C2 qk * f * C2 qk)
 
-theorem T_q (q : ℍ) : q4 * (q - DartLean.qI * q * DartLean.qI - qj * q * qj - qk * q * qk) =
+theorem T_q (q : ℍ) : q4 * (q - DartLean.qI * q * DartLean.qI - DartLean.qJ * q * DartLean.qJ - qk * q * qk) =
     algebraMap ℝ ℍ q.re := by
-  ext <;> simp [DartLean.qI, qj, qk, q4]
+  ext <;> simp [DartLean.qI, DartLean.qJ, qk, q4]
   ring
 
 theorem decomp_q (q : ℍ) :
-    q = q4 * (q - DartLean.qI * q * DartLean.qI - qj * q * qj - qk * q * qk) +
-      q4 * (-DartLean.qI * q - DartLean.qI * (-DartLean.qI * q) * DartLean.qI - qj * (-DartLean.qI * q) * qj - qk * (-DartLean.qI * q) * qk) * DartLean.qI +
-      q4 * (-qj * q - DartLean.qI * (-qj * q) * DartLean.qI - qj * (-qj * q) * qj - qk * (-qj * q) * qk) * qj +
-      q4 * (-qk * q - DartLean.qI * (-qk * q) * DartLean.qI - qj * (-qk * q) * qj - qk * (-qk * q) * qk) * qk := by
-  ext <;> simp [DartLean.qI, qj, qk, q4] <;> ring
+    q = q4 * (q - DartLean.qI * q * DartLean.qI - DartLean.qJ * q * DartLean.qJ - qk * q * qk) +
+      q4 * (-DartLean.qI * q - DartLean.qI * (-DartLean.qI * q) * DartLean.qI - DartLean.qJ * (-DartLean.qI * q) * DartLean.qJ - qk * (-DartLean.qI * q) * qk) * DartLean.qI +
+      q4 * (-DartLean.qJ * q - DartLean.qI * (-DartLean.qJ * q) * DartLean.qI - DartLean.qJ * (-DartLean.qJ * q) * DartLean.qJ - qk * (-DartLean.qJ * q) * qk) * DartLean.qJ +
+      q4 * (-qk * q - DartLean.qI * (-qk * q) * DartLean.qI - DartLean.qJ * (-qk * q) * DartLean.qJ - qk * (-qk * q) * qk) * qk := by
+  ext <;> simp [DartLean.qI, DartLean.qJ, qk, q4] <;> ring
 
 theorem cf_T (f : A) (m n : ℕ) :
-    cf (T f) m n = q4 * (cf f m n - DartLean.qI * cf f m n * DartLean.qI - qj * cf f m n * qj -
+    cf (T f) m n = q4 * (cf f m n - DartLean.qI * cf f m n * DartLean.qI - DartLean.qJ * cf f m n * DartLean.qJ -
       qk * cf f m n * qk) := by
   simp [T]
 
 theorem decomp (f : A) :
-    f = T f + T (C2 (-DartLean.qI) * f) * C2 DartLean.qI + T (C2 (-qj) * f) * C2 qj + T (C2 (-qk) * f) * C2 qk := by
+    f = T f + T (C2 (-DartLean.qI) * f) * C2 DartLean.qI + T (C2 (-DartLean.qJ) * f) * C2 DartLean.qJ + T (C2 (-qk) * f) * C2 qk := by
   refine ext2 fun m n => ?_
   simp only [cf_add, cf_mul_C2, cf_T, cf_C2_mul]
   exact decomp_q _

@@ -37,7 +37,7 @@ column module `Mₙ(R)·E₀₀` injective, and `Mₙ(R) ≅ (Mₙ(R)·E₀₀)�
 theorem MP_2_P_80 : MP_2 P_80 := by
   dsimp [MP_2, P_80, RingProperty.left]
   intro R _ n hn hR
-  exact Corner.injective_matrix hn hR
+  exact Corner.injective_matrix_of_index ⟨0, hn⟩ hR
 
 /-- **Arbitrary products.** `injective_pi`, `DartLean/Slop/Products/PiInjective.lean` — self-injectivity of
 a product does not need finiteness of the index. -/

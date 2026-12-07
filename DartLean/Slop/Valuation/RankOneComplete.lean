@@ -1161,15 +1161,6 @@ theorem isDefectless_of_le (E E' : Type u) [Field E] [Field E'] [Algebra N E] [A
   have h' : Module.Finite O (integralClosure O E') := h
   exact module_finite_integralClosure_of_subfield (E := E) (E' := E') hinj
 
-/-- **`e = 1` over a divisible value group.** If `O` has divisible value group and `W` is a
-valuation subring of a finite extension `E` lying over `O`, then every nonzero element of `E` is
-a `W`-unit times an element of `N` (`Γ_W/Γ_O` is torsion, `Γ_O` divisible). -/
-theorem exists_eq_mul_unit_of_divisible (hdiv : HasDivisibleValueGroup O) (E : Type u) [Field E]
-    [Algebra N E] [FiniteDimensional N E] (W : ValuationSubring E)
-    (hW : W.comap (algebraMap N E) = O) (x : E) (hx : x ≠ 0) :
-    ∃ c : N, c ≠ 0 ∧ x / algebraMap N E c ∈ W ∧ algebraMap N E c / x ∈ W :=
-  exists_eq_mul_unit_aux O hdiv W hW x hx
-
 end Exports
 
 end DartLean

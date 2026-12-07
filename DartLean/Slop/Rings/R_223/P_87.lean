@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_223.P_72
 public import DartLean.Slop.RingProperties.P_87.Def
+public import DartLean.Slop.FPF.FPFSimpleTop
 
 @[expose] public section
 
@@ -18,22 +19,6 @@ namespace DartLean
 open R_222
 
 namespace R_223.P87
-
-/-- **Chase**: over a ring in which every finitely generated left ideal is finitely presented,
-the left annihilator `ker (r ↦ r * b)` of any element `b` is finitely generated. -/
-theorem fg_ker_mulRight_of_coherent {R : Type*} [Ring R]
-    (h : ∀ I : Ideal R, I.FG → Module.FinitePresentation R I) (b : R) :
-    (LinearMap.ker (LinearMap.mulRight R b)).FG := by
-  set I : Ideal R := Submodule.span R {b}
-  have hfp : Module.FinitePresentation R I := h I (Submodule.fg_span_singleton b)
-  let f : R →ₗ[R] I := LinearMap.codRestrict I (LinearMap.mulRight R b)
-    (fun r => by simpa using Submodule.smul_mem I r (Submodule.mem_span_singleton_self b))
-  have hsurj : Function.Surjective f := by
-    rintro ⟨x, hx⟩
-    obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.mp hx
-    exact ⟨a, rfl⟩
-  have := Module.FinitePresentation.fg_ker f hsurj
-  rwa [LinearMap.ker_codRestrict] at this
 
 end R_223.P87
 

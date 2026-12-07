@@ -183,7 +183,7 @@ theorem T_101461 : P_77.left R ∧ P_91.left R → P_110.left R := by
       let e := ∑ i ∈ t, c i
       have he := sum_idempotent t c hc ho
       by_cases hess : IsEssentialIn N (column e)
-      · exact ⟨column e, ⟨_, isCompl_span_singleton_idempotent he⟩, hess⟩
+      · exact ⟨column e, ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub he⟩, hess⟩
       · have hnot : ¬ ∀ K : Ideal R, K ≤ column e → K ≠ ⊥ → N ⊓ K ≠ ⊥ :=
           fun h => hess ⟨hN, h⟩
         push Not at hnot

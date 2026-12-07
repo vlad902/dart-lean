@@ -284,8 +284,7 @@ theorem exists_adjoin_eq_top_of_maximal :
   have hmin : minpoly F i = X ^ 2 + 1 :=
     (eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hmon hdvd (by omega)).symm
   have hL : finrank F F⟮i⟯ = 2 := (adjoin.finrank hint).trans h2
-  have hgen : AdjoinSimple.gen F i * AdjoinSimple.gen F i = -1 := Subtype.ext (by simp [← hi])
-  have : IsAlgClosed F⟮i⟯ := isAlgClosed_of_isRealClosed hL hgen
+  have : IsAlgClosed F⟮i⟯ := isAlgClosed_of_isRealClosed hL
   have htop : F⟮i⟯ = ⊤ := by
     refine eq_top_iff.mpr fun y _ => ?_
     have hy : IsIntegral F⟮i⟯ y := (isIntegral_of_maximal hF y).tower_top

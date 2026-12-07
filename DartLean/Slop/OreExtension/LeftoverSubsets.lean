@@ -22,8 +22,8 @@ variable {k : Type u} [DivisionRing k] {σ : k →+* k} {δ : OreDerivation k σ
 /-- **Units of `k[t; σ, δ]` with `δ` inner**: the nonzero constants. -/
 theorem isUnit_iff_eq_C_of_inner (hδ : ∀ a, δ a = σ a * c - c * a) {f : OrePoly δ} :
     IsUnit f ↔ ∃ a : k, a ≠ 0 ∧ f = C δ a := by
-  let _inst := iterateAction σ
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := iterateAction_phi_eq σ
+  let _inst := σ.powersMulSemiringAction
+  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
   constructor
   · intro hf
     obtain ⟨a, ha, h⟩ := SkewPolynomial.isUnit_iff_eq_C_of_divisionRing.mp (hf.map (toSkew hφ hδ))

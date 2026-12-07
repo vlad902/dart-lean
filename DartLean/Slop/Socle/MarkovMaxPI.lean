@@ -74,7 +74,7 @@ theorem P_148_left_of_quotient_of_isLeftTNilpotent (I : Ideal R) [I.IsTwoSided]
 left T-nilpotent, then `R` is a left max ring. -/
 theorem P_148_left_of_quotient_jacobson
     (hq : P_148.left (R ⧸ Ring.jacobson R)) (hT : P_97.left R) : P_148.left R :=
-  P_148_left_of_quotient_of_isLeftTNilpotent _ hq hT
+  P_148_left_of_quotient_of_isLeftTNilpotent _ hq (isLeftTNilpotent_iff_old.mpr hT)
 
 /-- **Markov Thm 1.4 (Koifman), left modules:** `R` is a left max ring iff `R ⧸ J(R)` is a left
 max ring and `J(R)` is left T-nilpotent. -/

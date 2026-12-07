@@ -348,7 +348,7 @@ theorem isNilpotent_of_fg_of_isLeftTNilpotent {J : Ideal R} [J.IsTwoSided] (hfg 
         rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
         simp
       rw [hstep (n + 1), ih, hlast]
-  obtain ⟨n, hn⟩ := hT f hfJ
+  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) f hfJ
   exact ne_zero_of_hasLongWords (seq (n + 1)).property (by rw [hprod n, hn])
 
 /-- **A left distributive left perfect ring is semiprimary** (the nilpotency half).

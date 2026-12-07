@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Rings.R_192.Def
 public import DartLean.Slop.Rings.R_165.Krull
 public import Mathlib.Algebra.Polynomial.Div
+public import DartLean.Slop.NCAdicCompletion.PowerSeries
 
 @[expose] public section
 
@@ -30,10 +31,7 @@ open Polynomial
 
 variable {B : Type*} [Ring B]
 
-/-- The ideal `(X) ⊆ B[X]`. -/
-noncomputable def J (B : Type*) [Ring B] : Ideal B[X] := Ideal.span {X}
-
-theorem mem_J_pow_iff {n : ℕ} {p : B[X]} : p ∈ J B ^ n ↔ ∀ i < n, p.coeff i = 0 := by
+theorem mem_J_pow_iff {n : ℕ} {p : B[X]} : p ∈ NCAdicCompletion.PowerSeries.idealX B ^ n ↔ ∀ i < n, p.coeff i = 0 := by
   constructor
   · intro hp
     induction n generalizing p with
@@ -57,21 +55,21 @@ theorem mem_J_pow_iff {n : ℕ} {p : B[X]} : p ∈ J B ^ n ↔ ∀ i < n, p.coef
     rw [(commute_X_pow q n).eq]
     exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self _) n)
 
-theorem mem_J_iff {p : B[X]} : p ∈ J B ↔ p.coeff 0 = 0 := by
-  rw [← Submodule.pow_one (J B), mem_J_pow_iff]
+theorem mem_J_iff {p : B[X]} : p ∈ NCAdicCompletion.PowerSeries.idealX B ↔ p.coeff 0 = 0 := by
+  rw [← Submodule.pow_one (NCAdicCompletion.PowerSeries.idealX B), mem_J_pow_iff]
   exact ⟨fun h => h 0 one_pos, fun h i hi => by rwa [Nat.lt_one_iff.mp hi]⟩
 
-instance : (J B).IsTwoSided :=
+instance : (NCAdicCompletion.PowerSeries.idealX B).IsTwoSided :=
   ⟨fun b ha => by rw [mem_J_iff] at ha ⊢; rw [mul_coeff_zero, ha, zero_mul]⟩
 
-theorem X_mul_C_mem_J (b : B) : (X * C b : B[X]) ∈ J B := by
+theorem X_mul_C_mem_J (b : B) : (X * C b : B[X]) ∈ NCAdicCompletion.PowerSeries.idealX B := by
   rw [mem_J_iff, coeff_X_mul_zero]
 
-theorem one_notMem_J [Nontrivial B] : (1 : B[X]) ∉ J B := by
+theorem one_notMem_J [Nontrivial B] : (1 : B[X]) ∉ NCAdicCompletion.PowerSeries.idealX B := by
   rw [mem_J_iff, AddMonoidAlgebra.coeff_one_zero]; exact one_ne_zero
 
 /-- **`(X)` is strictly multiplicative** in `B[X]` when `B` has no zero divisors. -/
-theorem strictPow_J [NoZeroDivisors B] : AdicTower.StrictPow (J B) := by
+theorem strictPow_J [NoZeroDivisors B] : AdicTower.StrictPow (NCAdicCompletion.PowerSeries.idealX B) := by
   intro a b u v hu hu' hv hv' huv
   rw [mem_J_pow_iff] at hu hu' hv hv' huv
   have hua : u.coeff a ≠ 0 := fun h => hu' fun i hi => by
@@ -96,7 +94,7 @@ theorem strictPow_J [NoZeroDivisors B] : AdicTower.StrictPow (J B) := by
 
 /-- `Polynomial.map` preserves the `(X)`-adic filtration. -/
 theorem map_mem_J_pow {B' : Type*} [Ring B'] (f : B →+* B') {n : ℕ} {p : B[X]}
-    (hp : p ∈ J B ^ n) : p.map f ∈ J B' ^ n := by
+    (hp : p ∈ NCAdicCompletion.PowerSeries.idealX B ^ n) : p.map f ∈ NCAdicCompletion.PowerSeries.idealX B' ^ n := by
   rw [mem_J_pow_iff] at hp ⊢
   intro i hi
   rw [coeff_map, hp i hi, map_zero]
@@ -168,7 +166,7 @@ theorem Phi_gen (m : ℕ) (i : Fin 2) :
   change Psi m (FreeAlgebra.equivMonoidAlgebraFreeMonoid.symm (FA.gen i)) = _
   rw [this, Psi_ι]
 
-theorem Phi_mem_J {m : ℕ} {a : R_192Free} (ha : a ∈ R_192I) : Phi m a ∈ J (Bm m) := by
+theorem Phi_mem_J {m : ℕ} {a : R_192Free} (ha : a ∈ R_192I) : Phi m a ∈ NCAdicCompletion.PowerSeries.idealX (Bm m) := by
   refine Submodule.span_induction ?_ (by simp)
     (fun _ _ _ _ hx hy => by rw [map_add]; exact Ideal.add_mem _ hx hy)
     (fun c x _ hx => ?_) ha
@@ -176,7 +174,7 @@ theorem Phi_mem_J {m : ℕ} {a : R_192Free} (ha : a ∈ R_192I) : Phi m a ∈ J 
     rw [Phi_gen]; exact X_mul_C_mem_J _
   · rw [smul_eq_mul, map_mul]; exact Ideal.mul_mem_left _ _ hx
 
-theorem Phi_mem_J_pow {m : ℕ} : ∀ {n : ℕ} {a : R_192Free}, a ∈ R_192I ^ n → Phi m a ∈ J (Bm m) ^ n
+theorem Phi_mem_J_pow {m : ℕ} : ∀ {n : ℕ} {a : R_192Free}, a ∈ R_192I ^ n → Phi m a ∈ NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n
   | 0, _, _ => by rw [Submodule.pow_zero, Ideal.one_eq_top]; trivial
   | n + 1, a, ha => by
       rw [Submodule.pow_succ] at ha
@@ -186,7 +184,7 @@ theorem Phi_mem_J_pow {m : ℕ} : ∀ {n : ℕ} {a : R_192Free}, a ∈ R_192I ^ 
       exact Submodule.mul_mem_mul (Phi_mem_J_pow hy) (Phi_mem_J hz)
 
 /-- Level `n` of the tower: `ℚ⟪X, Y⟫ → ℚ⟨X, Y⟩ ⧸ Iⁿ → Bₘ[s] ⧸ (s)ⁿ`. -/
-noncomputable def pi (m n : ℕ) : R_192 →+* (Bm m)[X] ⧸ J (Bm m) ^ n :=
+noncomputable def pi (m n : ℕ) : R_192 →+* (Bm m)[X] ⧸ NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n :=
   (Ideal.Quotient.lift (R_192I ^ n) ((Ideal.Quotient.mk _).comp (Phi m)) fun a ha => by
     rw [RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem]; exact Phi_mem_J_pow ha).comp
     (R_192.evalHom n)
@@ -197,8 +195,8 @@ theorem pi_eq (m n : ℕ) (f : R_192) (u : R_192Free)
   simp only [pi, RingHom.comp_apply, R_192.evalHom_apply, hu, Ideal.Quotient.lift_mk]
 
 theorem pi_compat (m n : ℕ) (f : R_192) (v : (Bm m)[X])
-    (h : pi m (n + 1) f = Ideal.Quotient.mk (J (Bm m) ^ (n + 1)) v) :
-    pi m n f = Ideal.Quotient.mk (J (Bm m) ^ n) v := by
+    (h : pi m (n + 1) f = Ideal.Quotient.mk (NCAdicCompletion.PowerSeries.idealX (Bm m) ^ (n + 1)) v) :
+    pi m n f = Ideal.Quotient.mk (NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n) v := by
   obtain ⟨u, hu⟩ := Ideal.Quotient.mk_surjective (R_192.coeff f (n + 1))
   have hu' : R_192.coeff f n = Ideal.Quotient.mk (R_192I ^ n) u := by
     rw [← R_192.coeff_proj, ← hu]; exact Ideal.Quotient.factor_mk _ _
@@ -207,7 +205,7 @@ theorem pi_compat (m n : ℕ) (f : R_192) (v : (Bm m)[X])
   exact Ideal.pow_le_pow_right (Nat.le_succ n) h
 
 /-- The joint map `ℚ⟪X, Y⟫ → ∏ₙ Bₘ[s] ⧸ (s)ⁿ`. -/
-noncomputable def piAll (m : ℕ) : R_192 →+* ∀ n, (Bm m)[X] ⧸ J (Bm m) ^ n :=
+noncomputable def piAll (m : ℕ) : R_192 →+* ∀ n, (Bm m)[X] ⧸ NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n :=
   RingHom.pi (pi m)
 
 /-- Its image `Sₘ`. -/
@@ -215,7 +213,7 @@ abbrev S (m : ℕ) : Type := (piAll m).range
 
 theorem S_noZeroDivisors (m : ℕ) : NoZeroDivisors (S m) := by
   refine ⟨fun {a b} hab => ?_⟩
-  refine AdicTower.noZeroDivisors_of_tower (J (Bm m))
+  refine AdicTower.noZeroDivisors_of_tower (NCAdicCompletion.PowerSeries.idealX (Bm m))
     (fun n => (Pi.evalRingHom _ n).comp (piAll m).range.subtype)
     (fun s hs => Subtype.ext (funext hs)) ?_ strictPow_J a b hab
   rintro n ⟨_, f, rfl⟩ v h
@@ -225,9 +223,9 @@ instance (m : ℕ) : NoZeroDivisors (S m) := S_noZeroDivisors m
 
 instance (m : ℕ) : Nontrivial (S m) := by
   refine ⟨⟨1, 0, fun h => ?_⟩⟩
-  have h1 := congrArg (fun s : S m => (s : ∀ n, (Bm m)[X] ⧸ J (Bm m) ^ n) 1) h
+  have h1 := congrArg (fun s : S m => (s : ∀ n, (Bm m)[X] ⧸ NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n) 1) h
   simp only [OneMemClass.coe_one, Pi.one_apply, ZeroMemClass.coe_zero, Pi.zero_apply] at h1
-  rw [← map_one (Ideal.Quotient.mk (J (Bm m) ^ 1)), Ideal.Quotient.eq_zero_iff_mem, Submodule.pow_one] at h1
+  rw [← map_one (Ideal.Quotient.mk (NCAdicCompletion.PowerSeries.idealX (Bm m) ^ 1)), Ideal.Quotient.eq_zero_iff_mem, Submodule.pow_one] at h1
   exact one_notMem_J h1
 
 /-- `Pₘ = ker (ℚ⟪X, Y⟫ → Sₘ)`. -/
@@ -239,7 +237,7 @@ theorem mem_P_iff {m : ℕ} {f : R_192} : f ∈ P m ↔ ∀ n, pi m n f = 0 := b
   rw [P, TwoSidedIdeal.mem_ker]
   constructor
   · intro h n
-    exact congrArg (fun s : S m => (s : ∀ n, (Bm m)[X] ⧸ J (Bm m) ^ n) n) h
+    exact congrArg (fun s : S m => (s : ∀ n, (Bm m)[X] ⧸ NCAdicCompletion.PowerSeries.idealX (Bm m) ^ n) n) h
   · intro h
     exact Subtype.ext (funext h)
 

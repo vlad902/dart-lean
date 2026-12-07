@@ -24,7 +24,7 @@ about it is stated for an arbitrary `prm`.
 homomorphism out of a division ring is injective, `R_21.param_σ_not_surjective` turns it into
 non-surjectivity.  Mathlib's `SkewPolynomial` twists by
 `X · a = φ(a) · X`, which is DaRT's `xa = σ(a)x`, with `φ` read off a
-`MulSemiringAction (Multiplicative ℕ)` instance — here `iterateAction prm.σ`.
+`MulSemiringAction (Multiplicative ℕ)` instance — here `prm.σ.powersMulSemiringAction`.
 
 The witness is Bergman's `α : ℚ(X) → ℚ(X)`, `r(X) ↦ r(X²)` (`Rings/R_73/Def.lean`): `ℚ(X)` is a
 countable field and `X ∉ α(ℚ(X)) = ℚ(X²)` (`X_notMem_range_alphaRat`).  It is transported into
@@ -84,7 +84,7 @@ theorem R_21.param_σ_not_surjective (prm : R_21.Param.{u}) :
 requires. -/
 noncomputable instance r21Action (prm : R_21.Param.{u}) :
     MulSemiringAction (Multiplicative ℕ) prm.k :=
-  iterateAction prm.σ
+  prm.σ.powersMulSemiringAction
 
 /-- **DART `RING_000021`**: the twisted polynomial ring `k[x; σ]`, with `x · a = σ(a) · x`. -/
 @[implicit_reducible]

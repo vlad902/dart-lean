@@ -59,7 +59,7 @@ theorem exists_not_mem_jacobson_disjoint (h : P_108.left R) {a : R} (ha : a ≠ 
   have hae' : a * e = a := hae a (Ideal.mem_span_singleton_self a)
   refine ⟨e, fun heJ => ha ?_, ?_⟩
   · have h0 : a * (1 - e) = 0 := by rw [mul_sub, mul_one, hae', sub_self]
-    exact (isUnit_one_sub_of_mem_jacobson heJ).mul_left_eq_zero.mp h0
+    exact (TauCeti.Ring.isUnit_one_sub_of_mem_jacobson heJ).mul_left_eq_zero.mp h0
   · refine Disjoint.mono_right hYK (Submodule.disjoint_def.mpr fun x hxe hxK => ?_)
     obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hxe
     have hdisj : Disjoint (Ideal.span {a}) (K ⊔ Ideal.span {r}) := by

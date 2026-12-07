@@ -54,26 +54,26 @@ theorem wellFoundedLT_of_not_strictAnti {α : Type*} [Preorder α]
 
 /-- The elements regular modulo the prime radical. -/
 def S (R : Type u) [Ring R] : Set R :=
-  {c | Ideal.Quotient.mk (Pp R) c ∈ nonZeroDivisors (R ⧸ Pp R)}
+  {c | Ideal.Quotient.mk (DartLean.Small.nilRad R) c ∈ nonZeroDivisors (R ⧸ DartLean.Small.nilRad R)}
 
 /-- The image in the layer `Pⁱ ⧸ Pⁱ⁺¹` of a left ideal `V`. -/
 def W (i : ℕ) (V : Ideal R) :
-    Submodule R (↥(Pp R ^ i) ⧸ Submodule.comap (Pp R ^ i).subtype (Pp R ^ (i + 1))) :=
-  (Submodule.comap (Pp R ^ i).subtype V).map (Submodule.mkQ _)
+    Submodule R (↥(DartLean.Small.nilRad R ^ i) ⧸ Submodule.comap (DartLean.Small.nilRad R ^ i).subtype (DartLean.Small.nilRad R ^ (i + 1))) :=
+  (Submodule.comap (DartLean.Small.nilRad R ^ i).subtype V).map (Submodule.mkQ _)
 
-theorem mem_W_iff {i : ℕ} {V : Ideal R} (hV : Pp R ^ (i + 1) ≤ V) {x : R} (hx : x ∈ Pp R ^ i) :
-    Submodule.mkQ _ (⟨x, hx⟩ : ↥(Pp R ^ i)) ∈ W i V ↔ x ∈ V := by
+theorem mem_W_iff {i : ℕ} {V : Ideal R} (hV : DartLean.Small.nilRad R ^ (i + 1) ≤ V) {x : R} (hx : x ∈ DartLean.Small.nilRad R ^ i) :
+    Submodule.mkQ _ (⟨x, hx⟩ : ↥(DartLean.Small.nilRad R ^ i)) ∈ W i V ↔ x ∈ V := by
   refine ⟨fun h => ?_, fun h => Submodule.mem_map.mpr ⟨⟨x, hx⟩, h, rfl⟩⟩
   obtain ⟨y, hy, hxy⟩ := Submodule.mem_map.mp h
-  have hd : (y : R) - x ∈ Pp R ^ (i + 1) := by
+  have hd : (y : R) - x ∈ DartLean.Small.nilRad R ^ (i + 1) := by
     have := (Submodule.Quotient.eq _).mp hxy
     simpa using this
   have : x = y - (y - x) := by abel
   rw [this]
   exact V.sub_mem hy (hV hd)
 
-theorem smul_mk_eq_zero {i : ℕ} {p : R} (hp : p ∈ primeRadical R) (m : ↥(Pp R ^ i) ⧸
-    Submodule.comap (Pp R ^ i).subtype (Pp R ^ (i + 1))) : p • m = 0 := by
+theorem smul_mk_eq_zero {i : ℕ} {p : R} (hp : p ∈ primeRadical R) (m : ↥(DartLean.Small.nilRad R ^ i) ⧸
+    Submodule.comap (DartLean.Small.nilRad R ^ i).subtype (DartLean.Small.nilRad R ^ (i + 1))) : p • m = 0 := by
   obtain ⟨⟨x, hx⟩, rfl⟩ := Submodule.mkQ_surjective _ m
   rw [← map_smul, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact T_101326Aux.mul_mem_pow_succ hp hx
@@ -82,11 +82,11 @@ variable (hb : IsBezout Rᵐᵒᵖ) (hg : P_86.left R)
 include hb hg
 
 /-- The image in the layer `Pⁱ ⧸ Pⁱ⁺¹` of an `S`-divisible left ideal is a closed submodule. -/
-theorem isClosedSubmodule_W {i : ℕ} {V : Ideal R} (hV1 : Pp R ^ (i + 1) ≤ V)
-    (hdiv : ∀ c ∈ S R, ∀ z ∈ Pp R ^ i, c * z ∈ V → z ∈ V) : IsClosedSubmodule (W i V) := by
-  set π : R →+* R ⧸ Pp R := Ideal.Quotient.mk (Pp R)
+theorem isClosedSubmodule_W {i : ℕ} {V : Ideal R} (hV1 : DartLean.Small.nilRad R ^ (i + 1) ≤ V)
+    (hdiv : ∀ c ∈ S R, ∀ z ∈ DartLean.Small.nilRad R ^ i, c * z ∈ V → z ∈ V) : IsClosedSubmodule (W i V) := by
+  set π : R →+* R ⧸ DartLean.Small.nilRad R := Ideal.Quotient.mk (DartLean.Small.nilRad R)
   have h86 := P_86_left_quotient hb hg
-  have h11 : P_11 (R ⧸ Pp R) := MarkovMaxPICore.P_11_quotient_primeRadical
+  have h11 : P_11 (R ⧸ DartLean.Small.nilRad R) := MarkovMaxPICore.P_11_quotient_primeRadical
   have hns := Goldie.isLeftNonsingular_of_semiprime h11 h86.2
   have hπ0 : ∀ x, π x = 0 ↔ x ∈ primeRadical R := fun x => by
     rw [Ideal.Quotient.eq_zero_iff_mem, TwoSidedIdeal.mem_asIdeal]
@@ -94,7 +94,7 @@ theorem isClosedSubmodule_W {i : ℕ} {V : Ideal R} (hV1 : Pp R ^ (i + 1) ≤ V)
   refine le_antisymm (fun m hmD => ?_) hD.1
   let J0 : Ideal R := (W i V).comap (LinearMap.toSpanSingleton R _ m)
   have hJ0 : ∀ a, a ∈ J0 ↔ a • m ∈ W i V := fun a => Iff.rfl
-  let J : Ideal (R ⧸ Pp R) := J0.map π
+  let J : Ideal (R ⧸ DartLean.Small.nilRad R) := J0.map π
   have hJ : IsEssential J := by
     intro K hK
     obtain ⟨kb, hkb, hkb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hK
@@ -123,14 +123,14 @@ theorem isClosedSubmodule_W {i : ℕ} {V : Ideal R} (hV1 : Pp R ^ (i + 1) ≤ V)
   obtain ⟨c, hcJ0, rfl⟩ := (Ideal.mem_map_iff_of_surjective π Ideal.Quotient.mk_surjective).mp
     hcaJ
   obtain ⟨⟨x, hx⟩, rfl⟩ := Submodule.mkQ_surjective _ m
-  have hcm : c • Submodule.mkQ _ (⟨x, hx⟩ : ↥(Pp R ^ i)) ∈ W i V := (hJ0 c).mp hcJ0
+  have hcm : c • Submodule.mkQ _ (⟨x, hx⟩ : ↥(DartLean.Small.nilRad R ^ i)) ∈ W i V := (hJ0 c).mp hcJ0
   rw [← map_smul] at hcm
   have hcx : c * x ∈ V := (mem_W_iff hV1 (Ideal.mul_mem_left _ c hx)).mp hcm
   exact (mem_W_iff hV1 hx).mpr (hdiv c hcareg x hx hcx)
 
 /-- **DCC on `S`-divisible layer ideals**, at every level `i ≥ 0`. -/
 theorem not_strictAnti_of_isDivLayer (i : ℕ) {V : ℕ → Ideal R}
-    (hV : ∀ n, IsDivLayer (S R) (fun j => Pp R ^ j) i (V n)) (hanti : StrictAnti V) : False := by
+    (hV : ∀ n, IsDivLayer (S R) (fun j => DartLean.Small.nilRad R ^ j) i (V n)) (hanti : StrictAnti V) : False := by
   refine PIRFudOre.not_strictAnti_of_isClosedSubmodule (layer_finite hb hg i)
     (A := fun n => W i (V n)) (fun n => isClosedSubmodule_W hb hg (hV n).1 (hV n).2.2)
     fun a b hab => lt_of_le_of_ne (show W i (V b) ≤ W i (V a) from
@@ -138,13 +138,13 @@ theorem not_strictAnti_of_isDivLayer (i : ℕ) {V : ℕ → Ideal R}
       fun heq => (hanti hab).ne ?_
   have heq' : W i (V b) = W i (V a) := heq
   refine le_antisymm (hanti hab).le (fun x hx => ?_)
-  have hxi : x ∈ Pp R ^ i := (hV a).2.1 hx
-  have : Submodule.mkQ _ (⟨x, hxi⟩ : ↥(Pp R ^ i)) ∈ W i (V a) := (mem_W_iff (hV a).1 hxi).mpr hx
+  have hxi : x ∈ DartLean.Small.nilRad R ^ i := (hV a).2.1 hx
+  have : Submodule.mkQ _ (⟨x, hxi⟩ : ↥(DartLean.Small.nilRad R ^ i)) ∈ W i (V a) := (mem_W_iff (hV a).1 hxi).mpr hx
   rw [← heq'] at this
   exact (mem_W_iff (hV b).1 hxi).mp this
 
 omit hb hg in
-theorem mem_P_iff {x : R} : x ∈ Pp R ^ 1 ↔ x ∈ primeRadical R := by
+theorem mem_P_iff {x : R} : x ∈ DartLean.Small.nilRad R ^ 1 ↔ x ∈ primeRadical R := by
   rw [Submodule.pow_one, TwoSidedIdeal.mem_asIdeal]
 
 omit hb hg in
@@ -161,17 +161,17 @@ theorem mul_mem_S {c d : R} (hc : c ∈ S R) (hd : d ∈ S R) : d * c ∈ S R :=
 theorem exists_ore_S {c : R} (hc : c ∈ S R) (r : R) :
     ∃ d ∈ S R, ∃ e : R, d * r - e * c ∈ primeRadical R := by
   have h86 := P_86_left_quotient hb hg
-  have h11 : P_11 (R ⧸ Pp R) := MarkovMaxPICore.P_11_quotient_primeRadical
-  obtain ⟨u, v, huv⟩ := Goldie.exists_ore h11 h86.2 h86.1 (Ideal.Quotient.mk (Pp R) r) ⟨_, hc⟩
-  obtain ⟨d, hd⟩ := Ideal.Quotient.mk_surjective (u : R ⧸ Pp R)
+  have h11 : P_11 (R ⧸ DartLean.Small.nilRad R) := MarkovMaxPICore.P_11_quotient_primeRadical
+  obtain ⟨u, v, huv⟩ := Goldie.exists_ore h11 h86.2 h86.1 (Ideal.Quotient.mk (DartLean.Small.nilRad R) r) ⟨_, hc⟩
+  obtain ⟨d, hd⟩ := Ideal.Quotient.mk_surjective (u : R ⧸ DartLean.Small.nilRad R)
   obtain ⟨e, he⟩ := Ideal.Quotient.mk_surjective v
-  refine ⟨d, show Ideal.Quotient.mk (Pp R) d ∈ _ by rw [hd]; exact u.property, e, ?_⟩
+  refine ⟨d, show Ideal.Quotient.mk (DartLean.Small.nilRad R) d ∈ _ by rw [hd]; exact u.property, e, ?_⟩
   rw [← TwoSidedIdeal.mem_asIdeal, ← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, map_mul,
     hd, he, huv, sub_self]
 
 /-- The saturation of a left ideal `H` modulo `P`, as a left ideal (left Ore condition in `A`). -/
 def satIdeal (H : Ideal R) : Ideal R where
-  carrier := sat (S R) (Pp R ^ 1) H
+  carrier := sat (S R) (DartLean.Small.nilRad R ^ 1) H
   zero_mem' := ⟨1, one_mem_S, 0,
     H.zero_mem, by simp⟩
   add_mem' := by
@@ -198,7 +198,7 @@ def satIdeal (H : Ideal R) : Ideal R where
       ((primeRadical R).mul_mem_left _ _ h)
 
 theorem isDivLayer_satIdeal (H : Ideal R) :
-    IsDivLayer (S R) (fun j => Pp R ^ j) 0 (satIdeal hb hg H) := by
+    IsDivLayer (S R) (fun j => DartLean.Small.nilRad R ^ j) 0 (satIdeal hb hg H) := by
   refine ⟨fun u hu => ⟨1, one_mem_S, 0, H.zero_mem, by rw [one_mul, sub_zero]; exact hu⟩,
     fun _ _ => by simp only [Submodule.pow_zero, Ideal.one_eq_top, Submodule.mem_top], ?_⟩
   · rintro c hc z - ⟨d, hd, a, ha, h⟩
@@ -216,10 +216,10 @@ theorem eq_zero_of_mem_S {c : R} (hc : c ∈ S R) {z : R} (hcz : c * z = 0) : z 
 (`LayerAnnihilatorDCC.P_89_right_of_layers`). -/
 theorem P_89_right : P_89.right R := by
   have hS1 : (1 : R) ∈ S R := one_mem_S
-  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (Pp R)
+  obtain ⟨h, hh⟩ := FisherNil.isNilpotent_of_goldie hg (DartLean.Small.nilRad R)
     (fun x hx => isNilpotent_of_mem_primeRadical (TwoSidedIdeal.mem_asIdeal.mp hx))
   rw [Ideal.zero_eq_bot] at hh
-  refine P_89_right_of_layers (S := S R) (I := fun j => Pp R ^ j)
+  refine P_89_right_of_layers (S := S R) (I := fun j => DartLean.Small.nilRad R ^ j)
     (fun c hc z hz => eq_zero_of_mem_S hb hg hc hz) (fun i hi c hc x hx => ?_) hS1
     (fun a b hab => Ideal.pow_le_pow_right hab) hh (fun i _ _ => ?_) ?_
   · obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩

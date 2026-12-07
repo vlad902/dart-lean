@@ -8,9 +8,6 @@ public import DartLean.Slop.RingTheorems.T_100031
 
 namespace DartLean
 
-instance R_200_isLocalRing (prm : R_200.Param) : IsLocalRing (R_200 prm) :=
-  isLocalRing_of_divisionRing (R_200 prm)
-
 /-- **`SUBSET_000010` for `RING_000200`**: a division ring's unique maximal left ideal (its
 nonunits) is `0` (`T_100031`, with `Ring.jacobson = ⊥`). -/
 @[dart_ring_fact]

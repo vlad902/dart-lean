@@ -24,6 +24,8 @@ Rings*, Cambridge Tracts in Math. 158 (2003), Theorem 6.16 and Theorem 3.12, all
   dual and `l(J)` essential ⟹ left CS.
 * `exists_isAtom_rightAnn_eq` — in a semiperfect, left mininjective ring with essential left socle,
   every maximal right ideal is `r(k)` for a minimal left ideal `Rk`.
+* `P_81_left_of_P_24_of_rightAnn` — the counting argument behind `P_81_left_of_P_25`, needing only
+  `P_24` and the conclusion of `exists_isAtom_rightAnn_eq` (shared with `DualKaschSocle`).
 * `P_81_left_of_P_25` — **N-Y Theorem 3.12(1) (mirrored), left Kasch half**: semiperfect, left
   mininjective, essential left socle ⟹ left Kasch.  N-Y count isomorphism classes along a basic
   set of local idempotents; here the count is again on annihilators (maximal two-sided ideals).
@@ -99,7 +101,7 @@ theorem P_110_left_of_P_25 (h25 : P_25 R) (h91 : P_91.left R)
     have := hfix (op y) hy
     rw [TauCeti.Ring.mem_jacobson_mulOpposite_iff] at this
     simpa using this
-  refine ⟨Ideal.span {1 - f}, ⟨Ideal.span {f}, (isCompl_span_singleton_idempotent hidem).symm⟩,
+  refine ⟨Ideal.span {1 - f}, ⟨Ideal.span {f}, (IsIdempotentElem.isCompl_span_singleton_one_sub hidem).symm⟩,
     fun b hb => mem_span_singleton_iff.2 ⟨b, by rw [mul_sub, mul_one, hIf b hb, sub_zero]⟩,
     fun K hK hK0 => ?_⟩
   intro hbot
@@ -192,18 +194,15 @@ theorem exists_isAtom_rightAnn_eq (h25 : P_25 R) (hmi : MinInjective R) (h101 : 
   · have := socle_mul_eq_zero hmi ((hTiff y).1 hy) hkS
     rwa [← mul_assoc, hke] at this
 
-/-- **N-Y Theorem 3.12(1) (mirrored), left Kasch half**: a semiperfect, left mininjective ring
-with essential left socle is left Kasch.
-
-Annihilators of simple right modules (`X`, finitely many maximal two-sided ideals) are all
-annihilators of minimal right ideals `kR` with `Rk` minimal (`exists_isAtom_rightAnn_eq`).
-`typeL k ↦ typeR k` is well defined on the annihilators `L` of minimal left ideals
-(`typeR_eq_of_typeL_eq`), so it maps `L ⊆ X` onto `X`; hence `L = X`, and every simple left
-module, whose annihilator lies in `X`, is isomorphic to a minimal left ideal. -/
-theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.left R) :
+/-- The counting half of `MinInjKasch.P_81_left_of_P_25` (N-Y Theorem 3.12(1), mirrored): a
+semilocal left mininjective ring in which every maximal right ideal is `r(k)` for a minimal left
+ideal `Rk` is left Kasch.  (`P_81_left_of_P_25` gets `hex` from semiperfectness and essential
+left socle; the counting itself only needs `P_24`.) -/
+theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : MinInjective R)
+    (hex : ∀ T : Ideal Rᵐᵒᵖ, T.IsMaximal →
+      ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T) :
     P_81.left R := by
   classical
-  have h24 : P_24 R := h25.1
   let cR : Ideal Rᵐᵒᵖ → Set R := fun T => {x | ∀ r : Rᵐᵒᵖ, op x * r ∈ T}
   let tL : R → Set R := fun k => {x | ∀ r, x * r * k = 0}
   let X : Set (Set R) := {P | ∃ T : Ideal Rᵐᵒᵖ, T.IsMaximal ∧ P = cR T}
@@ -236,7 +235,7 @@ theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.le
   let g : L → X := fun P => ⟨_, htR _ (hκa P)⟩
   have hgsurj : Function.Surjective g := by
     rintro ⟨_, T, hT, rfl⟩
-    obtain ⟨k, hk, hkT⟩ := exists_isAtom_rightAnn_eq h25 hmi h101 hT
+    obtain ⟨k, hk, hkT⟩ := hex T hT
     refine ⟨⟨tL k, k, hk, rfl⟩, Subtype.ext (Set.ext fun x => ?_)⟩
     set P : L := ⟨tL k, k, hk, rfl⟩
     have hsame : ∀ y : R, (∀ r, y * r * κ P = 0) ↔ ∀ r, y * r * k = 0 := fun y => by
@@ -283,6 +282,19 @@ theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.le
   refine ⟨_, isSimpleModule_iff_isAtom.2 hwatom, nonempty_linearEquiv_span hw₀ fun y => ?_⟩
   rw [hwm]
   simp [m]
+
+/-- **N-Y Theorem 3.12(1) (mirrored), left Kasch half**: a semiperfect, left mininjective ring
+with essential left socle is left Kasch.
+
+Annihilators of simple right modules (`X`, finitely many maximal two-sided ideals) are all
+annihilators of minimal right ideals `kR` with `Rk` minimal (`exists_isAtom_rightAnn_eq`).
+`typeL k ↦ typeR k` is well defined on the annihilators `L` of minimal left ideals
+(`typeR_eq_of_typeL_eq`), so it maps `L ⊆ X` onto `X`; hence `L = X`, and every simple left
+module, whose annihilator lies in `X`, is isomorphic to a minimal left ideal. -/
+theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.left R) :
+    P_81.left R :=
+  P_81_left_of_P_24_of_rightAnn h25.1 hmi
+    (fun _T hT => exists_isAtom_rightAnn_eq h25 hmi h101 hT)
 
 /-- **N-Y Theorem 3.12(1) (mirrored), right Kasch half**: a semiperfect, left mininjective ring
 with essential left socle is right Kasch (`exists_isAtom_rightAnn_eq`: `R ⧸ T ≅ kR`). -/

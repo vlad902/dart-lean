@@ -157,8 +157,7 @@ theorem infiniteIn_of_singular_mul_ne_zero (hR : IsLeftRickartRing A) {z h : A}
   refine ⟨fun n => Ideal.span {op (e n)},
     fun n hz => hne n (congrArg unop (Ideal.span_singleton_eq_bot.mp hz)),
     MaxRingIND.iSupIndep_span_of_orthogonalIdempotents heop, fun n => ?_⟩
-  exact span_singleton_le_of_mul_eq
-    (show IsIdempotentElem (op h) from (congrArg op hh.eq : op (h * h) = op h))
+  exact DartLean.BezoutKasch.span_le_span_of_mul_eq
     (congrArg op (hsub n).1)
 
 end DartLean.HereditaryCS

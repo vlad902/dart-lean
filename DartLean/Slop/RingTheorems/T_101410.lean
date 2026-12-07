@@ -109,7 +109,7 @@ private structure Reduction (e : ι → R) (s t : Finset ι) (a : R) where
   good : ∀ i ∈ s, piv i ∉ singularIdeal R
   left_kernel : ∀ x, x * a = 0 → ∀ i ∈ s, x * e i = 0
   right_kernel :
-    (∀ i ∈ s, GL e (col i) (piv i)) → ∀ x, a * x = 0 → ∀ j ∈ t, e j * x = 0
+    (∀ i ∈ s, SerialOre.GL e (col i) (piv i)) → ∀ x, a * x = 0 → ∀ j ∈ t, e j * x = 0
 
 include hcu
 
@@ -331,7 +331,7 @@ private theorem permute_pivots (h0 : ∀ i, e i ≠ 0) (s : Finset ι) :
           exact hGL m (Finset.mem_of_mem_erase hm)) x hdx l hl
       by_cases hkj : k = j
       · subst k
-        have hGLp : GL e j p := by simpa [col, piv] using hGL i hi
+        have hGLp : SerialOre.GL e j p := by simpa [col, piv] using hGL i hi
         refine hGLp _ (by rw [← mul_assoc, (he.idem j).eq]) ?_
         rw [← mul_assoc, entry_right he]
         have hproj : e i * y * x = ∑ l, (e i * y * e l) * x := by
@@ -430,7 +430,7 @@ private theorem regular_of_quotient_regular_aux (h11 : P_11 R)
       · rw [← mul_assoc, entry_right he, ← hwrow, mul_assoc, hwx, mul_zero]
     rw [← one_mul x, ← he.complete, Finset.sum_mul]
     exact Finset.sum_eq_zero fun i _ => hz i
-  have hGL (i : ι) : GL e (q.col i) (q.piv i) := by
+  have hGL (i : ι) : SerialOre.GL e (q.col i) (q.piv i) := by
     intro x hx hxp
     apply hdGL
     calc

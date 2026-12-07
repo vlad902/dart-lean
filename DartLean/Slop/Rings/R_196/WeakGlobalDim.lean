@@ -4,6 +4,7 @@ public import DartLean.Slop.Rings.R_196.WGDLoc
 public import DartLean.Slop.Dimension.TwoStepFlatChain
 public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
 public import DartLean.Slop.Rings.R_196.Specialize
+public import DartLean.Slop.Radicals.RatHomCentral
 
 @[expose] public section
 
@@ -47,7 +48,7 @@ theorem rat_smul_mk (q : ℚ) (d : prm.D) : q • mk d = mk (φ prm (algebraMap 
 
 theorem φ_algebraMap_commute (q : ℚ) (d : prm.D) :
     φ prm (algebraMap ℚ A8 q) * d = d * φ prm (algebraMap ℚ A8 q) :=
-  ratHom_commute ((φ prm).comp (algebraMap ℚ A8)) q d
+  DartLean.rat_commute ((φ prm).comp (algebraMap ℚ A8)) q d
 
 scoped instance : IsScalarTower ℚ A8 (M prm) where
   smul_assoc q a m := by

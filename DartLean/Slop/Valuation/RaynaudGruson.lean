@@ -5,6 +5,7 @@ public import DartLean.Slop.Valuation.PruferIntegralClosure
 public import DartLean.Slop.Modules.Semihereditary
 public import DartLean.Slop.Valuation.RaynaudGruson.Basic
 public import Mathlib.RingTheory.Flat.TorsionFree
+public import TauCeti.LinearAlgebra.Dimension.Localization
 
 @[expose] public section
 
@@ -43,58 +44,10 @@ section
 
 variable {D : Type u} [CommRing D] [IsDomain D] {σ ι : Type*}
 
-/-- A finitely generated torsion-free module over a domain embeds in a finite free module. -/
-theorem exists_injective_pi_of_isTorsionFree (N : Type*) [AddCommGroup N] [Module D N]
-    [Module.Finite D N] [Module.IsTorsionFree D N] :
-    ∃ (m : ℕ) (f : N →ₗ[D] (Fin m → D)), Function.Injective f := by
-  classical
-  let S := nonZeroDivisors D
-  let F := FractionRing D
-  let NF := LocalizedModule S N
-  let ι₀ : N →ₗ[D] NF := LocalizedModule.mkLinearMap S N
-  have hι₀ : Function.Injective ι₀ := by
-    rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
-    intro x hx
-    obtain ⟨⟨a, ha⟩, hax⟩ := (IsLocalizedModule.eq_zero_iff S ι₀).mp hx
-    exact (smul_eq_zero.mp hax).resolve_left (nonZeroDivisors.ne_zero ha)
-  let b := Module.finBasis F NF
-  set m := Module.finrank F NF
-  let c : N →ₗ[D] (Fin m → F) := (b.equivFun.toLinearMap.restrictScalars D) ∘ₗ ι₀
-  have hc : Function.Injective c := b.equivFun.injective.comp hι₀
-  obtain ⟨T, hT⟩ := Module.Finite.fg_top (R := D) (M := N)
-  obtain ⟨⟨s, hs⟩, hint⟩ := IsLocalization.exist_integer_multiples S (T ×ˢ Finset.univ)
-    (fun x : N × Fin m => c x.1 x.2)
-  let φ₀ : (Fin m → D) →ₗ[D] (Fin m → F) := (Algebra.linearMap D F).compLeft (Fin m)
-  have hφ₀ : Function.Injective φ₀ := fun x y h => funext fun i =>
-    IsFractionRing.injective D F (congrFun h i)
-  let g : N →ₗ[D] (Fin m → F) := s • c
-  have hg : LinearMap.range g ≤ LinearMap.range φ₀ := by
-    rw [LinearMap.range_eq_map, ← hT, Submodule.map_span, Submodule.span_le]
-    rintro _ ⟨t, ht, rfl⟩
-    choose a ha using fun i : Fin m => hint (t, i) (Finset.mem_product.mpr ⟨ht, Finset.mem_univ _⟩)
-    refine ⟨a, funext fun i => ?_⟩
-    change algebraMap D F (a i) = g t i
-    rw [ha i]
-    rfl
-  have hs0 : algebraMap D F s ≠ 0 :=
-    (map_ne_zero_iff _ (IsFractionRing.injective D F)).mpr (nonZeroDivisors.ne_zero hs)
-  have hginj : Function.Injective g := by
-    intro x y hxy
-    apply hc
-    have : algebraMap D F s • c x = algebraMap D F s • c y := by
-      simpa [g, algebraMap_smul] using hxy
-    exact smul_right_injective _ hs0 this
-  refine ⟨m, (LinearEquiv.ofInjective φ₀ hφ₀).symm.toLinearMap ∘ₗ
-    g.codRestrict (LinearMap.range φ₀) (fun x => hg ⟨x, rfl⟩), ?_⟩
-  intro x y hxy
-  apply hginj
-  have := congrArg (fun z => ((LinearEquiv.ofInjective φ₀ hφ₀) z : Fin m → F)) hxy
-  simpa using this
-
 /-- Over a Prüfer domain, a finitely generated torsion-free module is projective. -/
 theorem projective_of_isTorsionFree_of_isPrufer (hpr : IsPrufer D) (N : Type*) [AddCommGroup N]
     [Module D N] [Module.Finite D N] [Module.IsTorsionFree D N] : Module.Projective D N := by
-  obtain ⟨m, f, hf⟩ := exists_injective_pi_of_isTorsionFree (D := D) N
+  obtain ⟨m, f, hf⟩ := Module.Finite.exists_injective_linearMap_pi_of_isTorsionFree D N
   have hfg : (LinearMap.range f).FG := by
     rw [LinearMap.range_eq_map]; exact (Module.Finite.fg_top).map f
   have := fgProjective_pi hpr m (LinearMap.range f) hfg

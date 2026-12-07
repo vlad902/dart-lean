@@ -220,7 +220,7 @@ theorem MP_7_P_158 : MP_7 P_158 := by
   dsimp [MP_7, P_158, RingProperty.left]
   intro R _ e idem h
   have hcompl : IsCompl (Ideal.span ({e} : Set R)) (Ideal.span ({1 - e} : Set R)) :=
-    isCompl_span_singleton_idempotent idem
+    IsIdempotentElem.isCompl_span_singleton_one_sub idem
   have hRe : ICMod R ↥(Ideal.span ({e} : Set R)) := ICMod.of_isCompl hcompl h
   have hEndOp : RegUReg (Module.End R ↥(Ideal.span ({e} : Set R)))ᵐᵒᵖ := hRe.regUReg_end.op
   have hCorner : RegUReg idem.Corner :=

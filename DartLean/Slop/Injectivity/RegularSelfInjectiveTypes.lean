@@ -146,7 +146,7 @@ theorem exists_halving (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
     refine ⟨?_, ?_, by rw [← mul_assoc, hu.eq], by rw [mul_assoc, hcu]⟩
     · change u * c * (u * c) = u * c
       rw [show u * c * (u * c) = u * (c * u) * c by noncomm_ring, hcu, mul_assoc, hc.eq]
-    · refine le_antisymm (span_singleton_le_of_mul_eq hc (by rw [mul_assoc, hc.eq])) ?_
+    · refine le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq (by rw [mul_assoc, hc.eq])) ?_
       rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe]
       exact Ideal.mem_span_singleton'.mpr ⟨c, by rw [← mul_assoc, hcu, hc.eq]⟩
   obtain ⟨he₁, hsp1, hue₁, he₁u⟩ := hmove hc₁ hc₁u
@@ -195,7 +195,7 @@ theorem exists_halving (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
     rw [he₃def, show z * e₁ + z * e₂ + z * (u - e₁ - e₂) = z * u by noncomm_ring, hz]
   have hnogood : ∀ H : Submodule R (R × R),
       Good (Ideal.span {e₃}) (Ideal.span {e₃}) H → H = ⊥ :=
-    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ hu h31 h32 h13 h23 h21 h3u
+    no_good_inside hGmax hess1.le hess2.le he₁ he₂ he₃ h31 h32 h13 h23 h21 h3u
   have h3d : e₃ * d = e₃ := by rw [← h3u, mul_assoc, hud]
   have hsq : ∀ M : Ideal R, M ≤ Ideal.span {e₃} → M ≠ ⊥ →
       ∃ p p' : R, p ∈ M ∧ p ≠ 0 ∧ p * p = 0 ∧ p * p' * p = p ∧ p * p' * u = p * p' := by
@@ -228,7 +228,7 @@ theorem exists_halving (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R)
     nth_rewrite 1 [hfdef]
     rw [show (1 - e₃) * f₂ * f = (1 - e₃) * (f₂ * f) by noncomm_ring, hf₂f, ← hfdef]
   have hspanf : (Ideal.span {f} : Ideal R) = Ideal.span {f₂} :=
-    le_antisymm (span_singleton_le_of_mul_eq hf₂ hff₂) (span_singleton_le_of_mul_eq hf hf₂f)
+    le_antisymm (DartLean.BezoutKasch.span_le_span_of_mul_eq hff₂) (DartLean.BezoutKasch.span_le_span_of_mul_eq hf₂f)
   have h3f : e₃ * f = 0 := by
     rw [hfdef, show e₃ * ((1 - e₃) * f₂) = (e₃ - e₃ * e₃) * f₂ by noncomm_ring, he₃.eq,
       sub_self, zero_mul]
@@ -270,7 +270,7 @@ theorem exists_injective_two_copies {u e₁ e₂ a b : R} (hu : IsIdempotentElem
   have hmem : ∀ v, L v ∈ (Ideal.span {u} : Ideal R) := by
     intro v
     rw [hL, TauCeti.mem_span_singleton_iff_mul_eq_self hu, add_mul,
-      (TauCeti.mem_span_singleton_iff_mul_eq_self hu).mp (span_singleton_le_of_mul_eq hu he₁u (v 0).property), mul_assoc,
+      (TauCeti.mem_span_singleton_iff_mul_eq_self hu).mp (DartLean.BezoutKasch.span_le_span_of_mul_eq he₁u (v 0).property), mul_assoc,
       show a * u = a by rw [← haf, mul_assoc, he₂u]]
   refine ⟨L.codRestrict _ hmem, fun v w hvw => ?_⟩
   have hvw' : L (v - w) = 0 := by

@@ -138,7 +138,7 @@ theorem triangular_part [IsBezout Rᵐᵒᵖ] (hQC : IsQC R R) {e : R}
         change (p * k * b) * a = p * k
         rw [mul_assoc (p * k), ← show k = b * a from rfl, mul_assoc, hk.eq] }
   have hcompl := isCompl_of_equiv_finite_part hQC hd
-    ⟨_, isCompl_span_singleton_idempotent hk⟩ equiv
+    ⟨_, IsIdempotentElem.isCompl_span_singleton_one_sub hk⟩ equiv
   obtain ⟨y, hy, z, hz, hyz⟩ := Submodule.mem_sup.mp
     (show (1 : R) ∈ principal k ⊔ principal f by rw [hcompl.sup_eq_top]; trivial)
   obtain ⟨p, rfl⟩ := Ideal.mem_span_singleton'.mp hy

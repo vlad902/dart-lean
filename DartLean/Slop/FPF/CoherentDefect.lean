@@ -169,7 +169,7 @@ theorem false_of_local_lifts (hreg : IsVonNeumannRegular B) (hfpf : P_79.right R
   have hJ : 1 - a ∈ Ring.jacobson R := by
     rw [← Ideal.Quotient.eq_zero_iff_mem]
     rw [map_sub, map_one, haπ, hp1, sub_self]
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hJ
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   rw [sub_sub_cancel] at hu
   have hz := (hmemK a).mp haK
   rw [← hu] at hz
@@ -200,7 +200,7 @@ theorem exists_right_fixer_of_iSup {ι : Type*} (e : ι → R)
     (Ideal.mem_map_iff_of_surjective π Ideal.Quotient.mk_surjective).mp (hmap ▸ hFπ)
   have hJ : F - a ∈ Ring.jacobson R := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, haπ, sub_self]
-  obtain ⟨u, hu⟩ := isUnit_one_sub_of_mem_jacobson hJ
+  obtain ⟨u, hu⟩ := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson hJ
   have huF : (u : R) * F = a := by
     rw [hu, sub_mul, sub_mul, one_mul, hF.eq, hfixL a ha, sub_sub_cancel]
   have hFL : F ∈ L := by
@@ -219,7 +219,7 @@ theorem false_of_coherent_local_lifts (hreg : IsVonNeumannRegular B) (hfpf : P_7
     (hess : ∀ v : B, v ≠ 0 → ∃ b : B, ∃ s : R, op s ∈ S ∧ π s = v * b ∧ v * b ≠ 0)
     (havoid : ∀ v : B, v ≠ 0 → c * v = v →
       ∃ b : B, ∀ s : R, op s ∈ S → π s ≠ b * v) : False :=
-  false_of_local_lifts hreg hfpf (FPFSimpleTop.fg_ker_mulRight_of_P_87 hcoh)
+  false_of_local_lifts hreg hfpf (DartLean.R_223.P87.fg_ker_mulRight_of_coherent hcoh)
     S hc hc0 hcentral hei he hfix hess havoid
 
 end DartLean.FPFCoherentDefect
