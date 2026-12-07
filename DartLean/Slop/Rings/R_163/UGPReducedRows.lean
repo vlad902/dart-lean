@@ -96,7 +96,7 @@ lemma exists_minimal_lifts (N : Submodule (WordAlgebra E) (X → WordAlgebra E))
   have hqr : N.mkQ r = 0 := (Submodule.Quotient.mk_eq_zero N).mpr hr
   have hv' (j : I) : N.mkQ (v' j) = f ((t.trans e) (Pi.single j 1)) := by
     have hm : f (e d) = ∑ j, d j • N.mkQ (v j) := by
-      simpa only [LinearMap.comp_apply, LinearEquiv.coe_coe, hv] using
+      simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hv] using
         linearMap_on_rows (f.comp e.toLinearMap) d
     change N.mkQ (v' j) = f (e (Pi.single j 1 - (Pi.single j 1 : I → WordAlgebra E) i • d))
     by_cases hj : j = i

@@ -152,7 +152,7 @@ theorem map_mem_of_relInj {E : Type u} [AddCommGroup E] [Module R E] (ι : M →
     rw [hinc] at h1
     have h2 : ι (h (r • a)) = γ (r • a) := by
       rw [h1]
-      simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+      simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
       rw [heB]
       change γ (Submodule.inclusion hX ⟨_, hraX⟩) = _
       rw [hinc]

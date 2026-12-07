@@ -142,8 +142,7 @@ theorem isReduced_localCompletion_of_isNagata {A : Type u} [CommRing A] [IsLocal
       apply h1
       simpa [TensorProduct.lid_symm_apply, Algebra.TensorProduct.includeRight_apply] using huv
     have : IsReduced (S ⊗[A] localCompletion A) :=
-      isReduced_of_injective (tensorEquivPi' A S).toRingEquiv.toRingHom
-        (tensorEquivPi' A S).injective
+      isReduced_of_injective (tensorEquivPi' A S) (tensorEquivPi' A S).injective
     exact isReduced_of_injective (Algebra.TensorProduct.includeRight :
       localCompletion A →ₐ[A] S ⊗[A] localCompletion A) hinj
 

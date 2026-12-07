@@ -387,7 +387,7 @@ theorem nonempty_linearEquiv_of_finrank_eq (hconj : HasEndConjugacy k E) {N : Ty
   have hG : ∀ m, G (x • m) = x • G m := by
     intro m
     have := LinearMap.congr_fun hg (bM.equivFun m)
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, xCoord_apply] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, xCoord_apply] at this
     simp only [G, LinearEquiv.trans_apply, this]
     rw [← bN.equivFun.apply_symm_apply (g (bM.equivFun m)), xCoord_apply,
       LinearEquiv.symm_apply_apply, LinearEquiv.symm_apply_apply]
@@ -486,7 +486,7 @@ theorem baer_of_isSimpleModule (hconj : HasEndConjugacy k E) (hA : ¬ IsSimpleMo
   let e := LinearEquiv.ofInjective inl' hinj
   refine ⟨e.symm.toLinearMap ∘ₗ Submodule.projectionOnto _ _ hC ∘ₗ inr', fun y hy => ?_⟩
   simp only [LinearMap.comp_apply]
-  rw [hkey ⟨y, hy⟩, LinearEquiv.coe_coe, LinearEquiv.symm_apply_eq]
+  rw [hkey ⟨y, hy⟩, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_eq]
   exact Submodule.projectionOnto_apply_left hC ⟨_, ⟨_, rfl⟩⟩
 
 end Module

@@ -145,7 +145,7 @@ theorem exists_dvd_mul_of_le (p : Ideal A) [hp : p.IsPrime] {a b : A} (ha : a �
   classical
   set F := (hv.finite hb).toFinset with hF
   have hex : ∀ i, ¬ center hv i ≤ p → ∃ x ∈ center hv i, x ∉ p := fun i hi ↦
-    IsConcreteLE.not_le_iff_exists.mp hi
+    not_le_iff_exists_mem_notMem.mp hi
   let t : ι → A := fun i ↦ if hi : ¬ center hv i ≤ p then (hex i hi).choose else 1
   have ht_notMem : ∀ i, t i ∉ p := by
     intro i

@@ -192,7 +192,7 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
     let e1' := (Shrink.linearEquiv.{v} R (maximalIdeal R')).symm.toLinearMap.comp
       (f.comp ((J'.comap g) ⊔ (Submodule.span R {⟨x, mem⟩})).subtype)
     have surje1' : Function.Surjective e1' := by
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Submodule.coe_subtype,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Submodule.coe_subtype,
         EquivLike.comp_surjective, e1']
       apply surjf.comp
       intro y
@@ -221,15 +221,15 @@ theorem generate_by_regular_aux [IsLocalRing R] [IsNoetherianRing R] [Small.{v} 
       simp [← hz, f, Algebra.smul_def, R'])
     have compid : r'.comp i' = LinearMap.id := by
       ext y
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearEquiv.trans_apply, LinearMap.id_coe, id_eq, SetLike.coe_eq_coe,
         EmbeddingLike.apply_eq_iff_eq, i']
       rcases Submodule.Quotient.mk_surjective _ (e2.symm (e1 y)) with ⟨z, hz⟩
       have : e1.symm (e2 (e2.symm (e1 y))) = y := by simp
       apply Eq.trans _ this
-      simp only [← hz, Submodule.mapQ_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+      simp only [← hz, Submodule.mapQ_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
         Submodule.coe_subtype, Function.comp_apply, i3, Submodule.liftQ_apply, LinearMap.coe_comp,
-        LinearEquiv.coe_coe, Function.comp_apply, r', e2,
+        LinearEquiv.coe_toLinearMap, Function.comp_apply, r', e2,
         LinearMap.quotientInfEquivSupQuotient_apply_mk]
       simp [e1, e1']
     have : IsScalarTower R (R ⧸ Ideal.span {x}) (Shrink.{v} (maximalIdeal R')) :=

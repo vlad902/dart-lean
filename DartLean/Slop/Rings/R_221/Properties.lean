@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Data.Fintype.Order
+
 public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Rings.R_221.Dimension
 public import DartLean.Slop.CommutativeAlgebra.IntJacobson

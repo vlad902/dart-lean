@@ -272,7 +272,7 @@ theorem surjective_smul_family_of_injective [IsDomain R] {a b : R} (hb : b ≠ 0
     _ = g' (a * b ^ i) := by rw [smul_eq_mul, mul_one]
     _ = g ⟨a * b ^ i, hmem⟩ := hg' _ hmem
     _ = t i := by
-      simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, he,
+      simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, he,
         Finsupp.linearCombination_single, one_smul]
 
 /-- Over a countable domain with `R a ∩ R b = 0` (`b ≠ 0`), no nontrivial countable

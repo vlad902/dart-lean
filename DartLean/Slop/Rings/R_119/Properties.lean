@@ -226,7 +226,7 @@ theorem P_74_left_R_119 : P_74.left R_119 := by
     by_cases hp : p = ⊥
     · exact Or.inl hp
     · right
-      obtain ⟨w, hwp, hw0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hp)
+      obtain ⟨w, hwp, hw0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hp)
       rw [Submodule.mem_bot] at hw0
       refine eq_top_iff.mpr fun v _ => ?_
       obtain ⟨a, ha⟩ := R_119.NF.exists_rep_eq w v hw0

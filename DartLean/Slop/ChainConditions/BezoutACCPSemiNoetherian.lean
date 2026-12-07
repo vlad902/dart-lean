@@ -334,7 +334,7 @@ theorem exists_covBy_of_bezout_accp
   have hMcov : (R ∙ (Submodule.Quotient.mk p : R ⧸ E)) ⋖ ⊤ := by
     rw [covBy_top_iff]
     refine ⟨hpM, fun B hB => ?_⟩
-    obtain ⟨q, hqB, hqM⟩ := IsConcreteLE.exists_of_lt hB
+    obtain ⟨q, hqB, hqM⟩ := exists_mem_notMem_of_lt hB
     obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective E q
     obtain ⟨d, hd⟩ := (IsBezout.isPrincipal_of_FG (Ideal.span {p, y})
       (Submodule.fg_span (Set.toFinite _))).principal

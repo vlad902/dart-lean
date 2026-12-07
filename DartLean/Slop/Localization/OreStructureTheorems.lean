@@ -7,6 +7,7 @@ public import DartLean.Slop.RingTheorems.T_236
 public import DartLean.Slop.Localization.OreOfRegularUnits
 public import DartLean.Slop.RingProperties.P_94.Def
 public import Mathlib.Order.Irreducible
+public import Mathlib.Algebra.Ring.GeomSum
 
 @[expose] public section
 

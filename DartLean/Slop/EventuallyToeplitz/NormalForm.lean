@@ -47,10 +47,10 @@ theorem exists_linearIndependent_pair (α : Matrix (Fin k) (Fin k) K)
     ∃ v : Fin k → K, LinearIndependent K ![v, α *ᵥ v] := by
   by_contra h
   obtain ⟨a, ha⟩ := (Matrix.toLin' α).exists_eq_smul_id_of_forall_notLinearIndependent
-    (fun v hv => h ⟨v, by simpa [Matrix.toLin'_apply] using hv⟩)
+    (fun v hv => h ⟨v, by simpa [Matrix.mulVecLin_apply] using hv⟩)
   apply hα a
   have := congrArg LinearMap.toMatrix' ha
-  rw [LinearMap.toMatrix'_toLin'] at this
+  rw [Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin] at this
   rw [this]
   ext i j
   simp [LinearMap.toMatrix'_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Pi.single_apply]

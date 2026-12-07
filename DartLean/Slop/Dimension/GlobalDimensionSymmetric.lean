@@ -320,7 +320,7 @@ theorem projective_of_baer_rightDual {K : Type u} [AddCommGroup K] [Module R K] 
         ((LinearMap.ker π).liftQ φ₀ hkerφ).comp (π.quotKerEquivOfSurjective hπ).symm.toLinearMap
       have hφ : ∀ u, φ (π u) = φ₀ u := by
         intro u
-        simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+        simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
         rw [show (π.quotKerEquivOfSurjective hπ).symm (π u) = (LinearMap.ker π).mkQ u from
           (π.quotKerEquivOfSurjective hπ).symm_apply_eq.mpr rfl]
         simp

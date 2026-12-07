@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Ring.GeomSum
+
 public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.RingTheorems.T_147

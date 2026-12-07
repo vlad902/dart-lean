@@ -229,7 +229,7 @@ theorem eq_top_of_prime_lt (hι : Function.Injective ι)
   have hM0 : M ≠ ⊥ := fun h => hP0 (le_bot_iff.mp (h ▸ hPM.le))
   refine eq_top_of_stable hι (hinv M hM hM0) (hinv P inferInstance hP0) fun q hq y hy => ?_
   obtain ⟨r, hr⟩ := hq.1 y (hPM.le hy)
-  obtain ⟨m, hmM, hmP⟩ := IsConcreteLE.exists_of_lt hPM
+  obtain ⟨m, hmM, hmP⟩ := exists_mem_notMem_of_lt hPM
   refine ⟨r, ?_, hr.symm⟩
   refine (hP m r fun t => ?_).resolve_left hmP
   obtain ⟨s, hs⟩ := hq.2 (m * t) (M.mul_mem_right t hmM)
@@ -703,7 +703,7 @@ theorem projective_of_le_of_primeFactors [IsNoetherianRing R]
     exact Module.Projective.of_equiv (Submodule.topEquiv (R := R) (M := R)).symm
   obtain ⟨I₁, hII₁, hcov⟩ := exists_cover hBI hItop
   have hI₁ : Module.Projective R I₁ := ih I₁ hII₁ (hBI.trans hII₁.le)
-  obtain ⟨x, hxI₁, hxI⟩ := IsConcreteLE.exists_of_lt hII₁
+  obtain ⟨x, hxI₁, hxI⟩ := exists_mem_notMem_of_lt hII₁
   -- `I ⊔ R(rx) = I₁` whenever `rx ∉ I`.
   have hspan : ∀ r : R, r * x ∉ I → I ⊔ Ideal.span {r * x} = I₁ := fun r hr =>
     hcov _ (lt_of_le_of_ne le_sup_left fun h => hr (h ▸ Ideal.mem_sup_right
@@ -713,7 +713,7 @@ theorem projective_of_le_of_primeFactors [IsNoetherianRing R]
   have hmemJ : ∀ r, r ∈ J ↔ r * x ∈ I := fun r => Iff.rfl
   have hJcoatom : IsCoatom J := by
     refine ⟨fun h => hxI (by simpa using (hmemJ 1).mp (h ▸ Submodule.mem_top)), fun J' hJJ' => ?_⟩
-    obtain ⟨r, hrJ', hrJ⟩ := IsConcreteLE.exists_of_lt hJJ'
+    obtain ⟨r, hrJ', hrJ⟩ := exists_mem_notMem_of_lt hJJ'
     have hx : x ∈ I ⊔ Ideal.span {r * x} := (hspan r hrJ) ▸ hxI₁
     obtain ⟨i, hi, y, hy, hiy⟩ := Submodule.mem_sup.mp hx
     obtain ⟨s, rfl⟩ := Submodule.mem_span_singleton.mp hy

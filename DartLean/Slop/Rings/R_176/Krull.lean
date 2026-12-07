@@ -374,7 +374,7 @@ theorem phi_ylast : phi K (ylast : UT K) = 0 := by
 theorem comap_lt_comap {I J : TwoSidedIdeal (UT (L K))} (hIJ : I < J) :
     I.comap (phi K) < J.comap (phi K) := by
   refine lt_of_le_of_ne (TwoSidedIdeal.comap_le_comap _ hIJ.le) fun he => ?_
-  obtain ⟨x, hxJ, hxI⟩ := IsConcreteLE.exists_of_lt hIJ
+  obtain ⟨x, hxJ, hxI⟩ := exists_mem_notMem_of_lt hIJ
   obtain ⟨y, rfl⟩ := phi_surjective x
   have : y ∈ J.comap (phi K) := (TwoSidedIdeal.mem_comap _).mpr hxJ
   rw [← he, TwoSidedIdeal.mem_comap] at this

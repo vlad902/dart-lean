@@ -199,7 +199,7 @@ theorem P_106_toPred_op_trivSqZeroExt [FaithfulSMul R W] (hW : IsSimpleModule R�
     ((LinearMap.ker Φ).liftQ ψ₀ hle) ∘ₗ Φ.quotKerEquivRange.symm.toLinearMap with hψ
   have hψ_apply : ∀ p : I₀ × I₀', ψ ⟨Φ p, ⟨p, rfl⟩⟩ = ψ₀ p := by
     intro p
-    rw [hψ, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    rw [hψ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     erw [LinearMap.quotKerEquivRange_symm_apply_image]
     rfl
   obtain ⟨g, hg⟩ := hBaer (LinearMap.range Φ) ψ

@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.Slop.Rings.R_31.Op
 public import DartLean.Slop.Rings.R_31.PrimitiveWitness
 

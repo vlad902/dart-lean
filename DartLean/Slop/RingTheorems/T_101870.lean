@@ -401,7 +401,9 @@ theorem regularLocus_nonempty_of_completed_chart (hJ : IsJ2 R) (hfg : I.FG) (hx 
     rw [he]
     exact c.property
   have hCD : ∀ c : C, F c ∈ D := by
-    let F' : S →ₐ[R] T := ⟨F, hF⟩
+    let F' : S →ₐ[R] T := AlgHom.mk' F fun c x => by
+      rw [Algebra.smul_def, Algebra.smul_def, map_mul, hF,
+        IsScalarTower.algebraMap_apply R A T]
     have hle' : C ≤ (D.restrictScalars R).comap F' := by
       apply sup_le
       · change ratioChart I x ≤ _

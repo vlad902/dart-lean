@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Congruence.Hom
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Slop.Matrix.Morita

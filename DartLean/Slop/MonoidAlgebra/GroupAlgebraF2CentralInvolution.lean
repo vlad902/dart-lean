@@ -219,7 +219,7 @@ theorem augIdeal_isMaximal : (augIdeal G).IsMaximal := by
   · have h1 : (1 : MonoidAlgebra (ZMod 2) G) ∈ augIdeal G := h ▸ Submodule.mem_top
     rw [mem_augIdeal, map_one] at h1
     exact one_ne_zero h1
-  · obtain ⟨x, hxJ, hxK⟩ := IsConcreteLE.exists_of_lt hJ
+  · obtain ⟨x, hxJ, hxK⟩ := exists_mem_notMem_of_lt hJ
     exact Ideal.eq_top_of_isUnit_mem J hxJ
       ((isUnit_iff_aug D x).2 fun h => hxK (mem_augIdeal.2 h))
 

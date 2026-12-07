@@ -147,7 +147,7 @@ theorem eq_of_le_of_isMaximal {π : R} (hπ : π ≠ 0)
     Q = M := by
   classical
   by_contra hne
-  obtain ⟨y, hyM, hyQ⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hQM hne)
+  obtain ⟨y, hyM, hyQ⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hQM hne)
   have hπQ : π ∈ Q := hP Q hQ hQ0
   have hdivπ := isDivisorialIdeal_span_singleton (R := R) hπ
   -- The chain `J n = (πR : yⁿ)` stabilises.

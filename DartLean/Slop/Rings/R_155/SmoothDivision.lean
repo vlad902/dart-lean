@@ -1,6 +1,6 @@
 module
 
-public import TauCeti.Analysis.Calculus.Hadamard
+public import TauCeti.Analysis.Calculus.Hadamard.Basic
 public import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 
 @[expose] public section

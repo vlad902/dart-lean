@@ -118,7 +118,7 @@ theorem exists_separator (hsi : P_107.left A) {k e : A} (hk : IsAtom (Ideal.span
     ((LinearMap.ker φ).liftQ ψ hker).comp φ.quotKerEquivRange.symm.toLinearMap
   have hf : ∀ v, f ⟨φ v, LinearMap.mem_range_self φ v⟩ = v.1 * e := by
     intro v
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe,
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply, hψ]
   have hrange : LinearMap.range f = Ideal.span {e} := by
     refine le_antisymm ?_ ?_

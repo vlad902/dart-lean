@@ -8,8 +8,8 @@ public import Mathlib.Algebra.Module.FinitePresentation
 public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Matrix.CornerMetaProperty
 public import TauCeti.Algebra.Module.Injective.SelfInjective
-public import Batteries.Tactic.Lint.Basic
-public import Batteries.Tactic.Lint.Misc
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section

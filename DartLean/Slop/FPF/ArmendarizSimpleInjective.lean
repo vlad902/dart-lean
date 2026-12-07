@@ -85,7 +85,7 @@ private theorem eq_zero_mul_of_simple (ha : P_155 R) {S : Ideal Rᵐᵒᵖ} (hS 
     intro hle
     have heq : W = V := hWmax.eq_of_le hVmax.ne_top hle
     exact hdW (heq ▸ hdV)
-  obtain ⟨b, hbW, hbV⟩ := IsConcreteLE.not_le_iff_exists.mp hWV
+  obtain ⟨b, hbW, hbV⟩ := not_le_iff_exists_mem_notMem.mp hWV
   have hwb : w * b.unop = 0 := by
     simpa using congrArg (fun z : S => z.val.unop) hbW
   have hvb : v * b.unop ≠ 0 := by

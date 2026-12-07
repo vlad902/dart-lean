@@ -271,7 +271,7 @@ theorem wv_li (K : Type) [CommRing K] [IsDomain K] : LinearIndependent K (wv K) 
   refine LinearIndependent.of_comp (AddMonoidAlgebra.coeffLinearEquiv K).toLinearMap ?_
   convert hsingle using 1
   funext i
-  simp only [Function.comp_apply, LinearEquiv.coe_coe, wv, hf]
+  simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, wv, hf]
   rw [← LaurentPolynomial.single_eq_C_mul_T]
   rfl
 

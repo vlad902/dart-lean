@@ -407,7 +407,7 @@ lemma exists_scalar_quotient_coords (S : Submodule (ZMod 2) (X →₀ ZMod 2)) :
   refine ⟨_, f, ?_⟩
   rw [← Submodule.ker_projectionOnto hT.symm]
   ext x
-  simp only [f, LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [f, LinearMap.mem_ker, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   exact b.repr.map_eq_zero_iff
 
 end ScalarExtension

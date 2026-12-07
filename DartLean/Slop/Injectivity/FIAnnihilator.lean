@@ -47,7 +47,7 @@ theorem exists_split_of_P_108_right (hFI : P_108.right R) (x a b : R)
     have : g.quotKerEquivRange.symm ⟨g v, LinearMap.mem_range_self g v⟩ =
         Submodule.Quotient.mk v :=
       g.quotKerEquivRange.symm_apply_eq.mpr (by ext; simp)
-    simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, this,
+    simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, this,
       Submodule.liftQ_apply]
   have hfg : (LinearMap.range f).FG := by
     rw [LinearMap.range_eq_map]

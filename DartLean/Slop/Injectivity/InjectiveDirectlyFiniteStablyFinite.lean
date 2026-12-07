@@ -121,7 +121,7 @@ theorem isUnitRegular_quotient (hF : Module.Injective R F) (hDF : ModDF R F) :
     rw [LinearMap.mem_ker, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp, hk',
       map_zero, map_zero, sub_zero]
   · have hvb : v (f b) = b := by
-      rw [← hUB b hb, hv, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+      rw [← hUB b hb, hv, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
     rw [LinearMap.mem_ker, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp, hvb,
       sub_self]
 

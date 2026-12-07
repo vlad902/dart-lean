@@ -214,7 +214,7 @@ theorem stablyFree {I : Submodule R_66 R_66} (hI : I ≠ ⊥) :
     exact ⟨e.prodCongr (LinearEquiv.refl _ _)⟩
   obtain ⟨K', hK'1, hK'2, hco⟩ := exists_coatom hlt
   obtain ⟨e'⟩ := ih K' hK'1 hK'2 (hK'2.le.trans hKI)
-  obtain ⟨w₀, hw₀K, hw₀⟩ := IsConcreteLE.exists_of_lt hK'2
+  obtain ⟨w₀, hw₀K, hw₀⟩ := exists_mem_notMem_of_lt hK'2
   obtain ⟨k₀, hk₀⟩ := htors w₀ (hKI hw₀K)
   obtain ⟨p, hp, w, hwK, hw, hpw⟩ := exists_irreducible_of_Ymap_mul_mem (K := K) (K' := K')
     (pow_ne_zero k₀ hc₀0) w₀ hw₀K hw₀ (hK'1 hk₀)
@@ -266,7 +266,7 @@ theorem exists_prod_equiv {I J : Submodule R_66 R_66} (hI : I ≠ ⊥) (hJ : J �
   · subst hKeq; exact ⟨J, hJ, ⟨LinearEquiv.refl _ _⟩⟩
   obtain ⟨K', hK'1, hK'2, hco⟩ := exists_coatom hlt
   obtain ⟨L', hL', ⟨e'⟩⟩ := ih K' hK'1 hK'2
-  obtain ⟨w, hwK, hw⟩ := IsConcreteLE.exists_of_lt hK'2
+  obtain ⟨w, hwK, hw⟩ := exists_mem_notMem_of_lt hK'2
   obtain ⟨j, hjL, s, hjs⟩ := exists_mul_mul_not_mem hw hL'
   set K'' : Submodule R_66 K := K'.comap K.subtype
   have hswK : s * w ∈ K := K.smul_mem s hwK

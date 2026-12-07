@@ -35,6 +35,9 @@ change, and the compared theorem
 -/
 module
 
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import Mathlib.Algebra.Algebra.Subalgebra.Unitization
 public import Mathlib.Algebra.AlgebraicCard
 public import Mathlib.Algebra.Field.ULift

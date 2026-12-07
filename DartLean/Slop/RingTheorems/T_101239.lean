@@ -343,8 +343,8 @@ theorem P_77_right (h20 : P_20 R) (h77 : P_77.left R) (h110 : P_110.right R) :
   by_contra hcon
   push Not at hcon
   obtain ⟨hNN', hN'N⟩ := hcon
-  obtain ⟨a, haN, haN'⟩ := IsConcreteLE.not_le_iff_exists.mp hNN'
-  obtain ⟨b, hbN', hbN⟩ := IsConcreteLE.not_le_iff_exists.mp hN'N
+  obtain ⟨a, haN, haN'⟩ := not_le_iff_exists_mem_notMem.mp hNN'
+  obtain ⟨b, hbN', hbN⟩ := not_le_iff_exists_mem_notMem.mp hN'N
   have ha : unop (e i) * unop a = unop a := by
     rw [← unop_mul, (hmem a).mp (hN haN)]
   have hb : unop (e i) * unop b = unop b := by

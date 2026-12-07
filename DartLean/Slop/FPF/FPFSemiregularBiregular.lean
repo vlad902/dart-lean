@@ -894,7 +894,7 @@ theorem socEssL_of_p177 {Q : Type u} [Ring Q] (hreg : IsVonNeumannRegular Q)
     have hmem : e ∈ N := htop ▸ Submodule.mem_top
     exact he0 (hNmem e hmem he)
   obtain ⟨M, hNM, hMne, hmin⟩ := h N hNtop
-  obtain ⟨m0, hm0M, hm0N⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
+  obtain ⟨m0, hm0M, hm0N⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
   have hm1 : m0 * (1 - e) ∈ N := Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
   set z := m0 * e with hzdef
   have hzM : z ∈ M := by

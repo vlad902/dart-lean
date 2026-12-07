@@ -233,7 +233,7 @@ theorem exists_isLayer_of_ltSeries (q : LTSeries (PrimeSpectrum W)) :
     ∃ a : Fin q.length → W, IsLayer a (fun i => (q i.succ).asIdeal) ∧
       ∀ i, a i ∉ (q i.castSucc).asIdeal := by
   have : ∀ i : Fin q.length, ∃ x ∈ (q i.succ).asIdeal, x ∉ (q i.castSucc).asIdeal := fun i =>
-    IsConcreteLE.exists_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).2 (q.step i))
+    exists_mem_notMem_of_lt ((PrimeSpectrum.asIdeal_lt_asIdeal _ _).2 (q.step i))
   choose a ha ha' using this
   refine ⟨a, fun i => ⟨(q i.succ).isPrime, ha i, fun h0 => ha' i (h0 ▸ Ideal.zero_mem _), ?_⟩, ha'⟩
   intro j hij hmem

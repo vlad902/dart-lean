@@ -163,7 +163,7 @@ variable {R : Type u} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
 noncomputable def localQuotientAdicCompletionAlgEquiv (J : Ideal R) [IsLocalRing (R ⧸ J)] :
     ((localCompletion R) ⧸ (J.map (algebraMap R (localCompletion R)))) ≃ₐ[R ⧸ J]
       (localCompletion (R ⧸ J)) :=
-  AlgEquiv.ofRingEquiv (f := localQuotientAdicCompletionEquiv J) <| by
+  AlgEquiv.ofCommutes (localQuotientAdicCompletionEquiv J) <| by
     intro d
     obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective d
     change localQuotientAdicCompletionEquiv J
@@ -757,9 +757,9 @@ noncomputable def tensorEquivPi' (R : Type u) [CommRing R] [IsNoetherianRing R] 
     (S : Type u) [CommRing S] [Algebra R S] [Module.Finite R S] :
     (S ⊗[R] localCompletion R) ≃ₐ[S]
       ∀ i : MaximalSpectrum S, localCompletion (Localization.AtPrime i.asIdeal) :=
-  AlgEquiv.ofRingEquiv
-    (f := ((Algebra.TensorProduct.comm R S (localCompletion R)).trans
-      (tensorEquivPi (R := R) S)).toRingEquiv)
+  AlgEquiv.ofCommutes
+    ((Algebra.TensorProduct.comm R S (localCompletion R)).trans
+      (tensorEquivPi (R := R) S)).toRingEquiv
     (fun s ↦ by
       funext i
       change (tensorEquivPi (R := R) S) ((1 : localCompletion R) ⊗ₜ[R] s) i = _
@@ -809,7 +809,7 @@ theorem isRegularRing_tensor_localCompletion_descend
   have eE : Localization.AtPrime i₀.asIdeal ≃ₐ[S] E :=
     IsLocalization.algEquiv 𝔫.primeCompl _ E
   have eC : localCompletion (Localization.AtPrime i₀.asIdeal) ≃ₐ[S] localCompletion E :=
-    AlgEquiv.ofRingEquiv (f := maximalAdicCompletionCongr eE.toRingEquiv) (fun s ↦ by
+    AlgEquiv.ofCommutes (maximalAdicCompletionCongr eE.toRingEquiv) (fun s ↦ by
       rw [IsScalarTower.algebraMap_apply S (Localization.AtPrime i₀.asIdeal)
           (localCompletion (Localization.AtPrime i₀.asIdeal)),
         AdicCompletion.algebraMap_apply, maximalAdicCompletionCongr_of,

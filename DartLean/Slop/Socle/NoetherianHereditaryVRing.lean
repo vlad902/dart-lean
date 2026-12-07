@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Group.Units.Opposite
+
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.Socle.VRingLeftNonsingular
@@ -353,7 +355,7 @@ theorem baer_quotient_of_isEssential (hns : IsLeftNonsingular R)
   simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype] at h1
   change h (ψ ⟨x, hx⟩) = f ⟨x, hx⟩
   rw [h1]
-  simp only [f', LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [f', LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply]
 
 /-- A minimal left ideal `N` complementing `J` (so `R = J ⊕ N`, `e ∈ N` the `N`-component of

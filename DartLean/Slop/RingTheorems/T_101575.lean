@@ -90,7 +90,7 @@ private theorem corner_baer (hreg : IsVonNeumannRegular R) {e : R}
   have hG (y : K) (l : I →₀ R) (h : y.val = lc l) : G y = Γ l := by
     have : lc.quotKerEquivRange.symm y = Submodule.Quotient.mk l :=
       lc.quotKerEquivRange.symm_apply_eq.mpr (Subtype.ext h)
-    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.liftQ_apply]
+    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.liftQ_apply]
   have hfix (a : I → he.Corner) (l : I →₀ R) :
       Finsupp.linearCombination R (fun i => (a i).val) l * e =
         Finsupp.linearCombination R (fun i => (a i).val) l := by

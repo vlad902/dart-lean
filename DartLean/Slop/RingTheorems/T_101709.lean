@@ -45,7 +45,7 @@ theorem T_101709_of_continuous :
   have : Nontrivial R := (Ideal.Quotient.mk_surjective (I := Ring.jacobson R)).nontrivial
   refine T_101709 ⟨hs, T_138 hcont, fun h37 => hnl (T_239 ⟨?_, h37⟩)⟩
   intro I hI
-  obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp hI
+  obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp hI
   obtain ⟨e, he, heI, hsmall⟩ := isSemiregularRing_of_isCSRing_of_isC2 hcont.1 hcont.2 x
   refine ⟨e, Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hxI) heI, he, fun h0 => hxJ ?_⟩
   simpa [h0] using hsmall

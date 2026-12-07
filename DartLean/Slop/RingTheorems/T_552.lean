@@ -48,7 +48,7 @@ theorem T_552_mirror : P_177.left R → P_101.left R := by
     intro y; rw [hS]; exact Submodule.mem_map
   -- `S` is nonzero.
   have hSne : S ≠ ⊥ := by
-    obtain ⟨m, hmM, hmN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
+    obtain ⟨m, hmM, hmN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
     have hfm : f m ≠ 0 := fun hc => hmN (by rw [hN, LinearMap.mem_ker]; exact hc)
     have hmemS : f m ∈ S := (hSmem _).mpr ⟨m, hmM, rfl⟩
     intro hc

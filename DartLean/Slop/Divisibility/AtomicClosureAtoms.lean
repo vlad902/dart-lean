@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
+
 public import DartLean.Slop.Divisibility.AtomicClosure
 public import DartLean.Slop.Divisibility.MaximalCommonDivisor
 public import Mathlib.Algebra.MvPolynomial.NoZeroDivisors

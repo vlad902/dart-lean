@@ -383,7 +383,7 @@ theorem qIdeal_sup_eq (I : Ideal (R_143 prm)) :
   by_cases h : I ≤ qIdeal prm
   · exact Or.inl (sup_eq_left.mpr h)
   · refine Or.inr ?_
-    obtain ⟨t, htI, htq⟩ := IsConcreteLE.not_le_iff_exists.mp h
+    obtain ⟨t, htI, htq⟩ := not_le_iff_exists_mem_notMem.mp h
     have hq : t.fst.2 ≠ 0 := htq
     have key : R_143.diag prm ((0 : R_142), (t.fst.2)⁻¹) * t
         = R_143.diag prm ((0 : R_142), (1 : ℚ)) := by

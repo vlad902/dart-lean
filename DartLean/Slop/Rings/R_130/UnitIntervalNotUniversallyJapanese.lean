@@ -486,7 +486,7 @@ theorem isNoetherianRing_quot : IsNoetherianRing (A ⧸ m) := by
       rw [Ideal.Quotient.eq]
       have hmem : algebraMap ℝ C(I, ℝ) (c 0) - c ∈ M0 := by
         rw [mem_M0]
-        simp only [ContinuousMap.sub_apply, algebraMap_apply, smul_eq_mul, mul_one, sub_self]
+        simp only [ContinuousMap.sub_apply, ContinuousMap.algebraMap_apply, smul_eq_mul, mul_one, sub_self]
       have := Ideal.mem_map_of_mem (algebraMap C(I, ℝ) A) hmem
       rw [RingHom.map_sub] at this
       exact this

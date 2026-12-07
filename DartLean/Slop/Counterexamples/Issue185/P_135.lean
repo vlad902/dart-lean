@@ -556,7 +556,7 @@ private theorem isRegularRing_tensor_of_adicEquiv {D L C : Type*} [CommRing D] [
     (he : ∀ a, e (AdicCompletion.of I D a) = algebraMap D C a)
     [IsRegularRing (L ⊗[D] AdicCompletion I D)] : IsRegularRing (L ⊗[D] C) :=
   IsRegularRing.of_ringEquiv (Algebra.TensorProduct.congr (AlgEquiv.refl (R := D) (A₁ := L))
-    (AlgEquiv.ofRingEquiv (f := e) he)).toRingEquiv
+    (AlgEquiv.ofCommutes e he)).toRingEquiv
 
 /-- **The DVR `R_𝔪` is not a G-ring**: its generic formal fibre `k((x))` is not geometrically
 reduced over `κ(0) = k(x, z)` — after base change to `L = κ(0)(x^{1/p}, z^{1/p})` the element
@@ -575,9 +575,24 @@ theorem hasGRFF_D_of_A (hG : IsGrothendieckRing ↥(A_135 prm)) :
     HasGeometricallyRegularFormalFibers (D prm) := by
   have hB : IsGrothendieckRing (B_135 prm) := hG.of_finiteType inferInstance
   have h1 := hB.2 (mB prm)
+  let alg : Algebra (R_135T prm) (Localization.AtPrime (mB prm)) :=
+    ((algebraMap (B_135 prm) (Localization.AtPrime (mB prm))).comp
+      (algebraMap (R_135T prm) (B_135 prm))).toAlgebra
+  let : Algebra (R_135T prm) (Localization.AtPrime (mB prm)) := alg
+  let : SMul (R_135T prm) (Localization.AtPrime (mB prm)) := alg.toSMul
+  have : IsScalarTower (R_135T prm) (B_135 prm) (Localization.AtPrime (mB prm)) :=
+    IsScalarTower.of_algebraMap_eq' rfl
+  have hl : IsLocalization
+      ((mB prm).comap (algebraMap (R_135T prm) (B_135 prm))).primeCompl
+      (Localization.AtPrime (mB prm)) :=
+    IsLocalization.isLocalization_isLocalization_atPrime_isLocalization
+      (M := S_135 prm) (T := Localization.AtPrime (mB prm)) (mB prm)
   have h3 := DartLean.HasGeometricallyRegularFormalFibers.of_ringEquiv'
-    (@IsLocalization.localizationLocalizationAtPrimeIsoLocalization _ _ (S_135 prm) (mB prm)
-      (mB_isPrime prm)).symm.toRingEquiv h1
+    (IsLocalization.ringEquivOfRingEquiv
+      (M := ((mB prm).comap (algebraMap (R_135T prm) (B_135 prm))).primeCompl)
+      (T := ((mB prm).comap (algebraMap (R_135T prm) (B_135 prm))).primeCompl)
+      (Localization.AtPrime ((mB prm).comap (algebraMap (R_135T prm) (B_135 prm))))
+      (Localization.AtPrime (mB prm)) (RingEquiv.refl (R_135T prm)) (by simp)).symm h1
   have key : ∀ (P : Ideal (R_135T prm)) [P.IsPrime], P = m_135 prm →
       HasGeometricallyRegularFormalFibers (Localization.AtPrime P) →
       HasGeometricallyRegularFormalFibers (D prm) := by

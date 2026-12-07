@@ -435,7 +435,8 @@ theorem IsFunctionFieldOneVar.isFunctionField {k F : Type u} [Field k] [Field F]
   have : FiniteDimensional K (IntermediateField.adjoin K (s : Set F)) :=
     IntermediateField.finiteDimensional_adjoin fun x _ ↦ (halg.isAlgebraic x).isIntegral
   rw [h] at this
-  have : FiniteDimensional K F := IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+  have : FiniteDimensional K F :=
+    (IntermediateField.topEquiv (F := K) (E := F)).toLinearEquiv.finiteDimensional
   exact ht.isFunctionField_adjoin.finite_extension
 
 /-- Frobenius-closed bases exist; moreover every basis element other than `1` is a

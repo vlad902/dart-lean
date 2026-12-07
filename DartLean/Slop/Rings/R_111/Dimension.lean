@@ -553,7 +553,7 @@ private theorem exists_global_lift (hH : TorsionFree prm H)
     exact ⟨⟨z, hz⟩, rfl⟩
   have hM : M = ⊤ := by
     by_contra hMtop
-    obtain ⟨v, -, hv⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hMtop)
+    obtain ⟨v, -, hv⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hMtop)
     have htf := torsionFree_quotient_of_saturated prm hL.1.1
     obtain ⟨Q, hQsat, hQcg, hvQ⟩ := exists_sat_countable prm htf (M.mkQ v)
     let N := Q.comap M.mkQ

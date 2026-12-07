@@ -95,7 +95,7 @@ theorem T_101708_of_continuous [Nontrivial R] :
   rintro ⟨h17, hcont, hnl⟩
   refine T_101708 ⟨h17, T_138 hcont, fun h37 => hnl (T_239 ⟨?_, h37⟩)⟩
   intro I hI
-  obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp hI
+  obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp hI
   obtain ⟨e, he, heI, hsmall⟩ := isSemiregularRing_of_isCSRing_of_isC2 hcont.1 hcont.2 x
   refine ⟨e, Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hxI) heI, he, fun h0 => hxJ ?_⟩
   simpa [h0] using hsmall

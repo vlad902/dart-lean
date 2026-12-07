@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Localization.GoldieQuotient
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+public import Mathlib.Algebra.Group.Units.Opposite
 
 @[expose] public section
 

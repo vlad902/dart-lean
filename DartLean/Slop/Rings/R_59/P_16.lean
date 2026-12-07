@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.Slop.RingProperties.P_16.Def
 public import Mathlib.Algebra.DualNumber
 public import DartLean.Slop.Rings.R_59.P_27

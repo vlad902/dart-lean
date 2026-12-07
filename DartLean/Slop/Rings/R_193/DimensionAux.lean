@@ -257,7 +257,7 @@ theorem R_193_extend_lt {P Q : Ideal R_193} [P.IsPrime] [Q.IsPrime]
     R_193_extend P < R_193_extend Q := by
   refine lt_of_le_of_ne (R_193_extend_mono h.le) ?_
   intro heq
-  obtain ⟨f, hfQ, hfP⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨f, hfQ, hfP⟩ := exists_mem_notMem_of_lt h
   have hmem : (f : ℚ[X]) ∈ R_193_extend Q := ⟨f, hfQ, 1, one_ne_zero, by simp⟩
   rw [← heq] at hmem
   exact hfP ((coe_mem_R_193_extend_iff hcP f).mp hmem)

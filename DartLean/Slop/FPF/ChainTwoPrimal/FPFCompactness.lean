@@ -41,7 +41,7 @@ theorem compact_of_strict [IsLocalRing R] (hc : RChain R) (hfpf : P_79.left R)
   by_cases hn : Nonempty ι
   · let i₀ : ι := Classical.choice hn
     obtain ⟨j₀, _, hj₀⟩ := hnext i₀
-    obtain ⟨m, hm, hmi⟩ := IsConcreteLE.not_le_iff_exists.mp (not_le_of_gt hj₀)
+    obtain ⟨m, hm, hmi⟩ := not_le_iff_exists_mem_notMem.mp (not_le_of_gt hj₀)
     rw [mem_leftAnnihilator_singleton] at hm hmi
     have hm₀ : m ≠ 0 := by intro h; exact hmi (by rw [h, zero_mul])
     let G : Submodule R (R × R) :=

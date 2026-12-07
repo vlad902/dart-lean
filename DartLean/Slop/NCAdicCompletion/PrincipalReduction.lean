@@ -50,8 +50,8 @@ theorem le_or_le_of_mul_le_of_prime {P : Ideal R}
     (h : A * B ≤ P) : A ≤ P ∨ B ≤ P := by
   by_contra hc
   obtain ⟨hA, hB⟩ := not_or.mp hc
-  obtain ⟨a, ha, haP⟩ := IsConcreteLE.not_le_iff_exists.mp hA
-  obtain ⟨b, hb, hbP⟩ := IsConcreteLE.not_le_iff_exists.mp hB
+  obtain ⟨a, ha, haP⟩ := not_le_iff_exists_mem_notMem.mp hA
+  obtain ⟨b, hb, hbP⟩ := not_le_iff_exists_mem_notMem.mp hB
   rcases hP a b (fun r ↦ h (Submodule.mul_mem_mul (Ideal.mul_mem_right r A ha) hb)) with h' | h'
   · exact haP h'
   · exact hbP h'
@@ -82,7 +82,7 @@ theorem exists_le_of_iInf_le_of_prime {ι : Type*} [Finite ι] {P : Ideal R} (hP
     | empty => exact ⟨1, fun h1 ↦ hPtop ((Ideal.eq_top_iff_one P).mpr h1), by simp⟩
     | insert a s has ih =>
       obtain ⟨x, hxP, hx⟩ := ih
-      obtain ⟨y, hy, hyP⟩ := IsConcreteLE.not_le_iff_exists.mp (hc' a)
+      obtain ⟨y, hy, hyP⟩ := not_le_iff_exists_mem_notMem.mp (hc' a)
       obtain ⟨r, hr⟩ : ∃ r, y * r * x ∉ P := by
         by_contra hr
         exact (hP y x fun r ↦ not_not.mp (not_exists.mp hr r)).elim hyP hxP

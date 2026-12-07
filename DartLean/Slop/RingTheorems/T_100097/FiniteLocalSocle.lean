@@ -111,7 +111,7 @@ theorem card_mul_card_lAnn_le_of_covBy [IsSemisimpleRing (R ⧸ Ring.jacobson R)
         right_inv := fun _ => rfl }
     rw [Nat.card_congr e, card_eq_of_isSimpleModule hS, q_op]
   -- `|l(A)| ≤ q |l(C)|`
-  obtain ⟨c, hcC, hcA⟩ := IsConcreteLE.exists_of_lt h.lt
+  obtain ⟨c, hcC, hcA⟩ := exists_mem_notMem_of_lt h.lt
   let φ : lAnn A →ₗ[R] R := (LinearMap.mulRight R c).comp (lAnn A).subtype
   have hker : Nat.card (LinearMap.ker φ) ≤ Nat.card (lAnn C) := by
     refine Nat.card_le_card_of_injective (fun x => ⟨x.val.val, fun w hw => ?_⟩) fun x y hxy => ?_

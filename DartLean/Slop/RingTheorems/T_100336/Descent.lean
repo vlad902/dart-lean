@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.Nakayama
+
 public import DartLean.Slop.Valuation.RaynaudGruson
 public import DartLean.Slop.Excellence.UniversallyJapanese
 

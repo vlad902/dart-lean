@@ -156,7 +156,7 @@ theorem isRegularLocalRing_atPrime_of_le {p q : Ideal R} [hp : p.IsPrime] [q.IsP
     (Localization.AtPrime (Ideal.map (algebraMap R Rq) p))
   let e : Rp ≃ₐ[Rq] Localization.AtPrime (Ideal.map (algebraMap R Rq) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization q.primeCompl Rq e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rp (Ideal.map (algebraMap R Rq) p) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rq) p).primeCompl e.symm
   exact IsRegularLocalRing.of_isLocalization Rq (Ideal.map (algebraMap R Rq) p) Rp

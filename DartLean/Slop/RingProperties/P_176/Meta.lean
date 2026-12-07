@@ -66,7 +66,7 @@ theorem MP_7_P_176 : MP_7 P_176 := by
     rcases eq_or_ne K'' (Corner.cornerIdeal he M) with hc | hc
     · exact Or.inl hc
     refine Or.inr (le_antisymm h2 fun y hy ↦ ?_)
-    obtain ⟨q, hqK'', hqM⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne h1 (Ne.symm hc))
+    obtain ⟨q, hqK'', hqM⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne h1 (Ne.symm hc))
     have hqN : q.val ∈ Corner.spanIdeal he K := Corner.val_mem_spanIdeal he K (h2 hqK'')
     have hM'le : M ⊔ Ideal.span ({q.val} : Set R) ≤ Corner.spanIdeal he K :=
       sup_le hMle (by rw [Ideal.span_le, Set.singleton_subset_iff]; exact hqN)
@@ -241,7 +241,7 @@ theorem MP_12_P_176 : MP_12 P_176 := by
   have hMN : M ≤ N := fun f hf => hf.1
   refine ⟨M, hMN, ?_, ?_⟩
   · -- `M ≠ N`
-    obtain ⟨a, haL, haM₀⟩ := (IsConcreteLE.lt_iff_le_and_exists.mp (lt_of_le_of_ne hM₀N hM₀ne)).2
+    obtain ⟨a, haL, haM₀⟩ := (lt_iff_le_and_exists_mem_notMem.mp (lt_of_le_of_ne hM₀N hM₀ne)).2
     obtain ⟨f, hfN, rfl⟩ := (hmem_img N _).mp haL
     intro hc
     exact haM₀ (((hmem_M f).mp (hc ▸ hfN)).2)
@@ -324,7 +324,7 @@ theorem MP_14_P_176 : MP_14 P_176 := by
   have hmem_M : ∀ f : R⟦X⟧, f ∈ M ↔ (f ∈ N ∧ PowerSeries.coeff d f ∈ M₀) := fun f => Iff.rfl
   have hMN : M ≤ N := fun f hf => hf.1
   refine ⟨M, hMN, ?_, ?_⟩
-  · obtain ⟨a, haL, haM₀⟩ := (IsConcreteLE.lt_iff_le_and_exists.mp (lt_of_le_of_ne hM₀N hM₀ne)).2
+  · obtain ⟨a, haL, haM₀⟩ := (lt_iff_le_and_exists_mem_notMem.mp (lt_of_le_of_ne hM₀N hM₀ne)).2
     obtain ⟨f, hfN, rfl⟩ := (hmem_img N _).mp haL
     intro hc
     exact haM₀ (((hmem_M f).mp (hc ▸ hfN)).2)

@@ -50,7 +50,7 @@ theorem exists_interpolate_of_baer {E S : Type*} [AddCommGroup E] [Module R E]
   obtain ⟨G, hG⟩ := hE (⨆ i, f i) g
   refine ⟨π (G 1), fun i => ?_⟩
   rw [← map_smul, ← map_smul, smul_eq_mul, mul_one, hG (e i) (hyI i)]
-  simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, hE', DFinsupp.lsum_single]
+  simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hE', DFinsupp.lsum_single]
   simp [φ, hn]
 
 /-- **Dimension form.** -/

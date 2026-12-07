@@ -106,7 +106,8 @@ noncomputable abbrev e : FreeAlgebra ℤ ℕ ≃ₐ[ℤ] MonoidAlgebra ℤ (Free
   FreeAlgebra.equivMonoidAlgebraFreeMonoid
 
 theorem e_x (i : ℕ) : e (x i) = MonoidAlgebra.single (FreeMonoid.of i) 1 := by
-  simp [e, x, FreeAlgebra.equivMonoidAlgebraFreeMonoid, MonoidAlgebra.of_apply]
+  change (FreeAlgebra.lift ℤ fun j => MonoidAlgebra.single (FreeMonoid.of j) 1) (FreeAlgebra.ι ℤ i) = _
+  rw [FreeAlgebra.lift_ι_apply]
 
 theorem of_ne_of_mul (d w : FreeMonoid ℕ) {n m : ℕ} (h : n ≠ m) :
     d * FreeMonoid.of n ≠ w * FreeMonoid.of m := fun hc => by

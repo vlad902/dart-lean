@@ -226,7 +226,7 @@ lemma hasProjectiveDimensionLE_finsupp_quotient_regular [Small.{v} R] (ι : Type
   have surj : Function.Surjective g' := by simpa [g'] using Ideal.Quotient.mk_surjective
   have exac : Function.Exact f' g' := by
     intro y
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, AlgHom.coe_toLinearMap,
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, AlgHom.coe_toLinearMap,
       Ideal.Quotient.mkₐ_eq_mk, Function.comp_apply, EmbeddingLike.map_eq_zero_iff,
       EquivLike.range_comp, Set.mem_range, LinearMap.smul_apply, LinearMap.id_coe,
       LinearEquiv.symm_apply_eq, id_eq, Ideal.Quotient.eq_zero_iff_mem,

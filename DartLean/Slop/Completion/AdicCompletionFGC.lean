@@ -277,7 +277,7 @@ theorem exists_pow_stable_of_le_waist {P I : Ideal A}
     | base => rfl
     | succ n _ ih => rw [pow_succ, ih, pow_one, hsq]
   have hlt : I * I < I := lt_of_le_of_ne Ideal.mul_le_right hsq
-  obtain ⟨a, haI, haII⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨a, haI, haII⟩ := exists_mem_notMem_of_lt hlt
   have hsqa : ∀ d ∈ I, d * d ∈ Ideal.span {a} := by
     intro d hd
     rcases huni (Ideal.span {a}) (Ideal.span {d * d}) (hspan a (hIP haI))

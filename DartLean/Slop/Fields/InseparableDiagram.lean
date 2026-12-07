@@ -310,8 +310,8 @@ theorem exists_finiteDimensional_forall_sup_mem {E : Type*} [Field E] [Algebra K
     refine ⟨K₁ ⊔ K₂, sup_le hK₁P hK₂P, IntermediateField.finiteDimensional_sup _ _, ?_⟩
     intro x hx
     rcases Finset.mem_insert.1 hx with rfl | hx
-    · exact IsConcreteLE.le_iff.1 (sup_le_sup_right le_sup_right N) hK₂
-    · exact IsConcreteLE.le_iff.1 (sup_le_sup_right le_sup_left N) (hK₁ x hx)
+    · exact IsMemLE.le_iff_mem_imp_mem.1 (sup_le_sup_right le_sup_right N) hK₂
+    · exact IsMemLE.le_iff_mem_imp_mem.1 (sup_le_sup_right le_sup_left N) (hK₁ x hx)
 
 /-- If `z` is separable over a bigger intermediate field `F2` and its minimal polynomial over
 `F2` happens to have all its coefficients in a smaller intermediate field `F1`, then `z` is
@@ -431,7 +431,7 @@ theorem exists_finiteDimensional_le_separatingBasis_of_perfectField
   have hSinC : S ⊆ ((K' ⊔ imageL K L : IntermediateField K (AlgebraicClosure L)) :
       Set (AlgebraicClosure L)) := by
     intro x hx
-    exact IsConcreteLE.le_iff.1 (sup_le_sup_right le_sup_left _)
+    exact IsMemLE.le_iff_mem_imp_mem.1 (sup_le_sup_right le_sup_left _)
       (hK₁ x (hSfin.mem_toFinset.2 hx))
   have hNle : N ≤ K' ⊔ imageL K L := by
     rw [hNdef]; exact IntermediateField.adjoin_le_iff.2 hSinC
@@ -462,7 +462,7 @@ theorem exists_finiteDimensional_le_separatingBasis_of_perfectField
     have hyIm : y ∈ imageL K L := hT ▸ IntermediateField.subset_adjoin K _ hyT
     have hyMP : y ∈ compositumOver L P := by
       have h : y ∈ (compositumOver L P).restrictScalars K := by
-        rw [hMPK]; exact IsConcreteLE.le_iff.1 le_sup_right hyIm
+        rw [hMPK]; exact IsMemLE.le_iff_mem_imp_mem.1 le_sup_right hyIm
       exact h
     refine isSeparable_of_coeff_mem hleKSPS (hsepΩ y hyMP) fun j => ?_
     by_cases hj : j < (minpoly ↥PS y).natDegree + 1
@@ -472,7 +472,7 @@ theorem exists_finiteDimensional_le_separatingBasis_of_perfectField
       have hK₂' := hK₂ _ hmem
       have : ((minpoly ↥PS y).coeff j : AlgebraicClosure L) ∈ KS.restrictScalars K := by
         rw [hKSK]
-        exact IsConcreteLE.le_iff.1 (sup_le_sup_right le_sup_right N) hK₂'
+        exact IsMemLE.le_iff_mem_imp_mem.1 (sup_le_sup_right le_sup_right N) hK₂'
       exact this
     · have h0 : (minpoly ↥PS y).coeff j = 0 :=
         Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
@@ -489,7 +489,7 @@ theorem exists_finiteDimensional_le_separatingBasis_of_perfectField
       refine sup_le (fun x hx => ?_) ?_
       · have hxKS : x ∈ KS := by
           have h2 : x ∈ KS.restrictScalars K := by
-            rw [hKSK]; exact IsConcreteLE.le_iff.1 le_sup_left hx
+            rw [hKSK]; exact IsMemLE.le_iff_mem_imp_mem.1 le_sup_left hx
           exact h2
         exact (separableClosure ↥KS (AlgebraicClosure L)).algebraMap_mem ⟨x, hxKS⟩
       · rw [← hT]

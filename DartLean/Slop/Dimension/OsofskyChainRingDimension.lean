@@ -450,7 +450,7 @@ theorem stateB_base (hB : ∀ r : T, r ≠ 0 → ¬ IsUnit r → ∀ c, ann r �
   have hx₀u : ¬ IsUnit x₀ := fun h ↦ hx₀ (h.mul_left_eq_zero.mp hx₀sq)
   have hu₀ann : u₀ ∈ ann x₀ := mem_ann.mpr (mul_eq_zero_of_sq hu₀sq hx₀sq)
   have hle : Ideal.span {u₀} ≤ ann x₀ := (Ideal.span_singleton_le_iff_mem _).mpr hu₀ann
-  obtain ⟨u₁, hu₁, hu₁n⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hle (hB x₀ hx₀ hx₀u u₀).symm)
+  obtain ⟨u₁, hu₁, hu₁n⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hle (hB x₀ hx₀ hx₀u u₀).symm)
   rcases ValuationRing.dvd_total u₀ u₁ with hd | ⟨j, hj⟩
   · exact absurd (Ideal.mem_span_singleton.mpr hd) hu₁n
   have hju : ¬ IsUnit j := fun h ↦ hu₁n (Ideal.mem_span_singleton.mpr

@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.Rings.R_142.Structure
 public import DartLean.Slop.Rings.R_93.ScalarFR
@@ -136,7 +138,7 @@ theorem toEnd2_tmul_apply (a b : R_93) (v : ℕ →₀ ℚ) (w : ℕ →₀ ℚ)
     Module.endTensorEndAlgHom_apply]
   change (finsuppTensorFinsupp' ℚ ℕ ℕ).conjAlgEquiv ℚ _ _ = _
   rw [LinearEquiv.conjAlgEquiv_apply, LinearMap.comp_apply, LinearMap.comp_apply,
-    LinearEquiv.coe_coe, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+    LinearEquiv.coe_toLinearMap, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rfl
 
 /-- The matrix coefficients of `toEnd2` are the tensor coefficients `coef2`. -/

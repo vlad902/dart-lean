@@ -138,7 +138,7 @@ theorem exists_eq_mul (h11 : P_11 R) {e : R} (he : IsIdempotentElem e)
   have hπ : π c = e * x := by simp only [Finsupp.linearCombination_single, smul_eq_mul, one_mul, π, c]
   have h1 := hg' (π c) (LinearMap.mem_range_self π c)
   have h2 : g ⟨π c, (LinearMap.mem_range_self π c)⟩ = γ c := by
-    simp only [g, g₀, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [g, g₀, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [LinearMap.quotKerEquivRange_symm_apply_image π c, Submodule.mkQ_apply,
       Submodule.liftQ_apply]
   have h3 : g' (π c) = (π c) • g' 1 := by rw [← LinearMap.map_smul, smul_eq_mul, mul_one]
@@ -310,7 +310,7 @@ theorem P_107_right_of_countable (h11 : P_11 R) (h107 : P_107.left R) [Countable
     let ζA : Set ℕ → S →ₗ[D] D := fun A =>
       Finsupp.linearCombination D (fA A) ∘ₗ b.repr.toLinearMap
     have hζ : ∀ A i, ζA A (b i) = fA A i := fun A i => by
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         Module.Basis.repr_self, Finsupp.linearCombination_single, smul_eq_mul, one_mul, ζA]
     choose v hv using fun A => hrep (ζA A)
     have hmemA : ∀ (A : Set ℕ) (n : ℕ), fA A (j n) = if n ∈ A then 1 else 0 := by

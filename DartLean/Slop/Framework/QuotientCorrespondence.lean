@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 @[expose] public section

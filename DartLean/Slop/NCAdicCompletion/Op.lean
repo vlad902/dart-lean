@@ -90,20 +90,20 @@ theorem levelEquiv_mk (n : ℕ) (x : R) :
 
 theorem levelEquiv_mul (n : ℕ) (x y : R ⧸ (I ^ n • ⊤ : Ideal R)) :
     levelEquiv I n (x * y) = levelEquiv I n y * levelEquiv I n x := by
-  induction x using Quotient.inductionOn'
-  induction y using Quotient.inductionOn'
+  induction x using Quotient.inductionOn
+  induction y using Quotient.inductionOn
   rfl
 
 theorem levelEquiv_add (n : ℕ) (x y : R ⧸ (I ^ n • ⊤ : Ideal R)) :
     levelEquiv I n (x + y) = levelEquiv I n x + levelEquiv I n y := by
-  induction x using Quotient.inductionOn'
-  induction y using Quotient.inductionOn'
+  induction x using Quotient.inductionOn
+  induction y using Quotient.inductionOn
   rfl
 
 theorem levelEquiv_transitionMap {m n : ℕ} (hmn : m ≤ n) (x : R ⧸ (I ^ n • ⊤ : Ideal R)) :
     levelEquiv I m (transitionMap I R hmn x) =
       transitionMap (opIdeal I) Rᵐᵒᵖ hmn (levelEquiv I n x) := by
-  induction x using Quotient.inductionOn'
+  induction x using Quotient.inductionOn
   rfl
 
 theorem levelEquiv_symm_transitionMap {m n : ℕ} (hmn : m ≤ n)

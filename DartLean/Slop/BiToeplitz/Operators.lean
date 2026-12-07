@@ -173,7 +173,7 @@ theorem degree_toPoly_lt {k : ℕ} (f : V K k) : (toPoly f).degree < k :=
 
 theorem toPoly_ofPoly {k : ℕ} {p : K[X]} (h : p.degree < k) : toPoly (ofPoly k p) = p := by
   have : ofPoly k p = degreeLTEquiv K k ⟨p, mem_degreeLT.2 h⟩ := rfl
-  rw [this, toPoly, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply]
+  rw [this, toPoly, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply]
   rfl
 
 theorem toPoly_injective {k : ℕ} : Function.Injective (toPoly (K := K) (k := k)) :=

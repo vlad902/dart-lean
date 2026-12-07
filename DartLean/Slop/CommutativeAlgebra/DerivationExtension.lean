@@ -183,7 +183,7 @@ noncomputable def derivLevel (n : ℕ) :
     change Ideal.Quotient.mk _ (D 0) = 0
     simp
   map_add' x y := by
-    refine Quotient.inductionOn₂' x y (fun a b ↦ ?_)
+    refine Quotient.inductionOn₂ x y (fun a b ↦ ?_)
     change Ideal.Quotient.mk _ (D (a + b)) = _
     rw [map_add]
     rfl

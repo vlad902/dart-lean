@@ -469,7 +469,7 @@ theorem IsFilt.chain_length_le (hΓ : IsFilt Γ) (hfin : ∀ t, FiniteDimensiona
   obtain ⟨c, hc⟩ := exists_uniform_bound (L := L)
     (P := fun i c => ∃ v ∈ relFilt Γ (C i) (C (i + 1)) c, v ≠ 0)
     (fun i hi => by
-      obtain ⟨w, hw1, hw2⟩ := IsConcreteLE.exists_of_lt (hC i hi)
+      obtain ⟨w, hw1, hw2⟩ := exists_mem_notMem_of_lt (hC i hi)
       obtain ⟨t, ht⟩ := hexh w
       exact ⟨t, (C i).mkQ w, ⟨w, ⟨ht, hw1⟩, rfl⟩,
         fun h => hw2 ((Submodule.Quotient.mk_eq_zero _).1 h)⟩)

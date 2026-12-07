@@ -65,13 +65,13 @@ private theorem orthogonal_generators (hreg : IsVonNeumannRegular R) (hfi : P_10
     have hleft (x : L) (hx : (x : R) ∈ i.val) : p x = x := by
       have hh : E (⟨x, hx⟩, 0) = x := Subtype.ext (by rw [hE]; simp)
       rw [← hh]
-      simp only [p, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      simp only [p, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
         LinearMap.fst_apply, Submodule.subtype_apply]
       rw [hh]
     have hright (x : L) (hx : (x : R) ∈ others i) : p x = 0 := by
       have hh : E (0, ⟨x, hx⟩) = x := Subtype.ext (by rw [hE]; simp)
       rw [← hh]
-      simp only [p, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+      simp only [p, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
         LinearMap.fst_apply, map_zero]
     refine ⟨p, le_antisymm ?_ ?_, hleft, hright⟩
     · rintro _ ⟨x, rfl⟩

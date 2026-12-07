@@ -236,7 +236,7 @@ noncomputable def kap (μ : Option Λ) (b : (M μ).B) : T →ₗ[k] (S.Ix M L μ
 
 theorem kap_of_mem {μ : Option Λ} {b : (M μ).B} {w : T} (hw : w ∈ S.W M L μ b) :
     S.kap M L μ b w = (S.bW M L μ b).repr ⟨w, hw⟩ := by
-  simp only [kap, LinearMap.comp_apply, LinearEquiv.coe_coe]
+  simp only [kap, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
   congr 1
   exact Submodule.projectionOnto_apply_left _ ⟨w, hw⟩
 

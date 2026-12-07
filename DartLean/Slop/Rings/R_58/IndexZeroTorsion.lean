@@ -150,7 +150,7 @@ theorem exists_ker_pow_succ_le :
   have hA0 : FiniteDimensional k (A 0) := Submodule.finiteDimensional_of_le inf_le_right
   obtain ⟨N, hN⟩ := antitone_stabilizes hAanti
   -- `A N ≠ ⊥`
-  obtain ⟨x, hx1, hx0⟩ := IsConcreteLE.not_le_iff_exists.mp (hK N)
+  obtain ⟨x, hx1, hx0⟩ := not_le_iff_exists_mem_notMem.mp (hK N)
   have hx1' : (πD ^ (N + 1)) x = 0 := hx1
   have hy : (πD ^ N) x ∈ A N := by
     refine ⟨⟨x, ⟨N + 1, hx1'⟩, rfl⟩, ?_⟩

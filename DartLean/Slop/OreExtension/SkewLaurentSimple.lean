@@ -71,7 +71,7 @@ theorem isSimpleRing_of_outerTwist (h : OuterTwist k) : IsSimpleRing (SkewLauren
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
   rw [or_iff_not_imp_left]
   intro hI
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hex : ∃ n : ℕ, ∃ y : SkewLaurent k, y ∈ I ∧ y ≠ 0 ∧ width y = n :=
     ⟨width x, x, hxI, hx0', rfl⟩

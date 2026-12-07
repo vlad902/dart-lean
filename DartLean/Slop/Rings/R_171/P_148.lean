@@ -307,7 +307,7 @@ theorem not_P_148_left_R_171 (prm : R_171.Param.{u}) : ¬ P_148.left (R_171 prm)
     · have hx' : x = R_171.iota prm (R_171.psiQ prm x) := by rw [← hEm, hX.1 x hx]
       refine ⟨R_171.psiQ prm x, hYY'.le ?_, hx'.symm⟩
       rw [hYmem, ← hx']; exact hx
-    · obtain ⟨q, hqY', hqY⟩ := IsConcreteLE.exists_of_lt hYY'
+    · obtain ⟨q, hqY', hqY⟩ := exists_mem_notMem_of_lt hYY'
       apply hqY
       rw [hYmem, heq]
       exact ⟨q, hqY', rfl⟩

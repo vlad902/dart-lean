@@ -139,15 +139,15 @@ theorem isGen_matrix {D : Type*} [DivisionRing D] {n : Type*} [Fintype n] [Decid
 theorem exists_isGen_of_isSemisimpleRing (S : Type u) [Ring S] [IsSemisimpleRing S] :
     ∃ ν : S →+ Q, IsGen ν := by
   classical
-  obtain ⟨n, D, d, hD, hA, hd, ⟨e⟩⟩ :=
-    IsSemisimpleRing.exists_algEquiv_pi_matrix_divisionRing ℤ S
+  obtain ⟨n, D, d, hD, hd, ⟨e⟩⟩ :=
+    IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing S
   have hfac : ∀ i : Fin n, ∃ ν : Matrix (Fin (d i)) (Fin (d i)) (D i) →+ Q, IsGen ν := by
     intro i
     obtain ⟨μ, hμ⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero
       (one_ne_zero : (1 : D i) ≠ 0)
     exact ⟨(μ : D i →+ Q).comp (Matrix.traceAddMonoidHom _ (D i)), isGen_matrix hμ⟩
   obtain ⟨ν, hν⟩ := exists_isGen_pi _ hfac
-  exact ⟨_, isGen_comp_ringEquiv e.toRingEquiv hν⟩
+  exact ⟨_, isGen_comp_ringEquiv e hν⟩
 
 /-! ### The left module `Hom_ℤ(R, ℚ/ℤ)` -/
 

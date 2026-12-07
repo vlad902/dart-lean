@@ -442,7 +442,7 @@ theorem sqFree_top_of_isQC (hQC : IsQC R R) (hJ : ∀ u : R, u * u = 0 → u ∈
   have hback : (θ ⟨x, hx⟩ : R) * w = x := by
     rw [← hθ2y _ (hVT (θ ⟨x, hx⟩).property)]
     have := congrArg Subtype.val (hθ2 (θ ⟨x, hx⟩))
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
       LinearEquiv.symm_apply_apply, Submodule.coe_inclusion] at this
     exact this
   have hx0 : x * (1 - u * w) = 0 := by

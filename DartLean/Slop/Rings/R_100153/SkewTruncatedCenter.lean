@@ -136,7 +136,7 @@ theorem total_dvd (x y : W) : (∃ r : W, y = r * x) ∨ (∃ r : W, x = r * y) 
 theorem P_76_W : P_76.left W := by
   intro I J
   by_contra h
-  simp only [not_or, IsConcreteLE.not_le_iff_exists] at h
+  simp only [not_or, not_le_iff_exists_mem_notMem] at h
   obtain ⟨⟨x, hxI, hxJ⟩, ⟨y, hyJ, hyI⟩⟩ := h
   rcases total_dvd x y with ⟨r, rfl⟩ | ⟨r, rfl⟩
   · exact hyI (I.mul_mem_left r hxI)

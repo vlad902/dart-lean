@@ -56,7 +56,7 @@ theorem exists_cover {N : Submodule A M} {z : M} (hz : z ∉ N)
   by_cases hMN : M'' = N
   · exact Or.inl hMN
   right
-  obtain ⟨m, hm, hmN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hN (Ne.symm hMN))
+  obtain ⟨m, hm, hmN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hN (Ne.symm hMN))
   obtain ⟨n, hn, y, hy, rfl⟩ := Submodule.mem_sup.mp (hM hm)
   obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hy
   have hrz : r • z ∉ N := fun hc => hmN (N.add_mem hn hc)

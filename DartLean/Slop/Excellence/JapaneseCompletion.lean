@@ -142,7 +142,7 @@ theorem isReduced_tensorProduct_field_of_charZero (K E F : Type u) [Field K] [Ch
   let e : (Kb ⊗[K] E) ⊗[K] B ≃ₐ[Kb] (Kb ⊗[K] B) ⊗[Kb] (Kb ⊗[K] E) :=
     (Algebra.TensorProduct.cancelBaseChange K Kb Kb (Kb ⊗[K] E) B).symm.trans
       (Algebra.TensorProduct.comm Kb _ _)
-  have : IsReduced ((Kb ⊗[K] E) ⊗[K] B) := isReduced_of_algEquiv e
+  have : IsReduced ((Kb ⊗[K] E) ⊗[K] B) := isReduced_of_injective e e.injective
   exact isReduced_of_injective_algHom
     (Algebra.TensorProduct.map (Algebra.TensorProduct.includeRight : E →ₐ[K] Kb ⊗[K] E)
       (AlgHom.id K B))
@@ -270,7 +270,7 @@ theorem isReduced_tensorProduct_of_flat_of_charZero {A B C : Type u} [CommRing A
       (((Algebra.TensorProduct.cancelBaseChange (R := A) (S := K) L L B).symm.restrictScalars A).trans
         ((Algebra.TensorProduct.comm K L (K ⊗[A] B)).restrictScalars A))
   have h2 : IsReduced ((C ⊗[A] B) ⊗[C] L) :=
-    isReduced_of_algEquiv e
+    isReduced_of_injective e e.injective
   exact isReduced_of_flat_of_isReduced_tensor_fractionRing (R := C) (K := L) (C ⊗[A] B) h2
 
 end

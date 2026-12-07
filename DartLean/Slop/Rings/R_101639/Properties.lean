@@ -70,7 +70,7 @@ theorem not_P_81_left_Ainf : ¬ P_81.left (Ainf K) := by
   have h1 : (1 : Ainf K) ∉ J := by rw [hJ, map_one]; exact one_ne_zero
   have hcoat : IsCoatom J := by
     refine ⟨fun htop => h1 (htop ▸ Submodule.mem_top), fun I hI => ?_⟩
-    obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.exists_of_lt hI
+    obtain ⟨x, hxI, hxJ⟩ := exists_mem_notMem_of_lt hI
     rw [hJ] at hxJ
     exact Ideal.eq_top_of_isUnit_mem _ hxI (isUnit_of_εA_ne_zero hxJ)
   have hsimple : IsSimpleModule (Ainf K) (Ainf K ⧸ J) := (isSimpleModule_iff_isCoatom).mpr hcoat

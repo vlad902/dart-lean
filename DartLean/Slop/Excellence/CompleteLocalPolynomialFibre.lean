@@ -101,7 +101,7 @@ theorem IsGeomRegularFibre.of_ringEquiv {D D' : Type u} [CommRing D] [CommRing D
     rw [← e.apply_symm_apply b, ← hsmulL (e.symm b) l, ← hsmulC (e.symm b) x,
       TensorProduct.smul_tmul]⟩
   let f : localCompletion D ≃+* localCompletion D' := maximalAdicCompletionCongr e
-  let fₐ : localCompletion D ≃ₐ[D'] localCompletion D' := AlgEquiv.ofRingEquiv (f := f) fun b ↦
+  let fₐ : localCompletion D ≃ₐ[D'] localCompletion D' := AlgEquiv.ofCommutes f fun b ↦
     (maximalAdicCompletionCongr_of e (e.symm b)).trans
       (congrArg (AdicCompletion.of (IsLocalRing.maximalIdeal D') D') (e.apply_symm_apply b))
   let E1 := Algebra.TensorProduct.equivOfCompatibleSMul D' D ℕ L (localCompletion D)

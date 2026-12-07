@@ -363,7 +363,7 @@ private theorem exists_global_lift (hH : FirstLetterInjective H)
     exact ⟨⟨z, hz⟩, rfl⟩
   have hM : M = ⊤ := by
     by_contra hMtop
-    obtain ⟨v, -, hv⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr hMtop)
+    obtain ⟨v, -, hv⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr hMtop)
     have htf := firstLetterInjective_quotient hL.1.1
     obtain ⟨Q, hQsat, hQcg, hvQ⟩ := exists_sat_countable htf (M.mkQ v)
     let N := Q.comap M.mkQ

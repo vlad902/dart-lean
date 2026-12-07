@@ -161,7 +161,7 @@ theorem exists_prime_between {g : ℕ → ℕ} (h1 : ∀ᶠ i in (U : Filter ℕ
     (hQU : ∀ a : R_179, (∀ᶠ i in (U : Filter ℕ), a i = 0) → a ∈ Q) (hlt : Q < P U g) :
     ∃ Q' : Ideal R_179, Q'.IsPrime ∧ Q < Q' ∧ Q' < P U g := by
   classical
-  obtain ⟨c, hcP, hcQ⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨c, hcP, hcQ⟩ := exists_mem_notMem_of_lt hlt
   let w : ℕ → ℕ := fun i => if (c i).val = 0 then i + 1 else (c i).val.factorization 2
   have W1 : ∀ i, (2 : ZMod (2 ^ (i + 1))) ^ w i ∣ c i := by
     intro i

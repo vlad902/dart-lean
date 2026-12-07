@@ -50,7 +50,8 @@ theorem matrix_isIdempotentElem_iff_exists_conj_idemDiag {ι K : Type*} [Fintype
     set f := Matrix.toLin' A with hf
     have hfI : IsIdempotentElem f := by
       change f ∘ₗ f = f
-      rw [hf, ← Matrix.toLin'_mul, hA.eq]
+      simp only [hf, Matrix.toLin'_apply']
+      rw [← Matrix.mulVecLin_mul, hA.eq]
     have hc := LinearMap.IsIdempotentElem.isCompl hfI
     set p := LinearMap.range f
     set q := LinearMap.ker f
@@ -97,7 +98,7 @@ theorem matrix_isIdempotentElem_iff_exists_conj_idemDiag {ι K : Type*} [Fintype
         b.toMatrix_mul_toMatrix_flip std⟩
     refine ⟨P, r, by omega, ?_⟩
     have key := basis_toMatrix_mul_linearMap_toMatrix_mul_basis_toMatrix std b std b f
-    rw [hD, LinearMap.toMatrix_eq_toMatrix', hf, LinearMap.toMatrix'_toLin'] at key
+    rw [hD, LinearMap.toMatrix_eq_toMatrix', hf, Matrix.toLin'_apply', Matrix.toMatrix'_mulVecLin] at key
     exact key.symm
   · rintro ⟨P, r, -, rfl⟩
     change _ * _ = _

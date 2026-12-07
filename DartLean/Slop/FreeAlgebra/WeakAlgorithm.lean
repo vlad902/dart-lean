@@ -900,7 +900,7 @@ theorem exists_equiv_nzIndep (hWA : v.HasWeakAlgorithm) {m : ℕ} (φ : (Fin m �
   have hT : ∀ k, ψ (Pi.single k 1) = if k = i then
       φ (Pi.single i 1) - ∑ j, d j * φ (Pi.single j 1) else φ (Pi.single k 1) := by
     intro k
-    simp only [hψ, LinearMap.comp_apply, LinearEquiv.coe_coe, transvection_apply, map_sub,
+    simp only [hψ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, transvection_apply, map_sub,
       map_smul, smul_eq_mul]
     rw [linearMap_apply_eq_sum φ d]
     by_cases hk : k = i

@@ -171,7 +171,7 @@ theorem eq_top_of_const (I : TwoSidedIdeal (R_121.S prm)) (t₀ : R_121.T prm) (
 theorem exists_const (I : TwoSidedIdeal (R_121.S prm)) (hI : I ≠ ⊥) :
     ∃ t : R_121.T prm, t ≠ 0 ∧ (single 1 t : R_121.S prm) ∈ I := by
   classical
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hex : ∃ n : ℕ, ∃ f : R_121.S prm, f ≠ 0 ∧ f ∈ I ∧ f.support.card = n :=
     ⟨_, x, hx0', hxI, rfl⟩
@@ -356,7 +356,7 @@ theorem R_121.isSimpleRing_R (prm : R_121.Param.{u}) : IsSimpleRing (R_121 prm) 
       SkewMonoidAlgebra (R_121.S prm) (Multiplicative (ZMod 2))) ∈ I :=
     fun t => TwoSidedIdeal.mem_mk' _ _ _ _ _ _ t
   -- `J ≠ ⊥`
-  obtain ⟨r, hrI, hr0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨r, hrI, hr0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hr0' : r ≠ 0 := fun hc => hr0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hdecomp := decompTwo r
   have hJ : J ≠ ⊥ := by

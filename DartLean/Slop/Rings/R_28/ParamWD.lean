@@ -120,7 +120,7 @@ instance : IsSimpleRing kWD.{u} := by
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   obtain ⟨v, rfl⟩ := isUnit_kWD x hx0'
   have := I.mul_mem_left (↑v⁻¹ : kWD.{u}) _ hxI

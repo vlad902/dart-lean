@@ -55,7 +55,7 @@ def quotLevelEquiv (n : ℕ) : (B ⧸ ((I ^ n) • (⊤ : Submodule R B))) ≃�
   { Quotient.congrRight (fun a b ↦ by
       rw [Submodule.quotientRel_def, Submodule.quotientRel_def, pow_smul_top_eq I B n]
       exact Iff.rfl) with
-    map_add' := fun x y ↦ Quotient.inductionOn₂' x y fun _ _ ↦ rfl
+    map_add' := fun x y ↦ Quotient.inductionOn₂ x y fun _ _ ↦ rfl
     map_smul' := fun _ x ↦ Submodule.Quotient.induction_on _ x fun _ ↦ rfl }
 
 @[simp]
@@ -450,8 +450,8 @@ where the left completion is `𝔪`-adic and the right one is `𝔯`-adic.
 noncomputable def tensorEquivLocal :
     (AdicCompletion (maximalIdeal R) R) ⊗[R] B ≃ₐ[R] AdicCompletion (maximalIdeal B) B :=
   (AdicCompletionBase.tensorEquiv (maximalIdeal R) B).trans <|
-    AlgEquiv.ofRingEquiv
-      (f := AdicCompletionCofinal.equiv (l := 1)
+    AlgEquiv.ofCommutes
+      (AdicCompletionCofinal.equiv (l := 1)
         (k := (exists_pow_maximalIdeal_le (R := R) B).choose)
         (by simpa using map_maximalIdeal_le (R := R) B)
         (exists_pow_maximalIdeal_le (R := R) B).choose_spec.2

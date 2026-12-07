@@ -76,8 +76,8 @@ theorem le_or_le_of_chain {X : Submodule S S}
   by_contra hcon
   push Not at hcon
   obtain ⟨hNN', hN'N⟩ := hcon
-  obtain ⟨a, haN, haN'⟩ := IsConcreteLE.not_le_iff_exists.mp hNN'
-  obtain ⟨b, hbN', hbN⟩ := IsConcreteLE.not_le_iff_exists.mp hN'N
+  obtain ⟨a, haN, haN'⟩ := not_le_iff_exists_mem_notMem.mp hNN'
+  obtain ⟨b, hbN', hbN⟩ := not_le_iff_exists_mem_notMem.mp hN'N
   rcases hch a (hN haN) b (hN' hbN') with ⟨r, hr⟩ | ⟨r, hr⟩
   · exact haN' (hr ▸ N'.smul_mem r hbN')
   · exact hbN (hr ▸ N.smul_mem r haN)

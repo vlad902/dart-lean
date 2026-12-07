@@ -172,7 +172,7 @@ private theorem exists_support [IsReduced R] (hd : P_104.left R) (hacc : P_89.le
     obtain ⟨t, ht, hkill⟩ := exists_annihilator_of_saturation hacc g
     by_cases hA : A ≤ H g
     · exact ht (hle (Submodule.mem_sup_right (show t ∈ B from fun z hz => hkill z (hA hz))))
-    · obtain ⟨y, hy, hy'⟩ := IsConcreteLE.not_le_iff_exists.mp hA
+    · obtain ⟨y, hy, hy'⟩ := not_le_iff_exists_mem_notMem.mp hA
       have hB : B ≤ H g := fun x hx => (H_prime hd g (show x * y ∈ H g from by
         rw [hx y hy]; exact zero_mem _)).resolve_right hy'
       have hw : w ∈ B := fun z hz =>

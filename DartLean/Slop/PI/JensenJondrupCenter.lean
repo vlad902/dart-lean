@@ -301,7 +301,7 @@ theorem socle_Z : Ring.socle Z.{u} = Q ⊤ := by
   apply le_antisymm
   · refine sSup_le fun I hI => ?_
     by_contra hle
-    obtain ⟨x, hxI, hxN⟩ := IsConcreteLE.not_le_iff_exists.mp hle
+    obtain ⟨x, hxI, hxN⟩ := not_le_iff_exists_mem_notMem.mp hle
     have hx0 : π x ≠ 0 := fun h0 => hxN ⟨h0, Submodule.mem_top⟩
     have htop : I = ⊤ := Ideal.eq_top_of_isUnit_mem I hxI (isUnit_of_π_ne_zero hx0)
     have hN : Q.{u} ⊤ < ⊤ := lt_top_iff_ne_top.mpr fun h => by

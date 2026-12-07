@@ -170,7 +170,7 @@ theorem P_79_left : P_79.{u}.left D.A := by
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self w)
   refine ⟨fun _ => x, ?_⟩
   simp only [f, LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_proj,
-    Function.eval, LinearEquiv.coe_coe]
+    Function.eval, LinearEquiv.coe_toLinearMap]
   rw [LinearEquiv.symm_apply_eq]
   apply Subtype.ext
   rw [LinearMap.codRestrict_apply, LinearEquiv.ofInjective_apply, hx,
@@ -194,7 +194,7 @@ theorem not_P_80_left : ¬ P_80.left D.A := by
     rw [LinearEquiv.ofInjective_apply, LinearMap.toSpanSingleton_apply, one_smul]
   have h3 : g' D.xbar = D.xbar * g' 1 := by
     rw [← smul_eq_mul, ← g'.map_smul, smul_eq_mul, mul_one]
-  rw [h3, LinearEquiv.coe_coe, h2] at h1
+  rw [h3, LinearEquiv.coe_toLinearMap, h2] at h1
   apply D.one_notMem
   have h4 := congrArg (fun a : D.A => (a.fst : F)) h1
   simp only [fst_mul', Subring.coe_mul, fst_one, OneMemClass.coe_one] at h4

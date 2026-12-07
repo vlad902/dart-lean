@@ -57,9 +57,9 @@ theorem exists_derivation_isUnit_tensor_localCompletion_core
   -- `Ŝ = S^∧` and the identification `S ⊗_E E^∧ = Ŝ` (Stacks 00MA(3))
   have e₁ : (S ⊗[E] localCompletion E) ≃ₐ[S]
       AdicCompletion ((IsLocalRing.maximalIdeal E).map (algebraMap E S)) S :=
-    AlgEquiv.ofRingEquiv
-      (f := ((Algebra.TensorProduct.comm E S (localCompletion E)).trans
-        (AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S)).toRingEquiv)
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm E S (localCompletion E)).trans
+        (AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S)).toRingEquiv
       (fun s ↦ by
         change AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S
           ((Algebra.TensorProduct.comm E S (localCompletion E))

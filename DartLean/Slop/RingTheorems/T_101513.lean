@@ -229,7 +229,7 @@ theorem exists_regular_mod (h17 : P_17 R) (hN : IsNoetherianRing R ∨ IsNoether
       obtain ⟨y, rfl⟩ := hπ q
       exact ⟨x * y, B.mul_mem_right x y hx, map_mul π x y⟩)
   have hA : A ≠ ⊥ := by
-    obtain ⟨x, hxB, hxC⟩ := IsConcreteLE.exists_of_lt hCB
+    obtain ⟨x, hxB, hxC⟩ := exists_mem_notMem_of_lt hCB
     intro h
     have : π x ∈ A := (TwoSidedIdeal.mem_mk' _ _ _ _ _ _ _).mpr ⟨x, hxB, rfl⟩
     rw [h, TwoSidedIdeal.mem_bot, Ideal.Quotient.eq_zero_iff_mem,

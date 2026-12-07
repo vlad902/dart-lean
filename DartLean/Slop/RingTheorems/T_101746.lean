@@ -40,7 +40,7 @@ theorem semiNoetherian_right (hmi : MinInjective R) (hsa : P_177.left R) :
     have he := mem_leftAnnihilator.mp h1 (unop i) ⟨i, hi, rfl⟩
     exact hi0 (unop_injective (by simpa using he))
   obtain ⟨N, hAN, hNA, hN⟩ := hsa A hA
-  obtain ⟨x, hxN, hxA⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨x, hxN, hxA⟩ := not_le_iff_exists_mem_notMem.mp
     (fun h => hNA (le_antisymm h hAN))
   have hi : ∃ i : Rᵐᵒᵖ, i ∈ I ∧ x * i.unop ≠ 0 := by
     by_contra! h
@@ -82,7 +82,7 @@ theorem semiNoetherian_right (hmi : MinInjective R) (hsa : P_177.left R) :
   by_cases hJ : J ≤ K
   · exact Or.inl (le_antisymm hJ hKJ)
   · refine Or.inr (le_antisymm hJI fun j hj => ?_)
-    obtain ⟨k, hkJ, hkK⟩ := IsConcreteLE.not_le_iff_exists.mp hJ
+    obtain ⟨k, hkJ, hkK⟩ := not_le_iff_exists_mem_notMem.mp hJ
     have hk0 : f k ≠ 0 := fun h => hkK ⟨hJI hkJ, h⟩
     have hspan := mem_span_of_isAtom (isAtom_op hmi hAtom) (himg k (hJI hkJ)) hk0
     obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.mp hspan

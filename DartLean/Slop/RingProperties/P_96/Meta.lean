@@ -257,7 +257,7 @@ theorem imageIdeal_isMaximal {R S : Type u} [Ring R] [Ring S] {π : R →+* S}
       refine lt_of_le_of_ne (fun a ha => ?_) ?_
       · exact hK.le ⟨a, ha, rfl⟩
       · rintro rfl
-        obtain ⟨s, hsK, hsM⟩ := IsConcreteLE.exists_of_lt hK
+        obtain ⟨s, hsK, hsM⟩ := exists_mem_notMem_of_lt hK
         obtain ⟨u, rfl⟩ := hπ s
         exact hsM ⟨u, hsK, rfl⟩
     have : K' = ⊤ := hM.out.2 _ hMK'

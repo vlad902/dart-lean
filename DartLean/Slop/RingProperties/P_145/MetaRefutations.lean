@@ -24,12 +24,10 @@ the trivial submonoid `{1}`, so `IsLocalization.Away 1 (FractionRing QWitness)` 
 field (`IsLocalization.algEquiv`, using that a field is its own fraction ring). -/
 theorem P_145_qWitness.{u} : P_145 QWitness.{u} := by
   refine ⟨inferInstance, inferInstance, (1 : QWitness.{u}), one_ne_zero, ?_⟩
-  have hbij : Function.Bijective (algebraMap QWitness.{u} (FractionRing QWitness.{u})) := by
-    let e : FractionRing QWitness.{u} ≃ₐ[QWitness.{u}] QWitness.{u} :=
-      IsLocalization.algEquiv (nonZeroDivisors QWitness.{u}) (FractionRing QWitness.{u})
-        QWitness.{u}
-    refine ⟨IsFractionRing.injective _ _, fun x => ⟨e x, e.injective ?_⟩⟩
-    simp [e.commutes]
+  have hbij : Function.Bijective (algebraMap QWitness.{u} (FractionRing QWitness.{u})) :=
+    ⟨IsFractionRing.injective _ _,
+      (IsFractionRing.surjective_iff_isField (R := QWitness.{u})
+        (K := FractionRing QWitness.{u})).mpr (Field.toIsField QWitness.{u})⟩
   refine IsLocalization.of_le_isUnit_of_bijective
     (M := Submonoid.powers (1 : QWitness.{u})) (fun x hx => ?_) hbij
   obtain ⟨m, hm, rfl⟩ := hx

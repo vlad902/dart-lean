@@ -328,7 +328,7 @@ private theorem maximalIdeal_principal_of_pow [IsIntegrallyClosed R]
     by_contra! h
     exact hm (le_trans le_top (by simpa [show N = 0 by omega] using hn))
   have hprev : ¬ m ^ (N - 1) ≤ Ideal.span {x} := Nat.find_min hpow (by omega)
-  obtain ⟨y, hy, hyx⟩ := IsConcreteLE.not_le_iff_exists.mp hprev
+  obtain ⟨y, hy, hyx⟩ := not_le_iff_exists_mem_notMem.mp hprev
   let c : F := algebraMap R F y / algebraMap R F x
   have mult (t : R) (ht : t ∈ m) : ∃ z : R, y * t = x * z := by
     have H := Ideal.mul_mem_mul hy ht

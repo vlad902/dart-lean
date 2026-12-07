@@ -82,7 +82,7 @@ theorem wellFoundedGT_divisorial_of_cc1 (h : ∀ c : A, c ≠ 0 → CC1 (dvdRel 
   have hstep : ∀ n, ∃ x y : A, x ∈ (f (n + 1)).val ∧ (∀ i ∈ (f n).val, c ∣ y * i) ∧ ¬ c ∣ y * x := by
     intro n
     have hlt : (f n).val < (f (n + 1)).val := hmono (Nat.lt_succ_self n)
-    obtain ⟨x, hx1, hx0⟩ := IsConcreteLE.exists_of_lt hlt
+    obtain ⟨x, hx1, hx0⟩ := exists_mem_notMem_of_lt hlt
     have hdiv := (f n).property.2
     have : ¬ ∀ a b : A, b ≠ 0 → (∀ i ∈ (f n).val, b ∣ a * i) → b ∣ x * a :=
       fun hall => hx0 (hdiv x hall)

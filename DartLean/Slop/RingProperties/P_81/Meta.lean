@@ -167,7 +167,7 @@ theorem isMaximal_proj [Finite ι] {m : Ideal (∀ i, R i)} (hm : m.IsMaximal) {
     (hi : PiIdeal.proj m i ≠ ⊤) : (PiIdeal.proj m i).IsMaximal := by
   classical
   refine Ideal.isMaximal_def.mpr ⟨hi, fun b hb => ?_⟩
-  obtain ⟨y, hyb, hym⟩ := IsConcreteLE.exists_of_lt hb
+  obtain ⟨y, hyb, hym⟩ := exists_mem_notMem_of_lt hb
   have hlt : m < m ⊔ PiSocle.singleI i b := by
     refine lt_of_le_of_ne le_sup_left fun heq => hym ?_
     have hmem : (Pi.single i y : ∀ j, R j) ∈ m := by

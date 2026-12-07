@@ -193,7 +193,7 @@ theorem p70_left (hreg : IsVonNeumannRegular A) (S₀ T : Ideal A) (hS₀ : S₀
   intro L
   by_cases hall : L ≤ T
   · exact projective_of_le_T hreg S₀ hS₀ u hmin L (hall.trans hTu)
-  rw [IsConcreteLE.not_le_iff_exists] at hall
+  rw [not_le_iff_exists_mem_notMem] at hall
   obtain ⟨x, hxL, hxT⟩ := hall
   obtain ⟨z, hz⟩ := hreg x
   set e := z * x with he_def

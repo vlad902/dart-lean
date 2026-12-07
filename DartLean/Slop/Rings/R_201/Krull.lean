@@ -138,7 +138,7 @@ theorem contr_isPrime {P : TwoSidedIdeal A} (hP : IsPrimeIdeal P) : (contr P).Is
 
 theorem contr_strictMono {P Q : TwoSidedIdeal A} (hPQ : P < Q) : contr P < contr Q := by
   refine lt_of_le_of_ne (fun z hz => mem_contr.mpr (hPQ.le (mem_contr.mp hz))) fun h => ?_
-  obtain ⟨f, hfQ, hfP⟩ := IsConcreteLE.exists_of_lt hPQ
+  obtain ⟨f, hfQ, hfP⟩ := exists_mem_notMem_of_lt hPQ
   have key : ∀ g ∈ Q, T g ∈ P := fun g hg => by
     obtain ⟨z, hz⟩ := T_mem_range g
     have : z ∈ contr Q := mem_contr.mpr (hz ▸ T_mem hg)

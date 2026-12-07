@@ -258,7 +258,7 @@ private theorem phi_covBy [IsDomain R] (hι : Function.Injective ι) (hl : LeftO
     have hh : (⊤ : Ideal R) ≤ Ψ ι a (Φ ι a L) := h ▸ le_Ψ_Φ ⊤
     exact hL.1 (top_unique (hh.trans (Ψ_Φ_le hι hl ha haL)))
   refine ⟨hK, fun J haJ hJK => ?_⟩
-  obtain ⟨y, hyJ, hy0⟩ := IsConcreteLE.exists_of_lt haJ
+  obtain ⟨y, hyJ, hy0⟩ := exists_mem_notMem_of_lt haJ
   let C : Ideal Rᵐᵒᵖ := Ideal.span {op a} ⊔ Ideal.span {y}
   have hC : C ≤ J := sup_le haJ.le ((Ideal.span_singleton_le_iff_mem _).mpr hyJ)
   have hCa : op a ∈ C := Submodule.mem_sup_left (Ideal.mem_span_singleton_self _)
@@ -285,7 +285,7 @@ private theorem dualCyclic_properties [IsDomain R] (hι : Function.Injective ι)
   have hc := phi_covBy hι hl hr hproj ha hL haL
   let K := Φ ι a L
   let N : Ideal Rᵐᵒᵖ := Ideal.span {op a}
-  obtain ⟨y, hyK, hyN⟩ := IsConcreteLE.exists_of_lt hc.1
+  obtain ⟨y, hyK, hyN⟩ := exists_mem_notMem_of_lt hc.1
   have ht : N ⊔ Ideal.span {y} = K := by
     have hle : N ⊔ Ideal.span {y} ≤ K :=
       sup_le hc.1.le ((Ideal.span_singleton_le_iff_mem _).mpr hyK)

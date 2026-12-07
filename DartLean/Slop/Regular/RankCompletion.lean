@@ -151,7 +151,7 @@ theorem rk_blockDiagonal_const (A : Matrix m n E) (c : ℕ) :
         (blockEquiv m c).toLinearMap := by
     refine LinearMap.ext fun x ↦ ?_
     funext p
-    simp only [vecMulLinear_apply, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [vecMulLinear_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     change (x ᵥ* blockDiagonal fun _ ↦ A) p = ((fun i ↦ x (i, p.2)) ᵥ* A) p.1
     simp only [vecMul, dotProduct, Fintype.sum_prod_type]
     rw [Finset.sum_comm, Finset.sum_eq_single p.2]

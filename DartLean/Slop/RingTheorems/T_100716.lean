@@ -43,7 +43,7 @@ theorem isArtinian {R : Type u} {M : Type v} [Ring R] [AddCommGroup M] [Module R
   have hlt : ∀ {n m : ℕ}, n < m → f m < f n := fun hnm ↦ f.map_rel_iff.mpr hnm
   have hanti : ∀ {n m : ℕ}, n ≤ m → f m ≤ f n := fun hnm ↦
     (lt_or_eq_of_le hnm).elim (fun h ↦ (hlt h).le) (fun h ↦ h ▸ le_rfl)
-  have hex : ∀ n, ∃ y ∈ f n, y ∉ f (n + 1) := fun n ↦ IsConcreteLE.exists_of_lt (hlt n.lt_succ_self)
+  have hex : ∀ n, ∃ y ∈ f n, y ∉ f (n + 1) := fun n ↦ exists_mem_notMem_of_lt (hlt n.lt_succ_self)
   choose y hy hy' using hex
   set a : Set ℕ → ℕ → M := fun S n ↦ ∑ k ∈ Finset.range n, if k ∈ S then y k else 0 with ha
   have hcoh : ∀ (S : Set ℕ) {n m : ℕ}, n ≤ m → a S m - a S n ∈ f n := by

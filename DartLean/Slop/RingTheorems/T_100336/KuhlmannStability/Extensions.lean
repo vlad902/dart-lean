@@ -716,7 +716,7 @@ theorem IsGaussCompletion.of_pow_char_data [IsAlgClosed K] (hN : IsGaussCompleti
   have hfinN : FiniteDimensional Yp N := by
     have := IntermediateField.adjoin.finiteDimensional hxint
     rw [hxgen] at this
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := Yp) (E := N)).toLinearEquiv.finiteDimensional
   have hle_p : Module.finrank Yp N ≤ p := by
     rw [← IntermediateField.finrank_top', ← hxgen, IntermediateField.adjoin.finrank hxint]
     have hq : (X ^ p - Polynomial.C ⟨x ^ p, hxp⟩ : Yp[X]) ≠ 0 :=

@@ -432,7 +432,7 @@ theorem exists_dual_ne_zero_of_finite_faithful (M : Type v) [AddCommGroup M] [Mo
   refine ⟨(LinearEquiv.ofInjective (Algebra.linearMap R K) hinj).symm.toLinearMap.comp
     (χ.codRestrict N hmem), m₀, ?_⟩
   intro hcon
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe] at hcon
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at hcon
   have h1 : (χ.codRestrict N hmem) m₀ = 0 := by
     have := congrArg (LinearEquiv.ofInjective (Algebra.linearMap R K) hinj) hcon
     simpa using this

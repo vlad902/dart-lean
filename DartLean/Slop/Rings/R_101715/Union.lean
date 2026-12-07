@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.Slop.Rings.R_101715.Tower
 public import Mathlib.Algebra.Colimit.DirectLimit
 public import Mathlib.RingTheory.Congruence.Hom

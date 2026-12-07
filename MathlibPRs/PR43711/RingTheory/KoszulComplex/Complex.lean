@@ -48,7 +48,7 @@ lemma appendMap_d_eq_zero :
         a • (LinearMap.snd R _ _)) := by
   ext m
   · simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, LinearMap.add_apply, LinearMap.coe_fst,
+      LinearEquiv.coe_toLinearMap, LinearMap.add_apply, LinearMap.coe_fst,
       LinearMap.smul_apply, LinearMap.coe_snd, smul_zero, add_zero, LinearMap.coe_inl]
     rw [exteriorPowerProdEquivProd_apply_inl_ιMulti]
     simp [koszulComplex.d, koszulComplex.dAlternating_apply, XZeroEquiv, appendMap,
@@ -100,7 +100,7 @@ lemma appendMap_d_eq_pos (n : ℕ) :
     have hinl (x : ⋀[R]^(n + 1) M) : (exteriorPowerProdEquivProd R M n) (x, 0) =
       ((exteriorPowerProdEquivProd R M n).toLinearMap ∘ₗ LinearMap.inl R _ _) x := rfl
     simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, LinearMap.add_apply, LinearMap.coe_fst, LinearMap.coe_inl,
+      LinearEquiv.coe_toLinearMap, LinearMap.add_apply, LinearMap.coe_fst, LinearMap.coe_inl,
       LinearMap.smul_apply, LinearMap.coe_snd, smul_zero, add_zero, map_zero, Prod.mk_zero_zero]
     rw [exteriorPowerProdEquivProd_apply_inl_ιMulti]
     simp only [koszulComplex.d, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
@@ -112,7 +112,7 @@ lemma appendMap_d_eq_pos (n : ℕ) :
     have hinr (x : ⋀[R]^n M) : (exteriorPowerProdEquivProd R M n) (0, x) =
       ((exteriorPowerProdEquivProd R M n).toLinearMap ∘ₗ LinearMap.inr R _ _) x := rfl
     simp only [LinearMap.compAlternatingMap_apply, LinearMap.coe_comp, Function.comp_apply,
-      LinearEquiv.coe_coe, LinearMap.add_apply, LinearMap.coe_fst, LinearMap.coe_inr, zero_add,
+      LinearEquiv.coe_toLinearMap, LinearMap.add_apply, LinearMap.coe_fst, LinearMap.coe_inr, zero_add,
       LinearMap.smul_apply, LinearMap.coe_snd, map_zero, LinearMap.coe_inl, Prod.mk_zero_zero]
     rw [exteriorPowerProdEquivProd_apply_inr_eq_snoc]
     simp only [koszulComplex.d, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
@@ -198,7 +198,7 @@ lemma to_self_hom_comm (i : ℕ) :
   intro y
   have h := LinearMap.congr_fun (appendMap_d_eq_pos φ a i)
     ((exteriorPowerProdEquivProd R M (i + 1)).symm y)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.apply_symm_apply] at h
   change koszulComplex.d φ i ((LinearMap.snd R _ _)
       ((exteriorPowerProdEquivProd R M (i + 1)).symm y)) =
@@ -294,7 +294,7 @@ lemma shortComplexProd_δ_eq (i : ℕ) :
       have hsc : ((-1 : ℤ) ^ (n + 1)) • a • (((upOne φ).iCycles (n + 2)).hom z, 0) =
           ((((-1 : R) ^ (n + 1) * a) • ((upOne φ).iCycles (n + 2)).hom z), (0 : ⋀[R]^n M)) := by
         simp [← Int.cast_smul_eq_zsmul R, smul_smul]
-      simpa only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simpa only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearMap.add_apply, LinearMap.coe_fst, LinearMap.coe_snd, LinearMap.smul_apply,
         LinearMap.inl_apply, map_zero, zero_add, hcyc, hsc] using! h.symm
   have hδ := (shortComplexProd_shortExact φ a).δ_eq (i + 1) i rfl

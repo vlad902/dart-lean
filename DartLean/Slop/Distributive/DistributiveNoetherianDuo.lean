@@ -41,8 +41,8 @@ theorem P_76_of_LC (h : LC R) : P_76.toPred R := by
   intro I J
   by_contra hcon
   push Not at hcon
-  obtain ⟨⟨a, haI, haJ⟩, ⟨b, hbJ, hbI⟩⟩ := And.intro (IsConcreteLE.not_le_iff_exists.mp hcon.1)
-    (IsConcreteLE.not_le_iff_exists.mp hcon.2)
+  obtain ⟨⟨a, haI, haJ⟩, ⟨b, hbJ, hbI⟩⟩ := And.intro (not_le_iff_exists_mem_notMem.mp hcon.1)
+    (not_le_iff_exists_mem_notMem.mp hcon.2)
   rcases h a b with ⟨c, hc⟩ | ⟨c, hc⟩
   · exact haJ (hc ▸ J.mul_mem_left c hbJ)
   · exact hbI (hc ▸ I.mul_mem_left c haI)
@@ -311,8 +311,8 @@ theorem loc_uniserial (hd : P_104.left D) {M : Ideal D} (hM : Good M) :
   by_contra hcon
   push Not at hcon
   obtain ⟨h1, h2⟩ := hcon
-  obtain ⟨X, hXI, hXJ⟩ := IsConcreteLE.not_le_iff_exists.mp h1
-  obtain ⟨Y, hYJ, hYI⟩ := IsConcreteLE.not_le_iff_exists.mp h2
+  obtain ⟨X, hXI, hXJ⟩ := not_le_iff_exists_mem_notMem.mp h1
+  obtain ⟨Y, hYJ, hYI⟩ := not_le_iff_exists_mem_notMem.mp h2
   rcases loc_comparable hd hM X.property Y.property with ⟨c, hc, hYc⟩ | ⟨c, hc, hXc⟩
   · apply hYI
     have : Y = (⟨c, hc⟩ : loc hM) * X := Subtype.ext hYc

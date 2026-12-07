@@ -187,7 +187,7 @@ theorem exists_seq {M F G : Type u} [AddCommGroup M] [Module (Bq x) M] [Module S
     intro f
     have : (π.quotKerEquivOfSurjective hπ).symm (π f) = K.mkQ f := by
       rw [LinearEquiv.symm_apply_eq]; rfl
-    simp only [ψ₁, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.mkQ_apply,
+    simp only [ψ₁, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.mkQ_apply,
       Submodule.liftQ_apply]
   let ψ : M →ₗ[Bq x] Kq := ψ₁.extendScalarsOfSurjective hsurj
   have hψ : ∀ f, ψ (π f) = ψ₀ f := hψ₁

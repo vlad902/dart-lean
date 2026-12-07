@@ -375,7 +375,7 @@ theorem not_gap_of_u_mem {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime] (hcov : I
   have := D.fgB
   have hP := D.ker_le P ‹_› hu
   have hP₂ := hP.trans hcov.1.le
-  obtain ⟨r, hrP₂, hrP⟩ := IsConcreteLE.exists_of_lt hcov.1
+  obtain ⟨r, hrP₂, hrP⟩ := exists_mem_notMem_of_lt hcov.1
   set p := P.comap D.j
   set p₂ := P₂.comap D.j
   have hb : D.ε r ∉ p := fun h => hrP ((D.mem_iff_of_ker_le hP r).2 h)

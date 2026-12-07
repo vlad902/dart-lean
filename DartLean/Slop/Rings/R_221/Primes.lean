@@ -135,11 +135,13 @@ theorem isLocalization_atPrime_int (P : Ideal R_221) [P.IsPrime] :
 /-- Every localization of `R_221` at a prime is a regular local ring (`ℤ_(p)` or `ℚ`). -/
 theorem isRegularLocalRing_localization (P : Ideal R_221) [P.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime P) := by
-  set p := P.comap (Int.castRingHom R_221)
   have := isLocalization_atPrime_int P
   exact IsRegularLocalRing.of_ringEquiv
-    (IsLocalization.algEquiv p.primeCompl (Localization.AtPrime p)
-      (Localization.AtPrime P)).toRingEquiv
+    (IsLocalization.ringEquivOfRingEquiv
+      (M := (P.comap (Int.castRingHom R_221)).primeCompl)
+      (T := (P.comap (Int.castRingHom R_221)).primeCompl)
+      (Localization.AtPrime (P.comap (Int.castRingHom R_221))) (Localization.AtPrime P)
+      (RingEquiv.refl ℤ) (by simp))
 
 end R_221
 

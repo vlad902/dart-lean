@@ -101,7 +101,7 @@ theorem isArtinian_of_chain [IsSemisimpleRing (R ⧸ Ring.jacobson R)] (h97 : P_
   rw [RelEmbedding.wellFounded_iff_isEmpty, not_isEmpty_iff] at hwf
   obtain ⟨X⟩ := hwf
   have hlt : ∀ n, X (n + 1) < X n := fun n => X.map_rel_iff.mpr (Nat.lt_succ_self n)
-  have hex : ∀ n, ∃ z ∈ X n, z ∉ X (n + 1) := fun n => IsConcreteLE.exists_of_lt (hlt n)
+  have hex : ∀ n, ∃ z ∈ X n, z ∉ X (n + 1) := fun n => exists_mem_notMem_of_lt (hlt n)
   choose x hxX hxn using hex
   -- `x (n+1) ∈ R x n` and `x n ∉ R x (n+1)`
   have hin : ∀ n, x (n + 1) ∈ Submodule.span R {x n} := by

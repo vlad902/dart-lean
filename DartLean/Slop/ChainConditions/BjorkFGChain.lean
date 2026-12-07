@@ -126,7 +126,7 @@ theorem dccFG_of_isDCCCyclic (h : IsDCCCyclic A M) : DCCFGBelow (⊤ : Submodule
   by_cases hLtop : L = ⊤
   · exact hLtop ▸ hLs
   exfalso
-  obtain ⟨y₀, -, hy₀⟩ := (IsConcreteLE.lt_iff_le_and_exists.1 (lt_top_iff_ne_top.2 hLtop)).2
+  obtain ⟨y₀, -, hy₀⟩ := (lt_iff_le_and_exists_mem_notMem.1 (lt_top_iff_ne_top.2 hLtop)).2
   have hwf := wellFounded_cycLT h
   obtain ⟨y, hyL, hymin⟩ := hwf.has_min {y | y ∉ L} ⟨y₀, hy₀⟩
   have hymin' : ∀ y', y' ∉ L → y' ∈ A ∙ y → y ∈ A ∙ y' := fun y' h1 h2 => by

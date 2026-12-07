@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.FreeAlgebra.TensorRing
 public import DartLean.Slop.Rings.R_56.RescoVDomain
 public import Mathlib.FieldTheory.RatFunc.AsPolynomial
-public import Batteries.Tactic.Lint.Basic
-public import Batteries.Tactic.Lint.Misc
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 @[expose] public section
 

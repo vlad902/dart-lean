@@ -612,7 +612,7 @@ theorem not_isCoatom (N : Submodule (R_31 prm)ᵐᵒᵖ (M prm)) : ¬ IsCoatom N
     by_contra hcon
     push Not at hcon
     exact not_isCoatom_V prm _ ⟨hN1, fun b hb => hcon b hb⟩
-  obtain ⟨v, hv2, hv1⟩ := IsConcreteLE.exists_of_lt h12
+  obtain ⟨v, hv2, hv1⟩ := exists_mem_notMem_of_lt h12
   obtain ⟨v', hv'⟩ : ∃ v', v' ∉ N2 := by
     by_contra h
     push Not at h

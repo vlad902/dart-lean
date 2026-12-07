@@ -87,9 +87,9 @@ theorem exists_derivation_tensor_localCompletion_core
   classical
   have e₁ : (S ⊗[E] localCompletion E) ≃ₐ[S]
       AdicCompletion ((IsLocalRing.maximalIdeal E).map (algebraMap E S)) S :=
-    AlgEquiv.ofRingEquiv
-      (f := ((Algebra.TensorProduct.comm E S (localCompletion E)).trans
-        (AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S)).toRingEquiv)
+    AlgEquiv.ofCommutes
+      ((Algebra.TensorProduct.comm E S (localCompletion E)).trans
+        (AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S)).toRingEquiv
       (fun s ↦ by
         change AdicCompletionBase.tensorEquiv (IsLocalRing.maximalIdeal E) S
           ((Algebra.TensorProduct.comm E S (localCompletion E))

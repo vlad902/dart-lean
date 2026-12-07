@@ -134,7 +134,7 @@ theorem exists_minimal_right (hsa : P_177.right R) (K : Ideal R) [K.IsTwoSided]
   have hN : N ≠ ⊤ := fun h =>
     hK (show MulOpposite.op (1 : R) ∈ N from h ▸ Submodule.mem_top)
   obtain ⟨M, hNM, hMN, hmin⟩ := hsa N hN
-  obtain ⟨m, hmM, hmN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNM (Ne.symm hMN))
+  obtain ⟨m, hmM, hmN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNM (Ne.symm hMN))
   refine ⟨m.unop, hmN, fun r hr => ?_⟩
   let M' : Ideal Rᵐᵒᵖ := N ⊔ Ideal.span {MulOpposite.op (m.unop * r)}
   have hmem : MulOpposite.op (m.unop * r) ∈ M := by
@@ -271,7 +271,7 @@ theorem rightTNilpotent [Countable R] (hcog : P_102.left R) (hsa : P_177.right R
     · simpa only [mul_assoc] using h2 l hl (r * c)⟩
   have hvH : v * c₀ * e' ∈ H := fun y _ h2 => by
     simpa using h2 (v * c₀) (fun t ht => ht c₀) 1
-  have hKH : K < H := IsConcreteLE.lt_iff_le_and_exists.2
+  have hKH : K < H := lt_iff_le_and_exists_mem_notMem.2
     ⟨fun k hk y h1 _ => h1 k hk, v * c₀ * e', hvH, hc₀⟩
   obtain ⟨m, hm⟩ := hKmax H hKH
   -- Hulls of simple left modules.

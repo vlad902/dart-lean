@@ -147,7 +147,7 @@ theorem exists_monic_minDegree [IsSimpleRing k] (I : TwoSidedIdeal (DiffPoly d))
     ∃ (n : ℕ) (g : DiffPoly d), g ∈ I ∧ Monic d g n ∧
       ∀ h ∈ I, ∀ m, m < n → DegLe d h m → h = 0 := by
   classical
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hex : ∃ n, ∃ f, f ∈ I ∧ f ≠ 0 ∧ DegLe d f n := by
     obtain ⟨n, hn, -⟩ := exists_degLe_coeff_ne_zero hx0'

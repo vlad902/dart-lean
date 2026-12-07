@@ -110,7 +110,7 @@ lemma extendScalars'_map_exact [Module.Flat R S]
     simp only [ExtendScalars'.map', hom_ofHom, LinearMap.exact_iff, LinearEquiv.range_comp]
     rw [LinearMap.comp_assoc, LinearEquiv.ker_comp]
     ext x
-    simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+    simp only [LinearMap.mem_ker, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
       ModuleCat.ExtendScalars'.obj']
     convert exac ((Shrink.linearEquiv S (TensorProduct R S T.X₂)) x)
     rw [LinearMap.range_comp, ← Submodule.comap_equiv_eq_map_symm, Submodule.mem_comap]
@@ -250,7 +250,7 @@ theorem CategoryTheory.Abelian.Ext.isBaseChange_aux [IsNoetherianRing R] [Module
     simp only [← hy, extendScalars'.mapExtLinearMap_eq_mapExt, mapExactFunctor_mk₀, linearEquiv₀,
       addEquiv₀, homEquiv₀, AddEquiv.toEquiv_eq_coe, Equiv.toFun_as_coe, EquivLike.coe_coe,
       AddEquiv.coe_mk, Equiv.invFun_as_coe, AddEquiv.coe_toEquiv_symm, AddEquiv.symm_mk,
-      Equiv.symm_symm, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_coe,
+      Equiv.symm_symm, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
       LinearEquiv.coe_symm_mk', LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply,
       Equiv.ofBijective_symm_apply_apply, Equiv.ofBijective_apply]
     congr 1

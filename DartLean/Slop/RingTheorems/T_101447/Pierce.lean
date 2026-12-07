@@ -350,7 +350,7 @@ theorem chain_right_of_compare_right {S : Type*} [Ring S]
   · exact Or.inl hIJ
   · right
     obtain ⟨a, haI, haJ⟩ : ∃ a : Sᵐᵒᵖ, a ∈ I ∧ a ∉ J := by
-      simpa only [IsConcreteLE.le_iff, not_forall, not_imp, exists_prop] using hIJ
+      simpa only [IsMemLE.le_iff_mem_imp_mem, not_forall, not_imp, exists_prop] using hIJ
     intro b hb
     rcases cmp a.unop b.unop with ⟨c, hc⟩ | ⟨c, hc⟩
     · exact (haJ (unop_injective hc ▸ J.mul_mem_left (op c) hb)).elim

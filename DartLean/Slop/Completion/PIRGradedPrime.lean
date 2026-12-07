@@ -208,7 +208,7 @@ theorem strictMono_span_image_of_nonUnital (φ : Q →ₙ+* Q) (hφ : Function.I
   intro heq
   replace heq : Submodule.span Q (φ '' M) = Submodule.span Q (φ '' M') := heq
   obtain ⟨g, hg, hgM⟩ := exists_mul_eq_self M
-  obtain ⟨y, hyM', hyM⟩ := IsConcreteLE.exists_of_lt hMM'
+  obtain ⟨y, hyM', hyM⟩ := exists_mem_notMem_of_lt hMM'
   have hy : φ y ∈ Submodule.span Q (φ '' M) := by
     rw [heq]
     exact Submodule.subset_span ⟨y, hyM', rfl⟩

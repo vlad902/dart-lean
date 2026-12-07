@@ -8,7 +8,7 @@ module
 public import MathlibPRs.PR43708.RingTheory.KoszulComplex.Complex
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Homology.Additive
-public import MathlibPRs.PR43710.LinearAlgebra.ExteriorPower.BaseChange
+public import Mathlib.LinearAlgebra.ExteriorPower.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-!
@@ -37,20 +37,23 @@ lemma exteriorPower.baseChangeIso_comm_aux (S : Type w) [CommRing S] [Algebra R 
   ext m
   simp only [koszulComplex.d, AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_comp,
     LinearMap.compAlternatingMap_apply, curry_apply, LinearMap.coe_comp,
-    LinearMap.coe_restrictScalars, LinearEquiv.coe_coe, Function.comp_apply,
+    LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearMap.baseChange_tmul, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti,
-    exteriorPower.baseChangeEquiv_apply_tmul, SetLike.coe_eq_coe]
+    exteriorPower.baseChangeEquiv_tmul_ιMulti, SetLike.coe_eq_coe]
   trans ∑ j : Fin (i + 1), (((-1 : S) ^ (j : ℕ)) * algebraMap R S (φ (m j))) •
     exteriorPower.ιMulti S i ((TensorProduct.mk R S M 1) ∘ j.removeNth m)
   · rw [koszulComplex.dAlternating_apply, TensorProduct.tmul_sum, map_sum]
     congr
     funext j
     rw [tmul_smul, ← algebraMap_smul S, map_smul, map_mul, map_pow, map_neg, map_one,
-      exteriorPower.baseChangeEquiv_apply_tmul]
-  · rw [koszulComplex.dAlternating_apply]
+      exteriorPower.baseChangeEquiv_tmul_ιMulti]
+    simp only [one_smul]
+    rfl
+  · simp only [one_smul, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
+    rw [koszulComplex.dAlternating_apply]
     congr
     funext j
-    simp only [Function.comp_apply, mk_apply, LinearMap.coe_comp, LinearEquiv.coe_coe,
+    simp only [Function.comp_apply, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap,
       LinearMap.baseChange_tmul, AlgebraTensorModule.rid_tmul, Algebra.mul_smul_comm, mul_one]
     rw [mul_smul, ← smul_assoc, smul_eq_mul, mul_comm, ← Algebra.smul_def]
     congr

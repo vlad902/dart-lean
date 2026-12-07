@@ -26,15 +26,31 @@ def indices : Set ℤ := {i | 0 ≤ i}
 
 noncomputable def tail : IntermediateField ℚ K := IntermediateField.adjoin ℚ (variableAt '' indices)
 
-noncomputable def σAlg : K ≃ₐ[ℚ] K :=
+/-
+`K` is a localization, so typeclass search has both the `OreLocalization` ring structure and
+the `Field` structure.  They are not definitionally equal under the post-#45954 `AlgEquiv`
+API, which now asks for an `SMul` rather than a `commutes'` proof.  Pin the additive and
+multiplicative instances to the `Field` ones used by `IntermediateField` (and hence `tail`),
+and use the `Algebra` scalar action that `algEquivOfAlgEquiv_algebraMap` is stated with.
+-/
+noncomputable def σAlg : @AlgEquiv ℚ K K
+    (inferInstance : Field K).toAdd (inferInstance : Field K).toAdd
+    (inferInstance : Field K).toMul (inferInstance : Field K).toMul
+    (inferInstance : Algebra ℚ K).toSMul
+    (inferInstance : Algebra ℚ K).toSMul :=
   IsFractionRing.algEquivOfAlgEquiv
     (MvPolynomial.renameEquiv ℚ (Equiv.addRight (1 : ℤ)))
 
-noncomputable def σ : K ≃+* K := σAlg.toRingEquiv
+/-- The ring equivalence underlying `σAlg`, with the `Field` instances used by `tail`. -/
+noncomputable def σ : K ≃+* K := by
+  letI : SMul ℚ K := (inferInstance : Algebra ℚ K).toSMul
+  exact σAlg.toRingEquiv
 
 @[simp] theorem σ_variableAt (i : ℤ) : σ (variableAt i) = variableAt (i + 1) := by
   change σAlg (algebraMap Pol K (MvPolynomial.X i)) = _
-  rw [σAlg, IsFractionRing.algEquivOfAlgEquiv_algebraMap]
+  rw [show σAlg = IsFractionRing.algEquivOfAlgEquiv
+      (MvPolynomial.renameEquiv ℚ (Equiv.addRight (1 : ℤ))) from rfl,
+    IsFractionRing.algEquivOfAlgEquiv_algebraMap]
   simp [variableAt]
 
 @[simp] theorem σ_symm_variableAt (i : ℤ) : σ.symm (variableAt i) = variableAt (i - 1) := by
@@ -46,13 +62,30 @@ private theorem variables_independent : AlgebraicIndependent ℚ variableAt :=
     (f := IsScalarTower.toAlgHom ℚ Pol K) (IsFractionRing.injective Pol K)
 
 theorem shift_tail {x : K} (hx : x ∈ tail) : σ x ∈ tail := by
-  have h : tail.map σAlg ≤ tail := by
-    rw [tail, adjoin_map, adjoin_le_iff]
-    rintro _ ⟨_, ⟨i, hi, rfl⟩, rfl⟩
-    change σ (variableAt i) ∈ IntermediateField.adjoin ℚ _
-    rw [σ_variableAt]
-    exact subset_adjoin _ _ ⟨i + 1, by change 0 ≤ i at hi; change 0 ≤ i + 1; omega, rfl⟩
-  exact h ⟨x, hx, rfl⟩
+  have key : ∀ x, x ∈ tail → σ x ∈ tail := by
+    intro x hx
+    refine IntermediateField.adjoin_induction (F := ℚ) (s := variableAt '' indices)
+      (motive := fun x _ => σ x ∈ tail)
+      (mem := ?_) (algebraMap := ?_) (add := ?_) (inv := ?_) (mul := ?_) (x := x) hx
+    · rintro x ⟨i, hi, rfl⟩
+      rw [σ_variableAt]
+      exact subset_adjoin _ _ ⟨i + 1, by change 0 ≤ i at hi; change 0 ≤ i + 1; omega, rfl⟩
+    · intro q
+      have hq : σ (algebraMap ℚ K q) = algebraMap ℚ K q := by
+        let : SMul ℚ K := (inferInstance : Algebra ℚ K).toSMul
+        exact σAlg.commutes q
+      rw [hq]
+      exact IntermediateField.algebraMap_mem _ _
+    · intro x y hx hy ihx ihy
+      rw [map_add]
+      exact IntermediateField.add_mem (S := tail) ihx ihy
+    · intro x hx ihx
+      rw [map_inv₀]
+      exact IntermediateField.inv_mem (S := tail) ihx
+    · intro x y hx hy ihx ihy
+      rw [map_mul]
+      exact IntermediateField.mul_mem (S := tail) ihx ihy
+  exact key x hx
 
 theorem zeroVar_mem_tail : variableAt 0 ∈ tail :=
   subset_adjoin _ _ ⟨0, show (0 : ℤ) ≤ 0 from le_rfl, rfl⟩
@@ -77,20 +110,35 @@ private noncomputable def lower : IntermediateField tail K :=
   IntermediateField.adjoin tail {variableAt (-1)}
 
 private theorem shift_symm_mem_lower {x : K} (hx : x ∈ tail) : σ.symm x ∈ lower := by
-  have h : tail.map σAlg.symm ≤ lower.restrictScalars ℚ := by
-    change (IntermediateField.adjoin ℚ (variableAt '' indices)).map σAlg.symm ≤
-      lower.restrictScalars ℚ
-    rw [adjoin_map, adjoin_le_iff]
-    rintro _ ⟨_, ⟨i, hi, rfl⟩, rfl⟩
-    change σ.symm (variableAt i) ∈ lower
-    rw [σ_symm_variableAt]
-    by_cases h0 : i = 0
-    · subst i
-      exact mem_adjoin_simple_self tail (variableAt (-1))
-    · have htail : variableAt (i - 1) ∈ tail :=
-        subset_adjoin _ _ ⟨i - 1, by change 0 ≤ i at hi; change 0 ≤ i - 1; omega, rfl⟩
-      exact lower.algebraMap_mem (⟨_, htail⟩ : tail)
-  exact h ⟨x, hx, rfl⟩
+  have key : ∀ x, x ∈ tail → σ.symm x ∈ lower := by
+    intro x hx
+    refine IntermediateField.adjoin_induction (F := ℚ) (s := variableAt '' indices)
+      (motive := fun x _ => σ.symm x ∈ lower)
+      (mem := ?_) (algebraMap := ?_) (add := ?_) (inv := ?_) (mul := ?_) (x := x) hx
+    · rintro x ⟨i, hi, rfl⟩
+      rw [σ_symm_variableAt]
+      by_cases h0 : i = 0
+      · subst i
+        exact mem_adjoin_simple_self tail (variableAt (-1))
+      · have htail : variableAt (i - 1) ∈ tail :=
+          subset_adjoin _ _ ⟨i - 1, by change 0 ≤ i at hi; change 0 ≤ i - 1; omega, rfl⟩
+        exact lower.algebraMap_mem (⟨_, htail⟩ : tail)
+    · intro q
+      have hq : σ.symm (algebraMap ℚ K q) = algebraMap ℚ K q := by
+        let : SMul ℚ K := (inferInstance : Algebra ℚ K).toSMul
+        exact (σAlg.symm).commutes q
+      rw [hq, IsScalarTower.algebraMap_apply ℚ tail K q]
+      exact lower.algebraMap_mem (algebraMap ℚ tail q)
+    · intro x y hx hy ihx ihy
+      rw [map_add]
+      exact IntermediateField.add_mem (S := lower) ihx ihy
+    · intro x hx ihx
+      rw [map_inv₀]
+      exact IntermediateField.inv_mem (S := lower) ihx
+    · intro x y hx hy ihx ihy
+      rw [map_mul]
+      exact IntermediateField.mul_mem (S := lower) ihx ihy
+  exact key x hx
 
 private theorem mem_tail_of_integral_of_mem_lower {x : K} (hx : x ∈ lower)
     (hi : IsIntegral tail x) : x ∈ tail := by

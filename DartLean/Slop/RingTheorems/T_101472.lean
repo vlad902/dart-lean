@@ -197,7 +197,7 @@ private theorem compact_column {n : ℕ} (hlc : P_170.right R)
     | none => Pi.single i (1 : Rᵐᵒᵖ)
     | some _ => 0
   have hf (s : Finset (Option K)) : ∃ y, ∀ j ∈ s, y - ctr j ∈ M j := by
-    have hinj : ∀ a a' : Option K, ∀ b ∈ id a, b ∈ id a' → a = a' := by simp; grind
+    have hinj : ∀ a a' : Option K, ∀ b ∈ id a, b ∈ id a' → a = a' := by simp
     obtain ⟨col, hci, hcs⟩ := h (s.filterMap id hinj)
     refine ⟨fun k => op (col k), fun j hj => ?_⟩
     cases j with

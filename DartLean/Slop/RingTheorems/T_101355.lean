@@ -56,7 +56,7 @@ theorem exists_map (a c : S) (h : ∀ x : S, x * a = 0 → x * c = 0) :
   have hmem : LinearMap.mulRight S a r ∈ LinearMap.range (LinearMap.mulRight S a) := ⟨r, rfl⟩
   have he : (LinearEquiv.ofEq _ _ (range_mulRight a).symm) y
       = ⟨LinearMap.mulRight S a r, hmem⟩ := Subtype.ext (by simp [hy])
-  simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he,
+  simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, he,
     LinearMap.quotKerEquivRange_symm_apply_image]
   simp
 

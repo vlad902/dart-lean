@@ -112,13 +112,13 @@ noncomputable def mu1_190 (prm : R_190.Param) : RatFunc ℚ →ₗ[ℚ] ℚ :=
 
 @[simp] theorem mu1_190_one (prm : R_190.Param) : mu1_190 prm 1 = 1 := by
   have : ((one_S190 prm : SIdx190 prm) : RatFunc ℚ) = 1 := rfl
-  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lapply_apply]
+  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply]
   rw [← this, repr_190_coe]
   simp
 
 theorem mu1_190_basis {s : SIdx190 prm} (hs : (s : RatFunc ℚ) ≠ 1) :
     mu1_190 prm (s : RatFunc ℚ) = 0 := by
-  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lapply_apply,
+  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply,
     repr_190_coe]
   rw [Finsupp.single_apply_eq_zero]
   intro h

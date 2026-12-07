@@ -199,7 +199,7 @@ theorem IsGrothendieckRing.of_finite_of_conductor {A : Type u} [CommRing A] [IsL
       exact isGeomRegularFibre_maximalIdeal A
     intro L _ _ _ _ hfin
     obtain ⟨s, hsm, hsq⟩ : ∃ s ∈ maximalIdeal A, s ∉ q :=
-      IsConcreteLE.exists_of_lt (lt_of_le_of_ne (le_maximalIdeal hq.ne_top) hqm)
+      exists_mem_notMem_of_lt (lt_of_le_of_ne (le_maximalIdeal hq.ne_top) hqm)
     have hφ : algebraMap A L s ≠ 0 := by
       rw [IsScalarTower.algebraMap_apply A q.ResidueField L]
       refine (map_ne_zero _).mpr fun h ↦ hsq ?_
@@ -215,7 +215,7 @@ theorem IsGrothendieckRing.of_finite_of_conductor {A : Type u} [CommRing A] [IsL
       (Localization.AtPrime i.asIdeal) (hB.2 i.asIdeal) L
   · -- a non-maximal prime: `A_p ≅ B_P`
     obtain ⟨s, hsm, hsp⟩ : ∃ s ∈ maximalIdeal A, s ∉ p :=
-      IsConcreteLE.exists_of_lt (lt_of_le_of_ne (le_maximalIdeal hp.ne_top) hpm)
+      exists_mem_notMem_of_lt (lt_of_le_of_ne (le_maximalIdeal hp.ne_top) hpm)
     obtain ⟨P, -, hP, hPp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p (⊥ : Ideal B)
       (fun a ha ↦ by
         have : algebraMap A B a = 0 := ha

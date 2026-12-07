@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.AlgebraicIndependent.Adjoin
+
 public import DartLean.Slop.Excellence.GeomRegularFibre
 public import DartLean.Slop.CommutativeAlgebra.RegularityDescent
 

@@ -136,7 +136,7 @@ theorem IsInertiallyGenerated.of_isUnramifiedOver [IsAlgClosed K]
         right_inv := fun w => rfl
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+        map_smul' := fun _ _ => rfl }
     have : Algebra.Etale R O := Algebra.Etale.of_equiv e₁
     have : Module.Finite R O := Module.Finite.equiv e₁.toLinearEquiv
     have : Algebra.IsIntegral R O := isIntegral_of_mem_iff O hOiff
@@ -179,10 +179,10 @@ theorem IsInertiallyGenerated.of_isUnramifiedOver [IsAlgClosed K]
         right_inv := fun w => rfl
         map_mul' := fun _ _ => rfl
         map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl }
+        map_smul' := fun _ _ => rfl }
     have : Algebra.Etale R A' := Algebra.Etale.of_equiv e₂
     have : Module.Finite R A' := Module.Finite.equiv e₂.toLinearEquiv
-    let e₃ : R ≃ₐ[R] R' := AlgEquiv.ofRingEquiv (f := e₀) fun _ => rfl
+    let e₃ : R ≃ₐ[R] R' := AlgEquiv.ofCommutes e₀ fun _ => rfl
     have : Algebra.Etale R R' := Algebra.Etale.of_equiv e₃
     exact ⟨Module.Finite.of_restrictScalars_finite R R' A',
       Algebra.Etale.of_restrictScalars R R' A'⟩

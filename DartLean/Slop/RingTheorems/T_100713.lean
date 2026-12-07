@@ -99,7 +99,7 @@ theorem chain_of_isLocalIdempotent (h104 : P_104.left R) {e : R} (hloc : IsLocal
     · left
       exact hspan hrb (mem_span_of_corner_inv hcen hbe hc)
   by_contra hcon
-  rw [not_or, IsConcreteLE.not_le_iff_exists, IsConcreteLE.not_le_iff_exists] at hcon
+  rw [not_or, not_le_iff_exists_mem_notMem, not_le_iff_exists_mem_notMem] at hcon
   obtain ⟨⟨x, hxN, hxN'⟩, ⟨y, hyN', hyN⟩⟩ := hcon
   have hxe := (TauCeti.mem_span_singleton_iff_mul_eq_self he).mp (hN hxN)
   have hye := (TauCeti.mem_span_singleton_iff_mul_eq_self he).mp (hN' hyN')

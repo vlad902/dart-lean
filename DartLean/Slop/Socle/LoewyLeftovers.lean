@@ -33,7 +33,7 @@ theorem loewyLengthLeft_eq_two_of_exists_mul_sub_one {P : A → Prop}
   have hmem := mem_socle_iff_of_exists_mul_sub_one hsoc hinv hns
   apply loewyLengthLeft_eq_two_of_socle_isCoatom
   refine ⟨fun h => hns ((socle_eq_top_iff_isSemisimpleRing A).mp h), fun I hI => ?_⟩
-  obtain ⟨x, hxI, hxS⟩ := IsConcreteLE.exists_of_lt hI
+  obtain ⟨x, hxI, hxS⟩ := exists_mem_notMem_of_lt hI
   obtain ⟨y, hy⟩ := hinv x fun h => hxS ((hmem x).2 h)
   have h1 : y * x - 1 ∈ I := hI.le ((hmem _).2 hy)
   rw [Ideal.eq_top_iff_one]

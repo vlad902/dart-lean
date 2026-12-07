@@ -164,7 +164,7 @@ theorem dimensionLEOne_of_conductor [Ring.DimensionLEOne R]
   refine ⟨fun {P} hP hprime => ?_⟩
   have hprime' : (P.comap (algebraMap R B)).IsPrime := hprime.comap _
   obtain ⟨b, hb, hb0⟩ : ∃ b ∈ P, b ≠ 0 := by
-    simpa [eq_bot_iff, IsConcreteLE.le_iff] using hP
+    simpa [eq_bot_iff, IsMemLE.le_iff_mem_imp_mem] using hP
   obtain ⟨r, hr⟩ := hcond b
   have hr0 : r ≠ 0 := by
     intro h

@@ -197,7 +197,7 @@ theorem unit_or_zeroDivisor_of_baer (hB : Module.Baer T T) (x : T) :
     ext
     simp [e]
   have h2 : g x = x * g 1 := by rw [← smul_eq_mul, ← g.map_smul, smul_eq_mul, mul_one]
-  rw [hg x hx, LinearEquiv.coe_coe, h1] at h2
+  rw [hg x hx, LinearEquiv.coe_toLinearMap, h1] at h2
   exact IsUnit.of_mul_eq_one (g 1) h2.symm
 
 /-- **Klatt–Levy Thm 2.3, `⟹`**: a self-injective valuation ring is maximal (no dimension

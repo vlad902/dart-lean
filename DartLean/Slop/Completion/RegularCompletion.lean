@@ -25,7 +25,7 @@ here.
 theorem ringKrullDim_le_adicCompletion (A : Type u) [CommRing A] [IsNoetherianRing A]
     [IsLocalRing A] :
     ringKrullDim A ≤ ringKrullDim (AdicCompletion (maximalIdeal A) A) :=
-  TauCeti.AdicCompletion.ringKrullDim_eq.ge
+  (TauCeti.AdicCompletion.ringKrullDim_eq (I := maximalIdeal A) le_rfl).ge
 
 /-- The `𝔪`-adic completion of a regular local ring, packaged for `localCompletion`. -/
 theorem isRegularLocalRing_localCompletion (A : Type u) [CommRing A] [IsRegularLocalRing A] :

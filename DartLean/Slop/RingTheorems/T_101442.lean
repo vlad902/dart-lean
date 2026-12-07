@@ -49,7 +49,7 @@ private theorem chain_of_principal
   intro I J
   by_cases hIJ : I ≤ J
   · exact Or.inl hIJ
-  · obtain ⟨a, haI, haJ⟩ := IsConcreteLE.not_le_iff_exists.mp hIJ
+  · obtain ⟨a, haI, haJ⟩ := not_le_iff_exists_mem_notMem.mp hIJ
     right
     intro b hbJ
     rcases h a b with ⟨t, ht⟩ | ⟨t, ht⟩

@@ -3,6 +3,7 @@ module
 public import DartLean.RingProperties.P_20.Def
 public import DartLean.Slop.Regular.Semiregular
 public import Mathlib.RingTheory.SimpleRing.Congr
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 
 @[expose] public section
 

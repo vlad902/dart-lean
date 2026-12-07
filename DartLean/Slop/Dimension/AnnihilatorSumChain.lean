@@ -213,18 +213,18 @@ theorem weakGlobalDim_eq_top (Up : L → Set L) (hne : ∀ u, (Up u).Nonempty)
       ?_, ?_, ?_, ⟨κ', f'', hκ', ⟨e''⟩⟩⟩
     · intro x
       simp only [p₂, LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
-        LinearEquiv.coe_coe, ZeroMemClass.coe_eq_zero, LinearEquiv.map_eq_zero_iff,
+        LinearEquiv.coe_toLinearMap, ZeroMemClass.coe_eq_zero, LinearEquiv.map_eq_zero_iff,
         Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
       exact ⟨fun h ↦ ⟨⟨x, h⟩, rfl⟩, fun ⟨y, hy⟩ ↦ hy ▸ y.property⟩
     · intro y
-      simp only [p₁, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+      simp only [p₁, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
         LinearEquiv.map_eq_zero_iff, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
       constructor
       · intro hy
         obtain ⟨q, hq⟩ := (e'.symm.surjective.comp (Submodule.mkQ_surjective (N g f')))
           ⟨y, hy⟩
         exact ⟨q, by simp only [p₂, LinearMap.coe_comp, Function.comp_apply,
-          Submodule.coe_subtype, LinearEquiv.coe_coe]; exact congrArg Subtype.val hq⟩
+          Submodule.coe_subtype, LinearEquiv.coe_toLinearMap]; exact congrArg Subtype.val hq⟩
       · rintro ⟨q, rfl⟩
         exact (e'.symm ((N g f').mkQ q)).property
     · exact e.symm.surjective.comp (Submodule.mkQ_surjective _)

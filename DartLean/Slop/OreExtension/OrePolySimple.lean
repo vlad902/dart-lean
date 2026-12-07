@@ -42,7 +42,7 @@ theorem isSimpleRing_of_not_inner [CharZero K] (hcomm : ∀ a : K, σ (δ a) = �
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
   -- a nonzero element of `I`
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   -- one of least degree
   have hex : ∃ n : ℕ, ∃ h : OrePoly δ, h ∈ I ∧ h ≠ 0 ∧ natDegree δ h = n :=

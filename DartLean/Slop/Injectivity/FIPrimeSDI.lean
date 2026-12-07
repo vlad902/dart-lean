@@ -365,7 +365,7 @@ theorem corner_baer (hprime : ∀ a b : R, (∀ r : R, a * r * b = 0) → a = 0 
     intro y l h
     have : lc.quotKerEquivRange.symm y = Submodule.Quotient.mk l :=
       lc.quotKerEquivRange.symm_apply_eq.mpr (Subtype.ext h)
-    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_coe, this, Submodule.liftQ_apply]
+    simp only [G, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, this, Submodule.liftQ_apply]
   have hlcf : ∀ l, lc l * f = lc l := by
     intro l
     induction l using Finsupp.induction_linear with

@@ -143,7 +143,7 @@ theorem P_110_right : P_110.right (Triangular A B N) := by
           rw [hc, Submodule.mem_bot] at this
           exact op_injective (by simpa using this))
     · -- `K ⊇ [[0, N], [0, B]]`, essential in `T`
-      obtain ⟨z, hzK, hzU⟩ := IsConcreteLE.not_le_iff_exists.mp hU
+      obtain ⟨z, hzK, hzU⟩ := not_le_iff_exists_mem_notMem.mp hU
       obtain ⟨a₀, b₀, n₀, hz⟩ := exists_mk (unop z)
       have hb₀ : b₀ ≠ 0 := fun hc => hzU (by
         change (unop z).fst.2 = 0

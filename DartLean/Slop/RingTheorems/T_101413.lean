@@ -119,7 +119,7 @@ private theorem countable_hom_of_ker_range {M N W : Type*} [AddCommGroup M] [Mod
     apply Subtype.ext
     ext x
     have hval := LinearMap.congr_fun he (e ((LinearMap.ker p).mkQ x))
-    simp only [enc, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply] at hval
+    simp only [enc, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply] at hval
     exact sub_left_inj.mp hval
   · let : IsEmpty {f // res f = b} := not_nonempty_iff.mp h
     infer_instance
@@ -231,7 +231,7 @@ private theorem dedekindFinite_end_free [Countable R] (hd : P_91.left R) (n : �
     obtain ⟨w, hw⟩ := exists_ne (0 : W)
     obtain ⟨x, hx⟩ := K.mkQ_surjective w
     have he := LinearMap.congr_fun h (e (DirectSum.lof R ℕ (fun _ => E) i x))
-    simp only [encode, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+    simp only [encode, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
       DirectSum.toModule_lof] at he
     have hq : K.mkQ x = w := hx
     cases hs : s i <;> cases ht : t i

@@ -250,7 +250,7 @@ theorem comap_phiR_lt {p q : PrimeSpectrum (R_135T prm)} (hpq : p < q)
     PrimeSpectrum.comap (phiR prm) p < PrimeSpectrum.comap (phiR prm) q := by
   refine lt_of_le_of_ne (show Ideal.comap (phiR prm) p.asIdeal ≤ Ideal.comap (phiR prm) q.asIdeal
     from Ideal.comap_mono hpq.le) fun h => ?_
-  obtain ⟨f, hfq, hfp⟩ := IsConcreteLE.exists_of_lt (show p.asIdeal < q.asIdeal from hpq)
+  obtain ⟨f, hfq, hfp⟩ := exists_mem_notMem_of_lt (show p.asIdeal < q.asIdeal from hpq)
   obtain ⟨N, P, hP⟩ := exists_phiR prm f
   have hPq : P ∈ Ideal.comap (phiR prm) q.asIdeal := by
     rw [Ideal.mem_comap, ← hP]; exact Ideal.mul_mem_left _ _ hfq

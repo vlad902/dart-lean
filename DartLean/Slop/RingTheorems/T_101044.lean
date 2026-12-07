@@ -303,7 +303,7 @@ theorem exists_coatom (hsa : P_177.left A) {a : A} {I : Ideal A}
     rw [hK, one_mul] at h1
     exact hsN h1
   · intro K' hKK'
-    obtain ⟨y, hyK', hyK⟩ := IsConcreteLE.exists_of_lt hKK'
+    obtain ⟨y, hyK', hyK⟩ := exists_mem_notMem_of_lt hKK'
     rw [hK] at hyK
     have hle : N₀ ⊔ Ideal.span {y * s} ≤ L :=
       sup_le hNL ((Ideal.span_singleton_le_iff_mem _).mpr (L.mul_mem_left y hsL))
@@ -486,7 +486,7 @@ theorem isUnit_of_P_177_left (hsa : P_177.left A) (hsr : P_27 A) {a : A}
     have hd : d (ℓ • t₀) = ℓ • t := by
       have : ℓ • t₀ = φ ⟨ℓ, hℓ⟩ := rfl
       rw [this]
-      simp only [d, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+      simp only [d, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
         LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
       rfl
     rw [← hd, ← Module.End.smul_def]

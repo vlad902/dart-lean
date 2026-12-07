@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Ring.GeomSum
+
 public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.Rings.R_133.Basis
 public import Mathlib.LinearAlgebra.Matrix.Trace

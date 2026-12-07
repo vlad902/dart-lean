@@ -556,7 +556,7 @@ theorem rightDual_shift {S : Type} [Ring S] {K X : Type} [AddCommGroup K] [Modul
   let i' : K →ₗ[S] (Fin 1 → S) := E.symm.toLinearMap ∘ₗ i
   let p' : (Fin 1 → S) →ₗ[S] X := p ∘ₗ E.toLinearMap
   have h0 : ∀ x, p' (i' x) = 0 := fun x => by
-    simp only [i', p', LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply]
+    simp only [i', p', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply]
     exact hex.apply_apply_eq_zero x
   have hi' : Function.Injective i' := E.symm.injective.comp hi
   have hp' : Function.Surjective p' := hp.comp E.surjective
@@ -566,7 +566,7 @@ theorem rightDual_shift {S : Type} [Ring S] {K X : Type} [AddCommGroup K] [Modul
     · intro hy
       obtain ⟨x, hx⟩ := (hex (E y)).mp hy
       refine ⟨x, ?_⟩
-      simp only [i', LinearMap.comp_apply, LinearEquiv.coe_coe, hx, LinearEquiv.symm_apply_apply]
+      simp only [i', LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hx, LinearEquiv.symm_apply_apply]
     · rintro ⟨x, rfl⟩
       exact h0 x
   have hS := dualShortComplex_shortExact i' p' h0 hi' hex' hp'
@@ -599,7 +599,7 @@ theorem projective_of_injective_rightDual_span_eK_one
     · rintro ⟨w, rfl⟩
       apply Subtype.ext
       rw [hπv]
-      simp only [α, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+      simp only [α, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
         LinearMap.toSpanSingleton_apply, smul_eq_mul]
       rw [mul_assoc, show dBar * eK 1 = 0 by rw [dBar_mul_eK_succ, eK_zero], mul_zero]
       rfl
@@ -608,7 +608,7 @@ theorem projective_of_injective_rightDual_span_eK_one
       obtain ⟨s, hs⟩ := (mul_eK_eq_zero_iff 1 (E v)).mp h0
       refine ⟨E.symm s, ?_⟩
       apply E.injective
-      simp only [α, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.apply_symm_apply,
+      simp only [α, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.apply_symm_apply,
         LinearMap.toSpanSingleton_apply, smul_eq_mul, hs, pow_one]
   exact projective_of_baer_rightDual π hπ α hex (Module.Baer.of_injective this)
 

@@ -75,7 +75,7 @@ theorem T_230 : P_81.left R ∧ P_107.left R → P_91.left R := by
       have h1 : (1 : R) ∈ N := htop ▸ Submodule.mem_top
       exact hbM (by simpa using (hmemN 1).mp h1)
     · intro J hJ
-      obtain ⟨r, hrJ, hrN⟩ := IsConcreteLE.exists_of_lt hJ
+      obtain ⟨r, hrJ, hrN⟩ := exists_mem_notMem_of_lt hJ
       have hrb : r * b ∉ M := fun h => hrN ((hmemN r).mpr h)
       have hlt : M < M ⊔ Ideal.span {r * b} := by
         refine lt_of_le_of_ne le_sup_left fun heq => hrb ?_

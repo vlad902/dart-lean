@@ -461,7 +461,7 @@ lemma isCohenMacaulayRing_iff [IsNoetherianRing R] : IsCohenMacaulayRing R ↔
   let e' := IsLocalization.algEquiv p.primeCompl Rₚ (Localization.AtPrime (p.map (algebraMap R Rₘ)))
   let e : Rₚ ≃ₐ[Rₘ] Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization m.primeCompl Rₘ e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rₚ (Ideal.map (algebraMap R Rₘ) p) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rₘ) p).primeCompl e.symm
   exact (isCohenMacaulayLocalRing_iff _).mpr

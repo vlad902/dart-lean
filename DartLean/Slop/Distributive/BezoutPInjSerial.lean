@@ -49,7 +49,7 @@ theorem chain_of_principal_chain {e : S} (he : IsIdempotentElem e)
   by_contra hcon
   push Not at hcon
   obtain ⟨⟨a, haN, haN'⟩, ⟨b, hbN', hbN⟩⟩ :=
-    And.intro (IsConcreteLE.not_le_iff_exists.mp hcon.1) (IsConcreteLE.not_le_iff_exists.mp hcon.2)
+    And.intro (not_le_iff_exists_mem_notMem.mp hcon.1) (not_le_iff_exists_mem_notMem.mp hcon.2)
   have ha : a * e = a := (TauCeti.mem_span_singleton_iff_mul_eq_self he).mp (hN haN)
   have hb : b * e = b := (TauCeti.mem_span_singleton_iff_mul_eq_self he).mp (hN' hbN')
   rcases hch a b with ⟨t, ht⟩ | ⟨t, ht⟩

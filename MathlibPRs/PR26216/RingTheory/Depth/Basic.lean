@@ -6,6 +6,7 @@ Authors: Nailin Guan, Yi Song
 module
 
 public import Mathlib.RingTheory.Depth.Basic
+public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.Tactic.ENatToNat
 public import Mathlib.RingTheory.Regular.Category
 

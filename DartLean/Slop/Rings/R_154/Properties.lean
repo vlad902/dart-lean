@@ -654,11 +654,11 @@ open R_154
 theorem not_P_176_left_R_154 : ¬ P_176.left R_154 := by
   intro h
   obtain ⟨L, hLM, hLne, hmax⟩ := h Mideal Mideal_ne_bot
-  obtain ⟨y, hyM, hyL⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hLM hLne)
+  obtain ⟨y, hyM, hyL⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hLM hLne)
   have hyle : Ideal.span {y} ≤ Mideal := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hyM)
   have hspan_ne : ∀ w : R_154, Ideal.span {w} ≠ Mideal := fun w hw =>
     Mideal_not_fg ⟨{w}, by rw [Finset.coe_singleton, hw]⟩
-  obtain ⟨z, hzM, hzy⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hyle (hspan_ne y))
+  obtain ⟨z, hzM, hzy⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hyle (hspan_ne y))
   have hzle : Ideal.span {z} ≤ Mideal := Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hzM)
   have hyz : Ideal.span {y} ≤ Ideal.span {z} := by
     rcases le_or_le_of_le_Mideal hyle hzle with h1 | h1

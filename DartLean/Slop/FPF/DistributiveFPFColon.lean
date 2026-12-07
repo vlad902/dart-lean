@@ -52,8 +52,8 @@ theorem mem_rightAnn {a x : R} : op x ∈ rightAnn a ↔ a * x = 0 := by
 theorem rightAnn_total (hd : P_104.right R) (hu : P_105.right R) (a b : R) :
     rightAnn a ≤ rightAnn b ∨ rightAnn b ≤ rightAnn a := by
   by_contra! h
-  obtain ⟨x, hxa, hxb⟩ := IsConcreteLE.not_le_iff_exists.mp h.1
-  obtain ⟨y, hyb, hya⟩ := IsConcreteLE.not_le_iff_exists.mp h.2
+  obtain ⟨x, hxa, hxb⟩ := not_le_iff_exists_mem_notMem.mp h.1
+  obtain ⟨y, hyb, hya⟩ := not_le_iff_exists_mem_notMem.mp h.2
   obtain ⟨r, s, hrs, hr0⟩ := exists_mul_eq_mul_ne_zero_of_P_105_right hu
     (x := b * x.unop) (y := a * y.unop)
     (fun h => hxb (mem_rightAnn.mpr h)) (fun h => hya (mem_rightAnn.mpr h))

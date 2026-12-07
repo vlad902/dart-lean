@@ -127,7 +127,7 @@ end StarDual
 
 theorem exists_dual_of_lt {V W : Submodule K L} (h : V < W) :
     ∃ v ∈ W, ∃ φ : L →ₗ[K] K, (∀ x ∈ V, φ x = 0) ∧ φ v ≠ 0 := by
-  obtain ⟨v, hvW, hvV⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨v, hvW, hvV⟩ := exists_mem_notMem_of_lt h
   have hv : V.mkQ v ≠ 0 := by rwa [Ne, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   obtain ⟨f, hf⟩ := Module.Projective.exists_dual_ne_zero K hv
   refine ⟨v, hvW, f ∘ₗ V.mkQ, fun x hx => ?_, hf⟩
@@ -259,7 +259,7 @@ theorem exists_finset_bspan_eq_top {G : Set (L →ₗ[K] K)}
   by_contra h
   push Not at h
   have hpick : ∀ Y : Finset L, ∃ y, y ∉ bspan ρ (Y : Set L) := fun Y => by
-    obtain ⟨y, -, hy⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr (h Y))
+    obtain ⟨y, -, hy⟩ := exists_mem_notMem_of_lt (lt_top_iff_ne_top.mpr (h Y))
     exact ⟨y, hy⟩
   choose g hg using hpick
   let Ys : ℕ → Finset L := fun n => Nat.rec ∅ (fun _ s => insert (g s) s) n

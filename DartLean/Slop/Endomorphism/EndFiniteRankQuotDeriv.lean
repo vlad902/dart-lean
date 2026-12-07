@@ -68,7 +68,7 @@ instance : IsSimpleRing (Q K) := by
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   obtain ⟨f, rfl⟩ := mk_surjective x
   have hfg : ¬ (LinearMap.range f).FG := fun h => hx0' (mk_eq_zero_iff.mpr (mem_finiteRankIdeal.mpr h))

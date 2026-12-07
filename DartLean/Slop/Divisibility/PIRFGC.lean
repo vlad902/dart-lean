@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.Finiteness.Nakayama
+
 public import DartLean.Slop.RingTheorems.T_503
 public import DartLean.Slop.Rings.R_10.ArtinianChainWitness
 public import DartLean.Slop.Completion.AdicCompletionFGC

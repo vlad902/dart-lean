@@ -77,7 +77,8 @@ theorem isDefectless_and_isGaussCompletion_of_isGalois [IsAlgClosed K] (n : ℕ)
         map_mul' := fun _ _ => rfl
         map_zero' := rfl
         map_add' := fun _ _ => rfl
-        commutes' := fun _ => rfl } hTdef, ?_⟩
+        commutes' := fun _ => rfl
+        map_smul' := fun _ _ => rfl } hTdef, ?_⟩
     obtain ⟨s, hts, ht, halg, hdense⟩ := hNt
     obtain ⟨α, hα, g, hg, hgc, hgα⟩ := exists_adjoin_eq_top_of_isUnramifiedOver hO
       (IntermediateField.adjoin K (s : Set N) : Set N) hdense T hTunr

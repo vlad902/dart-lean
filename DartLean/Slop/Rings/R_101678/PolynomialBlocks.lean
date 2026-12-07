@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Group.Units.Opposite
+
 public import Mathlib.RingTheory.AdjoinRoot
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 

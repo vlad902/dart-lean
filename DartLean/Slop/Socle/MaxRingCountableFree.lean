@@ -137,7 +137,7 @@ theorem false_of_linearEquiv_of_P_148_left [Countable R] [Nontrivial R] (h : P_1
   have hlast : (ι (e z)) last = 0 := by simp [ι, last]
   have hr0 : r = 0 := by
     have := congrFun hr last
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, hlast] at this
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hlast] at this
     simpa using this
   rw [← hr, hr0, zero_smul]
 

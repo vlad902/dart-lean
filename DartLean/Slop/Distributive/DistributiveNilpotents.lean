@@ -505,8 +505,8 @@ section MinimalPrimes
 theorem exists_add_eq_one_of_isPrime (hd : P_104.right R) {H K : TwoSidedIdeal R}
     (hH : H.asIdeal.IsPrime) (hK : K.asIdeal.IsPrime) (hHK : ¬ H ≤ K) (hKH : ¬ K ≤ H) :
     ∃ u ∈ K, ∃ v ∈ H, u + v = 1 := by
-  obtain ⟨x, hxH, hxK⟩ := IsConcreteLE.not_le_iff_exists.mp hHK
-  obtain ⟨y, hyK, hyH⟩ := IsConcreteLE.not_le_iff_exists.mp hKH
+  obtain ⟨x, hxH, hxK⟩ := not_le_iff_exists_mem_notMem.mp hHK
+  obtain ⟨y, hyK, hyH⟩ := not_le_iff_exists_mem_notMem.mp hKH
   obtain ⟨α, c, d, h1, h2⟩ := PIRDistributive.exists_stephenson_right hd x y
   have hα : α ∈ K := by
     have hxα : x * α ∈ K.asIdeal := TwoSidedIdeal.mem_asIdeal.mpr (h1 ▸ K.mul_mem_right y c hyK)

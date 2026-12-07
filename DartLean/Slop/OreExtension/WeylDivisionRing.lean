@@ -168,7 +168,7 @@ theorem isSimpleRing_of_central [IsDomain k] [CharZero k] (d : RingDerivation k)
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
-  obtain ⟨x, hxI, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hex : ∃ n, ∃ f, f ∈ I ∧ f ≠ 0 ∧ DegLe d f n := by
     obtain ⟨n, hn, -⟩ := exists_degLe_coeff_ne_zero hx0'
@@ -347,7 +347,7 @@ abbrev A1 : Type u := DiffPoly (dy D)
 theorem dy_stable [CharZero D] (J : TwoSidedIdeal D[X]) (hJ : J ≠ ⊥)
     (hd : ∀ a ∈ J, dy D a ∈ J) : J = ⊤ := by
   classical
-  obtain ⟨x, hxJ, hx0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hJ)
+  obtain ⟨x, hxJ, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hJ)
   have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
   have hex : ∃ n, ∃ g ∈ J, g ≠ 0 ∧ g.natDegree = n := ⟨_, x, hxJ, hx0', rfl⟩
   obtain ⟨g, hgJ, hg0, hgn⟩ := Nat.find_spec hex

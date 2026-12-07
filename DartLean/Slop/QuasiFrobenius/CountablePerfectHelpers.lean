@@ -636,7 +636,7 @@ theorem exists_types (hT : RevTNil A) :
   choose u hu using fun L : Submodule (A ⧸ J) (A ⧸ J) =>
     Ideal.Quotient.mk_surjective (I := J) (μ L : A ⧸ J)
   refine ⟨s.image fun L => colon J (u L), fun Q K hQK => ?_⟩
-  obtain ⟨x₀, hx₀K, hx₀Q⟩ := IsConcreteLE.exists_of_lt hQK
+  obtain ⟨x₀, hx₀K, hx₀Q⟩ := exists_mem_notMem_of_lt hQK
   obtain ⟨x, hxK, hxQ, hxJ⟩ := exists_jac_mul_mem hT hx₀K hx₀Q
   have hsumJ : 1 - ∑ L ∈ s, u L ∈ J := by
     rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, map_sum]
@@ -655,7 +655,7 @@ theorem exists_types (hT : RevTNil A) :
     refine ⟨fun h => huL ?_, fun N hN => ?_⟩
     · have h1 : (1 : A) ∈ colon J (u L) := h ▸ Submodule.mem_top
       simpa [mem_colon] using h1
-    obtain ⟨t', htN, ht'⟩ := IsConcreteLE.exists_of_lt hN
+    obtain ⟨t', htN, ht'⟩ := exists_mem_notMem_of_lt hN
     have hat : IsAtom L := isSimpleModule_iff_isAtom.1 (hsS hLs)
     have hy : Ideal.Quotient.mk J t' * (μ L : A ⧸ J) ∈ L := L.smul_mem _ (μ L).property
     have hy0 : Ideal.Quotient.mk J t' * (μ L : A ⧸ J) ≠ 0 := by
@@ -962,7 +962,7 @@ theorem isSemiprimaryRing_of_local [Countable A] [IsLocalRing A] (hP : P_82.righ
     mem_lAnn.2 fun j hj => hx j fun q hq => mem_lAnn.1 hq j hj
   obtain ⟨F, hFQ, hF⟩ := exists_finset_lAnn_le Q {J} hQ
     (fun K hK => by
-      obtain ⟨x₀, hx₀K, hx₀Q⟩ := IsConcreteLE.exists_of_lt hK
+      obtain ⟨x₀, hx₀K, hx₀Q⟩ := exists_mem_notMem_of_lt hK
       obtain ⟨w, hwK, hwQ, hwJ⟩ := exists_jac_mul_mem hT hx₀K hx₀Q
       exact ⟨J, Finset.mem_singleton_self _, IsLocalRing.isCoatom_jacobson, w, hwK,
         colon_eq_jacobson hwQ hwJ⟩)

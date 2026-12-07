@@ -518,7 +518,7 @@ theorem exists_eval_eq {ε : A} (hε : IsLocalIdempotent ε) {v t : R.S} (hv : v
   have hv1 : v = φv 1 := by simp [φv]
   have : (φv.quotKerEquivOfSurjective hφv).symm (φv 1) = Submodule.Quotient.mk 1 := by
     rw [LinearEquiv.symm_apply_eq, LinearMap.quotKerEquivOfSurjective_apply_mk]
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, hv1, this, Submodule.liftQ_apply]
+  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hv1, this, Submodule.liftQ_apply]
   simp [φt]
 
 /-- Right multiplication by `z` (`z g = z`) as an element of `Δ`. -/
@@ -891,7 +891,7 @@ theorem extProp_of_family (h95 : P_95.right A) (h51 : P_51 A)
     (LinearMap.ker p).liftQ f hker ∘ₗ p.quotKerEquivRange.symm.toLinearMap
   have hψ : ∀ n, ψ ⟨p n, LinearMap.mem_range_self p n⟩ = f n := by
     intro n
-    simp only [ψ, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [ψ, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [LinearMap.quotKerEquivRange_symm_apply_image]; rfl
   have hXe : ∀ x ∈ LinearMap.range p, x * ε i = x := by
     rintro _ ⟨n, rfl⟩; exact hp n

@@ -262,7 +262,7 @@ omit [IsLocalRing R] [IsNoetherianRing R] in
 theorem sum_smul_derivation_apply (w : Fin n → R) (x : R) :
     (∑ i, w i • δ i) x = ∑ i, w i * δ i x := by
   have h : ⇑(∑ i, w i • δ i) = ∑ i, ⇑(w i • δ i) :=
-    map_sum (FunLike.coeAddMonoidHom (Derivation ℤ R R) R R) _ _
+    map_sum (FunLike.coeAddMonoidHom (Derivation ℤ R R) R (fun _ => R)) _ _
   rw [h, Finset.sum_apply]
   simp
 

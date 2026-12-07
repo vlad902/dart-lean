@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Ring.GeomSum
+
 public import Mathlib.Algebra.Polynomial.Div
 public import Mathlib.RingTheory.Polynomial.Basic
 public import DartLean.Slop.Radicals.MatrixJacobson

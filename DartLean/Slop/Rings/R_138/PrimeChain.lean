@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.MvPolynomial.Division
+
 public import DartLean.Slop.Rings.R_138.Subsets
 public import Mathlib.RingTheory.KrullDimension.Basic
 

@@ -214,7 +214,7 @@ theorem lsumOf190_ite_one (w : W190 prm) (e : RatFunc ℚ) :
   split_ifs with h
   · rfl
   · rw [Finsupp.notMem_support_iff] at h
-    simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lapply_apply, h,
+    simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply, h,
       zero_smul]
 
 theorem appOp190_alpha (l' : GL190) (d : Bool) (s : SIdx190 prm) :

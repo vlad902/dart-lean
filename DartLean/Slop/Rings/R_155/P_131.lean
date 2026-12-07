@@ -89,7 +89,7 @@ theorem gv_injective : Function.Injective gv := Subtype.val_injective
 /-- **`p_U` has no cover.** -/
 theorem exists_between {Q : Ideal R_155} [hQ : Q.IsPrime] (hlt : pU < Q) :
     ∃ Q' : Ideal R_155, Q'.IsPrime ∧ pU < Q' ∧ Q' < Q := by
-  obtain ⟨b, hbQ, hbp⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨b, hbQ, hbp⟩ := exists_mem_notMem_of_lt hlt
   set B := rep b with hBdef
   have hBc : SmoothNear0 B := rep_smooth b
   set E : ℝ → ℝ := fun x => expNegInvGlue (B x ^ 2) with hEdef

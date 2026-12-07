@@ -65,7 +65,7 @@ theorem saturate_le_maximal (h : SatData M) {I : Ideal R} (hI : I ≤ M) :
     saturate h I ≤ M := fun _ ⟨_, hs, hx⟩ => (mem_or_mem h (hI hx)).resolve_left hs
 
 theorem saturate_eq_top (h : SatData M) {I : Ideal R} (hI : ¬ I ≤ M) : saturate h I = ⊤ := by
-  obtain ⟨s, hs, hsm⟩ := IsConcreteLE.not_le_iff_exists.mp hI
+  obtain ⟨s, hs, hsm⟩ := not_le_iff_exists_mem_notMem.mp hI
   exact (Ideal.eq_top_iff_one _).mpr ⟨s, hsm, by simpa using hs⟩
 
 theorem le_of_forall_saturate (hd : P_104.left R) {I J : Ideal R}

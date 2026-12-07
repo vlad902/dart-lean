@@ -119,7 +119,7 @@ theorem exists_eq_of_monotone_of_forall_free {F M : Type*} [Ring F] [RankConditi
       refine ⟨c, funext fun j' => ?_⟩
       have hcu : L' c = u := Subtype.ext hc
       simp only [φ, LinearMap.comp_apply, hcu, LinearMap.pi_apply, Finsupp.lapply_apply,
-        LinearEquiv.coe_coe, u, map_sum, map_smul, Module.Basis.repr_self,
+        LinearEquiv.coe_toLinearMap, u, map_sum, map_smul, Module.Basis.repr_self,
         Finsupp.single_apply, e.injective.eq_iff,
         smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
     have := le_of_fin_surjective F φ hsurj

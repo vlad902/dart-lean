@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.Slop.Rings.R_100234.NilPolyPowers
 public import DartLean.Slop.Rings.R_100234.NilPolyGenFun
 public import Mathlib.Data.Finsupp.Encodable

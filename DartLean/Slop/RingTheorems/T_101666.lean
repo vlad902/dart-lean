@@ -130,7 +130,7 @@ theorem acc_of_countable [Countable R] (hf : P_79.left R) (hd : P_85.left R) :
   have hm : Monotone f := hF.monotone
   have hh (n : ℕ) : ∃ x : R, (∀ a ∈ f n, a * x = 0) ∧ ∃ a ∈ f (n + 1), a * x ≠ 0 := by
     have hlt : f n < f (n + 1) := hF (Nat.lt_succ_self n)
-    obtain ⟨a, ha, han⟩ := IsConcreteLE.exists_of_lt hlt
+    obtain ⟨a, ha, han⟩ := exists_mem_notMem_of_lt hlt
     obtain ⟨X, hX⟩ := (F n).property
     change f n = leftAnnihilator X at hX
     rw [hX, mem_leftAnnihilator] at han

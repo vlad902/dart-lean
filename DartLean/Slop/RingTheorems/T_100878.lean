@@ -56,7 +56,7 @@ theorem corner_P_33 (hNI : P_33 R) : P_33 he.Corner := by
 theorem corner_P_76 (hcu : CU e) : P_76.left he.Corner := by
   intro I J
   by_contra hIJ
-  simp only [not_or, IsConcreteLE.not_le_iff_exists] at hIJ
+  simp only [not_or, not_le_iff_exists_mem_notMem] at hIJ
   obtain ⟨⟨a, haI, haJ⟩, ⟨b, hbJ, hbI⟩⟩ := hIJ
   rcases hcu a.val b.val (Corner.val_mul he a) (Corner.val_mul he b) with ⟨r, hr⟩ | ⟨r, hr⟩
   · apply haJ

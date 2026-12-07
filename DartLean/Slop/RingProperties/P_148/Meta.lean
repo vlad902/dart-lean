@@ -387,7 +387,7 @@ theorem MP_11_P_148 : MP_11 P_148 := by
         rw [LocalizedModule.mk_smul_mk, one_smul, mul_one]
       rw [this]; exact N.smul_mem _ hyN
   · intro L hL
-    obtain ⟨x, hxL, hxK⟩ := IsConcreteLE.exists_of_lt hL
+    obtain ⟨x, hxL, hxK⟩ := exists_mem_notMem_of_lt hL
     have hfx : f x ≠ 0 := hxK
     obtain ⟨b, hb⟩ := hfield.mul_inv_cancel hfx
     refine eq_top_iff.mpr fun y _ ↦ ?_

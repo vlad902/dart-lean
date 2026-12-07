@@ -46,7 +46,7 @@ theorem eq_of_isMaximal (h17 : P_17 R) (h96 : P_96.left R) {L₁ L₂ : Ideal R}
   have hprime := (prime_quotient_iff I).mp (h17 I hItop)
   have hcomp : L₁ ≤ L₂ ∨ L₂ ≤ L₁ := by
     by_contra hcon
-    simp only [not_or, IsConcreteLE.not_le_iff_exists] at hcon
+    simp only [not_or, not_le_iff_exists_mem_notMem] at hcon
     obtain ⟨⟨a, haL₁, haL₂⟩, ⟨b, hbL₂, hbL₁⟩⟩ := hcon
     have hab : ∀ r : R, a * r * b ∈ I := fun r => (hmemI _).mpr
       ⟨h96' L₁ h₁ _ (h96' L₁ h₁ a haL₁ r) b, L₂.mul_mem_left _ hbL₂⟩

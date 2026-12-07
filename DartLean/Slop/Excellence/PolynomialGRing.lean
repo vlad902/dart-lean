@@ -57,7 +57,7 @@ theorem hasGeometricallyRegularFormalFibers_of_completionEquiv
     ((algebraMap D' (localCompletion D')).comp g).toAlgebra
   have hreg := H q L hfin
   have ealg : localCompletion D ≃ₐ[D] localCompletion D' :=
-    AlgEquiv.ofRingEquiv (f := e) (fun a ↦ he a)
+    AlgEquiv.ofCommutes e (fun a ↦ he a)
   exact IsRegularRing.of_ringEquiv
     (Algebra.TensorProduct.congr (AlgEquiv.refl (R := D) (A₁ := L)) ealg).symm.toRingEquiv
 

@@ -229,8 +229,8 @@ theorem le_total_of_le_P (hcyc : CycComparable (p := p) S M) (I J : Ideal (Torch
     (hI : I ≤ P S M hM) (hJ : J ≤ P S M hM) : I ≤ J ∨ J ≤ I := by
   by_contra hcon
   push Not at hcon
-  obtain ⟨i, hiI, hiJ⟩ := IsConcreteLE.not_le_iff_exists.1 hcon.1
-  obtain ⟨j, hjJ, hjI⟩ := IsConcreteLE.not_le_iff_exists.1 hcon.2
+  obtain ⟨i, hiI, hiJ⟩ := not_le_iff_exists_mem_notMem.1 hcon.1
+  obtain ⟨j, hjJ, hjI⟩ := not_le_iff_exists_mem_notMem.1 hcon.2
   obtain ⟨y, rfl⟩ := mem_P.1 (hI hiI)
   obtain ⟨y', rfl⟩ := mem_P.1 (hJ hjJ)
   rcases hcyc y y' with ⟨s, hs, h⟩ | ⟨s, hs, h⟩

@@ -187,7 +187,7 @@ theorem not_injective_quotient_span_X [Nontrivial R] :
   have hφX : φ ⟨(X : S), hXmem⟩ = Submodule.Quotient.mk 1 := by
     have h1 : (spanXEquiv R) (1 : S) = ⟨(X : S), hXmem⟩ := Subtype.ext (by simp)
     rw [hφ]
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [← h1, LinearEquiv.symm_apply_apply]
     rfl
   have hGX : G (X : S) = φ ⟨(X : S), hXmem⟩ := hG _ hXmem

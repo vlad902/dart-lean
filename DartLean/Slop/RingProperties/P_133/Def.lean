@@ -135,7 +135,7 @@ theorem HasGeometricallyRegularFormalFibers.of_ringEquiv' {A : Type a} {B : Type
     rw [← e.apply_symm_apply b, ← hsmulL (e.symm b) l, ← hsmulC (e.symm b) x,
       TensorProduct.smul_tmul]⟩
   let f : localCompletion A ≃+* localCompletion B := maximalAdicCompletionCongr e
-  let fₐ : localCompletion A ≃ₐ[B] localCompletion B := AlgEquiv.ofRingEquiv (f := f) fun b ↦
+  let fₐ : localCompletion A ≃ₐ[B] localCompletion B := AlgEquiv.ofCommutes f fun b ↦
     (maximalAdicCompletionCongr_of e (e.symm b)).trans
       (congrArg (AdicCompletion.of (IsLocalRing.maximalIdeal B) B) (e.apply_symm_apply b))
   let E1 := Algebra.TensorProduct.equivOfCompatibleSMul B A ℕ L (localCompletion A)

@@ -161,7 +161,7 @@ theorem exists_mul_sub_one_mem {x : Quaternion ℤ} (hx : x ∉ I96) :
 theorem I96_isMaximal : I96.IsMaximal := by
   refine ⟨⟨fun htop => one_notMem_I96 (htop ▸ Submodule.mem_top), ?_⟩⟩
   intro J hJ
-  obtain ⟨x, hxJ, hxI⟩ := IsConcreteLE.exists_of_lt hJ
+  obtain ⟨x, hxJ, hxI⟩ := exists_mem_notMem_of_lt hJ
   obtain ⟨y, hy⟩ := exists_mul_sub_one_mem hxI
   have hyx : y * x ∈ J := J.mul_mem_left y hxJ
   have h1 : (1 : Quaternion ℤ) ∈ J := by

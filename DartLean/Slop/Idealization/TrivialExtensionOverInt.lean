@@ -54,8 +54,8 @@ theorem submodule_le_total_of_cyclic_comparable {A : Type*} {M : Type*} [Ring A]
   by_contra hcon
   push Not at hcon
   obtain ⟨h₁, h₂⟩ := hcon
-  obtain ⟨x, hxN₁, hxN₂⟩ := IsConcreteLE.not_le_iff_exists.mp h₁
-  obtain ⟨y, hyN₂, hyN₁⟩ := IsConcreteLE.not_le_iff_exists.mp h₂
+  obtain ⟨x, hxN₁, hxN₂⟩ := not_le_iff_exists_mem_notMem.mp h₁
+  obtain ⟨y, hyN₂, hyN₁⟩ := not_le_iff_exists_mem_notMem.mp h₂
   rcases h x y with ⟨n, hn⟩ | ⟨n, hn⟩
   · exact hyN₁ (hn ▸ N₁.smul_mem n hxN₁)
   · exact hxN₂ (hn ▸ N₂.smul_mem n hyN₂)

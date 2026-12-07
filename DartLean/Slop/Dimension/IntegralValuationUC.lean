@@ -394,7 +394,7 @@ theorem isCatenaryOrder_of_valuationRing [IsDomain V] [ValuationRing V] [Algebra
     · have hc : Q.asIdeal.comap f = P.asIdeal.comap f := (congrArg PrimeSpectrum.asIdeal heq).symm
       have hH : H Q = H P := by simp only [H, heq]
       have h1 := relTrdeg_lt_of_lt_of_comap_eq (R := R) (P := P.asIdeal) (Q := Q.asIdeal) hPQ.1 hc
-      obtain ⟨x, hxQ, hxP⟩ := IsConcreteLE.exists_of_lt (show P.asIdeal < Q.asIdeal from hPQ.1)
+      obtain ⟨x, hxQ, hxP⟩ := exists_mem_notMem_of_lt (show P.asIdeal < Q.asIdeal from hPQ.1)
       have h2 := relTrdeg_le_add_of_minimal (R := R) hle {x} (by simpa using hxQ)
         fun Q' hQ' h1 h2 _ h4 => hbetw Q' hQ' h1 h2 fun h => hxP (h ▸ h4 (by simp))
       have := hbound P

@@ -20,7 +20,7 @@ namespace DartLean
 
 theorem tauCeti_globalDimension_eq (R : Type u) [Ring R] :
     TauCeti.globalDimension.{v} R = _root_.globalDimension.{v} R := by
-  rw [TauCeti.globalDimension_def]
+  simp only [TauCeti.globalDimension, CategoryTheory.Abelian.globalDimension_def]
   rfl
 
 theorem isCohenMacaulayLocalRing_iff_module (R : Type u) [CommRing R] [IsLocalRing R]

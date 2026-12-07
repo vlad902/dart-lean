@@ -74,7 +74,7 @@ theorem P_85_left_of_countable_of_P_74_left [Countable R] (hP : P_74.left R)
     simp [L]
   have hg : ∀ A n, g A ⟨y n, hyI n⟩ = if n ∈ A then y n • m n else 0 := by
     intro A n
-    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, hE', DFinsupp.lsum_single]
+    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hE', DFinsupp.lsum_single]
     split_ifs <;> simp [φ]
   choose G hG using fun A => hB (⨆ n, f n) (g A)
   have hinj : Function.Injective fun A : Set ℕ => G A 1 := by

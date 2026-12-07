@@ -162,7 +162,7 @@ theorem exists_mul_inverse (E : Ideal R) (t : R) (h : ∀ w ∈ E, w * t = 0 →
   obtain ⟨s, hs⟩ := exists_mul_extend hinj _ ψ
   refine ⟨s, fun w hw => ?_⟩
   have := hs (LinearEquiv.ofInjective f hf ⟨w, hw⟩)
-  simp only [ψ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [ψ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, Submodule.subtype_apply, LinearEquiv.ofInjective_apply] at this
   rw [show w * t = f ⟨w, hw⟩ by simp [f]]
   exact this.symm
@@ -180,7 +180,7 @@ theorem exists_mul_of_iSupIndep (Z : ℕ → Ideal R) (hZ : iSupIndep Z) (a : �
   obtain ⟨c, hc⟩ := exists_mul_extend hinj _ ψ
   refine ⟨c, fun k w hw => ?_⟩
   have := hc (LinearEquiv.ofInjective G hG (DFinsupp.single k ⟨w, hw⟩))
-  simp only [ψ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
+  simp only [ψ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap,
     LinearEquiv.symm_apply_apply, LinearEquiv.ofInjective_apply] at this
   simpa [F, G, DFinsupp.lsum_single] using this.symm
 

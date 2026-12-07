@@ -42,7 +42,7 @@ theorem P_145_of_krullDimLE_one_of_not_isJacobsonRing [Ring.KrullDimLE 1 R]
     exact hQne Ideal.jacobson_eq_self_of_isMaximal
   subst hQ0
   have hlt : (⊥ : Ideal R) < (⊥ : Ideal R).jacobson := lt_of_le_of_ne Ideal.le_jacobson hQne.symm
-  obtain ⟨u, hu, hu0⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨u, hu, hu0⟩ := exists_mem_notMem_of_lt hlt
   refine P_145_of_dimensionLEOne_of_mem_jacobson u (by simpa using hu0) ?_
   rw [Ring.jacobson_eq_sInf_isMaximal, Submodule.mem_sInf]
   intro I hI

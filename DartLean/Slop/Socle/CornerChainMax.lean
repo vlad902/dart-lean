@@ -108,7 +108,7 @@ theorem exists_isCoatom_step (N : Submodule R M) {e : R} (he : e * e = e) {I : S
     have := h1 1
     rw [one_smul, hφ0] at this
     exact one_ne_zero this
-  · obtain ⟨x, hxK', hxL⟩ := IsConcreteLE.exists_of_lt hLK'
+  · obtain ⟨x, hxK', hxL⟩ := exists_mem_notMem_of_lt hLK'
     rw [hmemL] at hxL
     push Not at hxL
     obtain ⟨r, hr⟩ := hxL

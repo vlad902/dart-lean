@@ -330,7 +330,7 @@ theorem exists_chain {f : R_210 prm} (hf : f ≠ 0) :
 theorem map_C_strictMono {I J : Ideal (R_210 prm)} (h : I < J) :
     I.map (C : R_210 prm →+* R_211 prm) < J.map (C : R_210 prm →+* R_211 prm) := by
   refine lt_of_le_of_ne (Ideal.map_mono h.le) fun he ↦ ?_
-  obtain ⟨a, haJ, haI⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨a, haJ, haI⟩ := exists_mem_notMem_of_lt h
   have hC : (C a : R_211 prm) ∈ J.map (C : R_210 prm →+* R_211 prm) :=
     Ideal.mem_map_of_mem _ haJ
   rw [← he] at hC

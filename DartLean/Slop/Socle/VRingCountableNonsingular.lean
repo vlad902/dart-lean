@@ -170,7 +170,7 @@ theorem wellFoundedGT_leftAnnihilator_of_faithful :
   have hex : ∀ n, ∃ b ∈ (f (n + 1)).val, ∃ x : T, (∀ c ∈ (f n).val, c * x = 0) ∧
       ∃ s : S, (b * x) • s ≠ 0 := by
     intro n
-    obtain ⟨b, hb, hbn⟩ := IsConcreteLE.exists_of_lt (hlt n)
+    obtain ⟨b, hb, hbn⟩ := exists_mem_notMem_of_lt (hlt n)
     obtain ⟨X, hX⟩ := (f n).property
     rw [hX, mem_leftAnnihilator] at hbn
     push Not at hbn

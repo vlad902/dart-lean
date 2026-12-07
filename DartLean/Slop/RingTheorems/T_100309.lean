@@ -48,7 +48,7 @@ theorem P_76_left_of_P_76_right_of_P_95_right (hu : P_76.right R) (hp : P_95.rig
   by_contra hcon
   push Not at hcon
   obtain ⟨⟨x, hxI, hxJ⟩, ⟨y, hyJ, hyI⟩⟩ :=
-    And.intro (IsConcreteLE.not_le_iff_exists.mp hcon.1) (IsConcreteLE.not_le_iff_exists.mp hcon.2)
+    And.intro (not_le_iff_exists_mem_notMem.mp hcon.1) (not_le_iff_exists_mem_notMem.mp hcon.2)
   rcases hpr x y with h | h
   · exact hyI ((Ideal.span_singleton_le_iff_mem I).mpr hxI h)
   · exact hxJ ((Ideal.span_singleton_le_iff_mem J).mpr hyJ h)

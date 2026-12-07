@@ -72,7 +72,7 @@ theorem exists_linearMap_span_singleton {a b : R} (hab : ∀ x : R, x * a = 0 �
   have he : (LinearEquiv.ofEq _ _ (range_mulRight a).symm)
       (r • ⟨a, mem_span_singleton_self a⟩ : (span {a} : Ideal R))
       = ⟨LinearMap.mulRight R a r, hmem⟩ := Subtype.ext (by simp)
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, he,
     LinearMap.quotKerEquivRange_symm_apply_image]
   simp
 

@@ -63,7 +63,7 @@ theorem ann_eq_zero (hfpf : P_79.left R) {m : Ideal R} (hm : m.IsMaximal)
   obtain ⟨-, z, hz⟩ := (isAssociatedPrime_iff (I := p) (M := R)).mp hass
   have hzp : ∀ r, r ∈ p ↔ r * z = 0 := by
     intro r; rw [hz, Submodule.mem_colon_singleton, Submodule.mem_bot, smul_eq_mul]
-  obtain ⟨c, hcm, hcp⟩ := IsConcreteLE.exists_of_lt hplt
+  obtain ⟨c, hcm, hcp⟩ := exists_mem_notMem_of_lt hplt
   -- `y` has annihilator exactly `m`.
   have hym : ∀ a, a * y = 0 → a ∈ m := by
     intro a ha
@@ -237,7 +237,7 @@ theorem exists_smul_eq_zero {q : Ideal R} (hq : q.IsPrime) (hqm : q < m) {x : R}
     ∃ s ∉ m, s * x = 0 := by
   have hx₀ : (x₀ : R) ∉ q := by
     intro h
-    obtain ⟨c, hcm, hcq⟩ := IsConcreteLE.exists_of_lt hqm
+    obtain ⟨c, hcm, hcq⟩ := exists_mem_notMem_of_lt hqm
     have : φ x₀ * c ∈ q := by rw [mul_eq_mul φ x₀ ⟨c, hcm⟩]; exact Ideal.mul_mem_right _ _ h
     exact (hq.mem_or_mem this).elim (fun h' => hu (hqm.le h')) hcq
   -- `uⁿ x ∈ x₀ⁿ q`.

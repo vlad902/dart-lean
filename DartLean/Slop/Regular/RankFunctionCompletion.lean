@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.Regular.RankFunction
 public import Mathlib.Topology.MetricSpace.Completion
 public import Mathlib.Topology.Sequences
-public import Batteries.Tactic.Lint.Basic
-public import Batteries.Tactic.Lint.Misc
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
 

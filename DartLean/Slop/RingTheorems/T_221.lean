@@ -46,7 +46,7 @@ theorem T_221 : P_66.left R ↔ P_88.left R ∧ P_67.left R := by
     have hmI : m.val ≤ I := hmS
     have hEq : m.val = I := by
       by_contra hne'
-      obtain ⟨x, hxI, hxm⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hmI hne')
+      obtain ⟨x, hxI, hxm⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hmI hne')
       set J : Ideal R := m.val ⊔ Ideal.span {x} with hJ
       have hJfg : J.FG := by
         obtain ⟨a, ha⟩ := m.property

@@ -39,7 +39,7 @@ variable {R : Type u} [CommRing R]
 theorem exists_notMem_sq_mem_of_lt {p J : Ideal R} (hnil : ∀ x ∈ p, IsNilpotent x) (hlt : J < p) :
     ∃ x, x ∉ J ∧ x ^ 2 ∈ J := by
   classical
-  obtain ⟨y, hyp, hyJ⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨y, hyp, hyJ⟩ := exists_mem_notMem_of_lt hlt
   obtain ⟨k, hk⟩ := hnil y hyp
   have hex : ∃ j, y ^ j ∈ J := ⟨k, by rw [hk]; exact J.zero_mem⟩
   have hj : y ^ Nat.find hex ∈ J := Nat.find_spec hex
@@ -156,7 +156,7 @@ increasing sequence of primes `P₀ ⊊ P₁ ⊊ ⋯` is not J-2: with `xₙ ∈
 `x₀V ⊆ x₁V ⊆ ⋯` exhausts `𝔪`, and `V ⧸ xₙV` is non-reduced (`x_{n+1}² ∣ xₙ`). -/
 theorem not_isJ2_of_primes_cover [NoZeroDivisors V] [PreValuationRing V] [IsLocalRing V] (P : ℕ → Ideal V) (hP : ∀ n, (P n).IsPrime)
     (hlt : ∀ n, P n < P (n + 1)) (hcov : ∀ t ∈ maximalIdeal V, ∃ n, t ∈ P n) : ¬ IsJ2 V := by
-  choose x hx using fun n => IsConcreteLE.exists_of_lt (hlt n)
+  choose x hx using fun n => exists_mem_notMem_of_lt (hlt n)
   have hdvd : ∀ n t, t ∈ P n → x n ∣ t := fun n t ht =>
     (ValuationRing.dvd_total (x n) t).resolve_right fun hd =>
       (hx n).2 (Ideal.mem_of_dvd _ hd ht)
@@ -400,7 +400,7 @@ theorem not_isJ2_of_chainRing (htot : ∀ I J : Ideal T, I ≤ J ∨ J ≤ I) (N
       (by simpa using Ideal.sub_mem _ h1 (hNle hv)))
   have htN : t ∉ N := by
     intro htN
-    obtain ⟨u, hu, huN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNle hNm)
+    obtain ⟨u, hu, huN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNle hNm)
     have h1 : Ideal.Quotient.mk N u ∈ maximalIdeal D := (hmk u).mpr hu
     rw [hϖ, Ideal.Quotient.eq_zero_iff_mem.mpr htN, Ideal.span_singleton_eq_bot.mpr rfl,
       Ideal.mem_bot, Ideal.Quotient.eq_zero_iff_mem] at h1

@@ -541,7 +541,7 @@ noncomputable def tensorEquivPi :
     (AdicCompletion (maximalIdeal R) R) ⊗[R] B ≃ₐ[R]
       ∀ i : MaximalSpectrum B, AdicCompletion (maximalIdeal (Bloc i)) (Bloc i) :=
   have := finite_maximalSpectrum R B
-  AlgEquiv.ofRingEquiv (f := tensorRingEquivPi B) fun r ↦ by
+  AlgEquiv.ofCommutes (tensorRingEquivPi B) fun r ↦ by
     funext i
     rw [tensorRingEquivPi_apply, AlgEquiv.commutes, AdicCompletion.algebraMap_apply,
       adicCompletionEquivPi_of, Pi.algebraMap_apply, AdicCompletion.algebraMap_apply,

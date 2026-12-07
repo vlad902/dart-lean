@@ -241,8 +241,8 @@ theorem exists_split [IsPrincipalIdealRing R] (S : Ideal R) [S.IsTwoSided]
   have hmem2 : f₀ ∈ annMk S (1 - f) := by
     rw [mem_annMk, mul_sub, mul_one, hff, sub_self]
   refine ⟨annMk S f, annMk S (1 - f), inferInstance, inferInstance,
-    IsConcreteLE.lt_iff_le_and_exists.mpr ⟨le_annMk S _, 1 - f₀, hmem1, ?_⟩,
-    IsConcreteLE.lt_iff_le_and_exists.mpr ⟨le_annMk S _, f₀, hmem2, ?_⟩, ?_, ?_⟩
+    lt_iff_le_and_exists_mem_notMem.mpr ⟨le_annMk S _, 1 - f₀, hmem1, ?_⟩,
+    lt_iff_le_and_exists_mem_notMem.mpr ⟨le_annMk S _, f₀, hmem2, ?_⟩, ?_, ?_⟩
   · rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_one, sub_eq_zero]
     exact fun h => hf1 h.symm
   · rwa [← Ideal.Quotient.eq_zero_iff_mem]

@@ -100,8 +100,9 @@ theorem isLocalRing_of_divisionRing (D : Type u) [DivisionRing D] : IsLocalRing 
   isLocalRing_of_isDivisionRing ⟨inferInstance, fun _ ha => ha.isUnit⟩
 
 /-- `nonunitsIdeal_eq_bot_of_isDivisionRing` for a `DivisionRing` instance. -/
-theorem nonunitsIdeal_eq_bot_of_divisionRing (D : Type u) [DivisionRing D] [IsLocalRing D] :
-    IsLocalRing.nonunitsIdeal D = ⊥ :=
-  nonunitsIdeal_eq_bot_of_isDivisionRing ⟨inferInstance, fun _ ha => ha.isUnit⟩
+theorem nonunitsIdeal_eq_bot_of_divisionRing (D : Type u) [DivisionRing D] :
+    @IsLocalRing.nonunitsIdeal D _ (isLocalRing_of_divisionRing D) = ⊥ :=
+  @nonunitsIdeal_eq_bot_of_isDivisionRing D _ (isLocalRing_of_divisionRing D)
+    ⟨inferInstance, fun _ ha => ha.isUnit⟩
 
 end DartLean

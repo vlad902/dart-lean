@@ -262,7 +262,7 @@ theorem mem_of_dvd {P : Ideal R_220} [hP : P.IsPrime] (hbot : Qbot ≤ P) (htop 
 /-- **No prime of `R_220` lies directly above `Qbot` inside `[Qbot, Qtop]`.** -/
 theorem exists_between_Qbot {P : Ideal R_220} [hP : P.IsPrime] (hlt : Qbot < P)
     (htop : P ≤ Qtop) : ∃ P' : Ideal R_220, P'.IsPrime ∧ Qbot < P' ∧ P' < P := by
-  obtain ⟨x, hxP, hxQ⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨x, hxP, hxQ⟩ := exists_mem_notMem_of_lt hlt
   have hx0 : {q : OddPrime | χ q x ≠ 0} ∈ 𝒰 := by
     have := Ultrafilter.compl_mem_iff_notMem.mpr (fun h ↦ hxQ (mem_Qbot.mpr h))
     simpa [Set.compl_def] using this

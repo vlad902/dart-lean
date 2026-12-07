@@ -120,7 +120,7 @@ private theorem chain_of_principal {R : Type u} [Ring R]
   intro I J
   by_cases hIJ : I ≤ J
   · exact Or.inl hIJ
-  · obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp hIJ
+  · obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp hIJ
     right
     intro y hy
     rcases h x y with ⟨c, hc⟩ | ⟨c, hc⟩

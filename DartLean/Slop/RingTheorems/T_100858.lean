@@ -141,7 +141,7 @@ theorem exists_quot {X : Type u} [AddCommGroup X] [Module B X] (f : X →ₗ[B] 
     ∃ g : X →ₗ[B] B ⧸ ann B y, ∀ x, g x = 0 ↔ f x = 0 := by
   have hmem : ∀ x, f x ∈ Submodule.span B {y} := fun x => hy ▸ LinearMap.mem_range_self f x
   refine ⟨(annEquiv y).symm.toLinearMap.comp (f.codRestrict _ hmem), fun x => ?_⟩
-  simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
+  simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply,
     LinearEquiv.map_eq_zero_iff]
   rw [← Subtype.coe_inj]
   simp
@@ -349,8 +349,8 @@ theorem chain_of_elem {A M : Type u} [Ring A] [AddCommGroup M] [Module A M]
   intro N₁ N₂
   by_contra hc
   push Not at hc
-  obtain ⟨⟨a, ha₁, ha₂⟩, ⟨b, hb₂, hb₁⟩⟩ := And.intro (IsConcreteLE.not_le_iff_exists.mp hc.1)
-    (IsConcreteLE.not_le_iff_exists.mp hc.2)
+  obtain ⟨⟨a, ha₁, ha₂⟩, ⟨b, hb₂, hb₁⟩⟩ := And.intro (not_le_iff_exists_mem_notMem.mp hc.1)
+    (not_le_iff_exists_mem_notMem.mp hc.2)
   rcases h a b with ⟨r, rfl⟩ | ⟨r, rfl⟩
   · exact ha₂ (N₂.smul_mem r hb₂)
   · exact hb₁ (N₁.smul_mem r ha₁)

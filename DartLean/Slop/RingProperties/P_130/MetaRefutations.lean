@@ -32,11 +32,8 @@ theorem P_130_qWitness.{u} : P_130 QWitness.{u} := by
     · simp at hht
     · exact absurd rfl hPp.ne_top
   · intro x _
-    let e : FractionRing QWitness.{u} ≃ₐ[QWitness.{u}] QWitness.{u} :=
-      IsLocalization.algEquiv (nonZeroDivisors QWitness.{u}) (FractionRing QWitness.{u})
-        QWitness.{u}
-    refine ⟨e x, e.injective ?_⟩
-    simp [e.commutes]
+    exact (IsFractionRing.surjective_iff_isField (R := QWitness.{u})
+      (K := FractionRing QWitness.{u})).mpr (Field.toIsField QWitness.{u}) x
   · intro r _
     have hempty : {P : Ideal QWitness.{u} | P.IsPrime ∧ P.height = 1 ∧ r ∈ P} = ∅ := by
       apply Set.eq_empty_of_forall_notMem

@@ -342,7 +342,7 @@ theorem injective_of_relInj_top {P : Submodule R R} (hP : P = ⊤) (hqi : RelInj
   refine ⟨eP.toLinearMap ∘ₗ g' ∘ₗ eP.symm.toLinearMap, fun x hx => ?_⟩
   have := hg' ⟨x, hx⟩
   have h2 : eP.symm x = Submodule.inclusion le_top ⟨x, hx⟩ := rfl
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, h2, this, LinearEquiv.apply_symm_apply]
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h2, this, LinearEquiv.apply_symm_apply]
 
 /-- **A left quasi-continuous ring without IBN is left self-injective.** -/
 theorem injective_of_P_109_of_not_ibn (h : P_109.toPred R) (hibn : ¬ InvariantBasisNumber R) :

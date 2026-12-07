@@ -668,8 +668,8 @@ theorem P_76_left_of_local [IsLocalRing S] (hd : P_104.left S) : P_76.left S := 
   intro I J
   by_contra hcon
   push Not at hcon
-  obtain ⟨a, haI, haJ⟩ := IsConcreteLE.not_le_iff_exists.mp hcon.1
-  obtain ⟨b, hbJ, hbI⟩ := IsConcreteLE.not_le_iff_exists.mp hcon.2
+  obtain ⟨a, haI, haJ⟩ := not_le_iff_exists_mem_notMem.mp hcon.1
+  obtain ⟨b, hbJ, hbI⟩ := not_le_iff_exists_mem_notMem.mp hcon.2
   obtain ⟨α, c, d, h1, h2⟩ := DistributiveHelpers.exists_stephenson hd a b
   rcases IsLocalRing.isUnit_or_isUnit_one_sub_self α with ⟨u, hu⟩ | ⟨u, hu⟩
   · apply haJ
@@ -703,7 +703,7 @@ theorem isPrincipalIdealRing_and_P_84_left_of_local [IsLocalRing S] (hd : P_104.
       · have := Nat.find_min hex (show k - 1 < k by omega)
         rw [not_not, Nat.sub_add_cancel hpos] at this
         exact this
-    obtain ⟨x, hxI, hxk⟩ := IsConcreteLE.not_le_iff_exists.mp (Nat.find_spec hex)
+    obtain ⟨x, hxI, hxk⟩ := not_le_iff_exists_mem_notMem.mp (Nat.find_spec hex)
     have hle : J ^ k ≤ Ideal.span {x} := by
       intro y hy
       rcases hlc y x with ⟨a, ha⟩ | ⟨a, ha⟩

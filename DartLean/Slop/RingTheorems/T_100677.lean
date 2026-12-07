@@ -42,7 +42,7 @@ theorem le_total_of_le (h159 : ∀ I J K : Ideal A, I ⊓ (J ⊔ K) = I ⊓ J �
     {P Q M : Ideal A} (hP' : P.IsPrime) (hQ' : Q.IsPrime) (hP : P ≤ M) (hQ : Q ≤ M)
     (hM : M ≠ ⊤) : P ≤ Q ∨ Q ≤ P := by
   by_contra hcon
-  simp only [not_or, IsConcreteLE.not_le_iff_exists] at hcon
+  simp only [not_or, not_le_iff_exists_mem_notMem] at hcon
   obtain ⟨⟨a, haP, haQ⟩, ⟨b, hbQ, hbP⟩⟩ := hcon
   obtain ⟨s, t, u, v, hst, hs, ht⟩ := arithCriterion_of_distrib h159 a b
   by_cases hsM : s ∈ M

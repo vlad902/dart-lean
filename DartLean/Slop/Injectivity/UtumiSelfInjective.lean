@@ -215,7 +215,7 @@ theorem hasBaerAt_add {e₁ e₂ : R} (he₁ : IsIdempotentElem e₁) (he₂ : I
   have hmemB : fA a ∈ LinearMap.range fA := LinearMap.mem_range_self fA a
   have hqval : q ⟨fA a, hmemB⟩ = ψ a := by
     rw [hqdef]
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [LinearMap.quotKerEquivRange_symm_apply_image, Submodule.mkQ_apply, Submodule.liftQ_apply]
   have h : ψ a = fA a * r := by
     have h0 := hr ⟨fA a, hmemB⟩

@@ -76,7 +76,7 @@ theorem exists_mul_eq (h92 : P_92.left R) {s : R} (hs : IsAtom (Ideal.span {s} :
   have h1 : φ (s * r) = s := by
     have hp : Submodule.projectionOnto _ I' hII' (s * r) = ⟨s * r, hmem⟩ :=
       Submodule.projectionOnto_apply_left hII' ⟨s * r, hmem⟩
-    simp only [φ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [φ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [hp, ← he, e.symm_apply_apply]
     rfl
   refine ⟨φ 1, ?_⟩

@@ -85,7 +85,7 @@ theorem solvable_of_injective {R : Type u} [CommRing R] (hinj : Module.Injective
   have hmem : A (Finsupp.single i 1) ∈ LinearMap.range A := LinearMap.mem_range_self _ _
   have h1 := hg' _ hmem
   have hgv : g ⟨A (Finsupp.single i 1), hmem⟩ = B (Finsupp.single i 1) := by
-    simp only [g, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
+    simp only [g, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
     rw [LinearMap.quotKerEquivRange_symm_apply_image]
     rfl
   rw [hgv] at h1

@@ -5,6 +5,8 @@ Authors: Nailin Guan
 -/
 module
 
+public import Mathlib.LinearAlgebra.LeftExact
+
 public import MathlibPRs.PR36527.RingTheory.Gorenstein.CohenMacaulay
 public import MathlibPRs.PR26245.RingTheory.CohenMacaulay.Catenary
 public import Mathlib.RingTheory.Length

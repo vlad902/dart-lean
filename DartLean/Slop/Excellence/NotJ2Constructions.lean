@@ -973,7 +973,7 @@ theorem fg_maximalIdeal_of_isJ2_of_countable [IsLocalRing R] [Ring.KrullDimLE 0 
       apply hnfg
       rw [← he]
       exact Submodule.fg_span (Set.finite_univ.image _)
-    obtain ⟨y, hy𝔪, hyJ⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne (hJ𝔪 n) hne)
+    obtain ⟨y, hy𝔪, hyJ⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne (hJ𝔪 n) hne)
     obtain ⟨N, hN⟩ := (Ring.KrullDimLE.isNilpotent_iff_mem_maximalIdeal).mpr hy𝔪
     have hex : ∃ k, y ^ (k + 1) ∈ J n :=
       ⟨N, by rw [pow_succ, hN, zero_mul]; exact Submodule.zero_mem _⟩

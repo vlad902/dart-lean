@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Group.Units.Opposite
+
 public import Mathlib.LinearAlgebra.TensorProduct.Opposite
 public import DartLean.Slop.Rings.R_56.RescoVDomain
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset

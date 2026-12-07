@@ -149,7 +149,7 @@ theorem baer_dual_of_cyclic [Module Aᵐᵒᵖ (M →ₗ[K] K)]
       apply Subtype.ext
       rfl
     rw [hlam]
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, hsym]
+    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hsym]
     rfl
   obtain ⟨Λ, hΛ⟩ := LinearMap.exists_extend lam
   have hΛev : ∀ a : ↥Isub, Λ (ev a) = Λ₀ a := by

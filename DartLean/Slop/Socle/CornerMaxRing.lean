@@ -56,7 +56,7 @@ theorem not_exists_isCoatom (e : R) (he : e * e = e) (M₀ : Submodule R M)
     have hlt' : N < Submodule.comap M₀.subtype N' := by
       refine lt_of_le_of_ne (fun y hy => ?_) fun heq => ?_
       · exact hlt.le ⟨y, hy, rfl⟩
-      · obtain ⟨x, hxN', hxN₁⟩ := IsConcreteLE.exists_of_lt hlt
+      · obtain ⟨x, hxN', hxN₁⟩ := exists_mem_notMem_of_lt hlt
         apply hxN₁
         have hxM : x ∈ M₀ := hle hxN'
         refine ⟨⟨x, hxM⟩, ?_, rfl⟩
@@ -92,7 +92,7 @@ theorem not_exists_isCoatom (e : R) (he : e * e = e) (M₀ : Submodule R M)
     | smul c a _ ha => intro r; rw [smul_smul r c a]; exact ha (r * c)
   have hlt : N₁ < N' := by
     refine lt_of_le_of_ne le_sup_left fun heq => ?_
-    obtain ⟨x', hx'X', hx'X⟩ := IsConcreteLE.exists_of_lt hXX'
+    obtain ⟨x', hx'X', hx'X⟩ := exists_mem_notMem_of_lt hXX'
     apply hx'X
     refine ⟨?_, hX'.1 x' hx'X'⟩
     rw [heq]

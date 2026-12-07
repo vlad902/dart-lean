@@ -371,7 +371,7 @@ theorem exists_ne_zero_of_le_img [IsSimpleModule R σ]
   apply hx
   have := LinearMap.congr_fun h x
   simp only [LinearMap.comp_apply, Submodule.subtype_apply, LinearMap.zero_apply,
-    ZeroMemClass.coe_eq_zero, LinearEquiv.coe_coe] at this
+    ZeroMemClass.coe_eq_zero, LinearEquiv.coe_toLinearMap] at this
   simpa using congrArg e this
 
 /-- Over a left FPF ring, an invariant subspace `B ≤ Hom(σ, R)` carrying a

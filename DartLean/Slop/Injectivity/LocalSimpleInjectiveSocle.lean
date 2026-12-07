@@ -73,7 +73,7 @@ theorem exists_mul_eq_of_mem_socle (hsi : P_107.left R) {s : R} (hs : s ∈ Ring
         ⟨x, Ideal.mem_span_singleton_self x⟩ = Submodule.Quotient.mk 1 := by
       rw [LinearEquiv.symm_apply_eq, Ideal.quotTorsionOfEquivSpanSingleton_apply_mk]
       simp
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, Submodule.liftQ_apply,
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h1, Submodule.liftQ_apply,
       LinearMap.toSpanSingleton_apply, one_smul]
   have hrange : LinearMap.range f = Ideal.span {s} := by
     simp only [f]

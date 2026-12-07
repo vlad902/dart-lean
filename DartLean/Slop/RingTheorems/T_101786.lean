@@ -219,7 +219,7 @@ private theorem conductor_maximal {S : Submonoid A} [IsLocalization S T]
     intro x
     simpa using hc x
   refine ⟨⟨hproper, fun J hJ => ?_⟩⟩
-  obtain ⟨x, hxJ, hxC⟩ := IsConcreteLE.exists_of_lt hJ
+  obtain ⟨x, hxJ, hxC⟩ := exists_mem_notMem_of_lt hJ
   exact J.eq_top_of_isUnit_mem hxJ (isUnit_of_not_mem_conductor hinj hcomp hxC)
 
 private theorem conductor_quotient_dvr [IsLocalRing A] {S : Submonoid A} [IsLocalization S T]

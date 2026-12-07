@@ -202,7 +202,7 @@ private theorem max_of_left_dual_of_noetherian [IsNoetherianRing R]
       intro hzero
       rw [← hqa] at hzero
       have hga : g a = 0 := by
-        simpa only [p, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.symm_apply_apply,
+        simpa only [p, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
           Submodule.mkQ_apply, Submodule.liftQ_apply] using hzero
       exact hab (congrArg Subtype.val hga)
     have hqD_mem (K : Submodule R D) (hK : K ≠ ⊥) : qD ∈ K := by

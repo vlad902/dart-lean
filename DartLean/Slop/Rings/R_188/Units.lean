@@ -57,8 +57,8 @@ theorem regMatrix_mul [Fintype G] (y z : MonoidAlgebra k G) :
     regMatrix (y * z) = regMatrix y * regMatrix z := by
   classical
   refine Matrix.toLin'.injective (LinearMap.ext fun v => ?_)
-  rw [Matrix.toLin'_mul, LinearMap.comp_apply]
-  simp only [Matrix.toLin'_apply]
+  rw [Matrix.toLin'_apply', Matrix.toLin'_apply', Matrix.mulVecLin_mul, LinearMap.comp_apply]
+  simp only [Matrix.mulVecLin_apply]
   rw [regMatrix_mulVec z, regMatrix_mulVec_coeff, regMatrix_mulVec, mul_assoc]
 
 theorem regMatrix_one [DecidableEq G] : regMatrix (1 : MonoidAlgebra k G) = 1 := by

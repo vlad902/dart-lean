@@ -113,7 +113,7 @@ theorem eq_mul_of_not_Z {b c z : S} (hc : ¬ Z b c) (hz : Z b z) : ∃ u, z = c 
 /-- Comparability of two-sided ideals. -/
 theorem le_total_twoSided (I J : TwoSidedIdeal S) : I ≤ J ∨ J ≤ I := by
   by_contra h
-  simp only [not_or, IsConcreteLE.not_le_iff_exists] at h
+  simp only [not_or, not_le_iff_exists_mem_notMem] at h
   obtain ⟨⟨a, haI, haJ⟩, ⟨b, hbJ, hbI⟩⟩ := h
   rcases hch a b with ⟨u, hu⟩ | ⟨u, hu⟩
   · exact haJ (hu ▸ J.mul_mem_right _ _ hbJ)

@@ -170,7 +170,7 @@ theorem p144_of_semiprime_of_injective (hsemi : P_11 R) (inj : Module.Injective 
     intro p h
     have h2 : L.quotKerEquivRange.symm ⟨L p, h⟩ = (LinearMap.ker L).mkQ p :=
       LinearMap.quotKerEquivRange_symm_apply_image L p h
-    simp only [hψdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
+    simp only [hψdef, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [h2, Submodule.mkQ_apply, Submodule.liftQ_apply]
   obtain ⟨c, hc⟩ := exists_forall_eq_mul_of_injective inj (LinearMap.range L) ψ
   have hcL : ∀ p : (R × R →₀ R) × A, S p.1 = (T p.1 + p.2) * c := by

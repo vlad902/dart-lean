@@ -162,7 +162,7 @@ theorem bot_covBy_Q :
 theorem map_C_lt {I J : Ideal (A_135 prm)} (h : I < J) :
     Ideal.map (C : A_135 prm →+* (A_135 prm)[X]) I < Ideal.map C J := by
   refine lt_of_le_of_ne (Ideal.map_mono h.le) fun he => ?_
-  obtain ⟨a, haJ, haI⟩ := IsConcreteLE.exists_of_lt h
+  obtain ⟨a, haJ, haI⟩ := exists_mem_notMem_of_lt h
   have : C a ∈ Ideal.map (C : A_135 prm →+* (A_135 prm)[X]) I :=
     he ▸ Ideal.mem_map_of_mem _ haJ
   rw [Ideal.mem_map_C_iff] at this

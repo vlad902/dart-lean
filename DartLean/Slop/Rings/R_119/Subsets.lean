@@ -109,7 +109,7 @@ theorem isAtom_span_e : IsAtom (Submodule.span R_119 {e}) := by
     exact e_ne_zero ((Submodule.mem_bot _).mp hmem)
   · intro q hq
     by_contra hq0
-    obtain ⟨u, huq, hu0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hq0)
+    obtain ⟨u, huq, hu0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hq0)
     rw [Submodule.mem_bot] at hu0
     obtain ⟨b, hb⟩ := exists_mul_eq_e (hq.le huq) hu0
     have hemem : e ∈ q := hb ▸ q.smul_mem b huq

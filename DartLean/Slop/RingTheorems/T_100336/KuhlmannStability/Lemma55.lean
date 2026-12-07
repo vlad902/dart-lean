@@ -341,7 +341,7 @@ theorem isInertiallyGenerated_of_gen (hX : IsGaussCompletion K X O) {x : X}
   have hfin : FiniteDimensional N₀ X := by
     have := IntermediateField.adjoin.finiteDimensional (hyint.tower_top (A := N₀))
     rw [hgen] at this
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := N₀) (E := X)).toLinearEquiv.finiteDimensional
   refine ⟨hX, x, N₀, hxN₀, hx, hdense, hc, hfin, ?_⟩
   have : Module.IsTorsionFree R X := Ramification.isTorsionFree_of_tower (K := N₀) R
   have hsepy : ((minpoly R y).map (residue R)).Separable :=
@@ -698,7 +698,7 @@ theorem IsGaussCompletion.isInertiallyGenerated [IsAlgClosed K] (hN : IsGaussCom
     exact ⟨w, hFZ w hw, h⟩
   have hfinN : FiniteDimensional N₀ N := by
     rw [hZtop] at hZfin
-    exact IntermediateField.topEquiv.toLinearEquiv.finiteDimensional
+    exact (IntermediateField.topEquiv (F := N₀) (E := N)).toLinearEquiv.finiteDimensional
   -- the polynomial `μ` lifting the minimal polynomial of `η`
   have hηint : IsIntegral Lξ η := Algebra.IsIntegral.isIntegral η
   set μb := minpoly Lξ η

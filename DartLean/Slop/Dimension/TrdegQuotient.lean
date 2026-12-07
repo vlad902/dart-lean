@@ -75,7 +75,7 @@ theorem trdeg_quotient_add_one_le_of_lt {A : Type*} [CommRing A] [Algebra k A]
   have hJ : J.IsPrime := Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
     (by rw [Ideal.mk_ker]; exact h.le)
   have hJ0 : J ≠ ⊥ := by
-    obtain ⟨a, haP', haP⟩ := IsConcreteLE.exists_of_lt h
+    obtain ⟨a, haP', haP⟩ := exists_mem_notMem_of_lt h
     intro hJ0
     apply haP
     have : Ideal.Quotient.mk P a ∈ J := Ideal.mem_map_of_mem _ haP'

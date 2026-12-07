@@ -202,7 +202,7 @@ theorem relLC_of_chain [Module.Injective Rᵐᵒᵖ Rᵐᵒᵖ] {B C : Ideal R} 
       exact ⟨x, fun q hq => q.property (hx _ (Finset.mem_image_of_mem _ hq))⟩)
   refine ⟨x, fun i => ?_⟩
   obtain ⟨j, hj⟩ := hmin i
-  obtain ⟨z, hzi, hzj⟩ := IsConcreteLE.not_le_iff_exists.mp hj
+  obtain ⟨z, hzi, hzj⟩ := not_le_iff_exists_mem_notMem.mp hj
   have hLC : B ⊔ Ideal.span {z} ≤ C :=
     sup_le ((hBN i).trans (hC i)) ((Ideal.span_singleton_le_iff_mem _).mpr (hC i hzi))
   have hLi : B ⊔ Ideal.span {z} ≤ N i :=

@@ -45,8 +45,8 @@ theorem le_or_le_of_inf_eq_bot {A B : Ideal R} (h : A ⊓ B = ⊥) : A ≤ N ∨
   by_contra hcon
   push Not at hcon
   obtain ⟨hA, hB⟩ := hcon
-  obtain ⟨a, haA, haN⟩ := IsConcreteLE.not_le_iff_exists.mp hA
-  obtain ⟨b, hbB, hbN⟩ := IsConcreteLE.not_le_iff_exists.mp hB
+  obtain ⟨a, haA, haN⟩ := not_le_iff_exists_mem_notMem.mp hA
+  obtain ⟨b, hbB, hbN⟩ := not_le_iff_exists_mem_notMem.mp hB
   have hab : a * b ∈ A ⊓ B :=
     ⟨Ideal.mul_mem_right _ _ haA, Ideal.mul_mem_left _ _ hbB⟩
   rw [h] at hab

@@ -9,6 +9,7 @@ public import Mathlib.RingTheory.Regular.Category
 public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 public import Mathlib.Algebra.Category.ModuleCat.Ext.Finite
 public import Mathlib.RingTheory.Depth.Basic
+public import Mathlib.Algebra.Category.Grp.Zero
 public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import Mathlib.RingTheory.KrullDimension.Field
 public import Mathlib.RingTheory.KrullDimension.Module
@@ -108,6 +109,7 @@ theorem moduleDepth_ge_depth_sub_dim [IsNoetherianRing R] [IsLocalRing R] (M N :
           convert (AddCommGrpCat.epi_iff_surjective _).mp <| ShortComplex.Exact.epi_f
             (Ext.contravariant_sequence_exact₁' hS M i (i + 1) (Nat.add_comm 1 i))
             ((@AddCommGrpCat.isZero_of_subsingleton _ this).eq_zero_of_tgt _)
+          all_goals try rfl
           ext a
           simp only [LinearMap.smul_apply, id_coe, id_eq, smulShortComplex, AddCommGrpCat.hom_ofHom,
             Ext.bilinearComp_apply_apply]

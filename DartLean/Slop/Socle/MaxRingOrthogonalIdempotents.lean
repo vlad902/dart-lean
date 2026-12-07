@@ -70,7 +70,7 @@ theorem exists_injective_set_of_baer {E : Type v} {S : Type w} [AddCommGroup E] 
     simp [L]
   have hg : ∀ A i, π (g A ⟨y i, hyI i⟩) = if i ∈ A then y i • m i else 0 := by
     intro A i
-    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_coe, hE', DFinsupp.lsum_single]
+    simp only [g, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hE', DFinsupp.lsum_single]
     split_ifs <;> simp [φ, hn]
   choose G hG using fun A => hE (⨆ i, f i) (g A)
   refine ⟨fun A => π (G A 1), fun A B hAB => ?_⟩

@@ -100,7 +100,7 @@ stable subspaces.** -/
 theorem exists_maximal_torsionFree {U W : Submodule D V} (hU : IsStable φ U) (hW : IsStable φ W)
     (hlt : U < W) (hcov : ∀ X : Submodule D V, IsStable φ X → U ≤ X → X ≤ W → X = U ∨ X = W) :
     ∃ M : Ideal R, M.IsMaximal ∧ ∀ t ∉ M, ∀ x ∈ W, φ t x ∈ U → x ∈ U := by
-  obtain ⟨x₀, hx₀W, hx₀U⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨x₀, hx₀W, hx₀U⟩ := exists_mem_notMem_of_lt hlt
   let L : Ideal R :=
     { carrier := {t | φ t x₀ ∈ U}
       add_mem' := fun {a b} ha hb => by
@@ -157,7 +157,7 @@ theorem isCP_sig [FiniteDimensional D V] {U W : Submodule D V} (hU : IsStable φ
     (hW : IsStable φ W) (hlt : U < W)
     (hcov : ∀ X : Submodule D V, IsStable φ X → U ≤ X → X ≤ W → X = U ∨ X = W) :
     IsCP (sig φ U W) := by
-  obtain ⟨x₀, hx₀W, hx₀U⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨x₀, hx₀W, hx₀U⟩ := exists_mem_notMem_of_lt hlt
   obtain ⟨M, hM, hMt⟩ := exists_maximal_torsionFree hd hU hW hlt hcov
   refine
     { zero_mem := ⟨x₀, hx₀W, hx₀U, by simp⟩

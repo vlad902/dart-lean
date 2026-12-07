@@ -848,7 +848,7 @@ theorem projective_of_factor {X Y P : Type*} [AddCommGroup X] [Module R X] [AddC
   obtain ⟨x, rfl⟩ := hp y
   have : q.symm (p x) = Submodule.Quotient.mk x :=
     q.symm_apply_eq.mpr (by simp [q])
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, ι, this, Submodule.liftQ_apply,
+  simp only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, ι, this, Submodule.liftQ_apply,
     LinearMap.id_apply]
   exact LinearMap.congr_fun hgf x
 

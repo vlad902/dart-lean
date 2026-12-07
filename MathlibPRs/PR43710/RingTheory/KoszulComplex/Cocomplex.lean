@@ -8,7 +8,7 @@ module
 public import MathlibPRs.PR43707.RingTheory.KoszulComplex.Cocomplex
 public import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
 public import Mathlib.Algebra.Homology.Additive
-public import MathlibPRs.PR43710.LinearAlgebra.ExteriorPower.BaseChange
+public import Mathlib.LinearAlgebra.ExteriorPower.BaseChange
 public import Mathlib.LinearAlgebra.TensorProduct.Pi
 
 /-!
@@ -43,7 +43,11 @@ lemma exteriorPower.baseChangeIso_comm_aux (S : Type w) [CommRing S] [Algebra R 
     rcases Fin.eq_zero_or_eq_succ j with rfl|⟨i, rfl⟩
     · simp
     · simp
-  simp [exteriorPower.baseChangeEquiv_apply_tmul, koszulCocomplex.d_apply_ιMulti, this]
+  simp only [exteriorPower.baseChangeEquiv_tmul_ιMulti, koszulCocomplex.d_apply_ιMulti,
+    AlgebraTensorModule.curry_apply, LinearMap.restrictScalars_comp, LinearMap.compAlternatingMap_apply,
+    curry_apply, LinearMap.coe_comp, LinearMap.coe_restrictScalars, LinearEquiv.coe_toLinearMap,
+    Function.comp_apply, LinearMap.baseChange_tmul, one_smul]
+  exact congrArg _ this
 
 instance (T : Type v) [CommRing T] (g : R →+* T) :
     (ModuleCat.extendScalars.{u, v, u} g).Additive where

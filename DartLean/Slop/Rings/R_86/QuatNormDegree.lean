@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Matrix.QuatMatrix
 public import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import TauCeti.RingTheory.MvPolynomial.Homogeneous
+import TauCeti.RingTheory.MvPolynomial.Homogeneous.Basic
 
 @[expose] public section
 

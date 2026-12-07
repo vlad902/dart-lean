@@ -117,12 +117,12 @@ theorem mem_sup_span_of_covBy {K L : Ideal R} (h : K ⋖ L) {t : R} (htL : t ∈
 /-- **Left P-injective: right annihilators turn covers into weak covers.** -/
 theorem rAnn_wcovBy (hp : P_95.left R) {K L : Ideal R} (h : K ⋖ L) : rAnn L ⩿ rAnn K := by
   refine ⟨rAnn_antitone h.le, fun N hLN hNK => ?_⟩
-  obtain ⟨t, htL, htK⟩ := IsConcreteLE.exists_of_lt h.lt
+  obtain ⟨t, htL, htK⟩ := exists_mem_notMem_of_lt h.lt
   -- an element of `r(K)` killed by `t` lies in `r(L)`
   have key : ∀ w ∈ rAnn K, t * w = 0 → w ∈ rAnn L := fun w hw htw x hx => by
     obtain ⟨k, hk, a, rfl⟩ := mem_sup_span_of_covBy h htL htK hx
     rw [add_mul, hw k hk, mul_assoc, htw, mul_zero, add_zero]
-  obtain ⟨y, hyN, hyL⟩ := IsConcreteLE.exists_of_lt hLN
+  obtain ⟨y, hyN, hyL⟩ := exists_mem_notMem_of_lt hLN
   have hyK : y ∈ rAnn K := hNK.le hyN
   have hty : t * y ≠ 0 := fun h0 => hyL (key y hyK h0)
   refine hNK.not_ge fun z hz => ?_
@@ -178,11 +178,11 @@ theorem exists_eq_mul_of_rightAnn_le (hp : P_95.right R) {a b : R}
 theorem lAnn_wcovBy (hp : P_95.right R) {T T' : Submodule Rᵐᵒᵖ R} (h : T ⋖ T') :
     lAnn T' ⩿ lAnn T := by
   refine ⟨lAnn_antitone h.le, fun N hLN hNK => ?_⟩
-  obtain ⟨t, htT, htK⟩ := IsConcreteLE.exists_of_lt h.lt
+  obtain ⟨t, htT, htK⟩ := exists_mem_notMem_of_lt h.lt
   have key : ∀ w ∈ lAnn T, w * t = 0 → w ∈ lAnn T' := fun w hw htw x hx => by
     obtain ⟨k, hk, a, rfl⟩ := mem_sup_span_of_covBy_op h htT htK hx
     rw [mul_add, hw k hk, ← mul_assoc, htw, zero_mul, zero_add]
-  obtain ⟨y, hyN, hyL⟩ := IsConcreteLE.exists_of_lt hLN
+  obtain ⟨y, hyN, hyL⟩ := exists_mem_notMem_of_lt hLN
   have hyK : y ∈ lAnn T := hNK.le hyN
   have hty : y * t ≠ 0 := fun h0 => hyL (key y hyK h0)
   refine hNK.not_ge fun z hz => ?_

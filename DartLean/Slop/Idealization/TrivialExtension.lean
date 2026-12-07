@@ -446,7 +446,7 @@ theorem exists_smul_eq_zero_smul_ne_zero (hBaer : Module.Baer E V)
       apply (φ.quotKerEquivRange).injective
       rw [LinearEquiv.apply_symm_apply]
       exact Subtype.ext (by simpa using hφ1.symm)
-    rw [hψ₀, LinearMap.comp_apply, LinearEquiv.coe_coe, hcalc]
+    rw [hψ₀, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, hcalc]
     simpa using hg1
   -- extend to all of `E ⧸ T` by injectivity of `V`
   obtain ⟨ψ, hψ⟩ := hBaer.extension_property (LinearMap.range φ).subtype

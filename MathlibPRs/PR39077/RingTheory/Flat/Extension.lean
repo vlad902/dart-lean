@@ -638,7 +638,7 @@ lemma exists_isLocalHom_flat' : ∃ (R' : Type u) (_ : CommRing R') (_ : IsLocal
       Ideal.Quotient.lift_surjective_of_surjective _ _ (RingHom.range_eq_top.mp h)⟩
     let f' := RingEquiv.ofBijective f this
     refine ⟨φtop.Ring, inferInstance, inferInstance, inferInstance, inferInstance,
-      φtop.eqmap, ⟨AlgEquiv.ofRingEquiv (f := f'.symm) fun x ↦ f'.injective ?_⟩⟩
+      φtop.eqmap, ⟨AlgEquiv.ofCommutes f'.symm fun x ↦ f'.injective ?_⟩⟩
     simp only [RingEquiv.apply_symm_apply, f', f]
     rw [IsScalarTower.algebraMap_apply R φtop (ResidueField φtop)]
     exact IsScalarTower.algebraMap_apply R φtop K x
@@ -697,7 +697,5 @@ lemma exists_isLocalHom_flat (K : Type v) [Field K] [Algebra R K] [IsLocalHom (a
   refine ⟨S, inferInstance, inferInstance, inferInstance, Module.Flat.trans R R' S, ?_, ?_⟩
   · rw [eqmap, ← map_maximalIdeal_of_surjective eR.toRingHom eR.surjective, Ideal.map_map]
     simp [RingHom.algebraMap_toAlgebra]
-  · let eK' : K ≃ₐ[R] K' := {
-      __ := eK
-      commutes' r := rfl }
+  · let eK' : K ≃ₐ[R] K' := AlgEquiv.ofCommutes (R := R) eK (fun _ => rfl)
     exact ⟨eK'.trans (e.restrictScalars R)⟩

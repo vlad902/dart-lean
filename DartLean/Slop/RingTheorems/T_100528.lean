@@ -215,9 +215,9 @@ theorem P_94_right_of_P_25_of_P_79_left {R : Type u} [Ring R] (h25 : P_25 R)
           LinearMap.toSpanSingleton_apply, one_smul]
       obtain ⟨Yt, hYt⟩ := ext (ι ∘ₗ LinearMap.mulRight R y)
       have h0 := hLd (Yt ∘ₗ (α : E →ₗ[R] E)) (fun x => by
-        simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, hαι, hYt,
+        simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, hαι, hYt,
           LinearMap.mulRight_apply, mul_assoc, hy, mul_zero, map_zero])
-      simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, hαd, hYt,
+      simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, hαd, hYt,
         LinearMap.mulRight_apply, one_mul] at h0
       exact hι (by rw [h0, map_zero])
     exact ⟨a, mem_nonZeroDivisors_iff.mpr ⟨haL, haR⟩, b, hrasb⟩

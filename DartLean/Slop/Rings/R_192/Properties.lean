@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Completion.CountableMaximal
 public import DartLean.Slop.Rings.R_192.Def

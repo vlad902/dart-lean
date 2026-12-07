@@ -648,7 +648,7 @@ theorem exists_eq_mul_of_P_107 (h : P_107.left R) {b k : R}
   have h1 : f ⟨b, hb⟩ = k := by
     have hmem : φ 1 ∈ LinearMap.range φ := ⟨1, rfl⟩
     have he : (LinearEquiv.ofEq _ _ hrφ) ⟨b, hb⟩ = ⟨φ 1, hmem⟩ := Subtype.ext (by simp [φ])
-    simp only [hf, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, he,
+    simp only [hf, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, he,
       LinearMap.quotKerEquivRange_symm_apply_image]
     simp [ψ]
   refine ⟨g 1, ?_⟩

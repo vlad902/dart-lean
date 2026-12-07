@@ -35,7 +35,7 @@ theorem P_3_R_183 : P_3 R_183 := by
   refine IsSimpleRing.of_eq_bot_or_eq_top fun J ↦ ?_
   rw [or_iff_not_imp_left, ← J.one_mem_iff]
   intro hJ
-  obtain ⟨z, hzJ, hz0 : z ≠ 0⟩ := IsConcreteLE.exists_of_lt (bot_lt_iff_ne_bot.mpr hJ : ⊥ < J)
+  obtain ⟨z, hzJ, hz0 : z ≠ 0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hJ : ⊥ < J)
   obtain ⟨n, A, rfl⟩ := R_183.exists_ι z
   have hA : A ≠ 0 := fun h ↦ hz0 (by rw [h, map_zero])
   have hmem : A ∈ TwoSidedIdeal.comap (R_183.ι n) J := (TwoSidedIdeal.mem_comap (R_183.ι n)).mpr hzJ

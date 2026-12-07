@@ -1364,7 +1364,7 @@ theorem initial_simple_and_right_regular_basis [Nontrivial R]
           exact ⟨r • x, J.smul_mem r hx, rfl⟩ }
     have hU : U ≠ ⊥ := by
       intro h
-      obtain ⟨x, hxJ, hxM⟩ := IsConcreteLE.not_le_iff_exists.mp hnext
+      obtain ⟨x, hxJ, hxM⟩ := not_le_iff_exists_mem_notMem.mp hnext
       have e : mk M n ⟨x, hle hxJ⟩ ∈ U := ⟨_, hxJ, rfl⟩
       rw [h, Submodule.mem_bot, mk_eq_zero_iff] at e
       exact hxM e

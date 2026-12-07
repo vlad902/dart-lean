@@ -441,7 +441,7 @@ theorem not_strictMono (hcog : P_102.{u}.left R) (hcard : Cardinal.mk R < 2 ^ Ca
     (hD₀ : HullData m I₀ f₀ u₀) (hm : m.IsMaximal) (F : ℕ → Submodule R R) (hF : StrictMono F)
     (hle : ∀ k, F k ≤ I₀) : False := by
   classical
-  choose n hnF hnF' using fun k => IsConcreteLE.exists_of_lt (hF (Nat.lt_succ_self k))
+  choose n hnF hnF' using fun k => exists_mem_notMem_of_lt (hF (Nat.lt_succ_self k))
   -- for each `k`, a map out of `R ⧸ F k` into a hull, nonzero at `n k`
   have hmap : ∀ k, ∃ c : SimpleClass R, ∃ t ∈ I c, (∀ y ∈ F k, y * t = 0) ∧ n k * t ≠ 0 := by
     intro k

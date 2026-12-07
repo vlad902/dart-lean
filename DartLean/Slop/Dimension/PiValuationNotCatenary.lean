@@ -193,7 +193,7 @@ theorem exists_between_Qe_one (hπ : ∀ i, Prime (π i))
     (hval : ∀ i (a b : A i), a ∣ b ∨ b ∣ a) {P' : Ideal (∀ i, A i)}
     (hP' : nilGerm (R := A) 𝒰 ≤ P') (hlt : P' < Qe π 𝒰 (fun _ => 1)) :
     ∃ g : ι → ℕ, {i | 1 ≤ g i} ∈ 𝒰 ∧ P' < Qe π 𝒰 g ∧ Qe π 𝒰 g < Qe π 𝒰 (fun _ => 1) := by
-  obtain ⟨b, hbQ, hbP⟩ := IsConcreteLE.exists_of_lt hlt
+  obtain ⟨b, hbQ, hbP⟩ := exists_mem_notMem_of_lt hlt
   have hbN : {i | b i ≠ 0} ∈ 𝒰 := by
     have hc := (Ultrafilter.compl_mem_iff_notMem (f := 𝒰)).mpr
       (fun h' => hbP (hP' (mem_nilGerm.mpr h')))

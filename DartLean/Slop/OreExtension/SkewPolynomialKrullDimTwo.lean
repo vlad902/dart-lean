@@ -360,7 +360,7 @@ theorem not_chain (hu : ∀ c : O, ∃ u, c = u * α c) (hw : ∀ c : O, ∃ w, 
   have hP1 : P₁ ≠ ⊥ := ne_bot_of_gt h01
   obtain ⟨c, hc0, hcP⟩ : ∃ c : O, c ≠ 0 ∧ SkewPolynomial.C c ∈ P₂ := by
     by_cases hY1 : SkewPolynomial.X ∈ P₁
-    · obtain ⟨f, hf2, hf1⟩ := IsConcreteLE.exists_of_lt h12
+    · obtain ⟨f, hf2, hf1⟩ := exists_mem_notMem_of_lt h12
       have hr : f - SkewPolynomial.C (f.coeff 0) ∈ P₁ := mem_of_monomial_mem fun n => by
         rw [SkewPolynomial.coeff_sub, SkewPolynomial.coeff_C]
         rcases n with _ | n

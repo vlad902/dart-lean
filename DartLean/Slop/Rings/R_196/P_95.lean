@@ -35,7 +35,7 @@ theorem exists_eq_mul_of_P_95 {S : Type u} [Ring S] (h : P_95.toPred S) (a b : S
     have e : (LinearEquiv.ofEq _ _ hrange.symm) ⟨a, Ideal.subset_span rfl⟩ =
         ⟨LinearMap.mulRight S a 1, LinearMap.mem_range_self _ _⟩ :=
       Subtype.ext (by simp)
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
     rw [e, LinearMap.quotKerEquivRange_symm_apply_image]
     simp
   refine ⟨g 1, ?_⟩

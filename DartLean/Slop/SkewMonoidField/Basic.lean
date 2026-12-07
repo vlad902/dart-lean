@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
+
 public import Mathlib.Algebra.SkewMonoidAlgebra.Basic
 public import Mathlib.Algebra.SkewMonoidAlgebra.Support
 public import Mathlib.RingTheory.Ideal.Quotient.Operations

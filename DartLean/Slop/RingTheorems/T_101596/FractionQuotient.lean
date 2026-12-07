@@ -122,7 +122,7 @@ theorem exists_cover_span [IsNoetherianRing Rᵐᵒᵖ] {c : R} (hc : c ∈ nonZ
     K ≤ L ∧ K.FG ∧ Ideal.span {c} < K ∧ rightDualAt c hc K = J }
   have hex (J : Ideal R) (hJ : Ideal.span {c} < J) :
       ∃ K : Ideal R, K ≤ J ∧ K.FG ∧ Ideal.span {c} < K := by
-    obtain ⟨x, hx, hxc⟩ := IsConcreteLE.exists_of_lt hJ
+    obtain ⟨x, hx, hxc⟩ := exists_mem_notMem_of_lt hJ
     let K := Ideal.span {c} ⊔ Ideal.span {x}
     refine ⟨K, sup_le hJ.le ((Ideal.span_singleton_le_iff_mem _).mpr hx),
       Submodule.FG.sup ⟨{c}, by simp⟩ ⟨{x}, by simp⟩, ?_⟩

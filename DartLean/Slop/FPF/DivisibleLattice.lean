@@ -188,7 +188,7 @@ theorem exists_lattice
     have hπof : ∀ (U U' : s) (y : A U'), π U (y : V) =
         DirectSum.component Qᵐᵒᵖ s (fun U => A U) U (DirectSum.of (fun U => A U) U' y) := by
       intro U U' y
-      simp only [π, LinearMap.comp_apply, LinearEquiv.coe_coe]
+      simp only [π, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap]
       congr 1
       apply e.injective
       rw [LinearEquiv.apply_symm_apply]
@@ -231,7 +231,7 @@ theorem exists_lattice
       have : e.symm x = 0 := by
         ext U
         have h := hall U
-        simp only [π, LinearMap.comp_apply, LinearEquiv.coe_coe] at h
+        simp only [π, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] at h
         exact congrArg Subtype.val h
       simpa using congrArg e this
     have := hsimple U U.property

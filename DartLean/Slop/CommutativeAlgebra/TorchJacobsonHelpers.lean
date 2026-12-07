@@ -48,7 +48,7 @@ theorem isJacobsonRing_of_krullDimLE_one [Ring.KrullDimLE 1 R] (hfin : (minimalP
     obtain ⟨q, hq, hqp⟩ := (Ideal.IsPrime.inf_le' (s := s) (f := id) hp).mp hle
     rw [hs, Finset.mem_erase, Set.Finite.mem_toFinset] at hq
     exact hq.1 (le_antisymm hqp (hmin.2 ⟨hq.2.1.1, bot_le⟩ hqp))
-  obtain ⟨x, hx, hxp⟩ := IsConcreteLE.not_le_iff_exists.mp hnle
+  obtain ⟨x, hx, hxp⟩ := not_le_iff_exists_mem_notMem.mp hnle
   suffices hxy : x * y ∈ Ring.jacobson R by
     obtain ⟨n, hn⟩ := hJ _ hxy
     exact (hp.mem_or_mem (hp.mem_of_pow_mem n (hn ▸ p.zero_mem))).elim hxp hyp

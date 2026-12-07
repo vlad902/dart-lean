@@ -844,11 +844,11 @@ theorem finitePresentation_of_extFam (s : I → J → T) (t : I → T) (h : J �
       rintro _ ⟨o, rfl⟩
       cases o with
       | none =>
-        simp only [Function.comp_apply, LinearEquiv.coe_coe, he_none]
+        simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, he_none]
         rw [SetLike.mem_coe, show π0 (Pi.single none 1) = 0 from by funext j; simp [π0]]
         exact zero_mem _
       | some i =>
-        simp only [Function.comp_apply, LinearEquiv.coe_coe, he_some]
+        simp only [Function.comp_apply, LinearEquiv.coe_toLinearMap, he_some]
         exact Submodule.subset_span ⟨i, rfl⟩
     · rw [Submodule.span_le]
       rintro _ ⟨i, rfl⟩

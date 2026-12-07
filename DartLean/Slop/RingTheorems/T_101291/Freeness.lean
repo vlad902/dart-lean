@@ -292,8 +292,10 @@ on two generators. -/
 theorem exists_freeAlgebra_embedding_left (hFI : P_108.left R) (hbad : ¬ P_48 R) :
     ∃ f : FreeAlgebra k Bool →ₐ[k] R, Function.Injective f := by
   obtain ⟨a, b, h⟩ := exists_independent_words_of_not_p48 (k := k) hFI hbad
-  exact ⟨(MonoidAlgebra.lift k R _ (evalWord a b)).comp FreeAlgebra.equivMonoidAlgebraFreeMonoid.toAlgHom,
-    (injective_eval_of_independent_words a b h).comp FreeAlgebra.equivMonoidAlgebraFreeMonoid.injective⟩
+  refine ⟨(MonoidAlgebra.lift k R _ (evalWord a b)).comp
+    FreeAlgebra.equivMonoidAlgebraFreeMonoid.toAlgHom, fun x y hxy => ?_⟩
+  exact FreeAlgebra.equivMonoidAlgebraFreeMonoid.injective
+    ((injective_eval_of_independent_words a b h) hxy)
 
 /-- The corresponding obstruction for right FI-injectivity. -/
 theorem exists_freeAlgebra_embedding_right (hFI : P_108.right R) (hbad : ¬ P_48 R) :

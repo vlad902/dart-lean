@@ -90,7 +90,7 @@ private theorem ufd_aux : ∀ (n : ℕ) (R : Type u) [CommRing R] [IsRegularLoca
     · let : Field R := hfield.toField
       infer_instance
     -- choose `x ∈ 𝔪 \ 𝔪²`
-    obtain ⟨x, hxm, hxm2⟩ := IsConcreteLE.exists_of_lt ((maximalIdeal_sq_lt_maximalIdeal R).mpr hfield)
+    obtain ⟨x, hxm, hxm2⟩ := exists_mem_notMem_of_lt ((maximalIdeal_sq_lt_maximalIdeal R).mpr hfield)
     have hx0 : x ≠ 0 := fun h ↦ hxm2 (h ▸ zero_mem _)
     obtain ⟨hregq, hdimq⟩ := quotient_span_singleton R hxm hxm2
     have hspanprime : (Ideal.span {x}).IsPrime :=
@@ -165,7 +165,7 @@ private theorem ufd_aux : ∀ (n : ℕ) (R : Type u) [CommRing R] [IsRegularLoca
           UniqueFactorizationMonoid.isPrincipal_of_height_eq_one hmapheight
         exact free_of_isPrincipal _
       · have : P.map (algebraMap S A) = ⊤ := by
-          obtain ⟨y, hyP, hyI⟩ := IsConcreteLE.not_le_iff_exists.mp hPI
+          obtain ⟨y, hyP, hyI⟩ := not_le_iff_exists_mem_notMem.mp hPI
           exact Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hyP)
             ((IsLocalization.AtPrime.isUnit_to_map_iff A I y).mpr hyI)
         rw [this]

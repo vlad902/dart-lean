@@ -234,7 +234,7 @@ theorem step (h64 : IsNoetherianRing Rᵐᵒᵖ) (h85 : HasFiniteUniformDimensio
   -- strictness: `1 ∉ J`, and a finite test set for `l(M')`
   have h1 : (1 : R) ∉ J := by
     intro h1J
-    obtain ⟨x, hx1, hx0⟩ := IsConcreteLE.exists_of_lt (hA (Nat.zero_lt_one))
+    obtain ⟨x, hx1, hx0⟩ := exists_mem_notMem_of_lt (hA (Nat.zero_lt_one))
     obtain ⟨z, hz, hxz⟩ : ∃ z ∈ V 0, x * z ≠ 0 := by
       by_contra hcon
       push Not at hcon

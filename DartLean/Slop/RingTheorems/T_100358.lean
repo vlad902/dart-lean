@@ -122,7 +122,7 @@ theorem maximalIdeal_pow_eq_bot [Countable R] (hc : IsAdicComplete (maximalIdeal
     rw [SModEq.zero]
     simpa only [smul_eq_mul, ← Ideal.one_eq_top, mul_one] using hge k hx
   · push Not at h
-    have hx : ∀ n, ∃ x ∈ m ^ n, x ∉ m ^ (n + 1) := fun n => IsConcreteLE.not_le_iff_exists.mp (h n)
+    have hx : ∀ n, ∃ x ∈ m ^ n, x ∉ m ^ (n + 1) := fun n => not_le_iff_exists_mem_notMem.mp (h n)
     choose x hxm hxn using hx
     have := hc.toIsPrecomplete
     have hle := continuum_le_mk (I := m) hxm hxn

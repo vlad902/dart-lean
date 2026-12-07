@@ -615,7 +615,7 @@ theorem exists_eq_mul_of_not_mem {x p : A} (hx : x ∉ P) (hp : p ∈ P) :
 include harith hP hmin in
 /-- An ideal not inside the least prime contains it. -/
 theorem le_of_not_le_least {J : Ideal A} (hJ : ¬ J ≤ P) : P ≤ J := by
-  obtain ⟨x, hxJ, hxP⟩ := IsConcreteLE.not_le_iff_exists.mp hJ
+  obtain ⟨x, hxJ, hxP⟩ := not_le_iff_exists_mem_notMem.mp hJ
   intro p hp
   obtain ⟨q, -, rfl⟩ := exists_eq_mul_of_not_mem harith hP hmin hxP hp
   exact J.mul_mem_right q hxJ
@@ -673,8 +673,8 @@ theorem P_106_left_of_least_prime : P_106.left A := by
     have hP0 : ∀ p ∈ P, p = 0 := fun p hp => by
       obtain ⟨q, hq, rfl⟩ := exists_eq_mul_of_not_mem harith hP hmin hx hp
       rw [mul_comm]; exact ha q (Submodule.mem_inf.mpr ⟨hPB hq, hPC hq⟩)
-    obtain ⟨b, hbB, hbC⟩ := IsConcreteLE.not_le_iff_exists.mp hBC
-    obtain ⟨c, hcC, hcB⟩ := IsConcreteLE.not_le_iff_exists.mp hCB
+    obtain ⟨b, hbB, hbC⟩ := not_le_iff_exists_mem_notMem.mp hBC
+    obtain ⟨c, hcC, hcB⟩ := not_le_iff_exists_mem_notMem.mp hCB
     have hb0 : b ∉ P := fun h => hbC (by rw [hP0 b h]; exact C.zero_mem)
     have hc0 : c ∉ P := fun h => hcB (by rw [hP0 c h]; exact B.zero_mem)
     have hbc := ha (b * c) (Submodule.mem_inf.mpr ⟨B.mul_mem_right c hbB, C.mul_mem_left b hcC⟩)
@@ -706,8 +706,8 @@ theorem P_105_left_of_least_prime : P_105.left A := by
   have hP0 : P = ⊥ := eq_bot_iff.mpr fun p hp =>
     hIJ ▸ Submodule.mem_inf.mpr ⟨le_of_not_le_least harith hP hmin hIP hp,
       le_of_not_le_least harith hP hmin hJP hp⟩
-  obtain ⟨i, hiI, hiP⟩ := IsConcreteLE.not_le_iff_exists.mp hIP
-  obtain ⟨j, hjJ, hjP⟩ := IsConcreteLE.not_le_iff_exists.mp hJP
+  obtain ⟨i, hiI, hiP⟩ := not_le_iff_exists_mem_notMem.mp hIP
+  obtain ⟨j, hjJ, hjP⟩ := not_le_iff_exists_mem_notMem.mp hJP
   have hij : i * j ∈ I ⊓ J := Submodule.mem_inf.mpr ⟨I.mul_mem_right j hiI, J.mul_mem_left i hjJ⟩
   rw [hIJ, Submodule.mem_bot] at hij
   rcases hP.mem_or_mem (show i * j ∈ P by rw [hij]; exact P.zero_mem) with h | h

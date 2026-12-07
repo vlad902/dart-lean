@@ -75,7 +75,7 @@ theorem not_P_107_left_of_socle_pair {L : Type*} [CommRing L] (x y : L)
   have hfx : f ⟨x, hx⟩ = y := by
     have h1 : e1 ⟨x, hx⟩ = Submodule.Quotient.mk 1 := by
       rw [LinearEquiv.symm_apply_eq, Ideal.quotTorsionOfEquivSpanSingleton_apply_mk, one_smul]
-    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, Submodule.subtype_apply]
+    simp only [f, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, h1, Submodule.subtype_apply]
     rw [show e2 (Submodule.Quotient.mk 1) = Submodule.Quotient.mk 1 from rfl,
       Ideal.quotTorsionOfEquivSpanSingleton_apply_mk, one_smul]
   have := hg x hx

@@ -146,9 +146,12 @@ theorem isGorensteinLocalRing_atPrime (P : Ideal (Localization S_131)) [hP : P.I
       (Localization.AtPrime Q') Q'
     change IsLocalization (Ideal.primeCompl _) _ at this
     rwa [hM] at this
-  let e : Localization.AtPrime Q' ≃ₐ[T131sub] Localization.AtPrime P :=
-    IsLocalization.algEquiv q.primeCompl _ _
-  exact IsGorensteinLocalRing.of_ringEquiv e.toRingEquiv
+  have := h1
+  have := h2
+  let e : Localization.AtPrime Q' ≃+* Localization.AtPrime P :=
+    IsLocalization.ringEquivOfRingEquiv (M := q.primeCompl) (T := q.primeCompl)
+      (Localization.AtPrime Q') (Localization.AtPrime P) (RingEquiv.refl T131sub) (by simp)
+  exact IsGorensteinLocalRing.of_ringEquiv e
 
 end R_131
 

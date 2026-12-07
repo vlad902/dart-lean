@@ -121,7 +121,7 @@ theorem stableMod_of_leftBoundedPrimes [IsNoetherianRing R] (hbd : LeftBoundedPr
   have hP2 : ∀ a b : R, a ∈ P → a * b ∈ P := fun a b ha v hv => by
     rw [mul_smul]; exact ha _ (V.smul_mem b hv)
   have hP1 : (1 : R) ∉ P := fun h => by
-    obtain ⟨v, hv, hvB⟩ := IsConcreteLE.exists_of_lt hBV
+    obtain ⟨v, hv, hvB⟩ := exists_mem_notMem_of_lt hBV
     exact hvB (by simpa using h v hv)
   have hPprime : ∀ a b : R, (∀ r : R, a * r * b ∈ P) → a ∈ P ∨ b ∈ P := by
     intro a b hab
@@ -162,7 +162,7 @@ theorem stableMod_of_leftBoundedPrimes [IsNoetherianRing R] (hbd : LeftBoundedPr
       (∀ C : Ideal R, C ≤ I k → C ⊓ I (k + 1) ≤ Iinf → C ≤ Iinf) → I k ≤ I (k + 1) := by
     intro k hk hC
     by_contra hlt
-    obtain ⟨y, hyk, hyk1⟩ := IsConcreteLE.not_le_iff_exists.mp hlt
+    obtain ⟨y, hyk, hyk1⟩ := not_le_iff_exists_mem_notMem.mp hlt
     have hyn : y ∈ I n := hIanti hk hyk
     let E : Ideal R :=
       { carrier := {s | s * y ∈ I (k + 1)}
@@ -185,7 +185,7 @@ theorem stableMod_of_leftBoundedPrimes [IsNoetherianRing R] (hbd : LeftBoundedPr
           obtain ⟨j, -, rfl⟩ := memC.mp hc
           exact (I k).smul_mem j hyk
         exact ⟨j₀, hj₀, memE.mpr (hInf_le _ (hC C hCk hCI (memC.mpr ⟨j₀, hj₀, rfl⟩))), hj₀P⟩
-      · obtain ⟨c, ⟨hcC, hcI⟩, hcinf⟩ := IsConcreteLE.not_le_iff_exists.mp hCI
+      · obtain ⟨c, ⟨hcC, hcI⟩, hcinf⟩ := not_le_iff_exists_mem_notMem.mp hCI
         obtain ⟨j, hj, rfl⟩ := memC.mp hcC
         exact ⟨j, hj, memE.mpr hcI, fun hjP => hcinf (hPI j hjP y hyn)⟩
     obtain ⟨a, haP, ha⟩ := hbd P hP2 hP1 hPprime E hPE hess

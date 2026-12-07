@@ -169,7 +169,7 @@ theorem exists_notMem_center_le (i : ι) {t : A} (ht : t ≠ 0) :
   classical
   set F := (hv.finite ht).toFinset with hF
   have hex : ∀ j, j ≠ i → ∃ x ∈ center hv j, x ∉ center hv i := fun j hj ↦
-    IsConcreteLE.not_le_iff_exists.mp fun hle => hj (hinc j i hle)
+    not_le_iff_exists_mem_notMem.mp fun hle => hj (hinc j i hle)
   let q : ι → A := fun j ↦ if hj : j ≠ i then (hex j hj).choose else 1
   have hq_notMem : ∀ j, q j ∉ center hv i := by
     intro j

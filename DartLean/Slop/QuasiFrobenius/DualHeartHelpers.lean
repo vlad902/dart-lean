@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.LinearAlgebra.LinearPMap
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.FPF.FPFSocleFinite
 
@@ -116,7 +117,7 @@ end Coatom
 
 /-- A partial left-linear map `R ⇀ R ⧸ M` defined inside `H M` that is nonzero on every member of
 `𝒞` meeting its domain. -/
-def Good (M : Ideal R) (𝒞 : Set (Ideal R)) (f : R →ₗ.[R] R ⧸ M) : Prop :=
+def Good (M : Ideal R) (𝒞 : Set (Ideal R)) (f : R →ₗ.[R] (R ⧸ M)) : Prop :=
   f.domain ≤ H M ∧ ∀ C ∈ 𝒞, ¬ Disjoint C f.domain → ∃ c : f.domain, (c : R) ∈ C ∧ f c ≠ 0
 
 theorem exists_mem_ne_zero_of_not_disjoint {A B : Ideal R} (h : ¬ Disjoint A B) :
@@ -128,7 +129,7 @@ theorem exists_mem_ne_zero_of_not_disjoint {A B : Ideal R} (h : ¬ Disjoint A B)
 section Extend
 
 variable {M : Ideal R} (hM : IsCoatom M) {𝒞 : Set (Ideal R)} (hc : IsChain (· ≤ ·) 𝒞)
-  {m : R →ₗ.[R] R ⧸ M} (hm : Good M 𝒞 m) {g : R} (hg : g ∈ V M) (hgm : g ∉ m.domain)
+  {m : R →ₗ.[R] (R ⧸ M)} (hm : Good M 𝒞 m) {g : R} (hg : g ∈ V M) (hgm : g ∉ m.domain)
 include hM hc hm hg hgm
 
 /-- The extension step of the Zorn argument. -/
@@ -233,7 +234,7 @@ end Extend
 theorem exists_linearMap_of_chain {M : Ideal R} (hM : IsCoatom M) (𝒞 : Set (Ideal R))
     (hc : IsChain (· ≤ ·) 𝒞) (h𝒞 : ∀ C ∈ 𝒞, C ≤ H M) :
     ∃ φ : H M →ₗ[R] R ⧸ M, ∀ C ∈ 𝒞, C ≠ ⊥ → ∃ c : H M, (c : R) ∈ C ∧ φ c ≠ 0 := by
-  obtain ⟨m, hm⟩ := zorn_le₀ {f : R →ₗ.[R] R ⧸ M | Good M 𝒞 f} fun ch hch hchain => by
+  obtain ⟨m, hm⟩ := zorn_le₀ {f : R →ₗ.[R] (R ⧸ M) | Good M 𝒞 f} fun ch hch hchain => by
     rcases ch.eq_empty_or_nonempty with rfl | hne
     · refine ⟨⊥, ⟨bot_le, fun C _ hC => (hC disjoint_bot_right).elim⟩, by simp⟩
     · refine ⟨LinearPMap.sSup ch hchain.directedOn, ⟨?_, fun C hC hCd => ?_⟩,

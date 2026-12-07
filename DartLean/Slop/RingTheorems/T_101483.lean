@@ -205,7 +205,7 @@ theorem local_ideals [IsDomain R] [IsLocalRing R] (hchain : P_76.right R)
     cases h : n with
     | zero => simp [Submodule.pow_zero, Ideal.one_eq_top]
     | succ k => exact not_not.mp (Nat.find_min hex (by omega : k < Nat.find hex))
-  obtain ⟨x, hxI, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp (Nat.find_spec hex)
+  obtain ⟨x, hxI, hxJ⟩ := not_le_iff_exists_mem_notMem.mp (Nat.find_spec hex)
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp (hpow n ▸ hn hxI)
   have hcu : IsUnit c := by
     by_contra hncu
@@ -379,7 +379,7 @@ theorem isolates_maximal_of_domain (hd : P_104.left D) (hh : P_70.right D)
   have hMN : ¬M ≤ N := by
     intro h
     exact hNM (hM.eq_of_le hN.ne_top h).symm
-  obtain ⟨u, huM, huN⟩ := IsConcreteLE.not_le_iff_exists.mp hMN
+  obtain ⟨u, huM, huN⟩ := not_le_iff_exists_mem_notMem.mp hMN
   let e := u ^ k
   have hpN (n : ℕ) : u ^ n ∉ N := by
     induction n with

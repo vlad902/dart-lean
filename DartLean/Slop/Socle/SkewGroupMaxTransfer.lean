@@ -198,7 +198,7 @@ theorem P_148_left_of_skewMonoidAlgebra [Finite G]
         have := Q'.smul_mem (g⁻¹ • s) hu
         rwa [hι, smul_inv_smul] at this }
   refine ⟨K, fun hK => hv (hK ▸ Submodule.mem_top : v ∈ K), fun L hKL => ?_⟩
-  obtain ⟨l, hlL, hlK⟩ := IsConcreteLE.exists_of_lt hKL
+  obtain ⟨l, hlL, hlK⟩ := exists_mem_notMem_of_lt hKL
   have hsup : Q' ⊔ Submodule.span S {(Submodule.Quotient.mk (sing G V g l) : Q)} = ⊤ :=
     hQ'.2 _ (lt_of_le_of_ne le_sup_left fun he => hlK (by
       change _ ∈ Q'

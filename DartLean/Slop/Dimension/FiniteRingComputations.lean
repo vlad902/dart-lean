@@ -322,7 +322,7 @@ theorem socle_eq_jacobson_of_isLocalRing (h2 : ∀ a ∈ Ring.jacobson R, ∀ b 
   · rw [socle_eq_sSup_atoms]
     refine sSup_le fun S hS => ?_
     by_contra hSJ
-    obtain ⟨s, hsS, hsJ⟩ := IsConcreteLE.not_le_iff_exists.mp hSJ
+    obtain ⟨s, hsS, hsJ⟩ := not_le_iff_exists_mem_notMem.mp hSJ
     have hu : IsUnit s := isUnit_iff_notMem_jacobson_of_isLocalRing.mpr hsJ
     have hStop : S = ⊤ := Ideal.eq_top_of_isUnit_mem S hsS hu
     rw [hStop] at hS

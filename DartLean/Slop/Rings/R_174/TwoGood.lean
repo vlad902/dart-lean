@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.LinearAlgebra.Matrix.SchurComplement
+
 public import DartLean.Slop.Rings.R_174.Pairing
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Algebra.Polynomial.Roots
@@ -50,7 +52,7 @@ private theorem blockEnd_apply (M : ∀ b, Matrix (BlockFiber label b) (BlockFib
   rw [← blocksRepr_apply label (blockEnd label M x) b i]
   change (blocksRepr label) ((blocksRepr label).symm _) b i = _
   simp only [LinearEquiv.apply_symm_apply, LinearMap.comp_apply, DFinsupp.mapRange.linearMap_apply,
-    LinearEquiv.coe_coe, Matrix.mulVecLin_apply]
+    LinearEquiv.coe_toLinearMap, Matrix.mulVecLin_apply]
   rfl
 
 variable [DecidableEq ι]

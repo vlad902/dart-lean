@@ -194,7 +194,7 @@ theorem eq_bot_or_eq_top_or_eq_P (T : TwoSidedIdeal (R S)) :
     ⟨Nat.find hex, Nat.find_spec hex, fun i hi => Nat.find_min hex hi⟩
   by_cases hTP : T ≤ P S j
   · exact Or.inr ⟨j, le_antisymm hTP hj⟩
-  obtain ⟨x, hxT, hxP⟩ := IsConcreteLE.not_le_iff_exists.1 hTP
+  obtain ⟨x, hxT, hxP⟩ := not_le_iff_exists_mem_notMem.1 hTP
   have hr : π S j x ≠ 0 := fun h => hxP ((mem_P S).2 h)
   have hrT : ofStage S j (π S j x) ∈ T := by
     have := T.sub_mem hxT (hj (sub_ofStage_π_mem_P S j x))

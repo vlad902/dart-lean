@@ -95,7 +95,7 @@ include hR hl hr
 /-- **Continuous both sides: right annihilators turn covers of left ideals into weak covers.** -/
 theorem rAnn_wcovBy {K L : Ideal R} (h : K ⋖ L) : rAnn L ⩿ rAnn K := by
   refine ⟨rAnn_antitone h.le, fun N hLN hNK => ?_⟩
-  obtain ⟨t, htL, htK⟩ := IsConcreteLE.exists_of_lt h.lt
+  obtain ⟨t, htL, htK⟩ := exists_mem_notMem_of_lt h.lt
   -- the annihilator of `t + K` is a maximal left ideal
   let m : Ideal R := Submodule.comap (LinearMap.toSpanSingleton R R t) K
   have hmem : ∀ r, r ∈ m ↔ r * t ∈ K := fun r => by
@@ -127,7 +127,7 @@ theorem rAnn_wcovBy {K L : Ideal R} (h : K ⋖ L) : rAnn L ⩿ rAnn K := by
   have key : ∀ w ∈ rAnn K, t' * w = 0 → w ∈ rAnn L := fun w hw htw x hx => by
     obtain ⟨k, hk, a, rfl⟩ := mem_sup_span_of_covBy h ht'L ht'K hx
     rw [add_mul, hw k hk, mul_assoc, htw, mul_zero, add_zero]
-  obtain ⟨y, hyN, hyL⟩ := IsConcreteLE.exists_of_lt hLN
+  obtain ⟨y, hyN, hyL⟩ := exists_mem_notMem_of_lt hLN
   have hyK : y ∈ rAnn K := hNK.le hyN
   have hty : t' * y ≠ 0 := fun h0 => hyL (key y hyK h0)
   refine hNK.not_ge fun z hz => ?_
@@ -147,7 +147,7 @@ theorem rAnn_wcovBy {K L : Ideal R} (h : K ⋖ L) : rAnn L ⩿ rAnn K := by
 /-- **Continuous both sides: left annihilators turn covers of right ideals into weak covers.** -/
 theorem lAnn_wcovBy {T T' : Submodule Rᵐᵒᵖ R} (h : T ⋖ T') : lAnn T' ⩿ lAnn T := by
   refine ⟨lAnn_antitone h.le, fun N hLN hNK => ?_⟩
-  obtain ⟨t, htT, htK⟩ := IsConcreteLE.exists_of_lt h.lt
+  obtain ⟨t, htT, htK⟩ := exists_mem_notMem_of_lt h.lt
   have hsmul : ∀ {x : R} (r : R), x ∈ T' → x * r ∈ T' := fun r hx => by
     have := T'.smul_mem (op r) hx
     rwa [MulOpposite.smul_eq_mul_unop, unop_op] at this
@@ -186,7 +186,7 @@ theorem lAnn_wcovBy {T T' : Submodule Rᵐᵒᵖ R} (h : T ⋖ T') : lAnn T' ⩿
   have key : ∀ w ∈ lAnn T, w * t' = 0 → w ∈ lAnn T' := fun w hw htw x hx => by
     obtain ⟨k, hk, a, rfl⟩ := mem_sup_span_of_covBy_op h ht'T ht'K hx
     rw [mul_add, hw k hk, ← mul_assoc, htw, zero_mul, zero_add]
-  obtain ⟨y, hyN, hyL⟩ := IsConcreteLE.exists_of_lt hLN
+  obtain ⟨y, hyN, hyL⟩ := exists_mem_notMem_of_lt hLN
   have hyK : y ∈ lAnn T := hNK.le hyN
   have hty : y * t' ≠ 0 := fun h0 => hyL (key y hyK h0)
   refine hNK.not_ge fun z hz => ?_

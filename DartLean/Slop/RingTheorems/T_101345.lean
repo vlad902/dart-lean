@@ -118,7 +118,7 @@ theorem factor {M : Type u} [AddCommGroup M] [Module A M] (φ ψ : M →ₗ[A] A
     ((LinearMap.ker φ).liftQ ψ hle).comp φ.quotKerEquivRange.symm.toLinearMap
   have hf : ∀ m, f ⟨φ m, LinearMap.mem_range_self φ m⟩ = ψ m := fun m => by
     have := φ.quotKerEquivRange_symm_apply_image m (LinearMap.mem_range_self φ m)
-    simp only [f, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this,
+    simp only [f, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply, this,
       Submodule.mkQ_apply, Submodule.liftQ_apply]
   have hrange : LinearMap.range f = LinearMap.range ψ := by
     apply le_antisymm

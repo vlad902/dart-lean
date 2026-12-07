@@ -13,10 +13,12 @@ localization of the domain `ℤ` at a prime's complement, has fraction field `Fr
 (the `IsFractionRing (Localization.AtPrime p) (FractionRing R)` instance), which is abstractly
 `ℚ` (`FractionRing.algEquiv`); the structure map into a fraction field is always injective. -/
 @[dart_ring_rel]
-theorem RR_45 : SubringOf R_69 R_2 :=
-  ⟨(FractionRing.algEquiv ℤ ℚ).toRingEquiv.toRingHom.comp
-      (algebraMap (Localization.AtPrime m_69) (FractionRing ℤ)),
-    (FractionRing.algEquiv ℤ ℚ).injective.comp
-      (IsFractionRing.injective (Localization.AtPrime m_69) (FractionRing ℤ))⟩
+theorem RR_45 : SubringOf R_69 R_2 := by
+  let : IsFractionRing ℤ R_2 := Rat.isFractionRing
+  let e : FractionRing ℤ ≃+* R_2 :=
+    IsLocalization.ringEquivOfRingEquiv (M := nonZeroDivisors ℤ) (T := nonZeroDivisors ℤ)
+      (FractionRing ℤ) R_2 (RingEquiv.refl ℤ) (by simp)
+  refine ⟨e.toRingHom.comp (algebraMap (Localization.AtPrime m_69) (FractionRing ℤ)), ?_⟩
+  exact e.injective.comp (IsFractionRing.injective (Localization.AtPrime m_69) (FractionRing ℤ))
 
 end DartLean

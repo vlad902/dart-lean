@@ -1,5 +1,7 @@
 module
 
+public import Mathlib.Algebra.Group.Units.Opposite
+
 public import DartLean.Slop.OreExtension.SkewPolynomialConstantCoeff
 public import DartLean.Slop.OreExtension.SkewPolynomialDegree
 public import DartLean.Slop.OreExtension.SkewPolynomialMap

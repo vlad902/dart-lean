@@ -149,7 +149,7 @@ theorem exists_left_inv (hsa : P_177.left R) {P : TwoSidedIdeal R} (hne : P ≠ 
     ∃ y : R, 1 - y * a ∈ P := by
   have hN : P.asIdeal ≠ ⊤ := (asIdeal_ne_top_iff P).mpr hne
   obtain ⟨M, hNM, hMne, hmin⟩ := hsa P.asIdeal hN
-  obtain ⟨m, hmM, hmN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
+  obtain ⟨m, hmM, hmN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
   have hmP : m ∉ P := fun h => hmN (TwoSidedIdeal.mem_asIdeal.mpr h)
   have hamP : a * m ∉ P := fun h => (hcp a m h).elim ha hmP
   have hle : P.asIdeal ⊔ Ideal.span {a * m} ≤ M :=

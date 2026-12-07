@@ -162,7 +162,7 @@ theorem RelInj.of_injective {A A' B : Submodule R M} (hAB : RelInj A B) (j : A' 
   have hx : Submodule.inclusion hX₁ (κ x) = j (Submodule.inclusion hX x) := Subtype.ext rfl
   have := hg₁ (κ x)
   rw [hx] at this
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe] at this ⊢
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap] at this ⊢
   rw [this]
   have : κe.symm (κ x) = x := κe.symm_apply_apply x
   rw [this]
@@ -214,7 +214,7 @@ theorem RelInj.sup_right {A B₁ B₂ : Submodule R M} (h₁ : RelInj A B₁) (h
   refine ⟨σ.toLinearMap ∘ₗ g₁.prod g₂, fun x => ?_⟩
   have e : (g₁.prod g₂) (Submodule.inclusion hX x) = σ.symm (f x) := by
     exact Prod.ext (hg₁ x) (hg₂ x)
-  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, e,
+  simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, e,
     LinearEquiv.apply_symm_apply]
 
 /-- **Mohamed–Müller 1.5** (two summands): `B` is `A₁ ⊕ A₂`-injective when it is `A₁`- and

@@ -372,7 +372,7 @@ theorem eq_of_isRegularLocalRing (hpr : IsPrufer D) (hN2 : IsN2 D) {P 𝔪 : Ide
     [𝔪.IsMaximal] (hP0 : P ≠ ⊥) (hreg : IsRegularLocalRing (Localization.AtPrime P))
     (hle : P ≤ 𝔪) : P = 𝔪 := by
   by_contra hne
-  obtain ⟨d0, hd0𝔪, hd0P⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hle hne)
+  obtain ⟨d0, hd0𝔪, hd0P⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hle hne)
   obtain ⟨_, _⟩ := isDiscreteValuationRing_of_isRegularLocalRing hpr hP0 hreg
   set V := Localization.AtPrime 𝔪
   set A := Localization.AtPrime P

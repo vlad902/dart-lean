@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_196.WGDFree
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Batteries.Tactic.Lint.Basic
-public import Batteries.Tactic.Lint.Misc
+public import Batteries.Linter.Basic
+public import Batteries.Linter.Misc
 
 @[expose] public section
 

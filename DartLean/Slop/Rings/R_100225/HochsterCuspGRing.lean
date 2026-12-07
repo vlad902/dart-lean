@@ -180,9 +180,10 @@ theorem atPrime_of_le_P (j : ℕ) (q : Ideal Base) [hq : q.IsPrime] (hle : q ≤
     change IsLocalization q.primeCompl _
     rw [hpc]
     exact this
+  have := this
   let e : Localization.AtPrime pT ≃+* Localization.AtPrime q :=
-    (IsLocalization.algEquiv q.primeCompl (Localization.AtPrime pT)
-      (Localization.AtPrime q)).toRingEquiv
+    IsLocalization.ringEquivOfRingEquiv (M := q.primeCompl) (T := q.primeCompl)
+      (Localization.AtPrime pT) (Localization.AtPrime q) (RingEquiv.refl Base) (by simp)
   have : IsNoetherianRing (Localization.AtPrime pT) :=
     IsLocalization.isNoetherianRing pT.primeCompl _ inferInstance
   exact ⟨DartLean.HasGeometricallyRegularFormalFibers.of_ringEquiv' e (hG.2 pT), isNoetherianRing_of_ringEquiv _ e⟩
@@ -197,8 +198,12 @@ theorem ring_atPrime (p : Ideal HRing) [p.IsPrime] :
   have : IsLocalization.AtPrime (Localization.AtPrime p) (p.comap (algebraMap Base HRing)) :=
     IsLocalization.isLocalization_isLocalization_atPrime_isLocalization S
       (Localization.AtPrime p) p
-  let e := (IsLocalization.algEquiv (p.comap (algebraMap Base HRing)).primeCompl
-    (Localization.AtPrime (p.comap (algebraMap Base HRing))) (Localization.AtPrime p)).toRingEquiv
+  have := this
+  let e := IsLocalization.ringEquivOfRingEquiv
+    (M := (p.comap (algebraMap Base HRing)).primeCompl)
+    (T := (p.comap (algebraMap Base HRing)).primeCompl)
+    (Localization.AtPrime (p.comap (algebraMap Base HRing))) (Localization.AtPrime p)
+    (RingEquiv.refl Base) (by simp)
   have := h.2
   exact ⟨DartLean.HasGeometricallyRegularFormalFibers.of_ringEquiv' e h.1, isNoetherianRing_of_ringEquiv _ e⟩
 

@@ -318,7 +318,7 @@ lemma ext_succ_nontrivial_of_eq_of_le [IsNoetherianRing R] (M : ModuleCat.{v} R)
       exact (IsLocalization.under_map_of_isPrime_disjoint q.asIdeal.primeCompl Rq p.isPrime disj).symm
     let e := IsLocalization.algEquiv p.asIdeal.primeCompl Rp (Localization.AtPrime (p.asIdeal.map f))
     exact IsLocalization.isLocalization_of_algEquiv (p.asIdeal.map f).primeCompl (AlgEquiv.ofLinearEquiv
-      (e.toLinearEquiv.extendScalarsOfIsLocalization q.asIdeal.primeCompl Rq) (by simp) (by simp)).symm
+      (e.toLinearEquiv.extendScalarsOfIsLocalization q.asIdeal.primeCompl Rq) (by simp)).symm
   have : IsLocalizedModule.AtPrime (p.asIdeal.map f) (Algebra.linearMap Rq Rp) :=
     (isLocalizedModule_iff_isLocalization' _ _).mpr isl0
   have : IsScalarTower Rq Rp (Shrink.{v, u} p.asIdeal.ResidueField) :=

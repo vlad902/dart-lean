@@ -290,8 +290,8 @@ theorem exists_sep_inter :
 theorem le_mV_or_le_mW (J : Ideal (Inter V W)) (hJ : J ≠ ⊤) : J ≤ mV V W ∨ J ≤ mW V W := by
   by_contra hcon
   push Not at hcon
-  obtain ⟨x, hxJ, hxV⟩ := IsConcreteLE.not_le_iff_exists.1 hcon.1
-  obtain ⟨y, hyJ, hyW⟩ := IsConcreteLE.not_le_iff_exists.1 hcon.2
+  obtain ⟨x, hxJ, hxV⟩ := not_le_iff_exists_mem_notMem.1 hcon.1
+  obtain ⟨y, hyJ, hyW⟩ := not_le_iff_exists_mem_notMem.1 hcon.2
   obtain ⟨u, huV, huW⟩ := exists_sep_inter hV hW h
   rw [mem_mOf, not_lt] at hxV hyW
   have hx1 : V.valuation (x : K) = 1 := le_antisymm (val_le_one_left V W x) hxV

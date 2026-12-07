@@ -130,7 +130,7 @@ private theorem rightChain (hchain : P_76.left R) [IsLocalRing R] (hc : P_170.ri
   intro I J
   by_cases hIJ : I ≤ J
   · exact Or.inl hIJ
-  · obtain ⟨a, haI, haJ⟩ := IsConcreteLE.not_le_iff_exists.mp hIJ
+  · obtain ⟨a, haI, haJ⟩ := not_le_iff_exists_mem_notMem.mp hIJ
     right
     intro b hbJ
     rcases cmp a.unop b.unop with ⟨c, h⟩ | ⟨c, h⟩

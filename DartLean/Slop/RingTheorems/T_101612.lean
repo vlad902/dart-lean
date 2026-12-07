@@ -40,7 +40,7 @@ theorem cpIntersection_le_saturate_mul (hd : P_104.left R) {M : Ideal R} (hM : M
   let h := satData hd hM
   let P := saturate h (cpIntersection R)
   have hPM := saturate_le_maximal h (cpIntersection_le_maximal h hM)
-  obtain ⟨t, htm, htP⟩ := IsConcreteLE.not_le_iff_exists.mp (fun h => hlt (le_antisymm hPM h))
+  obtain ⟨t, htm, htP⟩ := not_le_iff_exists_mem_notMem.mp (fun h => hlt (le_antisymm hPM h))
   have hp := isPrime_saturate_cpIntersection h hM
   have ht2 : t * t ∉ P := fun ht => (hp.mem_or_mem ht).elim htP htP
   intro x hx
@@ -69,7 +69,7 @@ theorem exists_stable_pow (hd : P_104.left R) {M : Ideal R} (hM : M.IsMaximal)
   let h := satData hd hM
   have : M.IsTwoSided := ⟨fun r hx => h.two _ hx r⟩
   have h2 : M ^ 2 ≤ M := Ideal.pow_le_self (by decide)
-  obtain ⟨π, hπ, hπ₂⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨π, hπ, hπ₂⟩ := not_le_iff_exists_mem_notMem.mp
     (fun hle => hne (le_antisymm hle h2))
   have hstab : ∃ e : ℕ, M ^ e = M ^ (e + 1) := by
     by_contra! hstrict
@@ -156,7 +156,7 @@ theorem symmetry_mul_cp_le_mul_maximal (hd : P_104.left R) {m : Ideal R} (hm : m
 theorem opposite_isMaximal {J : Ideal R} [J.IsTwoSided] (hJ : J.IsMaximal) :
     (_root_.NCAdicCompletion.opIdeal J).IsMaximal := by
   refine ⟨⟨_root_.NCAdicCompletion.opIdeal_ne_top hJ.ne_top, fun L hL => ?_⟩⟩
-  obtain ⟨x, hx, hxJ⟩ := IsConcreteLE.not_le_iff_exists.mp (not_le_of_gt hL)
+  obtain ⟨x, hx, hxJ⟩ := not_le_iff_exists_mem_notMem.mp (not_le_of_gt hL)
   obtain ⟨r, hr⟩ := exists_mul_sub_one_mem hJ (show x.unop ∉ J from hxJ)
   have hp : ∀ {a b : R}, a * b ∈ J → a ∈ J ∨ b ∈ J :=
     fun hab => DuoDistributive.mem_or_mem_of_isMaximal hJ
@@ -174,7 +174,7 @@ theorem exists_maximal_mul_not_le (hqd : P_96.left R) (hsn : P_176.left R)
     {N : Ideal R} (hN : N ≠ ⊥) :
     ∃ J : Ideal R, J.IsMaximal ∧ ¬ N ≤ J * N := by
   obtain ⟨K, hKN, hKN', hmax⟩ := hsn N hN
-  obtain ⟨x, hxN, hxK⟩ := IsConcreteLE.not_le_iff_exists.mp
+  obtain ⟨x, hxN, hxK⟩ := not_le_iff_exists_mem_notMem.mp
     (fun hle => hKN' (le_antisymm hKN hle))
   let f := LinearMap.mulRight R x
   let J : Ideal R := Submodule.comap f K

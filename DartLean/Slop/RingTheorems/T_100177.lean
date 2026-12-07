@@ -152,7 +152,7 @@ theorem exists_locally_dvd [IsDomain R] [IsRegularRing R] {P : Ideal R} [hP : P.
     simp only [Submonoid.coe_mul, map_mul] at hct has ⊢
     rw [← hw, ← has, ← hct]
     ring
-  · obtain ⟨a, haP, ham⟩ := IsConcreteLE.not_le_iff_exists.mp hPm
+  · obtain ⟨a, haP, ham⟩ := not_le_iff_exists_mem_notMem.mp hPm
     exact ⟨a, haP, a, ham, fun i _ => dvd_mul_right a i⟩
 
 /-- **A regular semilocal domain is a UFD.** -/

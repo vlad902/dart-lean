@@ -92,7 +92,7 @@ theorem eq_bot_of_noMaxSub_local
           · rw [Ideal.span_singleton_le_iff_mem, pow_succ']
             exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
           · intro X hX1 hX2
-            obtain ⟨w, hwX, hw⟩ := IsConcreteLE.exists_of_lt hX1
+            obtain ⟨w, hwX, hw⟩ := exists_mem_notMem_of_lt hX1
             obtain ⟨a, rfl⟩ := Ideal.mem_span_singleton'.mp (hX2.le hwX)
             have haJ : a ∉ Ring.jacobson S := by
               intro haJ
@@ -205,12 +205,12 @@ theorem eq_bot_of_corner {e : R} (he : IsLocalIdempotent e)
     have hKW : K ≤ W := fun w hw => hw.1
     apply hW K
     refine ⟨lt_of_le_of_ne hKW fun hKW' => ?_, fun X hKX hXW => ?_⟩
-    · obtain ⟨z, hzZ, hzU⟩ := IsConcreteLE.exists_of_lt hU.lt
+    · obtain ⟨z, hzZ, hzU⟩ := exists_mem_notMem_of_lt hU.lt
       have hzK : z.val ∈ K := hKW' ▸ hzZ
       apply hzU
       have := hzK.2 1
       rwa [one_mul, htoC_self] at this
-    · obtain ⟨w, hwX, hwK⟩ := IsConcreteLE.exists_of_lt hKX
+    · obtain ⟨w, hwX, hwK⟩ := exists_mem_notMem_of_lt hKX
       have hwW : w ∈ W := hXW.le hwX
       have : ¬ ∀ r : R, toC (r * w) ∈ U := fun h => hwK ⟨hwW, h⟩
       push Not at this

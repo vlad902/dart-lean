@@ -76,7 +76,7 @@ lemma isGorensteinRing_iff [IsNoetherianRing R] : IsGorensteinRing R ↔
       (Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p)))
   let e : Rₚ ≃ₐ[Rₘ] Localization.AtPrime (Ideal.map (algebraMap R Rₘ) p) :=
     AlgEquiv.ofLinearEquiv (LinearEquiv.extendScalarsOfIsLocalization m.primeCompl Rₘ e')
-      (map_one e') (map_mul e')
+      (map_mul e')
   have : IsLocalization.AtPrime Rₚ (p.map (algebraMap R Rₘ)) :=
     IsLocalization.isLocalization_of_algEquiv (Ideal.map (algebraMap R Rₘ) p).primeCompl e.symm
   exact isGoresteinLocalRing_of_isLocalizationAtPrime (p.map (algebraMap R Rₘ)) Rₚ

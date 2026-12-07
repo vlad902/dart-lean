@@ -45,7 +45,7 @@ variable {R : Type u} [CommRing R]
 theorem eq_maximalIdeal_of_isPrime [IsLocalRing R] (h177 : P_177.toPred R) (P : Ideal R)
     (hP : P.IsPrime) : P = maximalIdeal R := by
   obtain ⟨M, hPM, hMne, hmin⟩ := h177 P hP.ne_top
-  obtain ⟨m, hmM, hmP⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hPM (Ne.symm hMne))
+  obtain ⟨m, hmM, hmP⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hPM (Ne.symm hMne))
   have hm2P : m ^ 2 ∉ P := fun h => hmP (hP.mem_of_pow_mem 2 h)
   have hle : P ⊔ Ideal.span {m ^ 2} ≤ M :=
     sup_le hPM ((Ideal.span_singleton_le_iff_mem _).mpr (Ideal.pow_mem_of_mem _ hmM 2 two_pos))
@@ -105,7 +105,7 @@ theorem isField_of_maximalIdeal_le_sq [IsLocalRing R] (h177 : P_177.toPred R)
     simpa using this
   exfalso
   obtain ⟨M, hNM, hMne, hmin⟩ := h177 N hNtop
-  obtain ⟨m, hmM, hmN⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
+  obtain ⟨m, hmM, hmN⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hNM (Ne.symm hMne))
   -- `𝔪 m ⊆ N`.
   have hstep : ∀ a ∈ maximalIdeal R, a * m ∈ N := by
     intro a ha

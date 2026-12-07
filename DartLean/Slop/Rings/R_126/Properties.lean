@@ -795,7 +795,7 @@ theorem not_P_176_left_R_126 (prm : R_126.Param) : ¬ P_176.left (R_126 prm) := 
     rw [h0, Ideal.mem_bot, R_126.inr_eq_zero] at h1
     exact R_126.v1_ne_zero prm h1
   obtain ⟨M, hMK, hne, hmax⟩ := h _ hK
-  obtain ⟨x, hxK, hxM⟩ := IsConcreteLE.exists_of_lt (lt_of_le_of_ne hMK hne)
+  obtain ⟨x, hxK, hxM⟩ := exists_mem_notMem_of_lt (lt_of_le_of_ne hMK hne)
   set w := x.snd
   have hxw : x = R_126.inr prm w := R_126.ext' prm ((hmem x).1 hxK) rfl
   rw [hxw] at hxM

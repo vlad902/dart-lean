@@ -104,7 +104,7 @@ theorem R_87_isCoatom_socle : IsCoatom (Ring.socle R_87) := by
   · have : (1 : R_87) ∈ Ring.socle R_87 := h ▸ Submodule.mem_top
     rw [hmem, ← R_87.mk_one, R_87.fst_mk] at this
     exact one_ne_zero this
-  · obtain ⟨y, hyL, hy⟩ := IsConcreteLE.exists_of_lt hL
+  · obtain ⟨y, hyL, hy⟩ := exists_mem_notMem_of_lt hL
     rw [hmem] at hy
     obtain ⟨a, b, n, rfl⟩ := R_87.exists_mk y
     rw [R_87.fst_mk] at hy
@@ -128,7 +128,7 @@ theorem R_87_isCoatom_socle_op : IsCoatom (Ring.socle R_87ᵐᵒᵖ) := by
   · have : (1 : R_87ᵐᵒᵖ) ∈ Ring.socle R_87ᵐᵒᵖ := h ▸ Submodule.mem_top
     rw [hmem, MulOpposite.unop_one, ← R_87.mk_one, R_87.fst_mk] at this
     exact one_ne_zero this
-  · obtain ⟨y, hyL, hy⟩ := IsConcreteLE.exists_of_lt hL
+  · obtain ⟨y, hyL, hy⟩ := exists_mem_notMem_of_lt hL
     rw [hmem] at hy
     obtain ⟨y, rfl⟩ := MulOpposite.op_surjective y
     obtain ⟨a, b, n, rfl⟩ := R_87.exists_mk y

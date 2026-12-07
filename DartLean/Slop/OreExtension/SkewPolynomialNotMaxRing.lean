@@ -243,7 +243,7 @@ theorem not_P_148_right_of_injective (hinj : Function.Injective (φ : D →+* D)
     apply hN.1
     rw [eq_top_iff]
     intro u _
-    obtain ⟨v, hvN, hvn⟩ := IsConcreteLE.not_le_iff_exists.mp (hcon (u.get.support.sup id + 1))
+    obtain ⟨v, hvN, hvn⟩ := not_le_iff_exists_mem_notMem.mp (hcon (u.get.support.sup id + 1))
     rw [memMn] at hvn
     push Not at hvn
     obtain ⟨i, hi, hvi⟩ := hvn
