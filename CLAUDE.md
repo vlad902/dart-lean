@@ -94,3 +94,11 @@ batch has reported back.
 `lake exe export_results --closure` takes all exported properties/meta-properties and computes
 the closure of all inferred properties/meta-properties. Many (meta-)properties that
 are not stated in Lean are still inferred.
+
+## API
+
+A significant amount of API has been developed for this project that does not
+exist in mathlib. Search it with `rg` over `DartLean/ and TauCeti (`.lake/packages/TauCeti/`).
+Prefer Mathlib > `MathlibPRs` > TauCeti. Our `P_n`/`R_n` definitions should only use Mathlib,
+we prove equivalences to the TauCeti definitions in `DartLean/Slop/TauCetiBridge/` or just next
+to our definition.

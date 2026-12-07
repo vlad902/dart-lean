@@ -54,6 +54,10 @@ contrast, `scripts/` is entirely AI-written.
 - This formalization adds some theorems, rings, ring relations, and metaproperties not in DaRT as
 part of completing the metaproperties table and proving some errata. These are all numbered 100,000+n,
 e.g. [`T_100002`](DartLean/Slop/RingTheorems/T_100002.lean).
+- `dart-lean` uses mathlib definitions of rings/ring properties or otherwise defines them itself, even
+when a corresponding TauCeti definition exists. This is to avoid the TauCeti definition potentially
+being changed underneath us, instead we use equivalence theorems to the TauCeti definitions to make
+use of them.
 
 ## Verification
 
