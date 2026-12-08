@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingTheorems.T_120
+public import DartLean.Slop.Distributive.OreDomainDistributive
 
 @[expose] public section
 

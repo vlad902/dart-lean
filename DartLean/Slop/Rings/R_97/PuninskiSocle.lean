@@ -4,7 +4,6 @@ public import DartLean.Slop.Triangular.TriangularSocle
 public import DartLean.Slop.Rings.R_97.PuninskiTriangular
 public import DartLean.Slop.Rings.R_97.TwoNonunits
 import DartLean.Slop.Rings.R_46.Top
-public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

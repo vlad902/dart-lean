@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import Mathlib.RingTheory.Artinian.Defs
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 @[expose] public section
 

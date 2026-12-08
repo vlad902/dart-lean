@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.Regular.Semiregular
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

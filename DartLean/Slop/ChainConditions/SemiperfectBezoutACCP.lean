@@ -6,8 +6,6 @@ public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
-public import DartLean.Slop.Distributive.BezoutSerial
-public import DartLean.Slop.RingProperties.P_25.Meta
 public import DartLean.Slop.TauCetiBridge.Semiperfect
 
 @[expose] public section

@@ -4,8 +4,6 @@ public import DartLean.Slop.Regular.GoodearlBergman
 public import DartLean.Slop.Regular.RegularIdeal
 public import DartLean.Slop.Regular.EndVonNeumannRegular
 public import DartLean.Slop.TauCetiBridge.VonNeumannRegular
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.HahnSeries.Summable
 
 @[expose] public section

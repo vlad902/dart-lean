@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_189.Retract
 public import DartLean.Slop.Rings.R_189.RegularLocalUnits
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

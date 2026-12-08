@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_101715.Properties
 public import DartLean.RingProperties.P_4.Def
-import DartLean.Slop.Products.PiCentralIdempotent
 
 @[expose] public section
 

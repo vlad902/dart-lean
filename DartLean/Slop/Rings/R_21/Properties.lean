@@ -5,6 +5,7 @@ public import DartLean.Slop.Rings.R_21.Def
 public import DartLean.RingProperties.P_65.Def
 public import DartLean.Slop.OreExtension.SkewPolynomialPrimitive
 public import DartLean.Slop.OreExtension.SkewPolynomialWeakAlgorithm
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

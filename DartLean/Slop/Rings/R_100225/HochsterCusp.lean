@@ -2,10 +2,8 @@ module
 
 public import DartLean.Slop.Polynomial.MvPolynomialEvalKernel
 public import DartLean.Slop.Localization.PrimeComplMonoid
-public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import Mathlib.RingTheory.Localization.Ideal
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.GCD

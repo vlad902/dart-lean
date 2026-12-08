@@ -3,9 +3,9 @@ module
 public import DartLean.Slop.Excellence.JapaneseCoherence.Integral
 public import DartLean.Slop.Excellence.JapaneseCoherence.Coefficient
 public import DartLean.Slop.CommutativeAlgebra.BoundedLinearImage
-public import Mathlib.RingTheory.Polynomial.IsIntegral
-public import Mathlib.Algebra.Polynomial.Div
 public import TauCeti.RingTheory.Coherent.Basic
+public import DartLean.Slop.TauCetiBridge.Excellence
+public import TauCeti.RingTheory.MvPolynomial.IntegrallyClosed
 
 @[expose] public section
 

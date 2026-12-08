@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Regular.StableRange
 public import DartLean.RingProperties.P_42.Def
 
-public import Mathlib.LinearAlgebra.Matrix.Reindex
 
 @[expose] public section
 

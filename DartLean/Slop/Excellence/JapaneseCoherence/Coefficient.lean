@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Excellence.JapaneseCoherence.Row
-public import Mathlib.RingTheory.Polynomial.IsIntegral
-public import Mathlib.Algebra.Polynomial.Degree.Lemmas
 public import Mathlib.Algebra.BigOperators.Field
 
 @[expose] public section

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_88.Def
-public import Mathlib.RingTheory.Ideal.Operations
 
 @[expose] public section
 

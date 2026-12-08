@@ -4,12 +4,11 @@ public import DartLean.Slop.FPF.PageSemiperfectFPF
 public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.RingTheorems.T_602
 public import DartLean.Slop.RingTheorems.T_96
-public import DartLean.Slop.FPF.FPFNoetherianSemiprime
-public import DartLean.Slop.Divisibility.PIRNIDecomposition
-public import DartLean.Slop.RingTheorems.T_100443
-public import DartLean.RingProperties.P_40.Def
-public import DartLean.Slop.RingProperties.P_77.Meta
-public import DartLean.Slop.TauCetiBridge.Semiperfect
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

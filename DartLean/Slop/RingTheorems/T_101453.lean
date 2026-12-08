@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.DistributiveFPFColon
-public import DartLean.Slop.RingProperties.P_87.Def
-public import Mathlib.RingTheory.Finiteness.Ideal
 
 @[expose] public section
 

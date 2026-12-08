@@ -1,8 +1,6 @@
 module
 
-public import TauCeti.RingTheory.RegularLocalRing.Flat
 public import TauCeti.RingTheory.AdicCompletion.LocalRing
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.Henselian
 public import MathlibPRs.PR29802.RingTheory.RegularLocalRing.Localization
 public import MathlibPRs.PR38331.RingTheory.AdicCompletion.Noetherian

@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_24.Def
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.ChainConditions.InvertibleIdealLenagan
-public import Mathlib.RingTheory.Length
 
 @[expose] public section
 

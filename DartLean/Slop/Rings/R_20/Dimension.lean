@@ -7,7 +7,6 @@ public import DartLean.Slop.ChainConditions.UniformDimConstructions
 public import Mathlib.RingTheory.Polynomial.RationalRoot
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.Triangular.TriangularChain
 public import Mathlib.Algebra.Order.Ring.Star
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal

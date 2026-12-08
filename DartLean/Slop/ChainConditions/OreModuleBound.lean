@@ -2,7 +2,6 @@ module
 
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
-public import Mathlib.LinearAlgebra.Dimension.Constructions
 
 @[expose] public section
 

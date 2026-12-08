@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_102239.Def
-public import DartLean.Slop.Distributive.PIRDistributive
 
 @[expose] public section
 

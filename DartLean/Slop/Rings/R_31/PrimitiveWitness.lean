@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.Radicals.PrimitiveRing
 public import DartLean.Slop.Rings.R_31.NonNilpotent
 public import Mathlib.Data.Sym.Sym2.Init
-public import Mathlib.RingTheory.LocalRing.Basic
 public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section

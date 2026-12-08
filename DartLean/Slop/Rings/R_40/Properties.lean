@@ -7,6 +7,7 @@ public import DartLean.Slop.PI.PICommutatorSquare
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.RingProperties.P_76.Def
 public import DartLean.Slop.Rings.R_40.BjorkMatrixPInjective
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

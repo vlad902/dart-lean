@@ -3,7 +3,6 @@ module
 public import DartLean.RingTheorems.T_107
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.FPF.FPFSemiregularBiregular
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.RingProperties.P_46.Meta
 public import DartLean.Slop.RingTheorems.T_101520
 public import DartLean.Slop.RingTheorems.T_101065
@@ -11,8 +10,6 @@ public import DartLean.Slop.RingTheorems.T_123
 public import DartLean.Slop.RingTheorems.T_135
 public import DartLean.Slop.RingTheorems.T_126
 
-import Mathlib.Tactic.NoncommRing
-import TauCeti.RingTheory.Idempotents.Corner.Basic
 
 @[expose] public section
 

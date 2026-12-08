@@ -7,7 +7,6 @@ public import DartLean.Slop.Rings.R_103.Properties
 public import DartLean.Slop.Localization.LocalizationULift
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Rings.R_207.P_generated
-public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Algebra.Order.BigOperators.Expect
 public import Mathlib.Algebra.Order.Field.Power
@@ -17,7 +16,6 @@ public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
-public import Mathlib.RingTheory.Henselian
 
 @[expose] public section
 

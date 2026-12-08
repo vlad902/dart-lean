@@ -4,7 +4,6 @@ public import DartLean.Slop.QuasiFrobenius.UtumiArtinianQF
 public import DartLean.Slop.QuasiFrobenius.PFRing
 public import DartLean.Slop.Distributive.AzumayaExchange
 public import DartLean.Slop.RingProperties.P_77.Def
-public import Mathlib.RingTheory.Length
 
 @[expose] public section
 

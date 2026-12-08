@@ -1,11 +1,9 @@
 module
 
 public import DartLean.Slop.Injectivity.IkedaNakayama
-public import DartLean.Slop.FPF.FPFSimpleInjectiveHelpers
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
 public import DartLean.Slop.Modules.SimpleModuleSurjectiveScalars
-public import DartLean.Slop.FPF.FPFDeltaStar
 
 @[expose] public section
 

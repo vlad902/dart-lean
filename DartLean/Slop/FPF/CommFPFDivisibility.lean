@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.CommFPFQuotientInjective
-public import Mathlib.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

@@ -11,7 +11,6 @@ public import DartLean.Slop.Divisibility.FieldDomainProperties
 public import DartLean.Slop.Matrix.CornerZero
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Inv
-public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded

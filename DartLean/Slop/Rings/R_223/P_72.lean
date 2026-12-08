@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_223.Entries
 public import DartLean.Slop.RingProperties.P_72.Def
-public import Mathlib.Algebra.Module.FinitePresentation
 public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 
 @[expose] public section

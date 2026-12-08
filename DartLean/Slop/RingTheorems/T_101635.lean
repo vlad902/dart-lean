@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.ACCAnnihilator
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
-public import Mathlib.RingTheory.SimpleModule.Basic
 
 @[expose] public section
 

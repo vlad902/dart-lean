@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_151.Def
 public import DartLean.Slop.RingProperties.P_39.Def
 public import DartLean.Slop.Radicals.Periodic
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import Mathlib.RingTheory.FiniteLength
 
 
 @[expose] public section

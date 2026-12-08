@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_133.Def
 public import DartLean.Slop.RingProperties.P_134.Def
-public import DartLean.Slop.RingProperties.P_141.Def
 public import DartLean.Slop.TauCetiBridge.Catenary
 public import TauCeti.RingTheory.RegularLocalRing.Excellent
 

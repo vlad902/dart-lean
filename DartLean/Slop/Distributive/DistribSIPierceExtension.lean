@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.DistribSITwoPrimal
 public import DartLean.Slop.Annihilators.McCoyPierce
-public import Mathlib.LinearAlgebra.Isomorphisms
 
 @[expose] public section
 

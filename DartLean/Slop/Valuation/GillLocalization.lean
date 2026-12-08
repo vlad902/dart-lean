@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Valuation.Kaplansky
-public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 
 @[expose] public section
 

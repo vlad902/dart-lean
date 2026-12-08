@@ -6,8 +6,6 @@ public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 
 import DartLean.Slop.Socle.ModuleSocle
-import Mathlib.RingTheory.FiniteLength
-import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
 

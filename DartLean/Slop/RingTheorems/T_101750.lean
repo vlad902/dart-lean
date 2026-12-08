@@ -1,12 +1,9 @@
 module
 
-public import DartLean.Slop.Injectivity.SelfInjectiveSocle
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.CSContinuous.CSRegularClosureChain
 public import DartLean.Slop.Socle.MaxRingOrthogonalIdempotents
 public import DartLean.Slop.RingTheorems.T_552
 public import DartLean.Slop.RingProperties.P_177.Meta
-public import DartLean.Slop.Injectivity.FIInjective
 public import DartLean.Slop.Regular.EquivalentIdempotents
 public import DartLean.Slop.Socle.MaxRingSemiArtinian
 public import DartLean.Slop.RingTheorems.T_101427

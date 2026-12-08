@@ -3,11 +3,8 @@ module
 public import DartLean.Slop.RingTheorems.T_101415.PrincipalMaximal
 public import DartLean.Slop.Excellence.J2LocalMaximalFG
 public import DartLean.Slop.CommutativeAlgebra.TorchRegularPoints
-public import Mathlib.RingTheory.ReesAlgebra
-public import TauCeti.RingTheory.IntegralClosure.LocalRing
 public import TauCeti.RingTheory.Localization.Integral
 public import TauCeti.RingTheory.UniversallyJapanese
-public import Mathlib.RingTheory.LocalProperties.Reduced
 
 @[expose] public section
 

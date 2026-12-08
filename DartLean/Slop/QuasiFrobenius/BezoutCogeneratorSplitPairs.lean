@@ -2,13 +2,8 @@ module
 
 public import DartLean.Slop.ChainConditions.LocalIdempotents
 public import DartLean.Slop.QuasiFrobenius.CountableCogeneratorMax
-public import DartLean.Slop.Socle.ModuleSocle
-public import DartLean.Slop.RingTheorems.T_101639
-public import DartLean.Slop.Regular.StableRange
 public import DartLean.Slop.RingTheorems.T_101441
 public import DartLean.Slop.Socle.SocleDivisionQuotient
-public import DartLean.Slop.Socle.Brauer
-public import DartLean.Slop.Modules.SemisimpleCancellation
 public import DartLean.Slop.Socle.IsotypicBlocks
 public import DartLean.Slop.ChainConditions.BezoutNilSupports
 

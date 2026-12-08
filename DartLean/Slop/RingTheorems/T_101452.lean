@@ -4,6 +4,7 @@ public import DartLean.Slop.FPF.DistributiveFPFColon
 public import DartLean.Slop.RingProperties.P_90.Meta
 public import DartLean.Slop.RingTheorems.T_100284
 public import DartLean.Slop.RingTheorems.T_114
+public import DartLean.Slop.RingProperties.P_31.Meta
 
 @[expose] public section
 

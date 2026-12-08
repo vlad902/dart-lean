@@ -1,9 +1,6 @@
 module
 
-public import DartLean.Slop.Localization.OreStructureTheorems
-public import DartLean.Slop.Products.PiIndicatorBaer
 public import DartLean.Slop.Distributive.DistributivePiRegularHelpers
-public import DartLean.Slop.PI.PISurjective
 public import DartLean.Slop.RingTheorems.T_100138
 public import DartLean.Slop.RingTheorems.T_100218
 public import DartLean.Slop.RingTheorems.T_100432

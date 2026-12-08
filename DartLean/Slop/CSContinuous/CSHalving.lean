@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.Matrix.CompressibleSqZero
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

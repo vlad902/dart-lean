@@ -6,6 +6,7 @@ public import DartLean.Slop.CommutativeAlgebra.NormalLocus
 public import DartLean.Slop.RingProperties.P_133.Def
 public import DartLean.Slop.RingProperties.P_134.Def
 public import Mathlib.RingTheory.PicardGroup
+public import DartLean.Slop.CommutativeAlgebra.GenericSmoothness
 
 @[expose] public section
 

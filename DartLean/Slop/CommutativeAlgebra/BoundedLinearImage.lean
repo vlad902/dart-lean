@@ -1,8 +1,12 @@
 module
 
-public import Mathlib.RingTheory.FiniteType
-public import Mathlib.Algebra.BigOperators.Field
-public import Mathlib.RingTheory.Finiteness.Basic
+public import Mathlib.Algebra.Algebra.Subalgebra.Tower
+public import Mathlib.Algebra.MvPolynomial.Eval
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.RingTheory.Finiteness.Defs
+public import Mathlib.Tactic.NormNum.Abs
+public import Mathlib.Tactic.NormNum.DivMod
+public import Mathlib.Tactic.NormNum.OfScientific
 
 @[expose] public section
 

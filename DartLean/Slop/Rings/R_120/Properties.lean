@@ -9,7 +9,6 @@ public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.Rings.R_120.Def
-public import Mathlib.Algebra.MonoidAlgebra.Basic
 
 @[expose] public section
 

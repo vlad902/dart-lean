@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.Excellence.Excellence
-public import Mathlib.RingTheory.Nilpotent.GeometricallyReduced
 public import DartLean.Slop.Excellence.UniversallyJapanese
-public import TauCeti.RingTheory.FiniteType.PointSeparation
 public import TauCeti.RingTheory.TensorProduct.Reduced
 
 @[expose] public section

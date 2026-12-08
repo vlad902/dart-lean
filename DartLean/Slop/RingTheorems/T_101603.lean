@@ -8,7 +8,6 @@ public import DartLean.Slop.RingTheorems.T_82
 public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.RingTheorems.T_143
 public import DartLean.Slop.RingTheorems.T_272
-public import DartLean.Slop.RingTheorems.T_100058
 public import DartLean.Slop.FPF.FPFRegularCore
 public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 

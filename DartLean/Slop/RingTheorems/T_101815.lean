@@ -4,10 +4,7 @@ public import DartLean.Slop.CSContinuous.CSRegularClosureChain
 public import DartLean.Slop.Distributive.DualSemiperfect
 public import DartLean.Slop.Distributive.Arithmetical
 public import DartLean.Slop.Distributive.PIRDistributive
-public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.RingTheorems.T_101489
-public import DartLean.Slop.RingTheorems.T_475
-public import DartLean.Slop.Socle.Socle
 
 @[expose] public section
 

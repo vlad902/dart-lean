@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.DistribSITwoPrimal
-public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.Injectivity.SelfInjective
 
 @[expose] public section

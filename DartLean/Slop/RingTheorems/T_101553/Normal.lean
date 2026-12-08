@@ -1,12 +1,8 @@
 module
 
 public import DartLean.Slop.Completion.AdicBaire
-public import DartLean.Slop.Excellence.JTwoDimOne
 public import DartLean.Slop.RingProperties.P_138.Def
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Criterion
-public import Mathlib.RingTheory.Polynomial.GaussLemma
-public import Mathlib.RingTheory.Trace.Basic
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 @[expose] public section
 

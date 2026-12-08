@@ -5,14 +5,8 @@ public import DartLean.Slop.RingTheorems.T_101496
 public import DartLean.Slop.RingTheorems.T_89
 public import DartLean.Slop.RingTheorems.T_85
 public import DartLean.Slop.RingTheorems.T_101476
-public import DartLean.Slop.RingProperties.P_134.Meta
 public import DartLean.Slop.RingProperties.P_132.Meta
-public import DartLean.Slop.Dimension.CatenaryLocal
 public import DartLean.Slop.Dimension.UniversallyCatenaryPrufer
-public import DartLean.Slop.Excellence.J2ChainObstruction
-public import DartLean.Slop.Excellence.J2NoetherianHelpers
-public import Mathlib.RingTheory.Localization.LocalizationLocalization
-public import Mathlib.RingTheory.KrullDimension.PID
 
 @[expose] public section
 

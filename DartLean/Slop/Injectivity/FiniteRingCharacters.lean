@@ -1,10 +1,12 @@
 module
 
-public import Mathlib.Algebra.Module.CharacterModule
-public import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Algebra.Module.CharacterModule
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

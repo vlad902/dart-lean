@@ -1,12 +1,8 @@
 module
 
-public import DartLean.Slop.Injectivity.HullSemisimpleRep
 public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
 public import DartLean.Slop.RingProperties.P_102.Def
 public import DartLean.Slop.Regular.GoodearlPrimitive
-public import DartLean.Slop.RingTheorems.T_256
-public import DartLean.Slop.RingTheorems.T_81
-public import DartLean.Slop.RingTheorems.T_87
 
 @[expose] public section
 

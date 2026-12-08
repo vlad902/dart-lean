@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_8.Def
 public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingProperties.P_148.Def
-public import Mathlib.Algebra.GroupWithZero.NonZeroDivisors
 
 @[expose] public section
 

@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.RingProperties.P_86.Def
-public import Mathlib.Basic.Countable.Basic
 public import DartLean.Slop.FPF.FPFUniformComponents
 public import DartLean.Slop.Injectivity.FaithPage
 public import DartLean.RingProperties.P_149.Def

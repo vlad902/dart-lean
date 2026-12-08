@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.PI.PIRowenCenter
-public import DartLean.Slop.PI.KaplanskyFull
 
 @[expose] public section
 

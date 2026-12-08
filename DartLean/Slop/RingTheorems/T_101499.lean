@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.Socle.SocleAtom
+public import DartLean.Slop.Distributive.OreDomainDistributive
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Matrix.MatrixColumnLength
 public import DartLean.Slop.FPF.FPFAdicLeading
-public import DartLean.Slop.Annihilators.PIRNilDomain
 
 /-! # Adic layers of a maximal ideal and their localizations -/
 

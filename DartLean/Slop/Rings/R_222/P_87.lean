@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_222.Def
 public import DartLean.Slop.Rings.R_176.Flag
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.RingProperties.P_87.Def
-public import Mathlib.Algebra.Module.FinitePresentation
 
 @[expose] public section
 

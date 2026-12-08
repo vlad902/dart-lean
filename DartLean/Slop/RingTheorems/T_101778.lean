@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFSocleChainHelpers
 public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.RingTheorems.T_101424.SocleTrace
-public import Mathlib.RingTheory.Artinian.Module
 public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section

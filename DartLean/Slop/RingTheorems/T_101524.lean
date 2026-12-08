@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.CommutativeAlgebra.GoldmanMoriDimension
 public import DartLean.RingProperties.P_54.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Dimension.KrullDimZero
-public import Mathlib.RingTheory.KrullDimension.Field
 
 @[expose] public section
 

@@ -2,9 +2,9 @@ module
 
 public import DartLean.Slop.ChainConditions.ACCPCorner
 public import DartLean.Slop.Completion.LinearCompactThreads
-public import DartLean.Slop.Duo.DuoRightIdealChains
 public import DartLean.Slop.RingProperties.P_170.Meta
-public import DartLean.Slop.RingTheorems.T_521
+public import DartLean.Slop.Completion.LinearCompactSemiperfect
+public import DartLean.Slop.Duo.DuoINPerfect
 
 @[expose] public section
 

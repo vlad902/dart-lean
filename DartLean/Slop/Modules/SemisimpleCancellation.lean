@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.RingTheory.SimpleModule.Basic
-public import Mathlib.LinearAlgebra.Projection
 
 @[expose] public section
 

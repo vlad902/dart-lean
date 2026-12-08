@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_101715.Union
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import DartLean.Slop.Products.PiCentralIdempotent
 
 @[expose] public section

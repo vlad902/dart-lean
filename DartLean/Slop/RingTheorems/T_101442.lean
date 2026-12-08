@@ -7,7 +7,6 @@ public import DartLean.Slop.RingProperties.P_77.Meta
 public import DartLean.Slop.RingProperties.P_170.Meta
 public import DartLean.Slop.RingTheorems.T_180
 public import DartLean.Slop.RingTheorems.T_100430
-public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.TauCetiBridge.Semiperfect
 
 @[expose] public section

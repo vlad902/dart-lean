@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.PageSemiperfectFPF
-public import DartLean.Slop.Injectivity.SemiperfectMininjective
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.CSContinuous.CSRegularClosureChain
 

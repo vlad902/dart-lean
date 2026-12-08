@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Radicals.FibredChainCore
 public import DartLean.Slop.QuasiFrobenius.PFRing
 public import DartLean.Slop.Injectivity.PInjective
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.Distributive.DistributiveHelpers
 public import DartLean.RingProperties.P_80.Def
 

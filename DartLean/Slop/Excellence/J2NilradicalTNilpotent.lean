@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Excellence.J2ChainObstruction
-public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.RingProperties.P_97.Def
 import DartLean.Slop.Excellence.UniversallyJapanese
 
 @[expose] public section

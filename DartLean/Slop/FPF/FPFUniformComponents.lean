@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.FPF.FPFSocleChainHelpers
 public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.PI.PIRules
+public import DartLean.Slop.FPF.FPFSocleFinite
 
 @[expose] public section
 

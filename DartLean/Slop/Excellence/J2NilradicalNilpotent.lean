@@ -1,11 +1,6 @@
 module
 
-public import DartLean.Slop.Excellence.J2NoetherianHelpers
 public import DartLean.Slop.Excellence.J2LocalMaximalFG
-public import DartLean.Slop.Excellence.UniversallyJapanese
-public import DartLean.Slop.RingTheorems.T_101415.Spectrum
-public import DartLean.Slop.RingProperties.P_134.Meta
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import Mathlib.RingTheory.Noetherian.Nilpotent
 
 @[expose] public section

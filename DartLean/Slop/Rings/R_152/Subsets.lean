@@ -2,10 +2,10 @@ module
 
 public import DartLean.Slop.Rings.R_152.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Endomorphism.MatrixIdempotentConj
 public import DartLean.Slop.Endomorphism.MatrixNilpotentCharpoly
 public import DartLean.Slop.Rings.R_152.Properties
+public import Mathlib.Analysis.Normed.Field.Basic
 
 @[expose] public section
 

@@ -1,9 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Length
-public import Mathlib.Order.Filter.AtTopBot.Finite
 public import Mathlib.RingTheory.HopkinsLevitzki
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 @[expose] public section
 

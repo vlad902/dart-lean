@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Attributes
 public import DartLean.Slop.Rings.R_73.CyclotomicResidue
+public import TauCeti.Algebra.OreExtension.SkewPolynomial
 
 @[expose] public section
 

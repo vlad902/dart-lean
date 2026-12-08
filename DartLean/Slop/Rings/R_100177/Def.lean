@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.RingProperties.P_106.Meta
 public import DartLean.Slop.RingProperties.P_106.Def
 public import Mathlib.Algebra.Field.ZMod
-public import DartLean.Slop.Rings.R_100207.Def
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

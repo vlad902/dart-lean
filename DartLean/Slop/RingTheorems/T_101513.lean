@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_148.Def
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.ChainConditions.Goldie
-public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Products.PiCentralIdempotent
 

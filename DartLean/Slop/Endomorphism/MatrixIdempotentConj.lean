@@ -1,10 +1,8 @@
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Basis
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import Mathlib.LinearAlgebra.Basis.Prod
+public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
+public import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 
 /-! # Idempotent matrices over a field are conjugate to `diag(1, …, 1, 0, …, 0)`
 

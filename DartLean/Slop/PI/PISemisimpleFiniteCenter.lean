@@ -1,8 +1,12 @@
 module
 
-public import DartLean.Slop.RingProperties.P_5.Meta
 public import DartLean.Slop.PI.KaplanskyFull
 public import DartLean.Slop.PI.PISurjective
+public import DartLean.Slop.Products.Center
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Tactic.Continuity.Init
+public import TauCeti.RingTheory.LocalRing.Basic
 
 @[expose] public section
 

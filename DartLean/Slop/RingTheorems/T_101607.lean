@@ -4,7 +4,6 @@ public import DartLean.Slop.RingTheorems.T_100845
 public import DartLean.Slop.RingTheorems.T_212
 public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.FPF.FPFN0Helpers
-public import DartLean.Slop.Injectivity.PInjectiveArtinian
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.RingTheorems.T_100651
 public import DartLean.Slop.RingTheorems.T_100980

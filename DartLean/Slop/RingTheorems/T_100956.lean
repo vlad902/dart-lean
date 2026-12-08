@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 public import DartLean.Slop.Socle.SemiArtinianVRing
 public import DartLean.RingProperties.P_149.Def
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 @[expose] public section
 

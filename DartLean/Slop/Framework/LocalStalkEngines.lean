@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Framework.LocalMetaProperty
-public import DartLean.Slop.Products.PiSpectrum
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Excellence.ExcellenceRulesBasic
 

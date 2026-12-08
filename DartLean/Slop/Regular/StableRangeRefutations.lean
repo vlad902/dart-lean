@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Regular.StableRange
-public import Mathlib.Algebra.Polynomial.Degree.Units
-public import Mathlib.Algebra.Polynomial.Eval.Defs
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_19.Def
 public import DartLean.Slop.RingProperties.P_64.Meta
 public import DartLean.Slop.RingProperties.P_80.Meta
 public import DartLean.Slop.Products.PiBooleanProducts
-public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
 @[expose] public section
 

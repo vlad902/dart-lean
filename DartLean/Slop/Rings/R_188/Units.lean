@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_188.Basic
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section
 

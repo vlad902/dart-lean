@@ -1,26 +1,16 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101639
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.QuasiFrobenius.BezoutCogeneratorSplitPairs
-public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
-public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.RingTheory.SimpleRing.Matrix
 public import DartLean.Slop.RingTheorems.T_100929
-public import TauCeti.RingTheory.Idempotents.Projective
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.Injectivity.SPRRegularSelfInjective
-public import DartLean.Slop.NewMetaProperties.MP_100001
 public import DartLean.Slop.RingTheorems.T_100808
 public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.RingTheorems.T_100871
-public import DartLean.Slop.RingTheorems.T_100568
 public import DartLean.Slop.RingTheorems.T_593
 public import DartLean.Slop.RingTheorems.T_85
 public import DartLean.Slop.RingTheorems.T_88
 public import DartLean.Slop.RingTheorems.T_90
-public import DartLean.Slop.Modules.ProjectiveCover
-public import DartLean.Slop.ChainConditions.BezoutNilSupports
 
 @[expose] public section
 

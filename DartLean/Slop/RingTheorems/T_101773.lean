@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.FPF.FPFSimpleTop
 public import DartLean.Slop.RingProperties.P_72.Def
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

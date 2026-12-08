@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Socle.LoewyLength
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.RingProperties.P_85.Def
 
 @[expose] public section

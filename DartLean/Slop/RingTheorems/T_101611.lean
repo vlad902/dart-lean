@@ -3,12 +3,10 @@ module
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Excellence.RegularLocusCriterion
 public import DartLean.Slop.Modules.CoherentRules
-public import DartLean.Slop.Radicals.SemilocalRefutations
 public import DartLean.Slop.RingTheorems.T_100118
-public import DartLean.Slop.RingTheorems.T_100078
 public import DartLean.Slop.RingTheorems.T_520
 public import DartLean.Slop.Rings.R_130.ReducedIndependence
-public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
+public import DartLean.RingProperties.P_24.Def
 
 @[expose] public section
 

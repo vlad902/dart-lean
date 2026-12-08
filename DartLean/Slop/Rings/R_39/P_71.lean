@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.Modules.PrincipalProjective
 public import DartLean.Slop.Rings.R_39.Basic
 public import DartLean.Slop.Rings.R_39.Rickart
+public import DartLean.Slop.Regular.VonNeumannRegular
 
 @[expose] public section
 

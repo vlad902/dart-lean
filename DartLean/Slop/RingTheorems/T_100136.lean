@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
-public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section
 

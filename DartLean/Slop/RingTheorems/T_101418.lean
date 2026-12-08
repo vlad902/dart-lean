@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_67.Def
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.RingTheorems.T_101287
 
 @[expose] public section

@@ -2,11 +2,14 @@ module
 
 public import DartLean.Slop.Rings.R_93.Properties
 public import DartLean.Slop.Rings.R_93.Def
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.RingTheorems.T_189
 public import DartLean.Slop.RingTheorems.T_593
 public import DartLean.Slop.Socle.SocleSingularConstructions
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.LinearAlgebra.Eigenspace.Zero
 
 @[expose] public section
 

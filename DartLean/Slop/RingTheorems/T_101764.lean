@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.ChainConditions.BezoutGoldiePrimeRadicalQuotient
-public import DartLean.Slop.RingProperties.P_94.Meta
 public import DartLean.Slop.Divisibility.SemiperfectBezoutOre
 
 @[expose] public section

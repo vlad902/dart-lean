@@ -6,8 +6,6 @@ public import DartLean.Slop.ChainConditions.BezoutDivisibleLayer
 public import DartLean.Slop.ChainConditions.BezoutHighestLayer
 public import DartLean.Slop.ChainConditions.BezoutLayerLength
 public import DartLean.Slop.ChainConditions.BezoutMatrixFractions
-public import DartLean.Slop.ChainConditions.BezoutRadicalDivisibility
-public import DartLean.Slop.ChainConditions.BezoutRankOneCorner
 public import DartLean.Slop.ChainConditions.BezoutRegularQuotient
 public import DartLean.Slop.ChainConditions.OreModuleBound
 public import DartLean.Slop.Divisibility.LeftPIRCoherent
@@ -19,7 +17,6 @@ public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingProperties.P_86.Meta
 public import DartLean.Slop.ChainConditions.SemiperfectBezoutACCP
 public import DartLean.Slop.RingTheorems.T_101608
-public import Mathlib.RingTheory.Noetherian.Orzech
 
 @[expose] public section
 

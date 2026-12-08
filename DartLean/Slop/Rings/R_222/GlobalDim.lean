@@ -1,10 +1,12 @@
 module
 
-public import DartLean.Slop.Rings.R_222.Subsets
 public import DartLean.Slop.Rings.R_222.P_70
 public import DartLean.Slop.Rings.R_222.P_87
-public import DartLean.Slop.Dimension.GlobalDimensionBounds
 public import DartLean.Slop.Dimension.AuslanderFiltration
+public import DartLean.Slop.Rings.R_222.Entries
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

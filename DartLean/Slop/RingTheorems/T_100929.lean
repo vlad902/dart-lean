@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
-public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section
 

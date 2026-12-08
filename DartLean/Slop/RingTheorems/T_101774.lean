@@ -3,8 +3,6 @@ module
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.RingTheorems.T_101287
-public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.RingTheory.Noetherian.Orzech
 
 @[expose] public section
 

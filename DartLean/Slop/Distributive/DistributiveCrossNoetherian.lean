@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.Distributive.DistributiveHelpers
-public import TauCeti.RingTheory.LocalRing.Residue
 public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.Radicals.PrimeRadicalOp
 public import DartLean.Slop.Socle.MarkovMaxPICoreRing

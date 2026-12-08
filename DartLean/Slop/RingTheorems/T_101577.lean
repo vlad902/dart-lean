@@ -7,7 +7,6 @@ public import DartLean.Slop.Regular.OreIBN
 public import DartLean.Slop.Regular.StablyFiniteLifting
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_100.Def
-public import DartLean.Slop.Socle.Brauer
 
 @[expose] public section
 

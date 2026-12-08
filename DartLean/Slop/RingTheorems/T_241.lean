@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.RingProperties.P_46.Def
-public import Mathlib.RingTheory.HopkinsLevitzki
 public import DartLean.Slop.Products.PiNilpotencyIndex
 
 @[expose] public section

@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.Rings.R_212.Semilocal
-public import Mathlib.Algebra.MvPolynomial.CommRing
 
 @[expose] public section
 

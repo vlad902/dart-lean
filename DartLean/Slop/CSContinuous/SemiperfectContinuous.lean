@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.RingProperties.P_83.Def
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

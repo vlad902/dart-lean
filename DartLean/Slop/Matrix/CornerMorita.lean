@@ -11,7 +11,6 @@ public import DartLean.Slop.Socle.Brauer
 public import TauCeti.Algebra.Module.Injective.SelfInjective
 public import Batteries.Linter.Basic
 public import Batteries.Linter.Misc
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

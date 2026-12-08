@@ -1,9 +1,18 @@
 module
 
-public import DartLean.Slop.TauCetiBridge.Excellence
-public import Mathlib.RingTheory.Valuation.LocalSubring
 public import Mathlib.RingTheory.FiniteType
-public import Mathlib.LinearAlgebra.Pi
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.Finite.Sum
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.RingTheory.Localization.FractionRing
+public import Mathlib.Tactic.Continuity
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

@@ -1,11 +1,7 @@
 module
 
-public import DartLean.RingProperties.P_5.Def
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
-public import DartLean.Slop.FPF.FPFSemiprimeGoldie
-public import Mathlib.RingTheory.Finiteness.Finsupp
-public import Mathlib.RingTheory.HopkinsLevitzki
 
 @[expose] public section
 

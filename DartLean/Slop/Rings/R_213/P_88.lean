@@ -4,7 +4,6 @@ public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.Rings.R_212.P_23
 public import DartLean.Slop.Rings.R_213.Def
-public import Mathlib.Algebra.MvPolynomial.Variables
 
 @[expose] public section
 

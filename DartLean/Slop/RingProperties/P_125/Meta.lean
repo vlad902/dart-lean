@@ -2,9 +2,6 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.RingProperties.P_125.Def
-public import DartLean.Slop.Framework.QuotientCorrespondence
-public import DartLean.Slop.Framework.CenterMetaProperty
-public import DartLean.Slop.Matrix.CornerCommQuotient
 public import DartLean.Slop.Framework.LocalStalkEngines
 
 @[expose] public section

@@ -1,17 +1,11 @@
 module
 
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
-public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.FPF.LeftPIRFPF
 public import DartLean.Slop.PI.CauchonFBN
-public import DartLean.Slop.PI.PISemiprimeNoetherian
-public import DartLean.Slop.RingTheorems.T_100015
-public import DartLean.Slop.Socle.Brauer
-public import DartLean.Slop.Divisibility.PIRBlocksHelpers
-public import DartLean.Slop.RingProperties.P_11.Meta
-public import DartLean.Slop.Socle.SemiArtinianSquareZero
 public import DartLean.Slop.FPF.FPFRadicalAbsorption
 public import DartLean.Slop.FPF.FPFTriangularSplit
+public import DartLean.Slop.RingTheorems.T_87
 
 @[expose] public section
 

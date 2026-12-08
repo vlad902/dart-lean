@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_100.Def
-public import Mathlib.Algebra.MvPolynomial.Variables
 
 @[expose] public section
 

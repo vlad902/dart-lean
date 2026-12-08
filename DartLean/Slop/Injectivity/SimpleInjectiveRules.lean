@@ -7,10 +7,8 @@ public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.RingProperties.P_75.Def
-public import DartLean.Slop.Injectivity.SimpleInjective
 public import DartLean.Slop.Socle.LoewySeries
 public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import DartLean.Slop.FPF.FPFSemiArtinianHelpers
 
 @[expose] public section

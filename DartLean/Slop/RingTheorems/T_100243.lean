@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.RingTheorems.T_460
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

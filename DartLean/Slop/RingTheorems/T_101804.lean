@@ -2,15 +2,11 @@ module
 
 public import DartLean.Slop.CSContinuous.QuasiContinuousNonsingularHull
 public import DartLean.Slop.Injectivity.SPRRegularSelfInjective
-public import DartLean.Slop.Localization.OreOfRegularUnits
 public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.Slop.RingProperties.P_51.Meta
-public import DartLean.Slop.RingProperties.P_72.Meta
 public import DartLean.Slop.RingProperties.P_94.Meta
-public import DartLean.Slop.RingTheorems.T_158
 public import DartLean.Slop.RingTheorems.T_62
 public import DartLean.Slop.RingTheorems.T_620
-public import DartLean.Slop.RingTheorems.T_100188
 public import DartLean.Slop.RingTheorems.T_101805
 
 /-! # Semiprime PI Ikeda–Nakayama rings are Ore

@@ -4,7 +4,6 @@ public import DartLean.Slop.Divisibility.PIRUniformFactors
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_35.Meta
 public import DartLean.Slop.RingProperties.P_77.Meta
-public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.Slop.RingProperties.P_170.Meta
 public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.RingTheorems.T_101503

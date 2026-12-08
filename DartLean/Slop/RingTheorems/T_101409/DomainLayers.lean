@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.PowerDenominator
-public import DartLean.Slop.FPF.FPFAdicLeading
 public import DartLean.Slop.RingTheorems.T_101191
 
 @[expose] public section

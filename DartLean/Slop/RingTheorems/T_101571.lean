@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_22.Def
-public import DartLean.Slop.RingTheorems.T_100030
 public import DartLean.Slop.Annihilators.McCoyPierce
 public import DartLean.Slop.Socle.MarkovMaxPICoreRing
 

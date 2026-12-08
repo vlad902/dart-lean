@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingMetaProperty
-public import Mathlib.RingTheory.EssentialFiniteness
 public import DartLean.Slop.RingProperties.P_134.Def
 public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerCommQuotient

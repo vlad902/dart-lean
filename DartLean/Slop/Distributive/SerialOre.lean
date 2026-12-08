@@ -4,7 +4,6 @@ public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.Distributive.NoetherianSerial
 public import DartLean.Slop.RingProperties.P_94.Def
 public import Mathlib.GroupTheory.OrderOfElement
-public import Mathlib.Logic.Equiv.Fintype
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Artinian.Module
-public import Mathlib.RingTheory.Jacobson.Radical
 public import TauCeti.RingTheory.Jacobson.TNilpotent
 
 /-! # Left T-nilpotence

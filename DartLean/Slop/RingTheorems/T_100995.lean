@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFSocleFinite
-public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.RingTheorems.T_100546
 
 @[expose] public section

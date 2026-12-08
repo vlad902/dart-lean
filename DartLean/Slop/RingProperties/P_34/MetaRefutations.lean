@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.RingProperties.P_34.Meta
-public import DartLean.Slop.Framework.RingRelationMeta
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.Combinatorics.Matroid.Init

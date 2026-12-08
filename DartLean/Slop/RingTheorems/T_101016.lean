@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.SemiperfectSemiprimeFPF
-public import DartLean.Slop.Socle.Brauer
 public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section

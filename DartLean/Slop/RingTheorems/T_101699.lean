@@ -1,9 +1,7 @@
 module
 
-public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.Duo.DuoINAnn
 public import DartLean.Slop.RingProperties.P_105.Def
-public import DartLean.Slop.RingProperties.P_106.Def
 
 @[expose] public section
 

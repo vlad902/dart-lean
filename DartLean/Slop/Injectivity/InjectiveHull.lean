@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.ChainConditions.UniformDimension
 public import Mathlib.Algebra.Category.ModuleCat.EnoughInjectives
 public import TauCeti.Algebra.Module.Injective.Basic
-public import TauCeti.Algebra.Module.Injective.Envelope.Existence
 public import TauCeti.Algebra.Module.Injective.Envelope.Indecomposable
 public import TauCeti.RingTheory.KrullSchmidt.Indecomposable
 

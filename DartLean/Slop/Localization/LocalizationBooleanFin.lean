@@ -7,7 +7,6 @@ public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingTheorems.T_66
 public import DartLean.Slop.Injectivity.ZModSelfInjective
 public import Mathlib.Algebra.Field.ZMod
-public import DartLean.Slop.Rings.R_100207.Def
 public import DartLean.Slop.MonoidAlgebra.GroupAlgebraF2CentralInvolution
 
 @[expose] public section

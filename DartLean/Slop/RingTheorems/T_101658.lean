@@ -2,6 +2,7 @@ module
 
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.Injectivity.FIHullUGP
+public import DartLean.Slop.Injectivity.FIInjectiveCountable
 
 @[expose] public section
 

@@ -2,13 +2,9 @@ module
 
 
 public import DartLean.Slop.Products.PiIdealLattice
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
-import Mathlib.Tactic.Continuity.Init
-import Mathlib.Tactic.Positivity.Finset
 public import TauCeti.RingTheory.Ideal.Operations
-public import Mathlib.RingTheory.Nilpotent.Basic
-public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.HopkinsLevitzki
+public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

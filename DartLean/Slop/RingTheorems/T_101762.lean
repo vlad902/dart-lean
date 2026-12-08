@@ -3,9 +3,7 @@ module
 public import DartLean.Slop.ChainConditions.BezoutGoldiePrimeRadicalQuotient
 public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingTheorems.T_562
-public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
 public import DartLean.Slop.ChainConditions.SemiprimeBezoutRightACCPSemiNoetherian
-public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
 
 @[expose] public section
 

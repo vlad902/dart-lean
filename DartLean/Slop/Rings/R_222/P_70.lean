@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_70.Def
 public import DartLean.Slop.Rings.R_222.Def
 public import Mathlib.Topology.MetricSpace.PiNat
 public import Mathlib.Topology.Baire.LocallyCompactRegular
-public import Mathlib.Topology.Baire.Lemmas
 
 @[expose] public section
 

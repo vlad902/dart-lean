@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.FPF.FPFSimpleInjectiveHelpers
 
 @[expose] public section

@@ -11,7 +11,6 @@ public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.FPF.SemiperfectSemiprimeFPF
 public import DartLean.Slop.FPF.FPFMaxQuotientFPF
 public import DartLean.Slop.Distributive.SerialSemiprimeNoetherian
-public import DartLean.Slop.Distributive.DuoDistributiveHereditary
 public import DartLean.Slop.Distributive.Arithmetical
 public import DartLean.Slop.Distributive.ArithmeticalCriterion
 public import DartLean.Slop.RingTheorems.T_100370

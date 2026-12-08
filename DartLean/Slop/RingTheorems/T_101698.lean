@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Annihilators.SquareFreeMcCoy
 public import DartLean.Slop.Injectivity.PInjectiveSingular
-public import DartLean.Slop.RingTheorems.T_101195
 public import Mathlib.RingTheory.Polynomial.Opposites
+public import DartLean.Slop.FPF.AbelianTopFPFOre
 
 @[expose] public section
 

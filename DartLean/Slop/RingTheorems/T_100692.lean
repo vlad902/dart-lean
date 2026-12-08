@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.PI.PISemiprimeNil
 
 @[expose] public section

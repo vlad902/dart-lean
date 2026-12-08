@@ -5,7 +5,6 @@ public import DartLean.Slop.Radicals.MatrixJacobson
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.RingProperties.P_176.Def
 public import Mathlib.Order.TeichmullerTukey
-public import Mathlib.RingTheory.Length
 
 @[expose] public section
 

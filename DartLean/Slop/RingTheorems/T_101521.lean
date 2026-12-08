@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.Distributive.SerialSemiprimeSIHelpers
-public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.Completion.LinearCompactSemiperfect
 public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
 

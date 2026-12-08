@@ -1,6 +1,5 @@
 module
 
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingTheorems.T_277
 

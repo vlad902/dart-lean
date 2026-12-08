@@ -5,8 +5,6 @@ public import DartLean.Slop.Products.PiNilpotencyIndex
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
-public import Mathlib.RingTheory.KrullDimension.Zero
-public import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.RingMetaProperty

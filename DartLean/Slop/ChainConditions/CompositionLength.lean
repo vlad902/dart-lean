@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.RingTheory.Length
 public import DartLean.RingProperties.P_2.Def
 public import DartLean.RingProperties.P_63.Def
 public import DartLean.RingProperties.P_64.Def

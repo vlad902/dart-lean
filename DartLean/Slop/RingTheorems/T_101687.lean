@@ -1,12 +1,11 @@
 module
 
 public import DartLean.Slop.FPF.FPFUniformComponents
-public import Mathlib.RingTheory.SimpleModule.Isotypic
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import DartLean.Slop.FPF.FPFRightSocleFinite
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 public import DartLean.Slop.QuasiFrobenius.DualRing
+public import DartLean.Slop.FPF.FPFSocleChainHelpers
 
 @[expose] public section
 

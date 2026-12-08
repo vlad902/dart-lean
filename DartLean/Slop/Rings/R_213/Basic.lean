@@ -5,9 +5,6 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.Positivity.Finset
 public import Mathlib.CategoryTheory.Category.Init
-public import Mathlib.Data.Nat.Totient
-public import Mathlib.Data.Rat.Floor
-public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

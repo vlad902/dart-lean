@@ -3,9 +3,7 @@ module
 public import DartLean.Slop.Injectivity.FaithPage
 public import DartLean.Slop.NCAdicCompletion.Op
 public import DartLean.Slop.RingProperties.P_148.Def
-public import Mathlib.Algebra.Colimit.Module
 public import DartLean.Slop.ChainConditions.InvertibleIdealLenagan
-public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.RingTheorems.T_213
 public import DartLean.Slop.RingTheorems.T_81
 public import DartLean.Slop.RingTheorems.T_82

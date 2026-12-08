@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_73.BergmanReduction
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

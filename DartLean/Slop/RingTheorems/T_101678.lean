@@ -1,13 +1,11 @@
 module
 
 public import DartLean.Slop.CSContinuous.CSKaschSocle
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
-public import DartLean.Slop.Duo.YuQuasiDuo
 public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.QuasiFrobenius.KaschACCPHelpers
 public import DartLean.Slop.RingTheorems.T_114
 public import DartLean.Slop.Socle.SocleAtom
-public import Mathlib.Algebra.GroupWithZero.Idempotent
+public import DartLean.Slop.RingProperties.P_96.Def
 
 @[expose] public section
 

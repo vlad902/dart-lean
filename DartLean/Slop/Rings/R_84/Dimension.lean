@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_84.Def
 public import Mathlib.Topology.MetricSpace.Perfect
-public import Mathlib.Topology.MetricSpace.CantorScheme
+public import Mathlib.Topology.MetricSpace.CantorScheme -- shake: keep
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import Mathlib.RingTheory.KrullDimension.PID
 public import Mathlib.Topology.Algebra.Module.Cardinality

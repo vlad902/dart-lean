@@ -10,7 +10,6 @@ public import DartLean.Slop.RingProperties.P_72.Def
 public import DartLean.Slop.RingTheorems.T_420
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import Mathlib.CategoryTheory.Category.Init
-public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
 
 @[expose] public section

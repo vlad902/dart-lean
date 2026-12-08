@@ -4,8 +4,6 @@ public import DartLean.Slop.Injectivity.ChattersKhuri
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Injectivity.PInjective
 public import Mathlib.RingTheory.PrincipalIdealDomain
-public import Mathlib.RingTheory.Noetherian.Basic
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

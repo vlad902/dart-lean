@@ -1,16 +1,12 @@
 module
 
-public import DartLean.Slop.ChainConditions.BezoutACCPStarElement
 public import DartLean.Slop.ChainConditions.BezoutRadicalDivisibility
 public import DartLean.Slop.RingTheorems.T_106
 public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.RingTheorems.T_101050
-public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.RingProperties.P_67.Meta
-public import Mathlib.RingTheory.SimpleRing.Basic
 public import TauCeti.RingTheory.Idempotents.Matrix
 public import DartLean.Slop.ChainConditions.BezoutRankOneCorner
-public import Mathlib.RingTheory.SimpleRing.Matrix
 
 @[expose] public section
 

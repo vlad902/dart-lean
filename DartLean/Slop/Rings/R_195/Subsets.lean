@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Rings.R_195.Socle
 public import DartLean.Slop.Rings.R_195.P_94
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Radicals.IdempotentConjugacy

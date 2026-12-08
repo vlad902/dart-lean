@@ -1,8 +1,6 @@
 module
 
-public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.TauCetiBridge.Semiperfect
 public import Mathlib.RingTheory.SimpleModule.Rank
 public import DartLean.Slop.PI.PISurjective

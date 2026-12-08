@@ -1,13 +1,12 @@
 module
 
-public import DartLean.Slop.Annihilators.MatrixIntBaer
 public import DartLean.Slop.Rings.R_100190.AdicSquareZeroWitness
 public import DartLean.Slop.Rings.R_103.Properties
 public import DartLean.Slop.Localization.LocalizationULift
-public import DartLean.Slop.Matrix.CornerZero
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Nat.Choose.Multinomial
+public import DartLean.Slop.Annihilators.MatrixAnnihilatorWitness
 
 @[expose] public section
 

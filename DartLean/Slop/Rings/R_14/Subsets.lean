@@ -2,9 +2,11 @@ module
 
 public import DartLean.Slop.Rings.R_14.Def
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import DartLean.Slop.Triangular.UpperTriUnits
 public import DartLean.Slop.Triangular.UpperTriSocle
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Field.Lemmas
+public import Mathlib.Data.EReal.Inv
 
 @[expose] public section
 

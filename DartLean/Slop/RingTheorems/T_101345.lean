@@ -8,7 +8,6 @@ public import DartLean.Slop.RingTheorems.T_100002
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.RingProperties.P_88.Meta
-public import DartLean.Slop.QuasiFrobenius.DualKaschSocleHelpers
 
 @[expose] public section
 

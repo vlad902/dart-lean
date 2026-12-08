@@ -6,7 +6,6 @@ public import DartLean.Slop.FreeAlgebra.FreeAlgebraStar
 public import DartLean.Slop.RingProperties.P_163.Def
 public import DartLean.Slop.Rings.R_189.Def
 public import DartLean.Slop.RingProperties.P_17.Def
-public import Mathlib.Algebra.Algebra.Pi
 public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.Regular.ArtinianStronglyPiRegular
 public import DartLean.RingProperties.P_70.Def

@@ -1,8 +1,8 @@
 module
 
 public import DartLean.Slop.Excellence.JapaneseCoherence.Row
-public import TauCeti.RingTheory.MvPolynomial.IntegrallyClosed
 public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section
 

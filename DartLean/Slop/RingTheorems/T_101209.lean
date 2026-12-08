@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingProperties.P_90.Def
+public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

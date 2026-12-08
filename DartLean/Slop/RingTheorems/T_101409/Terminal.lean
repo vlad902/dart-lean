@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101409.DomainLayers
 public import DartLean.Slop.RingTheorems.T_101409.NormalPower
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

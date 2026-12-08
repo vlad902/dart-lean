@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.McCoyRules
-public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
-public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.RingProperties.P_36.Def
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
 public import DartLean.Slop.RingTheorems.T_100875

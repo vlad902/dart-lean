@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Distributive.NoetherianSerial
 public import DartLean.Slop.RingTheorems.T_101345
 public import DartLean.Slop.Injectivity.FIAnnihilator
 public import DartLean.Slop.RingProperties.P_106.Def

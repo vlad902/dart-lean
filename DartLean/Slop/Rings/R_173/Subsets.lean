@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.Rings.R_173.Properties
 public import DartLean.Slop.Rings.R_173.Def
 public import DartLean.Slop.Rings.R_93.Subsets
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
-public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
 public import DartLean.Slop.Rings.R_173.P_13
-public import DartLean.Slop.Socle.SocleSingularConstructions
 
 @[expose] public section
 

@@ -6,7 +6,6 @@ public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerMetaProperty
 public import DartLean.Slop.Framework.ZeroRingWitness
 public import DartLean.Slop.Rings.R_1.ULift
-public import TauCeti.RingTheory.Ideal.Quotient.Semilocal
 
 @[expose] public section
 

@@ -4480,7 +4480,6 @@ public import DartLean.Slop.Rings.R_123.P_118
 public import DartLean.Slop.Rings.R_123.P_122
 public import DartLean.Slop.Rings.R_123.P_132
 public import DartLean.Slop.Rings.R_123.P_138
-public import DartLean.Slop.Rings.R_123.P_141
 public import DartLean.Slop.Rings.R_123.P_143
 public import DartLean.Slop.Rings.R_123.Subsets
 public import DartLean.Slop.Rings.R_124.ArtinSchreierDescent
@@ -4855,7 +4854,6 @@ public import DartLean.Slop.Rings.R_155.Def
 public import DartLean.Slop.Rings.R_155.Dimension
 public import DartLean.Slop.Rings.R_155.ExpNegInvGlueComp
 public import DartLean.Slop.Rings.R_155.GlobalDim
-public import DartLean.Slop.Rings.R_155.MaximalIdeal
 public import DartLean.Slop.Rings.R_155.P_131
 public import DartLean.Slop.Rings.R_155.P_139
 public import DartLean.Slop.Rings.R_155.P_150
@@ -5738,7 +5736,6 @@ public import DartLean.Slop.Rings.R_43.Subsets
 public import DartLean.Slop.Rings.R_44.Def
 public import DartLean.Slop.Rings.R_44.Dimension
 public import DartLean.Slop.Rings.R_44.LeftSocle
-public import DartLean.Slop.Rings.R_44.LoopRightGlobalDim
 public import DartLean.Slop.Rings.R_44.MatrixUnits
 public import DartLean.Slop.Rings.R_44.P_155
 public import DartLean.Slop.Rings.R_44.P_156

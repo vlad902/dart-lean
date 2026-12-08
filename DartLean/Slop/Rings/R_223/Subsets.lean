@@ -2,11 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_223.Dimension
 public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Radicals.MSystem
 public import DartLean.Ring
 public import DartLean.Slop.Rings.R_222.Subsets
-public import DartLean.Slop.PowerSeries.PowerSeriesJacobson
-public import Mathlib.RingTheory.PowerSeries.Inverse
 
 @[expose] public section
 

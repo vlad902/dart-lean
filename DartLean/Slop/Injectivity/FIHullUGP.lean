@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.Injectivity.FIInjectiveCountable
 public import DartLean.Slop.Injectivity.FIInjectiveAbelianUGP
+public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 
 @[expose] public section
 

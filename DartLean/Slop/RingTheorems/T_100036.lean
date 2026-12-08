@@ -9,9 +9,6 @@ public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.KrullDimZero
-public import Mathlib.RingTheory.HopkinsLevitzki
-public import Mathlib.RingTheory.KrullDimension.Field
-public import Mathlib.RingTheory.LocalProperties.Reduced
 public import DartLean.Slop.Excellence.NotJ2Constructions
 
 @[expose] public section

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_18.Def
 public import DartLean.Slop.RingProperties.P_19.Def
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.RingProperties.P_19.Basic
 
 

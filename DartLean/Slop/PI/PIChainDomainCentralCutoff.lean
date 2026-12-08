@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.PI.PIRowenCenter
-public import Mathlib.Algebra.Polynomial.Inductions
-public import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 
 @[expose] public section
 

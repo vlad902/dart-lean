@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.Modules.CountablyGeneratedModule
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Injectivity.Essential
-public import Mathlib.LinearAlgebra.Finsupp.Supported
-public import Mathlib.Order.Zorn
 
 @[expose] public section
 

@@ -1,9 +1,9 @@
 module
 
-public import Mathlib.RingTheory.MvPolynomial.Ideal
 public import DartLean.Slop.Divisibility.ACCPOrder
 public import DartLean.Slop.Rings.R_212.P_23
 public import DartLean.Slop.Rings.R_212.Separation
+public import DartLean.Slop.Polynomial.MvPolynomialEvalKernel
 
 @[expose] public section
 

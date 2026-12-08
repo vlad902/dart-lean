@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.Injectivity.PInjective
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

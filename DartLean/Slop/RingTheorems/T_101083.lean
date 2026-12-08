@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Localization.OreStructureTheorems
-public import DartLean.Slop.Radicals.Levitzki
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingProperties.P_94.Def

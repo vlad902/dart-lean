@@ -11,7 +11,6 @@ public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
-public import TauCeti.LinearAlgebra.End.Basic
 
 @[expose] public section
 

@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.Rings.R_19.Def
 public import Mathlib.Algebra.Module.Projective
 public import DartLean.Slop.ChainConditions.Semiperfect
-public import Mathlib.Algebra.EuclideanDomain.Int
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.RingTheory.PrincipalIdealDomain
 
 @[expose] public section
 

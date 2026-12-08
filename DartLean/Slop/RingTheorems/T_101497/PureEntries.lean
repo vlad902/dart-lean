@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Distributive.SerialHelpers
 public import DartLean.Slop.Divisibility.PIRSerial
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.Divisibility.LeftOrePrincipalRight
-public import DartLean.Slop.Distributive.OreDomainDistributive
 
 @[expose] public section
 

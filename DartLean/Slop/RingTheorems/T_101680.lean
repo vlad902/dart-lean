@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.CSIsotypicComponentAction
 public import DartLean.Slop.PI.PICentralDimension
-public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import DartLean.Slop.TauCetiBridge.Semiperfect
 
 @[expose] public section
 

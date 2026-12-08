@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.Jacobson.Radical
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Lattice
 public import Mathlib.RingTheory.Nilpotent.Basic
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
+public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

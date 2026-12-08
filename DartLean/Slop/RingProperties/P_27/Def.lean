@@ -1,8 +1,6 @@
 module
 
 public import DartLean.RingProperty
-public import Mathlib.Algebra.Group.Units.Opposite
-public import Mathlib.Tactic.NoncommRing
 public import TauCeti.RingTheory.StableRange
 
 @[expose] public section

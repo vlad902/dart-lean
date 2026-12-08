@@ -8,7 +8,6 @@ public import DartLean.Slop.Injectivity.PInjective
 public import Mathlib.Data.Nat.Totient
 public import Mathlib.Data.Rat.Floor
 public import Mathlib.Data.Sym.Sym2.Init
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section

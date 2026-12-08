@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.PageSemiperfectFPF
-public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 
 @[expose] public section
 

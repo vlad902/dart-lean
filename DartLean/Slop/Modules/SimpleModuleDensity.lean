@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.RingTheory.Finiteness.Finsupp
 public import TauCeti.RingTheory.Semisimple.DoubleCentralizer
 public import TauCeti.RingTheory.Semisimple.EndAlgebra
 public import Mathlib.Algebra.Module.FinitePresentation

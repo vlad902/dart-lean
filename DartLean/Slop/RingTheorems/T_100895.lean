@@ -7,6 +7,7 @@ public import DartLean.Slop.RingProperties.P_80.Meta
 public import DartLean.Slop.RingProperties.P_77.Meta
 public import DartLean.Slop.RingProperties.P_81.Meta
 public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
+public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
 @[expose] public section
 

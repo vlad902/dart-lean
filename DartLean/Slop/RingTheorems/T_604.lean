@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_603
 public import DartLean.Slop.RingTheorems.T_100630
 public import DartLean.Slop.RingTheorems.T_114
-public import DartLean.Slop.RingTheorems.T_151
 public import DartLean.Slop.RingTheorems.T_203
 public import DartLean.Slop.RingTheorems.T_218
 public import DartLean.Slop.RingTheorems.T_90

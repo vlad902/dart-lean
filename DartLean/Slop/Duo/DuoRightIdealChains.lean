@@ -2,14 +2,10 @@ module
 
 public import DartLean.Slop.Duo.DuoINPerfect
 public import DartLean.Slop.Duo.YuQuasiDuo
-public import DartLean.Slop.RingProperties.P_50.Def
 public import DartLean.Slop.RingProperties.P_88.Meta
 public import DartLean.Slop.RingProperties.P_176.Def
 public import DartLean.Slop.RingTheorems.T_111
-public import DartLean.Slop.RingTheorems.T_386
 public import DartLean.Slop.Radicals.TNilpotent
-public import DartLean.Slop.ChainConditions.Semiperfect
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

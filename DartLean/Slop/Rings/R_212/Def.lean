@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Polynomial.MvPolynomialEvalKernel
 public import DartLean.Slop.Polynomial.MvPolynomialSpanX
 public import DartLean.Slop.Localization.PrimeComplMonoid
 public import Mathlib.Algebra.Field.ULift

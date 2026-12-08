@@ -2,7 +2,6 @@ module
 
 public import DartLean.Ring
 public import Mathlib.LinearAlgebra.Eigenspace.Zero
-public import DartLean.Slop.Products.PiUpperTriangular
 public import DartLean.Slop.Products.IdempotentsPi
 public import DartLean.Slop.Framework.UnitsConstructions
 

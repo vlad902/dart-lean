@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_52.Properties
 public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.Rings.R_104.Properties
 public import DartLean.Slop.Products.PiUliftFamily

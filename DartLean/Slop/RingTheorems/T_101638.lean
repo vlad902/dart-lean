@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101639
 public import DartLean.Slop.Divisibility.BezoutOreHelpers
 public import DartLean.Slop.ChainConditions.GoldieSemiprime
-public import DartLean.Slop.ChainConditions.BezoutNilSupports
 
 @[expose] public section
 

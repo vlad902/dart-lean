@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Matrix.SimpleModuleCornerAction
 public import DartLean.Slop.RingTheorems.T_101678
 public import DartLean.Slop.FPF.FPFKaschFiniteTypes
-public import Mathlib.RingTheory.SimpleModule.Isotypic
 
 @[expose] public section
 

@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_16.Meta
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.RingTheorems.T_65
 public import DartLean.Slop.Annihilators.ReducedAnnihilator
-public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.RingTheorems.T_579
 public import DartLean.Slop.RingTheorems.T_580
 public import DartLean.Slop.RingTheorems.T_589

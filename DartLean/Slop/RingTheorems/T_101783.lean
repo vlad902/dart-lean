@@ -1,13 +1,8 @@
 module
 
 public import DartLean.RingProperties.P_66.Def
-public import DartLean.Slop.PI.KaplanskyFull
-public import DartLean.Slop.PI.PISurjective
-public import DartLean.Slop.PIRPrimaryOre.Deep
-public import DartLean.Slop.PIRPrimaryOre.Reduction
 public import DartLean.Slop.RingTheorems.T_100166
 public import DartLean.Slop.RingTheorems.T_101287
-public import Mathlib.RingTheory.FiniteLength
 
 @[expose] public section
 

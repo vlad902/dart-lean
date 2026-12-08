@@ -1,7 +1,9 @@
 module
 
-public import DartLean.Slop.Injectivity.FICentralQuotientUGP
 public import DartLean.Slop.RingProperties.P_158.Def
+public import DartLean.Slop.Injectivity.FIInjectiveAbelianUGP
+public import DartLean.Slop.Regular.StableRange
+public import DartLean.Slop.RingProperties.P_26.Def
 
 @[expose] public section
 

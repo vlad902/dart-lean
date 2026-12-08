@@ -2,11 +2,9 @@ module
 
 public import DartLean.Slop.Excellence.JapaneseCoherence
 public import DartLean.Slop.Modules.CoherentRules
-public import DartLean.Slop.Products.PiSpectrum
 public import DartLean.Slop.RingProperties.P_118.Meta
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingTheorems.T_326
-public import DartLean.Slop.ChainConditions.UniformDimension
 
 @[expose] public section
 

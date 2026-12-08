@@ -1,13 +1,10 @@
 module
 
 public import DartLean.Ring
-public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.Algebra.Group.Pi.Units
 public import Mathlib.Tactic.LinearCombination
-public import Mathlib.Data.ZMod.Basic
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import Mathlib.Algebra.TrivSqZeroExt.Basic
-public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 
 @[expose] public section
 

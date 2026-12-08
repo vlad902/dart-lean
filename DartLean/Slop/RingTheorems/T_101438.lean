@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFSameSideOre
 public import DartLean.Slop.FPF.FPFHereditaryNoetherian
-public import DartLean.RingProperties.P_3.Def
 public import DartLean.Slop.RingTheorems.T_100621.VRingSocleDuality
 public import DartLean.Slop.FPF.FPFRegularCore
 public import DartLean.Slop.FPF.FPFOneSidedHereditary

@@ -5,7 +5,6 @@ public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Regular.RegularCountablyGenerated
 public import DartLean.RingProperties.P_70.Def
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.Algebra.Field.Opposite
 public import Mathlib.GroupTheory.GroupAction.Ring
 
 @[expose] public section

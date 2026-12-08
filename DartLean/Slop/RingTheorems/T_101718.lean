@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.PI.PIMatrixRegev
 public import DartLean.Slop.PI.PISemiprimeNil
 public import DartLean.Slop.Products.PiIndicatorBaer
 public import DartLean.Slop.RingProperties.P_21.Def

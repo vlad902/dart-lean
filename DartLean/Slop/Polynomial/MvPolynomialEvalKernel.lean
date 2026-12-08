@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.MvPolynomial.Equiv
-public import Mathlib.RingTheory.Ideal.Maps
 public import TauCeti.RingTheory.MvPolynomial.Ideal
 
 @[expose] public section

@@ -3,10 +3,9 @@ module
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.FPF.FPFKaschHelpers
 public import DartLean.Slop.Injectivity.FaithPage
-public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_79.Def
-public import Mathlib.RingTheory.Noetherian.Basic
+public import DartLean.Slop.Socle.LoewySeries
 
 @[expose] public section
 

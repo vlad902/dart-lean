@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_2.Def
 public import DartLean.Slop.RingProperties.P_12.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.RingTheorems.T_15
-public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 @[expose] public section
 

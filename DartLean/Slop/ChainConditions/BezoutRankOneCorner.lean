@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.ChainConditions.BezoutMatrixFractions
 public import DartLean.Slop.Matrix.Corner
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
 public import DartLean.RingProperties.P_4.Def
-public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
 
 @[expose] public section

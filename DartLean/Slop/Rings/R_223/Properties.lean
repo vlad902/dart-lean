@@ -1,11 +1,11 @@
 module
 
-public import DartLean.Slop.Rings.R_223.Entries
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.RingProperties.P_178.MetaRefutations
 public import DartLean.Slop.Polynomial.PolynomialPowerSeriesSocle
+public import DartLean.Slop.Rings.R_223.Entries -- shake: keep
 
 @[expose] public section
 

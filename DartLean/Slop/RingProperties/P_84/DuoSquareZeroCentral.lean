@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_84.Meta
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import DartLean.Slop.Rings.R_110.Def
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

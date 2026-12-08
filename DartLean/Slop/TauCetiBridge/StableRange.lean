@@ -1,9 +1,7 @@
 module
 
-public import DartLean.Slop.RingProperties.P_27.Meta
 public import DartLean.Slop.Regular.IdempotentCancellation
-public import DartLean.Slop.Regular.StableRange
-public import TauCeti.RingTheory.StableRange
+public import DartLean.RingMetaProperty
 
 @[expose] public section
 

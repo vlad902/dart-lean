@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_30.Def
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
-public import Mathlib.RingTheory.FiniteLength
 
 @[expose] public section
 

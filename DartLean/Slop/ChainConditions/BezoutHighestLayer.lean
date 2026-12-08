@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.ChainConditions.BezoutRadicalDivisibility
 public import DartLean.Slop.Matrix.CornerMorita
-public import DartLean.Slop.Radicals.JacobsonKerNil
 
 @[expose] public section
 

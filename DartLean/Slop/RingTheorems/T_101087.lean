@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_148.Meta
-public import DartLean.Slop.RingProperties.P_9.Def
-public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.RingTheorems.T_30
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 

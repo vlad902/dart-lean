@@ -1,7 +1,6 @@
 module
 
 public import Mathlib.Algebra.Field.ZMod
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.CSContinuous.Continuous
 public import DartLean.Slop.RingProperties.P_72.Meta
 public import DartLean.Slop.RingProperties.P_81.Meta

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Modules.FinitelyCogenerated
-public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.Regular.CleanContinuous

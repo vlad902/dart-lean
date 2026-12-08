@@ -1,10 +1,8 @@
 module
 
 public import Mathlib.FieldTheory.IsRealClosed.Basic
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.Algebra.QuadraticDiscriminant
-public import Mathlib.FieldTheory.Galois.Sylow
 public import TauCeti.FieldTheory.RealClosure.QuadraticExtension
+public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section
 

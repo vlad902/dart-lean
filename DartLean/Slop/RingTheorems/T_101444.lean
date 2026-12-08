@@ -4,11 +4,7 @@ public import DartLean.Slop.PIRPrimaryOre.Deep
 public import DartLean.Slop.Divisibility.PIRSocleFactor
 public import DartLean.Slop.PI.PISemiprimeNoetherian
 public import DartLean.Slop.Products.PiSocleEssential
-public import DartLean.Slop.Modules.QuotientModuleBridge
 public import DartLean.Slop.QuasiFrobenius.JohnsRing
-public import DartLean.Slop.RingTheorems.T_212
-public import DartLean.Slop.Socle.SocleAtom
-public import DartLean.Slop.Socle.Brauer
 
 @[expose] public section
 

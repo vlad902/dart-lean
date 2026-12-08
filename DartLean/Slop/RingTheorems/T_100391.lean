@@ -1,8 +1,11 @@
 module
 
 public import DartLean.RingProperties.P_63.Def
-public import DartLean.Slop.Excellence.Excellence
 public import DartLean.Slop.TauCetiBridge.GringExcellent
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Operations
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 @[expose] public section
 

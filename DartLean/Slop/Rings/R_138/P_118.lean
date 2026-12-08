@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.RingProperties.P_118.Def
 public import DartLean.Slop.Rings.R_138.Normal
 public import DartLean.Slop.Divisibility.SubringCover
 public import DartLean.Slop.CommutativeAlgebra.JacobianLocal

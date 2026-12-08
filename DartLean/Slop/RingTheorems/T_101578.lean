@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingTheorems.T_101577
 

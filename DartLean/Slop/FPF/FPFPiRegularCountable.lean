@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_79.Def
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import DartLean.Slop.FPF.FPFPiRegularPatch
-public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 

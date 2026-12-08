@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
 
 @[expose] public section
 

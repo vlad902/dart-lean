@@ -2,15 +2,13 @@ module
 
 public import DartLean.Slop.RingTheorems.T_100980
 public import DartLean.Slop.RingTheorems.T_217
-public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
-public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.ModuleSocle
-public import DartLean.Slop.RingTheorems.T_100144
 public import DartLean.Slop.RingTheorems.T_82
 public import DartLean.Slop.RingTheorems.T_88
 public import DartLean.Slop.RingTheorems.T_90
+public import DartLean.Slop.FPF.PageSemiperfectFPF
 
 @[expose] public section
 

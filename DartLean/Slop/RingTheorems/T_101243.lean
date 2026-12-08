@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101245
 public import DartLean.Slop.RingProperties.P_92.Meta
-public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.Slop.RingTheorems.T_620
 public import DartLean.Slop.RingTheorems.T_100414
 public import DartLean.Slop.RingTheorems.T_100842

@@ -1,8 +1,5 @@
 module
 
-public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
-public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
-public import DartLean.Slop.Matrix.MatrixUnitsCorner
 public import DartLean.Slop.FPF.FPFRadicalAbsorption
 
 @[expose] public section

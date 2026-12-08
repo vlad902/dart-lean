@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.PI.PIRules
 public import DartLean.Slop.PI.PIRowenCenter

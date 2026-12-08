@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.NewMetaProperties.MP_100001
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.CommutativeAlgebra.HLocalStableRange
-public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.Valuation.FGCStructure
 
 @[expose] public section

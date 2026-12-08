@@ -1,16 +1,11 @@
 module
 
-public import DartLean.Slop.NCAdicCompletion.PrincipalEngine
 public import DartLean.Slop.NCAdicCompletion.Comparison
-public import DartLean.Slop.Radicals.JacobsonQuotient
-public import DartLean.Slop.Distributive.UniserialSemiprimary
 public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.RingTheorems.T_94
 public import DartLean.Slop.RingTheorems.T_106
-public import DartLean.Slop.RingProperties.P_67.Meta
 public import DartLean.Slop.Distributive.SerialPInjectiveHelpers
 public import DartLean.Slop.Distributive.SerialHelpers
-public import DartLean.Slop.Divisibility.PIRBlocksHelpers
 public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
 public import DartLean.Slop.RingProperties.P_176.SemiNoetherian
 public import DartLean.Slop.RingTheorems.T_562

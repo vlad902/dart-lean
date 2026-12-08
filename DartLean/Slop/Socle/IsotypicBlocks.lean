@@ -1,11 +1,12 @@
 module
 
 public import DartLean.Slop.Socle.Brauer
-public import DartLean.Slop.Socle.ModuleSocle
-public import DartLean.Slop.ChainConditions.LocalIdempotents
 public import Mathlib.RingTheory.SimpleModule.Isotypic
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Modules.SemisimpleCancellation
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

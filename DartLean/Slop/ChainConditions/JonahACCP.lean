@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.ChainConditions.BassTheoremP
 
 @[expose] public section

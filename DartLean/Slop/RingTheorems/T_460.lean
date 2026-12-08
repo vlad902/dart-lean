@@ -5,7 +5,6 @@ public import DartLean.Slop.RingProperties.P_92.Def
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.QuasiFrobenius.Kasch
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

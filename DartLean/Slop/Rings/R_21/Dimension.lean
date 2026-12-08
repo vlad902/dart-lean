@@ -4,6 +4,7 @@ public import DartLean.Slop.Rings.R_21.Def
 public import DartLean.Slop.Rings.R_109.Cardinality
 public import DartLean.Slop.OreExtension.SkewPolynomialKrullDimOne
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

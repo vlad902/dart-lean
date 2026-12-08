@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.Injectivity.OsofskySmith
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

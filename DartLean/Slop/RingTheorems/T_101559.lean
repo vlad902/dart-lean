@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_54.Def
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.Completion.SelfInjectivePrincipalAdic
-public import Mathlib.RingTheory.UniqueFactorizationDomain.Ideal
 
 @[expose] public section
 

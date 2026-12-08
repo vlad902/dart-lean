@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Injectivity.Essential
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.NormNum.GCD

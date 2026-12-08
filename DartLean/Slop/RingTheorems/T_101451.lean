@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.FPF.DistributiveFPFColon
 public import DartLean.Slop.RingProperties.P_101.Def
-public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.RingProperties.P_162.Meta
-public import DartLean.Slop.Socle.SocleAtom
 
 @[expose] public section
 

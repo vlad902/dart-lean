@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Regular.StableRange
 
-public import Mathlib.LinearAlgebra.Matrix.Reindex
 
 
 /-!

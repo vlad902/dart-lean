@@ -3,16 +3,13 @@ module
 public import DartLean.RingProperties.P_66.Def
 public import DartLean.Slop.FPF.FPFAdicLayers
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.PIRPrimaryOre.Twist
 public import DartLean.Slop.Products.PiIndicatorBaer
 public import DartLean.Slop.RingTheorems.T_100122
 public import DartLean.Slop.RingTheorems.T_100278
 public import DartLean.Slop.RingTheorems.T_100328
 public import DartLean.Slop.RingTheorems.T_263
-public import DartLean.Slop.RingTheorems.T_471
 public import DartLean.Slop.RingTheorems.T_59
-public import Mathlib.RingTheory.Idempotents
 
 @[expose] public section
 

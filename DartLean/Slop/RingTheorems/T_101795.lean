@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Excellence.J2AlmostMaximalSeparation
 public import DartLean.Slop.Divisibility.ACCPOrder
 public import DartLean.Slop.RingProperties.P_88.Def
-public import Mathlib.RingTheory.LocalProperties.Basic
 
 @[expose] public section
 

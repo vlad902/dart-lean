@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.Rings.R_223.Entries
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Mathlib.RingTheory.PowerSeries.Order
-public import Mathlib.RingTheory.PowerSeries.NoZeroDivisors
 public import DartLean.Slop.RingTheorems.T_254
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import Mathlib.RingTheory.PowerSeries.Inverse

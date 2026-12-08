@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.Slop.Socle.MarkovMaxPICoreRing
-public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.PI.PISemiprimeNil
 public import DartLean.Slop.RingTheorems.T_10
 public import DartLean.Slop.RingTheorems.T_100262

@@ -9,14 +9,11 @@ public import DartLean.RingProperties.P_52.Def
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.Regular.VonNeumannRegular
 
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 import Mathlib.RingTheory.HopkinsLevitzki
 import TauCeti.RingTheory.Jacobson.Basic
-import TauCeti.RingTheory.LocalRing.Basic
 import TauCeti.RingTheory.StableRange.Semilocal
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 /-!
 # Stable range 1, unit-regular, clean and exchange rings

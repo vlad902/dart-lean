@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.FPF.PageSemiperfectFPF
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
-public import DartLean.Slop.Radicals.LocalRingBasic
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.RingTheorems.T_100630

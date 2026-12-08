@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Completion.LinearCompact
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.Filtration
-public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 public import TauCeti.RingTheory.Length
 
 @[expose] public section

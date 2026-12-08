@@ -1,10 +1,8 @@
 module
 
-public import DartLean.Slop.ChainConditions.ReducedRank
 public import DartLean.Slop.Distributive.OreDomainDistributive
 public import DartLean.Slop.Injectivity.VRingNoetherian
 public import DartLean.Slop.RingTheorems.T_10
-public import DartLean.Slop.RingTheorems.T_233
 public import DartLean.Slop.RingTheorems.T_100522
 
 @[expose] public section

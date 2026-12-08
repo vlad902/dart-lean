@@ -7,6 +7,7 @@ public import DartLean.Slop.CSContinuous.QuasiContinuousOrthogonalCorners
 public import DartLean.Slop.RingTheorems.T_239
 public import DartLean.Slop.RingTheorems.T_138
 public import DartLean.RingProperties.P_80.Def
+public import DartLean.Slop.CSContinuous.Continuous
 
 @[expose] public section
 

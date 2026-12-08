@@ -3,11 +3,9 @@ module
 public import DartLean.Slop.ChainConditions.BezoutACCPStarElement
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
 public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
-public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingProperties.P_88.Def
-public import DartLean.Slop.RingProperties.P_176.Def
 
 @[expose] public section
 

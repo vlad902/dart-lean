@@ -6,7 +6,6 @@ public import DartLean.Slop.Rings.R_165.Properties
 public import DartLean.Slop.Rings.R_100157.Def
 public import DartLean.Slop.NCAdicCompletion.Triangular
 public import DartLean.Slop.Rings.R_100081.Def
-public import DartLean.Slop.Rings.R_100229.KerrPowerSeriesOreWitness
 public import DartLean.Slop.Rings.R_101678.Def
 public import DartLean.Slop.RingRelations.MatrixPatterns
 

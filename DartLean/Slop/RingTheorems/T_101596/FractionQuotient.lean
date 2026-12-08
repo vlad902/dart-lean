@@ -1,7 +1,15 @@
 module
 
-public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
-public import DartLean.Slop.Modules.SimpleModuleDensity
+public import DartLean.Slop.Localization.GoldieQuotient
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.GroupTheory.GroupAction.Ring
+public import Mathlib.RingTheory.Ideal.BigOperators
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Polynomial.MvPolynomialEvalKernel
 public import DartLean.Slop.Localization.PrimeComplMonoid
-public import Mathlib.Data.Nat.Log
 public import Mathlib.RingTheory.Localization.AtPrime.Basic
 public import DartLean.Attributes
 

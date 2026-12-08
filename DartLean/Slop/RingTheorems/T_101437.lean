@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.Distributive.SerialHelpers
 public import DartLean.Slop.QuasiFrobenius.SemiprimaryINDualHelpers
 public import DartLean.Slop.RingProperties.P_11.Def

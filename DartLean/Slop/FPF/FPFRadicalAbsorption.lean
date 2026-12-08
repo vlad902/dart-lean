@@ -1,12 +1,9 @@
 module
 
-public import DartLean.Slop.FPF.FPFKaschHelpers
-public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import DartLean.Slop.RingTheorems.T_101449.InjectiveEndQuotient
 public import DartLean.Slop.ChainConditions.GoldieQuotientHelpers
-public import DartLean.Slop.FPF.FPFNoetherianOre
-public import DartLean.Slop.PI.PIRules
+public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
+public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section
 

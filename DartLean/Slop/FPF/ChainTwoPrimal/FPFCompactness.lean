@@ -4,7 +4,6 @@ public import DartLean.Slop.Radicals.FibredChainCore
 public import DartLean.Slop.Distributive.DistributiveChainTwoPrimal
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.FPF.FPFKaschHelpers
-public import DartLean.Slop.Annihilators.Annihilator
 
 @[expose] public section
 

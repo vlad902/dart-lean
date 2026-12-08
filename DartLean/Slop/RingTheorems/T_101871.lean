@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101252.ValuationN2DVR
 public import DartLean.Slop.CommutativeAlgebra.GoldmanNotDimTwo
-public import DartLean.Slop.Excellence.N2Japanese
 public import DartLean.Slop.Excellence.FiniteJ0ModelsCriteria
 public import DartLean.Slop.Excellence.NotJ2Constructions
 

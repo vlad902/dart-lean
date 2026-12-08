@@ -1,12 +1,9 @@
 module
 
-public import DartLean.Slop.FPF.BiregularTop
 public import DartLean.RingProperties.P_41.Def
 public import DartLean.Slop.FPF.PiRegularDefectLocalization
-public import DartLean.Slop.Regular.PiRegular
-public import DartLean.Slop.Regular.StableRange
-public import DartLean.Slop.RingTheorems.T_126
 public import DartLean.Slop.RingTheorems.T_378
+public import DartLean.Slop.FPF.FPFCharacterObstruction
 
 @[expose] public section
 

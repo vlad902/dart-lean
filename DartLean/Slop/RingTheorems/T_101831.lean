@@ -6,7 +6,6 @@ public import DartLean.Slop.Matrix.SkewMatrixSubsets
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.RingTheorems.T_100229
 public import DartLean.Slop.RingTheorems.T_100656
-public import DartLean.Slop.RingTheorems.T_136
 
 @[expose] public section
 

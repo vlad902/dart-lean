@@ -2,11 +2,8 @@ module
 
 public import DartLean.Slop.Excellence.J2NilradicalNilpotent
 public import DartLean.Slop.Modules.Coherent
-public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.RingTheorems.T_100656
 public import DartLean.Slop.RingProperties.P_85.Def
-public import Mathlib.RingTheory.Localization.Finiteness
-public import Mathlib.RingTheory.Noetherian.OfPrime
 
 @[expose] public section
 

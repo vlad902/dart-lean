@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Socle.MaxRingSemiArtinian
 public import DartLean.Slop.RingTheorems.T_563
 public import DartLean.Slop.RingProperties.P_47.Meta
-public import DartLean.Slop.PI.PIMatrixRegev
 
 @[expose] public section
 

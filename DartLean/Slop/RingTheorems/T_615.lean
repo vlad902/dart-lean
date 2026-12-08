@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.RingProperties.P_77.Def
-public import DartLean.Slop.ChainConditions.LocalIdempotents
 public import DartLean.Slop.Modules.PrincipalProjective
 public import DartLean.Slop.RingTheorems.T_59
 public import DartLean.Slop.RingTheorems.T_61

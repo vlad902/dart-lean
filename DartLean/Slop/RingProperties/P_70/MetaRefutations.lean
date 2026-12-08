@@ -7,12 +7,10 @@ public import DartLean.Slop.Rings.R_207.P_generated
 public import DartLean.Slop.Framework.LocalMetaProperty
 public import DartLean.Slop.RingTheorems.T_20
 public import DartLean.Slop.Rings.R_100210.Def
-public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Operations
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import Mathlib.RingTheory.Henselian
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.Completion.AdicCompletionEngines
@@ -21,7 +19,6 @@ public import Mathlib.Algebra.Module.StablyFree.Basic
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.Flat.TorsionFree
 public import Mathlib.RingTheory.Smooth.Flat
-public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 @[expose] public section
 

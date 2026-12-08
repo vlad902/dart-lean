@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.RingTheorems.T_100871
 public import DartLean.Slop.RingTheorems.T_100907
 public import DartLean.Slop.RingTheorems.T_100987.PIRCSDualHelpers

@@ -6,9 +6,7 @@ public import DartLean.Slop.Socle.Socle
 public import DartLean.Slop.Distributive.DistributiveUniform
 public import DartLean.Slop.Injectivity.Dieudonne
 public import DartLean.Slop.QuasiFrobenius.CountablePerfectHelpers
-public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
 public import DartLean.Slop.RingTheorems.T_100665
-public import DartLean.Slop.RingTheorems.T_100996
 public import DartLean.Slop.RingTheorems.T_101013
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_22.Def

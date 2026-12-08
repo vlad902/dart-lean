@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_181.P_70
 public import DartLean.Slop.Rings.R_181.Krull
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
-public import DartLean.Slop.Radicals.PrimeRadical
 
 @[expose] public section
 

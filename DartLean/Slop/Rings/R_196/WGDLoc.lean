@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_196.WGDFree
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Batteries.Linter.Basic
 public import Batteries.Linter.Misc
-public import DartLean.Slop.Radicals.RatHomCentral
 
 @[expose] public section
 

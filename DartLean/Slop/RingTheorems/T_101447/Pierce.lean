@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.DistribSIClosedCuts
 public import DartLean.Slop.RingTheorems.T_215
-public import DartLean.Slop.Injectivity.SelfInjective
-public import DartLean.RingProperties.P_76.Def
 
 @[expose] public section
 

@@ -1,8 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_160.Def
-public import DartLean.Slop.Framework.CenterMetaProperty
-public import DartLean.Slop.Matrix.CornerMetaProperty
 public import DartLean.Slop.Products.PiDomainFamilyProducts
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Completion.RegularCompletionIdeal

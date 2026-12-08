@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Injectivity.MininjectiveHelpers
 public import DartLean.Slop.Injectivity.SimpleInjectiveRules
 
 @[expose] public section

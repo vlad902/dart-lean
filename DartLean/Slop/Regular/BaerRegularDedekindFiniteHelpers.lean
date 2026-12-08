@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

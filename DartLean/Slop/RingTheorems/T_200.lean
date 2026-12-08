@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_92.Def
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 
 @[expose] public section

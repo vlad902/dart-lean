@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_33.Def
 public import DartLean.Slop.Rings.R_33.P_6
 public import DartLean.Ring
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
-public import Mathlib.Algebra.Polynomial.Reverse
 
 @[expose] public section
 

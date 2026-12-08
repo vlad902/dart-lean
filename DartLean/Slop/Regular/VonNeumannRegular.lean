@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.Algebra.Module.Projective
-public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.RingTheory.Nilpotent.Basic
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import Mathlib.Tactic.NoncommRing
 public import TauCeti.RingTheory.Idempotents.Primitive.Basic

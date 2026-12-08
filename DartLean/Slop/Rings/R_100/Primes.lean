@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_100.Def
-public import Mathlib.Algebra.MvPolynomial.Variables
-public import Mathlib.Algebra.CharZero.Infinite
 
 @[expose] public section
 

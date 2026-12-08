@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Socle.GoodearlBergmanSocle
 public import DartLean.Slop.Rings.R_82.Def
-public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.RingProperties.P_144.Def
 public import DartLean.Slop.Rings.R_82.Socle
 public import DartLean.RingProperties.P_149.Def

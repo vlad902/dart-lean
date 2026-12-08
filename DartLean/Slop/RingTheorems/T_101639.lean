@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101292
 public import DartLean.Slop.RingTheorems.T_146
-public import DartLean.Slop.RingTheorems.T_254
 public import DartLean.Slop.Matrix.MatrixFinTwo
 public import DartLean.Slop.ChainConditions.BezoutNilSupports
 

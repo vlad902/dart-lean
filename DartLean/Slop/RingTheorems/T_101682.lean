@@ -1,11 +1,8 @@
 module
 
 public import DartLean.Slop.Divisibility.PIRSocleFactor
-public import DartLean.Slop.Modules.QuotientModuleBridge
-public import DartLean.Slop.RingTheorems.T_100168
-public import DartLean.Slop.Socle.TopSimpleSocleFG
-public import DartLean.Slop.Socle.SocleAtom
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
+public import DartLean.Slop.CSContinuous.DualKaschQuasiContinuous
+public import DartLean.Slop.Socle.TopSimpleSocleHelpers
 
 @[expose] public section
 

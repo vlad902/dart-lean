@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_23.Def
-public import DartLean.Slop.RingProperties.P_118.Def
 public import DartLean.Slop.RingProperties.P_119.Def
 public import DartLean.Slop.RingProperties.P_133.Def
 public import DartLean.Slop.CommutativeAlgebra.NormalAscent

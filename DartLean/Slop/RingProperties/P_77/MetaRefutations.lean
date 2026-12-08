@@ -16,7 +16,6 @@ public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Data.EReal.Inv
 public import Mathlib.Data.Nat.Choose.Multinomial
 public import Mathlib.Geometry.Convex.ConvexSpace.Defs
-public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

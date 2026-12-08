@@ -1,25 +1,17 @@
 module
 
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.RingProperties.P_104.Meta
-public import DartLean.Slop.Divisibility.PIRNIDecomposition
-public import DartLean.Slop.RingProperties.P_31.Meta
 public import DartLean.Slop.RingProperties.P_39.Meta
-public import DartLean.Slop.RingProperties.P_67.Meta
 public import DartLean.Slop.RingTheorems.T_100
 public import DartLean.Slop.RingTheorems.T_100232
 public import DartLean.Slop.RingTheorems.T_100282
 public import DartLean.Slop.RingTheorems.T_100908
 public import DartLean.Slop.RingTheorems.T_101304
-public import DartLean.Slop.RingTheorems.T_157
 public import DartLean.Slop.RingTheorems.T_458
-public import DartLean.Slop.RingTheorems.T_101377
 public import DartLean.Slop.RingTheorems.T_100559
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
 public import DartLean.Slop.RingTheorems.T_593
 public import DartLean.Slop.RingTheorems.T_100382
-public import DartLean.Slop.QuasiFrobenius.PFRing
 public import DartLean.Slop.Duo.DuoINAnn
 
 @[expose] public section

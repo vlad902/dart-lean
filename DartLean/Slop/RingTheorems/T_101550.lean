@@ -5,7 +5,6 @@ public import DartLean.Slop.CSContinuous.QuasiContinuousSemiperfect
 public import DartLean.Slop.ChainConditions.PFSemilocal
 public import DartLean.Slop.RingProperties.P_25.Meta
 public import DartLean.Slop.RingTheorems.T_100191
-public import DartLean.Slop.Regular.StableRange
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.RingProperties.P_11.Def

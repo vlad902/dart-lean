@@ -9,7 +9,6 @@ public import DartLean.Slop.Matrix.CornerZero
 public import DartLean.Slop.PowerSeries.PowerSeriesPrincipal
 public import DartLean.Slop.Rings.R_1.ULift
 public import Mathlib.Data.EReal.Inv
-public import Mathlib.Tactic.ENatToNat
 public import Mathlib.Analysis.Normed.Group.Basic
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.Topology.Algebra.InfiniteSum.Order

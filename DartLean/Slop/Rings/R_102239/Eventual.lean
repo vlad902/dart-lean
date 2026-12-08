@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.Distributive.DistributiveSemiprimeSquareZero
 
 @[expose] public section

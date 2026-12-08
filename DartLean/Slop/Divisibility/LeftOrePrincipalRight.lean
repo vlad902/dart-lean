@@ -5,7 +5,6 @@ public import Mathlib.Algebra.Group.Units.Opposite
 public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
 public import DartLean.Slop.Radicals.PrimitiveRing
 public import DartLean.RingProperties.P_69.Def
-public import Mathlib.RingTheory.Artinian.Module
 public import DartLean.Slop.Divisibility.PIRJohnson
 
 @[expose] public section

@@ -6,7 +6,6 @@ public import DartLean.Slop.RingProperties.P_177.Def
 public import DartLean.Slop.Socle.LoewySeries
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.RingTheorems.T_555
-public import Mathlib.RingTheory.Idempotents
 public import DartLean.Slop.Annihilators.Singular
 
 import TauCeti.RingTheory.Jacobson.MulOpposite

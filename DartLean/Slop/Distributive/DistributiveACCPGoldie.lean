@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
 public import DartLean.Slop.RingProperties.P_36.Meta
-public import DartLean.Slop.Distributive.ChainACCP
-public import DartLean.Slop.Distributive.DistributiveCrossNoetherian
 public import DartLean.Slop.RingTheorems.T_461
 public import DartLean.Slop.RingTheorems.T_116
 public import DartLean.Slop.RingProperties.P_109.Meta

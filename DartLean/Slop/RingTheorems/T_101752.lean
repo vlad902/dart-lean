@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101750
-public import DartLean.Slop.RingTheorems.T_552
 public import DartLean.Slop.Socle.VRingSimpleInjective
 
 @[expose] public section

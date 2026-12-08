@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.Algebra.SkewPolynomial.Basic
 public import TauCeti.Algebra.OreExtension.SkewPolynomial
 
 @[expose] public section

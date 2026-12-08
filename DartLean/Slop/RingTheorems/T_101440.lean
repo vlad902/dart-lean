@@ -4,9 +4,7 @@ public import DartLean.Slop.RingTheorems.T_101441
 public import DartLean.Slop.RingTheorems.T_101440.PrincipalMaximal
 public import DartLean.Slop.RingTheorems.T_606
 public import DartLean.Slop.RingTheorems.T_207
-public import DartLean.Slop.ChainConditions.GoldieBezoutSymmetry
 public import DartLean.Slop.RingTheorems.T_101325
-public import DartLean.Slop.RingProperties.P_24.Meta
 
 @[expose] public section
 

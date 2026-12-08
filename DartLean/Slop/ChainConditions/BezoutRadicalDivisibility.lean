@@ -1,7 +1,16 @@
 module
 
-public import DartLean.Slop.Divisibility.BezoutSemiperfectCompressible
 public import DartLean.Slop.RingProperties.P_88.Def
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.RingTheory.PrincipalIdealDomain
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NormNum.GCD
+public import Mathlib.Tactic.Positivity.Finset
+public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

@@ -1,6 +1,12 @@
 module
 
-public import DartLean.Slop.Regular.AbelianLiftRadHelpers
+public import DartLean.Slop.RingProperties.P_110.Def
+public import DartLean.Slop.RingProperties.P_26.Def
+public import DartLean.Slop.RingProperties.P_48.Def
+public import DartLean.Slop.RingProperties.P_7.Def
+public import Mathlib.CategoryTheory.Category.Init
+public import TauCeti.RingTheory.Idempotents.Primitive.Basic
+public import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
 

@@ -1,18 +1,14 @@
 module
 
 public import DartLean.Slop.ChainConditions.LocalIdempotents
-public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.RingProperties.P_25.Def
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingProperties.P_82.Def
-public import DartLean.Slop.RingProperties.P_97.Def
 public import TauCeti.RingTheory.CentralIdempotent
 public import TauCeti.RingTheory.Ideal.Primitive
 public import TauCeti.RingTheory.Idempotents.Corner.Jacobson
-public import TauCeti.RingTheory.Jacobson.Semilocal
-public import TauCeti.RingTheory.Jacobson.Semiperfect
 
 
 @[expose] public section

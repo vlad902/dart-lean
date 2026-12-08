@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.PowerSeries.SkewPowerSeries
-public import Mathlib.RingTheory.OreLocalization.Ring
-public import Mathlib.RingTheory.OreLocalization.OreSet
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 
 @[expose] public section

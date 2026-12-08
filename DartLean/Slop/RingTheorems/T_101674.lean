@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101673
 public import DartLean.Slop.FPF.FPFPiRegular
-public import DartLean.Slop.PI.PISemiprimeNil
 public import DartLean.Slop.RingTheorems.T_100101
 public import DartLean.Slop.RingTheorems.T_100165
 public import DartLean.Slop.RingTheorems.T_150

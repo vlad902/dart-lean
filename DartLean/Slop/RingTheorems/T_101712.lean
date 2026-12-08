@@ -3,9 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.RingProperties.P_97.Def
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Localization.OreOfRegularUnits
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 
 @[expose] public section
 

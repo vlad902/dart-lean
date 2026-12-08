@@ -1,14 +1,11 @@
 module
 
 public import DartLean.Slop.RingProperties.P_161.Def
-public import DartLean.Slop.Framework.CenterMetaProperty
-public import DartLean.Slop.Matrix.CornerMetaProperty
 public import DartLean.Slop.Products.PiDomainFamilyProducts
 public import DartLean.Slop.Framework.LocalStalkEngines
 public import DartLean.Slop.Completion.AdicCompletionEngines
 public import Mathlib.Combinatorics.Matroid.Init
 public import Mathlib.RingTheory.Henselian
-public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 @[expose] public section
 

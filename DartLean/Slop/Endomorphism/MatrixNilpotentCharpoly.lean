@@ -1,8 +1,14 @@
 module
 
-public import DartLean.Slop.Endomorphism.OperatorRingSubsets
 public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
-public import Mathlib.Algebra.Polynomial.Coeff
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Tactic.Positivity.Finset
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
 
 /-! # Nilpotent matrices over a reduced commutative ring via the characteristic polynomial
 

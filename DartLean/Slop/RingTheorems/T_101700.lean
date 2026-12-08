@@ -1,9 +1,10 @@
 module
 
-public import DartLean.Slop.Annihilators.SquareFreeMcCoy
 public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.RingProperties.P_42.Def
+public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
+public import DartLean.Slop.RingProperties.P_156.Def
 
 @[expose] public section
 

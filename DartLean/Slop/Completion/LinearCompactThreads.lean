@@ -1,10 +1,10 @@
 module
 
 public import DartLean.Slop.Completion.LinearCompact
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
 public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.RingProperties.P_88.Def
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
+public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

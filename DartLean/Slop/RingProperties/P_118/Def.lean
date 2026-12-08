@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperty
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 public import DartLean.RingProperties.P_111.Def -- `isMulCommutative_ulift_iff`
 public import TauCeti.RingTheory.Localization.Normal
 

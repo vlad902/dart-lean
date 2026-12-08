@@ -1,10 +1,10 @@
 module
 
-public import Mathlib.RingTheory.Idempotents
 public import TauCeti.RingTheory.Idempotents.Projective
 public import TauCeti.RingTheory.Jacobson.LeftPerfect
 public import DartLean.Slop.Modules.Superfluous
 public import TauCeti.Algebra.Module.ProjectiveCover.Basic
+public import DartLean.Slop.Radicals.TNilpotent
 
 @[expose] public section
 

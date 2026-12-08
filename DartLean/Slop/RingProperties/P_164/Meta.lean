@@ -10,7 +10,6 @@ public import DartLean.Slop.Completion.AdicCompletionLinearlyCompact
 public import DartLean.Slop.RingTheorems.T_531
 public import DartLean.Slop.Framework.ZeroRingWitness
 public import Mathlib.Data.Nat.Choose.Multinomial
-public import TauCeti.RingTheory.Valuation.ValuationRing.Basic
 
 @[expose] public section
 

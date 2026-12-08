@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingTheorems.T_100278
-public import DartLean.Slop.Injectivity.Essential
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 public import DartLean.Slop.RingProperties.P_157.Def
 public import DartLean.Slop.RingTheorems.T_460
 

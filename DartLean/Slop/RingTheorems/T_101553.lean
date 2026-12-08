@@ -3,14 +3,10 @@ module
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.Completion.HenselianGRingCompletion
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Excellence.N2Japanese
 public import DartLean.Slop.RingProperties.P_143.Def
 public import DartLean.Slop.RingTheorems.T_101553.Normal
-public import Mathlib.RingTheory.Finiteness.Cardinality
-public import Mathlib.RingTheory.HopkinsLevitzki
 public import Mathlib.RingTheory.LocalRing.Length
 public import Mathlib.RingTheory.LocalRing.Quotient
-public import Mathlib.RingTheory.Localization.Integer
 public import Mathlib.RingTheory.OrderOfVanishing.Basic
 public import TauCeti.RingTheory.AdicCompletion.Finite
 public import TauCeti.RingTheory.Henselian.Basic

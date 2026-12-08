@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_196.WGDLoc
 public import DartLean.Slop.Dimension.TwoStepFlatChain
 public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
 public import DartLean.Slop.Rings.R_196.Specialize
-public import DartLean.Slop.Radicals.RatHomCentral
 
 @[expose] public section
 

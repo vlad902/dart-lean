@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101870.Chart
 public import DartLean.Slop.RingProperties.P_120.Def
-public import DartLean.Slop.RingProperties.P_142.Def
-public import DartLean.Slop.Excellence.FiniteJ0ModelsCriteria
 public import DartLean.Slop.Excellence.J2LocalDomainCone
 
 @[expose] public section

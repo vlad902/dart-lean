@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.Algebra.Ring.Pi
-public import Mathlib.Algebra.Ring.Subring.Basic
 public import TauCeti.Algebra.Subalgebra.Center
 
 /-! # Center of a product ring

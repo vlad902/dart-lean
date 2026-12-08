@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.PI.PIChainDomainCentralCutoff
-public import DartLean.Slop.Radicals.JacobsonQuasiRegular
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

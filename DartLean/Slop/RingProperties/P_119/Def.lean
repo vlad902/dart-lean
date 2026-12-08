@@ -1,11 +1,7 @@
 module
 
-public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
-public import DartLean.RingProperty
 public import DartLean.Slop.Completion.AdicCompletion
-public import DartLean.RingProperties.P_111.Def -- `isMulCommutative_ulift_iff`
 public import DartLean.Slop.RingProperties.P_118.Def
-public import TauCeti.RingTheory.Localization.Normal
 
 @[expose] public section
 

@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_157.Def
+public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

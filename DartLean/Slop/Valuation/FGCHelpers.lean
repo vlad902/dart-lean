@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Completion.AdicCompletionFGC
 public import DartLean.Slop.Completion.AdicCompletionQF
 public import DartLean.Slop.Valuation.ValuationSelfInjective
-public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.RingTheorems.T_100118
 public import DartLean.Slop.Distributive.QRingRefutations
 public import DartLean.Slop.RingTheorems.T_414

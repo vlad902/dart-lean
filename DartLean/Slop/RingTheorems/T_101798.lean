@@ -7,8 +7,6 @@ public import DartLean.Slop.RingProperties.P_78.Meta
 public import DartLean.Slop.Socle.ModuleSocle
 public import DartLean.Slop.Socle.ReversibleSocleMirror
 public import DartLean.Slop.RingTheorems.T_29
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.RingTheory.FiniteLength
 
 /-! # Reversibility and finite cogeneration give essential socle on the other side
 

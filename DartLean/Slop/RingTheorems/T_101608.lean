@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.ChainConditions.GinnMoss
 public import DartLean.Slop.Dimension.KrullDeviation
 public import DartLean.Slop.PI.CauchonFBN
 public import DartLean.Slop.RingTheorems.T_100072
 public import DartLean.Slop.RingTheorems.T_49
-public import Mathlib.RingTheory.Length
 
 @[expose] public section
 

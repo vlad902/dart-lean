@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.Divisibility.LeftPIRCoherent
-public import DartLean.Slop.NewMetaProperties.MP_100001
-public import DartLean.Slop.RingTheorems.T_231
-public import DartLean.Slop.RingTheorems.T_256
 
 @[expose] public section
 

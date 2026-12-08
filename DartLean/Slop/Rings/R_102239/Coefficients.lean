@@ -1,8 +1,8 @@
 module
 
 public import Mathlib.FieldTheory.RatFunc.IntermediateField
-public import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 public import Mathlib.RingTheory.Valuation.LocalSubring
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

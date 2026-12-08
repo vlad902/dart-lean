@@ -1,11 +1,7 @@
 module
 
 public import DartLean.Slop.PI.PISemisimpleFiniteCenter
-public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.RingTheorems.T_101458.Filtration
-public import DartLean.Slop.RingTheorems.T_115
-public import Mathlib.RingTheory.Artinian.Module
-public import Mathlib.RingTheory.Finiteness.Cardinality
 
 @[expose] public section
 

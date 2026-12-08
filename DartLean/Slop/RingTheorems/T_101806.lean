@@ -5,7 +5,6 @@ public import DartLean.Slop.ChainConditions.PFSymmetry
 public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_86.Def
-public import Mathlib.LinearAlgebra.Finsupp.Span
 
 @[expose] public section
 

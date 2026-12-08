@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import Mathlib.RingTheory.SimpleModule.InjectiveProjective
 
 @[expose] public section
 

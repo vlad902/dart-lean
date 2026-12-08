@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.QuasiFrobenius.JohnsRing
 public import DartLean.Slop.Socle.MarkovMaxPI
-public import DartLean.Slop.Socle.VRing
 public import DartLean.Slop.RingProperties.P_148.Def
 public import DartLean.Slop.RingTheorems.T_100661
 public import DartLean.Slop.RingTheorems.T_101413

@@ -1,9 +1,9 @@
 module
 
 public import DartLean.Slop.Polynomial.ShiftField
-public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.Idealization.SkewSquareZero
 public import DartLean.Attributes
+public import TauCeti.Algebra.OreExtension.SkewPolynomial
 
 @[expose] public section
 

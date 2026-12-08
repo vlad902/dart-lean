@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_40.Def
 public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.Annihilators.LocalQuasiDuoMcCoy
 public import DartLean.Slop.Distributive.DistributivePiRegularHelpers

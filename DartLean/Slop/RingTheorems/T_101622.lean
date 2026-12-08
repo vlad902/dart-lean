@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.ChainConditions.BezoutNilSupports
 public import DartLean.Slop.ChainConditions.BezoutGoldieNilKernel
-public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Socle.MarkovMaxPICoreRing
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.RingProperties.P_67.Def

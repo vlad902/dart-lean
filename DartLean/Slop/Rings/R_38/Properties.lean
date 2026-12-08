@@ -4,6 +4,7 @@ public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Rings.R_38.Def
 public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
 public import DartLean.Slop.PI.PICommutatorSquare
+public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 
 @[expose] public section
 

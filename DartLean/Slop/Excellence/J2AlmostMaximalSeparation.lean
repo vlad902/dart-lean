@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Completion.AlmostMaximalDomain
 public import DartLean.Slop.Excellence.J2LinearlyCompactDomain
-public import DartLean.Slop.RingProperties.P_134.Meta
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Matrix.CornerMorita
-public import DartLean.Slop.Socle.Brauer
 
 @[expose] public section
 

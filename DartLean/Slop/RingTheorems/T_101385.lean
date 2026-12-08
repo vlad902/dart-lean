@@ -8,7 +8,6 @@ public import DartLean.Slop.RingTheorems.T_162
 public import DartLean.Slop.RingTheorems.T_106
 public import DartLean.Slop.RingTheorems.T_49
 public import DartLean.Slop.RingTheorems.T_221
-public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.RingTheorems.T_101515
 public import DartLean.Slop.RingTheorems.T_101202
 public import DartLean.Slop.RingTheorems.T_551
@@ -17,7 +16,6 @@ public import DartLean.Slop.RingTheorems.T_100171
 public import DartLean.Slop.Distributive.BezoutPInjSerial
 public import DartLean.Slop.RingTheorems.T_100353
 public import DartLean.Slop.PIRPrimaryOre.Basic
-public import DartLean.Slop.RingTheorems.T_100738
 public import DartLean.Slop.RingTheorems.T_606
 
 @[expose] public section

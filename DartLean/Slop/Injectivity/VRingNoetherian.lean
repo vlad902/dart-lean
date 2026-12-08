@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.RingProperties.P_75.Def
-public import Mathlib.RingTheory.Noetherian.Basic
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101026.SemiperfectFPFCS
-public import DartLean.Slop.RingProperties.P_110.Meta
 
 @[expose] public section
 

@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.CSContinuous.QuasiContinuousTypes
-public import DartLean.Slop.CSContinuous.Continuous
-public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import Mathlib.Algebra.Group.Units.Basic
 
 @[expose] public section
 

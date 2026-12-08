@@ -9,6 +9,9 @@ public import DartLean.Slop.RingTheorems.T_97
 public import DartLean.Slop.RingProperties.P_155.Meta
 public import DartLean.Slop.RingProperties.P_34.Meta
 public import DartLean.Slop.Annihilators.ArmendarizAbelian
+public import DartLean.Slop.Divisibility.PIRNIDecomposition
+public import DartLean.Slop.FPF.FPFNoetherianSemiprime
+public import DartLean.Slop.TauCetiBridge.Semiperfect
 
 @[expose] public section
 

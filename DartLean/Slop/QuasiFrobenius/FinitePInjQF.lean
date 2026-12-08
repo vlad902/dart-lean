@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.FiniteLocalRing
 public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
 @[expose] public section
 

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Annihilators.HereditaryBaerOrthFinite
 public import DartLean.Slop.Annihilators.Rickart
 public import DartLean.Slop.Regular.VonNeumannRegular
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 
 @[expose] public section

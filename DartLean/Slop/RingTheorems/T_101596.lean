@@ -5,6 +5,8 @@ public import DartLean.Slop.NCAdicCompletion.Op
 public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 public import DartLean.Slop.RingTheorems.T_263
 public import DartLean.Slop.RingTheorems.T_274
+public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
+public import DartLean.Slop.Modules.SimpleModuleDensity
 
 @[expose] public section
 
