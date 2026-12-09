@@ -697,3 +697,30 @@ theorem T_101780_mirror : P_7 R ∧ P_148.right R → P_21 R :=
     (T_101780 (R := Rᵐᵒᵖ) ⟨P_7.symmetric hBaer, hMax⟩)
 
 end DartLean
+
+namespace DartLean.BaerMax
+
+universe u
+
+variable {R : Type u} [Ring R]
+
+namespace Flag
+
+variable (F : Flag R) {I : Ideal R} [I.IsTwoSided]
+
+/-- The glued element of `exists_pow_escape`, with the nonzero extreme entries of its powers
+recorded explicitly: for each `k` some entry `layer (i + (k+1)) * a ^ (k+1) * layer i` is nonzero. -/
+theorem exists_pow_entry (hBaer : P_7 R)
+    (hF : ∀ n x, x ∈ powerAnn I n ↔ x * F.e n = x)
+    (hstrict : StrictMono (powerAnn I)) :
+    ∃ a ∈ F.diagonalKernel, ∀ k : ℕ, ∃ i : ℕ,
+      F.layer (i + (k + 1)) * a ^ (k + 1) * F.layer i ≠ 0 := by
+  obtain ⟨c, hL, hR, hpath⟩ := F.exists_arrows hF hstrict
+  obtain ⟨a, ha, hc⟩ := F.glue_adjacent hBaer c hL hR
+  refine ⟨a, ha, fun k => ⟨blockStart k, ?_⟩⟩
+  rw [← F.path_eq_entry ha hc _ _ (Nat.succ_ne_zero _)]
+  exact hpath k
+
+end Flag
+
+end DartLean.BaerMax

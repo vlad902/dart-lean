@@ -47,7 +47,7 @@ private theorem orth_span_of_sqFree_central {e f : R} (he : IsIdempotentElem e)
       ((Semigroup.mem_center_iff.mp hc y).trans hey)
   exact hsq X Y hXe hYe ((IsIdempotentElem.isCompl_span_singleton_one_sub hf).disjoint.mono hX hY) hXY
 
-private theorem injective_corner_of_relInj {v : R} (hv : IsIdempotentElem v)
+theorem injective_corner_of_relInj {v : R} (hv : IsIdempotentElem v)
     (hc : v ∈ Set.center R)
     (hqi : RelInj (Ideal.span {v}) (Ideal.span {v})) :
     Module.Injective hv.Corner hv.Corner := by
@@ -91,7 +91,7 @@ private theorem injective_corner_of_relInj {v : R} (hv : IsIdempotentElem v)
   rw [← mul_assoc, Corner.val_mul hv x]
   exact hg
 
-private theorem cornerCenter_of_central_corner {v f : R}
+theorem cornerCenter_of_central_corner {v f : R}
     (hv : IsIdempotentElem v) (hc : v ∈ Set.center R)
     (hC : P_144 hv.Corner)
     (hf : IsIdempotentElem f) (hfv : f * v = f) :

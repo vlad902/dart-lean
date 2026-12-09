@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,91) AND ring_deduced("has",2,104) AND ring_deduced("has",0,37) AND ring_deduced("has",3,100)
+concs: ring_deduced("has",0,23)
+readable: ring is dual on the left AND ring is distributive on the left AND ring is strongly connected AND ring has nonzero right socle ===> ring is local
+symmetric: false
+variety: 0

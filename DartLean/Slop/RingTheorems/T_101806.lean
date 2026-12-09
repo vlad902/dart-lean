@@ -23,11 +23,11 @@ open DistributiveUniformDim
 
 variable {R : Type*} [Ring R]
 
-private def MaxAnn (P : Ideal R) : Prop :=
+def MaxAnn (P : Ideal R) : Prop :=
   ∃ x : R, x ≠ 0 ∧ P = leftAnnihilator {x} ∧
     ∀ y : R, y ≠ 0 → P ≤ leftAnnihilator {y} → leftAnnihilator {y} ≤ P
 
-private theorem exists_maxAnn (hacc : WellFoundedGT {I : Ideal R // ∃ X : Set R, I = leftAnnihilator X})
+theorem exists_maxAnn (hacc : WellFoundedGT {I : Ideal R // ∃ X : Set R, I = leftAnnihilator X})
     {x : R} (hx : x ≠ 0) : ∃ P : Ideal R, MaxAnn P ∧ leftAnnihilator {x} ≤ P := by
   let A : Set {I : Ideal R // ∃ X : Set R, I = leftAnnihilator X} :=
     {I | ∃ y : R, y ≠ 0 ∧ I.val = leftAnnihilator {y} ∧ leftAnnihilator {x} ≤ I.val}
@@ -38,7 +38,7 @@ private theorem exists_maxAnn (hacc : WellFoundedGT {I : Ideal R // ∃ X : Set 
   let Q : {I : Ideal R // ∃ X : Set R, I = leftAnnihilator X} := ⟨leftAnnihilator {z}, {z}, rfl⟩
   exact hP (y := Q) ⟨z, hz, rfl, hxp.trans hle⟩ hle
 
-private theorem maxAnn_mul (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P)
+theorem maxAnn_mul (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P)
     {x : R} (hPx : P = leftAnnihilator {x}) {b : R} (hb : b ∉ P) :
     leftAnnihilator {b * x} = P := by
   have hb₀ : b * x ≠ 0 := fun h => hb (hPx ▸ mem_leftAnnihilator_singleton.mpr h)
@@ -50,7 +50,7 @@ private theorem maxAnn_mul (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P)
   obtain ⟨y, hy, he, hmax⟩ := hP
   exact le_antisymm (hmax _ hb₀ hle) hle
 
-private theorem maxAnn_isCP (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P) :
+theorem maxAnn_isCP (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P) :
     IsCP (P : Set R) := by
   obtain ⟨x, hx, rfl, hmax⟩ := hP
   have hp : MaxAnn (leftAnnihilator ({x} : Set R)) := ⟨x, hx, rfl, hmax⟩
@@ -68,7 +68,7 @@ private theorem maxAnn_isCP (hsc : P_32 R) {P : Ideal R} (hP : MaxAnn P) :
       rw [← maxAnn_mul hsc hp rfl hb]
       exact mem_leftAnnihilator_singleton.mpr ha
 
-private theorem maxAnn_antichain {P Q : Ideal R} (hP : MaxAnn P) (hQ : MaxAnn Q)
+theorem maxAnn_antichain {P Q : Ideal R} (hP : MaxAnn P) (hQ : MaxAnn Q)
     (hle : P ≤ Q) : P = Q := by
   obtain ⟨_, _, _, hmax⟩ := hP
   obtain ⟨y, hy, rfl, _⟩ := hQ
@@ -127,14 +127,19 @@ private theorem finite_maxAnn (hsc : P_32 R) (h85 : P_85.left R) :
   rw [← hb, maxAnn_mul hsc (hP i) (hxP i) hbi] at hdz
   exact False.elim (hdi hdz)
 
-@[dart_ring_theorem]
-theorem T_101806 : P_86.left R ∧ P_32 R ∧ P_83.right R → P_81.left R := by
-  rintro ⟨⟨h85, hacc⟩, hsc, hco⟩
+/-- The final Kasch step: a finite family of completely prime maximal annihilators covering the
+nonunits gives left Kasch, using right co-Hopfianity. Shared by `T_101806`–`T_101808`. -/
+theorem p81_left_of_finite_maxAnn
+    (hfin : Set.Finite {P : Ideal R | MaxAnn P})
+    (hsc : P_32 R)
+    (hacc : WellFoundedGT {I : Ideal R // ∃ X : Set R, I = leftAnnihilator X})
+    (hco : P_83.right R) : P_81.left R := by
   classical
   have hco' (a : R) (ha : ∀ b : R, a * b = 0 → b = 0) : IsUnit a := by
-    have hu := hco (MulOpposite.op a) (fun b hb => MulOpposite.unop_injective (ha _ (congrArg MulOpposite.unop hb)))
+    have hu := hco (MulOpposite.op a)
+      (fun b hb => MulOpposite.unop_injective (ha _ (congrArg MulOpposite.unop hb)))
     exact hu.unop
-  let F : Finset (Set R) := ((finite_maxAnn hsc h85).toFinset).image fun P : Ideal R => (P : Set R)
+  let F : Finset (Set R) := hfin.toFinset.image fun P : Ideal R => (P : Set R)
   have hF {Q : Set R} (hQ : Q ∈ F) : ∃ P : Ideal R, MaxAnn P ∧ (P : Set R) = Q := by
     obtain ⟨P, hP, rfl⟩ := Finset.mem_image.mp hQ
     exact ⟨P, (Set.Finite.mem_toFinset _).mp hP, rfl⟩
@@ -160,6 +165,11 @@ theorem T_101806 : P_86.left R ∧ P_32 R ∧ P_83.right R → P_81.left R := by
     exact haf _ hPF (hle (mem_leftAnnihilator_singleton.mpr hax))
   obtain ⟨P, ⟨x, hx, rfl, _⟩, hle⟩ := hsome
   exact ⟨x, hx, fun a ha => mem_leftAnnihilator_singleton.mp (hle ha)⟩
+
+@[dart_ring_theorem]
+theorem T_101806 : P_86.left R ∧ P_32 R ∧ P_83.right R → P_81.left R := by
+  rintro ⟨⟨h85, hacc⟩, hsc, hco⟩
+  exact p81_left_of_finite_maxAnn (finite_maxAnn hsc h85) hsc hacc hco
 
 /-- The opposite-ring form of `T_101806`. -/
 theorem T_101806_right : P_86.right R ∧ P_32 R ∧ P_83.left R → P_81.right R :=

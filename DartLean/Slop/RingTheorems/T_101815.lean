@@ -61,13 +61,8 @@ theorem T_101815 : P_91.left R ∧ P_104.right R → P_107.right R := by
   have hsSpan : Ideal.span {s} = S := CSRegSocle.span_eq_of_isAtom hAtom hsS hs0
   have hsAtom : IsAtom (Ideal.span {s} : Ideal Rᵐᵒᵖ) := hsSpan ▸ hAtom
   have hpinj := T_475 hdual
-  have hsLeft : IsAtom (Ideal.span {s.unop} : Ideal R) := by
-    refine MinInjKasch.isAtom_span_of_forall (fun h => hs0 (unop_injective h)) fun a ha => ?_
-    have ha' : s * op a ≠ 0 := fun h => ha (congrArg unop h)
-    obtain ⟨c, hc⟩ := MinInjKasch.eq_mul_mul_of_isAtom (MinInjKasch.minInjective_of_P_95 hpinj)
-      hsAtom ha'
-    refine ⟨c.unop, ?_⟩
-    exact (by simpa [op_mul] using congrArg unop hc.symm)
+  have hsLeft : IsAtom (Ideal.span {s.unop} : Ideal R) :=
+    MinInjKasch.isAtom_unop_of_isAtom (MinInjKasch.minInjective_of_P_95 hpinj) hsAtom
   have hsSoc : op s.unop ∈ Ring.socle Rᵐᵒᵖ := by
     rw [op_unop]
     exact (TauCeti.le_socle hs) hsS

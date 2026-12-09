@@ -1,0 +1,11 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",0,23) AND ring_deduced("has",0,21)
+hyps: ring_deduced("has",2,88) AND ring_deduced("has",3,89) AND ring_deduced("has",3,105) AND
+  ring_deduced("has",3,100)
+readable: ring has ACC principal on the left AND ring has ACC annihilator on the right AND ring is
+  uniform on the right AND ring has nonzero socle on the right ===> ring is local AND ring has
+  nilpotent radical
+symmetric: false
+variety: 0

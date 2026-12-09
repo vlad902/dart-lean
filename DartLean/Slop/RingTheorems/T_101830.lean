@@ -23,23 +23,6 @@ open MulOpposite LinearCompactThreads
 
 variable {R : Type*} [Ring R]
 
-private theorem false_of_right_radical_chain (hacc : P_88.right R) (a c : ℕ → R)
-    (ha : a 0 ≠ 0) (hc : ∀ n, c n ∈ Ring.jacobson R)
-    (hstep : ∀ n, a n = a (n + 1) * c n) : False := by
-  refine false_of_radical_chain (R := Rᵐᵒᵖ) hacc (op ∘ a) (op ∘ c) (by simpa)
-    (fun n => TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr (hc n)) ?_
-  exact fun n => congrArg op (hstep n)
-
-private theorem not_isUnit_of_transport (hacc : P_88.right R) {p b d : R}
-    (hp : p ≠ 0) (hb : b ∈ Ring.jacobson R) (he : p * b = d * p) : ¬ IsUnit d := by
-  rintro ⟨u, rfl⟩
-  let a (n : ℕ) := (↑u⁻¹ : R) ^ n * p
-  apply false_of_right_radical_chain hacc a (fun _ => b) (by simpa [a]) (fun _ => hb)
-  intro n
-  change (↑u⁻¹ : R) ^ n * p = ((↑u⁻¹ : R) ^ (n + 1) * p) * b
-  rw [mul_assoc, he, pow_succ, mul_assoc ((↑u⁻¹ : R) ^ n), ← mul_assoc (↑u⁻¹ : R),
-    Units.inv_mul, one_mul]
-
 private theorem false_of_left_radical_chain [IsLocalRing R] (hduo : P_84.left R)
     (hacc : P_88.right R) (hlc : P_170.left R) (a b : ℕ → R) (ha₀ : a 0 ≠ 0)
     (hbJ : ∀ n, b n ∈ Ring.jacobson R) (hb : ∀ n, b n * a (n + 1) = a n) : False := by

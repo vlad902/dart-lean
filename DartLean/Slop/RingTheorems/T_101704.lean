@@ -66,7 +66,7 @@ private theorem leftSocle_le_right (hfpf : P_79.left R) (hess : P_101.right R) :
 
 /-- Extend a cyclic-image map whose image generator lies in a simple right ideal
 contained in the domain. -/
-private theorem extends_of_simple_right (hfpf : P_79.left R) {T : Ideal R}
+theorem extends_of_simple_right (hfpf : P_79.left R) {T : Ideal R}
     (f : T →ₗ[R] R) (J : Ideal Rᵐᵒᵖ) (hJ : IsAtom J)
     (hT : ∀ a ∈ J, unop a ∈ T)
     (x₀ : T) (hf : op (f x₀) ∈ J) (hx₀ : f x₀ ≠ 0) (hcyc : ∀ t, f t ∈ Ideal.span {f x₀}) :

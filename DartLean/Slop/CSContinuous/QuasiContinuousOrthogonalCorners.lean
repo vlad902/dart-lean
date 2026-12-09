@@ -19,7 +19,7 @@ open QuasiContIC QCTypes
 
 variable {R : Type u} [Ring R]
 
-private theorem orth_symm {A B : Ideal R} (h : Orth A B) : Orth B A := by
+theorem orth_symm {A B : Ideal R} (h : Orth A B) : Orth B A := by
   rintro U V hU hV ⟨e⟩
   exact eq_bot_of_equiv_bot e (h V U hV hU ⟨e.symm⟩)
 

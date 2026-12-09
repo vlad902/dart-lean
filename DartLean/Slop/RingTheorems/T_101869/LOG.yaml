@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,64)
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",0,11) AND ring_dim_deduced("1",0,1)
+readable: ring is J-2 AND ring is semiprime AND has Krull dimension (classical) 1 ===> ring is Noetherian on the left
+symmetric: false
+variety: 0

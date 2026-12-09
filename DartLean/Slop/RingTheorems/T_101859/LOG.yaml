@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,3)
+hyps: ring_deduced("has",3,148) AND ring_deduced("has",0,9) AND ring_deduced("has",2,66)
+readable: ring is max ring on the right AND ring is prime AND ring is principal ideal ring on the left ===> ring is simple
+symmetric: false
+variety: 0

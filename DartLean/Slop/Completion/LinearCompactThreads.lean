@@ -5,6 +5,7 @@ public import DartLean.Slop.Divisibility.ACCPChain
 public import DartLean.Slop.RingProperties.P_88.Def
 public import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Basic
 public import TauCeti.RingTheory.Jacobson.Basic
+public import TauCeti.RingTheory.Jacobson.MulOpposite
 
 @[expose] public section
 
@@ -91,6 +92,26 @@ theorem false_of_radical_chain {R : Type*} [Ring R] (hacc : P_88.left R) (a c : 
     have hu := TauCeti.Ring.isUnit_one_sub_of_mem_jacobson ((Ring.jacobson R).mul_mem_left r (hc n))
     apply hne (n + 1) (hu.mul_right_eq_zero.mp ?_)
     rw [sub_mul, one_mul, mul_assoc, ← hstep, hr, sub_self]
+
+/-- A nonzero sequence in which each element is a radical multiple of the next, in the
+right-handed orientation, contradicts the ascending chain condition on principal right ideals. -/
+theorem false_of_right_radical_chain {R : Type*} [Ring R] (hacc : P_88.right R) (a c : ℕ → R)
+    (ha : a 0 ≠ 0) (hc : ∀ n, c n ∈ Ring.jacobson R)
+    (hstep : ∀ n, a n = a (n + 1) * c n) : False := by
+  refine false_of_radical_chain (R := Rᵐᵒᵖ) hacc (MulOpposite.op ∘ a) (MulOpposite.op ∘ c)
+    (by simpa) (fun n => TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr (hc n)) ?_
+  exact fun n => congrArg MulOpposite.op (hstep n)
+
+/-- If `p * b = d * p` with `p ≠ 0` and `b` in the Jacobson radical, then `d` is not a unit. -/
+theorem not_isUnit_of_transport {R : Type*} [Ring R] (hacc : P_88.right R) {p b d : R}
+    (hp : p ≠ 0) (hb : b ∈ Ring.jacobson R) (he : p * b = d * p) : ¬ IsUnit d := by
+  rintro ⟨u, rfl⟩
+  let a (n : ℕ) := (↑u⁻¹ : R) ^ n * p
+  apply false_of_right_radical_chain hacc a (fun _ => b) (by simpa [a]) (fun _ => hb)
+  intro n
+  change (↑u⁻¹ : R) ^ n * p = ((↑u⁻¹ : R) ^ (n + 1) * p) * b
+  rw [mul_assoc, he, pow_succ, mul_assoc ((↑u⁻¹ : R) ^ n), ← mul_assoc (↑u⁻¹ : R),
+    Units.inv_mul, one_mul]
 
 end LinearCompactThreads
 

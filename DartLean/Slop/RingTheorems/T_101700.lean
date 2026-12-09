@@ -29,7 +29,9 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-private theorem eq_bot_of_injective_to_complement (hMcCoy : P_156.left R)
+/-- A left McCoy ring has no injective linear map from a summand `A` into a complement `B`
+of `A` unless `A = ⊥`. -/
+theorem eq_bot_of_injective_to_complement (hMcCoy : P_156.left R)
     {A B : Ideal R} (hAB : IsCompl A B) (j : A →ₗ[R] B)
     (hj : Function.Injective j) : A = ⊥ := by
   let p := A.projection B hAB
@@ -102,7 +104,8 @@ private theorem eq_bot_of_injective_to_complement (hMcCoy : P_156.left R)
     exact Subtype.ext ((congrArg Subtype.val h).trans h1)
   exact hr (congrArg Subtype.val (hj hjr))
 
-private theorem sqFree_of_cs_mccoy (hCS : P_110.left R) (hMcCoy : P_156.left R) :
+/-- The left regular module of a left CS left McCoy ring is square-free. -/
+theorem sqFree_of_cs_mccoy (hCS : P_110.left R) (hMcCoy : P_156.left R) :
     SqFree (⊤ : Submodule R R) := by
   rintro U V - - hUV ⟨θ⟩
   by_contra hU
@@ -178,11 +181,8 @@ theorem T_101700 : P_110.left R ∧ P_156.left R → P_42 R := by
   rintro ⟨hCS, hMcCoy⟩
   obtain ⟨E, _, _, ι, hι⟩ := exists_isInjectiveHull (R := R) (⊤ : Submodule R R)
   let κ : R →ₗ[R] E := ι ∘ₗ (Submodule.topEquiv (R := R) (M := R)).symm.toLinearMap
-  have hκ : IsInjectiveHull κ := by
-    refine ⟨hι.injective_map.comp (LinearEquiv.injective _), hι.injective_module, ?_⟩
-    change IsEssential (LinearMap.range (ι ∘ₗ _))
-    rw [LinearMap.range_comp_of_range_eq_top _ (LinearEquiv.range _)]
-    exact hι.essential_range
+  have hκ : IsInjectiveHull κ :=
+    hι.comp_linearEquiv (Submodule.topEquiv (R := R) (M := R)).symm
   exact InjectiveStablyFinite.isStablyFiniteRing_of_modDF hκ
     (modDF_of_noShift (noShift_of_hull (sqFree_of_cs_mccoy hCS hMcCoy) hι))
 

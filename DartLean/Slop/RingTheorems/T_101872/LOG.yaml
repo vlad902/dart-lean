@@ -1,0 +1,8 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,33) AND ring_deduced("has",2,110) AND ring_deduced("has",2,156)
+concs: ring_deduced("has",2,109)
+readable: ring is NI AND ring is CS on the left AND ring is McCoy on the left
+  ===> ring is quasi-continuous on the left
+symmetric: false
+variety: 0
