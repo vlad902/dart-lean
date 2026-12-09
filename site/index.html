@@ -3,11 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dart-lean</title>
+<title>dart-lean: a Lean formalization of the Database of Ring Theory</title>
+<meta name="description" content="A Lean 4 formalization of the Database of Ring Theory (DaRT): which rings have which ring properties, theorems between properties, and metaproperties.">
+<meta name="google-site-verification" content="0Nf27oSo-E9y9NO5SA-RpKrs87FIXF0SepALw_kkdvw" />
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
 <link rel="stylesheet" href="style.css">
+<script>
+// <main> holds the home page's introduction for clients without JavaScript. On any other page,
+// show "Loading…" in its place until app.js renders the page (it removes the class).
+if (location.search.slice(1).split("&")[0] || !/^#?\/?$/.test(location.hash))
+  document.documentElement.classList.add("pending");
+</script>
 <script defer src="app.js"></script>
 </head>
 <body>
@@ -25,7 +33,24 @@
   <a href="#/theorems" data-tab="theorems">Theorems</a>
   <span class="filter" id="controls" title="Filter table rows" hidden></span>
 </div></nav>
-<main id="main">Loading…</main>
+<main id="main"><h1>dart-lean</h1>
+<p><b>dart-lean</b> is a Lean formalization of the
+<a href="https://ringtheory.herokuapp.com" target="_blank">Database of Ring Theory</a> (DaRT).
+It defines DaRT's rings, ring properties, metaproperties, etc. in Lean and formalizes
+the entries of the database, like</p>
+<ul>
+<li>which rings have which properties</li>
+<li>the logical rules (<em>theorems</em>) between properties</li>
+<li>which metaproperties each property has (for example, passing to subrings)</li>
+<li>and more.</li>
+</ul>
+<p>Only some facts are proved directly in Lean (<svg class="lean-logo" role="img" aria-label="Lean"><use href="#lean-logo"/></svg>). The rest are derived (<span class="derived">⟹</span>) by a closure computation
+that combines those facts with the theorems, ring relations, and metaproperties.
+(The closure is proved sound in Lean, but running it relies on the Lean compiler, not just the kernel.)</p>
+<p>Database entries in <b>bold</b> are formalized but not recorded in DaRT. Anything numbered 100,000
+or above (such as T_100004) was added by this project and doesn't have a DaRT counterpart.
+These are primarily new theorems and some ring relations.</p>
+</main>
 <footer id="footer"></footer>
 </body>
 </html>

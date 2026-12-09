@@ -6,9 +6,10 @@ const LEAN = '<svg class="lean-logo" role="img" aria-label="Lean"><use href="#le
 const DERIVED = '<span class="derived">⟹</span>';
 
 let D = null;
-// URL hash: `#/<path>?<options>`, e.g. `#/ring/6?show=undecided` (row filter, back to "all"
-// on any other page) or `#/theorems?prop=84` (theorems involving one property). The query is
-// part of the fragment, so it never reaches the server.
+// URL: the page is the query string and view options are the fragment, e.g. `?ring/6#show=undecided`
+// (row filter, back to "all" on any other page) or `?theorems#prop=84` (theorems involving one
+// property). "Why?" pages // (`#why/<ring>/<cell>`, `#why/P_<n>/MP_<m>`) are fragment-only.
+// Old `#/<path>?<options>` links are rewritten on load.
 let SHOW = "all";     // row filter on ring/property pages
 let PROP = null;      // property the theorems page is filtered to
 let SUBSET = null;    // ... or subset
@@ -31,7 +32,8 @@ function href(path, extra = {}) {
   if (p.subset) q.set("subset", p.subset);
   if (p.dim) q.set("dim", p.dim);
   const qs = q.toString();
-  return `#/${path}${qs ? "?" + qs : ""}`;
+  if (path.startsWith("why/")) return `./#${path}`;
+  return `${path ? "?" + path : "./"}${qs ? "#" + qs : ""}`;
 }
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
@@ -218,26 +220,13 @@ function theoremsPage() {
     <div class="scroll"><table><tr><th>ID</th><th class='c'>Cite</th><th>Statement</th></tr>${rows}</table></div>`;
 }
 
+// The home page's introduction, written statically in index.html so that crawlers and link
+// previews that don't run JavaScript see it.
+const INTRO = document.getElementById("main").innerHTML;
+
 function homePage() {
   const fmt = x => x.toLocaleString("en-US");
-  return `<h1>dart-lean</h1>
-    <p><b>dart-lean</b> is a Lean formalization of the
-    <a href="${D.meta.dart_url}" target="_blank">Database of Ring Theory</a> (DaRT).
-    It defines DaRT's rings, ring properties, metaproperties, etc. in Lean and formalizes
-    the entries of the database, like
-    <ul>
-    <li>which rings have which properties</li>
-    <li>the logical rules (<em>theorems</em>) between properties</li>
-    <li>which metaproperties each property has (for example, passing to subrings)</li>
-    <li>and more.</li>
-    </ul>
-    </p>
-    <p>Only some facts are proved directly in Lean (${LEAN}). The rest are derived (${DERIVED}) by a closure computation
-    that combines those facts with the theorems, ring relations, and metaproperties.
-    (The closure is proved sound in Lean, but running it relies on the Lean compiler, not just the kernel.)</p>
-    <p>Database entries in <b>bold</b> are formalized but not recorded in DaRT. Anything numbered 100,000
-    or above (such as T_100004) was added by this project and doesn't have a DaRT counterpart.
-    These are primarily new theorems and some ring relations.</p>
+  return `${INTRO}
     <p>This snapshot covers ${fmt(Object.keys(D.rings).length)} rings, ${fmt(Object.keys(D.props).length)} properties
     and ${fmt(D.theorems.length)} theorems.</p>
     ${provenanceTable()}
@@ -698,7 +687,7 @@ function mpLine(p, m) {
   return `${glyph(c ? c[0] : null)} ${propLink(p)} ${esc(D.props[p].name)}: ${esc(D.metaprops[m] || "MP_" + m)} (MP_${m}) ${how}`;
 }
 
-// The "Why?" page of a meta-property cell (`#/why/P_<n>/MP_<m>`): the closure refutes a
+// The "Why?" page of a meta-property cell (`#why/P_<n>/MP_<m>`): the closure refutes a
 // meta-property by a ring relation it would move the property along, or because it implies
 // another meta-property that fails; it derives one that holds from other meta-properties of the
 // same property that imply it.
@@ -754,9 +743,43 @@ function controls(page) {
   return "";
 }
 
+// A name for a page title or description (DaRT names contain LaTeX): blackboard bold becomes
+// Unicode; any other LaTeX command or group, which a title can't render faithfully, omits the name.
+const BB = {Z: "ℤ", Q: "ℚ", R: "ℝ", C: "ℂ", N: "ℕ", F: "𝔽", H: "ℍ"};
+function plainName(s) {
+  const t = (s || "").replace(/\$/g, "").replace(/\\(?:mathbb|Bbb) ?([A-Z])/g, (m, c) => BB[c] || m);
+  return /[\\{}]/.test(t) ? "" : t;
+}
+
+const DEFAULT_DESC = document.querySelector('meta[name="description"]').content;
+
+// Title and description of the page at `path`.
+function pageMeta(page, id) {
+  const r = page === "ring" && D.rings[id], p = page === "property" && D.props[id];
+  if (r) {
+    const name = plainName(r.name);
+    return [`R_${id}${name ? ": " + name : ""}`,
+      `Which ring properties R_${id}${name ? ` (${name})` : ""} has, formalized in Lean 4 from the Database of Ring Theory (DaRT).`];
+  }
+  if (p) {
+    const name = plainName(p.name);
+    return [`P_${id}${name ? ": " + name : ""}`,
+      `Which rings have property P_${id}${name ? ` (${name})` : ""}, and its metaproperties, formalized in Lean 4 from the Database of Ring Theory (DaRT).`];
+  }
+  const t = {rings: "Rings", properties: "Ring properties", theorems: "Theorems", why: "Why?"}[page];
+  return [t, DEFAULT_DESC];
+}
+
 function route() {
-  const [path, query] = (location.hash || "#/").slice(2).split("?");
-  const q = new URLSearchParams(query || "");
+  // Rewrite an old `#/<path>?<options>` link.
+  if (location.hash.startsWith("#/")) {
+    const [p, o] = location.hash.slice(2).split("?");
+    history.replaceState(null, "", href(p, Object.fromEntries(new URLSearchParams(o || ""))));
+  }
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const isWhy = hash.startsWith("why/");
+  const path = isWhy ? hash : decodeURIComponent(location.search.slice(1).split("&")[0]);
+  const q = new URLSearchParams(isWhy ? "" : hash);
   SHOW = q.get("show") in FILTERS ? q.get("show") : "all";
   PROP = q.get("prop");
   SUBSET = q.get("subset");
@@ -770,6 +793,10 @@ function route() {
   }[page] || homePage;
   const main = document.getElementById("main");
   main.innerHTML = html();
+  document.documentElement.classList.remove("pending");
+  const [title, desc] = pageMeta(page, id);
+  document.title = title ? `${title} · dart-lean` : "dart-lean: a Lean formalization of the Database of Ring Theory";
+  document.querySelector('meta[name="description"]').content = desc;
   const tab = {ring: "rings", property: "properties", why: "rings"}[page] || page;
   document.querySelectorAll("nav a[data-tab]").forEach(a => {
     a.classList.toggle("active", a.dataset.tab === tab);
@@ -795,6 +822,16 @@ fetch("data.json", {cache: "no-cache"}).then(r => r.json()).then(d => {
   document.getElementById("footer").innerHTML =
     `Generated on ${D.meta.date.slice(0, 10)} · dart-lean commit <a href="${D.meta.github}/tree/${D.meta.commit}" target="_blank">${short}</a>` +
     ` · dart_data commit <a href="https://github.com/rschwiebert/dart_data/tree/${D.meta.dart_data_commit}" target="_blank">${D.meta.dart_data_commit.slice(0, 8)}</a>`;
-  window.addEventListener("hashchange", route);
+  // In-app links change the URL without reloading (and re-fetching data.json).
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a || a.target || a.origin !== location.origin || a.pathname !== location.pathname) return;
+    e.preventDefault();
+    if (a.href !== location.href) history.pushState(null, "", a.href);
+    route();
+  });
+  // Back/forward, and fragment edits in the address bar.
+  window.addEventListener("popstate", route);
   route();
 });

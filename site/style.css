@@ -14,6 +14,9 @@ nav .filter a.on { background: #ecf0f1; color: #2c3e50; }
 h2 .count { font-size: .7em; font-weight: normal; color: #777; margin-left: .6em; }
 main { max-width: 960px; margin: 0 auto; padding: 1em 1.5em 2em; }
 main > :last-child { margin-bottom: 0; }
+/* a page other than home, before app.js renders it (see index.html) */
+html.pending main > * { display: none; }
+html.pending main::before { content: "Loading…"; }
 h1 { font-size: 1.5em; margin-bottom: .2em; }
 h2 { font-size: 1.2em; margin-top: 1.6em; }
 .links { margin-bottom: 1em; }

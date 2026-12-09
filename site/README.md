@@ -26,6 +26,7 @@ commit. Bump it with `git submodule update --remote dart_data` and commit.
   (format in its docstring; `data.json` is generated, not checked in)
 - `closure.json`: CI copies the raw `lake exe export_results --closure` output here so it is
   published next to the site (not checked in)
-- `index.html`, `app.js`, `style.css`: a single-page app with hash routing
-  (`#/rings`, `#/ring/<n>`, `#/properties`, `#/property/<n>`, `#/theorems`, and
-  `#/why/<ring>/<cell>` for why the closure decides a cell, e.g. `#/why/6/P_84/left`)
+- `index.html`, `app.js`, `style.css`: a single-page app. The page is the query string,
+  (`?rings`, `?ring/<n>`, `?properties`, `?property/<n>`, `?theorems`); view options are
+  the fragment (`?ring/6#show=undecided`, `?theorems#prop=84`), as are the pages for why
+  the closure decides a cell (`#why/<ring>/<cell>`, e.g. `#why/6/P_84/left`).
