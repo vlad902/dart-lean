@@ -6,7 +6,7 @@ public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.FPF.FPFN0Helpers
 public import DartLean.Slop.Socle.SocleSingularConstructions
 public import DartLean.Slop.RingTheorems.T_100651
-public import DartLean.Slop.RingTheorems.T_100980
+public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
 public import DartLean.Slop.RingTheorems.T_100472
 public import DartLean.Slop.RingTheorems.T_81
 public import DartLean.Slop.RingTheorems.T_82
@@ -214,7 +214,7 @@ theorem T_101607 :
   · rintro ⟨hsi, hf, hacc, hs⟩
     have ht := MonolithicFPF.simple_artinian_top hf hacc hsi hs
     have hK := T_100651 (R := Rᵐᵒᵖ) ⟨P_30.symmetric ht, hs⟩
-    have hi := FPFKasch.injective_of_P_81_right hf (T_100980 ⟨hf, hK⟩) hK
+    have hi := FPFKasch.injective_of_P_81_right hf (FPFKaschSemilocal.semilocal hf hK) hK
     exact ⟨hsi, ht, T_100472_left ⟨P_107_left_of_P_80_left hi, hacc,
       (T_212.mp (T_100845 ⟨hsi, hf⟩)).1⟩⟩
   · rintro ⟨hsi, ht, hq⟩

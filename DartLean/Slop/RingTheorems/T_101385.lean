@@ -43,7 +43,7 @@ to the factors (`MP_100001_P_79`) and right PIR comes back from them (`MP_5_P_66
    module over the classical quotient ring `Q` of `B ⧸ W`; if `B ⧸ W ≠ Q`, a `D`-lattice in `T`
    (`DartLean/Slop/FPF/DivisibleLattice.lean`) gives a faithful cyclic right module that is not a
    generator.  So `B ⧸ W` is simple Artinian and `B` is left Artinian; then the DaRT rules
-   `T_8`, `T_94`, `T_162`, `T_106`, `T_101389`, `T_101515_2_right`, `T_101202`, `T_551`, `T_552`,
+   `T_8`, `T_94`, `T_162`, `T_106`, `T_116`, `T_101515_right`, `T_101202`, `T_551`, `T_552`,
    `T_100171`, the Bézout transfer lemma and `T_221` give right PIR.
 -/
 
@@ -60,8 +60,10 @@ theorem T_101385.P_66_right_of_artinian (h66 : P_66.left R) (h79 : P_79.{u}.righ
   have h25 := T_106 (R := R) (Or.inl h82l)
   obtain ⟨h64l, h67l⟩ := (T_49 (R := R)).mp h66
   have h86l := T_10 (R := R) h64l
-  have h89r := (T_101389.mpr ⟨h25, h79, h86l⟩).2.2
-  have h107l := (T_101515_2_right ⟨h25, h79, h89r⟩).2
+  have h85r : P_85.right R :=
+    InjectivityRules.P_85_left_of_semiperfect_fpf (R := Rᵐᵒᵖ) (P_25.symmetric h25) h79
+  have h89l := ((T_116_mirror (R := R)).mp h86l).1
+  have h107l := (T_101515_right ⟨h79, h85r, h89l⟩).2
   have h107r := T_101202 (R := R) ⟨h66, h107l⟩
   have h101r := T_552 (R := R) (T_551 (R := R) h82l)
   have h95l := (T_100171 (R := R) ⟨h25, h107r, h101r⟩).2.1

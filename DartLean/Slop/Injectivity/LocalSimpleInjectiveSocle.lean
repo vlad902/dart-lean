@@ -14,8 +14,7 @@ namespace LocalSimpleInjectiveSocle
 
 /-! # A local simple-injective ring with nonzero socle has simple socles on both sides
 
-Left-handed core of **T_100442** (`DartLean/Slop/RingTheorems/T_100442.lean`), generalizing
-Baba–Oshiro, *Classical Artinian Rings and Related Topics* (2009), Fact 10.1.5(1), p. 263.
+Generalizes Baba–Oshiro, *Classical Artinian Rings and Related Topics* (2009), Fact 10.1.5(1), p. 263.
 
 Let `R` be a local ring that is left simple-injective (`P_107.left`) with a nonzero left socle.
 
@@ -88,7 +87,7 @@ theorem exists_mul_eq_of_mem_socle (hsi : P_107.left R) {s : R} (hs : s ∈ Ring
     (hsi _ f (by rw [hrange, hspan]; exact hsoc))
   exact ⟨c, by rw [← hc x (Ideal.mem_span_singleton_self x), hfx]⟩
 
-/-- **Left-handed core of T_100442**: a local, left simple-injective ring with nonzero left socle has
+/-- A local, left simple-injective ring with nonzero left socle has
 a simple left socle and a simple right socle. -/
 theorem P_98_left_and_right (hsi : P_107.left R) (h0 : P_100.left R) :
     P_98.left R ∧ P_98.right R := by

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,86) AND ring_deduced("has",3,86)
+hyps: ring_deduced("has",2,79) AND ring_deduced("has",2,90)
+readable: ring is finitely pseudo-Frobenius on the left AND ring is DCC annihilator on the left ===>
+  ring is Goldie on the left AND ring is Goldie on the right
+symmetric: false
+variety: 0

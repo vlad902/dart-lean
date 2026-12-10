@@ -1,7 +1,0 @@
-active: true
-citation: []
-hyps: ring_deduced("has",0,46) AND ring_deduced("has",2,79)
-concs: ring_deduced("has",0,41)
-readable: ring is $\pi$-regular AND ring is finitely pseudo-Frobenius on the left ===> ring is Dedekind finite
-symmetric: false
-variety: 0

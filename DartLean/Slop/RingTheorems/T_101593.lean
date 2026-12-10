@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.FPF.FPFRadicalAbsorption
-public import DartLean.Slop.RingTheorems.T_100980
+public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
 public import DartLean.Slop.RingTheorems.T_100651
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
 
@@ -212,7 +212,7 @@ theorem T_101593 : P_79.{u}.left R ∧ P_85.left R ∧ P_29 R ∧ P_100.right R 
   rintro ⟨hf, hd, ht, hs⟩
   have h30 := artinian_top hf hd ht hs
   have hK := T_100651 (R := Rᵐᵒᵖ) ⟨P_30.symmetric h30, hs⟩
-  exact ⟨h30, FPFKasch.injective_of_P_81_right hf (T_100980 ⟨hf, hK⟩) hK⟩
+  exact ⟨h30, FPFKasch.injective_of_P_81_right hf (FPFKaschSemilocal.semilocal hf hK) hK⟩
 
 /-- The opposite-ring form. -/
 theorem T_101593_right : P_79.{u}.right R ∧ P_85.right R ∧ P_29 R ∧ P_100.left R →

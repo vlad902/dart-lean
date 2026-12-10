@@ -15,7 +15,7 @@ namespace DartLean
 
 /-! # Left Bezout rings that are compressible
 
-Helpers for `T_101150` and `T_101151`.  In both, for an idempotent `e` we find a **central**
+In both cases, for an idempotent `e` we find a **central**
 `u ∈ R e R` with `e u = e`.  The Morita step `cornerCenter_eq_centerCorner_of_mem_span` then gives
 `Z(eRe) = e Z(R) e`.
 
@@ -76,7 +76,7 @@ theorem exists_finset_isEssentialIn (hdim : HasFiniteUniformDimension R R) (S : 
   norm_cast at this
   omega
 
-/-! ### Rule `T_101150`: left Bezout ∧ semiprime ∧ left Goldie -/
+/-! ### Left Bezout, semiprime, left Goldie rings -/
 
 /-- **Central support of an idempotent in a semiprime left Goldie, left Bezout ring.**  Every
 idempotent `e` has a central `u ∈ R e R` with `e u = e`. -/

@@ -57,11 +57,24 @@ theorem corner_mul_eq_one_symm [IsNoetherianRing (R ⧸ Ring.jacobson R)] {c g a
   calc a * g = a * g + 0 + (0 + (1 - c)) - (1 - c) := by abel
     _ = c := by rw [h1]; abel
 
-/-- **Key step.**  Left Bezout, `R ⧸ J` left Noetherian, `c` idempotent with `(1 - c) R c ⊆ J`
-⟹ `c R (1 - c) = 0`. -/
-theorem mul_one_sub_eq_zero [IsBezout R] [IsNoetherianRing (R ⧸ Ring.jacobson R)] {c : R}
-    (hc : IsIdempotentElem c) (hJ : ∀ r, (1 - c) * r * c ∈ Ring.jacobson R) (r : R) :
-    c * r * (1 - c) = 0 := by
+private theorem corner_mul_eq_one_symm_of_dedekindFinite [IsDedekindFiniteMonoid R] {c g a : R}
+    (hc : IsIdempotentElem c) (hg1 : g * c = g) (hg2 : c * g = g) (ha1 : a * c = a)
+    (ha2 : c * a = a) (h : g * a = c) : a * g = c := by
+  have hgd : g * (1 - c) = 0 := by rw [mul_sub, mul_one, hg1, sub_self]
+  have hda : (1 - c) * a = 0 := by rw [sub_mul, one_mul, ha2, sub_self]
+  have had : a * (1 - c) = 0 := by rw [mul_sub, mul_one, ha1, sub_self]
+  have hdg : (1 - c) * g = 0 := by rw [sub_mul, one_mul, hg2, sub_self]
+  have hdd : (1 - c) * (1 - c) = 1 - c := hc.one_sub.eq
+  have hUV : (g + (1 - c)) * (a + (1 - c)) = 1 := by
+    rw [add_mul, mul_add, mul_add, h, hgd, hda, hdd]; abel
+  have hVU := mul_eq_one_symm hUV
+  rw [add_mul, mul_add, mul_add, had, hdg, hdd, add_zero, zero_add] at hVU
+  exact add_right_cancel (hVU.trans (by abel : 1 = c + (1 - c)))
+
+private theorem mul_one_sub_eq_zero_of_corner [IsBezout R] {c : R}
+    (hc : IsIdempotentElem c) (hJ : ∀ r, (1 - c) * r * c ∈ Ring.jacobson R)
+    (hcorner : ∀ {g a : R}, g * c = g → c * g = g → a * c = a → c * a = a →
+      g * a = c → a * g = c) (r : R) : c * r * (1 - c) = 0 := by
   set y := c * r * (1 - c) with hy
   have hcc : c * c = c := hc.eq
   have hcy : c * y = y := by rw [hy, ← mul_assoc, ← mul_assoc, hcc]
@@ -103,12 +116,25 @@ theorem mul_one_sub_eq_zero [IsBezout R] [IsNoetherianRing (R ⧸ Ring.jacobson 
   have hga : g * a₁ = c := by
     calc g * a₁ = c * (γ' * (c * a')) * c := by rw [hg, ha₁]; noncomm_ring
       _ = c := by rw [hca', hγ', hcc, hcc]
-  have hag := corner_mul_eq_one_symm hc hg1 hg2 ha₁1 ha₁2 hga
+  have hag := hcorner hg1 hg2 ha₁1 ha₁2 hga
   have hδa₁ : δ' * a₁ = 0 := by rw [ha₁, ← mul_assoc, hδ', hyc]
   have hδc : δ' * c = 0 := by rw [← hag, ← mul_assoc, hδa₁, zero_mul]
   calc y = δ' * a' := hδ'.symm
     _ = δ' * c * a' := by rw [mul_assoc δ' c a', hca']
     _ = 0 := by rw [hδc, zero_mul]
+
+/-- Left Bézout and a left Noetherian quotient by the Jacobson radical give Dedekind-finite corners.
+A radical off-diagonal corner of an idempotent forces the opposite corner to vanish. -/
+theorem mul_one_sub_eq_zero [IsBezout R] [IsNoetherianRing (R ⧸ Ring.jacobson R)] {c : R}
+    (hc : IsIdempotentElem c) (hJ : ∀ r, (1 - c) * r * c ∈ Ring.jacobson R) (r : R) :
+    c * r * (1 - c) = 0 :=
+  mul_one_sub_eq_zero_of_corner hc hJ (corner_mul_eq_one_symm hc) r
+
+/-- Left Bézout and direct finiteness also suffice for the radical off-diagonal argument. -/
+theorem mul_one_sub_eq_zero_of_dedekindFinite [IsBezout R] [IsDedekindFiniteMonoid R] {c : R}
+    (hc : IsIdempotentElem c) (hJ : ∀ r, (1 - c) * r * c ∈ Ring.jacobson R) (r : R) :
+    c * r * (1 - c) = 0 :=
+  mul_one_sub_eq_zero_of_corner hc hJ (corner_mul_eq_one_symm_of_dedekindFinite hc) r
 
 /-- **Central support of an idempotent, given a lift.**  Left Bezout ∧ semilocal: if the central
 idempotent `f` of `R ⧸ J` generating `R̄ēR̄` lifts to an idempotent of `R`, then `e` has a central

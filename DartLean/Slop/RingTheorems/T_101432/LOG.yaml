@@ -1,7 +1,0 @@
-active: true
-citation: []
-concs: ring_deduced("has",2,94) AND ring_deduced("has",3,94)
-hyps: ring_deduced("has",3,79) AND ring_deduced("has",0,31) AND ring_deduced("has",2,97)
-readable: ring is finitely pseudo-Frobenius on the right AND ring is top regular AND ring is T-nilpotent radical on the left ===> ring is Ore ring on the left AND ring is Ore ring on the right
-symmetric: false
-variety: 0

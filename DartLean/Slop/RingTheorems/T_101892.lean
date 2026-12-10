@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_101892` — Cohen–Macaulay ∧ mininjective ⟹ simple-injective
 
-**Proof.**  This is the argument of `T_100902` (`SimpleInjectiveCMPI`), with "simple socle"
+**Proof.**  This is the argument of `SimpleInjectiveCMPI.P_107_left_of_isCohenMacaulayRing`, with "simple socle"
 replaced by mininjectivity at the one place it is used.  Let `f : T → R` have simple image `R s`,
 so `𝔪 = ann(s)` is maximal (`SimpleInjectiveCMPI.P_107_left_of_injective_localization` reduces to
 showing `R_𝔪` self-injective).
@@ -23,7 +23,7 @@ showing `R_𝔪` self-injective).
    `v ∉ 𝔪`.  Since `ann(s) = 𝔪 ⊆ ann(v y)` and `R s` is a minimal ideal, mininjectivity
    (`exists_eq_mul_of_P_179`) gives `v y ∈ R s`.  So `R_𝔪` has simple socle, hence is
    quasi-Frobenius (`T_266`), hence self-injective.
-3. The descent of `T_100902` then extends `f`.
+3. The descent of `SimpleInjectiveCMPI` then extends `f`.
 
 Only "Noetherian, and every maximal associated prime is minimal" is used from Cohen–Macaulay.  CM
 cannot be dropped: `k[x,y]/(x², xy)` is Noetherian and mininjective (`ann(x,y) = kx`, the other

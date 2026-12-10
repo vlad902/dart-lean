@@ -394,6 +394,10 @@ theorem P_24_op (hfpf : P_79.{u}.left R) (hK : P_81.right R) : P_24 Rᵐᵒᵖ :
       exact ⟨Submodule.Quotient.mk a, rfl⟩)
   exact isArtinian_of_tower Rᵐᵒᵖ hart
 
+/-- A left FPF ring that is right Kasch is semilocal. -/
+theorem semilocal (hfpf : P_79.{u}.left R) (hK : P_81.right R) : P_24 R :=
+  (P_24.symmetric_iff R).mpr (P_24_op hfpf hK)
+
 end FPFKaschSemilocal
 
 end DartLean

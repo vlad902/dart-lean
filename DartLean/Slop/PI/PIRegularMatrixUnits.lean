@@ -6,8 +6,8 @@ public import DartLean.Slop.Radicals.NITwoPrimal
 
 /-! # Matrix units in semiprimitive π-regular rings
 
-Elementary lemmas for step C of the π-regular PI FPF theorem (`T_101334`): systems of matrix
-units inside a two-sided ideal of a ring with zero Jacobson radical.
+These lemmas construct systems of matrix units inside two-sided ideals in rings with zero
+Jacobson radical.
 
 * `exists_not_isNilpotent_mul`: if `J(S) = 0` and `z ≠ 0`, some `z * w` is not nilpotent.
 * `exists_idempotent_mem`: a nonzero two-sided ideal of a semiprimitive π-regular ring contains a

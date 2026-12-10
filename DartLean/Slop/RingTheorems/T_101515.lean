@@ -262,20 +262,4 @@ theorem T_101515_right {R : Type u} [Ring R] :
   obtain ⟨hl, hr⟩ := T_101515 (R := Rᵐᵒᵖ) ⟨h79, h85, P_89.right_op_of_left R h89⟩
   exact ⟨hl, (RingProperty.left_iff_right_op R).mpr hr⟩
 
-/-- A semiperfect left FPF ring with ACC on left annihilators is simple-injective on both sides. -/
-@[dart_ring_theorem]
-theorem T_101515_2 {R : Type u} [Ring R] :
-    P_25 R ∧ P_79.{u}.left R ∧ P_89.left R → P_107.left R ∧ P_107.right R := by
-  rintro ⟨h25, h79, h89⟩
-  have hG := (T_101389_mirror.mp ⟨h25, h79, h89⟩).2.2
-  exact T_101515 ⟨h79, InjectivityRules.P_85_left_of_semiperfect_fpf h25 h79,
-    (T_116.mp hG).1⟩
-
-/-- The right FPF form of the semiperfect criterion. -/
-theorem T_101515_2_right {R : Type u} [Ring R] :
-    P_25 R ∧ P_79.{u}.right R ∧ P_89.right R → P_107.right R ∧ P_107.left R := by
-  rintro ⟨h25, h79, h89⟩
-  obtain ⟨hl, hr⟩ := T_101515_2 (R := Rᵐᵒᵖ) ⟨P_25.symmetric h25, h79, h89⟩
-  exact ⟨hl, (RingProperty.left_iff_right_op R).mpr hr⟩
-
 end DartLean

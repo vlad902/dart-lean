@@ -134,12 +134,14 @@ def K (a b : R) : Ideal Rᵐᵒᵖ where
     exact ⟨N, fun m hm => by
       rw [smul_eq_mul, MulOpposite.unop_mul, ← mul_assoc, hN m hm, zero_mul]⟩
 
-theorem isDedekindFiniteMonoid (hL : P_108.left R) (hR : P_108.right R) :
+/-- The shift argument only needs the left annihilator of a right ideal to
+separate the generator of a disjoint principal right ideal from zero. -/
+theorem isDedekindFiniteMonoid_of_separation (hL : P_108.left R)
+    (hsep : ∀ (I : Ideal Rᵐᵒᵖ) (x : Rᵐᵒᵖ), Disjoint I (Ideal.span {x}) →
+      (∀ c : Rᵐᵒᵖ, (∀ z ∈ I, z * c = 0) → x * c = 0) → x = 0) :
     IsDedekindFiniteMonoid R := by
   refine ⟨fun {a b} hab => ?_⟩
-  by_contra hba
-  set p := 1 - b * a with hp
-  have hp0 : p ≠ 0 := fun h => hba (sub_eq_zero.mp h).symm
+  set p := 1 - b * a
   -- Step 1: extend `f` (left FI-injectivity).
   have hfg : (LinearMap.range (f a b)).FG := by
     rw [range_f hab]
@@ -152,7 +154,7 @@ theorem isDedekindFiniteMonoid (hL : P_108.left R) (hR : P_108.right R) :
   have hp'p : p' * p = p' := by rw [hp', mul_assoc, p_mul_p hab]
   have hep' : ∀ m, DartLean.FPFRegular.shiftIdem a b m * p' = b ^ m * p := fun m => by
     rw [ht _ (e_mem_T hab m), f_e hab]
-  -- Step 2: the projection `K ⊕ p'R → p'R` extends (right FI-injectivity).
+  -- Step 2: `K` and `p'R` are disjoint.
   have hdisj : Disjoint (K a b) (Ideal.span {MulOpposite.op p'}) := by
     rw [Submodule.disjoint_def]
     intro z hzK hzL
@@ -167,28 +169,33 @@ theorem isDedekindFiniteMonoid (hL : P_108.left R) (hR : P_108.right R) :
     apply MulOpposite.unop_injective
     rw [MulOpposite.unop_mul, MulOpposite.unop_op, MulOpposite.unop_zero, ← hp'p, mul_assoc, h2,
       mul_zero]
-  obtain ⟨c', hc'K, hc'L⟩ := FIInjective.exists_mul_of_disjoint (R := Rᵐᵒᵖ) hR hdisj
+  -- Step 3: every left annihilator of `K` lies in `T` and also kills `p'`.
+  have hp'0 : p' = 0 := by
+    change (MulOpposite.op p').unop = (0 : Rᵐᵒᵖ).unop
+    apply congrArg MulOpposite.unop
+    refine hsep (K a b) _ hdisj fun d hd => ?_
+    let q := d.unop
+    have hq : ∀ n, q * DartLean.FPFRegular.shiftIdem a b n = 0 := by
+      intro n
+      have hK : MulOpposite.op (DartLean.FPFRegular.shiftIdem a b n) ∈ K a b :=
+        ⟨n + 1, fun m hm => by
+          rw [MulOpposite.unop_op]
+          exact DartLean.FPFRegular.shiftIdem_mul_shiftIdem hab (by omega)⟩
+      exact congrArg MulOpposite.unop (hd _ hK)
+    have hqT : q ∈ T a b := ⟨0, fun m _ => hq m⟩
+    apply MulOpposite.unop_injective
+    change q * p' = 0
+    rw [ht q hqT, f_apply]
+    simp only [← mul_assoc, hq, zero_mul, finsum_zero]
+  have hp0 : p = 0 := by simpa [hp'0] using (hep' 0).symm
+  exact (sub_eq_zero.mp hp0).symm
+
+theorem isDedekindFiniteMonoid (hL : P_108.left R) (hR : P_108.right R) :
+    IsDedekindFiniteMonoid R := by
+  refine isDedekindFiniteMonoid_of_separation hL fun I x hdisj hzero => ?_
+  obtain ⟨c, hcI, hcx⟩ := FIInjective.exists_mul_of_disjoint hR hdisj
     (Submodule.fg_span_singleton _)
-  set q := c'.unop
-  have hq1 : q * p' = p' := by
-    have := congrArg MulOpposite.unop (hc'L _ (Ideal.mem_span_singleton_self (MulOpposite.op p')))
-    rwa [MulOpposite.unop_mul, MulOpposite.unop_op] at this
-  have hq2 : ∀ n, q * DartLean.FPFRegular.shiftIdem a b n = 0 := by
-    intro n
-    have hK : MulOpposite.op (DartLean.FPFRegular.shiftIdem a b n) ∈ K a b :=
-      ⟨n + 1, fun m hm => by rw [MulOpposite.unop_op]; exact DartLean.FPFRegular.shiftIdem_mul_shiftIdem hab (by omega)⟩
-    have := congrArg MulOpposite.unop (hc'K _ hK)
-    rwa [MulOpposite.unop_mul, MulOpposite.unop_op, MulOpposite.unop_zero] at this
-  -- Step 3: `q ∈ T` and `f q = 0`, so `p' = 0`.
-  have hqT : q ∈ T a b := ⟨0, fun m _ => hq2 m⟩
-  have hfq : f a b ⟨q, hqT⟩ = 0 := by
-    rw [f_apply]
-    simp only [← mul_assoc, hq2, zero_mul, finsum_zero]
-  have hp'0 : p' = 0 := by rw [← hq1, ht q hqT, hfq]
-  have hbp : b * p = 0 := by simpa [hp'0] using (hep' 1).symm
-  have h := pow_mul_e_mul_pow hab 1 1
-  rw [pow_one, pow_one, mul_one, mul_one, ← hp, hbp, mul_zero] at h
-  exact hp0 h.symm
+  exact (hcx x (Ideal.mem_span_singleton_self x)).symm.trans (hzero c hcI)
 
 end FIInjDedekindFinite
 

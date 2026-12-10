@@ -283,4 +283,89 @@ theorem p78_left_iff_p102_and_p110 : P_78.left R ↔ P_102.{u}.left R ∧ P_110.
 
 end CogenFinite
 
+namespace CogeneratorFPF
+
+variable {R : Type u} [Ring R]
+
+/-- **The injective hull of a simple module lies in a left cogenerator ring.**  For a simple
+left module `A` over a left cogenerator ring there is a finitely generated injective left ideal
+`L` and an injective map `A → L`. -/
+theorem exists_injective_ideal (hcog : P_102.{u}.left R) (A : Type u) [AddCommGroup A]
+    [Module R A] [IsSimpleModule R A] :
+    ∃ L : Ideal R, Module.Injective R L ∧ Module.Finite R L ∧
+      ∃ g : A →ₗ[R] L, Function.Injective g := by
+  obtain ⟨E, _, _, ι, hι⟩ := exists_isInjectiveHull (R := R) A
+  have := IsSimpleModule.nontrivial R A
+  obtain ⟨a, ha⟩ := exists_ne (0 : A)
+  have hιa : ι a ≠ 0 := fun h => ha (hι.injective_map (by rw [h, map_zero]))
+  obtain ⟨f, hf⟩ := hcog E (ι a) hιa
+  -- `f` is injective: its kernel misses the essential simple image of `ι`.
+  have hker : LinearMap.ker f = ⊥ := by
+    by_contra hne
+    obtain ⟨y, ⟨⟨b, rfl⟩, hyk⟩, hy0⟩ :=
+      Submodule.exists_mem_ne_zero_of_ne_bot (hι.essential_range _ hne)
+    have hb : b ≠ 0 := fun h => hy0 (by rw [h, map_zero])
+    have hmem : a ∈ Submodule.span R {b} := by
+      rw [IsSimpleModule.span_singleton_eq_top R hb]; trivial
+    obtain ⟨r, rfl⟩ := Submodule.mem_span_singleton.mp hmem
+    exact hf (by rw [map_smul, map_smul, LinearMap.mem_ker.mp hyk, smul_zero])
+  have hfi : Function.Injective f := LinearMap.ker_eq_bot.mp hker
+  let e : E ≃ₗ[R] LinearMap.range f := LinearEquiv.ofInjective f hfi
+  have hinj : Module.Injective R (LinearMap.range f) := injective_of_linearEquiv e hι.injective_module
+  obtain ⟨L', hL'⟩ := exists_isCompl_of_injective hinj
+  refine ⟨LinearMap.range f, hinj, ?_, (e : E →ₗ[R] _) ∘ₗ ι, e.injective.comp hι.injective_map⟩
+  refine Module.Finite.of_surjective ((LinearMap.range f).projectionOnto L' hL') fun x => ?_
+  exact ⟨x, Submodule.projectionOnto_apply_left hL' x⟩
+
+/-- **Faithfulness.** If every simple left module embeds in one of the injective modules `Q t`,
+then `∏ Q t` is faithful. -/
+theorem faithfulSMul_pi {ι : Type*} (Q : ι → Type u) [∀ t, AddCommGroup (Q t)]
+    [∀ t, Module R (Q t)] [∀ t, Module.Injective R (Q t)]
+    (hQ : ∀ (A : Type u) [AddCommGroup A] [Module R A], IsSimpleModule R A →
+      ∃ t, ∃ g : A →ₗ[R] Q t, Function.Injective g) :
+    FaithfulSMul R (∀ t, Q t) := by
+  classical
+  refine ⟨fun {r₁ r₂} h => ?_⟩
+  by_contra hne
+  have hx : r₁ - r₂ ≠ 0 := sub_ne_zero.mpr hne
+  set x := r₁ - r₂
+  let φ : R →ₗ[R] R := LinearMap.toSpanSingleton R R x
+  have h1 : (1 : R) ∉ LinearMap.ker φ := by simpa [φ] using hx
+  obtain ⟨M, hM, hKM⟩ := Ideal.exists_le_maximal (LinearMap.ker φ)
+    ((Ideal.ne_top_iff_one _).mpr h1)
+  have : IsSimpleModule R (R ⧸ M) := isSimpleModule_iff_isCoatom.mpr hM.out
+  obtain ⟨t, g, hg⟩ := hQ (R ⧸ M) this
+  -- `Rx → R ⧸ M → Q t`, sending `x` to `g [1] ≠ 0`
+  let ψ : LinearMap.range φ →ₗ[R] Q t :=
+    g ∘ₗ Submodule.factor hKM ∘ₗ (φ.quotKerEquivRange.symm : LinearMap.range φ →ₗ[R] _)
+  have hxr : x ∈ LinearMap.range φ := ⟨1, by simp [φ]⟩
+  have hψ : ψ ⟨x, hxr⟩ ≠ 0 := by
+    have hsymm : φ.quotKerEquivRange.symm ⟨x, hxr⟩ = Submodule.Quotient.mk 1 := by
+      rw [LinearEquiv.symm_apply_eq]
+      apply Subtype.ext
+      rw [LinearMap.quotKerEquivRange_apply_mk]
+      simp [φ]
+    have hne1 : (Submodule.Quotient.mk 1 : R ⧸ M) ≠ 0 := by
+      rw [Ne, Submodule.Quotient.mk_eq_zero]
+      exact fun h => hM.ne_top ((Ideal.eq_top_iff_one _).mpr h)
+    have hfac : Submodule.factor hKM (Submodule.Quotient.mk (1 : R)) = Submodule.Quotient.mk 1 :=
+      Submodule.factor_mk hKM 1
+    simp only [ψ, LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_toLinearMap, hsymm,
+      hfac]
+    exact fun h0 => hne1 (hg (by rw [h0, map_zero]))
+  obtain ⟨k, hk⟩ := Module.Injective.extension_property R (Q t) _ _
+    (LinearMap.range φ).subtype (LinearMap.range φ).injective_subtype ψ
+  have hkx : x • k 1 ≠ 0 := by
+    rw [← map_smul, smul_eq_mul, mul_one]
+    have := LinearMap.congr_fun hk ⟨x, hxr⟩
+    simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype] at this
+    rw [this]
+    exact hψ
+  apply hkx
+  have := congrFun (h (Pi.single t (k 1))) t
+  simp only [Pi.smul_apply, Pi.single_eq_same] at this
+  rw [show x = r₁ - r₂ from rfl, sub_smul, this, sub_self]
+
+end CogeneratorFPF
+
 end DartLean

@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,89)
+hyps: ring_deduced("has",2,88) AND ring_deduced("has",2,104)
+readable: >-
+  ring is ACC principal on the left AND ring is distributive on the left ===> ring is ACC annihilator on the right
+symmetric: false
+variety: 0

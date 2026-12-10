@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,179)
+hyps: ring_deduced("has",3,73) AND ring_deduced("has",2,67) AND ring_deduced("has",0,39)
+readable: ring is nonsingular on the right AND ring is Bezout on the left AND ring is orthogonally
+  finite ===> ring is mininjective on the right
+symmetric: false
+variety: 0

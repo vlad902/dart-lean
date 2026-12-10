@@ -200,11 +200,11 @@ theorem extends_of_simple_right (hfpf : P_79.left R) {T : Ideal R}
       rw [Finset.mul_sum]
       exact Finset.sum_eq_zero fun i _ => kills _ _ ⟨op (f x₀), hf⟩
 
-@[dart_ring_theorem]
-theorem T_101704 {R : Type u} [Ring R] :
-    P_79.left R ∧ P_101.right R → P_107.left R := by
+/-- Left FPF plus `Soc(_R R) ⊆ Soc(R_R)` gives left simple-injectivity. -/
+theorem P_107_left_of_leftSocle_le_right {R : Type u} [Ring R] (hfpf : P_79.left R)
+    (hsoc : ∀ x ∈ Ring.socle R, op x ∈ Ring.socle Rᵐᵒᵖ) : P_107.left R := by
   classical
-  rintro ⟨hfpf, hess⟩ T f hsimple
+  intro T f hsimple
   have hS : IsAtom (LinearMap.range f) := isSimpleModule_iff_isAtom.mp hsimple
   obtain ⟨k, ⟨t₀, rfl⟩, hk⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hS.1
   let k := f t₀
@@ -251,7 +251,7 @@ theorem T_101704 {R : Type u} [Ring R] :
     TauCeti.le_socle hsimple (LinearMap.mem_range_self f t₀)
   have hc : LinearMap.range c ≤ Ring.socle Rᵐᵒᵖ := by
     rw [LinearMap.range_toSpanSingleton]
-    exact (Submodule.span_singleton_le_iff_mem ..).mpr (leftSocle_le_right hfpf hess k hkL)
+    exact (Submodule.span_singleton_le_iff_mem ..).mpr (hsoc k hkL)
   have hatom (J : Ideal Rᵐᵒᵖ) (hJ : IsAtom J) (hJc : J ≤ LinearMap.range c) : J ≤ Submodule.map c E := by
     intro z hz
     obtain ⟨a, ha⟩ := hJc hz
@@ -304,6 +304,11 @@ theorem T_101704 {R : Type u} [Ring R] :
   obtain ⟨r, hr⟩ := hcyc y
   have hy : g y * a.unop = g y := by rw [hr, mul_assoc, hka]
   exact (hb y).symm.trans (hy.trans (hg ⟨x, hx⟩))
+
+@[dart_ring_theorem]
+theorem T_101704 {R : Type u} [Ring R] :
+    P_79.left R ∧ P_101.right R → P_107.left R := fun ⟨hfpf, hess⟩ =>
+  P_107_left_of_leftSocle_le_right hfpf (leftSocle_le_right hfpf hess)
 
 /-- The opposite-ring form. -/
 theorem T_101704_mirror : P_79.right R ∧ P_101.left R → P_107.right R := by

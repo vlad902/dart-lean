@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101106
+public import DartLean.Slop.Duo.DuoDualMaximal
+public import DartLean.Slop.ChainConditions.PFSymmetry
 public import DartLean.Slop.RingTheorems.T_170
 public import DartLean.Slop.RingTheorems.T_100168
 public import DartLean.Slop.RingTheorems.T_102

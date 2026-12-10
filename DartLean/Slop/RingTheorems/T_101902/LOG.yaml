@@ -1,8 +1,8 @@
 active: true
 citation: []
 concs: ring_deduced("has",3,63)
-hyps: ring_deduced("has",2,63) AND ring_deduced("has",2,179)
-readable: ring is Artinian on the left AND ring is mininjective on the left ===> ring is Artinian on
-  the right
+hyps: ring_deduced("has",2,179) AND ring_deduced("has",2,89) AND ring_deduced("has",2,101)
+readable: ring is mininjective on the left AND ring is ACC annihilator on the left AND ring is essential
+  socle on the left ===> ring is Artinian on the right
 symmetric: false
 variety: 0

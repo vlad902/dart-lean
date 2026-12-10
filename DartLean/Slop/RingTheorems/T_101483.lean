@@ -8,7 +8,7 @@ public import DartLean.Slop.RingTheorems.T_58
 public import DartLean.Slop.RingTheorems.T_59
 public import DartLean.Slop.Dimension.SemihereditaryRightFlat
 public import DartLean.Slop.RingTheorems.T_101123
-public import DartLean.Slop.RingTheorems.T_101006
+public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.Duo.DuoINLocal
 
 @[expose] public section

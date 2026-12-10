@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
-public import DartLean.Slop.RingTheorems.T_101325
+public import DartLean.Slop.FPF.FPFNoetherianPrimeHereditary
 
 @[expose] public section
 
@@ -52,7 +52,7 @@ theorem T_101455 :
   have hs := MP_7_P_11 he hsp
   have hp := (P_9.symmetric_iff _).mpr
     (FPFGoldie.P_9_of_fpf_of_P_38 (P_11.symmetric hs) hfr (P_38.symmetric h38))
-  exact (T_101325 ⟨MP_7_P_64 he hNl, P_64_right_corner he hNr, hp, hfr⟩).2.2
+  exact (noetherianPrime_hereditary_leftFPF ⟨MP_7_P_64 he hNl, P_64_right_corner he hNr, hp, hfr⟩).2.2
 
 /-- A semiprime two-sided Noetherian left FPF ring is right FPF. -/
 theorem T_101455_mirror :

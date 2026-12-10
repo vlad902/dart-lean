@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,52)
+hyps: ring_deduced("has",0,7) AND ring_deduced("has",0,46) AND ring_deduced("has",0,31)
+readable: ring is Baer AND ring is $\pi$-regular AND ring is top regular ===> ring is clean
+symmetric: true
+variety: 0

@@ -17,7 +17,7 @@ namespace SimpleInjectiveCMPI
 
 open IsLocalRing
 
-/-! # Simple-injectivity from Cohen–Macaulay + simple socle (T_100902)
+/-! # Simple-injectivity from Cohen–Macaulay + simple socle
 
 * `P_107_left_of_injective_localization` — a commutative Noetherian ring is simple-injective as
   soon as `R_𝔪` is self-injective for every maximal ideal `𝔪 = ann(s)` with `R s` simple (the
@@ -26,7 +26,8 @@ open IsLocalRing
 * `injective_localization_of_simple_socle` — in a Noetherian Cohen–Macaulay ring with simple
   socle, such an `R_𝔪` is Artinian local with simple socle `R_𝔪 · s`, hence quasi-Frobenius
   (`T_266`), hence self-injective.
-* `P_107_left_of_isCohenMacaulayRing` — the T_100902 core.
+* `P_107_left_of_isCohenMacaulayRing` — a commutative Noetherian Cohen–Macaulay ring with simple
+  socle is simple-injective.
 -/
 
 variable {R : Type u} [CommRing R]
@@ -123,7 +124,7 @@ theorem mem_span_of_maximal_mul_eq_zero (hS : IsSimpleModule R (Ring.socle R)) {
   rw [hseq]
   exact TauCeti.le_socle (isSimpleModule_span_of_ann hmy) (Ideal.mem_span_singleton_self y)
 
-/-- **The local step of T_100902.**  In a Noetherian Cohen–Macaulay ring with simple socle, if
+/-- **The local step.**  In a Noetherian Cohen–Macaulay ring with simple socle, if
 `𝔪 = ann(s)` with `s ≠ 0` then `R_𝔪` is self-injective: `𝔪 R_𝔪` is associated, hence minimal
 (Cohen–Macaulay), so `R_𝔪` is Artinian local; its socle is `R_𝔪 · s` (an element of `R_𝔪` killed by
 `𝔪 R_𝔪` comes from an element of `R` killed by `𝔪`, which lies in `soc R = R s`); so `R_𝔪` is
@@ -194,7 +195,7 @@ theorem injective_localization_of_simple_socle [IsNoetherianRing R] [IsCohenMaca
     (show IsLocalRing A from inferInstance), Or.inl h98⟩
   exact h19.2
 
-/-- **T_100902 core.**  A commutative Noetherian Cohen–Macaulay ring with simple socle is
+/-- A commutative Noetherian Cohen–Macaulay ring with simple socle is
 simple-injective. -/
 theorem P_107_left_of_isCohenMacaulayRing [IsNoetherianRing R] [IsCohenMacaulayRing R]
     (hS : IsSimpleModule R (Ring.socle R)) : P_107.left R :=

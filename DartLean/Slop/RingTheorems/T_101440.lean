@@ -4,7 +4,7 @@ public import DartLean.Slop.RingTheorems.T_101441
 public import DartLean.Slop.RingTheorems.T_101440.PrincipalMaximal
 public import DartLean.Slop.RingTheorems.T_606
 public import DartLean.Slop.RingTheorems.T_207
-public import DartLean.Slop.RingTheorems.T_101325
+public import DartLean.Slop.FPF.FPFNoetherianPrimeHereditary
 
 @[expose] public section
 
@@ -329,7 +329,7 @@ theorem right_of_prime [IsNoetherianRing R] (h24 : P_24 R) (h9 : P_9 R)
       exact hfg.map C.mkQ
     · rw [Submodule.ker_mkQ, disjoint_iff.mp hdisj]
       exact Submodule.fg_bot
-  exact ⟨hN, (T_101325_left ⟨inferInstanceAs (IsNoetherianRing R), hN, h9, hF⟩).2.2⟩
+  exact ⟨hN, (noetherianPrime_hereditary_rightFPF ⟨inferInstanceAs (IsNoetherianRing R), hN, h9, hF⟩).2.2⟩
 
 /-- Semiprime rings reduce to the directly irreducible prime corners. -/
 theorem right_of_semiprime [IsNoetherianRing R] (h24 : P_24 R) (hsp : P_11 R)

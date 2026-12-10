@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,88)
+hyps: ring_deduced("has",0,24) AND ring_deduced("has",2,92) AND ring_deduced("has",3,176)
+readable: ring is semilocal AND ring is continuous on the left AND ring is semi-Noetherian on
+  the right ===> ring is ACC principal on the right
+symmetric: false
+variety: 0

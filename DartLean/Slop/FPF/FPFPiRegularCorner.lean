@@ -294,7 +294,7 @@ section Lift
 variable {R : Type u} [Ring R]
 
 /-- **A π-regular left FPF ring whose Jacobson quotient has bounded index is left
-self-injective** (used in `T_101334`). -/
+self-injective**. -/
 theorem injective_of_fpf_of_bdd (h79 : P_79.{u}.left R) (h46 : P_46 R) {n : ℕ}
     (hn : ∀ x : R ⧸ Ring.jacobson R, IsNilpotent x → x ^ n = 0) : Module.Injective R R := by
   obtain ⟨L, f, hf, -, hdense, hsurj⟩ := exists_family_surjective_of_bdd h79 h46 hn
@@ -354,7 +354,7 @@ theorem injective_of_fpf_of_bdd (h79 : P_79.{u}.left R) (h46 : P_46 R) {n : ℕ}
       (fun _ hq => FPFPiRegularNil.isNilpotent_of_mem_jacobson h46C hq) hregC hredC
   exact MP_1_P_80 (IsMoritaEquivalent.symm ℤ (Corner.corner_isMoritaEquivalent he hfull)) hinjC
 
-/-- **A π-regular PI left FPF ring is left self-injective** (`T_101334`). -/
+/-- **A π-regular PI left FPF ring is left self-injective.** -/
 theorem injective_of_fpf (h79 : P_79.{u}.left R) (h46 : P_46 R) (h51 : P_51 R) :
     Module.Injective R R :=
   injective_of_fpf_of_bdd h79 h46 (FPFPiRegularNil.exists_pow_eq_zero_quotient h46 h51).choose_spec

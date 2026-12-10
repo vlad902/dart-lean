@@ -470,8 +470,8 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
   Dedekind prime ring". The introduction to Chapter 2 (p. 2.2) says the same: "two-sided FPF Noetherian prime rings are
   hereditary, as are Noetherian prime one-sided FPF rings, a result proved in Chapter 4".
 - **Status:** **gap** in the one-sided implication 4.6.1 ⟹ 4.6.2, and likewise in 4.15.1 ⟹ 4.15.2 when FPF is assumed
-  on one side only. One step of the printed proof is unjustified. A separate proof is verified in Lean as `T_101325` and
-  `T_101325_left`, giving heredity and FPF on both sides. The companion theorem
+  on one side only. One step of the printed proof is unjustified. A separate proof is verified in Lean as `noetherianPrime_hereditary_leftFPF` and
+  `noetherianPrime_hereditary_rightFPF`, giving heredity and FPF on both sides. The companion theorem
   `nonzero_ideal_invertible_of_noetherian_prime_rightFPF` verifies invertibility of every nonzero two-sided
   ideal in the classical quotient. Faith–Page 1.3B then gives boundedness on both sides (left: `isLeftBounded_of_leftFPF`).
   The analysis of the printed defect is informal and independently checked.
@@ -507,10 +507,10 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
     - C. Faith, *Rings and Things and a Fine Array of Twentieth Century Associative Algebra*, AMS 1999, Thm 5.48,
       states the Noetherian splitting without naming a side.
 - **Repair:** the statement needs no extra hypothesis; replace the printed proof of the one-sided case by the proof
-  of `T_101325`, which gets left boundedness only after heredity and left FPF.
+  of `noetherianPrime_hereditary_leftFPF`, which gets left boundedness only after heredity and left FPF.
 - **Lean:** all of the following are sorry-free.
-  - `T_101325` and `nonzero_ideal_invertible_of_noetherian_prime_rightFPF`
-    (`DartLean/Slop/RingTheorems/T_101325.lean`): the one-sided case, as in the Status above.
+  - `noetherianPrime_hereditary_leftFPF` and `nonzero_ideal_invertible_of_noetherian_prime_rightFPF`
+    (`DartLean/Slop/FPF/FPFNoetherianPrimeHereditary.lean`): the one-sided case, as in the Status above.
   - `DartLean.FPFNoetherianPrime.hereditary_of_fpf_noetherian_prime`
     (`DartLean/Slop/FPF/FPFNoetherianPrimeInvertible.lean`): the two-sided case, a prime ring that is FPF on both
     sides and Noetherian on both sides is hereditary on both sides (generalized to semiprime in `T_100549`).
@@ -959,8 +959,9 @@ That expectation is correct (`not_MP_5_P_46`), but the book asserts the opposite
     `DartLean/Slop/Rings/R_101639/`): `not_faticoni1987_thm51_c'_imp_a`. The same file also refutes the version
     without the note's hypothesis and the left-Kasch reading of Faith–Page Open Question 7.
   - `T_100528`: semi-perfect ∧ FPF on the left or right ⟹ left Ore (its mirror gives right Ore from right FPF); the Ore part of Faticoni 1988, Prop. 4.9.
-  - `T_100980_right`: right FPF ∧ left Kasch ⟹ semilocal. Applying `FPFKasch.injective_of_P_81_right` to the
-    opposite ring then gives right self-injectivity.
+  - Applying `FPFKaschSemilocal.semilocal` to the opposite ring gives semilocality from right FPF
+    and left Kasch. `FPFKasch.injective_of_P_81_right` then gives right self-injectivity on the
+    same opposite-ring reading.
 - **Published errata / prior reports:** the paper's own note added in proof (p. 314), quoted above. It names only
   Lemma 3.2d and Thm 3.3c as flawed and does not address Thm 5.1 (c′) ⟹ (a). H. Yoshimura, *Finitely pseudo-Frobenius
   rings*, in *International Symposium on Ring Theory*, Trends in Mathematics, Birkhäuser 2001, 401–420, Thm 1.1(2),

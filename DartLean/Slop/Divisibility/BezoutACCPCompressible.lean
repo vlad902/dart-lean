@@ -10,7 +10,7 @@ open BezoutSemilocal MulOpposite
 
 /-! # Left Bézout, right ACCP and Dedekind-finite quotients ⟹ compressible
 
-Helpers for `T_101342` and `T_101348`.  Throughout `R` is left Bézout (`IsBezout R`), has ACC
+Throughout `R` is left Bézout (`IsBezout R`), has ACC
 on principal right ideals (`WellFoundedGT {I : Ideal Rᵐᵒᵖ // I.IsPrincipal}`), and every
 quotient `R ⧸ I` by a two-sided ideal is Dedekind-finite, stated elementwise as
 `QuotientsDedekindFinite R` (`1 - t b ∈ I → 1 - b t ∈ I`; `I = ⊥` makes `R` itself

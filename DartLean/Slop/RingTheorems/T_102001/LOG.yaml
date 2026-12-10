@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,47) AND ring_deduced("has",3,79)
+concs: ring_deduced("has",3,110)
+readable: ring is exchange AND ring is finitely pseudo-Frobenius on the right ===> ring is CS on the right
+symmetric: false
+variety: 0

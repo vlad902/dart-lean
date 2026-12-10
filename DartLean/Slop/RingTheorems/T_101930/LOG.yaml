@@ -1,0 +1,10 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,92)
+hyps: ring_deduced("has",0,40) AND ring_deduced("has",0,25) AND ring_deduced("has",2,101) AND
+  ring_deduced("has",3,101) AND ring_deduced("has",2,107)
+readable: ring is Abelian AND ring is semiperfect AND ring is essential socle on the left AND ring
+  is essential socle on the right AND ring is simple-injective on the left ===> ring is continuous
+  on the right
+symmetric: false
+variety: 0
