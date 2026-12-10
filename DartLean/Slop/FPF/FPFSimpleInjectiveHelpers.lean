@@ -71,7 +71,7 @@ theorem isAtom_of_le {k w : R} (hk : IsAtom (Ideal.span ({k} : Set R)))
 
 /-- **Elementwise core (mirrored).**  `R` left FPF and left mininjective, `Rk` a
 minimal left ideal with `r(k)` two-sided: every `f : T → R` with image `Rk` extends. -/
-theorem extends_of_minInjective (hfpf : P_79.{u}.left R) (hmi : MinInjective R) {k : R}
+theorem extends_of_minInjective (hfpf : P_79.{u}.left R) (hmi : P_179.left R) {k : R}
     (hk : IsAtom (Ideal.span ({k} : Set R)))
     (htwo : ∀ x : R, k * x = 0 → ∀ r : R, k * r * x = 0) {T : Ideal R} (f : T →ₗ[R] R)
     (hV : LinearMap.range f = Ideal.span ({k} : Set R)) : Extends f := by
@@ -110,7 +110,7 @@ theorem extends_of_minInjective (hfpf : P_79.{u}.left R) (hmi : MinInjective R) 
       intro x hx
       refine hj _ ?_
       rw [← smul_eq_mul, map_smul, ← hkv, smul_smul, hx, zero_smul]
-    obtain ⟨e, he⟩ := hmi k (t * w) hk hl
+    obtain ⟨e, he⟩ := exists_eq_mul_of_P_179 hmi k (t * w) hk hl
     exact ⟨e, by rw [hkv, he]⟩
   choose e he using hz
   -- `k = ∑ k e i c i`
@@ -143,7 +143,7 @@ theorem extends_of_minInjective (hfpf : P_79.{u}.left R) (hmi : MinInjective R) 
 
 /-- A left FPF, left mininjective ring in which `r(k)` is two-sided
 for every minimal left ideal `Rk` is left simple-injective. -/
-theorem P_107_left_of_minInjective (hfpf : P_79.{u}.left R) (hmi : MinInjective R)
+theorem P_107_left_of_minInjective (hfpf : P_79.{u}.left R) (hmi : P_179.left R)
     (htwo : ∀ k : R, IsAtom (Ideal.span ({k} : Set R)) → ∀ x : R, k * x = 0 → ∀ r : R,
       k * r * x = 0) : P_107.left R := by
   intro T f hsimple
@@ -157,7 +157,7 @@ theorem P_107_left_of_minInjective (hfpf : P_79.{u}.left R) (hmi : MinInjective 
 
 /-- In a left mininjective, right quasi-duo ring, `r(k)` is two-sided for every minimal left
 ideal `Rk`: `kR` is minimal (N-Y 2.21(a)), so `r(k)` is a maximal right ideal. -/
-theorem twoSided_of_P_96_right (hmi : MinInjective R) (h96 : P_96.right R) {k : R}
+theorem twoSided_of_P_96_right (hmi : P_179.left R) (h96 : P_96.right R) {k : R}
     (hk : IsAtom (Ideal.span ({k} : Set R))) (x : R) (hx : k * x = 0) (r : R) :
     k * r * x = 0 := by
   have hop := isAtom_op hmi hk
@@ -244,7 +244,9 @@ theorem P_107_left_of_le (hl : P_79.{u}.left R) (hr : P_79.{u}.right R)
     P_107.left R := by
   have key := fun k (hk : IsAtom (Ideal.span ({k} : Set R))) =>
     minInjective_and_twoSided_of_le (hH k hk) (mul_mem_span_of_fpf_right hr hk (hM k hk) (hH k hk))
-  exact P_107_left_of_minInjective hl (fun k b hk hb => (key k hk).1 b hb) fun k hk => (key k hk).2
+  exact P_107_left_of_minInjective hl
+    (P_179_left_iff_elementwise.2 fun k hk b hb => (key k hk).1 b hb)
+    fun k hk => (key k hk).2
 
 /-! ### The uniform inputs -/
 

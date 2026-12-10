@@ -205,4 +205,13 @@ theorem P_144_of_central_split (hu : IsIdempotentElem u) (huc : u ∈ Set.center
 
 end CentralSplit
 
+/-- If every corner element `e r e` is `e z e` for a central `z`, then `Z(eRe) = e Z(R) e`. -/
+theorem cornerCenter_eq_centerCorner_of_forall_exists_center {R : Type*} [Ring R] {e : R}
+    (he : IsIdempotentElem e) (h : ∀ r : R, ∃ z ∈ Set.center R, e * r * e = e * z * e) :
+    cornerCenter e = centerCorner e := by
+  refine Set.Subset.antisymm ?_ (centerCorner_subset_cornerCenter he)
+  rintro _ ⟨⟨r, rfl⟩, -⟩
+  obtain ⟨z, hz, hzr⟩ := h r
+  exact ⟨z, hz, hzr.symm⟩
+
 end DartLean

@@ -9,8 +9,7 @@ namespace DartLean
 /-! # Coordinate maps on `RING_000030`
 
 The `(2,2)`-entry `R_30 →+* F₂` (`R_30.toB`) and the off-diagonal entry `R_30 →+ F₂`
-(`R_30.entryHom`), together with the `(1,1)`-entry `R_30.toInt`; used for the `RING_000026`
-cells proved through `R_26 ≅ R_30` (`DartLean/Slop/Rings/R_26/Iso.lean`). -/
+(`R_30.entryHom`), together with the `(1,1)`-entry `R_30.toInt`. -/
 
 namespace R_30
 

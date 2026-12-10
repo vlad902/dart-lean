@@ -1,8 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_107.Def
-public import DartLean.Slop.Rings.R_26.Iso
-public import DartLean.Slop.Rings.R_26.R30Hom
+public import DartLean.Slop.Rings.R_30.Hom
 public import DartLean.Slop.Rings.R_30.Socle
 
 @[expose] public section
@@ -11,7 +10,7 @@ namespace DartLean
 
 open IdealHomExtension
 
-/-! # `RING_000026` (`≅ RING_000030`) is neither left nor right simple-injective (`PROP_000107`)
+/-! # `RING_000030` is neither left nor right simple-injective (`PROP_000107`)
 
 In `R_30 = [[ℤ, F₂], [0, F₂]]`, with `u₁ = E₁₂`:
 
@@ -21,8 +20,7 @@ In `R_30 = [[ℤ, F₂], [0, F₂]]`, with `u₁ = E₁₂`:
 * **Right.**  On the right ideal `T = {[[0, n], [0, β]]}`, `f(n u₁ + β E₂₂) = n E₂₂` is right
   linear with simple image `F₂ E₂₂`, but every extension is left multiplication by some `c`, and
   `c · u₁ = c̄₁₁ u₁ ≠ E₂₂`.
-
-Both are transported to `R_26` along `R_26_ringEquiv_R_30`. -/
+ -/
 
 namespace R_30
 
@@ -150,15 +148,5 @@ theorem not_P_107_right_R_30_aux : ¬ P_107.right R_30 := by
     R_30.mk_eq_mk_iff] at h1
   have h3 := h1.2.1
   simp at h3
-
-/-- **`RING_000026` is not left simple-injective** (`PROP_000107`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem not_P_107_left_R_26 : ¬ P_107.left R_26 :=
-  fun h => not_P_107_left_R_30_aux (P_107.well_defined R_26_ringEquiv_R_30 h)
-
-/-- **`RING_000026` is not right simple-injective** (`PROP_000107`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem not_P_107_right_R_26 : ¬ P_107.right R_26 :=
-  fun h => not_P_107_right_R_30_aux (P_107.well_defined (RingEquiv.op R_26_ringEquiv_R_30) h)
 
 end DartLean

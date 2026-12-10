@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
-public import DartLean.Slop.Rings.R_100114.Properties
 public import DartLean.Slop.Rings.R_100214.Def
 public import DartLean.Slop.Rings.R_100219.Def
 public import DartLean.Slop.Localization.LocalizationULift
@@ -30,16 +29,6 @@ fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is q
 theorem not_MP_7_P_107.{u} : ¬ MP_7.{u} P_107 :=
   R_217_cornerOf_nakA.not_MP_7 (P_107.ulift_iff.mpr NakayamaCycle.P_107_left_nakA)
     (fun h => not_P_107_left_R_217 (P_107.ulift_iff.mp h))
-
-/-- **Matrix rings — REFUTED**, on Clark's uniserial ring `R_54 = T(ℤ_(2), ℤ(2^∞))`.  `R_54` is
-dual on both sides, hence left simple-injective (`P_107_left_R_54`).  `M₂(R_54)` is left Kasch
-(`MP_2_P_81`), so if it were left simple-injective it would be left dual (Nicholson–Yousif Lemma 6.13),
-which it is not (`R_54.not_P_91_left_matrix_ulift`: dual on both sides would make it continuous,
-`T_200`, but it is not even CS). -/
-@[dart_metaproperty]
-theorem not_MP_2_P_107.{u} : ¬ MP_2.{u} P_107 := fun h =>
-  R_54.not_P_107_left_matrix_ulift
-    (h (R := ULift.{u} R_54) 2 two_pos (P_107.ulift_iff.mpr P_107_left_R_54))
 
 /-- `PROP_000107` (simple-injective) is **not** preserved by localization (`METAPROP_000009`):
 `ℤ ⋉ ℤ²` has no simple ideals, so it is simple-injective vacuously

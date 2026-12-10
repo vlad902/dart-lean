@@ -170,7 +170,7 @@ private theorem no_repeated_simple (hFI : P_108.left R) (hSI : P_107.right R)
       exact ⟨t.1, (hg t).symm⟩
     · rintro ⟨t, rfl⟩
       exact ⟨⟨π (t, 0), LinearMap.mem_range_self π (t, 0)⟩, hg (t, 0)⟩
-  have hatom := MinInjKasch.isAtom_op (MinInjKasch.minInjective_of_P_95 (T_160 hFI))
+  have hatom := MinInjKasch.isAtom_op (MinInjKasch.P_179_left_of_P_95 (T_160 hFI))
     (MinInjHelpers.isAtom_span_of_mem h0 hx hx0)
   obtain ⟨q, hq⟩ := FIInjective.extends_iff_exists_mul g |>.mp
     (hSI _ g (isSimpleModule_iff_isAtom.mpr (hgr.symm ▸ hatom)))

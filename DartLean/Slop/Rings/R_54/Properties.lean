@@ -131,7 +131,7 @@ section
 `R_54` is a dual ring on both sides (`P_91_left_R_54`, `P_91_right_R_54`), hence continuous on both sides (`T_200`,
 DaRT's reason "Logic 200: dual on the left and right ===> continuous on the left and right").
 Its `2 × 2` matrix ring is **not** continuous, not even CS (`R_54.not_P_92_M2`,
-`DartLean/Slop/Rings/R_100114/Properties.lean`). -/
+`DartLean/Slop/Rings/R_40/P_107.lean`). -/
 
 /-- **`PROP_000092` (continuous) holds on the left for `RING_000054`.** -/
 @[dart_ring_property]

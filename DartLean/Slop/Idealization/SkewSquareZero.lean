@@ -22,11 +22,10 @@ namespace SkewSquareZero
 
 /-! # `k[x; φ]/(x²)` and its opposite
 
-DaRT's `RING_000110` is `k[x; σ]/(x²)` and its `RING_000040` is `k × k` with
-`(x, y)(x', y') = (xx', s(x)y' + yx')`.  Writing the first one out,
-`(a + bx)(c + dx) = ac + (ad + bσ(c))x`, and reversing the product gives
-`(ac, σ(a)d + bc)` — which is the second one.  **The two entries are the same construction, up to
-`ᵐᵒᵖ`.**
+DaRT's `RING_000110` (and `RING_000038`) is `k[x; σ]/(x²)`.  Writing it out,
+`(a + bx)(c + dx) = ac + (ad + bσ(c))x`, and reversing the product gives the pair ring
+`k × k` with `(a, b)(c, d) = (ac, σ(a)d + bc)`: **the opposite ring is a pair ring**, which is
+where the computations are easiest.
 
 This file proves that, for an arbitrary coefficient ring: `Dual R = R ⊕ R` with
 `(a, b)(c, d) = (ac, φ(a)d + bc)` (`pair_mul`), and
@@ -37,12 +36,9 @@ The content is `exists_mul_X_sq`: a skew polynomial whose constant and linear co
 is `g·x²`, with `g` read off by shifting the coefficients down by two.  Everything else is the
 first isomorphism theorem applied to `f ↦ (f₀, f₁)`.
 
-**Both DaRT rings should be attacked through this.**  A property of one transfers to the other
-*only* when it is proved for an arbitrary admissible `(k, σ)`: `R_110` and `R_40` each take an
-independent parameter, of a different `Param` type, so a fact proved for an arbitrary
-`prm : R_110.Param` does not transfer to `R_40` at some `prm' : R_40.Param` — they are unrelated
-arguments.  So state Phase-2 lemmas about `SkewPolynomial R ⧸ sqIdeal R` or about `Dual R`, not
-about the two `R_<n>`s, and specialize at the end. -/
+**State lemmas about `SkewPolynomial R ⧸ sqIdeal R` or about `Dual R`**, for an arbitrary
+admissible `(k, σ)`, and specialize to `R_38`/`R_110` at the end: a fact proved at one ring's
+`Param` does not transfer to the other's. -/
 
 variable {R : Type*} [CommRing R] [MulSemiringAction (Multiplicative ℕ) R]
 
@@ -103,8 +99,8 @@ theorem pair_eq_zero_iff {a b : R} : pair a b = 0 ↔ a = 0 ∧ b = 0 := by
   exact Iff.rfl
 
 /-- **`#(Dual R) = ℵ₀` for `R` countably infinite.**  `Dual R = R × Twist R` on the nose and
-`Twist R` is a type synonym for `R`, so this is just `ℵ₀ * ℵ₀ = ℵ₀`.  Shared by `RING_000038`,
-`RING_000040` and `RING_000110`, which all reduce to `Dual` via `equivOpDual`. -/
+`Twist R` is a type synonym for `R`, so this is just `ℵ₀ * ℵ₀ = ℵ₀`.  Shared by `RING_000038`
+and `RING_000110`, which both reduce to `Dual` via `equivOpDual`. -/
 theorem card_dual_eq_aleph0 [Countable R] [Infinite R] :
     Cardinal.mk (Dual R) = Cardinal.aleph0 := by
   have h : Cardinal.mk (Dual R) = Cardinal.mk R * Cardinal.mk R := by
@@ -468,7 +464,7 @@ theorem not_surjective_of_one_lt_finrank
   rw [finrank_fieldRange_eq_one_of_surjective hφ] at h
   exact lt_irrefl 1 h
 
-/-- DaRT's `[k : φ(k)] = ∞` (`RING_000110`, `RING_000040`) gives a `v ∉ φ(k)`. -/
+/-- DaRT's `[k : φ(k)] = ∞` (`RING_000110`) gives a `v ∉ φ(k)`. -/
 theorem not_surjective_of_not_finiteDimensional
     (h : ¬ FiniteDimensional ↥(SkewPolynomial.φ (R := k)).fieldRange k) :
     ¬ Function.Surjective ⇑(SkewPolynomial.φ : k →+* k) := fun hφ =>
@@ -799,7 +795,7 @@ end IdealLattice
 
 /-! ### Commutators
 
-Used by `RING_000040`'s `PROP_000051` (polynomial identity) via `P51.P_51_of_comm_sq_zero`. -/
+Used by `RING_000110`'s `PROP_000051` (polynomial identity) via `P51.P_51_of_comm_sq_zero`. -/
 
 section Commutator
 

@@ -444,7 +444,7 @@ theorem P_99_right (hk : P_81.left R) (h107 : P_107.left R) (h99 : P_99.left R) 
   classical
   have h24 := P_24_of hk h107 h99
   obtain ⟨s, hs, hmem⟩ := MinInjKasch.exists_finset_rightAnn_jacobson
-    (MinInjKasch.minInjective_of_P_107 h107) hk h24
+    (MinInjKasch.P_179_left_of_P_107 h107) hk h24
   have heq : Ring.socle Rᵐᵒᵖ = ⨆ A ∈ s, A := by
     refine le_antisymm (TauCeti.socle_le fun A hA y hy => ?_) (iSup₂_le fun A hA => ?_)
     · have hyS := mem_socle_of_isAtom_op hk h107 (isSimpleModule_iff_isAtom.mp hA) hy

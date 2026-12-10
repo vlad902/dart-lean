@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Matrix.Compressible
-public import DartLean.Slop.Rings.R_26.Iso
+public import DartLean.Slop.Rings.R_30.Def
 public import Mathlib.Algebra.Order.Algebra
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 public import Mathlib.CategoryTheory.Category.Init
@@ -11,25 +11,16 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 namespace DartLean
 
-/-! # `RING_000026` (`≅ RING_000030`) is compressible
+/-! # `RING_000030` is compressible
 
 `P_144` asks `Z(eRe) = e Z(R) e` for every idempotent `e`.  We prove it for
-`R_30 = [[ℤ, F₂], [0, F₂]]` and transport along `R_26_ringEquiv_R_30`.
+`R_30 = [[ℤ, F₂], [0, F₂]]`.
 
 The idempotents of `R_30` are `0`, `1`, `[[1, n], [0, 0]]` and `[[0, n], [0, 1]]`.  For `e = 1` both
 sides are `Z(R)`.  For every other idempotent, each corner element `e r e` is already `e z e` for a
 *central* `z = [[k, k̄], [0, k̄]]` (`k = r₁₁` resp. a lift of `r₂₂`), so `eRe = e Z(R) e` and the
 inclusion `Z(eRe) ⊆ eRe` closes the argument.
 -/
-
-/-- If every corner element `e r e` is `e z e` for a central `z`, then `Z(eRe) = e Z(R) e`. -/
-theorem cornerCenter_eq_centerCorner_of_forall_exists_center {R : Type*} [Ring R] {e : R}
-    (he : IsIdempotentElem e) (h : ∀ r : R, ∃ z ∈ Set.center R, e * r * e = e * z * e) :
-    cornerCenter e = centerCorner e := by
-  refine Set.Subset.antisymm ?_ (centerCorner_subset_cornerCenter he)
-  rintro _ ⟨⟨r, rfl⟩, -⟩
-  obtain ⟨z, hz, hzr⟩ := h r
-  exact ⟨z, hz, hzr.symm⟩
 
 namespace R_30
 
@@ -100,10 +91,5 @@ theorem P_144_R_30_aux : P_144 R_30 := by
       refine ⟨?_, ?_, ?_⟩ <;> simp
     · simp at h1
     · simp at h1
-
-/-- **`RING_000026` is compressible** (`PROP_000144`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem P_144_R_26 : P_144 R_26 :=
-  P_144.well_defined R_26_ringEquiv_R_30.symm P_144_R_30_aux
 
 end DartLean

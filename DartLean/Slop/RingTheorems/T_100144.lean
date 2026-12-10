@@ -42,7 +42,7 @@ variable {R : Type u} [Ring R]
 mininjective, left Kasch ring in which `l(b) ⊆ l(k) ⟹ k ∈ bR` for minimal left ideals `Rk`
 (left P-injective or left simple-injective), the right ideal `R_R` is finitely cogenerated:
 `r(J)` sits inside a finite sum of minimal right ideals and is essential as a right ideal. -/
-theorem P_103_right_of_ext (hmi : MinInjective R)
+theorem P_103_right_of_ext (hmi : P_179.left R)
     (hext : ∀ b k : R, IsAtom (Ideal.span ({k} : Set R)) →
       (∀ x : R, x * b = 0 → x * k = 0) → ∃ c : R, k = b * c)
     (h81 : P_81.left R) (h24 : P_24 R) : P_103.right R := by
@@ -63,7 +63,7 @@ theorem P_103_right_of_ext (hmi : MinInjective R)
 /-- **Left-handed core of `T_100144`** (any `hext`-type injectivity): semiperfect, left
 mininjective with the extension property, essential left socle ⟹ Kasch on both sides, essential
 right socle, right finitely cogenerated. -/
-theorem gpf_left_of_ext (hmi : MinInjective R)
+theorem gpf_left_of_ext (hmi : P_179.left R)
     (hext : ∀ b k : R, IsAtom (Ideal.span ({k} : Set R)) →
       (∀ x : R, x * b = 0 → x * k = 0) → ∃ c : R, k = b * c)
     (h25 : P_25 R) (h101 : P_101.left R) :
@@ -88,7 +88,7 @@ essential socle on both sides, and is left finitely cogenerated.* -/
 theorem T_100144 : P_95.right R ∧ P_25 R ∧ P_101.right R →
     (P_81.left R ∧ P_81.right R) ∧ (P_101.left R ∧ P_101.right R) ∧
       P_103.left R := fun ⟨h95, h25, h101⟩ =>
-  gpf_right_of_left_op (gpf_left_of_ext (R := Rᵐᵒᵖ) (minInjective_of_P_95 h95)
+  gpf_right_of_left_op (gpf_left_of_ext (R := Rᵐᵒᵖ) (P_179_left_of_P_95 h95)
     (fun b k _ hl => (P_95_iff Rᵐᵒᵖ).1 h95 b k hl) (P_25.symmetric h25) h101) h101
 
 /-- **Sibling rule of T_100144** (DaRT side codes `3, 0, 3 ⟹ 1, 1, 2`): the
@@ -97,7 +97,7 @@ same conclusions for a right *simple-injective*, semiperfect ring with essential
 theorem T_100144_simpleInjective : P_107.right R ∧ P_25 R ∧ P_101.right R →
     (P_81.left R ∧ P_81.right R) ∧ (P_101.left R ∧ P_101.right R) ∧
       P_103.left R := fun ⟨h107, h25, h101⟩ =>
-  gpf_right_of_left_op (gpf_left_of_ext (R := Rᵐᵒᵖ) (minInjective_of_P_107 h107)
+  gpf_right_of_left_op (gpf_left_of_ext (R := Rᵐᵒᵖ) (P_179_left_of_P_107 h107)
     (fun _ _ hk hl => exists_eq_mul_of_P_107 h107 hk hl) (P_25.symmetric h25) h101) h101
 
 end DartLean

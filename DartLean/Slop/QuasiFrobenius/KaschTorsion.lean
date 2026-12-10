@@ -10,7 +10,7 @@ namespace DartLean
 
 /-! # A torsion obstruction to the Kasch condition
 
-`RING_000026`'s cell was closed by the observation that a Kasch ring must realise **every** simple
+`RING_000030`'s cell was closed by the observation that a Kasch ring must realise **every** simple
 module as a minimal left ideal, so a simple module annihilated by `n` forces a nonzero left ideal
 annihilated by `n`; if `n` acts injectively on `R` there is none.
 

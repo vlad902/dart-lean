@@ -300,7 +300,7 @@ theorem P_80_left_of_P_25_of_P_79_of_P_107_of_P_101 (h25 : P_25 R) (hFPF : P_79.
 `τ : R → E` and apply Page's theorem to `u = τ 1`: `f(x) c = x b`.  The map `v c ↦ v` on the
 simple left ideal `V c` (`V` the image of `f`) is `y ↦ y a`, so `f(x) = f(x) c a = x b a`. -/
 theorem P_107_left_of_minInjective (h25 : P_25 R) (hFPF : P_79.{u}.left R)
-    (hmin : MinInjKasch.MinInjective R) : P_107.left R := by
+    (hmin : P_179.left R) : P_107.left R := by
   intro I f hsimple
   obtain ⟨E, _, _, ι, hhull⟩ := exists_isInjectiveHull (R := R) R
   have : Module.Injective R E := hhull.injective_module
@@ -317,7 +317,7 @@ theorem P_107_left_of_minInjective (h25 : P_25 R) (hFPF : P_79.{u}.left R)
   have hK : IsSimpleModule R ↥(LinearMap.range (LinearMap.toSpanSingleton R R c ∘ₗ V.subtype)) :=
     IsSimpleModule.congr (mulEquiv V fun x _ => hreg x).symm
   obtain ⟨a, ha⟩ :=
-    MinInjKasch.minInjective_iff_exists_mul.1 hmin _ hK (invMul V fun x _ => hreg x)
+    MinInjKasch.P_179_left_iff_exists_mul.1 hmin _ hK (invMul V fun x _ => hreg x)
   refine (extends_iff_eq_mulRight f).mpr ⟨b * a, fun x hx => ?_⟩
   have hV : f ⟨x, hx⟩ ∈ V := LinearMap.mem_range_self f _
   have hmem : f ⟨x, hx⟩ * c ∈ LinearMap.range (LinearMap.toSpanSingleton R R c ∘ₗ V.subtype) :=
@@ -836,8 +836,8 @@ family of local idempotents with uniform principal left ideals). -/
 theorem minInjective (hFPF : P_79.{u}.left R) (hFPFr : P_79.{u}.left Rᵐᵒᵖ)
     (hc : CompleteOrthogonalIdempotents ε) (hloc : ∀ j, IsLocalIdempotent (ε j))
     (huni : ∀ i, IsUniformSubmodule (Ideal.span {ε i} : Submodule R R)) :
-    MinInjKasch.MinInjective R := by
-  refine MinInjKasch.minInjective_iff_exists_mul.2 fun K hK f => ?_
+    P_179.left R := by
+  refine MinInjKasch.P_179_left_iff_exists_mul.2 fun K hK f => ?_
   have hKat : IsAtom K := isSimpleModule_iff_isAtom.mp hK
   have hcomp : ∀ j, ∃ a : R, ∀ (x : R) (hx : x ∈ K), f ⟨x, hx⟩ * ε j = x * a := by
     intro j

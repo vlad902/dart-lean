@@ -34,7 +34,7 @@ variable {R : Type u} [Ring R]
 /-- **N-Y Theorem 2.21(c) (mirrored) in the form `Sl · J = 0`**: in a left mininjective ring the
 left socle is killed on the right by `J` (each minimal left ideal `Rk` has `kR` minimal, and `J`
 kills minimal right ideals). -/
-theorem socle_mul_eq_zero (hmi : MinInjective R) {j s : R} (hj : j ∈ Ring.jacobson R)
+theorem socle_mul_eq_zero (hmi : P_179.left R) {j s : R} (hj : j ∈ Ring.jacobson R)
     (hs : s ∈ Ring.socle R) : s * j = 0 := by
   have hle : Ring.socle R ≤ leftAnnihilator ({j} : Set R) := by
     refine TauCeti.socle_le fun p hp => fun x hx => ?_
@@ -52,7 +52,7 @@ theorem socle_mul_eq_zero (hmi : MinInjective R) {j s : R} (hj : j ∈ Ring.jaco
   simpa using hle hs
 
 /-- In a left mininjective ring with essential left socle, `J ⊆ Z(_R R)`. -/
-theorem isEssential_leftAnnihilator_of_mem_jacobson (hmi : MinInjective R) (h101 : P_101.left R)
+theorem isEssential_leftAnnihilator_of_mem_jacobson (hmi : P_179.left R) (h101 : P_101.left R)
     {j : R} (hj : j ∈ Ring.jacobson R) : IsEssential (leftAnnihilator ({j} : Set R)) :=
   IsEssential.mono (fun s hs => by simpa using socle_mul_eq_zero hmi hj hs) h101
 
@@ -77,7 +77,7 @@ theorem mem_jacobson_of_isEssential (h89 : P_89.left R) {x : R}
 
 /-- In a left mininjective ring with ACC on left annihilators and essential left socle, `J` is
 nilpotent. -/
-theorem isNilpotent_jacobson (hmi : MinInjective R) (h89 : P_89.left R) (h101 : P_101.left R) :
+theorem isNilpotent_jacobson (hmi : P_179.left R) (h89 : P_89.left R) (h101 : P_101.left R) :
     IsNilpotent (Ring.jacobson R) :=
   isNilpotent_of_wellFoundedGT_leftAnnihilator (wellFoundedGT_leftAnnihilatorPoset h89)
     (fun _ ha r => Ideal.mul_mem_right r _ ha)
@@ -91,7 +91,7 @@ theorem P_19_of_P_107_left_of_P_24 (h107 : P_107.left R) (h89 : P_89.left R)
   have hss : IsSemisimpleRing (R ⧸ Ring.jacobson R) :=
     IsArtinianRing.isSemisimpleRing_iff_jacobson.mpr (Ring.jacobson_quotient_jacobson R)
   have hsp : IsSemiprimaryRing R :=
-    ⟨hss, isNilpotent_jacobson (minInjective_of_P_107 h107) h89 h101⟩
+    ⟨hss, isNilpotent_jacobson (P_179_left_of_P_107 h107) h89 h101⟩
   have h80 : P_80.left R := T_463 ⟨hsp, h107⟩
   have h63 : P_63.right R := T_417_mirror ⟨h89, pInjective_of_injective h80⟩
   have : IsArtinianRing Rᵐᵒᵖ := h63

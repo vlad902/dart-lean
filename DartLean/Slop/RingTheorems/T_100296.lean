@@ -152,7 +152,7 @@ open MinInjKasch
 
 /-- Every simple right module `R ⧸ T` has the annihilator of `kR` for a minimal left ideal `Rk`
 (left mininjective, `J` nilpotent, complete sets of local idempotents on both sides). -/
-theorem exists_atom_coreR (hmi : MinInjective R) (hJ : IsNilpotent (Ring.jacobson R)) {n : ℕ}
+theorem exists_atom_coreR (hmi : P_179.left R) (hJ : IsNilpotent (Ring.jacobson R)) {n : ℕ}
     {e : Fin n → R} (he : CompleteOrthogonalIdempotents e)
     (hmax : ∀ i, (topKernel R (e i)).IsMaximal) {n' : ℕ} {e' : Fin n' → Rᵐᵒᵖ}
     (he' : CompleteOrthogonalIdempotents e') (hmax' : ∀ i, (topKernel Rᵐᵒᵖ (e' i)).IsMaximal)
@@ -235,7 +235,7 @@ The types (annihilators) of the minimal left ideals form a subset `A` of the fin
 types of simple left modules; `P ↦ tL(k_P)`, where `k_P R` realizes the type `P` of a simple right
 module (`exists_atom_coreR`), is an injection `M → A` by N-Y 2.21(b)
 (`typeR_eq_of_typeL_eq`), so `A = M`. -/
-theorem exists_kasch (hmi : MinInjective R) (hJ : IsNilpotent (Ring.jacobson R)) (h24 : P_24 R)
+theorem exists_kasch (hmi : P_179.left R) (hJ : IsNilpotent (Ring.jacobson R)) (h24 : P_24 R)
     {n : ℕ} {e : Fin n → R} (he : CompleteOrthogonalIdempotents e)
     (hmax : ∀ i, (topKernel R (e i)).IsMaximal) {n' : ℕ} {e' : Fin n' → Rᵐᵒᵖ}
     (he' : CompleteOrthogonalIdempotents e') (hmax' : ∀ i, (topKernel Rᵐᵒᵖ (e' i)).IsMaximal)
@@ -299,7 +299,7 @@ theorem exists_eq_mul_add_op {e' : Rᵐᵒᵖ} (hmax' : (topKernel Rᵐᵒᵖ e'
 
 /-- **Rutter (c), the half needed: `Sr ⊆ Sl`.**  In a left P-injective ring as above, every
 `x` with `x J = 0` lies in the left socle. -/
-theorem mem_socle_of_mul_jacobson (hpi : P_95.left R) (hmi : MinInjective R)
+theorem mem_socle_of_mul_jacobson (hpi : P_95.left R) (hmi : P_179.left R)
     (hJ : IsNilpotent (Ring.jacobson R)) (h24 : P_24 R)
     {n : ℕ} {e : Fin n → R} (he : CompleteOrthogonalIdempotents e)
     (hmax : ∀ i, (topKernel R (e i)).IsMaximal) {n' : ℕ} {e' : Fin n' → Rᵐᵒᵖ}
@@ -442,7 +442,7 @@ theorem T_100296_iff (h89 : P_89.left R) (h95 : P_95.left R) : P_63.left R ↔ P
       have := IsSemiprimaryRing.isSemisimpleRing (R := R)
       change IsArtinianRing (R ⧸ Ring.jacobson R)
       infer_instance
-    have hmi : MinInjKasch.MinInjective R := MinInjKasch.minInjective_of_P_95 h95
+    have hmi : P_179.left R := MinInjKasch.P_179_left_of_P_95 h95
     obtain ⟨n, e, he, hmax⟩ :=
       DartLean.exists_completeOrthogonalIdempotents_isMaximal_topKernel R
     have hspo : IsSemiprimaryRing Rᵐᵒᵖ := inferInstance

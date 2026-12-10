@@ -31,7 +31,7 @@ variable {R : Type u} [Ring R]
 and for left simple-injective rings), and `R` is left Kasch, then the right socle is essential as
 a right ideal: each nonzero `bR` contains a minimal right ideal `kR`
 (`MinInjKasch.exists_isAtom_mul`, then N-Y Theorem 2.21(a)). -/
-theorem P_101_right_of_ext (hmi : MinInjective R)
+theorem P_101_right_of_ext (hmi : P_179.left R)
     (hext : ∀ b k : R, IsAtom (Ideal.span ({k} : Set R)) →
       (∀ x : R, x * b = 0 → x * k = 0) → ∃ c : R, k = b * c)
     (h81 : P_81.left R) : P_101.right R := by
@@ -54,13 +54,13 @@ theorem P_101_right_of_ext (hmi : MinInjective R)
 essential as a right ideal. -/
 theorem P_101_right_of_P_95_left (h95 : P_95.left R) (h81 : P_81.left R) :
     P_101.right R :=
-  P_101_right_of_ext (minInjective_of_P_95 h95) (fun b k _ hl => (P_95_iff R).1 h95 b k hl) h81
+  P_101_right_of_ext (P_179_left_of_P_95 h95) (fun b k _ hl => (P_95_iff R).1 h95 b k hl) h81
 
 /-- The simple-injective sibling (N-Y Proposition 6.14(5) with Theorem 2.21), left-handed: left
 simple-injective ∧ left Kasch ⟹ the right socle is essential as a right ideal. -/
 theorem P_101_right_of_P_107_left (h107 : P_107.left R) (h81 : P_81.left R) :
     P_101.right R :=
-  P_101_right_of_ext (minInjective_of_P_107 h107)
+  P_101_right_of_ext (P_179_left_of_P_107 h107)
     (fun _ _ hk hl => exists_eq_mul_of_P_107 h107 hk hl) h81
 
 /-- **T_100195** (DaRT side codes `3, 3 ⟹ 2`): *right P-injective ∧ right Kasch ⟹ the left socle is

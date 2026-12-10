@@ -340,7 +340,7 @@ theorem T_100952_mpr : P_78.left R → P_79.{u}.left R ∧ P_81.right R ∧ P_99
   intro h78
   have h25 : P_25 R := T_88 h78
   have h95 : P_95.left R := T_90_mirror h78.1
-  obtain ⟨-, h81, -, h103⟩ := gpf_left_of_ext (MinInjKasch.minInjective_of_P_95 h95)
+  obtain ⟨-, h81, -, h103⟩ := gpf_left_of_ext (MinInjKasch.P_179_left_of_P_95 h95)
     (fun b k _ hl => (P_95_iff R).1 h95 b k hl) h25 (p101_of_p78 h78)
   exact ⟨T_82 h78, h81, ((T_212 (R := Rᵐᵒᵖ)).mp h103).2⟩
 

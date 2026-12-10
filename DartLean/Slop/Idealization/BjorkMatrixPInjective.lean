@@ -10,8 +10,8 @@ public import DartLean.Slop.Idealization.SkewSquareZero
 Nicholson–Yousif, *Quasi-Frobenius Rings*, Cambridge Tracts in Math. 158 (2003), **Example 5.37**
 (with Prop. 5.36 and Example 5.22): the Björk ring is (right) P-injective, while its `2 × 2`
 matrix ring is not.  In this repo's left-handed convention the witness is
-`Dual k = (k × k, (a, b)(c, d) = (ac, φ(a)d + bc))` (`RING_000040`, the opposite of the Björk
-ring `k[x; φ]/(x²)` = `RING_000110`):
+`Dual k = (k × k, (a, b)(c, d) = (ac, φ(a)d + bc))`, the opposite of the Björk ring
+`k[x; φ]/(x²)` (`RING_000110`); `M₂(RING_000110)` is `RING_000026`:
 
 * `P_95_left_dual`: `Dual k` is left P-injective for **any** field endomorphism `φ` — by the
   annihilator criterion `P_95_iff`, the only non-unit, nonzero case is `a = (0, a₁)`, whose left

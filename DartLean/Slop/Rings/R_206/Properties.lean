@@ -13,7 +13,7 @@ public import DartLean.Slop.PI.PIModuleFinite
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.Localization.OreCentralMultiple
-public import DartLean.Slop.Rings.R_26.P_144
+public import DartLean.Slop.Matrix.Compressible
 public import DartLean.Slop.Rings.R_29.Properties
 
 @[expose] public section

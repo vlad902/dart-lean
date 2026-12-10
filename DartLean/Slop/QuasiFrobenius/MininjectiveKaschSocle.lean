@@ -66,7 +66,7 @@ Write `1 = ε₁ + ⋯ + εₙ` in `R ⧸ J` with each `εᵢ` in a simple left 
 For `x ∈ r(J)`, `x = Σ eᵢ x`; each `eᵢ x` is killed on the left by the maximal left ideal
 `Tᵢ = {t | t eᵢ ∈ J}`, whose Kasch element `kᵢ` has `l(kᵢ) = Tᵢ`, so `eᵢ x ∈ kᵢR`
 (mininjectivity), and `kᵢR` is minimal (N-Y Theorem 2.21(a)). -/
-theorem exists_finset_rightAnn_jacobson (hmi : MinInjective R) (h81 : P_81.left R)
+theorem exists_finset_rightAnn_jacobson (hmi : P_179.left R) (h81 : P_81.left R)
     (h24 : P_24 R) :
     ∃ s : Finset (Ideal Rᵐᵒᵖ), (∀ A ∈ s, IsAtom A ∨ A = ⊥) ∧
       ∀ x : R, (∀ j ∈ Ring.jacobson R, j * x = 0) → op x ∈ ⨆ A ∈ s, A := by
@@ -129,7 +129,7 @@ theorem exists_finset_rightAnn_jacobson (hmi : MinInjective R) (h81 : P_81.left 
         rw [hx _ heJ, op_zero]
         exact Submodule.zero_mem _
       · simp only [A, h0, ite_false]
-        obtain ⟨c, hc⟩ := hmi (k L) (e L * x) (hk L hL h0) fun y hy => by
+        obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hmi (k L) (e L * x) (hk L hL h0) fun y hy => by
           rw [← mul_assoc]; exact hx _ ((hkm L hL h0 y).1 hy)
         rw [hc, op_mul]
         exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
@@ -150,7 +150,7 @@ simple-injective, left Kasch ring has finite right uniform dimension. -/
 theorem P_85_right_of_P_107_left (h107 : P_107.left R) (h81 : P_81.left R)
     (h24 : P_24 R) : P_85.right R := by
   classical
-  obtain ⟨s, hs, hmem⟩ := exists_finset_rightAnn_jacobson (minInjective_of_P_107 h107) h81 h24
+  obtain ⟨s, hs, hmem⟩ := exists_finset_rightAnn_jacobson (P_179_left_of_P_107 h107) h81 h24
   obtain ⟨m, E, hE, hEss⟩ := exists_isUniformSum_isEssentialIn_iSup s (fun A => A) hs
   have hN : IsEssential (⨆ A ∈ s, A) := by
     intro K hK hbot

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingProperties.P_91.Def
-public import DartLean.Slop.Rings.R_100114.Properties
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_217.Properties
@@ -12,16 +11,6 @@ public import DartLean.Slop.Idealization.LocalizationMatlisIdealization
 /-! # Hand-written refutations for `P_91` -/
 
 namespace DartLean
-
-/-- **Matrix rings — REFUTED**, on Clark's uniserial ring `R_54 = T(ℤ_(2), ℤ(2^∞))`.  `R_54` is a
-(left) dual ring (`P_91_left_R_54`).  If `M₂(R_54)` were left dual, then — `R_54` being
-commutative — `M₂(R_54) ≅ M₂(R_54)ᵐᵒᵖ` by transposition would make it right dual too, and `T_200`
-would make it left continuous; but `M₂(R_54)` is not even left CS
-(`R_54.not_P_91_left_matrix_ulift`). -/
-@[dart_metaproperty]
-theorem not_MP_2_P_91.{u} : ¬ MP_2.{u} P_91 := fun h =>
-  R_54.not_P_91_left_matrix_ulift
-    (h (R := ULift.{u} R_54) 2 two_pos (P_91.ulift_iff.mpr P_91_left_R_54))
 
 /-- `PROP_000091` (dual ring) is **not** preserved by corner rings `eRe` (`METAPROP_000007`, no
 fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is quasi-Frobenius, hence has

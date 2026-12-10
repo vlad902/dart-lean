@@ -124,7 +124,7 @@ theorem P_110_left_of_P_25 (h25 : P_25 R) (h91 : P_91.left R)
 `T` is `r(k)` for some minimal left ideal `Rk`.  Write `T = {y | ey ∈ J}` with `e` idempotent; a
 minimal left ideal `Rk ⊆ Re` (essential socle) has `kJ = 0` (`socle_mul_eq_zero`), so
 `T ⊆ r(k) ≠ R`. -/
-theorem exists_isAtom_rightAnn_eq (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.left R)
+theorem exists_isAtom_rightAnn_eq (h25 : P_25 R) (hmi : P_179.left R) (h101 : P_101.left R)
     {T : Ideal Rᵐᵒᵖ} (hT : T.IsMaximal) :
     ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T := by
   set J := Ring.jacobson R
@@ -198,7 +198,7 @@ theorem exists_isAtom_rightAnn_eq (h25 : P_25 R) (hmi : MinInjective R) (h101 : 
 semilocal left mininjective ring in which every maximal right ideal is `r(k)` for a minimal left
 ideal `Rk` is left Kasch.  (`P_81_left_of_P_25` gets `hex` from semiperfectness and essential
 left socle; the counting itself only needs `P_24`.) -/
-theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : MinInjective R)
+theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : P_179.left R)
     (hex : ∀ T : Ideal Rᵐᵒᵖ, T.IsMaximal →
       ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T) :
     P_81.left R := by
@@ -291,14 +291,14 @@ annihilators of minimal right ideals `kR` with `Rk` minimal (`exists_isAtom_righ
 `typeL k ↦ typeR k` is well defined on the annihilators `L` of minimal left ideals
 (`typeR_eq_of_typeL_eq`), so it maps `L ⊆ X` onto `X`; hence `L = X`, and every simple left
 module, whose annihilator lies in `X`, is isomorphic to a minimal left ideal. -/
-theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.left R) :
+theorem P_81_left_of_P_25 (h25 : P_25 R) (hmi : P_179.left R) (h101 : P_101.left R) :
     P_81.left R :=
   P_81_left_of_P_24_of_rightAnn h25.1 hmi
     (fun _T hT => exists_isAtom_rightAnn_eq h25 hmi h101 hT)
 
 /-- **N-Y Theorem 3.12(1) (mirrored), right Kasch half**: a semiperfect, left mininjective ring
 with essential left socle is right Kasch (`exists_isAtom_rightAnn_eq`: `R ⧸ T ≅ kR`). -/
-theorem P_81_right_of_P_25 (h25 : P_25 R) (hmi : MinInjective R) (h101 : P_101.left R) :
+theorem P_81_right_of_P_25 (h25 : P_25 R) (hmi : P_179.left R) (h101 : P_101.left R) :
     P_81.right R := by
   intro M _ _ hM
   have := IsSimpleModule.nontrivial Rᵐᵒᵖ M

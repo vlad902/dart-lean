@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,88)
 hyps: ring_deduced("has",2,84) AND ring_deduced("has",3,88) AND ring_deduced("has",0,25) AND ring_deduced("has",0,35) AND ring_deduced("has",2,89)
-readable: ring is duo on the left AND ring is ACC principal on the right AND ring is semiperfect AND ring is reversible AND ring has ACC on left annihilators ===> ring is ACC principal on the left
+readable: ring is duo on the left AND ring is ACC principal on the right AND ring is semiperfect AND ring is reversible AND ring is ACC annihilator on the left ===> ring is ACC principal on the left
 symmetric: false
 variety: 0

@@ -1,12 +1,12 @@
 module
 
-public import DartLean.Slop.Rings.R_26.P_107
+public import DartLean.Slop.Rings.R_30.P_107
 public import DartLean.Slop.RingProperties.P_110.Def
-public import DartLean.Slop.Rings.R_26.P_110
-public import DartLean.Slop.Rings.R_26.P_144
-public import DartLean.Slop.Rings.R_26.P_157
+public import DartLean.Slop.Rings.R_30.P_110
+public import DartLean.Slop.Rings.R_30.P_144
+public import DartLean.Slop.Rings.R_30.P_157
 public import DartLean.Slop.Rings.R_30.Def
-public import DartLean.Slop.Rings.R_26.P_79
+public import DartLean.Slop.Rings.R_30.P_79
 
 @[expose] public section
 
@@ -27,7 +27,7 @@ end
 section
 
 /-- **`RING_000030` is not left finitely pseudo-Frobenius** (`PROP_000079`): the faithful f.g.
-left module `(ℤ/4 ⊕ ℤ, F₂, μ(1) = (2,0))` is not a generator (proved in `R_26/P_79.lean`). -/
+left module `(ℤ/4 ⊕ ℤ, F₂, μ(1) = (2,0))` is not a generator (proved in `R_30/P_79.lean`). -/
 @[dart_ring_property]
 theorem not_P_79_left_R_30 : ¬ P_79.left R_30 := not_P_79_left_R_30_aux
 
@@ -36,12 +36,12 @@ end
 section
 
 /-- **`RING_000030` is not left simple-injective** (`PROP_000107`): `2k E₁₁ ↦ k̄ E₁₂` on `R·2E₁₁`
-does not extend (proved in `R_26/P_107.lean`). -/
+does not extend (proved in `R_30/P_107.lean`). -/
 @[dart_ring_property]
 theorem not_P_107_left_R_30 : ¬ P_107.left R_30 := not_P_107_left_R_30_aux
 
 /-- **`RING_000030` is not right simple-injective** (`PROP_000107`) (proved in
-`R_26/P_107.lean`). -/
+`R_30/P_107.lean`). -/
 @[dart_ring_property]
 theorem not_P_107_right_R_30 : ¬ P_107.right R_30 := not_P_107_right_R_30_aux
 
@@ -65,7 +65,7 @@ theorem mem_span_op {x : R_30} {Y : R_30ᵐᵒᵖ} :
 end R_30
 
 /-- **`RING_000030` is not left CS** (`PROP_000110`): `R(2E₁₁ + E₁₂)` is a closed left ideal that
-is not a summand (proved in `R_26/P_110.lean`). -/
+is not a summand (proved in `R_30/P_110.lean`). -/
 @[dart_ring_property]
 theorem not_P_110_left_R_30 : ¬ P_110.left R_30 := not_P_110_left_R_30_aux
 
@@ -75,7 +75,7 @@ section
 
 /-- **`RING_000030` is compressible** (`PROP_000144`): the idempotents of `[[ℤ, F₂], [0, F₂]]` are
 conjugate to diagonal ones, whose corners `ℤ`, `F₂` are their own centres (proved in
-`R_26/P_144.lean` as `P_144_R_30_aux`). -/
+`R_30/P_144.lean` as `P_144_R_30_aux`). -/
 @[dart_ring_property]
 theorem P_144_R_30 : P_144 R_30 := P_144_R_30_aux
 
@@ -83,11 +83,11 @@ end
 
 section
 
-/-- **`RING_000030` is left UGP** (`PROP_000157`); proved in `R_26/P_157.lean`. -/
+/-- **`RING_000030` is left UGP** (`PROP_000157`); proved in `R_30/P_157.lean`. -/
 @[dart_ring_property]
 theorem P_157_left_R_30 : P_157.left R_30 := P_157_left_R_30_aux
 
-/-- **`RING_000030` is right UGP** (`PROP_000157`); proved in `R_26/P_157.lean`. -/
+/-- **`RING_000030` is right UGP** (`PROP_000157`); proved in `R_30/P_157.lean`. -/
 @[dart_ring_property]
 theorem P_157_right_R_30 : P_157.right R_30 := P_157_right_R_30_aux
 

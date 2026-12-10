@@ -133,30 +133,21 @@ universe u
 /-! ### `RING_000028` × `PROP_000003` (simple): `true`
 
 DaRT records `PROP_000003` for `RING_000028` — *"Non-Artinian simple ring"*, `k[x; d]` for `k` a
-simple ring of characteristic `0` and `d` a non-inner derivation — as `has_on_left = true` and
+`d`-simple `ℚ`-algebra and `d` a non-inner derivation — as `has_on_left = true` and
 `has_on_right = true`, cited to Amitsur (`CITE_000106`).  `P_3` is a `SymmetricRingProperty`
 (`P_3 R := IsSimpleRing R`), so the single statement below discharges both sides.
 
-All of the content is `DiffPoly.isSimpleRing_of_not_inner`
-(`DartLean/Slop/OreExtension/DifferentialPolynomialSimple.lean`), which states:
+All of the content is `DiffPoly.isSimpleRing_of_dSimple`
+(`DartLean/Slop/OreExtension/DifferentialPolynomialSimple.lean`, McConnell–Robson 1.8.4):
 
-> `k` a simple ring of characteristic `0`, `d` a non-inner derivation ⟹ `k[x; d]` is simple.
+> `k` a `ℚ`-algebra, `k` `d`-simple, `d` not inner ⟹ `k[x; d]` is simple.
 
-**Why the existing general theorem does not apply.**  `DartLean.OrePoly.isSimpleRing_of_not_inner`
-(`DartLean/Slop/OreExtension/OrePolySimple.lean`) proves exactly this shape for a
-general Ore extension `K[t; σ, δ]`, but its section assumes `[DivisionRing K]` — it obtains the
-minimal-degree **monic** element of a two-sided ideal by dividing by a leading coefficient.
-`R_28.Param.k` is only `[Ring] [IsSimpleRing]`, so that step is unavailable and the theorem
-cannot be instantiated; the file used here is the simple-coefficient variant of it, where the
-monic element is instead produced from `R a R = k` for `a ≠ 0`.  At `σ = id` the other two
-hypotheses of that theorem match on the nose: `σδ = δσ` is vacuous, and `im σᵐ = k` for every `m`,
-so "non-inner on every `im σᵐ`" *is* `R_28.Param.not_inner`.  `CharZero` is still needed, at the
-same place (dividing the `xⁿ⁻¹`-coefficient identity by `n`) — over a simple ring `(n : k)` is
-central and nonzero, hence invertible because the center of a simple ring is a field.
+The leading coefficients of the minimal-degree elements of a nonzero ideal `I` form a `d`-stable
+ideal of `k` (`x f − f x` differentiates coefficients), hence contain `1`; a monic element of
+minimal degree `n > 0` then commutes with `k`, and comparing `xⁿ⁻¹`-coefficients and dividing by
+`n` (a central unit of the `ℚ`-algebra `k`) makes `d` inner.
 
-The other ingredient the division-ring proof gets for free and this one does not have is that
-`k[x; d]` is a **domain**: over a merely simple `k` it need not be.  Nothing in the argument needs
-it; see the module docstring of `DifferentialPolynomialSimple.lean`.
+`k[x; d]` need not be a domain (e.g. `k` a matrix ring); nothing in the argument needs it.
 
 `R_28.Param.nonempty` (`Def.lean`, witness `k = ℚ(t)`, `d = d/dt`) means this cell carries no
 vacuity caveat. -/
@@ -164,12 +155,11 @@ vacuity caveat. -/
 /-- **`PROP_000003` ("simple") holds for `RING_000028`**, DaRT's non-Artinian simple ring
 `k[x; d]`.
 
-`DiffPoly.isSimpleRing_of_not_inner` applied to `R_28.Param.not_inner`, with the `IsSimpleRing k`
-and `CharZero k` instances coming from `R_28.Param`.  `P_3` is a `SymmetricRingProperty`, so this
-discharges both of DaRT's recorded sides at once. -/
+`DiffPoly.isSimpleRing_of_dSimple` applied to `R_28.Param.dSimple` and `R_28.Param.not_inner`.
+`P_3` is a `SymmetricRingProperty`, so this discharges both of DaRT's recorded sides at once. -/
 @[dart_ring_property]
 theorem P_3_R_28 (prm : R_28.Param.{u}) : P_3 (R_28 prm) :=
-  DiffPoly.isSimpleRing_of_not_inner prm.d prm.not_inner
+  DiffPoly.isSimpleRing_of_dSimple prm.d prm.dSimple prm.not_inner
 
 /-- `RING_000028` is a simple ring, as an instance. -/
 instance instIsSimpleRingR_28 (prm : R_28.Param.{u}) : IsSimpleRing (R_28 prm) := P_3_R_28 prm

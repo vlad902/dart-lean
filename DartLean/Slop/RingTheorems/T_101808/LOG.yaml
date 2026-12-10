@@ -3,7 +3,6 @@ citation: []
 concs: ring_deduced("has",2,81)
 hyps: ring_deduced("has",2,89) AND ring_deduced("has",3,85) AND ring_deduced("has",0,32) AND
   ring_deduced("has",3,83)
-readable: ring has ACC on left annihilators AND ring has finite uniform dimension on the right AND
-  ring is semicommutative AND ring is co-Hopfian on the right ===> ring is Kasch on the left
+readable: ring is ACC annihilator on the left AND ring is finite uniform dimension on the right AND ring is semicommutative AND ring is co-Hopfian on the right ===> ring is Kasch on the left
 symmetric: false
 variety: 0

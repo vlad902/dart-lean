@@ -19,10 +19,6 @@ derivation is non-inner because it moves the central scalar `t`.  By `DiffPoly.m
 /-- **WMA** `= (M₂(A₁(ℚ(t))), entrywise d/dt)`. -/
 noncomputable def R_28.paramWMA : R_28.Param.{u} where
   k := Matrix (Fin 2) (Fin 2) R_28.paramWA.{u}.k
-  simple := inferInstance
-  charZero :=
-    (RingHom.charZero_iff (ϕ := Matrix.scalar (Fin 2)) (fun _ _ h => Matrix.scalar_inj.mp h)).mp
-      R_28.paramWA.{u}.charZero
   d := R_28.paramWA.{u}.d.matrix
   not_inner := by
     rintro ⟨e, he⟩
@@ -37,6 +33,7 @@ noncomputable def R_28.paramWMA : R_28.Param.{u} where
     rw [hcomm.eq, sub_self, RingDerivation.matrix_apply, Matrix.scalar_apply,
       Matrix.diagonal_apply_eq, hDt] at h
     exact one_ne_zero h
+  dSimple := R_28.dSimple_of_isSimpleRing _
 
 /-- `R_28 paramWMA ≃+* M₂(R_28 paramWA)`. -/
 noncomputable def R_28.equivWMA :

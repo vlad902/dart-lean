@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.Rings.R_30.Def
 public import DartLean.Slop.Annihilators.McCoyTools
-public import DartLean.Slop.Rings.R_26.R30Hom
+public import DartLean.Slop.Rings.R_30.Hom
 
 @[expose] public section
 

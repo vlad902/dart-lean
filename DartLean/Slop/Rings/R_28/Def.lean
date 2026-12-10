@@ -18,8 +18,13 @@ attribute [local instance 2000] Ring.toIntAlgebra
 
 /-! # DART `RING_000028`: a non-Artinian simple ring
 
-DaRT: *Let `k` be any simple ring of characteristic `0`, and let `d` be a non-inner derivation on
-`k`.  The differential polynomial ring `R = k[x;d]`.*
+DaRT: *Let `k` be a `ℚ` algebra, and let `d` be a non-inner derivation on `k`, and suppose `k` is
+`d`-simple (meaning that for all ideals `I ◁ k`, `d(I) ⊆ I` implies `I = {0}` or `I = k`.) The
+required ring is the differential polynomial ring `R = k[x; d]`.*
+
+(Earlier versions of DaRT asked for `k` simple of characteristic `0`; the present family is
+wider, e.g. `k = ℚ[t]`, `d = d/dt` is `d`-simple but not simple, and gives the Weyl algebra
+`RING_000066`.)
 
 This is an Ore extension with **no twist**: the only relation imposed is
 
@@ -32,13 +37,17 @@ extension `k[x; σ]` and carries no derivation, so it cannot be used here.
 
 ## Layout
 
-* `R_28.Param` carries DaRT's hypotheses verbatim and nothing more: a ring `k` that is simple
-  (`IsSimpleRing`) and of characteristic zero, together with a derivation `d : k → k`
-  (`RingDerivation`, the noncommutative notion — Mathlib's `Derivation R A M` insists that `A`
-  be commutative) which is **not inner**, i.e. is not of the form `a ↦ c * a - a * c`.
+* `R_28.Param` carries DaRT's hypotheses verbatim and nothing more: a ring `k` with an
+  `Algebra ℚ k` structure, a derivation `d : k → k` which is **not inner** (not of the form
+  `a ↦ c * a - a * c`), and **`d`-simplicity**: every two-sided ideal `I` with `d(I) ⊆ I` is `⊥`
+  or `⊤`.  The derivation is a `RingDerivation` (additive and Leibniz, the noncommutative notion
+  — Mathlib's `Derivation R A M` insists that `A` be commutative).  No `ℚ`-linearity is imposed,
+  and none is lost: an additive map of a `ℚ`-algebra is automatically `ℚ`-linear, since
+  `n • d (q • a) = d (n • q • a)` for `n = q.den`.  The ring `k` is nontrivial (on the zero ring
+  every derivation is inner) and hence of characteristic `0`; both are instances below.
 * `R_28.Param.nonempty` is witnessed by `k = ℚ(t)`, `d = d/dt`.  A commutative ring has *no*
   nonzero inner derivations (`c * a - a * c = 0`), so "non-inner" reduces to `d ≠ 0`, and
-  `d/dt (t) = 1 ≠ 0`.  `ℚ(t)` is simple because it is a field.
+  `d/dt (t) = 1 ≠ 0`.  `ℚ(t)` is `d`-simple because it is a field.
   The derivation itself is `Polynomial.derivative` pushed through the fraction field by
   `DartLean.derivLocalization` (Stacks 07PE(2)), which is the only place a concrete example
   appears.
@@ -46,28 +55,64 @@ extension `k[x; σ]` and carries no derivation, so it cannot be used here.
   is stated for an arbitrary `prm`, hence about *every* ring meeting DaRT's description.
 
 **Scope.** This file is the definition only: the ring structure, the constants `R_28.C`, the
-variable `R_28.X`, and the defining relation `R_28.X_mul_C`.  That `R_28` really is simple and
-really is not Artinian (Amitsur's theorem, DaRT's `CITE_000106`) is not proved here.
+variable `R_28.X`, and the defining relation `R_28.X_mul_C`.  That `R_28` really is simple
+(McConnell–Robson 1.8.4) is `P_3_R_28` in `Properties.lean`.
 -/
 
-/-- DaRT's free parameters for `RING_000028`: a simple ring of characteristic `0` together with a
-non-inner derivation on it. -/
+/-- DaRT's free parameters for `RING_000028`: a `ℚ`-algebra `k`, a non-inner derivation `d` on
+`k`, and `d`-simplicity of `k`. -/
 structure R_28.Param where
-  /-- DaRT: *let `k` be any simple ring…* -/
+  /-- DaRT: *let `k` be a `ℚ` algebra…* -/
   k : Type u
   [ring : Ring k]
-  /-- DaRT: *…simple…* -/
-  [simple : IsSimpleRing k]
-  /-- DaRT: *…of characteristic `0`*. -/
-  [charZero : CharZero k]
+  /-- DaRT: *…a `ℚ` algebra…* -/
+  [algebra : Algebra ℚ k]
   /-- DaRT: *…and let `d` be a … derivation on `k`*. -/
   d : RingDerivation k
   /-- DaRT: *…a **non-inner** derivation…* -/
   not_inner : ¬ d.IsInner
+  /-- DaRT: *…suppose `k` is `d`-simple (meaning that for all ideals `I ◁ k`, `d(I) ⊆ I` implies
+  `I = {0}` or `I = k`.)* -/
+  dSimple : ∀ I : TwoSidedIdeal k, (∀ a ∈ I, d a ∈ I) → I = ⊥ ∨ I = ⊤
 
-attribute [instance] R_28.Param.ring R_28.Param.simple R_28.Param.charZero
+attribute [instance] R_28.Param.ring R_28.Param.algebra
+
+/-- The coefficient ring is nontrivial: on the zero ring every derivation is inner. -/
+instance R_28.Param.nontrivial (prm : R_28.Param.{u}) : Nontrivial prm.k := by
+  by_contra h
+  rw [not_nontrivial_iff_subsingleton] at h
+  exact prm.not_inner ⟨0, fun _ => Subsingleton.elim _ _⟩
+
+/-- The coefficient ring has characteristic `0`: it is a nontrivial `ℚ`-algebra. -/
+instance R_28.Param.charZero (prm : R_28.Param.{u}) : CharZero prm.k := algebraRat.charZero prm.k
 
 namespace R_28
+
+/-- A simple ring is `d`-simple for every `d`. -/
+theorem dSimple_of_isSimpleRing {k : Type*} [Ring k] [IsSimpleRing k] (d : RingDerivation k) :
+    ∀ I : TwoSidedIdeal k, (∀ a ∈ I, d a ∈ I) → I = ⊥ ∨ I = ⊤ :=
+  fun I _ => IsSimpleOrder.eq_bot_or_eq_top I
+
+/-- The image of a ring map `ℚ → k` is central. -/
+theorem ratHom_commute {k : Type*} [Ring k] (φ : ℚ →+* k) (q : ℚ) (x : k) :
+    φ q * x = x * φ q := by
+  set i := φ ((q.den : ℚ)⁻¹) with hi
+  have hq : (q.den : ℚ) ≠ 0 := by exact_mod_cast q.den_nz
+  have hd : (q.den : k) * i = 1 := by
+    rw [hi, ← map_natCast φ, ← map_mul, mul_inv_cancel₀ hq, map_one]
+  have hd' : i * (q.den : k) = 1 := by
+    rw [hi, ← map_natCast φ, ← map_mul, inv_mul_cancel₀ hq, map_one]
+  have hc : ∀ y : k, i * y = y * i := fun y => by
+    calc i * y = i * (y * ((q.den : k) * i)) := by rw [hd, mul_one]
+      _ = i * ((q.den : k) * y) * i := by rw [(Nat.cast_commute q.den y).eq]; noncomm_ring
+      _ = y * i := by rw [← mul_assoc, hd', one_mul]
+  rw [← Rat.num_div_den q, div_eq_mul_inv, map_mul, map_intCast, mul_assoc, hc, ← mul_assoc,
+    (Int.cast_commute q.num x).eq, mul_assoc]
+
+/-- The `ℚ`-algebra structure carried by a ring map `ℚ → k` (whose image is automatically
+central, `ratHom_commute`). -/
+abbrev ratAlgebra {k : Type*} [Ring k] (φ : ℚ →+* k) : Algebra ℚ k :=
+  φ.toAlgebra' (ratHom_commute φ)
 
 /-! ## The witness `(ℚ(t), d/dt)` -/
 
@@ -124,10 +169,11 @@ end R_28
 instance R_28.Param.nonempty : Nonempty R_28.Param.{u} :=
   ⟨{ k := R_28.Wit.{u}
      d := R_28.witDeriv.{u}
-     not_inner := R_28.not_isInner_witDeriv.{u} }⟩
+     not_inner := R_28.not_isInner_witDeriv.{u}
+     dSimple := R_28.dSimple_of_isSimpleRing _ }⟩
 
-/-- **DaRT's `RING_000028`**: the differential polynomial ring `k[x; d]` of a simple ring `k` of
-characteristic `0` and a non-inner derivation `d`. -/
+/-- **DaRT's `RING_000028`**: the differential polynomial ring `k[x; d]` of a `d`-simple
+`ℚ`-algebra `k` and a non-inner derivation `d`. -/
 @[implicit_reducible]
 noncomputable def R_28 (prm : R_28.Param.{u}) : Type u := DiffPoly prm.d
 

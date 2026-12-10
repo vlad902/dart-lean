@@ -61,12 +61,14 @@ noncomputable def paramWR : R_28.Param.{u} where
   k := WitK.{u} ℝ
   d := witDerivK.{u} ℝ
   not_inner := not_isInner_witDerivK.{u} ℝ
+  dSimple := dSimple_of_isSimpleRing _
 
 /-- **W1** `= (ℚ(t), d/dt)`, the witness of `Param.nonempty`. -/
 noncomputable def paramW1 : R_28.Param.{u} where
   k := Wit.{u}
   d := witDeriv.{u}
   not_inner := not_isInner_witDeriv.{u}
+  dSimple := dSimple_of_isSimpleRing _
 
 end R_28
 

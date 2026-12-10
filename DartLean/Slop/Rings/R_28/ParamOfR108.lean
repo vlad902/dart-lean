@@ -21,12 +21,12 @@ facts transfer. -/
 noncomputable def R_28.paramOfR108 (p : R_108.Param.{u}) : R_28.Param.{u} where
   k := p.k
   ring := inferInstance
-  simple := inferInstance
-  charZero := inferInstance
+  algebra := inferInstance
   d := p.D
   not_inner := by
     obtain ⟨ξ, hξ⟩ := p.exists_D_ne_zero
     exact RingDerivation.not_isInner_of_apply_ne_zero hξ
+  dSimple := R_28.dSimple_of_isSimpleRing _
 
 theorem R_28_paramOfR108_eq (p : R_108.Param.{u}) : R_28 (R_28.paramOfR108 p) = R_108 p := rfl
 

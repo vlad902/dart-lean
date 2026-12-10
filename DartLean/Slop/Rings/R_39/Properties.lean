@@ -5,7 +5,7 @@ public import DartLean.Slop.Socle.SocleSimpleCells
 public import DartLean.Slop.Rings.R_39.Basic
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.RingProperties.P_144.Meta
-public import DartLean.Slop.Rings.R_26.P_144
+public import DartLean.Slop.Matrix.Compressible
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.Triangular.TriangularCommCorners
 public import DartLean.Slop.RingProperties.P_38.Def

@@ -1,58 +1,82 @@
 module
 
 public import DartLean.Slop.Rings.R_40.Def
-public import DartLean.Slop.Dimension.GlobalDimNonReduced
-public import DartLean.Slop.Idealization.SkewSquareZeroNilpotents
-public import Mathlib.Algebra.Order.Algebra
-public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import DartLean.Slop.Rings.R_54.Dimension
+public import DartLean.Slop.Rings.R_54.Subsets
+public import DartLean.Slop.Framework.CardinalityTools
+public import DartLean.Slop.Dimension.MatrixWeakGlobalDim
+public import DartLean.Slop.Dimension.ClassicalKrullConstructions
+public import DartLean.Slop.RingTheorems.T_100456
+public import DartLean.Slop.RingTheorems.T_100032
+public import DartLean.Slop.Matrix.MatrixRowsDims
 
 @[expose] public section
 
+open Cardinal
+
 namespace DartLean
 
-/-- **DART's recorded cardinality `ℵ₀` for `RING_000040`.**  `R_40 prm` is, on the nose,
-`SkewSquareZero.Dual (R_40A prm)`, and `k := R_40A prm` is countable and infinite by `Param`. -/
+/-- `DIM_000003` for `RING_000040`: `#M₂(R_54) = #R_54 = ℵ₀`. -/
 @[dart_ring_fact]
-theorem R_40_card_eq (prm : R_40.Param.{u}) : Cardinal.mk (R_40 prm) = Cardinal.aleph0 :=
-  SkewSquareZero.card_dual_eq_aleph0
+theorem R_40_card_eq : Cardinal.mk R_40 = ℵ₀ := by
+  have : Infinite R_54 := by
+    rw [Cardinal.infinite_iff, R_54_card_eq]
+  change #(Matrix (Fin 2) (Fin 2) R_54) = _
+  rw [mk_matrix_fin_eq 2 two_ne_zero, R_54_card_eq]
 
-/-- **`RING_000040` has Loewy length `2` on the left** (`DIM_000007`): `R_40` is on the nose
-`Dual k`, local with `J² = 0 ≠ J`. -/
+/-- **`DIM_000001` for `RING_000040`: classical Krull dimension `1`.** `dim M₂(S) = dim S`
+(`ringClassicalKrullDim_matrix`) and `dim R_54 = 1` (`R_54_krullDim_eq`). -/
 @[dart_ring_fact]
-theorem R_40_loewyLength_eq (prm : R_40.Param.{u}) : loewyLengthLeft (R_40 prm) = 2 :=
-  SkewSquareZero.dual_loewyLengthLeft_eq (k := R_40A prm)
+theorem R_40_krullDim_eq : ringClassicalKrullDim R_40 = 1 := by
+  change ringClassicalKrullDim (Matrix (Fin 2) (Fin 2) R_54) = 1
+  rw [ringClassicalKrullDim_matrix, R_54_krullDim_eq]
 
-/-- **`RING_000040` has Loewy length `2` on the right** (`DIM_000007`). -/
+/-- The ideals of `R_54` form a chain, so the ideal lattice is distributive. -/
+theorem R_54.ideal_distrib (I J K : Ideal R_54) : I ⊓ (J ⊔ K) = I ⊓ J ⊔ I ⊓ K := by
+  rcases R_54.chain J K with h | h
+  · rw [sup_eq_right.mpr h, sup_eq_right.mpr (inf_le_inf_left I h)]
+  · rw [sup_eq_left.mpr h, sup_eq_left.mpr (inf_le_inf_left I h)]
+
+/-- `R_54` is not reduced: `inr [1/2]` is a nonzero nilpotent. -/
+theorem R_54.not_isReduced : ¬ IsReduced R_54 := fun h =>
+  R_54.inr_half_ne_zero (h.eq_zero _ (R_54.isNilpotent_of_fst_eq_zero rfl))
+
+/-- `R_54` has infinite weak global dimension: a commutative distributive (here chain) ring that
+is not reduced (`T_100456_weakGlobalDim`). -/
+theorem R_54_weakGlobalDim_eq : weakGlobalDim R_54 = ⊤ :=
+  T_100456_weakGlobalDim R_54 R_54.ideal_distrib R_54.not_isReduced
+
+/-- **`DIM_000005` for `RING_000040`: weak global dimension `∞`**
+(`MatrixWeakGlobalDim.weakGlobalDim_matrix_eq_top`, `R_54_weakGlobalDim_eq`).  Both global
+dimensions are then `∞` as well (`T_100457`). -/
 @[dart_ring_fact]
-theorem R_40_loewyLength_op_eq (prm : R_40.Param.{u}) : loewyLengthLeft (R_40 prm)ᵐᵒᵖ = 2 :=
-  SkewSquareZero.dual_loewyLengthRight_eq (k := R_40A prm)
+theorem R_40_weakGlobalDim_eq : weakGlobalDim R_40 = ⊤ :=
+  MatrixWeakGlobalDim.weakGlobalDim_matrix_eq_top (ι := Fin 2) R_54_weakGlobalDim_eq
 
-/-- `R_40` has a nonzero nonunit: the nilpotent `(0, 1)`. -/
-theorem R_40_exists_ne_zero_not_isUnit (prm : R_40.Param.{u}) :
-    ∃ x : R_40 prm, x ≠ 0 ∧ ¬ IsUnit x := by
-  have hne : (SkewSquareZero.pair 0 1 : R_40 prm) ≠ 0 := by
-    intro h
-    exact one_ne_zero (α := prm.k) (congrArg TrivSqZeroExt.snd h)
-  have hnil : IsNilpotent (SkewSquareZero.pair 0 1 : R_40 prm) := by
-    have : (SkewSquareZero.pair 0 1 : R_40 prm) ∈ nilpotents (R_40 prm) := by
-      rw [show nilpotents (R_40 prm) = {z | TrivSqZeroExt.fst z = 0} from
-        SkewSquareZero.nilpotents_dual (k := R_40A prm)]; simp
-    exact this
-  exact exists_ne_zero_not_isUnit_of_isNilpotent hnil hne
+/-- `R_54` is uniform: its ideals form a chain. -/
+theorem P_105_left_R_54' : P_105.left R_54 :=
+  ⟨inferInstance, fun I J hI hJ => by
+    rcases R_54.chain I J with h | h
+    · rwa [inf_eq_left.mpr h]
+    · rwa [inf_eq_right.mpr h]⟩
 
-/-- **`DIM_000002` right for `RING_000040`: composition length `2`.**  `R_40ᵐᵒᵖ` is
-`(Dual k)ᵐᵒᵖ = k[x; s]/(x²)`, whose left composition series is `0 ⊂ (x) ⊂ R`. -/
+theorem R_54_udim_eq : udim R_54 R_54 = 1 := T_100032.mp P_105_left_R_54'
+
+/-- **`DIM_000006` (left) for `RING_000040`: uniform dimension `2`**
+(`MatrixRows.udim_matrix`, `udim R_54 = 1`). -/
 @[dart_ring_fact]
-theorem R_40_length_op_eq (prm : R_40.Param.{u}) :
-    Module.length (R_40 prm)ᵐᵒᵖ (R_40 prm)ᵐᵒᵖ = 2 :=
-  SkewSquareZero.length_op_dual_eq_two (k := R_40A prm)
+theorem R_40_udim_eq : udim R_40 R_40 = 2 := by
+  have hfin : HasFiniteUniformDimension R_54 R_54 :=
+    udim_lt_top_iff.mp (by rw [R_54_udim_eq]; exact ENat.one_lt_top)
+  change udim (Matrix (Fin 2) (Fin 2) R_54) (Matrix (Fin 2) (Fin 2) R_54) = 2
+  rw [MatrixRows.udim_matrix R_54 hfin 2, R_54_udim_eq]
+  rfl
 
-/-- **`DIM_000005` for `RING_000040`: weak global dimension `∞`.**  The same loop as for the
-left global dimension, run through the flat version
-(`GlobalDimNonReduced.weakGlobalDim_skewDual_eq_top`). -/
+/-- **`DIM_000006` (right) for `RING_000040`: uniform dimension `2`**: `R_54` is commutative, so
+transposition is an isomorphism `R_40 ≃+* R_40ᵐᵒᵖ`. -/
 @[dart_ring_fact]
-theorem R_40_weakGlobalDim_eq (prm : R_40.Param.{u}) : weakGlobalDim (R_40 prm) = ⊤ :=
-  GlobalDimNonReduced.weakGlobalDim_skewDual_eq_top (k := R_40A prm)
+theorem R_40_udim_op_eq : udim R_40ᵐᵒᵖ R_40ᵐᵒᵖ = 2 := by
+  have := udim_ringEquiv (Matrix.transposeRingEquiv (Fin 2) R_54)
+  exact this.symm.trans R_40_udim_eq
 
 end DartLean

@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.OreExtension.DifferentialPolynomialDegree
 public import DartLean.Slop.Radicals.SimpleRing
 public import Mathlib.RingTheory.SimpleRing.Field
+public import Mathlib.Algebra.Algebra.Rat
 
 @[expose] public section
 
@@ -214,41 +215,141 @@ theorem exists_natCast_inv_center [IsSimpleRing k] [CharZero k] {n : ℕ} (hn : 
   · have := congrArg (fun y : Subring.center k => (y : k)) hw
     simpa using this
 
-/-! ### The theorem -/
+/-! ### Simplicity over a `d`-simple `ℚ`-algebra
 
-/-- **`k[x; d]` is simple** for `k` a simple ring of characteristic `0` and `d` a non-inner
-derivation of `k`.
+The classical form of the theorem (McConnell–Robson, Theorem 1.8.4): for a
+`ℚ`-algebra `k`, `k[x; d]` is simple as soon as `k` is **`d`-simple** (its only `d`-stable
+two-sided ideals are `⊥` and `⊤`) and `d` is not inner.  The proof above runs unchanged once two
+inputs are replaced:
 
-This is `DartLean.OrePoly.isSimpleRing_of_not_inner`
-with its division-ring hypothesis on the
-coefficients weakened to simplicity, and specialized to `σ = id` — which is exactly DaRT's
-description of `RING_000028`, so this is the engine of that ring's `PROP_000003` cell
-(`DartLean/Slop/Rings/R_28/Properties.lean`).  `isSimpleRing_of_not_inner` itself cannot be
-instantiated: its section
-assumes `[DivisionRing K]`, and its non-innerness hypothesis is stated on the images `im σᵐ`
-(which for `σ = id` are all of `k`, so the two hypotheses do agree once the coefficient ring is
-weakened).
+* the monic element of minimal degree (`exists_monic_minDegree_of_dSimple`): the leading
+  coefficients of the minimal-degree elements of `I` form a two-sided ideal of `k` which is
+  `d`-stable, because `x f − f x` has the coefficients `d (coeff f j)` (`coeff_X_mul_sub_mul_X`);
+* the central inverse of `(n : k)`, which a `ℚ`-algebra supplies as `algebraMap ℚ k n⁻¹`. -/
 
-No hypothesis on zero divisors appears, and none is available: `k[x; d]` over a simple `k` need
-not be a domain.  See the module docstring for where that would have mattered and why it does
-not. -/
-theorem isSimpleRing_of_not_inner [IsSimpleRing k] [CharZero k] (d : RingDerivation k)
+/-- Right multiplication by `x` is the shift of coefficients. -/
+theorem act_single_one_one (p : ℕ →₀ k) : act d p (Finsupp.single 1 1) = shift p := by
+  induction p using Finsupp.induction_linear with
+  | zero => rw [map_zero, map_zero]; rfl
+  | add p q hp hq => rw [map_add, end_add_apply, hp, hq, map_add]
+  | single n a =>
+      rw [act_single, end_mul_apply, Xop_pow_single_one, lmul_single, mul_one, shift_single,
+        add_comm]
+
+/-- **The commutator with `x` differentiates the coefficients**: `x f − f x = Σ (d fⱼ) xʲ`. -/
+theorem coeff_X_mul_sub_mul_X (f : DiffPoly d) (j : ℕ) :
+    coeff d (X d * f - f * X d) j = d (coeff d f j) := by
+  have h1 : (show ℕ →₀ k from X d * f) = Xop d f := by
+    change act d (Finsupp.single 1 1) f = _
+    rw [act_single, lmul_one, one_mul, pow_one]
+  have h2 : (show ℕ →₀ k from f * X d) = shift f := act_single_one_one f
+  have hc : coeff d (X d * f - f * X d) j
+      = (show ℕ →₀ k from X d * f) j - (show ℕ →₀ k from f * X d) j := rfl
+  rw [hc, h1, h2]
+  exact (congrArg (fun z => z - (shift : AddMonoid.End (ℕ →₀ k)) (show ℕ →₀ k from f) j)
+    (Xop_apply (d := d) (show ℕ →₀ k from f) j)).trans (add_sub_cancel_left _ _)
+
+/-- **Normalization over a `d`-simple coefficient ring**: a nonzero two-sided ideal `I` of
+`k[x; d]` contains a monic element of the least degree `n` of a nonzero element of `I`.  The
+leading coefficients of the elements of `I` of degree `≤ n` form a nonzero two-sided ideal of `k`
+which is `d`-stable (`coeff_X_mul_sub_mul_X`), hence is `k`. -/
+theorem exists_monic_minDegree_of_dSimple
+    (hd : ∀ J : TwoSidedIdeal k, (∀ a ∈ J, d a ∈ J) → J = ⊥ ∨ J = ⊤)
+    (I : TwoSidedIdeal (DiffPoly d)) (hI : I ≠ ⊥) :
+    ∃ (n : ℕ) (g : DiffPoly d), g ∈ I ∧ Monic d g n ∧
+      ∀ h ∈ I, ∀ m, m < n → DegLe d h m → h = 0 := by
+  classical
+  obtain ⟨x, hxI, hx0⟩ := exists_mem_notMem_of_lt (bot_lt_iff_ne_bot.mpr hI)
+  have hx0' : x ≠ 0 := fun hc => hx0 (hc ▸ TwoSidedIdeal.zero_mem _)
+  have hex : ∃ n, ∃ f, f ∈ I ∧ f ≠ 0 ∧ DegLe d f n := by
+    obtain ⟨n, hn, -⟩ := exists_degLe_coeff_ne_zero hx0'
+    exact ⟨n, x, hxI, hx0', hn⟩
+  obtain ⟨f₀, hf₀I, hf₀0, hf₀deg⟩ := Nat.find_spec hex
+  have hmin : ∀ h ∈ I, h ≠ 0 → ∀ m, DegLe d h m → Nat.find hex ≤ m :=
+    fun h hhI hh0 m hm => Nat.find_min' hex ⟨h, hhI, hh0, hm⟩
+  set n := Nat.find hex with hn
+  clear_value n
+  have hlc : coeff d f₀ n ≠ 0 := by
+    intro hc
+    rcases Nat.eq_zero_or_pos n with h0 | hpos
+    · subst h0
+      exact hf₀0 (eq_zero_of_suppLe_zero hf₀deg hc)
+    · have hdeg' : DegLe d f₀ (n - 1) := by
+        intro j hj
+        rcases eq_or_ne j n with rfl | hne
+        · exact hc
+        · exact hf₀deg j (by omega)
+      have := hmin f₀ hf₀I hf₀0 (n - 1) hdeg'
+      omega
+  -- the leading coefficients form a `d`-stable two-sided ideal of `k`
+  set L : Set k := {a : k | ∃ f ∈ I, DegLe d f n ∧ coeff d f n = a} with hL
+  have hLzero : (0 : k) ∈ L := ⟨0, I.zero_mem, fun _ _ => rfl, rfl⟩
+  have hLadd : ∀ {a b : k}, a ∈ L → b ∈ L → a + b ∈ L := by
+    rintro a b ⟨f, hfI, hfd, rfl⟩ ⟨g, hgI, hgd, rfl⟩
+    exact ⟨f + g, I.add_mem hfI hgI, degLe_add hfd hgd, rfl⟩
+  have hLneg : ∀ {a : k}, a ∈ L → -a ∈ L := by
+    rintro a ⟨f, hfI, hfd, rfl⟩
+    exact ⟨-f, I.neg_mem hfI, degLe_neg hfd, rfl⟩
+  have hLleft : ∀ {b a : k}, a ∈ L → b * a ∈ L := by
+    rintro b a ⟨f, hfI, hfd, rfl⟩
+    refine ⟨C d b * f, I.mul_mem_left _ _ hfI, by simpa using degLe_mul (degLe_C b) hfd, ?_⟩
+    exact coeff_C_mul b f n
+  have hLright : ∀ {b a : k}, a ∈ L → a * b ∈ L := by
+    rintro b a ⟨f, hfI, hfd, rfl⟩
+    refine ⟨f * C d b, I.mul_mem_right _ _ hfI, by simpa using degLe_mul hfd (degLe_C b), ?_⟩
+    have := coeff_mul_top hfd (degLe_C (d := d) b)
+    rw [add_zero] at this
+    rw [this, coeff_C, ite_eq_left rfl]
+  set J : TwoSidedIdeal k := TwoSidedIdeal.mk' L hLzero hLadd hLneg hLleft hLright with hJ
+  have hJd : ∀ a ∈ J, d a ∈ J := by
+    intro a ha
+    rw [hJ, TwoSidedIdeal.mem_mk'] at ha ⊢
+    obtain ⟨f, hfI, hfd, rfl⟩ := ha
+    refine ⟨X d * f - f * X d,
+      I.sub_mem (I.mul_mem_left _ _ hfI) (I.mul_mem_right _ _ hfI), ?_,
+      coeff_X_mul_sub_mul_X f n⟩
+    intro j hj
+    change coeff d (X d * f - f * X d) j = 0
+    rw [coeff_X_mul_sub_mul_X, show coeff d f j = 0 from hfd j hj, RingDerivation.map_zero]
+  have hJne : J ≠ ⊥ := by
+    intro hc
+    have hmem : coeff d f₀ n ∈ J := by
+      rw [hJ, TwoSidedIdeal.mem_mk']
+      exact ⟨f₀, hf₀I, hf₀deg, rfl⟩
+    rw [hc, TwoSidedIdeal.mem_bot] at hmem
+    exact hlc hmem
+  have hone : (1 : k) ∈ J := by
+    rcases hd J hJd with h | h
+    · exact absurd h hJne
+    · rw [h]; exact TwoSidedIdeal.mem_top _
+  rw [hJ, TwoSidedIdeal.mem_mk'] at hone
+  obtain ⟨g, hgI, hgd, hg1⟩ := hone
+  refine ⟨n, g, hgI, ⟨hgd, hg1⟩, ?_⟩
+  intro h hhI m hmn hmdeg
+  by_contra hc
+  exact absurd (hmin h hhI hc m hmdeg) (by omega)
+
+/-- The engine shared by `isSimpleRing_of_not_inner` and `isSimpleRing_of_dSimple`: `k[x; d]` is
+simple once every nonzero two-sided ideal has a monic element of minimal degree, every nonzero
+`(n : k)` has a central inverse, and `d` is not inner. -/
+theorem isSimpleRing_of_monic_minDegree [Nontrivial k] (d : RingDerivation k)
+    (hmono : ∀ I : TwoSidedIdeal (DiffPoly d), I ≠ ⊥ → ∃ (n : ℕ) (g : DiffPoly d), g ∈ I ∧
+      Monic d g n ∧ ∀ h ∈ I, ∀ m, m < n → DegLe d h m → h = 0)
+    (hinv : ∀ n : ℕ, n ≠ 0 → ∃ u : k, (∀ x : k, u * x = x * u) ∧ (n : k) * u = 1)
     (hni : ¬ d.IsInner) : IsSimpleRing (DiffPoly d) := by
   classical
   refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
   rw [or_iff_not_imp_left, ← I.one_mem_iff]
   intro hI
-  obtain ⟨n, g, hgI, hg, hmin⟩ := exists_monic_minDegree I hI
+  obtain ⟨n, g, hgI, hg, hmin⟩ := hmono I hI
   rcases Nat.eq_zero_or_pos n with rfl | hpos
-  · -- a monic element of degree `0` is `1`
-    have h1 : g - 1 = 0 := by
+  · have h1 : g - 1 = 0 := by
       refine eq_zero_of_suppLe_zero (suppLe_sub hg.degLe (monic_one (d := d)).degLe) ?_
       have : coeff d (g - 1) 0 = coeff d g 0 - coeff d (1 : DiffPoly d) 0 := rfl
       rw [hg.coeff_eq_one, (monic_one (d := d)).coeff_eq_one, sub_self] at this
       exact this
     exact (sub_eq_zero.mp h1) ▸ hgI
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  -- the top coefficient of `g · C b` and of `C b · g` is `b`
   have hgtop : ∀ b : k, coeff d (g * C d b) (m + 1) = b ∧
       coeff d (C d b * g) (m + 1) = b := by
     intro b
@@ -257,7 +358,6 @@ theorem isSimpleRing_of_not_inner [IsSimpleRing k] [CharZero k] (d : RingDerivat
       rw [Nat.add_zero] at h
       rw [h, hg.coeff_eq_one, coeff_C, ite_eq_left rfl, one_mul]
     · rw [coeff_C_mul, hg.coeff_eq_one, mul_one]
-  -- step 1: `g` commutes with the constants
   have hcomm : ∀ b : k, g * C d b = C d b * g := by
     intro b
     have hmem : g * C d b - C d b * g ∈ I :=
@@ -275,7 +375,6 @@ theorem isSimpleRing_of_not_inner [IsSimpleRing k] [CharZero k] (d : RingDerivat
         exact hc
       · exact suppLe_sub hdegL hdegR j (by omega)
     exact sub_eq_zero.mp (hmin _ hmem m (by omega) hdeg)
-  -- step 2: the `xᵐ`-coefficients of that identity
   have key : ∀ b : k, ((m + 1 : ℕ) : k) * d b = b * coeff d g m - coeff d g m * b := by
     intro b
     have hXtop : coeff d (X d ^ (m + 1) : DiffPoly d) (m + 1) = 1 := by
@@ -310,14 +409,55 @@ theorem isSimpleRing_of_not_inner [IsSimpleRing k] [CharZero k] (d : RingDerivat
       rw [← hL, hcomm b, hR]
     rw [eq_sub_iff_add_eq]
     exact heq
-  -- step 3: `(m+1)` is invertible with central inverse, so `d` is inner
   exfalso
-  obtain ⟨u, hucent, hu⟩ := exists_natCast_inv_center (k := k) (n := m + 1) (by omega)
+  obtain ⟨u, hucent, hu⟩ := hinv (m + 1) (by omega)
   refine hni ⟨-(u * coeff d g m), fun a => ?_⟩
   have hda : d a = u * (((m + 1 : ℕ) : k) * d a) := by
     rw [← mul_assoc, hucent, hu, one_mul]
   rw [hda, key a, mul_sub, ← mul_assoc, ← mul_assoc, hucent a]
   noncomm_ring
+
+/-! ### The theorem over a simple coefficient ring -/
+
+/-- **`k[x; d]` is simple** for `k` a simple ring of characteristic `0` and `d` a non-inner
+derivation of `k`.
+
+This is `DartLean.OrePoly.isSimpleRing_of_not_inner`
+with its division-ring hypothesis on the
+coefficients weakened to simplicity, and specialized to `σ = id` — which is exactly DaRT's
+description of `RING_000028`, so this is the engine of that ring's `PROP_000003` cell
+(`DartLean/Slop/Rings/R_28/Properties.lean`).  `isSimpleRing_of_not_inner` itself cannot be
+instantiated: its section
+assumes `[DivisionRing K]`, and its non-innerness hypothesis is stated on the images `im σᵐ`
+(which for `σ = id` are all of `k`, so the two hypotheses do agree once the coefficient ring is
+weakened).
+
+No hypothesis on zero divisors appears, and none is available: `k[x; d]` over a simple `k` need
+not be a domain.  See the module docstring for where that would have mattered and why it does
+not. -/
+theorem isSimpleRing_of_not_inner [IsSimpleRing k] [CharZero k] (d : RingDerivation k)
+    (hni : ¬ d.IsInner) : IsSimpleRing (DiffPoly d) :=
+  isSimpleRing_of_monic_minDegree d (exists_monic_minDegree (d := d))
+    (fun _ hn => exists_natCast_inv_center hn) hni
+
+/-- A non-inner derivation lives on a nontrivial ring: on the zero ring every derivation is `0`,
+which is inner. -/
+theorem nontrivial_of_not_isInner (hni : ¬ d.IsInner) : Nontrivial k := by
+  by_contra h
+  rw [not_nontrivial_iff_subsingleton] at h
+  exact hni ⟨0, fun a => Subsingleton.elim _ _⟩
+
+/-- **`k[x; d]` is simple** for `k` a `d`-simple `ℚ`-algebra and `d` a non-inner derivation
+(McConnell–Robson 1.8.4).  This is the form of the theorem DaRT's `RING_000028` now quotes. -/
+theorem isSimpleRing_of_dSimple [Algebra ℚ k] (d : RingDerivation k)
+    (hd : ∀ J : TwoSidedIdeal k, (∀ a ∈ J, d a ∈ J) → J = ⊥ ∨ J = ⊤)
+    (hni : ¬ d.IsInner) : IsSimpleRing (DiffPoly d) := by
+  have := nontrivial_of_not_isInner hni
+  refine isSimpleRing_of_monic_minDegree d (exists_monic_minDegree_of_dSimple hd) ?_ hni
+  intro n hn
+  refine ⟨algebraMap ℚ k (n : ℚ)⁻¹, fun x => Algebra.commutes _ x, ?_⟩
+  rw [← map_natCast (algebraMap ℚ k) n, ← map_mul, mul_inv_cancel₀ (by exact_mod_cast hn),
+    map_one]
 
 end DiffPoly
 

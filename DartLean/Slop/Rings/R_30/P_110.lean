@@ -1,22 +1,20 @@
 module
 
 public import DartLean.Slop.RingProperties.P_110.Def
-public import DartLean.Slop.Rings.R_26.Iso
 public import DartLean.Slop.Rings.R_30.ToInt
 
 @[expose] public section
 
 namespace DartLean
 
-/-! # `RING_000026` (`≅ RING_000030`) is not left CS (`PROP_000110`)
+/-! # `RING_000030` is not left CS (`PROP_000110`)
 
 In `R_30 = [[ℤ, F₂], [0, F₂]]` take `x = 2E₁₁ + E₁₂` and the left ideal
 `C = R x = {[[2k, k̄], [0, 0]]}`.  If `C` is essential in a summand `D` (`D ⊕ D' = R`), write
 `1 = e + e'` with `e ∈ D`, `e' ∈ D'`; then `x e' = x - x e ∈ D ∩ D' = 0`, so `x e = x`, which forces
 `e₁₁ = e₂₂ = 1`.  Such an `e` is a unit, so `D = R`.  But `C` meets the nonzero left ideal
 `R E₁₂ = {[[0, n], [0, 0]]}` trivially, so `C` is not essential in `R`.
-
-Transported to `R_26` along `R_26_ringEquiv_R_30`. -/
+ -/
 
 theorem not_P_110_left_R_30_aux : ¬ P_110.left R_30 := by
   intro h
@@ -81,10 +79,5 @@ theorem not_P_110_left_R_30_aux : ¬ P_110.left R_30 := by
   rw [Submodule.mem_bot, R_30.mul_mk, hr, ← R_30.mk_zero, R_30.mk_eq_mk_iff]
   refine ⟨by ring, by ring, ?_⟩
   simp
-
-/-- **`RING_000026` is not left CS** (`PROP_000110`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem not_P_110_left_R_26 : ¬ P_110.left R_26 :=
-  fun h => not_P_110_left_R_30_aux (P_110.well_defined R_26_ringEquiv_R_30 h)
 
 end DartLean

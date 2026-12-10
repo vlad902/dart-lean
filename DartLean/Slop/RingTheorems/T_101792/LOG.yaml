@@ -2,6 +2,6 @@ active: true
 citation: []
 hyps: ring_deduced("has",3,76) AND ring_deduced("has",3,87) AND ring_deduced("has",3,100) AND ring_deduced("has",0,22)
 concs: ring_deduced("has",3,63) AND ring_deduced("has",3,66)
-readable: ring is uniserial on the right AND ring is coherent on the right AND ring has nonzero socle on the right AND ring has nil radical ===> ring is Artinian on the right AND ring is principal ideal on the right
+readable: ring is uniserial ring on the right AND ring is coherent on the right AND ring is nonzero socle on the right AND ring is nil radical ===> ring is Artinian on the right AND ring is principal ideal ring on the right
 symmetric: false
 variety: 0

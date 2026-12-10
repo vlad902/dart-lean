@@ -62,7 +62,7 @@ theorem T_101815 : P_91.left R ∧ P_104.right R → P_107.right R := by
   have hsAtom : IsAtom (Ideal.span {s} : Ideal Rᵐᵒᵖ) := hsSpan ▸ hAtom
   have hpinj := T_475 hdual
   have hsLeft : IsAtom (Ideal.span {s.unop} : Ideal R) :=
-    MinInjKasch.isAtom_unop_of_isAtom (MinInjKasch.minInjective_of_P_95 hpinj) hsAtom
+    MinInjKasch.isAtom_unop_of_isAtom (MinInjKasch.P_179_left_of_P_95 hpinj) hsAtom
   have hsSoc : op s.unop ∈ Ring.socle Rᵐᵒᵖ := by
     rw [op_unop]
     exact (TauCeti.le_socle hs) hsS

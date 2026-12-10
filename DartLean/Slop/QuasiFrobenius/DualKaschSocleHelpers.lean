@@ -168,7 +168,7 @@ semilocal left mininjective ring in which every maximal right ideal is `r(k)` fo
 ideal `Rk` is left Kasch.  (`P_81_left_of_P_25` gets `hex` from semiperfectness and essential
 left socle; the counting itself only needs `P_24`.)  The proof is
 `MinInjKasch.P_81_left_of_P_24_of_rightAnn`. -/
-theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : MinInjective R)
+theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : P_179.left R)
     (hex : ∀ T : Ideal Rᵐᵒᵖ, T.IsMaximal →
       ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T) :
     P_81.left R :=
@@ -178,7 +178,7 @@ theorem P_81_left_of_P_24_of_rightAnn (h24 : P_24 R) (hmi : MinInjective R)
 Right duality gives `l(T) ≠ 0`; for `0 ≠ k ∈ l(T)`, `T ⊆ r(k) ≠ R`, so `r(k) = T` and `kR ≅ R ⧸ T`
 is simple.  For `yk ≠ 0`, also `r(yk) = T`, so `(yk)R` is simple and right mininjectivity at
 `(yk)R` (`r(yk) ⊆ r(k)`) gives `k ∈ R yk`: `Rk` is minimal (N-Y 1997, Thm 1.14). -/
-theorem exists_isAtom_rightAnn_eq (h91 : P_91.right R) (hmi : MinInjective Rᵐᵒᵖ)
+theorem exists_isAtom_rightAnn_eq (h91 : P_91.right R) (hmi : P_179.right R)
     {T : Ideal Rᵐᵒᵖ} (hT : T.IsMaximal) :
     ∃ k : R, IsAtom (Ideal.span ({k} : Set R)) ∧ ∀ y : R, k * y = 0 ↔ op y ∈ T := by
   -- `T` is the left annihilator (in `Rᵐᵒᵖ`) of any `op s` with `s ≠ 0` and `T ⊆ r(s)`
@@ -227,7 +227,7 @@ theorem exists_isAtom_rightAnn_eq (h91 : P_91.right R) (hmi : MinInjective Rᵐ�
     have hi' : i * op (y * k) = 0 := by simpa using hi
     calc c * (x * op (y * k)) = (c * x + i) * op (y * k) := by rw [add_mul, hi', add_zero, mul_assoc]
       _ = op (y * k) := by rw [hci, one_mul]
-  obtain ⟨c, hc⟩ := hmi (op (y * k)) (op k) hatom fun x hx => by
+  obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hmi (op (y * k)) (op k) hatom fun x hx => by
     have hxT : x ∈ T := by rw [← hyeq]; simpa using hx
     have := (hiff x.unop).2 (by simpa using hxT)
     rw [← op_unop x, ← op_mul, this, op_zero]
@@ -242,8 +242,8 @@ mininjectivity; right P-injectivity gives right mininjectivity; then
 `exists_isAtom_rightAnn_eq` feeds the count `P_81_left_of_P_24_of_rightAnn`. -/
 theorem P_81_left_of_P_24_of_P_91_right_of_P_95_right (h24 : P_24 R) (h91 : P_91.right R)
     (h95 : P_95.right R) : P_81.left R :=
-  P_81_left_of_P_24_of_rightAnn h24 (minInjective_of_P_95 (T_475_mirror h91))
-    fun _ hT => exists_isAtom_rightAnn_eq h91 (minInjective_of_P_95 (R := Rᵐᵒᵖ) h95) hT
+  P_81_left_of_P_24_of_rightAnn h24 (P_179_left_of_P_95 (T_475_mirror h91))
+    fun _ hT => exists_isAtom_rightAnn_eq h91 (P_179_left_of_P_95 (R := Rᵐᵒᵖ) h95) hT
 
 end DualKaschSocle
 

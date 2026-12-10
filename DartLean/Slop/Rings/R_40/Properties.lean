@@ -1,137 +1,93 @@
 module
 
-public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.Rings.R_40.Def
-public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
-public import DartLean.Slop.PI.PICommutatorSquare
-public import DartLean.RingProperties.P_63.Def
-public import DartLean.RingProperties.P_76.Def
-public import DartLean.Slop.Rings.R_40.BjorkMatrixPInjective
-public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
+public import DartLean.RingProperties.P_23.Def
+public import DartLean.RingProperties.P_149.Def
+public import DartLean.Slop.RingProperties.P_22.Def
+public import DartLean.Slop.RingProperties.P_46.Def
+public import DartLean.Slop.Rings.R_40.Subsets
 
 @[expose] public section
 
-/-! # `R_40`: ring-property facts
-
-Proofs of `P_m` facts about `R_40` that are short enough to share one file. Longer proofs keep
-their own `P_m.lean` in this directory. -/
-
 namespace DartLean
 
-section
-
-/-- **`PROP_000023` (local) holds for `RING_000040`**: `R_40 = SkewSquareZero.Dual (R_40A prm)`
-is a trivial square-zero extension of the field `R_40A prm`, hence local
-(`instIsLocalRing_trivSqZeroExt`). -/
+/-- `PROP_000149` for `RING_000040`: `M₂(R_54)` is countable, since `R_54` is. -/
 @[dart_ring_property]
-theorem P_23_R_40 (prm : R_40.Param.{u}) : P_23 (R_40 prm) := by
-  dsimp [P_23, R_40]
-  exact instIsLocalRing_trivSqZeroExt (k := R_40A prm) (M := SkewSquareZero.Twist (R_40A prm))
+theorem P_149_R_40 : P_149 R_40 := by
+  dsimp [P_149]
+  have hinj : Function.Injective (fun x : R_54 ↦ ((x.fst, x.snd) : R_69 × Zpinf)) :=
+    fun x y h ↦ TrivSqZeroExt.ext (congrArg Prod.fst h) (congrArg Prod.snd h)
+  have : Countable R_54 := hinj.countable
+  change Countable (Matrix (Fin 2) (Fin 2) R_54)
+  exact inferInstanceAs (Countable (Fin 2 → Fin 2 → R_54))
 
-end
-
-section
-
-/-! ### `RING_000040` is a PI ring (`PROP_000051`)
-
-DART's reason, verbatim: *"satisfies `(xy-yx)^2`"*.  This holds for `R_40 prm =
-SkewSquareZero.Dual (R_40A prm)` regardless of the twist `prm.s`: writing `x = pair a b`,
-`y = pair c d` (`prm.k` a field, hence commutative), the commutator
-
-  `x*y - y*x = pair (ac - ca) (s(a)d + bc - (s(c)b + da)) = pair 0 e`
-
-has vanishing first coordinate (`ac = ca`), and squaring a `pair 0 e` always vanishes:
-`pair 0 e * pair 0 e = pair (0 * 0) (s(0)e + e * 0) = pair 0 0 = 0`.  Fed to
-`P51.P_51_of_comm_sq_zero`. -/
-
-namespace R_40
-
-open SkewSquareZero
-
-theorem comm_sq_zero (prm : R_40.Param.{u}) (x y : R_40 prm) :
-    (x * y - y * x) * (x * y - y * x) = 0 :=
-  SkewSquareZero.comm_sq_zero x y
-
-end R_40
-
-/-- **`PROP_000051` (polynomial identity) holds for `RING_000040`**: it satisfies the identity
-`(xy - yx)² = 0`, DART's `has_on_left = has_on_right = true` (`P_51` is a `SymmetricRingProperty`).
--/
+/-- `PROP_000023` for `RING_000040`: `M₂(R_54)` is not local, since the complementary idempotents
+`e₁₁`, `e₂₂` are non-units summing to `1`. -/
 @[dart_ring_property]
-theorem P_51_R_40 (prm : R_40.Param.{u}) : P_51 (R_40 prm) :=
-  P51.P_51_of_comm_sq_zero (R_40.comm_sq_zero prm)
-
-end
-
-section
-
-/-! ## `R_40` is right but not left Artinian (`PROP_000063`)
-
-DaRT records `PROP_000063` for `RING_000040` as `has_on_right = true` ("T.Y. Lam, *Lectures on
-Modules and Rings*, p. 139") and `has_on_left = false` (derived from Logic 241).  Both cells are
-proved here.
-
-`R_40 prm = (k × k, (x,y)(x',y') = (xx', s(x)y' + yx')) = SkewSquareZero.Dual k`, whose opposite
-is `k[x; s]/(x²)` (`DartLean/Slop/Idealization/SkewSquareZero.lean`).
-
-* **right.**  `(R_40 prm)ᵐᵒᵖ ≅ k[x; s]/(x²)` has exactly three left ideals for any field and any
-  twist (`SkewSquareZero.isArtinianRing_op_dual`), hence is Artinian.
-* **left.**  The left ideals of `R_40 prm` are `⊤` together with the `s(k)`-subspaces of `k`, so
-  the descending chain condition on them is exactly `[k : s(k)] < ∞`
-  (`SkewSquareZero.isArtinianRing_dual_iff`) — and DaRT's defining hypothesis for this ring is
-  that the index is *infinite*. -/
-
-@[dart_ring_property]
-theorem not_P_63_left_R_40 (prm : R_40.Param.{u}) : ¬ P_63.left (R_40 prm) := by
+theorem not_P_23_R_40 : ¬ P_23 R_40 := by
   intro h
-  have hfd := SkewSquareZero.isArtinianRing_dual_iff.mp
-    (show IsArtinianRing (SkewSquareZero.Dual (R_40A prm)) from h)
-  rw [phi_powersMulSemiringAction] at hfd
-  exact prm.infinite_index hfd
+  have h : IsLocalRing (Matrix (Fin 2) (Fin 2) R_54) := h
+  have key : ∀ e : Matrix (Fin 2) (Fin 2) R_54, e * e = e → e ≠ 1 → ¬ IsUnit e := by
+    intro e he hne hu
+    exact hne (hu.mul_left_cancel (a := e) (by rw [mul_one]; exact he))
+  have hsum : (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) R_54) + !![0, 0; 0, 1] = 1 := by
+    rw [Matrix.one_fin_two]; ext i j; fin_cases i <;> fin_cases j <;> simp
+  have h1 : (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) R_54) ≠ 1 := fun h' => by
+    have := congrFun (congrFun h' 1) 1; simp at this
+  have h2 : (!![0, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R_54) ≠ 1 := fun h' => by
+    have := congrFun (congrFun h' 0) 0; simp at this
+  have i1 : (!![1, 0; 0, 0] : Matrix (Fin 2) (Fin 2) R_54) * !![1, 0; 0, 0] = !![1, 0; 0, 0] := by
+    rw [Matrix.mul_fin_two]; ext i j; fin_cases i <;> fin_cases j <;> simp
+  have i2 : (!![0, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R_54) * !![0, 0; 0, 1] = !![0, 0; 0, 1] := by
+    rw [Matrix.mul_fin_two]; ext i j; fin_cases i <;> fin_cases j <;> simp
+  rcases h.isUnit_or_isUnit_of_add_one hsum with hu | hu
+  · exact key _ i1 h1 hu
+  · exact key _ i2 h2 hu
 
-end
+/-- The determinant of the image of `2 ∈ M₂(R_54)` in `M₂(ℤ_(2))` is `4`. -/
+theorem R_40.det_two :
+    (R_54toR_69.mapMatrix (2 : Matrix (Fin 2) (Fin 2) R_54)).det = 2 * 2 := by
+  rw [map_ofNat, ← Matrix.diagonal_ofNat, Matrix.det_diagonal, Fin.prod_univ_two]
 
-section
-
-/-! ## `R_40` is uniserial on the right only (`PROP_000076`)
-
-DaRT records `PROP_000076` for `RING_000040` as `has_on_right = true` ("T.Y. Lam, *Lectures on
-Modules and Rings*, p. 139") and `has_on_left = false` (derived from Logic 70).  Both cells are
-proved here.
-
-* **right.**  `(R_40 prm)ᵐᵒᵖ ≅ k[x; s]/(x²)` has exactly three left ideals, `0 ⊆ kx ⊆ R`
-  (`SkewSquareZero.op_ideal_total`), so its ideal lattice is a chain.
-* **left.**  The left ideals of `R_40 prm` are the `s(k)`-subspaces of `k` (plus `⊤`), and `s` is
-  not onto here — its image has infinite index — so `s(k)·1` and `s(k)·v` for `v ∉ s(k)` are
-  incomparable (`SkewSquareZero.not_dual_ideal_total`). -/
-
+/-- `PROP_000022` ("`J` is nil") fails for `RING_000040`: the scalar `2` lies in
+`J(M₂(R_54)) = M₂(J(R_54))` but is not nilpotent (its determinant in `ℤ_(2)` is `4`). -/
 @[dart_ring_property]
-theorem P_76_right_R_40 (prm : R_40.Param.{u}) : P_76.right (R_40 prm) :=
-  SkewSquareZero.op_ideal_total
+theorem not_P_22_R_40 : ¬ P_22 R_40 := by
+  intro h
+  have hJ : (2 : R_40) ∈ Ring.jacobson R_40 := by
+    rw [R_40_mem_jacobson_iff]
+    intro i j
+    change (2 : R_69) ∣ TrivSqZeroExt.fst ((2 : Matrix (Fin 2) (Fin 2) R_54) i j)
+    rw [Matrix.ofNat_apply]
+    split_ifs
+    · exact dvd_of_eq ((TrivSqZeroExt.fst_natCast (R := R_69) (M := Zpinf) 2).trans
+        Nat.cast_ofNat).symm
+    · simp
+  obtain ⟨n, hn⟩ := h 2 hJ
+  have h0 := congrArg (fun M : Matrix (Fin 2) (Fin 2) R_54 => (R_54toR_69.mapMatrix M).det) hn
+  simp only [map_pow, Matrix.det_pow, map_zero, Matrix.det_zero]
+    at h0
+  change (R_54toR_69.mapMatrix (2 : Matrix (Fin 2) (Fin 2) R_54)).det ^ n = 0 at h0
+  rw [R_40.det_two] at h0
+  exact R_54.irreducible_two.ne_zero (mul_self_eq_zero.mp (pow_eq_zero_iff'.mp h0).1)
 
-end
-
-section
-
-/-! ## `R_40` is left principally injective (`PROP_000095`)
-
-`R_40 prm` is `SkewSquareZero.Dual k` on the nose, which is left P-injective for any twist
-(`SkewSquareZero.P_95_left_dual`, via the annihilator criterion `P_95_iff`).  Equivalently the
-Björk ring `k[x; s]/(x²)` (`RING_000110`) is right P-injective — Nicholson–Yousif,
-*Quasi-Frobenius Rings*, Cambridge Tracts in Math. 158 (2003), Example 5.2. -/
-
+/-- `PROP_000046` (π-regular) fails for `RING_000040`: if `2ⁿ x 2ⁿ = 2ⁿ` in `M₂(R_54)`, taking
+determinants in `ℤ_(2)` gives `4ⁿ · d · 4ⁿ = 4ⁿ`, so `4ⁿ d = 1` and `2` would be a unit of
+`ℤ_(2)`. -/
 @[dart_ring_property]
-theorem P_95_left_R_40 (prm : R_40.Param.{u}) : P_95.left (R_40 prm) :=
-  SkewSquareZero.P_95_left_dual
-
-/-- `M₂(R_40)` is not left P-injective (Nicholson–Yousif, op. cit., Example 5.37). -/
-theorem not_P_95_left_matrix_R_40 (prm : R_40.Param.{u}) :
-    ¬ P_95.left (Matrix (Fin 2) (Fin 2) (R_40 prm)) := by
-  refine SkewSquareZero.not_P_95_left_matrix_dual ?_
-  refine SkewSquareZero.not_surjective_of_not_finiteDimensional ?_
-  rw [phi_powersMulSemiringAction]
-  exact prm.infinite_index
-
-end
+theorem not_P_46_R_40 : ¬ P_46 R_40 := by
+  intro h
+  obtain ⟨x, n, hn, hx⟩ := h 2
+  have h0 := congrArg (fun M : Matrix (Fin 2) (Fin 2) R_54 => (R_54toR_69.mapMatrix M).det) hx
+  simp only [map_mul, map_pow, Matrix.det_mul, Matrix.det_pow] at h0
+  change (R_54toR_69.mapMatrix (2 : Matrix (Fin 2) (Fin 2) R_54)).det ^ n * _ *
+    (R_54toR_69.mapMatrix (2 : Matrix (Fin 2) (Fin 2) R_54)).det ^ n =
+    (R_54toR_69.mapMatrix (2 : Matrix (Fin 2) (Fin 2) R_54)).det ^ n at h0
+  rw [R_40.det_two] at h0
+  have hne : ((2 : R_69) * 2) ^ n ≠ 0 :=
+    pow_ne_zero _ (mul_ne_zero R_54.irreducible_two.ne_zero R_54.irreducible_two.ne_zero)
+  have h1 := mul_right_cancel₀ hne (h0.trans (one_mul _).symm)
+  have hu : IsUnit ((2 : R_69) * 2) := (isUnit_pow_iff hn.ne').mp (IsUnit.of_mul_eq_one _ h1)
+  exact R_54.irreducible_two.not_isUnit (isUnit_of_mul_isUnit_left hu)
 
 end DartLean

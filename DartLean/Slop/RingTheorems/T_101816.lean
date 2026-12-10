@@ -47,7 +47,7 @@ theorem T_101816 : P_91.left R ∧ P_104.left R ∧ P_37 R ∧ P_100.right R →
   have hs0 : s ≠ 0 := fun h => ha0 (unop_injective h)
   have hpinj := T_475 hdual
   have hsLeft : IsAtom (Ideal.span {s} : Ideal R) :=
-    MinInjKasch.isAtom_unop_of_isAtom (MinInjKasch.minInjective_of_P_95 hpinj) haAtom
+    MinInjKasch.isAtom_unop_of_isAtom (MinInjKasch.P_179_left_of_P_95 hpinj) haAtom
   have hsSoc : op s ∈ Ring.socle Rᵐᵒᵖ := by simpa [s] using haSoc
   obtain ⟨e, B, _, _, π, he, _, hes, hπ, hproj⟩ :=
     exists_local_projection hd hdual hsLeft hsSoc

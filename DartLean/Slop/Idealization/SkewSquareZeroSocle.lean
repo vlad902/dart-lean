@@ -17,7 +17,7 @@ namespace SkewSquareZero
 
 These are the two inputs of `socle_eq_jacobson_of_isLocalRing` and
 `mem_singularIdeal_iff_of_isLocalRing` (`FiniteRingComputations.lean`), which then give the
-socles and singular ideals of `RING_000038`, `RING_000040` and `RING_000110`: all four are `J`. -/
+socles and singular ideals of `RING_000038` and `RING_000110`: all four are `J`. -/
 
 variable {k : Type*} [Field k] [MulSemiringAction (Multiplicative ℕ) k]
 

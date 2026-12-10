@@ -16,7 +16,7 @@ Reusable theory for DaRT's `DIM_000002` (composition length) on `RING_000038` an
 Split from `DartLean/Slop/Idealization/SkewSquareZero.lean` on purpose, not for convenience: this file imports
 `CompositionLength.lean`, which sits *above* the property/theorem layer (it pulls in nine `P_*`
 definitions and seven `T_*` logic-rule theorems).  `SkewSquareZero.lean` is imported by the
-`Def.lean` of `RING_000038`, `RING_000040` and `RING_000110`, and ring definitions must not depend
+`Def.lean` of `RING_000038` and `RING_000110`, and ring definitions must not depend
 on ring theorems.  The underlying ideal-lattice facts this builds on — `op_ideal_cases`,
 `ideal_eq_subIdeal_or_top`, `isAtom_opRad`, `isCoatom_subIdealTop`, `range_subIdeal_eq_Iic` — are
 therefore kept in `SkewSquareZero.lean`, and only the lengths live here.

@@ -205,7 +205,7 @@ variable {R : Type u} [Ring R]
 Kasch. -/
 theorem P_81_left (hpi : P_95.left R) (hfc : P_103.left R) : P_81.left R := by
   classical
-  have hmi : MinInjective R := minInjective_of_P_95 hpi
+  have hmi : P_179.left R := P_179_left_of_P_95 hpi
   obtain ⟨s, x, hx, hJ⟩ := exists_minimal_family (A := R) hpi hfc
   -- `xᵢ R` is minimal, so `xᵢ J = 0`
   have hxJ : ∀ p, ∀ j ∈ Ring.jacobson R, x p * j = 0 := by

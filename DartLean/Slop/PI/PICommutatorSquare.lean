@@ -20,7 +20,7 @@ namespace P51
 /-! # A ring whose commutators square to zero is a PI ring
 
 DART records the identity `(xy - yx)² = 0` verbatim as its `PROP_000051` witness for
-`RING_000040` (*"satisfies `(xy-yx)^2`"*). The witness polynomial is `[x₀, x₁]² =
+`RING_000110` (*"satisfies `(xy-yx)^2=0`"*). The witness polynomial is `[x₀, x₁]² =
 (x₀x₁ - x₁x₀)(x₀x₁ - x₁x₀)`, expanded into the four length-`4` words `x₀x₁x₀x₁`, `x₀x₁x₁x₀`,
 `x₁x₀x₀x₁`, `x₁x₀x₁x₀`. Since all four words already have the *same* length, monicity — some
 coefficient-`1` word of maximal length in the support — is immediate: any of them works. -/

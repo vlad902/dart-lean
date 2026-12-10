@@ -39,11 +39,11 @@ theorem T_100171_core (h25 : P_25 R) (h107 : P_107.left R) (h101 : P_101.left R)
       (P_103.left R ∧ P_103.right R) ∧ P_91.left R := by
   classical
   have h24 : P_24 R := h25.1
-  have hmi : MinInjective R := minInjective_of_P_107 h107
+  have hmi : P_179.left R := P_179_left_of_P_107 h107
   have h81L : P_81.left R := P_81_left_of_P_25 h25 hmi h101
   have h91L : P_91.left R := T_230 ⟨h81L, h107⟩
   have h95R : P_95.right R := T_475 h91L
-  have hmiR : MinInjective Rᵐᵒᵖ := minInjective_of_P_95 h95R
+  have hmiR : P_179.right R := P_179_left_of_P_95 h95R
   have h81R : P_81.right R := P_81_right_of_P_107_left h107 h81L h24
   have hlJ : IsEssential (leftAnnihilator (Ring.jacobson R : Set R)) :=
     h101.mono fun s hs => (mem_leftAnnihilator).2 fun j hj => socle_mul_eq_zero hmi hj hs
@@ -93,8 +93,8 @@ theorem T_100171_kasch : P_25 R ∧ P_95.right R ∧ P_101.right R →
   rintro ⟨h25, h95, h101⟩
   have h25' := P_25.symmetric h25
   exact ⟨(RingProperty.left_iff_right_op R).2
-      (P_81_right_of_P_25 (R := Rᵐᵒᵖ) h25' (minInjective_of_P_95 h95) h101),
-    P_81_left_of_P_25 (R := Rᵐᵒᵖ) h25' (minInjective_of_P_95 h95) h101⟩
+      (P_81_right_of_P_25 (R := Rᵐᵒᵖ) h25' (P_179_left_of_P_95 h95) h101),
+    P_81_left_of_P_25 (R := Rᵐᵒᵖ) h25' (P_179_left_of_P_95 h95) h101⟩
 
 /-- **T_100171** (DaRT side codes `0, 3, 3 ⟹ 1, 2, 3, 1, 3`): *semiperfect ∧ right simple-injective ∧
 essential right socle ⟹ Kasch on both sides ∧ left P-injective ∧ right continuous ∧ finitely

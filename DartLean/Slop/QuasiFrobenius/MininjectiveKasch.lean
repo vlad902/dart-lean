@@ -5,6 +5,7 @@ public import DartLean.Slop.Socle.Brauer
 public import DartLean.Slop.RingTheorems.T_230
 public import DartLean.Slop.RingTheorems.T_475
 public import DartLean.RingProperties.P_24.Def
+public import DartLean.Slop.RingProperties.P_179.Elementwise
 
 @[expose] public section
 
@@ -18,9 +19,9 @@ Shared groundwork for results from W. K. Nicholson and M. F. Yousif,
 *Quasi-Frobenius Rings*, Cambridge Tracts in Math. 158 (2003).  Everything is stated in this
 repo's left-handed convention, i.e. as the left–right mirror of the book.
 
-* `MinInjKasch.MinInjective R` — *left mininjective*, elementwise: if `Rk` is a minimal left ideal
-  and `l(k) ⊆ l(b)` then `b ∈ kR` (N-Y Lemma 2.1, mirrored).  It follows from left simple-injectivity
-  (`minInjective_of_P_107`) and from left P-injectivity (`minInjective_of_P_95`).
+* `exists_eq_mul_of_P_179` — left mininjectivity (`P_179.left`), elementwise: if `Rk` is a minimal
+  left ideal and `l(k) ⊆ l(b)` then `b ∈ kR` (N-Y Lemma 2.1, mirrored).  It follows from left
+  simple-injectivity (`P_179_left_of_P_107`) and from left P-injectivity (`P_179_left_of_P_95`).
 * `eq_mul_mul_of_isAtom`, `isAtom_op` — **N-Y Theorem 2.21(a)** mirrored: in a left mininjective
   ring, `Rk` simple forces `kR` simple.
 * `exists_kasch_elem` — left Kasch: every maximal left ideal is `l(k)` for a minimal left ideal
@@ -41,41 +42,29 @@ open MulOpposite
 
 variable {R : Type u} [Ring R]
 
-/-! ## Mininjectivity -/
+/-! ## Mininjectivity
 
-/-- **Left mininjective**, elementwise (N-Y Lemma 2.1, mirrored): whenever `Rk` is a minimal left
-ideal and `l(k) ⊆ l(b)`, `b ∈ kR`.  This is exactly "every map from a minimal left ideal to `R`
-is right multiplication" (`extends_span_singleton_iff`). -/
-def MinInjective (R : Type u) [Ring R] : Prop :=
-  ∀ k b : R, IsAtom (Ideal.span ({k} : Set R)) → (∀ x : R, x * k = 0 → x * b = 0) →
-    ∃ c : R, b = k * c
+Left mininjectivity is `P_179.left` (DaRT's `PROP_000179`, stated with homomorphisms out of
+minimal left ideals); its elementwise form (N-Y Lemma 2.1, mirrored) is
+`exists_eq_mul_of_P_179`/`P_179_left_iff_elementwise` (`P_179/Elementwise.lean`). -/
 
-/-- `MinInjective` in module form: every map from a simple left ideal to `R` is right
+/-- `P_179.left` in module form: every map from a simple left ideal to `R` is right
 multiplication. -/
-theorem minInjective_iff_exists_mul : MinInjective R ↔ ∀ K : Ideal R, IsSimpleModule R K →
+theorem P_179_left_iff_exists_mul : P_179.left R ↔ ∀ K : Ideal R, IsSimpleModule R K →
     ∀ f : K →ₗ[R] R, ∃ a : R, ∀ (x : R) (hx : x ∈ K), f ⟨x, hx⟩ = x * a := by
   constructor
-  · intro hmi K hK f
-    have hKat : IsAtom K := isSimpleModule_iff_isAtom.1 hK
-    have : Nontrivial K := IsSimpleModule.nontrivial R K
-    obtain ⟨⟨k, hkK⟩, hk0⟩ := exists_ne (0 : K)
-    have hk0' : k ≠ 0 := fun h => hk0 (Subtype.ext h)
-    obtain rfl : Ideal.span ({k} : Set R) = K :=
-      (hKat.le_iff.1 ((Ideal.span_singleton_le_iff_mem _).2 hkK)).resolve_left
-        fun h => hk0' (Ideal.span_singleton_eq_bot.1 h)
-    exact (extends_iff_eq_mulRight f).1 ((extends_span_singleton_iff k).2 (hmi k · hKat) f)
-  · intro h k b hk hb
-    exact (extends_span_singleton_iff k).1
-      (fun f => (extends_iff_eq_mulRight f).2 (h _ (isSimpleModule_iff_isAtom.2 hk) f)) b hb
+  · intro h K hK f
+    exact (extends_iff_eq_mulRight f).1 (h K (isSimpleModule_iff_isAtom.1 hK) f)
+  · intro h K hK f
+    exact (extends_iff_eq_mulRight f).2 (h K (isSimpleModule_iff_isAtom.2 hK) f)
 
 /-- A left simple-injective ring is left mininjective. -/
-theorem minInjective_of_P_107 (h : P_107.left R) : MinInjective R := fun k b hk hb =>
-  (extends_span_singleton_iff k).1
-    (fun f => extends_of_isSimpleModule h (isSimpleModule_iff_isAtom.2 hk) f) b hb
+theorem P_179_left_of_P_107 (h : P_107.left R) : P_179.left R := fun _ hT f =>
+  extends_of_isSimpleModule h (isSimpleModule_iff_isAtom.2 hT) f
 
 /-- A left P-injective ring is left mininjective. -/
-theorem minInjective_of_P_95 (h : P_95.left R) : MinInjective R := fun k b _ hb =>
-  (P_95_iff R).1 h k b hb
+theorem P_179_left_of_P_95 (h : P_95.left R) : P_179.left R :=
+  P_179_left_iff_elementwise.2 fun k _ b hb => (P_95_iff R).1 h k b hb
 
 /-! ## Minimal one-sided ideals -/
 
@@ -120,7 +109,7 @@ minimal left ideal and `ka ≠ 0` then `k ∈ kaR`.
 
 `x ↦ xa` is injective on the simple module `Rk` (its kernel is not all of `Rk`), so `l(ka) = l(k)`
 and `R(ka) ≅ Rk` is again minimal; mininjectivity at `ka` then puts `k` in `kaR`. -/
-theorem eq_mul_mul_of_isAtom (hmi : MinInjective R) {k a : R}
+theorem eq_mul_mul_of_isAtom (hmi : P_179.left R) {k a : R}
     (hk : IsAtom (Ideal.span ({k} : Set R))) (hka : k * a ≠ 0) : ∃ c : R, k = k * a * c := by
   have hl : ∀ x : R, x * (k * a) = 0 → x * k = 0 := by
     intro x hx
@@ -135,11 +124,11 @@ theorem eq_mul_mul_of_isAtom (hmi : MinInjective R) {k a : R}
     obtain ⟨c, hc⟩ := mem_span_singleton_iff.1
       (mem_span_of_isAtom hk (mem_span_singleton_iff.2 ⟨y, rfl⟩) hyk)
     exact ⟨c, by rw [← mul_assoc, ← mul_assoc, mul_assoc c, hc]⟩
-  exact hmi (k * a) k hatom hl
+  exact exists_eq_mul_of_P_179 hmi (k * a) k hatom hl
 
 /-- **N-Y Theorem 2.21(a) (mirrored).**  In a left mininjective ring, `Rk` minimal forces `kR`
 minimal: `Rᵐᵒᵖ ∙ op k` is a minimal left ideal of `Rᵐᵒᵖ`. -/
-theorem isAtom_op (hmi : MinInjective R) {k : R} (hk : IsAtom (Ideal.span ({k} : Set R))) :
+theorem isAtom_op (hmi : P_179.left R) {k : R} (hk : IsAtom (Ideal.span ({k} : Set R))) :
     IsAtom (Ideal.span ({op k} : Set Rᵐᵒᵖ)) := by
   have hk0 : k ≠ 0 := fun h => hk.1 (by rw [h]; simp)
   refine isAtom_span_of_forall (by simpa using hk0) fun y hy => ?_
@@ -151,7 +140,7 @@ theorem isAtom_op (hmi : MinInjective R) {k : R} (hk : IsAtom (Ideal.span ({k} :
 
 /-- The opposite form of `isAtom_op`: a minimal right ideal generated by `x` gives a minimal left
 ideal generated by `x.unop`, when the opposite ring is left mininjective. -/
-theorem isAtom_unop_of_isAtom {x : Rᵐᵒᵖ} (hmi : MinInjective Rᵐᵒᵖ)
+theorem isAtom_unop_of_isAtom {x : Rᵐᵒᵖ} (hmi : P_179.right R)
     (hx : IsAtom (Ideal.span ({x} : Set Rᵐᵒᵖ))) :
     IsAtom (Ideal.span ({x.unop} : Set R)) := by
   have hx0 : x.unop ≠ 0 := fun h =>
@@ -296,7 +285,7 @@ ideals `kR`, `k'R`.
 
 By `exists_mem_span_leftAnn_eq` some `0 ≠ w = uk' ∈ Rk'` has `l(w) = l(k)`; mininjectivity both
 ways gives `kR = wR`, and `wR ≅ k'R` because `k'R` is simple. -/
-theorem typeR_eq_of_typeL_eq (hmi : MinInjective R) (h : P_24 R) {k k' : R}
+theorem typeR_eq_of_typeL_eq (hmi : P_179.left R) (h : P_24 R) {k k' : R}
     (hk : IsAtom (Ideal.span ({k} : Set R))) (hk' : IsAtom (Ideal.span ({k'} : Set R)))
     (htype : ∀ x : R, (∀ r, x * r * k = 0) ↔ ∀ r, x * r * k' = 0) (x : R) :
     (∀ r, k * r * x = 0) ↔ ∀ r, k' * r * x = 0 := by
@@ -311,8 +300,8 @@ theorem typeR_eq_of_typeL_eq (hmi : MinInjective R) (h : P_24 R) {k k' : R}
     have := mem_span_of_isAtom hk' hw hw0
     rw [le_antisymm (span_singleton_le_iff.2 hw) (span_singleton_le_iff.2 this)]
     exact hk'
-  obtain ⟨c, hc⟩ := hmi k (u * k') hk fun y hy => (hlw' y).2 hy
-  obtain ⟨d, hd⟩ := hmi (u * k') k hwatom fun y hy => (hlw' y).1 hy
+  obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hmi k (u * k') hk fun y hy => (hlw' y).2 hy
+  obtain ⟨d, hd⟩ := exists_eq_mul_of_P_179 hmi (u * k') k hwatom fun y hy => (hlw' y).1 hy
   constructor
   · intro hx r
     by_contra hne
@@ -517,11 +506,9 @@ the type of `kR` (simple by Theorem 2.21(a)) is injective (Theorem 2.21(b) with 
 mininjectivity), so it is onto; hence the type of every simple right module `R ⧸ T` is that of
 some minimal right ideal `kR`, and a simple right module is determined by its type
 (`exists_mem_span_leftAnn_eq` on `Rᵐᵒᵖ`). -/
-theorem P_81_right_of_P_107_left (h107 : P_107.left R) (h81 : P_81.left R)
+theorem P_81_right_of_P_179 (hmiL : P_179.left R) (hmiR : P_179.right R) (h81 : P_81.left R)
     (h24 : P_24 R) : P_81.right R := by
   classical
-  have hmiL : MinInjective R := minInjective_of_P_107 h107
-  have hmiR : MinInjective Rᵐᵒᵖ := minInjective_of_P_95 (T_475 (T_230 ⟨h81, h107⟩))
   have h24op : P_24 Rᵐᵒᵖ := P_24.symmetric h24
   -- the types of minimal left ideals
   let tL : R → Set R := fun k => {x | ∀ r, x * r * k = 0}
@@ -632,6 +619,12 @@ theorem P_81_right_of_P_107_left (h107 : P_107.left R) (h81 : P_81.left R)
   refine ⟨_, isSimpleModule_iff_isAtom.2 hwatom, nonempty_linearEquiv_span hw₀ fun y => ?_⟩
   rw [hwT]
   simp [T]
+
+/-- Left simple-injective ∧ left Kasch ∧ semilocal ⟹ right Kasch. -/
+theorem P_81_right_of_P_107_left (h107 : P_107.left R) (h81 : P_81.left R)
+    (h24 : P_24 R) : P_81.right R :=
+  P_81_right_of_P_179 (P_179_left_of_P_107 h107)
+    (P_179_left_of_P_95 (T_475 (T_230 ⟨h81, h107⟩))) h81 h24
 
 /-! ## Maps with simple image -/
 

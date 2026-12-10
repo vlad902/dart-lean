@@ -21,17 +21,17 @@ universe u
 /-! # `k(t₀, t₁, t₂, …)` with the shift `tᵢ ↦ tᵢ₊₁`, and a countable field whose endomorphism
 has image of infinite index
 
-Three of DaRT's family rings are built from the shift construction: `RING_000040` and
-`RING_000110` need *a countably infinite field `k` together with a field endomorphism `s` such
-that `[k : s(k)] = ∞`*, and `RING_000111` needs `k(t₀, t₁, …)` with the shift over a base field
+Two of DaRT's family rings are built from the shift construction: `RING_000110` needs *a
+countable field `k` together with a field endomorphism `σ` such that `[k : σ(k)] = ∞`*, and
+`RING_000111` needs `k(t₀, t₁, …)` with the shift over a base field
 `k` that is itself a free parameter.
 
 Nothing in Mathlib produces such a pair, and no algebraic extension of a finite field can (every
 endomorphism of one is onto), so a transcendental construction is needed.  `ShiftBase.F k =
 k(t₀, t₁, t₂, …)` with `ShiftBase.shift k : tᵢ ↦ tᵢ₊₁` is the standard one: the image is
 `k(t₁, t₂, …)`, over which `t₀` is transcendental, so `1, t₀, t₀², …` are independent and the
-index is infinite.  `ShiftField = ShiftBase.F ℚ` is the specialization used by `RING_000040` and
-`RING_000110`, which also needs countability.
+index is infinite.  `ShiftField = ShiftBase.F ℚ` is the specialization used by `RING_000110`,
+which also needs countability.
 
 The only real content is `ShiftBase.eq_zero_of_sum_mul_X_zero_pow`: in `k[t₀, t₁, …]`, if
 polynomials `Pᵢ` in which `t₀` does not occur satisfy `∑ᵢ Pᵢ·t₀ⁱ = 0`, then every `Pᵢ` vanishes —
@@ -171,7 +171,7 @@ end ShiftBase
 
 /-! ### The specialization to `k = ℚ`
 
-`RING_000040` and `RING_000110` fix the base field, and additionally need it countable. -/
+`RING_000110` fixes the base field, and additionally needs it countable. -/
 
 /-- `ℚ[t₀, t₁, t₂, …]` (in `Type u`, via `ULift ℚ`). -/
 abbrev ShiftPoly : Type u := ShiftBase.P (ULift.{u} ℚ)

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingRelations.MatrixPatterns
-public import DartLean.Slop.Rings.R_100114.Properties
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Localization.LocalizationBooleanFin
@@ -18,18 +17,9 @@ public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 DaRT records `PROP_000092` failing `METAPROP_000001`/`METAPROP_000002` with example
 `RING_000054` (Utumi, *On continuous rings and self injective rings*, Trans. AMS 118 (1965),
 158–173, Cor. 8.4; `CITE_000336`): `R_54 = T(ℤ_(2), ℚ/ℤ_(2))` is dual hence continuous, but
-`M₂(R_54)` is not even CS (`DartLean/Slop/Rings/R_100114/`). -/
+`M₂(R_54)` (`RING_000040`) is not even CS (`DartLean/Slop/Rings/R_40/P_107.lean`). -/
 
 namespace DartLean
-
-/-- `PROP_000092` (continuous) does not satisfy `METAPROP_000002` (passing to `Mₙ(R)`):
-`R_54` is continuous (`P_92_left_R_54`) but its `2 × 2` matrix ring is not
-(`R_54.not_P_92_M2`). -/
-@[dart_metaproperty]
-theorem not_MP_2_P_92.{u} : ¬ MP_2.{u} P_92 :=
-  (MatrixPatterns.matrixRingOf (B := TrivSqZeroExt R_69 Zpinf) (n := 2) (by norm_num)).not_MP_2
-    (P_92.ulift_iff.mpr P_92_left_R_54)
-    (fun h => R_54.not_P_92_M2 (P_92.ulift_iff.mp h))
 
 /-- `PROP_000092` (continuous) is **not** preserved by corner rings `eRe` (`METAPROP_000007`, no
 fullness): `A = 𝔽₂Q/rad²` for the cyclic quiver `1 → 2 → 3 → 1` is quasi-Frobenius, hence has

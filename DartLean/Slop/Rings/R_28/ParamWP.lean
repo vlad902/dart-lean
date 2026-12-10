@@ -44,10 +44,8 @@ theorem R_28.derivWP_t :
 /-- **WP**: `k = R_133 (ℕ, ℚ(t))` with the derivation extending `d/dt` on `ℚ(t)`. -/
 noncomputable def R_28.paramWP : R_28.Param.{u} where
   k := R_133 R_28.prmWP.{u}
-  simple := P_3_R_133 _
-  charZero :=
-    haveI : CharZero R_28.prmWP.{u}.K := inferInstanceAs (CharZero R_28.Wit.{u})
-    (RingHom.charZero_iff (algebraMap R_28.prmWP.{u}.K (R_133 R_28.prmWP.{u})).injective).mp this
+  algebra := R_28.ratAlgebra ((algebraMap R_28.prmWP.{u}.K (R_133 R_28.prmWP.{u})).comp
+    (algebraMap ℚ R_28.Wit.{u}))
   d := R_28.derivWP
   not_inner := by
     rintro ⟨c, hc⟩
@@ -56,6 +54,7 @@ noncomputable def R_28.paramWP : R_28.Param.{u} where
     rw [R_28.derivWP_t.{u}] at h
     rw [← Algebra.commutes (R := R_28.prmWP.{u}.K) R_28.tWP.{u} c, sub_self] at h
     exact one_ne_zero h
+  dSimple := @R_28.dSimple_of_isSimpleRing _ _ (P_3_R_133 _) _
 
 /-- **WP is not Dedekind finite** (`PROP_000041`): `k = R_133` is not, and `k ↪ k[x; d]`. -/
 theorem not_P_41_R_28_paramWP : ¬ P_41 (R_28 R_28.paramWP.{u}) := by

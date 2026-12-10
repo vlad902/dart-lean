@@ -12,7 +12,7 @@ namespace DartLean
 `TrivSqZeroExt.isUnit_iff_isUnit_fst` (Mathlib) already reduces unit-ness of `(a, m) : R ⋉ M` to
 unit-ness of `a : R`, under `[SMulCommClass R Rᵐᵒᵖ M]`.  Over a field `k`, `IsUnit a ↔ a ≠ 0`, so
 every element with nonzero first coordinate is a unit and every element with `a = 0` has `1 - x`
-a unit (first coordinate `1`) — i.e. the ring is local.  Shared by `RING_000038`/`RING_000040`
+a unit (first coordinate `1`) — i.e. the ring is local.  Shared by `RING_000038`/`RING_000110`
 (via `SkewSquareZero.Dual`, whose twisted bimodule already carries `SMulCommClass`) and
 `RING_000062` (the untwisted `TrivSqZeroExt ℚ V`, via `IsCentralScalar`). -/
 

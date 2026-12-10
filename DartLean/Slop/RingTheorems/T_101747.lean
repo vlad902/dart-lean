@@ -21,7 +21,7 @@ variable {R : Type u} [Ring R]
 /-- A left simple-injective left semi-Artinian ring is right semi-Noetherian. -/
 @[dart_ring_theorem]
 theorem T_101747 : P_107.left R ∧ P_177.left R → P_176.right R :=
-  fun ⟨hs, hsa⟩ => MinInjKasch.semiNoetherian_right (MinInjKasch.minInjective_of_P_107 hs) hsa
+  fun ⟨hs, hsa⟩ => MinInjKasch.semiNoetherian_right (MinInjKasch.P_179_left_of_P_107 hs) hsa
 
 /-- The opposite-ring form of `T_101747`. -/
 theorem T_101747_mirror : P_107.right R ∧ P_177.right R → P_176.left R :=

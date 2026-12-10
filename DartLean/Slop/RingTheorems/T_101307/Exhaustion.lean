@@ -72,7 +72,7 @@ theorem eq_top_of_stable_layer {R : Type*} [Ring R] (hsi : P_80.left R)
         rw [← mul_assoc]
         exact (hn _).mp (h j hj) b hb
     have hright := MinInjHelpers.op_mem_socle
-      (MinInjKasch.minInjective_of_P_95 (T_90_mirror hsi)) hleft
+      (MinInjKasch.P_179_left_of_P_95 (T_90_mirror hsi)) hleft
     rw [← mul_assoc]
     exact congrArg unop (jacobson_mul_socle_eq_zero
       (TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr ha) hright)

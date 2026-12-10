@@ -26,7 +26,7 @@ variable {R : Type u} [Ring R]
 ⟹ nonzero right socle.* -/
 @[dart_ring_theorem]
 theorem T_100590 : P_107.left R ∧ P_100.left R → P_100.right R := fun ⟨h107, h100⟩ =>
-  MinInjHelpers.P_100_right_of_minInjective (MinInjKasch.minInjective_of_P_107 h107) h100
+  MinInjHelpers.P_100_right_of_minInjective (MinInjKasch.P_179_left_of_P_107 h107) h100
 
 /-- **T_100590, mirror** (`3:107 ∧ 3:100 ⟹ 2:100`). -/
 theorem T_100590_right : P_107.right R ∧ P_100.right R → P_100.left R := fun h =>

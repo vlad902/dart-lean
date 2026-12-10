@@ -148,7 +148,10 @@ end R_28
 /-- **WD** `= (D(t), d/dt)`, `D = RING_000156`. -/
 noncomputable def R_28.paramWD : R_28.Param.{u} where
   k := R_28.kWD.{u}
+  algebra := R_28.ratAlgebra ((Cyclic3.ι : R_28.LWD.{u} →+* R_28.kWD.{u}).comp
+    (algebraMap ℚ R_28.LWD.{u}))
   d := R_28.dWD.{u}
   not_inner := R_28.not_isInner_dWD.{u}
+  dSimple := R_28.dSimple_of_isSimpleRing _
 
 end DartLean

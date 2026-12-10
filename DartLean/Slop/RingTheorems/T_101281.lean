@@ -172,7 +172,7 @@ theorem socle_fg (hsi : P_107.left A) (hns : IsLeftNonsingular A)
     refine Submodule.mem_iSup_of_mem m (Submodule.mem_iSup_of_mem hmn ?_)
     rw [hk m]
     exact Ideal.mem_span_singleton_self _)
-  have hmi := MinInjKasch.minInjective_of_P_107 hsi
+  have hmi := MinInjKasch.P_179_left_of_P_107 hsi
   have hy : ∀ n, op (c n * e n) ∈ Ring.socle Aᵐᵒᵖ := fun n => by
     have heS : e n ∈ Ring.socle A :=
       TauCeti.le_socle (isSimpleModule_iff_isAtom.2

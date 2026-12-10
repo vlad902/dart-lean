@@ -1,15 +1,14 @@
 module
 
 public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.Rings.R_26.Iso
-public import DartLean.Slop.Rings.R_26.R30Hom
+public import DartLean.Slop.Rings.R_30.Hom
 public import DartLean.Slop.Rings.R_30.GlobalDim
 
 @[expose] public section
 
 namespace DartLean
 
-/-! # `RING_000026` (`≅ RING_000030`) is not left FPF (`PROP_000079`)
+/-! # `RING_000030` is not left FPF (`PROP_000079`)
 
 Left modules over `R_30 = [[ℤ, F₂], [0, F₂]]` are triples `(V₁, V₂, μ : V₂ → V₁[2])`.  Take
 `V₁ = ℤ/4 ⊕ ℤ`, `V₂ = F₂`, `μ(1) = (2, 0)`: concretely `X = ℤ/4 × ℤ × F₂` with
@@ -21,10 +20,9 @@ Left modules over `R_30 = [[ℤ, F₂], [0, F₂]]` are triples `(V₁, V₂, μ
   `E₁₂ · w = (2,0,0) = 2 · p`, so `E₁₂ g(w) = 2 g(p)`, whose off-diagonal entries give
   `g(w)₂₂ = 0`; as `(x, y, z) = E₁₁ (x, y, z) + [[0,0],[0,z]] · w`, every `g(m)` has
   `(2,2)`-entry `0`.  So no map `Xⁿ → R` hits `1`.
+ -/
 
-Transported to `R_26` along `R_26_ringEquiv_R_30`. -/
-
-namespace R_26
+namespace R_30.NotFPF
 
 /-- The underlying additive group `ℤ/4 × ℤ × F₂` of the test module. -/
 abbrev X : Type := ZMod 4 × ℤ × ZMod 2
@@ -154,13 +152,13 @@ theorem toB_map_eq_zero (g : X →ₗ[R_30] R_30) (m : X) : R_30.toB (g m) = 0 :
   rw [hm, map_add, map_smul, map_smul, smul_eq_mul, smul_eq_mul, map_add, map_mul, map_mul, hw]
   simp
 
-end R_26
+end R_30.NotFPF
 
-open R_26 in
+open R_30.NotFPF in
 theorem not_P_79_left_R_30_aux : ¬ P_79.left R_30 := by
   intro h
-  let _ := R_26.module
-  obtain ⟨k, f, hf⟩ := h X R_26.finite R_26.faithful
+  let _ := R_30.NotFPF.module
+  obtain ⟨k, f, hf⟩ := h X R_30.NotFPF.finite R_30.NotFPF.faithful
   obtain ⟨v, hv⟩ := hf 1
   have hzero : R_30.toB (f v) = 0 := by
     rw [← Finset.univ_sum_single v, map_sum, map_sum]
@@ -168,10 +166,5 @@ theorem not_P_79_left_R_30_aux : ¬ P_79.left R_30 := by
     exact toB_map_eq_zero (f ∘ₗ LinearMap.single R_30 (fun _ => X) i) (v i)
   rw [hv, map_one] at hzero
   exact one_ne_zero hzero
-
-/-- **`RING_000026` is not left FPF** (`PROP_000079`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem not_P_79_left_R_26 : ¬ P_79.left R_26 :=
-  fun h => not_P_79_left_R_30_aux (P_79.well_defined R_26_ringEquiv_R_30 h)
 
 end DartLean

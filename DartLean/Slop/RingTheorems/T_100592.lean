@@ -39,7 +39,7 @@ variable {R : Type u} [Ring R]
 P-injective ∧ essential left socle ⟹ subdirectly irreducible.* -/
 @[dart_ring_theorem]
 theorem T_100592 : P_30 R ∧ P_95.left R ∧ P_101.left R → P_178 R := fun ⟨h30, h95, h101⟩ =>
-  MinInjHelpers.P_178_of_minInjective (MinInjKasch.minInjective_of_P_95 h95) h30 h101
+  MinInjHelpers.P_178_of_minInjective (MinInjKasch.P_179_left_of_P_95 h95) h30 h101
 
 /-- **T_100592, mirror** (`0:30 ∧ 3:95 ∧ 3:101 ⟹ 0:178`). -/
 theorem T_100592_right : P_30 R ∧ P_95.right R ∧ P_101.right R → P_178 R :=

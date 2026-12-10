@@ -1,14 +1,13 @@
 module
 
 public import DartLean.Slop.RingProperties.P_157.Def
-public import DartLean.Slop.Rings.R_26.Iso
 public import DartLean.Slop.Rings.R_30.ToInt
 
 @[expose] public section
 
 namespace DartLean
 
-/-! # `RING_000026` (`≅ RING_000030`) is a left and right UGP ring (`PROP_000157`)
+/-! # `RING_000030` is a left and right UGP ring (`PROP_000157`)
 
 Work in `R_30 = [[ℤ, F₂], [0, F₂]]`, writing `x = [[a, n], [0, β]]`, `y = [[a', n'], [0, β']]`.
 
@@ -18,8 +17,7 @@ Work in `R_30 = [[ℤ, F₂], [0, F₂]]`, writing `x = [[a, n], [0, β]]`, `y =
 
 **Right.**  If `xR = yR` then `x = y s`, `y = x t`.  Again `a = ±a'`, `β = β'`, and if `ā' = 0`
 then `n = n'` (from `n = n' s₂₂`, `n' = n t₂₂`).  The same unit `w` gives `x = y w`.
-
-Both are transported to `R_26` along `R_26_ringEquiv_R_30`. -/
+ -/
 
 namespace R_30
 
@@ -136,15 +134,5 @@ theorem P_157_right_R_30_aux : P_157.right R_30 := by
       generalize ((a' : ℤ) : ZMod 2) = α
       revert β β' n n' σ τ σn τn α
       decide
-
-/-- **`RING_000026` is a left UGP ring** (`PROP_000157`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem P_157_left_R_26 : P_157.left R_26 :=
-  P_157.well_defined R_26_ringEquiv_R_30.symm P_157_left_R_30_aux
-
-/-- **`RING_000026` is a right UGP ring** (`PROP_000157`), via `R_26 ≅ R_30`. -/
-@[dart_ring_property]
-theorem P_157_right_R_26 : P_157.right R_26 :=
-  P_157.well_defined (RingEquiv.op R_26_ringEquiv_R_30.symm) P_157_right_R_30_aux
 
 end DartLean

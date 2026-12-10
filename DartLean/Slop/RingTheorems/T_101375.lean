@@ -232,7 +232,7 @@ Kasch.* -/
 theorem T_101375 : P_82.left R ∧ P_107.left R ∧ P_99.right R ∧ P_81.right R → P_81.left R := by
   rintro ⟨⟨h24, hT⟩, h107, h99, h81⟩
   obtain ⟨N, hN⟩ := PerfectSIKasch.exists_mulIter_eq_bot h24 (isLeftTNilpotent_iff_old.mpr hT) h99
-  exact DualKaschSocle.P_81_left_of_P_24_of_rightAnn h24 (MinInjKasch.minInjective_of_P_107 h107)
+  exact DualKaschSocle.P_81_left_of_P_24_of_rightAnn h24 (MinInjKasch.P_179_left_of_P_107 h107)
     fun T hT => PerfectSIKasch.exists_isAtom_rightAnn_eq h24 hN h81 hT
 
 end DartLean

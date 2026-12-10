@@ -314,7 +314,7 @@ socle is semilocal. -/
 theorem P_24_of_P_81_left_of_P_95_left_of_P_99_left (h81 : P_81.left R) (h95 : P_95.left R)
     (h99 : P_99.left R) : P_24 R := by
   classical
-  have hmi := MinInjKasch.minInjective_of_P_95 h95
+  have hmi := MinInjKasch.P_179_left_of_P_95 h95
   -- step 1: finitely many generators of minimal left ideals covering the socle
   have hcomp : IsCompactElement (Ring.socle R) :=
     (Submodule.fg_iff_compact _).1 (show (Ring.socle R).FG from h99)

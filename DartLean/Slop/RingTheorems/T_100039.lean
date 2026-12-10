@@ -37,8 +37,7 @@ non-`ring_deduced` atoms.
 
 **What it buys.** The engine can currently go only from the *property* cell to the *subset* cell.
 The reverse — a ring whose socle has been computed before its socle property was classified,
-which is the usual order of work — is the common case; T_100039 records one such cell today
-(`RING_000125`, right socle `$\{0\}$` with no `PROP_000100` value on the right).
+which is the usual order of work — is the common case.
 
 **No strengthening beyond what T_100039 proposes.** The rows stay two and stay side-separated: left
 and right socle genuinely differ (which is why `PROP_000100` is `symmetric: false` and why

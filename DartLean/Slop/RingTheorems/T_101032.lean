@@ -167,7 +167,7 @@ theorem exists_proj (hsi : P_107.left R) {k : R} (hk : IsAtom (Ideal.span ({k} :
 theorem exists_sep (hcog : P_102.{u}.right R) (hsi : P_107.left R) (c : SimpleClass Rᵐᵒᵖ) :
     ∃ y : Rᵐᵒᵖ, (¬ ∀ r, y * r ∈ c.rep) ∧
       ∀ d : SimpleClass Rᵐᵒᵖ, d ≠ c → ∀ r, y * r ∈ d.rep := by
-  have hmi : MinInjective R := minInjective_of_P_107 hsi
+  have hmi : P_179.left R := P_179_left_of_P_107 hsi
   obtain ⟨k, hk, hkc⟩ := exists_rep hcog c.rep_isMaximal
   have hk0 : k ≠ 0 := fun h => hk.1 (by rw [h]; simp)
   obtain ⟨y, hky, hy⟩ := exists_proj hsi hk
@@ -207,7 +207,7 @@ theorem exists_sep (hcog : P_102.{u}.right R) (hsi : P_107.left R) (c : SimpleCl
       (mem_span_of_isAtom hsat (mem_span_singleton_iff.2 ⟨x, rfl⟩) hxs)
     apply hsy
     rw [hk', ← hz, mul_assoc, mul_assoc, ← hk', hx, mul_zero]
-  obtain ⟨e, he⟩ := hmi k' s hk'at hl
+  obtain ⟨e, he⟩ := exists_eq_mul_of_P_179 hmi k' s hk'at hl
   -- `r(k') = r(k)`
   have hk'k : leftAnnihilator ({op k'} : Set Rᵐᵒᵖ) = leftAnnihilator ({op k} : Set Rᵐᵒᵖ) := by
     rw [← hu, op_mul]

@@ -22,7 +22,7 @@ open MulOpposite IdealHomExtension MinInjKasch
 
 variable {R : Type u} [Ring R]
 
-private theorem extends_of_minInjective_and_fpf (hfpf : P_79.left R) (hmin : MinInjective R)
+private theorem extends_of_minInjective_and_fpf (hfpf : P_79.left R) (hmin : P_179.left R)
     {I : Ideal R} (f : I →ₗ[R] R) {s : R} (hs : IsAtom (Ideal.span {s}))
     (hfs : LinearMap.range f = Ideal.span {s}) : Extends f := by
   classical
@@ -102,7 +102,7 @@ private theorem extends_of_minInjective_and_fpf (hfpf : P_79.left R) (hmin : Min
       intro x hx
       apply hj.injective_map
       rw [map_zero, ← smul_eq_mul, map_smul, ← hsw, smul_smul, hx, zero_smul]
-    obtain ⟨c, hc⟩ := hmin s (b * w) hs hl
+    obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hmin s (b * w) hs hl
     have hsm : s • m = ι (s * c) := Subtype.ext (by rw [← hc]; exact hsw)
     have hmem : op (s * c) ∈ V := by
       rw [op_mul]
@@ -125,7 +125,7 @@ theorem T_101707 : P_79.left R ∧ P_95.left R → P_107.left R := by
   obtain ⟨s, hs, hs0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hA.ne_bot
   have hle : Ideal.span {s} ≤ LinearMap.range f := Ideal.span_singleton_le_iff_mem _ |>.mpr hs
   have heq := (hA.le_iff.mp hle).resolve_left (fun h => hs0 (Ideal.span_singleton_eq_bot.mp h))
-  exact extends_of_minInjective_and_fpf hfpf (minInjective_of_P_95 hp) f (heq ▸ hA) heq.symm
+  exact extends_of_minInjective_and_fpf hfpf (P_179_left_of_P_95 hp) f (heq ▸ hA) heq.symm
 
 theorem T_101707_right : P_79.right R ∧ P_95.right R → P_107.right R :=
   T_101707 (R := Rᵐᵒᵖ)

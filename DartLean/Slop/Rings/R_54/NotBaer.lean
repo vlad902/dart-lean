@@ -23,7 +23,7 @@ and `ℤ(2^∞)` is a faithful `ℤ_[2]`-module.  (Nicholson–Yousif, *Quasi-Fr
 `γ(d vₘ) = d vₘ₋₁` is multiplication by the uniformizer; the statement holds exactly when `D` is
 not complete, as here — for complete `D`, e.g. `RING_000122`, `T(D, Q/D)` is self-injective.)
 
-The non-rational `β` is reused in `DartLean/Slop/Rings/R_100114/` to show
+The non-rational `β` is reused in `DartLean/Slop/Rings/R_40/P_107.lean` to show
 that `M₂(R_54)` is not CS. -/
 
 namespace R_54

@@ -1,11 +1,12 @@
 module
 
-public import DartLean.Slop.Rings.R_100114.Def
+public import DartLean.Slop.Rings.R_40.Def
 public import DartLean.Slop.Rings.R_54.NotBaer
 public import DartLean.Slop.Rings.R_54.Properties
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_81.Meta
-public import DartLean.Slop.Rings.R_100114.SimpleInjectiveDual
+public import DartLean.Slop.Injectivity.FIInjective
+public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section
 
@@ -13,7 +14,7 @@ open TrivSqZeroExt
 
 namespace DartLean
 
-/-! # `R_100114 = M₂(R_54)`: properties
+/-! # `RING_000040 = M₂(R_54)` is not simple-injective (`PROP_000107`, both sides)
 
 ## Not CS, hence not continuous
 
@@ -30,9 +31,33 @@ choice of `β` forces the first coordinate of `e` to be the identity matrix; so 
 `M₂(R_54) E₂₂` trivially, so it is not essential in `M₂(R_54)`.
 
 This is a direct instance of Utumi, *On continuous rings and self injective rings*, Trans. AMS 118
-(1965), 158–173, Cor. 8.4 (`M₂(R)` continuous ⇒ `R` self-injective). -/
+(1965), 158–173, Cor. 8.4 (`M₂(R)` continuous ⇒ `R` self-injective).  Since `R_54` is commutative,
+`M₂(R_54)` is isomorphic to its opposite (transposition), so the cell holds on both sides.  Only
+the `PROP_000107` cells are tagged: with Kasch (`RR_242`, `MP_2_P_81`) the closure derives not dual,
+not continuous, not CS and not F-injective from them.
+
+## Kasch, but neither dual nor simple-injective
+
+`R_54` is Kasch (`P_81_left_R_54`), and Kasch passes to matrix rings (`MP_2_P_81`).  A left
+simple-injective left Kasch ring is left dual (Nicholson–Yousif, *Quasi-Frobenius Rings*,
+Lemma 6.13), while `M₂(R_54)` is not left dual (it would then be dual on both sides by
+transposition, hence continuous by `T_200`, but it is not even CS).  So `M₂(R_54)` is not left
+simple-injective, although `R_54` is (`P_107_left_R_54`). -/
+
+namespace FIInjective
+
+/-- **Nicholson & Yousif, *Quasi-Frobenius Rings*, Lemma 6.13 (1)⇒(3)**, mirrored to the left: a
+left simple-injective (`P_107`), left Kasch (`P_81`) ring is a left dual ring. -/
+theorem isLeftDualRing_of_p107_of_p81.{u} {R : Type u} [Ring R] (hfi : P_107.{u}.left R)
+    (hk : P_81.left R) : IsLeftDualRing R :=
+  isLeftDualRing_of_simple_extends hfi hk
+
+end FIInjective
 
 namespace R_54
+
+/-- `M₂(R_54)` over the underlying `TrivSqZeroExt` type (definitionally `R_40`). -/
+abbrev M2 := Matrix (Fin 2) (Fin 2) (TrivSqZeroExt R_69 Zpinf)
 
 /-- Local shorthand: the underlying `TrivSqZeroExt` type of `R_54` (definitionally `R_54`). -/
 local notation "TZ2" => TrivSqZeroExt R_69 Zpinf
@@ -129,18 +154,6 @@ theorem not_isCSRing_M2 : ¬ IsCSRing M2 := by
 
 theorem not_P_92_M2 : ¬ P_92.left M2 := fun h ↦ not_isCSRing_M2 h.1
 
-/-! ### Kasch, but neither left dual, simple-injective nor F-injective
-
-`M₂(R_54)` is Kasch but neither left dual, simple-injective nor F-injective
-
-`R_54 = T(ℤ_(2), ℤ(2^∞))` is Kasch (`P_81_left_R_54`), and Kasch passes to matrix rings
-(`MP_2_P_81`).  A left simple-injective left Kasch ring is left dual (Nicholson–Yousif
-Lemma 6.13), while `M₂(R_54)` is not left dual (it would then be dual on both sides by
-transposition, hence continuous by `T_200`, but it is not even CS, `R_54.not_P_92_M2`).  So
-`M₂(R_54)` is neither left simple-injective nor left F-injective, although `R_54` is both
-(`P_107_left_R_54`, `P_108_left_R_54`): this refutes `MP_2` (and `MP_1`) for `P_107` and
-`P_108`. -/
-
 /-- `M₂(R_54)` (lifted to any universe) is not left dual. -/
 theorem not_P_91_left_matrix_ulift.{u} :
     ¬ P_91.left (Matrix (Fin 2) (Fin 2) (ULift.{u} R_54)) := fun hl => by
@@ -162,11 +175,26 @@ theorem not_P_107_left_matrix_ulift.{u} :
   not_P_91_left_matrix_ulift (isLeftDualRing_iff.mpr
     (FIInjective.isLeftDualRing_of_p107_of_p81 h P_81_left_matrix_ulift))
 
-/-- `M₂(R_54)` is not left F-injective. -/
-theorem not_P_108_left_matrix_ulift.{u} :
-    ¬ P_108.left (Matrix (Fin 2) (Fin 2) (ULift.{u} R_54)) := fun h =>
-  not_P_107_left_matrix_ulift (T_159 h)
-
 end R_54
+
+/-- Transposition: `R_40 ≃+* R_40ᵐᵒᵖ` (`R_54` is commutative). -/
+noncomputable def R_40.transposeEquiv : R_40 ≃+* R_40ᵐᵒᵖ :=
+  Matrix.transposeRingEquiv (Fin 2) R_54
+
+/-- `M₂(ULift R_54) ≃+* R_40`. -/
+noncomputable def R_40.uliftEquiv : Matrix (Fin 2) (Fin 2) (ULift.{0} R_54) ≃+* R_40 :=
+  (ULift.ringEquiv (R := R_54)).mapMatrix
+
+/-- `PROP_000107` (simple-injective) fails on the left for `RING_000040`. -/
+@[dart_ring_property]
+theorem not_P_107_left_R_40 : ¬ P_107.left R_40 := fun h ↦
+  R_54.not_P_107_left_matrix_ulift.{0}
+    ((P_107 : RingProperty).well_defined R_40.uliftEquiv.symm h)
+
+/-- `PROP_000107` (simple-injective) fails on the right for `RING_000040` (transposition); this is
+DaRT's stored cell. -/
+@[dart_ring_property]
+theorem not_P_107_right_R_40 : ¬ P_107.right R_40 := fun h ↦
+  not_P_107_left_R_40 ((P_107 : RingProperty).well_defined R_40.transposeEquiv.symm h)
 
 end DartLean

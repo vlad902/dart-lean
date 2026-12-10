@@ -106,7 +106,10 @@ class Dart:
         self.rings, self.cells, self.subsets, self.dims = {}, {}, {}, {}
         for r in sorted(root.glob("ring/RING_*")):
             n = num(r.name)
-            self.rings[n] = load_yaml(r / "data.yaml")
+            data = load_yaml(r / "data.yaml")
+            if (data or {}).get("name") == "recycle":  # id freed upstream, no ring behind it
+                continue
+            self.rings[n] = data
             if (r / "properties.yaml").exists():
                 for e in (load_yaml(r / "properties.yaml") or {}).values():
                     m = num(e["property"])

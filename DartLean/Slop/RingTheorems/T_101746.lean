@@ -29,7 +29,7 @@ variable {R : Type u} [Ring R]
 namespace MinInjKasch
 
 /-- Left semi-Artinianity and left mininjectivity give every nonzero right ideal a simple quotient. -/
-theorem semiNoetherian_right (hmi : MinInjective R) (hsa : P_177.left R) :
+theorem semiNoetherian_right (hmi : P_179.left R) (hsa : P_177.left R) :
     P_176.right R := by
   intro I hI
   let A : Ideal R := leftAnnihilator (unop '' (I : Set Rᵐᵒᵖ))
@@ -70,7 +70,7 @@ theorem semiNoetherian_right (hmi : MinInjective R) (hsa : P_177.left R) :
   have himg (j : Rᵐᵒᵖ) (hj : j ∈ I) :
       f j ∈ Ideal.span ({op (x * i.unop)} : Set Rᵐᵒᵖ) := by
     change op (x * j.unop) ∈ _
-    obtain ⟨c, hc⟩ := hmi _ _ hAtom fun r hr => by
+    obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hmi _ _ hAtom fun r hr => by
       have hrA : r * x ∈ A := hann.le
         ⟨N.mul_mem_left r hxN, mem_leftAnnihilator_singleton.mpr (by rwa [mul_assoc])⟩
       rw [← mul_assoc]
@@ -101,7 +101,7 @@ end MinInjKasch
 /-- A left principally injective left semi-Artinian ring is right semi-Noetherian. -/
 @[dart_ring_theorem]
 theorem T_101746 : P_95.left R ∧ P_177.left R → P_176.right R :=
-  fun ⟨hp, hsa⟩ => MinInjKasch.semiNoetherian_right (MinInjKasch.minInjective_of_P_95 hp) hsa
+  fun ⟨hp, hsa⟩ => MinInjKasch.semiNoetherian_right (MinInjKasch.P_179_left_of_P_95 hp) hsa
 
 /-- The opposite-ring form of `T_101746`. -/
 theorem T_101746_mirror : P_95.right R ∧ P_177.right R → P_176.left R :=

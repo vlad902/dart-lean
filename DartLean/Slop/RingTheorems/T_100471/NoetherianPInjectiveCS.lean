@@ -132,7 +132,7 @@ theorem P_19_of_P_64_right_of_P_110_left_of_P_95_left (hN : P_64.right R) (hcs :
   have h24 : P_24 R := by
     change IsArtinianRing (R ⧸ Ring.jacobson R)
     infer_instance
-  have hmi : MinInjKasch.MinInjective R := MinInjKasch.minInjective_of_P_95 hpi
+  have hmi : P_179.left R := MinInjKasch.P_179_left_of_P_95 hpi
   obtain ⟨n, e, he, hmax⟩ :=
     DartLean.exists_completeOrthogonalIdempotents_isMaximal_topKernel R
   obtain ⟨n', e', he', hmax'⟩ :=

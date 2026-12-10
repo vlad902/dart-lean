@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.Rings.R_185.Opposite
 public import DartLean.Slop.Rings.R_185.Mul
-public import DartLean.Slop.Rings.R_26.P_144
+public import DartLean.Slop.Matrix.Compressible
 public import DartLean.Slop.RingProperties.P_144.Meta
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.Rings.R_185.Coords
