@@ -1354,6 +1354,7 @@ public import DartLean.Slop.Products.UltraproductPIDJapanese
 public import DartLean.Slop.Products.UltraproductPIDUniversallyJapanese
 public import DartLean.Slop.QuasiFrobenius.ACCAnnKaschHelpers
 public import DartLean.Slop.QuasiFrobenius.BezoutCogeneratorSplitPairs
+public import DartLean.Slop.QuasiFrobenius.CSKaschMininjective
 public import DartLean.Slop.QuasiFrobenius.ChainDualRing
 public import DartLean.Slop.QuasiFrobenius.CogeneratorFiniteSimple
 public import DartLean.Slop.QuasiFrobenius.CogeneratorIndecomposable
@@ -1760,6 +1761,7 @@ public import DartLean.Slop.RingProperties.P_178.MetaRefutations
 public import DartLean.Slop.RingProperties.P_179.Def
 public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.RingProperties.P_179.Meta
+public import DartLean.Slop.RingProperties.P_179.MetaRefutations
 public import DartLean.Slop.RingProperties.P_18.CommutativeQF
 public import DartLean.Slop.RingProperties.P_18.Def
 public import DartLean.Slop.RingProperties.P_18.Meta
@@ -2740,8 +2742,6 @@ public import DartLean.Slop.RingTheorems.T_100586
 public import DartLean.Slop.RingTheorems.T_100587
 public import DartLean.Slop.RingTheorems.T_100588
 public import DartLean.Slop.RingTheorems.T_100589
-public import DartLean.Slop.RingTheorems.T_100590
-public import DartLean.Slop.RingTheorems.T_100591
 public import DartLean.Slop.RingTheorems.T_100592
 public import DartLean.Slop.RingTheorems.T_100593
 public import DartLean.Slop.RingTheorems.T_100594
@@ -2751,7 +2751,6 @@ public import DartLean.Slop.RingTheorems.T_100597
 public import DartLean.Slop.RingTheorems.T_100598
 public import DartLean.Slop.RingTheorems.T_100599
 public import DartLean.Slop.RingTheorems.T_100600
-public import DartLean.Slop.RingTheorems.T_100602
 public import DartLean.Slop.RingTheorems.T_100603
 public import DartLean.Slop.RingTheorems.T_100604
 public import DartLean.Slop.RingTheorems.T_100605
@@ -3282,7 +3281,6 @@ public import DartLean.Slop.RingTheorems.T_101378
 public import DartLean.Slop.RingTheorems.T_101379
 public import DartLean.Slop.RingTheorems.T_101380
 public import DartLean.Slop.RingTheorems.T_101381
-public import DartLean.Slop.RingTheorems.T_101382
 public import DartLean.Slop.RingTheorems.T_101384
 public import DartLean.Slop.RingTheorems.T_101385
 public import DartLean.Slop.RingTheorems.T_101386
@@ -3519,7 +3517,6 @@ public import DartLean.Slop.RingTheorems.T_101743
 public import DartLean.Slop.RingTheorems.T_101744
 public import DartLean.Slop.RingTheorems.T_101745
 public import DartLean.Slop.RingTheorems.T_101746
-public import DartLean.Slop.RingTheorems.T_101747
 public import DartLean.Slop.RingTheorems.T_101748
 public import DartLean.Slop.RingTheorems.T_101750
 public import DartLean.Slop.RingTheorems.T_101751
@@ -3582,6 +3579,13 @@ public import DartLean.Slop.RingTheorems.T_101871
 public import DartLean.Slop.RingTheorems.T_101872
 public import DartLean.Slop.RingTheorems.T_101873
 public import DartLean.Slop.RingTheorems.T_101874
+public import DartLean.Slop.RingTheorems.T_101875
+public import DartLean.Slop.RingTheorems.T_101876
+public import DartLean.Slop.RingTheorems.T_101877
+public import DartLean.Slop.RingTheorems.T_101880
+public import DartLean.Slop.RingTheorems.T_101881
+public import DartLean.Slop.RingTheorems.T_101882
+public import DartLean.Slop.RingTheorems.T_101884
 public import DartLean.Slop.RingTheorems.T_102
 public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_104
@@ -4667,6 +4671,7 @@ public import DartLean.Slop.Rings.R_134.Dimension
 public import DartLean.Slop.Rings.R_134.GlobalDim
 public import DartLean.Slop.Rings.R_134.NormalForm
 public import DartLean.Slop.Rings.R_134.P_107
+public import DartLean.Slop.Rings.R_134.P_179
 public import DartLean.Slop.Rings.R_134.P_21
 public import DartLean.Slop.Rings.R_134.P_84
 public import DartLean.Slop.Rings.R_134.P_98
@@ -4840,6 +4845,7 @@ public import DartLean.Slop.Rings.R_149.Def
 public import DartLean.Slop.Rings.R_149.Dimension
 public import DartLean.Slop.Rings.R_149.Elements
 public import DartLean.Slop.Rings.R_149.KillX
+public import DartLean.Slop.Rings.R_149.P_179
 public import DartLean.Slop.Rings.R_149.P_23
 public import DartLean.Slop.Rings.R_149.Properties
 public import DartLean.Slop.Rings.R_149.Subsets
@@ -5048,6 +5054,7 @@ public import DartLean.Slop.Rings.R_169.P_141
 public import DartLean.Slop.Rings.R_169.P_142
 public import DartLean.Slop.Rings.R_169.P_157
 public import DartLean.Slop.Rings.R_169.P_176
+public import DartLean.Slop.Rings.R_169.P_179
 public import DartLean.Slop.Rings.R_169.P_21
 public import DartLean.Slop.Rings.R_169.P_37
 public import DartLean.Slop.Rings.R_169.P_64
@@ -5296,6 +5303,7 @@ public import DartLean.Slop.Rings.R_195.Def
 public import DartLean.Slop.Rings.R_195.Dimension
 public import DartLean.Slop.Rings.R_195.P_107
 public import DartLean.Slop.Rings.R_195.P_156
+public import DartLean.Slop.Rings.R_195.P_179
 public import DartLean.Slop.Rings.R_195.P_94
 public import DartLean.Slop.Rings.R_195.Properties
 public import DartLean.Slop.Rings.R_195.Socle
@@ -5519,6 +5527,7 @@ public import DartLean.Slop.Rings.R_217.Def
 public import DartLean.Slop.Rings.R_217.Dimension
 public import DartLean.Slop.Rings.R_217.Ideals
 public import DartLean.Slop.Rings.R_217.P_163
+public import DartLean.Slop.Rings.R_217.P_179
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Rings.R_217.Subsets
 public import DartLean.Slop.Rings.R_217.UpperTriangular
@@ -5647,6 +5656,7 @@ public import DartLean.Slop.Rings.R_30.P_110
 public import DartLean.Slop.Rings.R_30.P_144
 public import DartLean.Slop.Rings.R_30.P_156
 public import DartLean.Slop.Rings.R_30.P_157
+public import DartLean.Slop.Rings.R_30.P_179
 public import DartLean.Slop.Rings.R_30.P_21
 public import DartLean.Slop.Rings.R_30.P_27
 public import DartLean.Slop.Rings.R_30.P_38
@@ -5777,6 +5787,7 @@ public import DartLean.Slop.Rings.R_43.P_142
 public import DartLean.Slop.Rings.R_43.P_155
 public import DartLean.Slop.Rings.R_43.P_157
 public import DartLean.Slop.Rings.R_43.P_176
+public import DartLean.Slop.Rings.R_43.P_179
 public import DartLean.Slop.Rings.R_43.P_87
 public import DartLean.Slop.Rings.R_43.P_95
 public import DartLean.Slop.Rings.R_43.Properties
@@ -5803,6 +5814,7 @@ public import DartLean.Slop.Rings.R_46.Dimension
 public import DartLean.Slop.Rings.R_46.P_107
 public import DartLean.Slop.Rings.R_46.P_144
 public import DartLean.Slop.Rings.R_46.P_156
+public import DartLean.Slop.Rings.R_46.P_179
 public import DartLean.Slop.Rings.R_46.Properties
 public import DartLean.Slop.Rings.R_46.Regular
 public import DartLean.Slop.Rings.R_46.Socle
@@ -6217,6 +6229,7 @@ public import DartLean.Slop.Rings.R_90.Dimension
 public import DartLean.Slop.Rings.R_90.Elements
 public import DartLean.Slop.Rings.R_90.P_155
 public import DartLean.Slop.Rings.R_90.P_157
+public import DartLean.Slop.Rings.R_90.P_179
 public import DartLean.Slop.Rings.R_90.Properties
 public import DartLean.Slop.Rings.R_90.Subsets
 public import DartLean.Slop.Rings.R_91.Def

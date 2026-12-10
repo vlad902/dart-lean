@@ -9,13 +9,13 @@ universe u
 
 namespace DartLean
 
-/-! # T_101707 — left FPF and left principal injectivity imply left simple-injectivity
+/-! # T_101707 — left FPF and left mininjectivity imply left simple-injectivity
 
-The mininjectivity consequence of principal injectivity makes the right orbit of every generator
-of a minimal left ideal simple (Nicholson and Yousif, *Quasi-Frobenius Rings*, Theorem 2.21(a),
+Left mininjectivity makes the right orbit of every generator of a minimal left ideal simple (Nicholson and Yousif, *Quasi-Frobenius Rings*, Theorem 2.21(a),
 mirrored). Finite annihilator tests for that simple right module, followed by a trace argument
 in the injective hull, extend the simple-image map. No published source for the full
-implication is known.
+implication is known.  Left P-injective rings are left mininjective (`T_644_left`), so this
+covers left FPF ∧ left P-injective.
 -/
 
 open MulOpposite IdealHomExtension MinInjKasch
@@ -119,15 +119,15 @@ private theorem extends_of_minInjective_and_fpf (hfpf : P_79.left R) (hmin : P_1
           htrace (G ∘ₗ LinearMap.single R (fun _ => M) i) (v i)
 
 @[dart_ring_theorem]
-theorem T_101707 : P_79.left R ∧ P_95.left R → P_107.left R := by
-  rintro ⟨hfpf, hp⟩ I f hsimple
+theorem T_101707 : P_79.left R ∧ P_179.left R → P_107.left R := by
+  rintro ⟨hfpf, hmi⟩ I f hsimple
   have hA := isSimpleModule_iff_isAtom.mp hsimple
   obtain ⟨s, hs, hs0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hA.ne_bot
   have hle : Ideal.span {s} ≤ LinearMap.range f := Ideal.span_singleton_le_iff_mem _ |>.mpr hs
   have heq := (hA.le_iff.mp hle).resolve_left (fun h => hs0 (Ideal.span_singleton_eq_bot.mp h))
-  exact extends_of_minInjective_and_fpf hfpf (P_179_left_of_P_95 hp) f (heq ▸ hA) heq.symm
+  exact extends_of_minInjective_and_fpf hfpf hmi f (heq ▸ hA) heq.symm
 
-theorem T_101707_right : P_79.right R ∧ P_95.right R → P_107.right R :=
+theorem T_101707_right : P_79.right R ∧ P_179.right R → P_107.right R :=
   T_101707 (R := Rᵐᵒᵖ)
 
 end DartLean

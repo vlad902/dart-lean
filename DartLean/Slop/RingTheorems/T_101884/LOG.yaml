@@ -1,0 +1,8 @@
+active: true
+citation:
+- CITE
+concs: ring_deduced("has",3,179)
+hyps: ring_deduced("has",0,1) AND ring_deduced("has",3,110)
+readable: ring is commutative AND ring is CS on the right ===> ring is mininjective on the right
+symmetric: true
+variety: 0

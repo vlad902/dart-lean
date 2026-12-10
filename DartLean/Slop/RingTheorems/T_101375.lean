@@ -4,7 +4,6 @@ public import DartLean.Slop.QuasiFrobenius.DualKaschSocleHelpers
 public import DartLean.Slop.Socle.SocleAtom
 public import DartLean.Slop.RingProperties.P_82.Def
 public import DartLean.Slop.RingProperties.P_99.Def
-public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section
 
@@ -12,9 +11,9 @@ universe u
 
 namespace DartLean
 
-/-! # `T_101375` — left perfect, left simple-injective, f.g. right socle, right Kasch ⟹ left Kasch
+/-! # `T_101375` — left perfect, left mininjective, f.g. right socle, right Kasch ⟹ left Kasch
 
-**Statement** (`T_101375/LOG.yaml`): *left perfect ∧ left simple-injective ∧ finitely generated
+**Statement** (`T_101375/LOG.yaml`): *left perfect ∧ left mininjective ∧ finitely generated
 right socle ∧ right Kasch ⟹ left Kasch.*
 
 **Proof.**  Write `J = J(R)` and `L = l(J) = {x | xJ = 0}`, which is the right socle of the
@@ -29,14 +28,13 @@ semilocal ring `R`.
 3. *Every maximal right ideal `T` is `r(k)` for a minimal left ideal `Rk`.*  Right Kasch gives
    `x ≠ 0` with `r(x) = T`; then `x ∈ L` (as `J ⊆ T`), and step 2 gives a minimal `Rk ⊆ Rx`.
    Since `k = cx ≠ 0`, `T = r(x) ⊆ r(k) ≠ R`, so `r(k) = T`.
-4. Left simple-injectivity makes `R` left mininjective, and the counting argument
+4. Left mininjectivity and the counting argument
    `DualKaschSocle.P_81_left_of_P_24_of_rightAnn` (simple left modules are classified by the
    finitely many maximal two-sided ideals; N-Y Theorem 2.21 makes the type map injective) turns
    step 3 into left Kasch.
 
-The simple-injectivity hypothesis is only used through left mininjectivity, so the same proof
-gives the left P-injective variant `T_101382`.  No basic set
-of idempotents is needed.
+Left simple-injective (`T_643_left`) and left P-injective (`T_644_left`) rings are left
+mininjective, so both are covered.  No basic set of idempotents is needed.
 
 Literature search: Nicholson–Yousif, *Quasi-Frobenius Rings* (2003), Thm 3.12 and Lemma 5.49
 are the nearest results but assume essential socle or Kasch on the same side; no published
@@ -225,14 +223,14 @@ end PerfectSIKasch
 
 variable {R : Type u} [Ring R]
 
-/-- **T_101375** (matching `T_101375/LOG.yaml`, side codes `2:82 ∧ 2:107 ∧ 3:99 ∧ 3:81 ⟹ 2:81`):
-*left perfect ∧ left simple-injective ∧ finitely generated right socle ∧ right Kasch ⟹ left
+/-- **T_101375** (matching `T_101375/LOG.yaml`, side codes `2:82 ∧ 2:179 ∧ 3:99 ∧ 3:81 ⟹ 2:81`):
+*left perfect ∧ left mininjective ∧ finitely generated right socle ∧ right Kasch ⟹ left
 Kasch.* -/
 @[dart_ring_theorem]
-theorem T_101375 : P_82.left R ∧ P_107.left R ∧ P_99.right R ∧ P_81.right R → P_81.left R := by
-  rintro ⟨⟨h24, hT⟩, h107, h99, h81⟩
+theorem T_101375 : P_82.left R ∧ P_179.left R ∧ P_99.right R ∧ P_81.right R → P_81.left R := by
+  rintro ⟨⟨h24, hT⟩, hmi, h99, h81⟩
   obtain ⟨N, hN⟩ := PerfectSIKasch.exists_mulIter_eq_bot h24 (isLeftTNilpotent_iff_old.mpr hT) h99
-  exact DualKaschSocle.P_81_left_of_P_24_of_rightAnn h24 (MinInjKasch.P_179_left_of_P_107 h107)
+  exact DualKaschSocle.P_81_left_of_P_24_of_rightAnn h24 hmi
     fun T hT => PerfectSIKasch.exists_isAtom_rightAnn_eq h24 hN h81 hT
 
 end DartLean

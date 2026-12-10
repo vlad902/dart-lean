@@ -8,14 +8,15 @@ universe u
 
 namespace DartLean
 
-/-! # `T_100592` — top simple Artinian ∧ P-injective (L) ∧ essential socle (L) ⟹
+/-! # `T_100592` — top simple Artinian ∧ mininjective (L) ∧ essential socle (L) ⟹
 subdirectly irreducible
 
 **Sides.**  A rule with the socle on the *right* (`3:101`) would need
 `l(r(c)) = Rc`, which characterizes *right* P-injectivity; left P-injectivity is `r(l(c)) = cR`.
-The side-consistent rule proved here has the essential socle on the same side as P-injectivity.
+The side-consistent rule proved here has the essential socle on the same side as mininjectivity.
 
-**Proof.**  Let `S = soc(_R R)`.  Left P-injective (or left simple-injective, `T_100602`) rings are left mininjective.
+**Proof.**  Let `S = soc(_R R)`.  Only left mininjectivity is used, so left P-injective
+(`T_644_left`) and left simple-injective (`T_643_left`) rings are covered.
 1. Over a ring with `R ⧸ J` simple, the annihilator of every simple left module is `J`
    (`MinInjHelpers.forall_mul_mul_eq_zero_iff`), so for minimal left ideals `Ra`, `Rb` the
    semilocal lemma `MinInjKasch.exists_mem_span_leftAnn_eq` gives `0 ≠ w ∈ Rb` with
@@ -35,15 +36,15 @@ nor any chain condition is used; top simplicity is needed (`k × k`).
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100592** (side codes `0:30 ∧ 2:95 ∧ 2:101 ⟹ 0:178`): *top simple Artinian ∧ left
-P-injective ∧ essential left socle ⟹ subdirectly irreducible.* -/
+/-- **T_100592** (side codes `0:30 ∧ 2:179 ∧ 2:101 ⟹ 0:178`): *top simple Artinian ∧ left
+mininjective ∧ essential left socle ⟹ subdirectly irreducible.* -/
 @[dart_ring_theorem]
-theorem T_100592 : P_30 R ∧ P_95.left R ∧ P_101.left R → P_178 R := fun ⟨h30, h95, h101⟩ =>
-  MinInjHelpers.P_178_of_minInjective (MinInjKasch.P_179_left_of_P_95 h95) h30 h101
+theorem T_100592 : P_30 R ∧ P_179.left R ∧ P_101.left R → P_178 R := fun ⟨h30, hmi, h101⟩ =>
+  MinInjHelpers.P_178_of_minInjective hmi h30 h101
 
-/-- **T_100592, mirror** (`0:30 ∧ 3:95 ∧ 3:101 ⟹ 0:178`). -/
-theorem T_100592_right : P_30 R ∧ P_95.right R ∧ P_101.right R → P_178 R :=
-  fun ⟨h30, h95, h101⟩ => P_178.well_defined (RingEquiv.opOp R).symm
-    (P_178.symmetric (T_100592 (R := Rᵐᵒᵖ) ⟨P_30.symmetric h30, h95, h101⟩))
+/-- **T_100592, mirror** (`0:30 ∧ 3:179 ∧ 3:101 ⟹ 0:178`). -/
+theorem T_100592_right : P_30 R ∧ P_179.right R ∧ P_101.right R → P_178 R :=
+  fun ⟨h30, hmi, h101⟩ => P_178.well_defined (RingEquiv.opOp R).symm
+    (P_178.symmetric (T_100592 (R := Rᵐᵒᵖ) ⟨P_30.symmetric h30, hmi, h101⟩))
 
 end DartLean

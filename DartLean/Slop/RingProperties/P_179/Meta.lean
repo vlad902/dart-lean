@@ -17,7 +17,8 @@ namespace DartLean
 
 DART's `PROP_000179/metaproperties.yaml` records `METAPROP_000001`, `000002`, `000005`,
 `000006`, `000008` and `000012` true (all proved here) and `METAPROP_000003` false (W. K. Nicholson and
-M. F. Yousif, *Quasi-Frobenius Rings*, Cambridge Tracts in Math. **158** (2003), Chapter 2).
+M. F. Yousif, *Quasi-Frobenius Rings*, Cambridge Tracts in Math. **158** (2003), Chapter 2). `MP_11` (commutative locality) and `MP_14` (power series, vacuous) are
+DART-unrecorded and also proved here; the refutations of `MP_7`, `MP_9` and `MP_13` are in `MetaRefutations.lean`.
 
 The proofs here run the `P_107` (simple-injective) arguments with the minimal ideal as the
 *domain* of the homomorphism instead of its range. -/
@@ -72,6 +73,117 @@ theorem MP_12_P_179 : MP_12 P_179 := by
   dsimp [MP_12, P_179, RingProperty.left]
   intro R _ _ T hT f
   exact absurd (isSimpleModule_iff_isAtom.mpr hT) (not_isSimpleModule_ideal_polynomial T)
+
+/-- **`MP_14` for `P_179`**: every power series ring is left mininjective, vacuously, since
+`R⟦X⟧` has no minimal left ideal (`not_isSimpleModule_ideal_powerSeries`: for `0 ≠ f` in a
+minimal `T`, `T = R⟦X⟧·Xf` forces `f = gXf`, impossible by `X`-adic order). -/
+@[dart_metaproperty]
+theorem MP_14_P_179 : MP_14 P_179 := by
+  dsimp [MP_14, P_179, RingProperty.left]
+  intro R _ _ T hT f
+  exact absurd (isSimpleModule_iff_isAtom.mpr hT) (not_isSimpleModule_ideal_powerSeries T)
+
+/-! ## Mininjectivity is a local property (`MP_11`)
+
+For commutative `R`, let `Ra` be a minimal ideal and `P = l(a)`. Minimality gives, for every
+`x ∉ P`, some `y` with `y x a = a`; hence `P` is prime (indeed maximal). In `R_P`, `R_P·(a/1)`
+is again minimal and `l(a/1) ⊆ l(b/1)` whenever `l(a) ⊆ l(b)`, so mininjectivity of `R_P` gives
+`b/1 = (a/1)(r/s)`, i.e. `t s b = t a r` with `t s ∉ P`. Writing `y t s a = a`, the element
+`1 - y t s` lies in `P ⊆ l(b)`, so `b = y t s b = a (y t r)`. -/
+
+namespace MinInjLocal
+
+variable {R : Type*} [CommRing R] {a : R}
+
+/-- Minimality of `Ra`: every `x` with `x a ≠ 0` is invertible modulo `l(a)`. -/
+theorem exists_mul_eq (ha : IsAtom (Ideal.span ({a} : Set R))) {x : R} (hx : x * a ≠ 0) :
+    ∃ y : R, y * (x * a) = a := by
+  have hmem : x * a ∈ Ideal.span ({a} : Set R) :=
+    Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
+  have hspan := eq_span_of_isAtom ha hmem hx
+  exact Ideal.mem_span_singleton'.mp (hspan ▸ Ideal.subset_span rfl)
+
+/-- The annihilator of a generator of a minimal ideal. -/
+def annIdeal (_ : IsAtom (Ideal.span ({a} : Set R))) : Ideal R := Ideal.torsionOf R R a
+
+theorem mem_annIdeal (ha : IsAtom (Ideal.span ({a} : Set R))) {x : R} :
+    x ∈ annIdeal ha ↔ x * a = 0 := by
+  rw [annIdeal, Ideal.mem_torsionOf_iff, smul_eq_mul]
+
+theorem ne_zero (ha : IsAtom (Ideal.span ({a} : Set R))) : a ≠ 0 := fun h =>
+  ha.1 (by rw [h, Ideal.span_singleton_eq_bot])
+
+instance annIdeal_isPrime (ha : IsAtom (Ideal.span ({a} : Set R))) : (annIdeal ha).IsPrime := by
+  refine ⟨fun h => ne_zero ha ?_, fun {r s} hrs => ?_⟩
+  · have : (1 : R) ∈ annIdeal ha := h ▸ Submodule.mem_top
+    rwa [mem_annIdeal, one_mul] at this
+  · rw [mem_annIdeal] at hrs ⊢
+    rw [mem_annIdeal]
+    by_contra! hc
+    obtain ⟨y, hy⟩ := exists_mul_eq ha hc.2
+    apply hc.1
+    rw [← hy]
+    linear_combination y * hrs
+
+end MinInjLocal
+
+open MinInjLocal in
+/-- **`MP_11` for `P_179`**: for commutative rings, mininjectivity is a local property; in fact it
+suffices that `R_𝔭` is mininjective for every maximal `𝔭`. See the note above. -/
+@[dart_metaproperty]
+theorem MP_11_P_179 : MP_11 P_179 := by
+  dsimp only [MP_11]
+  intro R _ _ H
+  rw [P_179_left_iff_elementwise]
+  intro a ha b hb
+  set P := annIdeal ha
+  have hP : ∀ x : R, x ∈ P ↔ x * a = 0 := fun x => mem_annIdeal ha
+  let Rp := Localization.AtPrime P
+  have hRp := H P
+  -- `r a ≠ 0` stays nonzero after localizing
+  have hloc0 : ∀ r : R, algebraMap R Rp (r * a) = 0 → r * a = 0 := by
+    intro r hr
+    obtain ⟨⟨t, ht⟩, htr⟩ := (IsLocalization.map_eq_zero_iff P.primeCompl Rp _).mp hr
+    have ht' : t ∉ P := ht
+    have hmul : t * r ∈ P := by rw [hP, mul_assoc]; exact htr
+    exact (hP r).mp ((annIdeal_isPrime ha).mem_or_mem hmul |>.resolve_left ht')
+  have hmk : ∀ (r : R) (s : P.primeCompl) (x : R), IsLocalization.mk' Rp r s * algebraMap R Rp x =
+      IsLocalization.mk' Rp (1 : R) s * algebraMap R Rp (r * x) := by
+    intro r s x
+    rw [IsLocalization.mk'_eq_mul_mk'_one, map_mul]; ring
+  have hs : ∀ s : P.primeCompl, IsLocalization.mk' Rp (1 : R) s * algebraMap R Rp s = 1 :=
+    fun s => by rw [IsLocalization.mk'_spec, map_one]
+  have hatom : IsAtom (Ideal.span ({algebraMap R Rp a} : Set Rp)) := by
+    refine isAtom_span_singleton (fun h0 => ne_zero ha ?_) fun z hz hz0 => ?_
+    · simpa using hloc0 1 (by rwa [one_mul])
+    · obtain ⟨w, rfl⟩ := Ideal.mem_span_singleton'.mp hz
+      obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl w
+      have hra : r * a ≠ 0 := fun h0 => hz0 (by rw [hmk, h0, map_zero, mul_zero])
+      obtain ⟨y, hy⟩ := exists_mul_eq ha hra
+      refine Ideal.mem_span_singleton'.mpr ⟨algebraMap R Rp (y * s), ?_⟩
+      have hy' : algebraMap R Rp y * algebraMap R Rp (r * a) = algebraMap R Rp a := by
+        rw [← map_mul, hy]
+      rw [hmk, map_mul]
+      linear_combination (algebraMap R Rp y * algebraMap R Rp (r * a)) * hs s + hy'
+  have hb' : ∀ z : Rp, z * algebraMap R Rp a = 0 → z * algebraMap R Rp b = 0 := by
+    intro z hz
+    obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl z
+    rw [hmk] at hz ⊢
+    have hu : IsUnit (IsLocalization.mk' Rp (1 : R) s) :=
+      isUnit_iff_exists_inv.mpr ⟨_, hs s⟩
+    rw [hu.mul_right_eq_zero] at hz
+    rw [hb r (hloc0 _ hz), map_zero, mul_zero]
+  obtain ⟨c, hc⟩ := exists_eq_mul_of_P_179 hRp _ _ hatom hb'
+  obtain ⟨r, s, rfl⟩ := IsLocalization.exists_mk'_eq P.primeCompl c
+  have hc' : algebraMap R Rp (b * s) = algebraMap R Rp (a * r) := by
+    rw [map_mul, map_mul, hc, mul_assoc, IsLocalization.mk'_spec]
+  obtain ⟨⟨t, ht⟩, htc⟩ := IsLocalization.exists_of_eq (M := P.primeCompl) hc'
+  have hts : t * s * a ≠ 0 := fun h0 =>
+    (P.primeCompl.mul_mem ht s.property) ((hP _).mpr h0)
+  obtain ⟨y, hy⟩ := exists_mul_eq ha hts
+  have h1 : (1 - y * (t * s)) * b = 0 := hb _ (by linear_combination -hy)
+  refine ⟨y * t * r, ?_⟩
+  linear_combination h1 + y * htc
 
 /-! ## Matrix rings and Morita invariance (`MP_2` / `MP_1`)
 

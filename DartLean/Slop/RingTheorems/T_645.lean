@@ -13,8 +13,8 @@ namespace DartLean
 DaRT `LOG_000645` (`CITE_000757`): W. K. Nicholson and M. F. Yousif, *Quasi-Frobenius Rings*,
 Cambridge Tracts in Math. 158 (2003), Theorem 2.21 (DaRT `PUB_000034`).  Side codes
 `3:179 ∧ 3:100 ⟹ 2:100`, read as `.right`/`.left`; not symmetric, so the engine also applies the
-left mirror `T_645_left`.  Subsumes `T_100590` and `T_100591`; the proof is the same
-(`MinInjHelpers.P_100_right_of_minInjective`). -/
+left mirror `T_645_left`.  The proof is
+`MinInjHelpers.P_100_right_of_minInjective`. -/
 
 variable {R : Type u} [Ring R]
 

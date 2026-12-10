@@ -13,7 +13,7 @@ universe u
 
 namespace DartLean
 
-/-! # Mininjective rings: the socle comparisons behind T_100590–T_100592
+/-! # Mininjective rings: the socle comparisons behind T_645 and T_100592
 
 Everything is left-handed (this repo's convention), with `P_179.left R` the
 elementwise form of *left mininjective* (every map from a minimal left ideal into `R` is a right
@@ -23,7 +23,7 @@ P-injectivity (`P_95.left`) give it (`P_179_left_of_P_107`, `P_179_left_of_P_95`
 * `MinInjHelpers.op_mem_socle` — **`soc(_R R) ⊆ soc(R_R)`** in a left mininjective ring (the
   mirror of W. K. Nicholson and M. F. Yousif, *Quasi-Frobenius Rings*, Cambridge Tracts in
   Mathematics 158, CUP 2003, Theorem 2.21(a)/Corollary 2.22: for a right mininjective ring,
-  `soc(R_R) ⊆ soc(_R R)`).  Engine of T_100590/T_100591.
+  `soc(R_R) ⊆ soc(_R R)`).  Engine of T_645.
 * `MinInjHelpers.mem_jacobson_of_forall_mul_mul_eq_zero` — when `R ⧸ J` is a simple ring, the
   annihilator of any simple left ideal is exactly `J`.
 * `MinInjHelpers.exists_eq_mul_mul` — over a left mininjective ring with `R ⧸ J` simple

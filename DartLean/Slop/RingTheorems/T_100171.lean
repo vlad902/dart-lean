@@ -26,8 +26,9 @@ finitely cogenerated (7).
 * finitely cogenerated on both sides: both socles are finite sums of minimal one-sided ideals
   (`MinInjKasch.exists_finset_rightAnn_jacobson`, on `R` and on `Rᵐᵒᵖ`) and essential.
 
-The proof of left Kasch only uses left *mininjectivity*; a candidate generalization is
- (`25 ∧ 95R ∧ 101R ⟹ 81` both sides). -/
+The proof of left Kasch only uses left *mininjectivity*.  The second row `T_100171_2`
+(`T_100171/LOG_2.yaml`, citing N-Y Theorem 3.12(1), p. 62: right minfull rings are Kasch on both
+sides) records the Kasch conclusion under right mininjectivity alone. -/
 
 open MulOpposite MinInjKasch SimpleInjectiveQF
 
@@ -84,17 +85,18 @@ theorem T_100171_core (h25 : P_25 R) (h107 : P_107.left R) (h101 : P_101.left R)
       exact hle h1
   exact ⟨⟨h81L, h81R⟩, h95R, h92L, ⟨h103L, h103R⟩, h91L⟩
 
-/-- **Generalization of the Kasch part of `T_100171`, not part of its statement** (N-Y Theorem 3.12(1):
-right minfull rings are Kasch on both sides): *semiperfect ∧ right P-injective ∧ essential right
-socle ⟹ Kasch on both sides* — only right *mininjectivity* is used.  It is new relative to DaRT's rules, with no
-ring-table clash.  Not given a `LOG` row here. -/
-theorem T_100171_kasch : P_25 R ∧ P_95.right R ∧ P_101.right R →
+/-- **T_100171_2** (`T_100171/LOG_2.yaml`, side codes `0:25 ∧ 3:179 ∧ 3:101 ⟹ 1:81`; N-Y Theorem
+3.12(1), p. 62): *semiperfect ∧ right mininjective ∧ essential right socle ⟹ Kasch on both
+sides.*  An essential right socle gives `soc(eR) ≠ 0` for every local idempotent `e`, so `R` is
+right minfull. -/
+@[dart_ring_theorem]
+theorem T_100171_2 : P_25 R ∧ P_179.right R ∧ P_101.right R →
     P_81.left R ∧ P_81.right R := by
-  rintro ⟨h25, h95, h101⟩
+  rintro ⟨h25, hmi, h101⟩
   have h25' := P_25.symmetric h25
   exact ⟨(RingProperty.left_iff_right_op R).2
-      (P_81_right_of_P_25 (R := Rᵐᵒᵖ) h25' (P_179_left_of_P_95 h95) h101),
-    P_81_left_of_P_25 (R := Rᵐᵒᵖ) h25' (P_179_left_of_P_95 h95) h101⟩
+      (P_81_right_of_P_25 (R := Rᵐᵒᵖ) h25' hmi h101),
+    P_81_left_of_P_25 (R := Rᵐᵒᵖ) h25' hmi h101⟩
 
 /-- **T_100171** (DaRT side codes `0, 3, 3 ⟹ 1, 2, 3, 1, 3`): *semiperfect ∧ right simple-injective ∧
 essential right socle ⟹ Kasch on both sides ∧ left P-injective ∧ right continuous ∧ finitely

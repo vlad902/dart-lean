@@ -10,7 +10,7 @@ universe u
 
 namespace DartLean
 
-/-! # Principal injectivity and semi-Artinianity give opposite-side semi-Noetherianity
+/-! # Mininjectivity and semi-Artinianity give opposite-side semi-Noetherianity
 
 In a left semi-Artinian ring, take a simple layer above the left annihilator of a nonzero
 right ideal (I) and choose a generator (x) modulo that annihilator. All nonzero elements
@@ -19,7 +19,8 @@ makes (xI) a simple right ideal, giving a simple quotient of (I).
 
 The extension criterion for mininjectivity is Nicholson and Yousif, *Mininjective rings*
 (1997), Lemma 1.1, in its left-handed form. No published source giving the
-semi-Noetherianity conclusion is known.
+semi-Noetherianity conclusion is known.  Left P-injective (`T_644_left`) and left
+simple-injective (`T_643_left`) rings are left mininjective, so both are covered.
 -/
 
 open MulOpposite
@@ -100,11 +101,11 @@ end MinInjKasch
 
 /-- A left principally injective left semi-Artinian ring is right semi-Noetherian. -/
 @[dart_ring_theorem]
-theorem T_101746 : P_95.left R ∧ P_177.left R → P_176.right R :=
-  fun ⟨hp, hsa⟩ => MinInjKasch.semiNoetherian_right (MinInjKasch.P_179_left_of_P_95 hp) hsa
+theorem T_101746 : P_179.left R ∧ P_177.left R → P_176.right R :=
+  fun ⟨hmi, hsa⟩ => MinInjKasch.semiNoetherian_right hmi hsa
 
 /-- The opposite-ring form of `T_101746`. -/
-theorem T_101746_mirror : P_95.right R ∧ P_177.right R → P_176.left R :=
+theorem T_101746_mirror : P_179.right R ∧ P_177.right R → P_176.left R :=
   fun ⟨hp, hsa⟩ => (RingProperty.left_iff_right_op R).mpr (T_101746 ⟨hp, hsa⟩)
 
 end DartLean
