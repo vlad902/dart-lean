@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,179)
+hyps: ring_deduced("has",2,92) AND ring_deduced("has",3,110)
+readable: ring is continuous on the left AND ring is CS on the right ===> ring is mininjective on the left
+symmetric: false
+variety: 0

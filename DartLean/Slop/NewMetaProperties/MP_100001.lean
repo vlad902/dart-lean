@@ -26,6 +26,7 @@ public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.RingProperties.P_142.Def
 public import DartLean.Slop.RingProperties.P_156.Def
+public import DartLean.Slop.RingProperties.P_179.Def
 
 @[expose] public section
 
@@ -650,5 +651,16 @@ self-injectivity by `MP_100001_P_80` and left finite cogeneration by `MP_100001_
 theorem MP_100001_P_78 : MP_100001.{u} P_78 := by
   intro A B _ _ h
   exact ⟨MP_100001_P_80 h.1, MP_100001_P_103 h.2⟩
+
+/-- **`MP_100001 P_179`** (left mininjective): lift `f : T → A` on a minimal left ideal `T` to
+`T × 0 → A × B`, where `T × 0` is again minimal, and restrict an extension back to `A`. -/
+theorem MP_100001_P_179 : MP_100001.{u} P_179 := by
+  intro A B _ _ h T hT f
+  have hT₁ : ∀ x ∈ Ideal.prod T (⊥ : Ideal B), x.1 ∈ T := fun x hx => ((Ideal.mem_prod _ _).mp hx).1
+  have hT₂ : ∀ x ∈ T, ((x, 0) : A × B) ∈ Ideal.prod T (⊥ : Ideal B) := fun x hx =>
+    (Ideal.mem_prod _ _).mpr ⟨hx, Submodule.zero_mem _⟩
+  refine extends_of_liftHom f _ hT₁ hT₂ (h _ ?_ (liftHom f _ hT₁))
+  rw [← Ideal.idealProdEquiv_symm_apply]
+  exact (Ideal.idealProdEquiv (R := A) (S := B)).symm.isAtom_iff _ |>.mpr (isAtom_mk_bot hT)
 
 end DartLean

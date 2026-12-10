@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,179)
+hyps: ring_deduced("has",2,98) AND ring_deduced("has",3,105)
+readable: ring is simple socle on the left AND ring is uniform on the right ===> ring is mininjective on the right
+symmetric: false
+variety: 0

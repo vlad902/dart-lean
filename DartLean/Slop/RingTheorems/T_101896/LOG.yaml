@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",3,179)
+hyps: ring_deduced("has",2,84) AND ring_deduced("has",2,95)
+readable: ring is duo on the left AND ring is principally injective on the left ===> ring is mininjective on the right
+symmetric: false
+variety: 0
