@@ -16,10 +16,10 @@ namespace DartLean
 
 /-! # `T_101193` — almost maximal ∧ normal ∧ Goldman domain ⟹ FGC ∧ semilocal
 
-**Strengthening.**  The rule was found as "⟹ arithmetical (`P_159`)".  The proof gives more: `R` is
-semilocal, hence (semilocal ⟹ top regular, `T_100`; top regular + distributive, `T_100559`) Bézout, hence (Bézout + almost maximal,
-`T_100577`, Brandal) FGC.  FGC implies arithmetical in the rule base, so `P_168 ∧ P_24` subsumes the
-original conclusion.
+**Strengthening.**  The conclusion holds with the arithmetical property replaced by the stronger
+`P_168 ∧ P_24`: `R` is semilocal, hence (semilocal ⟹ top regular, `T_100`; top regular +
+distributive, `T_100559`) Bézout, hence (Bézout + almost maximal, `T_100577`, Brandal) FGC.  FGC
+implies arithmetical, so `P_168 ∧ P_24` subsumes the arithmetical conclusion.
 
 **Proof.**  Let `v ≠ 0` be a Goldman element: every nonzero `q` divides a power of `v`.
 1. *Semilocal* (`NormalGoldman.finite_setOf_isMaximal`): every nonzero maximal ideal contains `v`,
@@ -38,9 +38,7 @@ original conclusion.
 **Hypotheses are needed.**  Dropping Goldman: `k⟦x, y⟧`; dropping normal: `k⟦t², t³⟧`; dropping
 almost maximal: `k + x·k(y)⟦x⟧` (`k` algebraically closed in `k(y)`).
 
-**Citation.**  None: DaRT's publication list and the held literature (Zelinsky 1953, Brandal 1973 /
-LNM 723, Matlis, Gilmer) were searched; step 2 in this form (no dimension or countability
-hypothesis) was not found, so the row carries no citation.
+**Citation.**  None: no published source is known.
 -/
 
 /-- *An integrally closed almost maximal Goldman domain is FGC and semilocal* (in particular

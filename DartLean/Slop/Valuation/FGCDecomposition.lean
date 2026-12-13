@@ -579,7 +579,7 @@ argument: their Lemma 1 (= Shores–Wiegand Thm 6.4) says no *thin* patch of `sp
 Pierce's Lemma 21.5 then produces a copy of `βℕ ∖ ℕ` inside an infinite thin patch, and Hindman's
 theorem (`βℕ ∖ ℕ` has c-points) contradicts it.
 
-The whole argument is now formalized: `DartLean/Slop/Framework/HindmanCPoint.lean` (Hindman 1969,
+The whole argument is formalized here: `DartLean/Slop/Framework/HindmanCPoint.lean` (Hindman 1969,
 Tarski 1928, Gillman–Jerison 9.11), `DartLean/Slop/CommutativeAlgebra/PatchModule.lean` (Shores–Wiegand Thm 5.1/5.3 = Brandal
 8.1), `DartLean/Slop/CommutativeAlgebra/PatchTopology.lean` (Brandal §6 and 8.2), `DartLean/Slop/Valuation/PierceLemma.lean` (Pierce's Lemma =
 Brandal 8.3, plus Brandal 8.4) and `IsFGCRing.finite_minimalPrimes_aux` above (Brandal 8.5). -/

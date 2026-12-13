@@ -42,8 +42,8 @@ Jacobson radical `J`.  We show that every nonzero right ideal `x R` contains a m
 Both halves of Zorn are needed (DaRT: op `R_100365` drops nil `J`, op `RING_56` drops `I₀`).  Only
 left duality (side 2) is used; the conclusion is about right ideals (side 3).
 
-Literature: none found.  DaRT's publications and Nicholson–Yousif, *Quasi-Frobenius Rings*
-(CUP 2003, App. B on semipotent rings) were searched; this is this project's own proof.
+No published source is known; this is this project's own proof.  The semipotent-ring material in
+Nicholson–Yousif, *Quasi-Frobenius Rings* (CUP 2003, App. B) is related but does not state it.
 -/
 
 open DualHeart

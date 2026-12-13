@@ -31,7 +31,7 @@ irreducible ring.
 This replaces the domain hypothesis with reducedness and direct irreducibility,
 and gives an equivalence. A simple reduced ring is a domain.
 
-No published source was found for this equivalence.
+No published source is known for this equivalence.
 -/
 
 variable {R : Type u} [Ring R]

@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_100735` — McCoy ∧ `I₀` ⟹ IC
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; no published source is known.
 1. *`e R (1 - e) ⊆ J` for every idempotent `e`.*  Let `x = e r (1 - e) ∉ J`, so `e x = x`,
    `x e = 0`, `x² = 0`.  `I₀` puts a nonzero idempotent `g = s x` into `R x`.  Then
    `E = x g s e`, `u = x g`, `v = s e` satisfy `E² = E`, `E u = u`, `u E = 0`, `u v = E` and

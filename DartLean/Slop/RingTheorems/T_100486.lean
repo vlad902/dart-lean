@@ -27,7 +27,7 @@ end T100486
 
 open T100486
 
-/-- **T_100486** (not a DaRT `LOG` id; the proposed row is `T_100486/LOG.yaml`): *"ring is
+/-- **T_100486**: *"ring is
 commutative AND ring is semisimple `<==>` ring is regular AND ring is Artinian on the left and
 right."*
 

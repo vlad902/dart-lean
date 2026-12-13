@@ -10,16 +10,15 @@ namespace DartLean
 
 /-! # `T_100727` — almost maximal ∧ CS ⟹ simple-injective
 
-**Proof** (this project's own assembly; a search of DaRT's publications and the literature found
-no source stating the rule).  If the socle is `0`, `R` is simple-injective vacuously.  Otherwise
-take a simple ideal `S`: `S` (Artinian) and `R ⧸ S` (almost maximality) are linearly compact, so
-`R` is linearly compact (Zelinsky, *Linearly compact modules and rings*, Amer. J. Math. 75 (1953)
-79–90, extension lemma).  For `f : T → R` with simple image, CS gives `R = D ⊕ D'` with the image
-essential in `D`, and `A = R ⧸ D'` is a linearly compact ring with a monolith, i.e. subdirectly
-irreducible; such a ring is self-injective (W. Xue, *Rings with Morita Duality*, LNM 1523 (1992),
-Prop 6.7, after P. N. Ánh, formalized as `LinearCompactSubdirect.injective_of_P_170_of_P_178`).
-`f` then descends to `A` and extends as in T_100726.  No product decomposition of maximal rings and
-no Morita duality are needed.  See `DartLean/Slop/CSContinuous/CSSimpleInjectiveHelpers.lean`. -/
+**Proof** (this project's own assembly; no published source is known).  If the socle is `0`, `R` is
+simple-injective vacuously.  Otherwise take a simple ideal `S`: `S` (Artinian) and `R ⧸ S` (almost
+maximality) are linearly compact, so `R` is linearly compact (Zelinsky, *Linearly compact modules
+and rings*, Amer. J. Math. 75 (1953) 79–90, extension lemma).  For `f : T → R` with simple image,
+CS gives `R = D ⊕ D'` with the image essential in `D`, and `A = R ⧸ D'` is a linearly compact ring
+with a monolith, i.e. subdirectly irreducible; such a ring is self-injective (W. Xue, *Rings with
+Morita Duality*, LNM 1523 (1992), Prop 6.7, after P. N. Ánh, formalized as
+`LinearCompactSubdirect.injective_of_P_170_of_P_178`).  `f` then descends to `A` and extends as in
+T_100726.  See `DartLean/Slop/CSContinuous/CSSimpleInjectiveHelpers.lean`. -/
 
 variable {R : Type u} [Ring R]
 

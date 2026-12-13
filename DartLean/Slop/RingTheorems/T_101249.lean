@@ -36,11 +36,10 @@ The hypotheses cannot be weakened to drop `¬ P_178` (an SI chain domain that is
 ring is not left FPF, by `T_100845` and step 2's converse) and the conclusion holds on both sides
 (the mirror below, using that a left chain right Ore domain is a two-sided chain domain).
 
-**Citation.**  None: this project's own proof.  The bounded case is the converse noted in the
+**Citation.**  This project's own proof.  The bounded case is the converse noted in the
 footnote to Faith–Page, *FPF Ring Theory* (LMS Lecture Note Series 88, CUP 1984), Cor. 2.1C ("it
 is easy to see that the converse holds"); the reduction of boundedness to "not subdirectly
-irreducible" is not stated there, and a search of DaRT's publications and the held FPF literature
-found no statement of this rule. -/
+irreducible" is not stated there. -/
 
 namespace ChainDomainNotSI
 

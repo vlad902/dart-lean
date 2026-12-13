@@ -15,7 +15,7 @@ namespace DartLean
 
 /-! # `T_100983` — left principal ideal ring ∧ right finitely cogenerated ⟹ right Artinian
 
-**Proof** (own; a search of the held literature found no statement of it).  Write `J = J(R)` and
+**Proof** (this project's own argument).  Write `J = J(R)` and
 `S_l = r(J) = Soc(_R R)`.
 
 1. *`R` is left Artinian*: a right finitely cogenerated ring has essential right socle

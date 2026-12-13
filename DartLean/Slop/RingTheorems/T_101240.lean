@@ -38,17 +38,14 @@ Let `f : T → S` be left-linear on a left ideal `T` with `f(T)` simple.
 
 The essential-closure step in (c) is Nicholson–Yousif, *Quasi-Frobenius Rings*, Lemma 6.30(1)
 (= Camillo–Nicholson–Yousif, "Ikeda–Nakayama rings", J. Algebra 226 (2000), Lemma 2(1)).  The
-Rickart hypothesis is used only for `y` and for elements of the corner `(1 - e) S (1 - e)`.  No
-`Nontrivial` hypothesis is needed.  Weakening left Rickart to left nonsingular, or right IN to
-right quasi-continuous, is refuted in DaRT's table, and the stronger conclusions FI-injective /
-principally injective fail for `ℤ`.
+Rickart hypothesis is used only for `y` and for elements of the corner `(1 - e) S (1 - e)`.
+Left Rickart cannot be weakened to left nonsingular, nor right IN to right quasi-continuous, and
+the stronger conclusions FI-injective / principally injective fail for `ℤ`.
 
 The mirror `T_101240_right` (right Rickart ∧ left IN ⟹ left simple-injective) is the same theorem at
 `Rᵐᵒᵖ`.
 
-**Citation.**  None: this project's own proof.  We searched DaRT's publications and
-Camillo–Nicholson–Yousif (2000), Nicholson–Park–Yousif, "Extensions of simple-injective rings"
-(2000), and Nicholson–Yousif (2003) §6, and found no statement of this rule.
+**Citation.**  None; no published source is known.
 -/
 
 namespace RickartINSimpleInjective

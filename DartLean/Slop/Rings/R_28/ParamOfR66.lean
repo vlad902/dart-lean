@@ -1,11 +1,9 @@
 module
 
 public import DartLean.Slop.Rings.R_28.Def
-public import DartLean.Slop.OreExtension.DiffPolyLift
 public import DartLean.Slop.OreExtension.WeylAlgebraField
 public import DartLean.Slop.Rings.R_66.Properties
 public import DartLean.Slop.Rings.R_66.P_27
-public import DartLean.Slop.Rings.R_66.P_70
 public import Mathlib.Algebra.Algebra.Hom.Rat
 
 @[expose] public section

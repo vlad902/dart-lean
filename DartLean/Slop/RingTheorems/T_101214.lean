@@ -10,10 +10,9 @@ namespace DartLean
 
 /-! # `T_101214` — left PIR ∧ right coherent ∧ directly irreducible ∧ ¬prime ⟹ Artinian (L, R)
 
-**Citation.**  None: this project's own proof, built on the structure theory of
+**Citation.**  This project's own proof, built on the structure theory of
 A. V. Jategaonkar, *Left Principal Ideal Rings*, Lecture Notes in Math. 123, Springer 1970
-(Ch. II, Johnson's theorems 4.1, 4.2, 4.6).  We searched DaRT's publications and the held text of
-LNM 123 for coherence and found no statement of the rule.
+(Ch. II, Johnson's theorems 4.1, 4.2, 4.6).
 
 **Proof** (`LeftPIRCoherent.isArtinianRing_of_directlyIrreducible`).  A right coherent left PIR
 is a finite product of prime left PIRs and of rings that are left and right Artinian

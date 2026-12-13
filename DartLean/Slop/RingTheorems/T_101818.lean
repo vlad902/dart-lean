@@ -7,7 +7,7 @@ public import DartLean.Slop.RingProperties.P_89.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.Slop.RingTheorems.T_100725
-public import DartLean.Slop.RingTheorems.T_101311
+public import DartLean.Slop.ChainConditions.GoldieAnnihilatorTransfer
 
 /-!
 # `T_101818` — mixed ACC and a right socle force locality and a nilpotent radical

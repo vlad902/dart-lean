@@ -32,7 +32,7 @@ theorem P_174_of_dimensionLEOne (R : Type u) [CommRing R] [IsDomain R] [IsNoethe
   have : IsArtinianRing (R ⧸ I) := IsNoetherianRing.isArtinianRing_of_krullDimLE_zero
   exact ⟨⟨⟨mul_comm⟩⟩, isLinearlyCompact_of_isArtinianRing⟩
 
-/-- **T_100489** (not a DaRT `LOG` id; the proposed row is `T_100489/LOG.yaml`): *"ring is Dedekind
+/-- **T_100489**: *"ring is Dedekind
 domain `===>` ring is almost maximal ring."*
 
 **Source.** H. Matsumura, *Commutative Ring Theory*, Exercise 5.2, p. 37 (solution p. 289: a

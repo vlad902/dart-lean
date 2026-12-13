@@ -23,10 +23,7 @@ namespace DartLean
    finitely cogenerated modules is finitely cogenerated (`P78.fc_pi`), and so is a submodule
    (`IsFinitelyCogenerated.submodule`).  Hence `_R R` is finitely cogenerated.
 
-Citation: none found (Faith–Page, *FPF Ring Theory*, LMS Lecture Note Ser. 88 (1984) and Faith,
-*Rings and Things and a Fine Array of Twentieth Century Associative Algebra* (1999) contain no
-statement about subdirectly irreducible FPF rings; DaRT's publications were searched as well);
-the proof is elementary.
+Citation: none; no published source is known.  The proof is elementary.
 -/
 
 namespace SIFPF

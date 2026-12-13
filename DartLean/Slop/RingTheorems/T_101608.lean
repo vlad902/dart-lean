@@ -18,7 +18,8 @@ coordinate, and their number is bounded by the length of the semisimple top. Sta
 from critical targets by passing to a critical submodule and its quotient.
 
 The argument uses Gabriel–Rentschler deviation, as in Goodearl–Warfield, *An Introduction to
-Noncommutative Noetherian Rings*, 2nd ed., Chapter 15. No source was found stating this rule. -/
+Noncommutative Noetherian Rings*, 2nd ed., Chapter 15. No published source is known for this
+rule. -/
 
 namespace DartLean
 namespace SemilocalPIRAnnihilators

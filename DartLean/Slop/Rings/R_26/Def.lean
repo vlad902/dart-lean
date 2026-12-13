@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_110.Dimension
-public import Mathlib.LinearAlgebra.Matrix.Notation
 
 @[expose] public section
 

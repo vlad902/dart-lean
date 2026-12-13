@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Radicals.NITwoPrimal
-public import DartLean.Slop.Radicals.PrimeRadical
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.RingProperties.P_17.Def
 public import DartLean.RingProperties.P_67.Def

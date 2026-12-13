@@ -21,8 +21,7 @@ exactly `J`: `R` is NI.  This is `T_100405`'s argument (exchange ∧ McCoy ⟹ q
 exchange input replaced by `I₀` plus lifting modulo a nil radical; the proof shows more, namely
 that in a Zorn McCoy ring the set of nilpotent elements equals `J(R)`.
 
-**Citation.**  None: the proof is this project's own.  A search of
-DaRT's publications for a source of this statement found none.
+**Citation.**  None: the proof is this project's own; no published source is known.
 -/
 
 /-- **T_100698**: a Zorn ring which is left or right McCoy is NI. -/

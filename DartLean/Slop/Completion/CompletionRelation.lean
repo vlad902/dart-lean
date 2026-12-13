@@ -35,7 +35,7 @@ theorem isMulCommutative (h : CompletionOf A B) (hB : IsMulCommutative B) : IsMu
 `Iᵒᵖ`-adic completion of `Bᵐᵒᵖ`. -/
 theorem op (h : CompletionOf A B) : CompletionOf Aᵐᵒᵖ Bᵐᵒᵖ := by
   obtain ⟨I, _, hI, ⟨e⟩⟩ := h
-  exact ⟨NCAdicCompletion.opIdeal I, inferInstance, NCAdicCompletion.opIdeal_ne_top hI,
+  exact ⟨NCAdicCompletion.opIdeal' I, inferInstance, NCAdicCompletion.opIdeal'_ne_top hI,
     ⟨(RingEquiv.op e).trans (NCAdicCompletion.opRingEquiv I)⟩⟩
 
 theorem right_of_MP_13 (hP : MP_13.{u} P) (h : CompletionOf A B) (hR : P.right B) :

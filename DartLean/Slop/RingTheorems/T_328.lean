@@ -28,8 +28,8 @@ prime-by-prime transfer of the corresponding *local* implication:
   `isGorensteinRing_def`) is *defined* as `∀ p : Ideal R, p.IsPrime →
   IsGorensteinLocalRing (Localization.AtPrime p)`.
 
-So the `IsNoetherianRing` conjunct is a field projection out of the hypothesis (**not** an extra
-hypothesis), and the content is the local statement "regular local ⟹ Gorenstein local", which is
+So the `IsNoetherianRing` conjunct is a field projection out of the hypothesis, and the content is
+the local statement "regular local ⟹ Gorenstein local", which is
 `IsRegularLocalRing.isGorensteinLocalRing` (mathlib PR #46236,
 `MathlibPRs/PR46236/RingTheory/CompleteIntersection/Gorenstein.lean`), applied at
 `Localization.AtPrime p` for every prime `p`. That PR proves it from
@@ -45,8 +45,8 @@ single local ring and has to *promote* Gorenstein-ness at the maximal ideal to e
 localization in hand from `IsRegularRing`, so no promotion step is needed and the one-lemma local
 implication suffices.
 
-**Citation.** DART records `citation: []` for this rule, i.e. asserts it with no reference at all.
-The standard source is Bruns–Herzog, *Cohen-Macaulay Rings*, Prop. 3.1.20 ("a regular local ring
+**Citation.** DaRT records `citation: []` for this rule.  The standard source is Bruns–Herzog,
+*Cohen-Macaulay Rings*, Prop. 3.1.20 ("a regular local ring
 is Gorenstein"), together with the definition of a Gorenstein ring as one whose localizations at
 all primes are Gorenstein local (Bruns–Herzog Def. 3.1.18); equivalently Matsumura, *Commutative
 Ring Theory*, Thm. 18.1 (a regular local ring of dimension `n` has `injdim R = n < ∞`). -/

@@ -29,7 +29,7 @@ variable {R : Type u} [Ring R]
 theorem T_100103_left : P_73.left R ∧ P_81.left R → P_5 R := fun ⟨hns, hk⟩ =>
   KaschNonsingular.isSemisimpleRing_of_kasch_of_nonsingular hk hns
 
-/-- **T_100103** (not a DaRT `LOG` id; rule in `T_100103/LOG.yaml`): Stenström, *Rings of Quotients*,
+/-- **T_100103**: Stenström, *Rings of Quotients*,
 XI §5 Example 2 — a right nonsingular, right Kasch ring is semisimple. -/
 @[dart_ring_theorem]
 theorem T_100103 : P_73.right R ∧ P_81.right R → P_5 R := fun h =>

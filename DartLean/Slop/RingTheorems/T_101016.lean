@@ -11,9 +11,9 @@ namespace DartLean
 
 /-! # `T_101016` — a semiprime left FPF ring is right simple-injective
 
-**Citation.** None: this project's own proof.  Ingredients: Brauer's lemma and Faith–Page's central idempotent lemma for
-semiprime FPF rings (C. Faith, S. Page, *FPF Ring Theory*, LMS LN 88 (1984), §3;
-`SPFPF.exists_central_idem`).
+**Citation.** No published source is known; the proof is this project's own.  Ingredients:
+Brauer's lemma and Faith–Page's central idempotent lemma for semiprime FPF rings (C. Faith,
+S. Page, *FPF Ring Theory*, LMS LN 88 (1984), §3; `SPFPF.exists_central_idem`).
 
 **Proof** (stated and proved in the mirror form: semiprime ∧ right FPF ⟹ left SI, then applied to
 `Rᵐᵒᵖ`).

@@ -143,9 +143,7 @@ theorem weakGlobalDim_le_one_of_isLeftSemihereditaryRing (R : Type u) [Ring R]
 global dimension `1`."*
 
 **Why it is worth adding.** It is the flat-dimension twin of `LOG_000479` (`hereditary ∧
-¬ semisimple ⟺ global dimension 1`).  46 rings are recorded semihereditary on some side and not
-von Neumann regular; 13 of them record weak global dimension `1` and the other 33 record nothing,
-with no clash anywhere.
+¬ semisimple ⟺ global dimension 1`).
 
 **Stated as `variety: 0`, not an equivalence.**  The converse genuinely fails: `w.gl.dim R ≤ 1`
 gives only that every f.g. one-sided ideal is *flat*, and upgrading flat to projective needs
@@ -159,32 +157,28 @@ is flat as a right `R`-module"*, proved from Corollary (4.5) (*"if every f.g. su
 flat then `P` is flat"*) — together with Lemma (4.66) and its footnote 37, pp. 145–146: *"the
 rings `R` satisfying the conditions (1), (2), (3), (4) are precisely those with (left/right) weak
 dimension ≤ 1"*, where (3)/(4) read *"submodules of flat modules are flat"*.  (`DIM_000005` is
-Lam's `r.wd(R)`, Definition (5.56), p. 183.)  This is cited rather than skipped as "standard": the
-step from "every f.g. left ideal is projective" to "every submodule of a free module is flat" is
-Lam's (4.5)+(4.6)+(4.66) chain, not an unfolding of definitions.
+Lam's `r.wd(R)`, Definition (5.56), p. 183.)  The step from "every f.g. left ideal is projective" to
+"every submodule of a free module is flat" is Lam's (4.5)+(4.6)+(4.66) chain, not an unfolding of
+definitions.
 
 **Ring-generality.**  The statement holds for an arbitrary
 `[Ring R]`, which matters here: `PROP_000071` ("semihereditary on the left") is an inherently
 one-sided, possibly noncommutative notion, and the rings DaRT records under this rule are not all
-commutative.  Both halves are ring-general:
+commutative.  `DartLean/Slop/Dimension/GlobalDimension.lean` defines `weakGlobalDim` and `IsFlat`
+over any `[Ring R]` (Lazard's equational criterion), with `IsFlat R M ↔ Module.Flat R M` for
+`[CommRing R]`, and both halves of the proof are ring-general:
 
 *The semihereditary half.*  `weakGlobalDim_le_one_of_isLeftSemihereditaryRing` above — the whole
 "semihereditary ⟹ `w.gl.dim ≤ 1`" direction, i.e. everything this file actually proves — holds for
-an arbitrary `[Ring R]`.  `DartLean/Slop/Dimension/GlobalDimension.lean` defines `weakGlobalDim` over any
-`[Ring R]`, on top of `DartLean.IsFlat`/`DartLean.IsTrivialRelation` (Lazard's equational
-criterion, restated over `[Ring R]`: the criterion never used commutativity, only Mathlib's own
-`TensorProduct` proof of it did), with `IsFlat R M ↔ Module.Flat R M` for `[CommRing R]`.
-`isFlat_of_injective_of_forall_fg_isFlat` above is stated against that `IsFlat`, and
-`fgProjective_finsupp` plus all of `DartLean/Slop/Modules/Semihereditary.lean` were already proved for an
-arbitrary `Ring`.
+an arbitrary `[Ring R]`, as do `isFlat_of_injective_of_forall_fg_isFlat` above,
+`fgProjective_finsupp` and the results of `DartLean/Slop/Modules/Semihereditary.lean`.
 
 *The `¬ P_14` half.*  That hypothesis is consumed through `weakGlobalDim_eq_zero_iff`
-(`DartLean/Slop/Dimension/GlobalDimension.lean`, formalizing `T_481`/`LOG_000481`), which is now also proved
-for an arbitrary `[Ring R]`, through the equational criterion in both directions — Lam, *Lectures
-on Modules and Rings*, Theorem (4.21), pp. 128–129, *"for any ring `R`, `R` is von Neumann regular
-iff every `R`-module is flat iff every cyclic `R`-module is flat"*.  (Lam's own proof goes through
-tensor products, unavailable noncommutatively; see the docstrings of `flat_of_vonNeumannRegular`
-and `vonNeumannRegular_of_forall_flat` for the equational replacements.)
+(`DartLean/Slop/Dimension/GlobalDimension.lean`, formalizing `T_481`/`LOG_000481`), proved through
+the equational criterion in both directions — Lam, *Lectures on Modules and Rings*, Theorem
+(4.21), pp. 128–129, *"for any ring `R`, `R` is von Neumann regular iff every `R`-module is flat
+iff every cyclic `R`-module is flat"*.  (See the docstrings of `flat_of_vonNeumannRegular` and
+`vonNeumannRegular_of_forall_flat` for the equational form of the argument.)
 
 **Added hypothesis `[Nontrivial R]`.**  The zero ring is semihereditary and von Neumann regular,
 so it does not satisfy the hypotheses; but `weakGlobalDim` of the zero ring is `⊥`, and

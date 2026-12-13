@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # `T_100733` — NI ∧ principal ideal ring (left) ⟹ McCoy (left)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  No published source is known.
 1. *Decomposition* (`PIRNIDecomposition.exists_decomposition`).  `R ≃+* ∏ R ⧸ I i` with each
    factor a left principal ideal ring carrying a nilpotent completely prime ideal `Q`.  A finite
    product of left McCoy rings is left McCoy (`MP_5_P_156`).
@@ -22,9 +22,8 @@ namespace DartLean
    survives in `Qᵏ / Qᵏ⁺¹`, so `f g ≠ 0`.  Hence `g ∈ Q[x]`, and any `r ≠ 0` in the last nonzero
    power of `Q` has `r g = 0`.
 
-Both halves of "left principal ideal ring" are needed: with left Noetherian or left Bezout in its
-place the row clashes with DaRT's ring table, as does the
-right McCoy conclusion.
+Both halves of "left principal ideal ring" are needed: the row is false with left Noetherian or
+left Bezout in its place, and so is the right-handed conclusion.
 -/
 
 /-- **T_100733**: an NI left principal ideal ring is left McCoy. -/

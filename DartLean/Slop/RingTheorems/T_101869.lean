@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Excellence.J2LocalMaximalFG
-public import DartLean.Slop.Excellence.J2NoetherianHelpers
 public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_134.Def
 public import TauCeti.RingTheory.KrullDimension.Localization

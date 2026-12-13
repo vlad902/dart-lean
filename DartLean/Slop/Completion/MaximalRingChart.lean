@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Completion.MaximalRingAntichain
 public import DartLean.Slop.Completion.AlmostMaximalDomain
-public import Mathlib.RingTheory.Polynomial.Ideal
 public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 @[expose] public section

@@ -1,15 +1,8 @@
 module
 
-public import DartLean.Slop.Distributive.DistributiveHelpers
-public import DartLean.Slop.ChainConditions.GoldieDimension
-public import DartLean.Slop.RingTheorems.T_120
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
 public import DartLean.Slop.RingTheorems.T_101612.Saturation
 public import DartLean.Slop.Distributive.DistributiveNilpotents
-public import DartLean.Slop.RingTheorems.T_195
-public import DartLean.Slop.RingTheorems.T_147
-public import Mathlib.Algebra.Polynomial.EraseLead
-public import Mathlib.Algebra.Polynomial.Eval.Coeff
 
 @[expose] public section
 

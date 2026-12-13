@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.RingProperties.P_117.Def
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.Injectivity.SimpleInjectiveCMPI
 
 @[expose] public section

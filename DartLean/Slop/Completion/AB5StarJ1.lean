@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Completion.AB5StarDomain
 public import DartLean.Slop.Completion.AB5StarCompletion
+public import DartLean.Slop.Completion.MaximalRingReduction
 
 @[expose] public section
 

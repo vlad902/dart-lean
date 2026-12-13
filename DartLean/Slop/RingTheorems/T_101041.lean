@@ -14,8 +14,7 @@ namespace DartLean
 
 /-! # `T_101041` — almost Dedekind ∧ ¬semiprimitive ⟹ top regular
 
-**Citation.**  None: this project's own (elementary) proof; we searched DaRT's publications for
-almost Dedekind domains and top regular rings and found no statement of it.
+**Citation.**  None: this project's own (elementary) proof; no published source is known.
 
 **Proof.**  Let `R` be an almost Dedekind domain with `J = J(R) ≠ 0`.  `R` is not a field (a
 field has `J = 0`), so all its localizations at maximal ideals are DVRs and `R` has Krull

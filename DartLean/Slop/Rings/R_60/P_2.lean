@@ -15,9 +15,8 @@ hence nonzero in the localization `R_60 prm` (`algebraMap_injective`); it is not
 its constant term is `0` (`constTerm_mono`), so it lies in the maximal ideal `ker(constTerm)`
 rather than in the localizing set `T` (`IsLocalization.isUnit_to_map_iff`).
 
-Combined with `R_60` already being proved a domain (`P_8`), this one fact lets DaRT's rule base
-derive both `DIM_000002` cells (`∞` on each side, the right one free by commutativity) itself —
-they are not proved by hand here. -/
+Combined with `R_60` being a domain (`P_8`), this gives both `DIM_000002` values (`∞` on each
+side, the right one free by commutativity). -/
 
 theorem R_60.mono_ne_zero (prm : R_60.Param) (m : ℚ≥0) : R_60.mono prm m ≠ 0 := by
   rw [R_60.mono, AddMonoidAlgebra.of'_apply]

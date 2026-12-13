@@ -12,8 +12,8 @@ namespace DartLean
 
 /-! # `T_100726` — commutative ∧ Noetherian ∧ CS ⟹ simple-injective
 
-**Proof** (this project's own; a search of DaRT's publications and the literature found no source
-stating the rule).  Let `f : T → R` have simple image `R s`, `𝔪 = ann s`.
+**Proof** (this project's own; no published source is known).  Let `f : T → R` have simple
+image `R s`, `𝔪 = ann s`.
 1. CS puts `R s` essentially inside a summand `D`, `R = D ⊕ D'`, `1 = d + d'` with `d`
    idempotent.  The ring `A = R ⧸ D' ≅ D` has the monolith `s̄`: for `y ∉ D'`, `y d ∈ D` is
    nonzero, so `R y d ⊇ R s`.

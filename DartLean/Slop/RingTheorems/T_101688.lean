@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.SemicommutativeFPFINHelpers
 public import DartLean.Slop.RingProperties.P_51.Def
-public import DartLean.Slop.RingProperties.P_74.Def
 public import DartLean.Slop.RingTheorems.T_100015
 public import DartLean.Slop.PI.PISurjective
 

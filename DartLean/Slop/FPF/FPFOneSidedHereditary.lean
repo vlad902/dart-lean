@@ -952,7 +952,7 @@ theorem eq_top_of_idempotent_of_rightFPF [Nontrivial R]
   open MulOpposite in
   classical
   by_contra ht
-  let J := NCAdicCompletion.opIdeal I
+  let J := NCAdicCompletion.opIdeal' I
   have hJtop : J ≠ ⊤ := by
     intro e
     apply ht (eq_top_iff.mpr ?_)
@@ -960,8 +960,8 @@ theorem eq_top_of_idempotent_of_rightFPF [Nontrivial R]
     have h : op a ∈ J := e ▸ Submodule.mem_top
     exact h
   have hJidem : J * J = J := by
-    change NCAdicCompletion.opIdeal I * NCAdicCompletion.opIdeal I = _
-    rw [← NCAdicCompletion.opIdeal_mul I I]
+    change NCAdicCompletion.opIdeal' I * NCAdicCompletion.opIdeal' I = _
+    rw [← NCAdicCompletion.opIdeal'_mul I I]
     ext z
     change z.unop ∈ I * I ↔ z.unop ∈ I
     rw [heidem]

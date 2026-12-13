@@ -13,8 +13,7 @@ namespace DartLean
 
 /-! # `T_100907` — left serial ∧ right self-injective ⟹ left linearly compact
 
-**Proof** (no literature source found; DaRT's publications and the held linear-compactness papers
-were searched).
+**Proof** (no published source is known).
 
 1. *Algebraic compactness* (`exists_solution_of_injective`; Warfield, *Purity and algebraic
    compactness for modules*, Pacific J. Math. 28 (1969), Thm 2, for injective modules).  If `R_R`

@@ -29,7 +29,7 @@ left-handed form `SemiprimeLCSerial.nonsingular` (left LC, left serial) and tran
    `u ≠ 0` with `u (eᵢ y) = 0`, so `eᵢ y = 0` and `y = Σ eᵢ y = 0`.  If `r(y)` is essential, each
    `eᵢ R` meets it in some `v ≠ 0` with `(y eᵢ) v = 0`, so `y eᵢ = 0` and `y = Σ y eᵢ = 0`.
 
-**Strengthening.**  The informal rule concludes only right nonsingularity; the same argument gives
+**Both sides.**  The rule concludes only right nonsingularity; the same argument gives
 both sides, so the conclusion is `P_73.right R ∧ P_73.left R`.  Primeness is not needed, and
 linear compactness is used only to make the corners domains. -/
 

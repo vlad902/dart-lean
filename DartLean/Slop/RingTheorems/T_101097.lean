@@ -23,10 +23,9 @@ FI-injectivity it is left multiplication by some `b`: `bn = n`, `bC = 0`.
 So `l(n) = R(1 − b)` is a summand.  Only FI-injectivity for the single map `nR ⊕ C → nR` per `n`
 is used.
 
-No source states this rule (cf. Nicholson–Yousif, Faith–Huynh, Dung–Huynh–Smith,
-Sumioka–Tokashiki on FI-injective rings), so it is this project's own proof.  Stronger conclusions (left Baer, regular, right Rickart,
-left semihereditary) and weaker hypotheses (right P-injective, right simple-injective) are refuted
-by known rings. -/
+No published source is known; this is this project's own proof.  Stronger conclusions (left Baer,
+regular, right Rickart, left semihereditary) and weaker hypotheses (right P-injective, right
+simple-injective) are refuted by known rings. -/
 
 namespace FINonsingularRickart
 

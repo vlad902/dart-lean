@@ -23,8 +23,8 @@ Since `P_117` supplies commutativity, the two sides coincide
 (`RingProperty.left_iff_right_of_isMulCommutative`), and the Noetherian conjunct is literally the
 first half of `P_117` — so all the content is in universal catenarity.
 
-**Citation.** DART records `citation: []` for this rule, i.e. it asserts it with no reference at
-all. The statement is Matsumura, *Commutative Ring Theory*, Theorem 17.9 ("any quotient of a CM
+**Citation.** DART records `citation: []` for this rule.  The statement is Matsumura,
+*Commutative Ring Theory*, Theorem 17.9 ("any quotient of a CM
 ring is universally catenary", p. 137), which is strictly stronger than what DART states here;
 Matsumura derives it from Theorem 17.4 (the dimension formula `ht I + dim A/I = dim A` in a CM
 local ring, hence `ht P - ht Q = ht(P/Q)`, i.e. catenary) and Theorem 17.7 (`A` CM ⟹ `A[X]` CM).

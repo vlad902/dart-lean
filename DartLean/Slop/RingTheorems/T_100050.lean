@@ -40,9 +40,8 @@ lets `Ring.KrullDimLE.eq_maximalIdeal_of_isPrime` collapse `Spec R` to the singl
   `ringClassicalKrullDim R = 0`.
 * **The two rows do not subsume one another as DaRT rows**, even though `T_100050` is a
   consequence of `T_100050_dim` in Lean (a commutative Artinian local ring does have
-  `ringClassicalKrullDim R = 0`).  The engine matches *recorded ground values*, and DaRT fills
-  the `PROP_000063` and `DIM_000001` cells on different rings: the Artinian
-  row fires on 8 rings and the dimension row on a **disjoint** 6.  Hence both rows, not one.
+  `ringClassicalKrullDim R = 0`): DaRT records the `PROP_000063` and `DIM_000001` facts on
+  different rings, so both rows are needed.
 * **The conclusion is strengthened to `regularLocus R = ∅`**, which is what the first theorem
   proves; `¬ P_142 R` is then just "an empty set has no non-empty subset".
 * **Not an iff**, so `variety: 0`: a *reduced* Artinian local ring is a field and hence J-0, and
@@ -62,15 +61,14 @@ Matsumura, *Commutative Ring Theory* (CUP 1989) = DaRT's `PUB_000062`, **§14, T
 > that `R` is a field.  Thus a zero-dimensional regular local ring is just a field by another
 > name."*
 
-That is exactly the non-definitional step of the proof below (`spanFinrank 𝔪 = dim R = 0`, hence
-`𝔪 = ⊥`, hence `R` is a field, hence reduced), and it is a real if short theorem, so
-`citation: []` is not licensed here.  The remaining steps — a zero-dimensional local ring has
-`Spec R = {𝔪}` and `R_𝔪 ≅ R`, and a field is reduced — are definitional unfolding.
+That is exactly the non-definitional step of the proof below (`spanFinrank 𝔪 = dim R = 0`,
+hence `𝔪 = ⊥`, hence `R` is a field, hence reduced).  The remaining steps — a
+zero-dimensional local ring has `Spec R = {𝔪}` and `R_𝔪 ≅ R`, and a field is reduced — are
+definitional unfolding.
 
-No Stacks tag states this: §10.106 runs `00NO`–`07DX` and the dimension-zero case appears only
-inside the proof of `07DX`; the nearest standalone statement is `00NP` ("any regular local ring
-is a domain"), which is strictly stronger than what is used here and is not what these theorems
-state, so no `@[stacks]` attribute is attached.
+The dimension-zero case appears only inside the proof of `07DX`; the nearest standalone statement
+is `00NP` ("any regular local ring is a domain"), which is strictly stronger than what is used
+here and is not what these theorems state, so no `@[stacks]` attribute is attached.
 -/
 
 variable {R : Type u} [Ring R]

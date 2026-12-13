@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.FPF.FPFExchangeCoreTest
 public import DartLean.Slop.FPF.FPFExchangeHullRange
 public import DartLean.Slop.FPF.FPFHullTrace
-public import DartLean.Slop.FPF.FPFN0Helpers
-public import DartLean.Slop.Localization.OreStructureTheorems
-public import DartLean.Slop.RingProperties.P_27.Def
 
 @[expose] public section
 

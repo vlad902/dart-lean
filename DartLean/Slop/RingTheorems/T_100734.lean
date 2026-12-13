@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_100734` — reversible ∧ principal ideal ring (left) ⟹ Ikeda–Nakayama (left)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary, no literature source.
 1. *Decomposition.*  Reversible ⟹ semicommutative ⟹ 2-primal ⟹ NI (`T_179`, `T_195`, `T_147`),
    so `R ≃+* ∏ R ⧸ I i` with each factor a reversible left principal ideal ring carrying a
    nilpotent completely prime ideal `Q` (`PIRNIDecomposition.exists_decomposition`).  A finite
@@ -25,9 +25,6 @@ namespace DartLean
    `Qᵏ⁺¹` (via `Q = Q a` for `a ∉ Q`), and two left ideals of the same level meet outside `Qᵏ⁺¹`
    (left Ore condition modulo `Q`).  So for left ideals `B`, `C` of levels `k ≤ l`: if `k < l` then
    `C ⊆ B`; if `k = l` then `r(B ∩ C) = Qᵐ⁺¹⁻ᵏ = r(B)`.  Either way `r(B ∩ C) = r(B) + r(C)`.
-
-Semicommutative in place of reversible clashes with DaRT's ring table, as does the right IN
-conclusion.
 -/
 
 /-- **T_100734**: a reversible left principal ideal ring is left Ikeda–Nakayama. -/

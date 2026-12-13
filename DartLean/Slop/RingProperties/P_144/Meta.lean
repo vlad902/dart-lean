@@ -166,7 +166,7 @@ theorem P_144_of_isMulCommutative (R : Type*) [Ring R] (hc : IsMulCommutative R)
     rw [centerCorner, Set.center_eq_univ R, Set.image_univ]
   rw [h1, h2]
 
-/-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000144`).  Degenerate but real: the commutative shadow of "compressible" is
+/-- **Localizations.**  DART-unrecorded (`METAPROP_000009` has no record for `PROP_000144`).  Degenerate: the commutative shadow of "compressible" is
 "all commutative rings". -/
 @[dart_metaproperty]
 theorem MP_9_P_144 : MP_9 P_144 :=
@@ -177,7 +177,7 @@ theorem MP_9_P_144 : MP_9 P_144 :=
 /-- **`MP_10` (centre) for `PROP_000144` (compressible)** — DART-unrecorded
 (`METAPROP_000010` has no record for `PROP_000144`).
 
-Degenerate but real, and the exact analogue of `MP_9_P_144` above: `MP_10` only ever evaluates a
+Degenerate, and the exact analogue of `MP_9_P_144` above: `MP_10` only ever evaluates a
 property on the **commutative** ring `Z(R)`, and *every* commutative ring is compressible
 (`P_144_of_isMulCommutative`: there `Z(eRe) = eRe = e Z(R) e` because everything in sight is the
 whole corner), so the hypothesis on `R` goes unused.  Berberian, *Baer and Baer\* Rings*, 3.29. -/

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.RingRelations.MatrixPatterns
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
 public import DartLean.Slop.Localization.LocalizationBooleanFin

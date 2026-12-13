@@ -15,9 +15,8 @@ namespace DartLean
 
 /-! # `T_100879` — left Noetherian ∧ right linearly compact ⟹ left linearly compact
 
-**Proof.**  This project's own argument; no literature source was found (DaRT's publications,
-Zelinsky 1953, Müller 1970, Sandomierski 1972 and Xue, *Rings with Morita Duality*, LNM 1523
-(1992) §17 were searched).  Let `R` be left Noetherian and right linearly compact, `J = J(R)`.
+**Proof.**  This project's own argument; no published source is known.  Let `R` be left Noetherian
+and right linearly compact, `J = J(R)`.
 Then `R ⧸ J` is Artinian (right linearly compact ⟹ semilocal, and semilocal is left-right
 symmetric).  Let `𝒦` be the set of two-sided ideals `I` with `R ⧸ I` left linearly compact.
 

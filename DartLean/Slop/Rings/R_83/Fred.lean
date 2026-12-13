@@ -21,7 +21,7 @@ attribute [-instance] Subring.toCommRing
 **FRED** (`SterS.exists_quasiInverse_of_symbol_ne_zero`). *If `A` is von Neumann regular and
 `ψ(a) ≠ 0`, then `a` is von Neumann regular in `S(A, F)`.*
 
-Informal proof.
+**Proof.**
 
 1. *Normalise the symbol.*  `F((X))` is a field, `φ = ψ(a) ≠ 0` has an order `k ∈ ℤ`, and
    `ν = φ X^{-k}` is a power series with nonzero constant term, as is `ν⁻¹`.  Upper-triangular

@@ -16,14 +16,14 @@ namespace DartLean
 
 /-! # semiperfect ∧ left Bezout ∧ right ACCP ⟹ left Ore
 
-**Citation.**  None: this project's own argument (DaRT's publications and the held texts on Ore,
-Bezout and serial rings were searched; no source states the rule).  Background: by R. B. Warfield
-Jr., *Serial rings and finitely presented modules*, J. Algebra 37 (1975) 187–222, Theorem 1.14, a
-semiperfect left Bezout ring is a finite product of full matrix rings over local left serial
-rings; that structure theorem does not give the Ore condition by itself (`P_94` fails `MP_2`), so
-it is not cited as the source.  The formalization does not use the matrix-ring form: it works with
-a complete family `e₁, …, eₙ` of local idempotents with every `R eᵢ` uniserial (`T_100836`) and
-the block condition (`PIRBlocks.blockCond_of_isBezout`: `eᵢ R eⱼ = 0` unless `R eᵢ ≅ R eⱼ`).
+**Citation.**  None: this project's own argument; no published source is known.  Background: by
+R. B. Warfield Jr., *Serial rings and finitely presented modules*, J. Algebra 37 (1975) 187–222,
+Theorem 1.14, a semiperfect left Bezout ring is a finite product of full matrix rings over local
+left serial rings; that structure theorem does not give the Ore condition by itself (`P_94` fails
+`MP_2`), so it is not cited as the source.  The formalization does not use the matrix-ring form: it
+works with a complete family `e₁, …, eₙ` of local idempotents with every `R eᵢ` uniserial
+(`T_100836`) and the block condition (`PIRBlocks.blockCond_of_isBezout`: `eᵢ R eⱼ = 0` unless
+`R eᵢ ≅ R eⱼ`).
 
 **Proof.**  By `BezoutOre.P_94_left_of_sb` (stable range 1 from `T_99`, finite left
 uniform dimension from `T_100720`) it suffices that `l(y) = 0 ⟹ r(y) = 0` in `R`

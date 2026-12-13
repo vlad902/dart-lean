@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFRadicalAbsorption
-public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
 public import DartLean.Slop.RingTheorems.T_100651
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
 

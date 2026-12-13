@@ -14,17 +14,16 @@ namespace DartLean
 /-! # `T_100509` — a finite ring is neither a characteristic-0 field nor an algebraically closed
 field
 
-It also records **T_100510** (same hypothesis), merged into one row with two conclusions.
+It also records **T_100510** (same hypothesis, second conclusion).
 
-**No citation.**  Both facts are one-line arguments: in characteristic `0` the elements `n · 1`
+**No citation.**  In characteristic `0` the elements `n · 1`
 are pairwise distinct (Mathlib `CharZero.infinite`), and over a finite field
 `{a₁, …, aₙ}` the polynomial `∏ (X - aᵢ) + 1` has no root (Mathlib's `Infinite` instance for
-algebraically closed fields).  A search of the textbooks DaRT already cites turned up no
-pinpoint location, and we did not want to guess one.
+algebraically closed fields).
 
-**Strengthening.** Merged T_100509 and T_100510 into one row.  Together with `LOG_000310` (ordered ⟹
+**Consequence.** Together with `LOG_000310` (ordered ⟹
 characteristic 0) and `LOG_000302` this also gives "finite ⟹ not an ordered / Euclidean
-field" without further rows. -/
+field". -/
 
 variable {R : Type u} [Ring R]
 

@@ -21,7 +21,7 @@ public import DartLean.Slop.RingTheorems.T_100706
 public import DartLean.Slop.Duo.DuoTNilpotent
 public import DartLean.Slop.RingTheorems.T_100991
 public import DartLean.Slop.RingTheorems.T_101028
-public import DartLean.Slop.RingTheorems.T_101080
+public import DartLean.Slop.Duo.DuoINPerfect
 
 @[expose] public section
 
@@ -287,7 +287,7 @@ Ikeda–Nakayama, semicommutative and left ACCP is right simple-injective: if it
 zero this is vacuous (`T_575`); otherwise it is right Kasch (`T_252`), right duo
 (`T_160`, `T_100706`), right CS (`T_100586`), left Kasch (`T_100991`), left then right
 T-nilpotent (`T_101028`, `radical_tNilpotent_left_of_left_duo`), right perfect (`T_105`), hence quasi-Frobenius
-(`T_101080`), hence right self-injective (`T_77`). -/
+(`DuoIN.P_19_of_perfect_mirror`), hence right self-injective (`T_77`). -/
 theorem P_107_right_of_local (h23 : P_23 A) (h92 : P_92.left A) (h108 : P_108.left A)
     (h106 : P_106.left A) (h32 : P_32 A) (h88 : P_88.left A) : P_107.right A := by
   by_cases h100 : P_100.right A
@@ -299,7 +299,7 @@ theorem P_107_right_of_local (h23 : P_23 A) (h92 : P_92.left A) (h108 : P_108.le
     have h24 : P_24 A := (T_100596.mpr (T_95 h23)).1
     have h97r : P_97.right A := radical_tNilpotent_right_of_right_duo ⟨h84r, T_100 h24, h97l⟩
     have h82r : P_82.right A := T_105_right.mpr ⟨h97r, h24⟩
-    have h19 : P_19 A := T_101080_mirror ⟨h84r, h106, h82r⟩
+    have h19 : P_19 A := DuoIN.P_19_of_perfect_mirror h84r h106 h82r
     exact T_159 (R := Aᵐᵒᵖ) (T_91 (R := Aᵐᵒᵖ) (T_77.mp h19).2)
   · exact T_575 (R := Aᵐᵒᵖ) h100
 

@@ -102,9 +102,8 @@ theorem R_83.rank_qi :
     (AdjoinRoot.powerBasis R_83.qi_ne_zero).finite
   rw [← Module.finrank_eq_rank, R_83.finrank_qi]
 
-/-- Vacuity guard: an empty `Param` would make every cell about `R_83` vacuously true.  The
-witness is `ℚ ⊂ ℚ(i)`, of degree `n = 2` — the smallest degree for which Šter's Theorem 6.2 is
-not vacuous. -/
+/-- `Param` is nonempty: the witness is `ℚ ⊂ ℚ(i)`, of degree `n = 2` — the smallest degree
+for which Šter's Theorem 6.2 is not vacuous. -/
 instance R_83.Param.nonempty : Nonempty R_83.Param.{u} := by
   have : Fact (Irreducible R_83.qi.{u}) := ⟨R_83.qi_irreducible⟩
   exact ⟨{ F := ULift.{u} ℚ

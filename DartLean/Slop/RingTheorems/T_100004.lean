@@ -278,9 +278,7 @@ the other side."*
 
 This is [Small67] **Corollary 2**, p. 657 verbatim (in mirrored form; `T_100004_semiprimary_right`
 is the literal one): *"If `R` is a right perfect ring in which principal right ideals are
-projective, then `R` is semiprimary and principal left ideals are projective."* It is **not** given
-a `LOG.yaml` of its own, because `LOG.yaml`/`LOG_2.yaml` above already yield it inside DaRT's own
-rule base (see `T_100004_2`'s docstring).
+projective, then `R` is semiprimary and principal left ideals are projective."*
 
 Neither hypothesis is droppable and the rule is not an equivalence: `T_94` gives
 `P_20 ⟹ P_82` on both sides, but `ℤ ⧸ 4ℤ` is semiprimary and Rickart on neither side (the left

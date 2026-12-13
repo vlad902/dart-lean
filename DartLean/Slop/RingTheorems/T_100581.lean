@@ -27,8 +27,8 @@ includes Noetherianity).  `U` contains a nonempty basic open `D(f)`, so `f ≠ 0
 (`ValuationHelpers.P_145_of_regular_open`.)  The rule depends on "regular point" meaning
 *Noetherian* regular local ring: for a coherent-regular notion every valuation domain would be
 regular at every point and the rule would fail.  Folklore (cf. I. Kaplansky, *Commutative
-Rings*, revised ed., University of Chicago Press, 1974, §1-3); no source stating this rule was
-found, so `citation: []`.
+Rings*, revised ed., University of Chicago Press, 1974, §1-3); no published source is known
+(`citation: []`).
 -/
 
 variable {R : Type u} [Ring R]

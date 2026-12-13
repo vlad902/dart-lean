@@ -17,25 +17,22 @@ variable {R : Type u} [Ring R]
 `commutative_only` in DaRT. In a commutative ring the reverse inclusion `Nil(R) ⊆ J(R)` is free
 (a nilpotent `x` makes `1 - xy` a unit for every `y`), so on the whole domain where `PROP_000128`
 may be asked the two properties are *the same property*. DaRT records only the
-forward projection `LOG_000413`. The rule is new, and over the stored 216-ring table the rule fills the `PROP_000128` cell of two rings that currently
-have none — `RING_000043` and `RING_000063`.
+forward projection `LOG_000413`.
 
-**Proof.** `T_413_converse` (`DartLean/Slop/RingTheorems/T_413.lean`), of which this is a verbatim
-restatement under the synthetic rule number; the equivalence `T_413_iff` is proved there too.
+**Proof.** `T_413_converse` (`DartLean/Slop/RingTheorems/T_413.lean`); the equivalence
+`T_413_iff` is proved there too.
 
-**Citation.** `Nil(R) ⊆ J(R)` is a real (if short) lemma, not a definitional identity, and is
-cited accordingly: [LamFC] Lemma (4.11), p 53 (T. Y. Lam, *A First Course in Noncommutative Rings, 2nd ed.*, GTM 131 (2001)) — *"If a left (resp. right)
-ideal 𝔞 ⊆ R is nil, then 𝔞 ⊆ rad R"* — proved exactly by the quasi-regularity argument this
-docstring already gives (`1 - xy` invertible for nilpotent `xy`). DaRT's `PROP_000022`
+**Citation.** `Nil(R) ⊆ J(R)` is a lemma of Lam: [LamFC] Lemma (4.11), p 53 (T. Y. Lam, *A First
+Course in Noncommutative Rings, 2nd ed.*, GTM 131 (2001)) — *"If a left (resp. right)
+ideal 𝔞 ⊆ R is nil, then 𝔞 ⊆ rad R"* — proved by the quasi-regularity argument above
+(`1 - xy` invertible for nilpotent `xy`). DaRT's `PROP_000022`
 restricts to commutative `R`, where `Nil(R)` is an ideal, so Lam's noncommutative statement
-applies directly and is not weakened. See `CITE.yaml` (`PUB_000002`, DaRT's own upstream record
-for this book).
+applies directly. See `CITE.yaml` (`PUB_000002`, DaRT's record for this book).
 
 **Strengthening.** Together with `LOG_000413` this *is* an equivalence on commutative rings, so
-DaRT could record the same content more tidily by promoting `LOG_000413` itself to `variety: 1`
-(its hypotheses already contain `PROP_000001`) instead of adding a second row — exactly the
-alternative noted for `T_100009`. It is recorded here as a `variety: 0` forward rule
-because that is the single direction DaRT is actually missing.
+on that domain it records the same content as `LOG_000413` (whose hypotheses already contain
+`PROP_000001`) rather than adding a genuinely new row. It is recorded here as a `variety: 0`
+forward rule because that is the single direction DaRT is missing.
 
 **Both hypotheses are needed.** `PROP_000001` is not droppable: `PROP_000128` bundles
 commutativity into its own statement (DaRT's `commutative_only` flag), and the inclusion

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_105.Def
-public import DartLean.Slop.RingTheorems.T_101311
+public import DartLean.Slop.ChainConditions.GoldieAnnihilatorTransfer
 
 /-!
 # Right uniform rings with a minimal left ideal

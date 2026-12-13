@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # `T_100927` — ?-ring ∧ J-1 ⟹ J-0
 
-**Proof.**  This project's own proof (no literature source found).  Let `P` be the unique
+**Proof.**  This project's own proof (no published source is known).  Let `P` be the unique
 minimal prime of the ?-ring `R`, uniserial as an `R`-module, with `R` not local.  For `x ∈ P` the cyclic uniserial
 module `R x ⊆ P` has a unique maximal submodule, so `ann x` lies in at most one maximal ideal; as
 `R` is not local some `s ∉ P` kills `x` (`Torch.exists_notMem_mul_eq_zero`).  Hence `P R_P = 0`,

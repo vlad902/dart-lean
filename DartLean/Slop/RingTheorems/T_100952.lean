@@ -22,7 +22,7 @@ open MulOpposite
 
 **Citation.**  None: this project's own proof.  The closest published statement is the
 mirror of Faticoni 1987 Thm 5.1 (c′)⟹(a), which assumes semiperfect, rests on the flawed Thm 3.3
-and does not argue its last step, so it cannot be cited.
+and does not argue its last step.
 
 **Proof** (left modules unless said otherwise).
 1. `R` is semilocal (`FPFKaschSemilocal.semilocal`), the opposite-sided Kasch condition makes it left self-injective; Utumi (`T_217`, mirrored) makes it

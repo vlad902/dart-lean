@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.FPF.FPFUniformComponents
-public import DartLean.Slop.QuasiFrobenius.DualRing
+public import DartLean.Slop.FPF.FPFUniformComponents -- shake: keep
+public import DartLean.Slop.QuasiFrobenius.DualRing -- shake: keep
 
 @[expose] public section
 

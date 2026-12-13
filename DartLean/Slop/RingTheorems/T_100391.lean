@@ -20,7 +20,7 @@ theorem isGrothendieckRing_of_isArtinianRing (R : Type u) [CommRing R] [IsArtini
     IsGrothendieckRing R :=
   (isGrothendieckRing_iff_isGRing R).mpr inferInstance
 
-/-- **T_100391** (not a DaRT `LOG` id; the proposed row is `T_100391/LOG.yaml`): *"ring is
+/-- **T_100391**: *"ring is
 commutative AND ring is Artinian on the left and right `===>` ring is Grothendieck."*
 
 Source: the Stacks Project, Tag 07QS (a Noetherian complete local ring is excellent, in

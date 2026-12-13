@@ -33,9 +33,7 @@ cogenerated) and `J = J(R)`.
 4. A semiprimary left Noetherian ring is left Artinian (Hopkins–Levitzki,
    `IsSemiprimaryRing.isNoetherian_iff_isArtinian`).
 
-Literature: the semiprimary step is this project's own argument.
-No source stating this rule is known among the Colby–Rutter / Harada-type QF-3 hereditary
-results, so it is uncited.
+No published source is known; the semiprimary step is this project's own argument.
 
 The hypotheses are sharp: semihereditary (R) instead of hereditary (R) fails, and the right-hand
 conclusion fails (`[[ℝ, ℝ], [0, ℚ]]` is left finitely cogenerated, right hereditary, left Artinian

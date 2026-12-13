@@ -19,8 +19,8 @@ variable {R : Type u} [Ring R]
 **Handedness.** This is the one rule whose hypothesis and conclusion carry
 *opposite* DART sides: `PROP_000082` (perfect) has side code `2` ("on the left") and
 `PROP_000177` (semi-Artinian) side code `3` ("on the right"). `.right := toPred Rᵐᵒᵖ`
-mechanically, so side `2` is this repo's `.left` and side `3` is `.right` directly (see the
-corrected note in `T_417`'s docstring): the faithful transcription is `P_82.left R → P_177.right R`,
+mechanically, so side `2` is this repo's `.left` and side `3` is `.right` directly (see
+`T_417`'s docstring): the faithful transcription is `P_82.left R → P_177.right R`,
 proved below as `T_551` from the mirror `T_551_mirror : P_82.right R → P_177.left R`.
 
 This is not cosmetic — it is forced by the mathematics. `P_82`'s T-nilpotence conjunct (`P_97`)

@@ -10,10 +10,10 @@ universe u v
 
 /-! # The universal property of the differential polynomial ring `k[x; d]`
 
-`DartLean/Slop/OreExtension/DifferentialPolynomial.lean` builds `k[x; d]` (`DiffPoly d`) from scratch, without
-a universal property.  This file supplies it: for a ring hom `f : k →+* S` and an element `Y : S`
-with `Y · f(a) = f(a) · Y + f(d a)`, there is a unique ring hom `k[x; d] →+* S` extending `f` and
-sending `x ↦ Y` (`DiffPoly.lift`, `DiffPoly.ringHom_ext`).
+`DartLean/Slop/OreExtension/DifferentialPolynomial.lean` constructs `k[x; d]` (`DiffPoly d`)
+directly, without a universal property.  This file supplies it: for a ring hom `f : k →+* S` and
+an element `Y : S` with `Y · f(a) = f(a) · Y + f(d a)`, there is a unique ring hom
+`k[x; d] →+* S` extending `f` and sending `x ↦ Y` (`DiffPoly.lift`, `DiffPoly.ringHom_ext`).
 
 The proof is the usual one: `Σ aₙ xⁿ ↦ Σ f(aₙ) Yⁿ` is additive, intertwines left multiplication by
 a constant `a` with `f(a) · -` and left multiplication by `x` (the operator `Xop d`) with `Y · -`

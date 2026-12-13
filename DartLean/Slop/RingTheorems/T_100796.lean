@@ -11,8 +11,8 @@ namespace DartLean
 
 /-! # `T_100796` — right V ∧ left ACC on principal ideals ⟹ right nonsingular
 
-**Proof** (this project's own; a search of the held V-ring / fully idempotent literature found no
-source).  Let `R` be right V and `z ∈ Z_r(R)` (right singular ideal, two-sided).  Full right
+**Proof** (this project's own; no published source is known).  Let `R` be right V and
+`z ∈ Z_r(R)` (right singular ideal, two-sided).  Full right
 idempotence gives, for each `x ∈ Z_r`, some `x' ∈ RxR ⊆ Z_r` with `x = x x'`.  Iterating from
 `w₀ = z` gives `wₙ = wₙ wₙ₊₁` with all `wₙ ∈ Z_r`, so `R w₀ ⊆ R w₁ ⊆ ⋯`.  By ACC on principal
 left ideals some `R wₙ₊₁ = R wₙ`, i.e. `wₙ₊₁ = a wₙ`, whence `wₙ₊₁² = a wₙ wₙ₊₁ = a wₙ = wₙ₊₁`.  An

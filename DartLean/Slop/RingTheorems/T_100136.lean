@@ -98,7 +98,7 @@ end T_100136Aux
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100136, strengthened** (not a DaRT `LOG` id; rule in `T_100136/LOG.yaml`): Goodearl,
+/-- **T_100136, strengthened**: Goodearl,
 *Ring Theory: Nonsingular Rings and Modules*, Exercise 1.10 — a semiprime ring with essential
 right socle is nonsingular on both sides; moreover its left socle is essential too. -/
 @[dart_ring_theorem]

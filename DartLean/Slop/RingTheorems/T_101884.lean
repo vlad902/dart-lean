@@ -1,8 +1,14 @@
 module
 
 public import DartLean.Slop.RingProperties.P_179.Elementwise
-public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.RingProperties.P_1.Def
+public import DartLean.Slop.RingTheorems.T_460
+public import Mathlib.CategoryTheory.Category.Init
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Data.Rat.Floor
+public import Mathlib.Data.Sym.Sym2.Init
+public import Mathlib.Tactic.Continuity.Init
+public import Mathlib.Tactic.NormNum.GCD
 
 @[expose] public section
 

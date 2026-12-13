@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_96.Def
-public import DartLean.Slop.RingProperties.P_97.Def
 public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.Distributive.Distributive

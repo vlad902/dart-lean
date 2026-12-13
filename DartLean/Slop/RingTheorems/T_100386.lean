@@ -59,7 +59,7 @@ end T100386
 
 open T100386 UCPrufer
 
-/-- **T_100386** (not a DaRT `LOG` id; the proposed row is `T_100386/LOG.yaml`): *"ring is almost
+/-- **T_100386**: *"ring is almost
 Dedekind domain `===>` ring is J-1 AND ring is universally catenary."*
 
 **Source.** A. Bouvier, D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*,

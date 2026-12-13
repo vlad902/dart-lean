@@ -28,11 +28,10 @@ The classical proof (Lam, *Lectures on Modules and Rings*, §15) runs: (1) left 
 Artinian (Faith), then (2) the double-annihilator correspondence between left and right ideals of
 an Artinian self-injective ring, then (3) transporting Noetherian-ness/self-injectivity to the
 right side, the input for which is the left Kasch condition (the Nakayama permutation, proved in
-`DartLean/Slop/Injectivity/NakayamaPermutation.lean`). All of it is formalized; nothing here is conditional
-any more:
+`DartLean/Slop/Injectivity/NakayamaPermutation.lean`). The pieces are:
 
 * `isArtinianRing_of_isSemiprimaryRing` — the Hopkins–Levitzki half of step (1): a left QF ring
-  is left Artinian as soon as it is semiprimary. **Faith's theorem itself is now proved below**
+  is left Artinian as soon as it is semiprimary. **Faith's theorem itself is proved below**
   (`isSemiprimaryRing_of_injective`, see the `Faith` section), so step (1) is complete: a left
   Noetherian, left self-injective ring is semiprimary, hence left Artinian.
 * `exists_eq_mul_of_leftAnn_le` / `leftAnn_le_iff_exists_eq_mul` — the elementwise core of
@@ -51,7 +50,7 @@ any more:
   `r(l(T)) = T` for every *finitely generated* right ideal `T` (Nicholson–Yousif, Lemma 1.1),
   by induction from the two identities above.
 * `leftAnnihilator` / `exists_fin_leftAnn_eq` / `exists_sum_of_leftAnn_le_of_isArtinianRing` — the rest
-  of step (2), **conditional on `IsArtinianRing R`** (i.e. on the missing Faith's theorem): DCC
+  of step (2), **conditional on `IsArtinianRing R`**: DCC
   on left ideals makes every left annihilator finitely determined, whence `r(l(T)) = T` for
   *all* right ideals `T`.
 * `isNoetherianRing_op_of_isArtinianRing` — the `IsNoetherianRing Rᵐᵒᵖ` half of step (3),
@@ -74,8 +73,8 @@ any more:
   lemmas named here are its `inj`/`kasch` instances, and `T_79`/`T_80` are the other consumer.
 * `exists_ne_zero_mul_self_of_isIdempotentElem` / `kasch_of_forall_jacobson_mul_eq_zero` — the
   left Kasch condition itself, reduced to the socle inclusion `Soc(R_R) ⊆ Soc(_R R)`
-  (`xJ = 0 → Jx = 0`) — an alternative route, superseded by the Nakayama permutation below, but
-  kept because the reduction is of independent interest: lift the idempotent splitting off `m/J`
+  (`xJ = 0 → Jx = 0`) — an alternative route to the Nakayama permutation below, of independent
+  interest: lift the idempotent splitting off `m/J`
   in the semisimple ring `R ⧸ J` along the nilpotent ideal `J`, and take the last nonzero term of
   `eR ⊇ eJ ⊇ eJ² ⊇ ⋯`.
 * `exists_ne_zero_forall_mul_eq_zero` — the left Kasch condition itself, delegated to

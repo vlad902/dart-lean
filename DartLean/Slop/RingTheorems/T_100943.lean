@@ -30,14 +30,11 @@ namespace DartLean
    universally catenary (`UCPrufer.isUniversallyCatenaryRing_of_locallyChain`), packaged as
    `JacobsonUC.isUniversallyCatenaryRing_of_distrib_of_minimal_or_maximal`.
 
-This avoids Brandal's full classification (LNM 723, Main Thm 9.1) and the reduction to the reduced
-quotients `R ⧸ Q`; `R` need not be reduced.  The proof shows more: a Jacobson FGC ring has Krull
-dimension `≤ 1`.
+`R` need not be reduced.  The proof shows more: a Jacobson FGC ring has Krull dimension `≤ 1`.
 
-**Literature.**  No published source states the rule (`citation: []`): we searched DaRT's
-publications (Brandal, Vámos, Shores–Wiegand) and A. Bouvier, D. E. Dobbs, M. Fontana,
-*Universally catenarian integral domains*, Adv. Math. 72 (1988) 211–238, whose theorems (e.g.
-locally finite-dimensional Prüfer domains are universally catenarian) concern domains only.
+**Literature.**  No published source states the rule (`citation: []`).  The theorems of A. Bouvier,
+D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math. 72 (1988) 211–238
+(e.g. locally finite-dimensional Prüfer domains are universally catenarian) concern domains only.
 -/
 
 namespace T100943
@@ -69,9 +66,9 @@ theorem isUniversallyCatenaryRing [IsJacobsonRing R] (hR : IsFGCRing R) :
 
 end T100943
 
-/-- **T_100943** (not a DaRT `LOG` id; the proposed row is `T_100943/LOG.yaml`): *"ring is
+/-- **T_100943** (`T_100943/LOG.yaml`): *"ring is
 Jacobson AND ring is FGC `===>` ring is universally catenary."*  See the
-module docstring for the proof (no citation: no published source found). -/
+module docstring for the proof. -/
 @[dart_ring_theorem]
 theorem T_100943 {R : Type u} [Ring R] (h : P_125 R ∧ P_168 R) : P_132 R := by
   obtain ⟨⟨hc, hjac⟩, ⟨_, hfgc⟩⟩ := h

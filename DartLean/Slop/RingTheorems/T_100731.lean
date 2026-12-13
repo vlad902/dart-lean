@@ -32,9 +32,10 @@ A nontrivial valuation ring (`PreValuationRing`, zero-divisors allowed) is local
 principal, so `μ(𝔪) ≤ 1`.  Only left Noetherianity is used (the ring is commutative anyway).
 `Nontrivial R` is DaRT's standing assumption (the zero ring is a valuation ring but not local).
 
-**Citation search.**  Matsumura, *Commutative Ring Theory*, Thm. 21.2 and Bruns–Herzog,
+**Citation.**  Matsumura, *Commutative Ring Theory*, Thm. 21.2 and Bruns–Herzog,
 *Cohen–Macaulay Rings*, Thm. 2.3.3 characterize complete intersections, from which this follows via
-Cohen's structure theorem, but neither states the rule; no source found, so `citation: []`.
+Cohen's structure theorem, but neither states the rule; no published source is known
+(`citation: []`).
 -/
 
 namespace EmbDimOneCI

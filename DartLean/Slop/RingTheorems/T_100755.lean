@@ -25,9 +25,9 @@ namespace DartLean
 
 Only "complete and separated" is used, which is exactly `P_143`.
 
-**Citation.**  None for the combination: Stacks 05GH covers step 3 only, and a search of Stacks'
-J-2 sections, Matsumura and DaRT's publications found no statement for J-2 rings without a
-Noetherian hypothesis (the literal `P_134`); steps 1–2 are this project's. -/
+**Citation.**  None known for the combination: Stacks 05GH covers step 3 only, and no source
+states the rule for J-2 rings without a Noetherian hypothesis (the literal `P_134`); steps 1–2 are
+this project's own. -/
 
 /-- **`T_100755`**: complete local ∧ J-2 ⟹ Noetherian (both sides). -/
 @[dart_ring_theorem]

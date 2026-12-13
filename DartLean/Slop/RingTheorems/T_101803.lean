@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101802
 public import DartLean.Slop.RingProperties.P_176.Def
+public import DartLean.Slop.NCAdicCompletion.Op
 
 @[expose] public section
 
@@ -48,15 +49,15 @@ theorem T_101803 : P_29 R ∧ P_91.left R ∧ P_176.right R → P_178 R := by
       obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hDJbot
       exact hDmin x (hDH (hDJle hx)) hx0 (D * J)
         (fun y hy r => Ideal.mul_mem_right r (D * J) hy) hx
-    let Dop : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal D
-    let Jop : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal J
+    let Dop : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal' D
+    let Jop : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal' J
     have hDop : Dop ≠ ⊥ := by
       intro h
       have hD0 : D = ⊥ := by
         ext x
         constructor
         · intro hx
-          have hxop : op x ∈ Dop := NCAdicCompletion.mem_opIdeal.mpr hx
+          have hxop : op x ∈ Dop := NCAdicCompletion.mem_opIdeal'.mpr hx
           have hzero : (op x : Rᵐᵒᵖ) = 0 := by simpa [h] using hxop
           exact (by simpa using congrArg unop hzero)
         · intro hx
@@ -81,7 +82,7 @@ theorem T_101803 : P_29 R ∧ P_91.left R ∧ P_176.right R → P_178 R := by
       intro q hq d hd
       have hqop : q ∈ Ring.jacobson (Rᵐᵒᵖ) := by
         exact TauCeti.Ring.op_mem_jacobson_mulOpposite_iff.mpr
-          (NCAdicCompletion.mem_opIdeal.mp (by simpa [Jop] using hq))
+          (NCAdicCompletion.mem_opIdeal'.mp (by simpa [Jop] using hq))
       have hz := Module.mem_annihilator.mp (hJann hqop)
         (Submodule.Quotient.mk ⟨d, hd⟩)
       have hz' : (Submodule.Quotient.mk ((q • (⟨d, hd⟩ : Dop)) : Dop) : Dop ⧸ N') = 0 := by
@@ -93,9 +94,9 @@ theorem T_101803 : P_29 R ∧ P_91.left R ∧ P_176.right R → P_178 R := by
       exact hmemN
     have hDopEq : Dop = Jop * Dop := by
       calc
-        Dop = NCAdicCompletion.opIdeal (D * J) := by simp [Dop, hDJ]
+        Dop = NCAdicCompletion.opIdeal' (D * J) := by simp [Dop, hDJ]
         _ = Jop * Dop := by
-          simpa [Jop, Dop] using (NCAdicCompletion.opIdeal_mul D J)
+          simpa [Jop, Dop] using (NCAdicCompletion.opIdeal'_mul D J)
     have hDopLeN : Dop ≤ N := hDopEq ▸ hJDop
     exact False.elim (hNne (le_antisymm hND hDopLeN))
 

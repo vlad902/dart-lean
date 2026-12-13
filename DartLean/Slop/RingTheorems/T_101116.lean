@@ -18,7 +18,7 @@ namespace DartLean
 
 /-! # `T_101116` — left principally injective ∧ left Kasch ∧ semilocal ⟹ right finitely cogenerated
 
-**Citation.**  None for the semilocal case.
+**Citation.**  No published source is known for the semilocal case.
 The semiperfect case is the mirror of W. K. Nicholson, M. F. Yousif, *Principally injective
 rings*, J. Algebra 174 (1995) 77–93, Lemma 2.3 / Theorem 2.4, whose proof uses idempotents of `R`
 and so does not cover semilocal rings; this is this project's own proof.  Step 2 below is the

@@ -36,8 +36,7 @@ theorem T_100035 [Nontrivial R] : P_5 R ↔ loewyLengthLeft R = 1 := by
   rw [loewyLengthLeft_eq_one_iff]
   exact ⟨fun h => ⟨h, ‹_›⟩, And.left⟩
 
-/-- The right-handed mirror of `T_100035` that DaRT's `compile_rules` generates from
-`symmetric: false`: *"ring is semisimple `<==>` has Loewy length 1 on the right."* Sound because
+/-- The right-handed mirror of `T_100035` that DaRT generates from `symmetric: false`: *"ring is semisimple `<==>` has Loewy length 1 on the right."* Sound because
 `P_5` is a `SymmetricRingProperty`. -/
 theorem T_100035_op [Nontrivial R] : P_5 R ↔ loewyLengthRight R = 1 := by
   rw [loewyLengthRight_eq_one_iff]

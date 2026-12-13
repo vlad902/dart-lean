@@ -13,7 +13,7 @@ variable {R : Type u} [Ring R]
 
 /-- *"ring is top simple `===>` ring is compressible."*
 
-**Citation.**  No published source for the rule was found (`citation: []`).  The key step is the
+**Citation.**  No published source is known (`citation: []`).  The key step is the
 Morita invariance of the centre, T. Y. Lam, *Lectures on Modules and Rings* (GTM 189, 1999),
 (18.41)–(18.42), applied to the bimodule `ₑᵣₑ(eR)_R` of a full idempotent `e` (Example (18.30));
 the same computation appears in the proof of S. K. Berberian, *Baer Rings and Baer \*-Rings*, 3.26.

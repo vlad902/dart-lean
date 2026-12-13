@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_101232` — principal ideal ring (left) ∧ reversible ⟹ symmetric
 
-**Proof.**  Elementary; no literature source found (DaRT's publications were searched).
+**Proof.**  Elementary; no literature source is known.
 1. *Decomposition.*  Reversible ⟹ NI (`T_179`, `T_195`, `T_147`), so
    `R ≃+* ∏ R ⧸ I i` with each factor a reversible left principal ideal ring carrying a nilpotent
    completely prime ideal `Q` (`PIRNIDecomposition.exists_decomposition`).  Symmetric passes to
@@ -25,8 +25,7 @@ namespace DartLean
    `x y z = 0 ↔ ℓ(x) + ℓ(y) + ℓ(z) > m`, a condition independent of the order of the factors.
 
 The mirror (right PIR ∧ reversible ⟹ symmetric) follows since reversible and symmetric are
-self-dual.  Semicommutative, NI, 2-primal or Abelian in place of reversible clash with DaRT's
-ring table.
+self-dual.
 -/
 
 namespace PIRNilDomain

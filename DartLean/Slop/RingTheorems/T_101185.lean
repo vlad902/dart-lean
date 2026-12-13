@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_101185` — left Artinian ∧ left P-injective ∧ PI ⟹ right CS
 
-**Literature.**  None found for the statement; this is the project's own proof.  It uses
+**Literature.**  No published source is known; the proof is this project's own.  It uses
 I. Kaplansky, *Rings with a polynomial identity*, Bull. Amer. Math. Soc. 54 (1948) 575–580
 (a primitive PI ring, in particular a PI division ring, is finite-dimensional over its centre).
 

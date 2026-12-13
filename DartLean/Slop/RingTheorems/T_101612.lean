@@ -153,8 +153,8 @@ theorem symmetry_mul_cp_le_mul_maximal (hd : P_104.left R) {m : Ideal R} (hm : m
 
 /-- A two-sided maximal left ideal gives a maximal left ideal of the opposite ring. -/
 theorem opposite_isMaximal {J : Ideal R} [J.IsTwoSided] (hJ : J.IsMaximal) :
-    (_root_.NCAdicCompletion.opIdeal J).IsMaximal := by
-  refine ⟨⟨_root_.NCAdicCompletion.opIdeal_ne_top hJ.ne_top, fun L hL => ?_⟩⟩
+    (_root_.NCAdicCompletion.opIdeal' J).IsMaximal := by
+  refine ⟨⟨_root_.NCAdicCompletion.opIdeal'_ne_top hJ.ne_top, fun L hL => ?_⟩⟩
   obtain ⟨x, hx, hxJ⟩ := not_le_iff_exists_mem_notMem.mp (not_le_of_gt hL)
   obtain ⟨r, hr⟩ := exists_mul_sub_one_mem hJ (show x.unop ∉ J from hxJ)
   have hp : ∀ {a b : R}, a * b ∈ J → a ∈ J ∨ b ∈ J :=
@@ -164,7 +164,7 @@ theorem opposite_isMaximal {J : Ideal R} [J.IsTwoSided] (hJ : J.IsMaximal) :
     rw [show (1 - x.unop * r) * x.unop = x.unop * (1 - r * x.unop) by noncomm_ring]
     exact J.mul_mem_left x.unop hr)).resolve_right hxJ
   apply (Ideal.eq_top_iff_one _).mpr
-  have hmem : 1 - op r * x ∈ L := hL.le (show 1 - op r * x ∈ _root_.NCAdicCompletion.opIdeal J from hr')
+  have hmem : 1 - op r * x ∈ L := hL.le (show 1 - op r * x ∈ _root_.NCAdicCompletion.opIdeal' J from hr')
   simpa using L.add_mem hmem (L.mul_mem_left (op r) hx)
 
 /-- In a left quasi-duo, left semi-Noetherian ring, for each nonzero left ideal N
@@ -212,21 +212,21 @@ theorem symmetry_mul_cp_eq_bot (hd : P_104.left R) (hsn : P_176.right R) (hqd : 
     symmetryKernel R * cpIntersection R = ⊥ := by
   let N := symmetryKernel R * cpIntersection R
   by_contra hN
-  have hNo : _root_.NCAdicCompletion.opIdeal N ≠ ⊥ := by
+  have hNo : _root_.NCAdicCompletion.opIdeal' N ≠ ⊥ := by
     intro he
     apply hN
     exact eq_bot_iff.mpr (fun x hx => by
-      have ho : op x ∈ _root_.NCAdicCompletion.opIdeal N := hx
+      have ho : op x ∈ _root_.NCAdicCompletion.opIdeal' N := hx
       rwa [he, Ideal.mem_bot, ← op_zero, op_inj] at ho)
   obtain ⟨J, hJ, hNJ⟩ := exists_maximal_mul_not_le hqd hsn hNo
   have : J.IsTwoSided := ⟨fun b ha => hqd J hJ _ ha b⟩
-  let m := (_root_.NCAdicCompletion.opIdeal J).comap (RingEquiv.opOp R)
+  let m := (_root_.NCAdicCompletion.opIdeal' J).comap (RingEquiv.opOp R)
   have := opposite_isMaximal hJ
   have hm : m.IsMaximal := Ideal.comap_isMaximal_of_equiv (RingEquiv.opOp R)
   apply hNJ
   have hle : N ≤ N * m := symmetry_mul_cp_le_mul_maximal hd hm
-  have ho : _root_.NCAdicCompletion.opIdeal m = J := by ext x; rfl
-  rw [← ho, ← _root_.NCAdicCompletion.opIdeal_mul]
+  have ho : _root_.NCAdicCompletion.opIdeal' m = J := by ext x; rfl
+  rw [← ho, ← _root_.NCAdicCompletion.opIdeal'_mul]
   exact fun _ hx => hle hx
 
 end DartLean.DistributiveSemiNoetherian

@@ -59,14 +59,14 @@ theorem isUniversallyCatenaryRing_of_hereditary {R : Type u} [CommRing R]
 
 end T100485
 
-/-- **T_100485** (not a DaRT `LOG` id; the proposed row is `T_100485/LOG.yaml`): *"ring is
+/-- **T_100485**: *"ring is
 commutative AND ring is hereditary on the left `===>` ring is universally catenary."*
 
-**No published source (`citation: []`).** We found no reference stating the rule. The sketch (each `R_p` is a DVR or a field, hence Noetherian CM; Matsumura, *Commutative Ring
-Theory*, Thm 17.9) does not literally apply, since `R` itself need not be Noetherian and
-Matsumura's universal catenarity is a Noetherian notion; A. Bouvier, D. E. Dobbs, M. Fontana,
-*Universally catenarian integral domains*, Adv. Math. 72 (1988), the source of `T_100386`, covers
-only domains (where a hereditary ring is Dedekind).
+**No published source (`citation: []`).** The natural argument (each `R_p` is a DVR or a field,
+hence Noetherian CM; Matsumura, *Commutative Ring Theory*, Thm 17.9) does not literally apply,
+since `R` itself need not be Noetherian and Matsumura's universal catenarity is a Noetherian
+notion; A. Bouvier, D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math.
+72 (1988), the source of `T_100386`, covers only domains (where a hereditary ring is Dedekind).
 
 **Proof here.** Each `R_p` is a local PID (no Kaplansky needed:
 `ExcellenceRulesBasic.isPrincipal_of_isLocalRing_of_hereditary`), so `R` has Krull dimension

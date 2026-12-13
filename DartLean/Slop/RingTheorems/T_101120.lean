@@ -29,7 +29,7 @@ The left fir case is `MaxRingPRU.isSimpleRing_of_free_left`, the right fir case
 not the unique-rank (IBN) clause, except to get `Nontrivial R` — and max on *either* side suffices
 (`MaxRingPRU.isSimpleRing_of_free_left`).  It generalizes `LOG_000392` (principal left ideal domain
 ∧ left max ⟹ simple).  Projective ideals do not suffice (a hereditary max domain need not be
-simple).  No literature source is known; this project's own proof.
+simple).  No published source is known; the proof is this project's own.
 
 The mirror `T_101120_right` has max ring on the right.
 -/

@@ -16,10 +16,10 @@ Ore ring on the right".  Right distributivity, used below, follows: left distrib
 quasi-duo (`T_100232`, mirrored), and right Bezout ∧ left quasi-duo ⟹ right distributive
 (`T_100282`).
 
-**Proof** (this project's own; no literature source found: Tuganbaev, *Semidistributive Modules
-and Rings*, Kluwer 1998, proves the Ore condition for distributive rings only under annihilator
-chain conditions (9.28, 9.31) or when the non-regular elements form one completely prime ideal
-(9.30(2), 9.38); Brungs 1976, Marks 2019 (annelidan distributive Bezout rings) were also checked).
+**Proof** (this project's own; no published source is known).  Tuganbaev, *Semidistributive
+Modules and Rings*, Kluwer 1998, proves the Ore condition for distributive rings only under
+annihilator chain conditions (9.28, 9.31) or when the non-regular elements form one completely
+prime ideal (9.30(2), 9.38).
 Stated left-handed in `DistributiveBezoutHelpers`.
 
 1. *Completely prime ideal of zero-divisors* (`exists_isCPSet_of_mul_eq_zero'`).  In a right

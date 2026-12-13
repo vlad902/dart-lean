@@ -23,7 +23,7 @@ namespace DartLean
    ideal `I` lies in some maximal `M`, so it kills `R ⧸ M`, hence `R ⧸ M'`, so `I ⊆ M'`.  Thus
    every proper two-sided ideal lies in `J(R)`, i.e. `R ⧸ J(R)` is simple.
 
-By-product: a subdirectly irreducible left Kasch ring has a unique simple left module up to
+Also: a subdirectly irreducible left Kasch ring has a unique simple left module up to
 isomorphism.  The stronger conclusion "semilocal" fails (DaRT `RING_56ᵒᵖ`).  Our own argument.
 -/
 

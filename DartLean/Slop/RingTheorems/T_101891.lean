@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Injectivity.ReversibleMininjective
 public import DartLean.Slop.RingProperties.P_104.Def
+public import DartLean.RingProperties.P_35.Def
 
 @[expose] public section
 

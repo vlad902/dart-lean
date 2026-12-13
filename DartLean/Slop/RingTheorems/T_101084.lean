@@ -12,8 +12,8 @@ namespace DartLean
 
 /-! # `T_101084` — left co-Hopfian ∧ semiprimitive ⟹ left nonsingular
 
-**Proof** (this project's own; a search of the held co-Hopfian and singular-ideal literature
-found no source).  Let `R` be left co-Hopfian (`P_83`: `l(x) = 0 ⟹ x` a unit) and let
+**Proof** (this project's own; no published source is known).  Let `R` be left co-Hopfian
+(`P_83`: `l(x) = 0 ⟹ x` a unit) and let
 `Z = Z_l(R) = {z | l(z) essential}`, a two-sided ideal.
 1. For `w ∈ Z`, `l(1 - w) = 0`: if `y (1 - w) = 0` then `y = y w`, and `R y ∩ l(w) = 0` with `l(w)`
    essential forces `y = 0` (`VRingRightNonsingular.eq_zero_of_mul_one_sub_eq_zero`).

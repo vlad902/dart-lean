@@ -5,7 +5,6 @@ public import DartLean.Slop.Rings.R_54.NotBaer
 public import DartLean.Slop.Rings.R_54.Properties
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_81.Meta
-public import DartLean.Slop.Injectivity.FIInjective
 public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section

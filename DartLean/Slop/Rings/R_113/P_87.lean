@@ -103,7 +103,7 @@ theorem exists_low {y : Coord} (hq : qq y ≠ 0) (x : Coord) :
     | (rw [← hdXq]; exact degree_modByMonic_lt _ hXm)
     | (rw [← hdq]; exact degree_modByMonic_lt _ hm)
 
-/-- **Lemma A.** A right ideal containing an element `y` with `Q y ≠ 0` is finitely generated. -/
+/-- A right ideal containing an element `y` with `Q y ≠ 0` is finitely generated. -/
 theorem fg_of_mem_qq_ne {J : Ideal Coordᵐᵒᵖ} {y : Coord} (hy : op y ∈ J) (hq : qq y ≠ 0) :
     J.FG := by
   set T : Set Coordᵐᵒᵖ := {Z | Z ∈ J ∧ unop Z ∈ LowSet (qq y).natDegree} with hT
@@ -126,7 +126,7 @@ theorem fg_of_mem_qq_ne {J : Ideal Coordᵐᵒᵖ} {y : Coord} (hy : op y ∈ J)
     exact Submodule.add_mem _ (Submodule.subset_span (Set.mem_insert_of_mem _ hmem))
       (Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_insert _ _)))
 
-/-- **Lemma B.** A finitely generated right ideal whose generators all have `Q = 0` is finite. -/
+/-- A finitely generated right ideal whose generators all have `Q = 0` is finite. -/
 theorem finite_of_fg_qq_zero {J : Ideal Coordᵐᵒᵖ} (hJ : J.FG)
     (hq : ∀ Z ∈ J, qq (unop Z) = 0) : (J : Set Coordᵐᵒᵖ).Finite := by
   obtain ⟨S, hS⟩ := hJ

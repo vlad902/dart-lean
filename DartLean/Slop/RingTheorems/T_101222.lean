@@ -18,8 +18,7 @@ ideals `R xⱼ uⱼ` are nonzero (`xⱼ uⱼ pⱼ = xⱼ ≠ 0`) and independent
 `pᵢ`).  So an infinite independent family of right ideals yields arbitrarily long independent
 families of left ideals, against finite left uniform dimension.
 
-Citation: none found (DaRT's publications and the held texts were searched); the rule is this
-project's.
+Citation: none; the proof is this project's own.
 -/
 
 variable {R : Type u} [Ring R]

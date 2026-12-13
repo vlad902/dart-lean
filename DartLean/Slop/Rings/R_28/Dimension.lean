@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Rings.R_28.Def
-public import DartLean.Slop.OreExtension.DiffPolyUniformDimension
 public import DartLean.Slop.RingTheorems.T_571
 public import Mathlib.Algebra.CharZero.Infinite
 public import Mathlib.Algebra.Order.Field.Power
@@ -10,7 +9,6 @@ public import Mathlib.Data.EReal.Inv
 public import Mathlib.Topology.Algebra.InfiniteSum.Order
 public import Mathlib.Topology.MetricSpace.Bounded
 public import DartLean.Slop.ChainConditions.UdimRingEquiv
-public import DartLean.Slop.OreExtension.DSimpleSemiprime
 public import DartLean.Slop.OreExtension.DifferentialPolynomialSimple
 public import DartLean.Slop.OreExtension.DSimpleNonsingular
 

@@ -18,7 +18,7 @@ left ideals inside the simple socle `S`, so `R a = S = R a'` and `a' = c a`.  Th
 `x ∈ M'` for every `M'`, i.e. `x ∈ J(R)`.
 
 Both hypotheses are used on the same side.  Combined with T_100770 it also gives strongly connected
-and stably finite.  Uncited: own proof; no source found.
+and stably finite.  Uncited.
 -/
 
 variable {R : Type u} [Ring R]

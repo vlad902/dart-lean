@@ -42,7 +42,7 @@ theorem T_241_isNilpotent_of_mem_jacobson (R : Type*) [Ring R]
 
 /-- **Left Noetherian + π-regular ⟹ semiprimary.**
 
-The semisimple half is now proved: `R ⧸ J(R)` is left Noetherian, π-regular and *semiprimitive*,
+The semisimple half: `R ⧸ J(R)` is left Noetherian, π-regular and *semiprimitive*,
 hence semiprime, hence — by **Goldie's theorem** (`DartLean/Slop/ChainConditions/Goldie.lean`) — left nonsingular
 of finite left uniform dimension, in which every regular element is a unit (π-regularity), and
 therefore semisimple: `Goldie.isSemisimpleRing_of_jacobson_eq_bot_of_piRegular`.

@@ -18,7 +18,7 @@ annihilators of nonzero elements.  If `yt ≠ 0`, `c y t = 0` and `c y ≠ 0`, t
 contradicting maximality; so `l(yt) ⊆ l(y)`, and left P-injectivity (`r l(a) = aR`) gives
 `y ∈ ytR`.  Hence `yR` is a minimal right ideal.  This is Nicholson–Yousif, *Quasi-Frobenius
 Rings*, Lemma 8.6(2), with `x = 1`; that lemma assumes `R` right Noetherian but its proof uses only
-ACC on right annihilators.  Own proof (DaRT's publications were searched).
+ACC on right annihilators.
 
 `Nontrivial R` is needed (the zero ring is P-injective with ACC but has zero socle); DaRT assumes
 nontrivial rings.

@@ -15,11 +15,9 @@ namespace DartLean
 (`NoethSerial.exists_family_left`).  In an Abelian ring the `eᵢ` are central, so
 `eᵢ r eⱼ = r eᵢ eⱼ = 0` for `i ≠ j` (`SerialHelpers.block_of_P_40`), and the block criterion
 `SerialHelpers.isBezout_of_block` applies (here it reduces to: a f.g. left ideal `I` is
-`∑ R aᵢ` with `R aᵢ = I eᵢ` cyclic in the uniserial `R eᵢ`, and `I = R (∑ aᵢ)`).  No
-`Nontrivial` hypothesis is needed.
+`∑ R aᵢ` with `R aᵢ = I eᵢ` cyclic in the uniserial `R eᵢ`, and `I = R (∑ aᵢ)`).
 
-**Citation:** none (`citation: []`); same bounded search as `T_100566` (Puninski 2001,
-Warfield 1979, Tuganbaev 1998, Facchini 1998). -/
+**Citation:** none (`citation: []`). -/
 
 variable {R : Type u} [Ring R]
 

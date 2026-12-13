@@ -12,8 +12,8 @@ namespace DartLean
 
 /-! # `T_100920` — directly irreducible ∧ nonsingular ∧ McCoy ∧ nonzero socle ⟹ division ring
 
-**Proof.**  Elementary; a search of the held McCoy literature found no source, so this is the
-project's own argument.  A minimal left ideal `L` exists (nonzero left socle).  Left
+**Proof.**  Elementary; this is the project's own argument, and no published source is known.
+A minimal left ideal `L` exists (nonzero left socle).  Left
 nonsingularity gives an idempotent `e` with `R e` a minimal left ideal
 (`McCoyMinIdem.exists_idem_of_isLeftNonsingular`: `l(y)` is not essential for `0 ≠ y ∈ L`).  By
 `McCoyMinIdem.mul_comm_of_isAtom` `e` is central, so `e = 1` (directly irreducible), and `R = R e`

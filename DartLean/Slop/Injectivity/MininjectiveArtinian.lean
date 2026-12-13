@@ -1,9 +1,6 @@
 module
 
-public import DartLean.Slop.Injectivity.IkedaDuality
-public import DartLean.Slop.Injectivity.PInjectiveArtinian
 public import DartLean.Slop.Injectivity.MininjectiveSemiprimary
-public import DartLean.Slop.Injectivity.NYTheorem422
 public import DartLean.Slop.QuasiFrobenius.MininjectiveSemilocalSocle
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 public import DartLean.Slop.RingTheorems.T_80

@@ -10,7 +10,7 @@ namespace DartLean
 
 /-! # `T_101049` — left FPF ∧ left Kasch ∧ left quasi-duo ⟹ semilocal
 
-**Citation.**  None: this project's own proof.
+**Citation.**  None; no published source is known.
 
 **Proof.**
 1. `FPFKaschFT.finite_primSet` (see `T_101048`): a left FPF, left Kasch ring has

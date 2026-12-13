@@ -22,12 +22,10 @@ namespace DartLean
    `h = ph = 0`.  So `a = pa + q(1-p)a` with `B·pa = 0` and `C·q(1-p)a = 0`.
 
 Lean: `InjectivityHelpers.P_106_left_of_P_104_left_of_P_7`.  The conclusion side matters:
-`2:104 ∧ 0:7 ⟹ 3:106` clashes with DaRT's ring table (RING_111, R_100342).
+`2:104 ∧ 0:7 ⟹ 3:106` fails, as DaRT's `RING_111` and `R_100342` show.
 
-**Literature.**  Camillo–Nicholson–Yousif (*Ikeda–Nakayama rings*, J. Algebra 226 (2000)
-1001–1010, reproduced in Nicholson–Yousif, *Quasi-Frobenius Rings* §6.6–6.7) and Tuganbaev,
-*Semidistributive Modules and Rings* (1998) were searched; neither states this implication.  It
-is the project's own proof (it complements commutative Baer ⟹ IN).
+**Literature.**  No published source is known; the proof is this project's own (it complements
+commutative Baer ⟹ IN).
 -/
 
 variable {R : Type u} [Ring R]

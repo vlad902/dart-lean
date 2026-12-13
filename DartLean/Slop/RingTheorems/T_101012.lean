@@ -24,9 +24,7 @@ This contains the local rule "left chain ∧ nil radical ⟹ right P-injective"
 (`DistribPiReg.P_95_right_of_P_76_left_of_P_22`), since a left chain ring with nil radical is
 π-regular and left distributive.
 
-No citation: this project's own proof.  Searched Tuganbaev,
-*Rings Close to Regular* (2002) §32 and the distributive / P-injective papers held; none states
-it.
+No citation: this project's own proof.
 -/
 
 variable {R : Type u} [Ring R]

@@ -52,13 +52,6 @@ theorem p_105_iff_isUniformSubmodule_top :
 
 /-- *"ring is uniform on the left `<==>` has uniform dimension `1` on the left."*
 
-
-
-**Why it is worth adding.** 94 rings are recorded uniform on the left and only 10 have any
-`DIM_000006` row at all. All 10 rings with left uniform dimension `1` are recorded uniform, and
-all four rings carrying a non-`1` value (`$n$`, `$\Omega(n)$`, `4`) are recorded **not** uniform,
-so the rule is consistent with the table.
-
 **Citation.** Lam, *Lectures on Modules and Rings* (GTM 189), Definition (6.2) and the remark
 immediately following it, p. 209: *"It is easy to check from the definition that `u.dim M = 0` iff
 `M = 0`, and `u.dim M = 1` iff `M` is a uniform module."* (DaRT's own `PUB_000001`.) This is cited
@@ -69,19 +62,19 @@ so `= 1` says only that `R` has an **essential uniform** left ideal, and getting
 `IsUniformSubmodule.of_isEssentialIn`, not an unfolding.
 
 **Sides.** `PROP_000105` and `DIM_000006` are both `symmetric: false`, so the row is
-`symmetric: false` and sided `2`/`2`; the engine supplies the right-handed rule, which is this
-statement for `Rᵐᵒᵖ`. Per the project's left-handed convention `P_105.left R` is stated with
+`symmetric: false` and sided `2`/`2`; the right-handed rule is this statement for `Rᵐᵒᵖ`.
+Per the project's left-handed convention `P_105.left R` is stated with
 Mathlib's `Ideal R = Submodule R R`, the *left*-ideal lattice.
 
-**Strengthening.** Two, both flagged rather than silent:
+**Strengthening.** Two:
 
-* DaRT's proposal is already `variety: 1`, and the equivalence really does hold in both
-  directions with no extra hypothesis — in particular **no `HasFiniteUniformDimension R R` side
-  condition**, which the obvious route through `udim_eq_one_iff` would have forced. See
+* DaRT's proposal is already `variety: 1`, and the equivalence holds in both directions, in
+  particular with **no `HasFiniteUniformDimension R R` side condition**, which the obvious route
+  through `udim_eq_one_iff` would have forced. See
   `udim_eq_one_iff'` above: without finite uniform dimension `udim = ⊤`, so the value `1` already
   rules the infinite case out by itself.
-* `Nontrivial R` is *not* an extra hypothesis but part of `P_105`, and it is genuinely needed on
-  both sides: the zero ring satisfies DaRT's pairwise condition vacuously and has `udim = 0`. -/
+* `Nontrivial R` is part of `P_105` and is needed on both sides: the zero ring satisfies DaRT's
+  pairwise condition vacuously and has `udim = 0`. -/
 @[dart_ring_theorem]
 theorem T_100032 : P_105.left R ↔ udim R R = 1 :=
   p_105_iff_isUniformSubmodule_top.trans udim_eq_one_iff'.symm

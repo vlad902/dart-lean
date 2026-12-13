@@ -17,9 +17,9 @@ identity bounds the lengths of those factors uniformly. A nilpotent element ther
 uniform power in every maximal left ideal. Nilpotence of the radical yields a uniform bound
 in the ring, and the FI projection onto a finite torsion orbit gives strong π-regularity.
 The semiprime PI theorem for max rings then applies to the Jacobson quotient, and
-T-nilpotence lifts the max condition to the ring on both sides. No published source was found
-for the combined rule. The primitive-factor step is Kaplansky's *Rings with a polynomial
-identity*, Theorem 1.
+T-nilpotence lifts the max condition to the ring on both sides. No published source is known for
+the combined rule. The primitive-factor step is Kaplansky's *Rings with a polynomial identity*,
+Theorem 1.
 -/
 
 open P51

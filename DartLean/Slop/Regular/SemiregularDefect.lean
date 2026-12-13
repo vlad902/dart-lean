@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Regular.Semiregular
 public import DartLean.Slop.RingTheorems.T_132
 
-import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

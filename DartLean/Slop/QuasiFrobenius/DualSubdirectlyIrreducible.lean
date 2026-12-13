@@ -8,7 +8,7 @@ public import DartLean.Slop.RingProperties.P_178.Def
 
 @[expose] public section
 
-/-! # Top simple left dual rings are subdirectly irreducible once `l(J) ≠ 0` (T_100702, T_100703)
+/-! # Top simple left dual rings are subdirectly irreducible once `l(J) ≠ 0`
 
 Let `R ⧸ J` be a simple ring and `R` left dual (`l(r(L)) = L` for every left ideal `L`).
 
@@ -20,8 +20,8 @@ Let `R ⧸ J` be a simple ring and `R` left dual (`l(r(L)) = L` for every left i
    subdirectly irreducible (`P_178_of_P_29_of_P_91_left`).
 
 `l(J) ≠ 0` holds when the right socle is nonzero (a minimal right ideal `K` has `K J = 0` by
-Nakayama; T_100702) and when `J` is nilpotent (`Jⁿ⁻¹ ⊆ l(J)` for the least `n` with `Jⁿ = 0`, and
-`l(0) = R`; T_100703).
+Nakayama) and when `J` is nilpotent (`Jⁿ⁻¹ ⊆ l(J)` for the least `n` with `Jⁿ = 0`, and
+`l(0) = R`).
 -/
 
 universe u
@@ -74,7 +74,7 @@ theorem mem_jacobson_of_rightAnn (h29 : P_29 R) {I : TwoSidedIdeal R} (hI : I �
     calc a = a * z * ↑u⁻¹ := by rw [← hu', mul_assoc, Units.mul_inv, mul_one]
       _ = 0 := by rw [haz, zero_mul]
 
-/-- **Core of T_100702/T_100703.**  A top simple left dual ring with some `x ≠ 0`, `x J = 0` is
+/-- **Core of both versions.**  A top simple left dual ring with some `x ≠ 0`, `x J = 0` is
 subdirectly irreducible; `l(J)` is its monolith. -/
 theorem P_178_of_P_29_of_P_91_left (h29 : P_29 R) (h91 : P_91.left R) {x : R} (hx0 : x ≠ 0)
     (hx : ∀ j ∈ Ring.jacobson R, x * j = 0) : P_178 R := by
@@ -125,7 +125,7 @@ theorem exists_mul_jacobson_eq_zero_of_P_21 [Nontrivial R] (h21 : P_21 R) :
       rw [Submodule.pow_succ]; exact Ideal.mul_mem_mul hx hj
     rwa [hspec, Ideal.mem_bot] at this
 
-/-- **T_100702.** Top simple ∧ left dual ∧ nonzero right socle ⟹ subdirectly irreducible. -/
+/-- Top simple ∧ left dual ∧ nonzero right socle ⟹ subdirectly irreducible. -/
 theorem P_178_of_P_29_of_P_91_left_of_P_100_right (h29 : P_29 R) (h91 : P_91.left R)
     (h100 : P_100.right R) : P_178 R := by
   obtain ⟨x, hx0, hx⟩ := exists_mul_jacobson_eq_zero_of_P_100_right h100

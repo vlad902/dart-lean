@@ -12,7 +12,7 @@ public import DartLean.Slop.QuasiFrobenius.PIRPrimaryQF
 
 /-! # Left principal ideal rings that are right Bezout
 
-Engine of `T_101216` (a left PIR that is right Bezout is right CS).
+Core of `T_101216` (a left PIR that is right Bezout is right CS).
 
 * `P_85_right_of_isBezout_op` — **right Bezout ∧ finite left uniform dimension ⟹ finite right
   uniform dimension.**  If `x₀ R ⊕ ⋯ ⊕ x_{m-1} R = g R`, write `g = Σ xⱼ uⱼ` and `xᵢ = g pᵢ`;
@@ -30,7 +30,7 @@ Engine of `T_101216` (a left PIR that is right Bezout is right CS).
   - *Step D*: for `c̄` regular, `w = c b w` (Step A), so `1 - c b ∈ W`: every regular element of
     `B ⧸ W` is a unit, `B ⧸ W` is semisimple (Goldie) and `B` is left Artinian.
 
-This avoids a Morita / quotient-division-ring argument by using elementwise steps.
+The proof uses elementwise steps instead of a Morita / quotient-division-ring argument.
 -/
 
 universe u

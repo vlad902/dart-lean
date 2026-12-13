@@ -15,16 +15,16 @@ namespace DartLean
 
 DART records `MP_1` (Morita invariance), `MP_2` (matrix rings), `MP_5` (finite products, via the
 generic `MP_5_of_MP_6` bridge), `MP_6` (**arbitrary** products, proved directly,
-`DartLean/Slop/Products/PiInjective.lean`), and `MP_8` (full-idempotent corner).  All five are now proved;
-`MP_2` and `MP_8` both come from `DartLean/Slop/Matrix/CornerMorita.lean`, and `MP_1` is then the generic
-`MP_1_of_MP_2_and_MP_8` bridge.
+`DartLean/Slop/Products/PiInjective.lean`), and `MP_8` (full-idempotent corner).  All five hold;
+`MP_2` and `MP_8` both come from `DartLean/Slop/Matrix/CornerMorita.lean`, and `MP_1` follows from
+the generic `MP_1_of_MP_2_and_MP_8` bridge.
 
 * `MP_6_P_80` is `DartLean.injective_pi`: unlike Noetherian/Artinian-ness, self-injectivity of a
   product does *not* need finiteness of the index — the coordinatewise Baer's-criterion extension
-  in `PiInjective.lean` works for an arbitrary index type. `MP_5_P_80` then comes for free via the
+  in `PiInjective.lean` works for an arbitrary index type. `MP_5_P_80` then follows via the
   generic `MP_5_of_MP_6` bridge.
-* `MP_8_P_80` is now proved, via `DartLean/Slop/Matrix/CornerMorita.lean`: for a **full** idempotent `e`
-  the functor `M ↦ e • M` really is an equivalence `ModuleCat R ≌ ModuleCat eRe`
+* `MP_8_P_80`, via `DartLean/Slop/Matrix/CornerMorita.lean`: for a **full** idempotent `e`
+  the functor `M ↦ e • M` is an equivalence `ModuleCat R ≌ ModuleCat eRe`
   (`Corner.equivalence`), so it preserves injective objects
   (`Functor.preservesInjectiveObjects_of_isEquivalence`); `R ∙ e` is a summand of the injective
   module `_R R`, and `Corner.spanIdealEquiv` identifies `e • (R ∙ e)` with `_eRe eRe`.

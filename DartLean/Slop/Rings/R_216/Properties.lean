@@ -7,8 +7,8 @@ public import DartLean.Slop.Rings.R_216.Def
 
 /-! # `R_216 = 𝔽₂[W, X, Y, Z]/(W, X, Y, Z)²`: ring-property facts
 
-Only `P_1` and `P_155` are recorded; the rest of the property table follows from these by the
-rule base. -/
+Only `P_1` and `P_155` are recorded; the remaining ring properties follow from these by the
+closure. -/
 
 namespace DartLean
 

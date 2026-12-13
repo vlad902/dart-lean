@@ -10,9 +10,7 @@ namespace DartLean
 
 /-! # Von Neumann regular rings are weakly clean
 
-`PROP_000014 ⟹ PROP_000053`.  This implication is **not** in DART's rule base (which only has
-`clean ⟹ weakly clean`), and it is what makes `PROP_000053` cheap for the regular rings in the
-database, `RING_000070` (Bergman's exchange-not-clean ring) among them.
+Von Neumann regular rings are weakly clean: `PROP_000014 ⟹ PROP_000053`.
 
 Reference: J. Šter, *Weakly clean rings*, J. Algebra **401** (2014) 1–12, Example 2.7(1)
 (π-regular rings are weakly clean) together with his Lemma 2.6.  For a *regular* element the two

@@ -37,7 +37,7 @@ Two points make the statement **uniformly true** rather than needing a side cond
   localizes a Dedekind domain to its fraction field.  Mathlib's `IsDedekindDomain` is *satisfied by
   fields* (`Ring.DimensionLEOne` is vacuous when the only prime is `⊥`, and a field is Noetherian,
   a domain, and integrally closed), so no case split is needed here and `MP_9 P_111` is true on the
-  nose.  Likewise `PROP_000111` is implied by `PROP_000054`, "field", in DART's rule base. -/
+  nose.  Likewise DART derives `PROP_000111` from `PROP_000054` ("field"). -/
 @[dart_metaproperty]
 theorem MP_9_P_111 : MP_9 P_111 := by
   dsimp [MP_9, P_111, RingProperty.left]

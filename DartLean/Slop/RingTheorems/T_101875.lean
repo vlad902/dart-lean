@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 public import DartLean.Slop.RingProperties.P_11.Def
-public import DartLean.Slop.Socle.Brauer
 
 @[expose] public section
 

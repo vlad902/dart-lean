@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_100684` — ¬IBN ∧ nonzero socle (right) ⟹ ¬ACC principal (right)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary, no literature source.
 Stated for left ideals (the theorem applies it to `Rᵐᵒᵖ`).  Let `W` be a minimal left ideal of a
 ring `R` without IBN and `H` the isotypic component of type `W` of `_R R` (a two-sided ideal).
 1. *`H` is not finitely generated*: otherwise `End_R(H)` is semisimple Artinian, so has IBN, and

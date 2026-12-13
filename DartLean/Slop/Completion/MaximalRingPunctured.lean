@@ -4,10 +4,8 @@ public import DartLean.Slop.Completion.MaximalRingDeep
 public import DartLean.Slop.Modules.CoherentRules
 public import DartLean.Slop.RingTheorems.T_520
 public import DartLean.Slop.Rings.R_130.ReducedIndependence
-public import DartLean.Slop.CommutativeAlgebra.NormalConnectedDomain
 public import DartLean.Slop.Excellence.RegularLocusCriterion
 public import DartLean.Slop.RingProperties.P_141.Def
-public import Mathlib.RingTheory.Ideal.KrullsHeightTheorem
 
 @[expose] public section
 

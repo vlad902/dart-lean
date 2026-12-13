@@ -1,8 +1,8 @@
 module
 
-public import Mathlib.RingTheory.Artinian.Module
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.Algebra.Module.LinearMap.End
+public import Mathlib.RingTheory.Artinian.Defs
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
 
 @[expose] public section
 

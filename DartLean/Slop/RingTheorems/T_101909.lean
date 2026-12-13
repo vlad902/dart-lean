@@ -2,10 +2,7 @@ module
 
 public import DartLean.Slop.CSContinuous.SemiperfectContinuous
 public import DartLean.Slop.RingProperties.P_79.Def
-public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.RingProperties.P_179.Def
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.RingTheory.SimpleModule.Basic
 
 @[expose] public section
 

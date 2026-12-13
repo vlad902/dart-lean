@@ -5,7 +5,6 @@ public import DartLean.Slop.CSContinuous.CSRegularClosureChain
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.RingProperties.P_110.Def
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.Annihilators.ArmendarizAbelian
 
 @[expose] public section

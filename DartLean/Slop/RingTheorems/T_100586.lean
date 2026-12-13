@@ -19,8 +19,7 @@ left ideals as right ideals via `DistributiveQuasiDuo.opIdeal` (same carrier, an
 preserving `⊥`, `⊤`, `⊓`, `⊔`) and pulls the summands back with
 `DuoTransfer.exists_opIdeal_eq_of_isCompl`.
 
-The side pairing matters: duo and the hypothesis on the *same* side do not suffice in general
-(there are ring-table clashes for the analogous same-side rows of CS and linear compactness).
+The side pairing matters: duo and the hypothesis on the *same* side do not suffice in general.
 No published source is known; the proof is this project's own.
 -/
 

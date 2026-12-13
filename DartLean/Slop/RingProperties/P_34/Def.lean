@@ -134,15 +134,15 @@ Minimal primes are `Minimal IsPrimeIdeal` and "completely prime" is Mathlib's `I
 on the underlying left ideal `P.asIdeal` (which carries an `IsTwoSided` instance), so the only
 notion defined here is `IsPrimeIdeal` — see its docstring for why `Ideal.IsPrime` cannot serve
 as the *hypothesis* too. Note that `Ideal.IsPrime` bundles `P ≠ ⊤`, which is automatic for a
-minimal prime, so this matches DART's definition exactly.
+minimal prime.
 
-DART records `symmetric = true`, which is correct and visible directly in the formulation:
+DART records `symmetric = true`, visible directly in the formulation:
 two-sided ideals of `R` and of `Rᵐᵒᵖ` correspond via the order isomorphism
 `TwoSidedIdeal.opOrderIso`, and both the prime condition `a * R * b ⊆ P` and the
 completely-prime condition `a * b ∈ P` are carried to themselves with the two elements
 swapped.
 
-**Citation (DaRT records `citation: []` for `PROP_000034`; this is the reference it wants).**
+**Citation** (DaRT records `citation: []` for `PROP_000034`):
 G. Shin, *Prime ideals and sheaf representation of a pseudo symmetric ring*, Trans. Amer. Math.
 Soc. **184** (1973) 43–60, Proposition 1.11, p. 47: for any ring `R`, "the prime radical coincides
 with the set of all nilpotent elements of `R`" ⟺ "every minimal prime ideal is completely prime".

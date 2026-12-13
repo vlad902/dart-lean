@@ -1,15 +1,8 @@
 module
 
-public import DartLean.Slop.Injectivity.IkedaNakayama
-public import DartLean.Slop.CSContinuous.CSOrthogonallyFinite
-public import DartLean.Slop.ChainConditions.LocalIdempotents
 public import DartLean.Slop.RingTheorems.T_118
 public import DartLean.Slop.RingTheorems.T_101036
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
-public import DartLean.Slop.NewMetaProperties.MP_100001
-public import DartLean.Slop.RingProperties.P_179.Elementwise
-public import TauCeti.RingTheory.Idempotents.Corner.Jacobson
-public import DartLean.Slop.QuasiFrobenius.MininjectiveKasch
 
 /-!
 # IN rings with ACC on left and on right annihilators are mininjective

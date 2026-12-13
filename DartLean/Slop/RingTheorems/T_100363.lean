@@ -12,13 +12,10 @@ namespace DartLean
 
 /-! # `T_100363` — local and right semi-Noetherian ⟹ right ACC on principal ideals
 
-**Citation:** none (`citation: []`).  A bounded search (Shock, *Dual generalizations of the
-Artinian and Noetherian conditions*, Pacific J. Math. 54 (1974); Faith, *Rings whose modules have
-maximal submodules*, Publ. Mat. 39 (1995); Xue, *Quasi-Hamsher modules and quasi-max rings*, Math.
-J. Okayama Univ. 39 (1997); web search) found no published statement.
+**Citation:** none (`citation: []`).  No published source is known.
 
-The statement is exactly the entry (`0 ∧ 3 ⟹ 3`), with its mirror `T_100363_left`; no
-generalization (semilocal does not suffice, see the entry).  Proof
+The statement is the entry (`0 ∧ 3 ⟹ 3`), with its mirror `T_100363_left`; semilocal does not
+suffice (see the entry).  Proof
 (`SemiNoetherianRadical.wellFoundedGT_principal_of_isLocalRing`): in a strictly ascending chain
 `R a₀ ⊊ R a₁ ⊊ ⋯` each `aₙ = tₙ aₙ₊₁` with `tₙ` a nonunit, hence `tₙ ∈ J(R)`; a maximal submodule
 `M` of `N = ⋃ R aₙ` contains `J(R) • N ∋ aₙ` for all `n`, so `M = N`, a contradiction. -/

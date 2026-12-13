@@ -18,8 +18,7 @@ namespace DartLean
 **Strengthened** from the informal rule *prime ∧ fully semiprime ∧ PIR (L) ⟹ simple*: "prime" is
 weakened to "directly irreducible" (`P_38`), which prime implies.
 
-**Proof.**  This project's own argument; DaRT's publications were searched (Goldie, Jategaonkar,
-principal ideal rings) and none states it.  Let `R` be nontrivial, directly irreducible, fully
+**Proof.**  This project's own argument.  Let `R` be nontrivial, directly irreducible, fully
 semiprime and a left PIR.
 1. *`R` is prime.*  The zero ideal is semiprime.  A semiprime left PIR which is not prime has a
    central idempotent `≠ 0, 1` (`PIRSemiprimeSplit.exists_centralIdempotent`, Jategaonkar LNM 123,
@@ -31,8 +30,7 @@ semiprime and a left PIR.
    (`PIRJohnson.mul_pow_eq_zero_of_prime`, Johnson's third theorem, LNM 123 II.4.6).  So
    `1 = a m ∈ M`: contradiction.
 
-`Nontrivial R` is needed (the zero ring satisfies the hypotheses); DaRT assumes it.
--/
+`Nontrivial R` is added because the zero ring satisfies the other hypotheses. -/
 
 open Ideal in
 /-- **T_100933** (matching `T_100933/LOG.yaml`, `0:38 ∧ 0:16 ∧ 2:66 ⟹ 0:3`): *a nontrivial directly

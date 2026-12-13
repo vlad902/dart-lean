@@ -21,8 +21,8 @@ sum is all of `K` — which is exactly DaRT's hypothesis for `RING_000146`
   `x : K` and every nonunit `z` of `V`, some `x * z ^ n` lies in `V`.  (For the Hahn-series
   valuation subring over an archimedean value group this is immediate.)
 * `IndepVal.eq_top_of_lt` — an archimedean valuation subring has **no proper coarsening**:
-  `V ≤ W`, `V ≠ W` forces `W = ⊤`.  (Mathlib's `ValuationSubring.eq_self_or_eq_top_of_le` says
-  this under `Ring.KrullDimLE 1`; the archimedean hypothesis is what we can actually supply.)
+  `V ≤ W`, `V ≠ W` forces `W = ⊤`.  (Mathlib's `ValuationSubring.eq_self_or_eq_top_of_le` gives
+  this under `Ring.KrullDimLE 1`; here it is derived from archimedeanness.)
 * `IndepVal.exists_nonunit_inv_nonunit` — two distinct proper archimedean valuation subrings are
   *incomparable*, and therefore admit `z` with `z ∈ V.nonunits` and `z⁻¹ ∈ W.nonunits`.
 * `IndepVal.add_eq_of_nonunit` — **`V + W = K`** for any such `z`: the decomposition is

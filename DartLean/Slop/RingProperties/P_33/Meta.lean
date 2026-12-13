@@ -17,11 +17,10 @@ universe u
 DART records `PROP_000033` as having `MP_3` (subrings), `MP_5` (finite products), and `MP_10`
 (center, via the `MP_10_of_MP_3` bridge). Notably `MP_6` (*arbitrary* products) is **not** recorded
 by DART for this property (no `METAPROP_000006` entry at all in
-`dart_data/db/ringapp/property/PROP_000033/metaproperties.yaml`), and for good reason: the
-finite-product argument below crucially uses `Finset.sup` to find a single exponent that works
-uniformly across all (finitely many) coordinates, and there is no reason such a uniform bound
-should exist across an *infinite* family (e.g. one coordinate could need arbitrarily large
-nilpotency-closure exponents as the index grows). We do not attempt `MP_6` here. -/
+`dart_data/db/ringapp/property/PROP_000033/metaproperties.yaml`): the finite-product argument below
+crucially uses `Finset.sup` to find a single exponent that works uniformly across all (finitely
+many) coordinates, and no such uniform bound need exist across an *infinite* family (e.g. one
+coordinate could need arbitrarily large nilpotency-closure exponents as the index grows). -/
 
 /-- Given a nilpotent value at each index of a *finite* index type, produces a single exponent
 that kills every one of them (`Finset.sup` of the per-index nilpotency-witnessing exponents). This

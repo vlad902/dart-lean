@@ -14,8 +14,7 @@ namespace DartLean
 
 /-! # `T_101147` — semicommutative ∧ top simple ⟹ left UGP ring
 
-**Proof.**  This project's own (DaRT's publications were searched for UGP / unique generator
-together with semicommutative or top simple; none states this).
+**Proof.**  This project's own; no published source is known.
 1. *Annihilators of nonzero elements lie in `J(R)`.*  Let `c b = 0` with `b ≠ 0` and suppose
    `c ∉ J`.  In the simple ring `R ⧸ J`, `c̄ ≠ 0` gives `∑ s̄ᵢ c̄ t̄ᵢ = 1`; put
    `w = ∑ sᵢ c tᵢ`.  Semicommutativity (`c b = 0 ⟹ c x b = 0`) gives `w b = 0`, and

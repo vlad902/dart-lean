@@ -14,9 +14,9 @@ namespace DartLean
 **Proof.**  Let `x₁, …, xₙ ∈ R` and `R x₁ + ⋯ + R xₙ = R d` (left Bezout).  Right duo means every
 right ideal is two-sided, so `R y ⊆ y R` for every `y`.  Then each `xᵢ ∈ R d ⊆ d R`, so
 `Σ xᵢ R ⊆ d R`; and `d ∈ Σ R xᵢ ⊆ Σ xᵢ R`.  Hence `Σ xᵢ R = d R`
-(`DuoBezoutFPF.isBezout_op_of_rightDuo`).  No domain or other hypothesis is used.
+(`DuoBezoutFPF.isBezout_op_of_rightDuo`).
 
-Elementary; no source is known, so the citation list is empty. -/
+Elementary; no published source is known. -/
 
 variable {R : Type u} [Ring R]
 

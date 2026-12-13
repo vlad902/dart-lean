@@ -12,9 +12,8 @@ namespace DartLean
 
 open ExcellenceRulesBasic
 
-/-- **T_100383** (not a DaRT `LOG` id; the proposed row is `T_100383/LOG.yaml`): *"ring is
-commutative AND ring is π-regular `===>` ring is universally catenary AND ring is universally
-Japanese."*
+/-- **T_100383**: *"ring is commutative AND ring is π-regular `===>` ring is universally catenary
+AND ring is universally Japanese."*
 
 No published source (`citation: []`).  A commutative π-regular ring is zero-dimensional
 (`krullDimLE_zero_of_piRegular`, cf. `LOG_000548`).  Universal catenarity: every chain of primes

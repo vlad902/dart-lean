@@ -1,14 +1,12 @@
 module
 
 public import DartLean.Slop.Distributive.DualSemiperfect
-public import DartLean.Slop.RingTheorems.T_475
 public import DartLean.Slop.Socle.SemiArtinianComparability
 public import DartLean.RingProperties.P_23.Def
 public import DartLean.RingProperties.P_37.Def
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.RingProperties.P_104.Def
-public import DartLean.Slop.RingProperties.P_95.Def
 
 /-! # Strongly connected left distributive dual rings with nonzero right socle are local
 

@@ -3,16 +3,9 @@ module
 public import DartLean.Slop.Divisibility.PIRMininjective
 public import DartLean.Slop.RingTheorems.T_100148
 public import DartLean.Slop.RingTheorems.T_100238
-public import DartLean.Slop.ChainConditions.PFSymmetry
-public import DartLean.Slop.RingProperties.P_110.Def
-public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.RingTheorems.T_100836
 public import DartLean.Slop.Divisibility.PIRBlocksHelpers
-public import DartLean.Slop.Distributive.BezoutSerial
-public import DartLean.Slop.RingProperties.P_25.Meta
-public import DartLean.Slop.TauCetiBridge.Semiperfect
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingRelations.RR_24
 
 @[expose] public section

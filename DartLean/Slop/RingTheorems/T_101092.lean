@@ -20,8 +20,7 @@ make it simple, a minimal left ideal `T g` exists, and Wedderburn–Artin gives 
 regular.  This avoids Baccella 1988 (maximal quotient ring); it answers Davvaz–Nazemian–Srivastava
 Question 2 (arXiv:1605.05009v1; not in the published version) for countable rings.
 
-Citation: none.  No source for the countable case is known (cf. Michler–Villamayor 1973, Baccella 1980/1988,
-Davvaz–Nazemian–Srivastava 2018, Medina-Bárcenas–Özcan 2018); this is the project's own proof.
+Citation: none.  No source for the countable case is known; this is the project's own proof.
 -/
 
 /-- exchange ∧ V ring (L) ∧ countable ⟹ von Neumann regular. -/

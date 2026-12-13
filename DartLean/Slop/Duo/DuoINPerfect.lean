@@ -111,6 +111,14 @@ theorem P_19_of_perfect (h84 : P_84.left R) (h106 : P_106.right R) (h82 : P_82.l
     (P_106_right_corner (hco.idem i) (comm_of_duo h84 (hco.idem i)) h106) fun f hf => ?_
   exact h82c.2 f fun j => TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr (hf j)
 
+/-- Mirror of `P_19_of_perfect`: a right perfect, right duo, left IN ring is
+quasi-Frobenius. -/
+theorem P_19_of_perfect_mirror (h84 : P_84.right R) (h106 : P_106.left R)
+    (h82 : P_82.right R) : P_19 R :=
+  (SymmetricRingProperty.symmetric_iff R P_19).mpr
+    (P_19_of_perfect (R := Rᵐᵒᵖ) h84
+      ((RingProperty.left_iff_right_op (P := P_106) R).mp h106) h82)
+
 end DuoIN
 
 end DartLean

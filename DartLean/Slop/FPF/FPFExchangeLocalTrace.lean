@@ -1,10 +1,15 @@
 module
 
-public import DartLean.Slop.FPF.FPFExchangePierce
 public import DartLean.Slop.FPF.FPFExchangeLattice
-public import DartLean.Slop.Matrix.RegularContinuousCorners
 public import DartLean.Slop.Matrix.SemiperfectBasicCorner
 public import DartLean.Slop.TauCetiBridge.Semiperfect
+public import DartLean.Slop.ChainConditions.OrthogonalIdempotentsNotNoetherian
+public import DartLean.Slop.RingTheorems.T_377
+public import DartLean.Slop.RingTheorems.T_378
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import TauCeti.RingTheory.Coherent.Basic
 
 @[expose] public section
 

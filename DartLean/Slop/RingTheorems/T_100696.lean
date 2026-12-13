@@ -27,10 +27,8 @@ ideal `m`, and by Kasch `m = ann(z)` for some `z`.  Use the elementwise arithmet
   - if `s' ∈ m`: `t' ∉ m`, and `t' t a = t' v x = v v' z = 0`, so `t' t ∈ ann(a) ⊆ ann(x)`, so
     `t' t ∈ I ⊆ m`, again a contradiction.
 
-So `I = R` and `x ∈ aR`.  This is an elementwise version of the localization argument (each `R_m` is a chain ring with
-nonzero socle).
-Uncited: a search of DaRT's publications found no source
-stating this rule.
+So `I = R` and `x ∈ aR`.  This is an elementwise version of the localization argument (each `R_m`
+is a chain ring with nonzero socle).  Uncited.
 
 Since `R` is commutative the sides are immaterial: `T_100696` uses DaRT's side code `2` (left)
 for both Kasch and principal injectivity, and `T_100696_right` is the mirror.

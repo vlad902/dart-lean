@@ -20,8 +20,7 @@ variable {R : Type u} [Ring R]
 This is the implication (1) ⟹ (2) of Lam, *Lectures on Modules and Rings* (5.72) — the theorem
 DART cites for `LOG_000190` (`CITE_000032` = "Auslander's Theorem", Lam p. 188).  Lam's route is
 homological (`J` flat, then flat ⟹ projective over a perfect ring by Bass's Theorem P, then
-`gl.dim R = pd (R ⧸ J) ≤ 1`), and Mathlib's `Module.Flat` is unavailable here because it requires
-a commutative base ring.
+`gl.dim R = pd (R ⧸ J) ≤ 1`).
 
 `DartLean/Slop/Modules/Semihereditary.lean` proves it without any homological algebra
 (`projective_of_isSemiprimaryRing`): a semiprimary ring is left perfect, so a left ideal `I` has

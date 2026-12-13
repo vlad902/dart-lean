@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100656` — primary ∧ left coherent ⟹ left Artinian
 
-**Proof** (left modules; own argument — no literature source found).
+**Proof** (left modules; this project's own argument, no published source is known).
 `R` is semiprimary with `R ⧸ J` simple Artinian.  By Hopkins–Levitzki for semiprimary rings
 (`IsSemiprimaryRing.isNoetherianRing_iff_jacobson_fg`, `isNoetherian_iff_isArtinian`) it
 suffices to show that `J` is a finitely generated left ideal.

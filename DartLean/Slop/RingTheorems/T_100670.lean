@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # `T_100670` — Abelian ∧ Zorn ⟹ NI (indeed `N(R) = J(R)`)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; no published source is known.
 Zorn (`P_49`) is `I₀` plus `J(R)` nil, so `J ⊆ N(R)`.  Conversely let `a` be nilpotent,
 `a ^ n = 0`, and suppose `a ∉ J`.  Then `R a ⊄ J`, so `I₀` gives an idempotent `e ≠ 0` in `R a`,
 `e = r a`; it is central because `R` is Abelian.  Put `x = a e` and `y = e r`: then `y x = e`,

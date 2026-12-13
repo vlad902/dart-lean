@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Matrix.CornerMorita
 public import DartLean.Slop.Matrix.RegularContinuousCorners
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import TauCeti.RingTheory.Idempotents.Full
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 

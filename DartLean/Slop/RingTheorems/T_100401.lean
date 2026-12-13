@@ -25,7 +25,7 @@ theorem T_100401_left : P_67.left R ∧ P_88.left R → P_144 R := by
 /-- *"ring is Bezout on the right AND ring is ACC principal on the right `===>` ring is
 compressible."*
 
-**Citation.**  No published source for the rule was found (`citation: []`).
+**Citation.**  No published source is known (`citation: []`).
 
 **Proof** (left-handed, `p144_of_isPrincipalIdealRing` in `DartLean/Slop/Matrix/CompressibleRules.lean`;
 the right-handed rule is the left one at `Rᵐᵒᵖ`, and `P_144` is symmetric).  Bezout + ACCP makes
@@ -36,8 +36,8 @@ Dedekind-finiteness of a Noetherian ring (`IsDedekindFiniteMonoid.mul_eq_one_sym
 `(1-ε)Rε = 0`, so `ε` is central.  The Morita step `cornerCenter_eq_centerCorner_of_sum` (with
 `u = ε`) then gives `Z(eRe) = e Z(R) e`.
 
-**Over the entry.**  Same statement; the mirror (`T_100401_left`) is also proved, matching
-`symmetric: false`.  The proof shows every one-sided principal ideal ring is compressible. -/
+**Over the entry.**  The mirror (`T_100401_left`) is also proved, as `symmetric: false` requires.
+The proof shows every one-sided principal ideal ring is compressible. -/
 @[dart_ring_theorem]
 theorem T_100401 : P_67.right R ∧ P_88.right R → P_144 R := fun h =>
   (SymmetricRingProperty.symmetric_iff R P_144).mpr (T_100401_left (R := Rᵐᵒᵖ) h)

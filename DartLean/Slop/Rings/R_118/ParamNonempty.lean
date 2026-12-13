@@ -12,12 +12,11 @@ namespace DartLean.R_118.Param
 
 universe u
 
-/-! # The vacuity guard for `R_118.Param`
+/-! # Nonemptiness of `R_118.Param`
 
 `R_118.Param` is **inhabited**: Cohn's witness `K = 𝔉(k⟨x_{ij}⟩)` exists.  This
 combines `Param.nonempty_of_hasUniversalFieldOfFractions` (`Witness.lean`) with the construction of the free field
 (`DartLean/Slop/FreeField/UniversalField.lean`).
-So the theorems about `R_118.Gen prm` are **not vacuous**.
 -/
 
 /-- `R_118.Param` is inhabited, in every universe. -/

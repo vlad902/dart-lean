@@ -15,8 +15,9 @@ namespace DartLean
 
 /-! # `T_100861` — left Bezout ∧ semiperfect ∧ nil radical ∧ essential left socle ⟹ right Kasch
 
-**Citation.**  None: this project's own proof (no source found for the statement; the structure
-theorem it rests on, a semiperfect left Bezout ring is left serial, is Wisbauer 56.3, `T_100836`).
+**Citation.**  This project's own proof.  The structure
+theorem it rests on, that a semiperfect left Bezout ring is left serial, is Wisbauer 56.3
+(`T_100836`).
 
 **Proof.**  Fix a complete orthogonal family `c₁, …, cₙ` of local idempotents (semiperfect).
 

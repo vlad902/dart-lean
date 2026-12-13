@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101307.Completion
+public import DartLean.Slop.PerfectSelfInjective.Completion
 public import DartLean.Slop.Injectivity.UtumiUnitRegular
 public import DartLean.Slop.RingProperties.P_21.Def
 public import DartLean.Slop.RingProperties.P_97.Def
@@ -13,12 +13,12 @@ public import DartLean.Slop.RingProperties.P_97.Def
 nilpotent radical".  Here `P_97.left R` says `f 0 * f 1 * ⋯ * f n = 0` eventually for every
 sequence `f` in `J = J(R)`.
 
-This removes the semilocal hypothesis from the Baer/Baire argument of `T_101307`. Write
+This removes the semilocal hypothesis from the Baer/Baire argument of the perfect self-injective case. Write
 `S n = l(J^n)` (`PerfectSelfInjective.leftLayer`), `C n = r(S n)`
 (`PerfectSelfInjective.filtration`) and `C = ⋂ C n` (`PerfectSelfInjective.base`). Everything is
 done in `R` itself, measuring "smallness" modulo `C`, so no quotient ring is needed.
 
-1. *Completeness* (`T_101307`): a sequence with `c (n+1) - c n ∈ C n` has a limit `a` with
+1. *Completeness* (`PerfectSelfInjective.Completion`): a sequence with `c (n+1) - c n ∈ C n` has a limit `a` with
    `a - c n ∈ C n`, by Baer's criterion on the left ideal `⋃ S n`.
 2. *Closedness of `J` modulo `C`*: `⋂ₙ (J + C n) ⊆ J + C`. Given such `x`, Utumi's theorem makes
    `R/J` von Neumann regular, so `x̄ = x̄ȳx̄` and `ē = x̄ȳ` is idempotent. Since `J` is nil it lifts

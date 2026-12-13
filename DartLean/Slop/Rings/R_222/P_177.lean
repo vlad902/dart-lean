@@ -18,10 +18,7 @@ A direct argument.  Let `N ≠ R` be a left ideal.  It suffices to find `x ∉ N
   `r ∈ R`, `r E_{kk} - r_{kk} E_{kk}` has nonzero rows only above row `k`, so it is
   `∑_{i<k} E_{ii} (r E_{kk} - r_{kk} E_{kk})`; hence `r x - r_{kk} x ∈ N` by minimality of `k`.
 * Otherwise every `E_{kk} y ∈ N`, so `N ⊇ I` (every element of `I` is `∑_{i<n} E_{ii} z`); take
-  `x = 1`, as `r - c ∈ I` for the scalar part `c` of `r`.
-
-(DART's informal proof instead uses right T-nilpotence of `J` and that `R/J ≅ R_209` is
-semi-Artinian; the direct route needs no module theory.) -/
+  `x = 1`, as `r - c ∈ I` for the scalar part `c` of `r`. -/
 
 namespace R_222.SemiNA
 

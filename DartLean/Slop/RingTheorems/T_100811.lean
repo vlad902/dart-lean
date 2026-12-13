@@ -38,8 +38,7 @@ catenary by Ratliff's theorem (H. Matsumura, *Commutative Ring Theory*, Cambridg
 Math. 8 (1986), Thms 31.6(iv)/31.7;
 `RatliffUC.isUniversallyCatenaryRing_of_isDomain_localCompletion`).
 
-This project's own argument (no citable statement),
-so `citation: []`. -/
+This project's own argument; no published statement is known. -/
 
 namespace AlmostMaximalUFDUC
 

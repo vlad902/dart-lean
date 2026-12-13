@@ -5,7 +5,6 @@ public import DartLean.Slop.Annihilators.ACCAnnihilator
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.ChainConditions.UniformDimension
 public import DartLean.Slop.RingProperties.P_89.Meta
-public import Mathlib.Data.Nat.Choose.Sum
 
 @[expose] public section
 

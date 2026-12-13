@@ -22,10 +22,7 @@ countability it reverses. Exactly four active rules mention `PROP_000170` — `L
 `LOG_000520` (`⟹ PROP_000085`), `LOG_000521` (`⟹ PROP_000025`) and `LOG_000522`
 (`PROP_000170` side 4 `∧ PROP_000001 ⟺ PROP_000171`) — and none of them has `PROP_000149`
 among its hypotheses, so a cardinality hypothesis has no route to a chain condition anywhere in
-the base. Ring-table impact is `0` new
-cells — of DaRT's 216 rings, every recorded (countable, linearly compact) side-instance already
-carries Artinian on the matching side, and, equally, the table holds **no counterexample**. The
-value of the row is prospective, not cell-filling.
+the base.
 
 **Proof.** `isArtinianRing_of_isLinearlyCompact` (`DartLean/Slop/Completion/CountableMaximal.lean`), i.e.
 Shores & Wiegand's step 2 in the proof of Theorem 6.9 (p. 171) extracted from its FGC context:
@@ -40,19 +37,17 @@ no publication record for that paper, so `CITE.yaml` points at the Shores–Wieg
 (`PUB_000289`, which DaRT already uses for `LOG_000538` via `CITE_000547`).
 
 **Stated on the left**, per this repo's left-handed convention; `symmetric: false` in `LOG.yaml`
-makes the right-hand mirror (the side-`3` shape the rule was originally written in) a derived rule,
-and the engine confirms both variants are `NEW`.
+makes the right-hand mirror (the side-`3` shape) a derived rule.
 
 **Strengthening, relative to the cited source.** Shores & Wiegand state their step for a ring in
 which every *pairwise* solvable system is solvable — a **maximal** ring, DaRT's `PROP_000171`
 modulo commutativity, formalized here as `CongruenceSolvable`. That is strictly stronger than
 linear compactness (finite solvability implies pairwise solvability, so maximal `⟹` linearly
 compact), and their own system is finitely solvable, so the weaker `PROP_000170` hypothesis
-carries the argument unchanged. Recording the rule in the maximal-ring shape instead would be a
-mistake as well as weaker: `has(0,149) ∧ has(0,171) ⟹ has(2,63)` comes back `SUBSUMED` once this
-rule is in the base, since `LOG_000522` already identifies `PROP_000171` with commutative
-`PROP_000170`. The same goes for the corollary *"a countable maximal
-valuation ring is Artinian"* (`has(0,149) ∧ has(0,164) ⟹ has(2,63)`): `SUBSUMED`, via
+carries the argument unchanged. Recording the rule in the maximal-ring shape instead would be
+weaker: `has(0,149) ∧ has(0,171) ⟹ has(2,63)` is implied by this rule, since `LOG_000522` already
+identifies `PROP_000171` with commutative `PROP_000170`. The same goes for the corollary *"a
+countable maximal valuation ring is Artinian"* (`has(0,149) ∧ has(0,164) ⟹ has(2,63)`), via
 `LOG_000531` → `LOG_000522` → this rule.
 
 **It is not an iff, and both hypotheses are needed** — each witnessed by DaRT's own ring table:

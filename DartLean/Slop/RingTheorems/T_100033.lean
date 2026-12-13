@@ -14,19 +14,12 @@ variable {R : Type u} [Ring R]
 /-- *"ring is not finite uniform dimension on the left `<==>` has uniform dimension `∞` on the
 left."*
 
-**Why it is worth adding.** `DIM_000006` (uniform dimension) has only 14 recorded values in the
-whole table, while 51 rings are recorded *not* of finite uniform dimension on the left and 57 on
-the right — and **not one of them has a `DIM_000006` row**. The rule is consistent with the
-table: the value `$\infty$` does not occur in the `DIM_000006` column, and all 14 existing values
-sit on rings recorded *finite* uniform dimension.
-
 **What there is to prove.** Under DaRT's own wording of `DIM_000006` — *"the maximum finite
 number of uniform right ideals whose direct sum is an essential right ideal in `R`, or `∞` if no
 such maximum exists"* — the rule is definitional, so the mathematical content is entirely in
 pinning down what `= ∞` means. `udim R R` (`DartLean/Slop/ChainConditions/GoldieDimension.lean`) is the `ℕ∞`-valued
 supremum of the lengths of independent families of nonzero left ideals, so `T_100033` is
-`udim_eq_top_iff`. Two more readings of `∞` are proved equivalent to `¬ P_85.left R` below, which
-is what makes the row safe to record:
+`udim_eq_top_iff`. Two more readings of `∞` are proved equivalent to `¬ P_85.left R` below:
 
 * `T_100033_forall_hasIndepChain` — *no maximum*: `R` contains independent families of nonzero
   left ideals of **every** finite length.
@@ -38,13 +31,9 @@ is what makes the row safe to record:
 (`DartLean/Slop/ChainConditions/UniformDimension.lean`), i.e. "no `ℕ`-indexed independent family of nonzero left
 ideals".
 
-**Stated as an equivalence (`variety: 1`), and correctly so**, with no extra hypothesis.
-**Sided on both ends** (`PROP_000085` is `symmetric: false` and so is `DIM_000006`), hence
-`symmetric: false`: the engine supplies the right-handed rule, which is this statement for `Rᵐᵒᵖ`.
-
-**No new content beyond DaRT's definitions**, deliberately: this row exists to let the engine
-*use* a definition it currently only states in prose, in the same way **T_100028**
-(`DIM_000002 = ∞ ⟺ ¬PROP_000063`) does for composition length. -/
+**Stated as an equivalence (`variety: 1`).** **Sided on both ends** (`PROP_000085` is
+`symmetric: false` and so is `DIM_000006`), hence `symmetric: false`: the right-handed rule is
+this statement for `Rᵐᵒᵖ`. -/
 @[dart_ring_theorem]
 theorem T_100033 : ¬ P_85.left R ↔ udim R R = ⊤ :=
   udim_eq_top_iff.symm

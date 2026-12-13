@@ -3,13 +3,9 @@ module
 public import DartLean.Slop.RingTheorems.T_101891
 public import DartLean.Slop.RingTheorems.T_101011
 public import DartLean.Slop.RingTheorems.T_178
-public import DartLean.Slop.Injectivity.RightMininjectiveHelpers
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
-public import DartLean.Slop.Distributive.DistributiveCorner
-public import DartLean.Slop.RingProperties.P_46.Def
 public import DartLean.Slop.RingProperties.P_89.Def
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
-public import Mathlib.Algebra.Ring.GeomSum
 
 @[expose] public section
 
@@ -17,7 +13,7 @@ universe u
 
 namespace DartLean
 
-/-! # Helpers for `T_101912`: left distributive with ACC on left annihilators ⟹ right mininjective
+/-! # Left distributive with ACC on left annihilators ⟹ right mininjective
 
 Proof outline (the distributive-module tools are Stephenson's
 criterion, Tuganbaev, *Distributive Modules and Related Topics* (1999), 2.4, and its consequence

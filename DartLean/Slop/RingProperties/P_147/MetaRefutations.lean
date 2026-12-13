@@ -17,7 +17,7 @@ public import Mathlib.Topology.MetricSpace.Bounded
 
 namespace DartLean
 
-/-- **Matrix rings — REFUTED.**  `MP_2 P_147` would force every left PCI ring to be semisimple
+/-- **Matrix rings.**  `MP_2 P_147` would force every left PCI ring to be semisimple
 (`isSemisimpleRing_of_isLeftPCIRing_of_MP_2`), hence left self-injective; but Cozzens' simple
 V-domain `RING_000109` is left PCI (`P_147_left_R_109`) and not left self-injective
 (`not_baer_R_109`). -/
@@ -27,22 +27,22 @@ theorem not_MP_2_P_147.{u} : ¬ MP_2.{u} P_147 := fun h => by
   exact not_baer_R_109
     ((Module.Baer.iff_injective).2 (Module.injective_of_isSemisimpleRing R_109.{u} R_109.{u}))
 
-/-! ## Products (`MP_5` / `MP_6`) — **both FALSE**, both proved below
+/-! ## Products (`MP_5` / `MP_6`) — both FALSE
 
-DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000147`); **`MP_6`** is refuted by `BooleanWitness` below and
-**`MP_5`** is `not_MP_5_P_147` below, obtained by building `RING_000109` — Cozzens' simple
-V-domain — directly (`DartLean/Slop/OreExtension/SkewLaurent.lean`, `DartLean/Slop/Rings/R_109/`).
+DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000147`). **`MP_6`**
+is refuted by `BooleanWitness` below and **`MP_5`** is `not_MP_5_P_147` below, obtained by building
+`RING_000109` — Cozzens' simple V-domain — directly (`DartLean/Slop/OreExtension/SkewLaurent.lean`,
+`DartLean/Slop/Rings/R_109/`).
 
-**`MP_6` is cheap after all** — the analysis below over-generalizes from the `A = R × R`
-witness shape, which is forced only in the *finite* case.  For an infinite index set the product of
-semisimple rings need not be semisimple, and `BooleanWitness = ∏_{n ∈ ℕ} 𝔽₂` breaks the cell
-immediately: each factor `𝔽₂` is a field, hence semisimple, hence PCI, while the product is not
-even Noetherian (`not_isNoetherianRing_booleanWitness`) and **a left PCI ring is left Noetherian**
-by Damiano's theorem, already formalized here as
-`Damiano.isNoetherianRing_of_isLeftPCIRing` (`DartLean/Slop/Injectivity/PCI.lean`).
+For `MP_6`, the `A = R × R` witness shape used for `MP_5` is forced only in the *finite* case: for
+an infinite index set the product of semisimple rings need not be semisimple, and
+`BooleanWitness = ∏_{n ∈ ℕ} 𝔽₂` is an immediate counterexample: each factor `𝔽₂` is a field, hence
+semisimple, hence PCI, while the product is not even Noetherian
+(`not_isNoetherianRing_booleanWitness`) and **a left PCI ring is left Noetherian** by Damiano's
+theorem, formalized here as `Damiano.isNoetherianRing_of_isLeftPCIRing`
+(`DartLean/Slop/Injectivity/PCI.lean`).
 
-**`MP_5` is now closed** and the rest of this section is the analysis of why it was hard: at
-`|ι| = 2` a product of semisimple rings *is* semisimple, so a witness genuinely needs a
+For `MP_5`, at `|ι| = 2` a product of semisimple rings *is* semisimple, so a witness needs a
 non-semisimple PCI ring — and by `Damiano.thm1` the only such rings are the Cozzens domains.
 
 **The reduction.**  Let `R` be any nontrivial left PCI ring and put `A = R × R`.  The left ideal
@@ -67,14 +67,13 @@ is **not** a division ring and all of whose simple left modules are injective; `
 left hereditary, hence not left self-injective.  Then `V × V` fails `P_147`, refuting both `MP_5`
 and (a fortiori) `MP_6`.
 
-**Why no Lean witness for `MP_5`.**  The refutation needs a *non-semisimple* PCI ring, and by the
-classification above there is no other kind: every finite product of fields, matrix ring or other
-semisimple witness available here is PCI, so no cheap `n = 2` break exists (contrast `P_105`, which dies on `ℚ × ℚ`).
+A witness for `MP_5` must be a *non-semisimple* PCI ring, and by the classification above there is
+no other kind: every finite product of fields, matrix ring or other semisimple ring is PCI, so no
+`n = 2` break exists (contrast `P_105`, which fails on `ℚ × ℚ`).
 
-**The explicit witness ring**:
-Cozzens' original `K[x; δ]` over a Kolchin universal differential field is **not** the cheapest
-construction.  Cozzens–Faith, *Simple Noetherian Rings*, Cambridge Tracts 69 (1975) — — give a fully explicit, model-theory-free alternative in **Example
-5.22, p. 95**:
+**The explicit witness ring.**  Cozzens' original `K[x; δ]` over a Kolchin universal differential
+field can be replaced by a fully explicit, model-theory-free construction: Cozzens–Faith, *Simple
+Noetherian Rings*, Cambridge Tracts 69 (1975), **Example 5.22, p. 95**:
 
 >  `k = 𝔽̄_p` (an algebraic closure of `𝔽_p`), `ρ : k → k` the Frobenius `a ↦ aᵖ`, and
 >  `L = L_ρ(k) = k[ρ, ρ⁻¹]` the *twisted finite Laurent polynomial ring* — the twisted group ring
@@ -87,19 +86,19 @@ algebraically closed and the polynomial is nonconstant), so by Theorem 5.21* `L`
 a pri-domain it is then a **PCI ring** (*loc. cit.* Introduction, p. 7, and Ch. 6), with a unique
 simple module on either side (p. 114).  So `L × L` refutes `MP_5 P_147`.
 
-**How it was formalized.**  Building `L` needed skew-Laurent theory that neither
-Mathlib nor this repo had: Mathlib's `Mathlib/Algebra/SkewPolynomial/Basic.lean` is a `Multiplicative ℕ`
-skew *polynomial* ring with no degree/domain/division theory at all, and the ℤ-graded (Laurent)
-case would be a fresh `SkewMonoidAlgebra 𝔽̄_p (Multiplicative ℤ)` development.  The chain needed is:
+**Skew-Laurent theory.**  The construction of `L` needs skew-Laurent theory.
+`Mathlib/Algebra/SkewPolynomial/Basic.lean` provides a `Multiplicative ℕ` skew *polynomial* ring;
+the ℤ-graded (Laurent) case is developed here as `SkewMonoidAlgebra 𝔽̄_p (Multiplicative ℤ)`.
+The chain of results is:
 `L` a domain (support-width leading-coefficient argument) → left division algorithm → `L` a left
 PID → `L ⧸ L·d` is finite-dimensional over `k` → Baer/divisibility criterion over a left PID →
 **the core step**: for `M` finite-dimensional over `k` and `0 ≠ e ∈ L`, left multiplication by `e`
 is surjective on `M`.
 
-**Lang's descent was not needed.**  One could use either Cozzens–Faith 5.20/5.21
-(a `hom_k(−,−)` duality) or Lang's descent for Frobenius-semilinear bijections (`M` has a
-`k`-basis of `T`-fixed vectors over a separably closed field).  Both are heavy.  The route
-actually taken avoids them entirely and never mentions `dim_k`: **divisibility is closed under
+**Divisibility rather than descent.**  Cozzens–Faith 5.20/5.21 (a `hom_k(−,−)` duality) or Lang's
+descent for Frobenius-semilinear bijections (`M` has a `k`-basis of `T`-fixed vectors over a
+separably closed field) would also give the core step, but both are heavy, and the proof below
+never mentions `dim_k`: **divisibility is closed under
 extensions of `L`-modules**, so one may induct on `width f` along the factorisation `f = h·(t−c)`,
 where `c ≠ 0` is a root of the *reversed* additive polynomial `∑ aⱼ X^(2ʲ−1)` (nonzero constant
 term `a₀`, degree `2ⁿ − 1 ≥ 1`, hence a nonzero root over `𝔽̄₂`).  The base of the induction is
@@ -107,14 +106,14 @@ term `a₀`, degree `2ⁿ − 1 ≥ 1`, hence a nonzero root over `𝔽̄₂`). 
 `γⱼ = c^(2ʲ − 1) ≠ 0`, so surjectivity is just "algebraically closed".  That is the *only* place
 the Frobenius (rather than an arbitrary automorphism) is used — and it must be used, since for
 `σ = id` the ring `k[t^{±1}]` is a commutative PID that is emphatically not PCI.  Simplicity of
-`L` (which is what needs `ρ` of infinite order) is never used either.  About 1000 lines, in
-`DartLean/Slop/OreExtension/SkewLaurent.lean` and `DartLean/Slop/Rings/R_109/`.  The ring is **already in
-DART** as `RING_000109` ("Cozzens' simple V-domain", `p = 2`), whose `PROP_000147` row DART
-records `true` on the right (cited input) and leaves blank on the left; it is now formalized, with
-`P_147_left_R_109` proving the left-hand entry.  (Left PCI holds since the construction and the
+`L` (which is what needs `ρ` of infinite order) is never used either.  The construction is in
+`DartLean/Slop/OreExtension/SkewLaurent.lean` and `DartLean/Slop/Rings/R_109/`.  The ring is
+**already in DART** as `RING_000109` ("Cozzens' simple V-domain", `p = 2`), whose `PROP_000147`
+row DART records `true` on the right (cited input) and leaves blank on the left;
+`P_147_left_R_109` proves the left-hand entry.  (Left PCI holds since the construction and the
 difference-equation solvability are symmetric in `ρ`/`ρ⁻¹` over the perfect field `𝔽̄_p`.)
 
-**Also unusable: the `PiInjective` route.**  `DartLean/Slop/Products/PiInjective.lean`'s coordinate
+**The `PiInjective` route does not apply.**  `DartLean/Slop/Products/PiInjective.lean`'s coordinate
 descent (`injective_pi`) proves `MP_6` for *self*-injectivity, and it sidesteps the general-ideal
 obstruction because the module being extended into is `∏ᵢRᵢ` itself.  It does not apply here: the
 module `A ⧸ I` is not `A`, and `P_147`'s side condition — "`A ⧸ I` is not isomorphic to `A`" — is
@@ -156,10 +155,9 @@ theorem not_P_147_powerSeries {R : Type u} [Ring R] [Nontrivial R] : ¬ P_147.le
   not_injective_quotient_span_X
     (h (Ideal.span {(X : R⟦X⟧)}) not_nonempty_quotient_span_X_equiv)
 
-/-- **`MP_11` ("is local") is FALSE for `P_147`.** DaRT-unrecorded. Boolean-witness engine
-(`not_MP_11_of_boolean_witness`): every stalk of `BooleanWitness` is a field, and every field has
-`P_147` (`P_147_of_isField`), but `∏_ℕ 𝔽₂` is not PCI: a commutative PCI ring is semisimple
-(`T_407_of_left`), and `∏_ℕ 𝔽₂` is not Artinian. -/
+/-- **`MP_11` ("is local") is FALSE for `P_147`.** DaRT-unrecorded. Every stalk of `BooleanWitness`
+is a field, and every field has `P_147` (`P_147_of_isField`), but `∏_ℕ 𝔽₂` is not PCI: a
+commutative PCI ring is semisimple (`T_407_of_left`), and `∏_ℕ 𝔽₂` is not Artinian. -/
 @[dart_metaproperty]
 theorem not_MP_11_P_147.{u} : ¬ MP_11.{u} P_147 :=
   not_MP_11_of_boolean_witness BooleanWitness.boolean (fun hK => P_147_of_isField hK)

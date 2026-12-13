@@ -15,9 +15,8 @@ variable {R : Type u} [Ring R]
 
 **Citation.**  `citation: []`.  The structural input has a source: Warfield, *Serial rings and
 finitely presented modules*, J. Algebra 37 (1975) 187–222, Thm 1.14 (a semiperfect ring whose
-f.g. left ideals are principal is a finite product of full matrix rings over local rings), but the
-compressibility conclusion is not stated there, and the proof below does not go through that
-structure theorem.
+f.g. left ideals are principal is a finite product of full matrix rings over local rings); the
+compressibility conclusion is not stated there.
 
 **Proof** (`BezoutSemiperfect.p144` in `DartLean/Slop/Divisibility/BezoutSemiperfectCompressible.lean`).
 Only "`Rc + Ry` is principal" is used.
@@ -33,7 +32,7 @@ Only "`Rc + Ry` is principal" is used.
 3. The Morita step `cornerCenter_eq_centerCorner_of_mem_span` turns step 2 into
    `Z(eRe) = e Z(R) e`.
 
-**Over the entry.**  Same statement.  Of semiperfect, only "semilocal" and "central idempotents of
+**Over the entry.**  Of semiperfect, only "semilocal" and "central idempotents of
 `R ⧸ J` lift to idempotents" are used. -/
 @[dart_ring_theorem]
 theorem T_101108 : P_67.left R ∧ P_25 R → P_144 R := by

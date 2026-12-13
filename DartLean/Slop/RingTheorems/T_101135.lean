@@ -18,9 +18,7 @@ Both halves (quasi-duo on the left, quasi-duo on the right) are instances of one
 makes the regular ring `R ⧸ J` reduced (`FPFTopSR.mem_jacobson_of_mul_self`, via the left–right
 symmetry of the Jacobson radical), and nothing else about quasi-duo is used.
 
-**Source.**  This project's own proof; a search of the held FPF literature (Faith–Page, *FPF Ring
-Theory* (1984); Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984); Page 1982;
-Kobayashi 1985; Herbera–Menal 1989) found no statement of it.
+**Source.**  This project's own proof; no published source is known.
 
 **Proof** (`DartLean/Slop/FPF/FPFTopSRBezoutHelpers.lean`, written left-handed).  Quasi-duo (either
 side) makes the regular ring `S = R ⧸ J` reduced, i.e. strongly regular, and only this is used.
@@ -32,8 +30,6 @@ side) makes the regular ring `S = R ⧸ J` reduced, i.e. strongly regular, and o
    right invertible mod `J`, hence in `R`; rescale to `θ(y) = 1`.
 4. `θ` is multiplication by some `δ` in the maximal quotient ring `Q` (Johnson–Utumi), which is
    Dedekind finite (Faith–Page 3.11B), so `δ y = 1` too and `z = θ(z) y` for every `z ∈ L`.
-
-Unlike the informal argument through Burgess's Pierce stalks, the Lean proof is global.
 -/
 
 variable {R : Type u} [Ring R]

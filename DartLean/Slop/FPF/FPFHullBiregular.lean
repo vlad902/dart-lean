@@ -5,6 +5,7 @@ public import DartLean.Slop.Injectivity.RegularSelfInjectiveTypes
 public import DartLean.Slop.FPF.FPFHullTrace
 public import DartLean.Slop.FPF.FPFN0Helpers
 public import Mathlib.Algebra.Ring.Subring.MulOpposite
+public import DartLean.Slop.Injectivity.InjectiveEndQuotient
 
 @[expose] public section
 

@@ -36,9 +36,7 @@ about left ideals, so there is no mirror step.  The heart contains the minimal l
 "Nonzero" cannot become "essential" (DaRT-style witness: a subdirectly irreducible right
 semi-Artinian ring with non-essential left socle).
 
-Citation search: none found among DaRT's publications or the held texts; the argument above is
-this project's own, so no citation.
--/
+No published source is known; the argument above is this project's own. -/
 
 namespace T101228
 

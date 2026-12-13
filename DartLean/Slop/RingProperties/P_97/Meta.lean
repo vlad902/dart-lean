@@ -28,13 +28,12 @@ theorem MP_7_P_97 : MP_7 P_97 := by
   rw [Corner.val_ofFn_succ_prod he f n, hn]
   rfl
 
-/-! ## Products (`MP_5`/`MP_6`) — `MP_5` **TRUE**, `MP_6` **FALSE**
+/-! ## Products (`MP_5`/`MP_6`) — `MP_5` holds, `MP_6` fails
 
-DART records `METAPROP_000006` false for `PROP_000097` but leaves `METAPROP_000005` unrecorded;
-both are settled here. -/
+DART records `METAPROP_000006` false for `PROP_000097` but leaves `METAPROP_000005` unrecorded. -/
 
-/-- **Finite products — TRUE.**  A sequence in `J(∏ᵢRᵢ) = ∏ᵢJ(Rᵢ)` is a sequence in `J(Rᵢ)` in
-every coordinate; each coordinate kills some initial product, and a vanishing initial product
+/-- **Finite products.**  A sequence in `J(∏ᵢRᵢ) = ∏ᵢJ(Rᵢ)` is a sequence in `J(Rᵢ)`
+in every coordinate; each coordinate kills some initial product, and a vanishing initial product
 stays vanishing when extended (`prod_ofFn_eq_zero_of_le`), so `sup ᵢ Nᵢ` works simultaneously.
 This is the same argument as `P_82`'s T-nilpotence conjunct. -/
 @[dart_metaproperty]
@@ -57,7 +56,7 @@ theorem MP_5_P_97 : MP_5.{u} P_97 := by
     (Finset.le_sup (Finset.mem_univ i))
   simpa [Function.comp_def] using this
 
-/-! ### Matrix rings and Morita invariance (`MP_2`/`MP_1`) — both **TRUE** -/
+/-! ### Matrix rings and Morita invariance (`MP_2`/`MP_1`) -/
 
 /-- **Matrix rings** (`MP_2`).  DART-unrecorded (`METAPROP_000002` has no record for
 `PROP_000097`).
@@ -78,12 +77,11 @@ theorem MP_2_P_97 : MP_2 P_97 := by
   have := hA i
   rwa [ring_jacobson_matrix] at this
 
-/-! ### Polynomial rings (`MP_12`) — **TRUE**, Amitsur + König
+/-! ### Polynomial rings (`MP_12`) — Amitsur + König
 
-DART-unrecorded (`METAPROP_000012` has no record for `PROP_000097`);
-**the wall recorded here was closed**.
+DART-unrecorded (`METAPROP_000012` has no record for `PROP_000097`).
 
-`MP_12 P_97` needs two ingredients, both now formalized in `DartLean/Slop/Radicals/Amitsur.lean`:
+`MP_12 P_97` needs two ingredients, both formalized in `DartLean/Slop/Radicals/Amitsur.lean`:
 
 * **Amitsur's theorem** (Lam, *A First Course in Noncommutative Rings*, 2nd ed., Theorem 5.10;
   Amitsur, *Radicals of polynomial rings*, Canad. J. Math. **8** (1956) 355–361), `J(R[X]) = N[X]`
@@ -108,11 +106,11 @@ theorem MP_12_P_97 : MP_12 P_97 := by
   intro R _ h f hf
   exact Amitsur.tNilpotent_polynomial h f fun i n => Amitsur.coeff_mem_jacobson (hf i) n
 
-/-! ### `MP_11` ("is local") is **TRUE** for `P_97` -/
+/-! ### `MP_11` ("is local") for `P_97` -/
 
 section
 
-/-- **`MP_11` ("is local") is TRUE for `P_97`.**  DART-unrecorded.  Let `(fᵢ)` be a sequence in
+/-- **`MP_11` ("is local") for `P_97`.**  DART-unrecorded.  Let `(fᵢ)` be a sequence in
 `J(R)` and `gₙ = f₀ ⋯ fₙ`.  At a maximal ideal `𝔪`, the images `fᵢ/1` lie in the maximal ideal
 `J(R_𝔪)`, so some `gₙ/1 = 0`, i.e. `ann(gₙ) ⊄ 𝔪`.  The annihilators `ann(gₙ)` increase with `n`,
 so their union is an ideal contained in no maximal ideal — it is `R`, and `1 ∈ ann(gₙ)` for some

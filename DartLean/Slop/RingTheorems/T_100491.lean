@@ -10,7 +10,7 @@ universe u
 
 namespace DartLean
 
-/-- **T_100491** (not a DaRT `LOG` id; the proposed row is `T_100491/LOG.yaml`): *"ring is almost
+/-- **T_100491**: *"ring is almost
 maximal ring `===>` ring is finite uniform dimension on the left and right."*
 
 **Citation.** The non-domain case is `T_100118_gen` (almost maximal and not a domain ⟹ maximal

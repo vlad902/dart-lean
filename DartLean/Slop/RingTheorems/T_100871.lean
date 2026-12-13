@@ -11,9 +11,7 @@ namespace DartLean
 
 /-! # `T_100871` — left serial ∧ left P-injective ⟹ right serial
 
-**Citation.**  None: this project's own proof.  A search of the held P-injective, dual-ring and
-serial-ring texts (Nicholson–Yousif, *Quasi-Frobenius Rings* (2003), and their 1995/1997/1999 papers
-on P-injective, mininjective and dual rings) found no such statement.
+**Citation.**  None: this project's own proof; no published source is known.
 
 **Generalization over the entry.**  The entry (T_100871) is *left serial ∧ right dual ⟹ right serial*
 (`2:77 ∧ 3:91 ⟹ 3:77`, kept as `T_100871_entry`).  Only the left P-injectivity of a right dual

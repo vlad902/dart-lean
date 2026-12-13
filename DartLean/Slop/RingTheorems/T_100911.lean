@@ -21,10 +21,9 @@ namespace DartLean
 
 /-! # `T_100911` — NI ∧ V (L) ⟹ Rickart (L)
 
-**Strengthening.**  The rule was found as *2-primal* (`P_34`) ∧ left V ⟹ left Rickart.  Only
+**Strengthening.**  The rule holds with *2-primal* (`P_34`) replaced by NI: only
 "nilpotents lie in `J(R)`" is used, which already holds for NI rings (`P_33`, nilpotents form an
-ideal, which is then nil, hence inside `J`), and 2-primal ⟹ NI (`T_147`).  So the hypothesis is
-weakened to NI.
+ideal, which is then nil, hence inside `J`), and 2-primal ⟹ NI (`T_147`).
 
 **Proof.**  Let `R` be NI and a left V-ring.
 1. *`R` is reduced.*  `J(R) = 0` (take `M = R` in the V condition), and a nilpotent `x` has
@@ -38,8 +37,6 @@ weakened to NI.
    directly to `R` instead of to a V-domain `R/P`; no minimal-prime argument is needed.
 3. Write `1 = c + z` with `c ∈ aR·R` and `z ∈ l(a)`.  For `w ∈ l(a)`: `w·xat = (wx)a·t = 0`, so
    `wc = 0` and `w = wz`.  In particular `z² = z`, `l(a) = Rz`, and `R = Rz ⊕ R(1 − z)`.
-
-The rule as a whole is this project's own argument.
 -/
 
 namespace NIVRing

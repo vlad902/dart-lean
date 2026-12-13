@@ -13,8 +13,8 @@ namespace DartLean
 
 /-! # `T_100708` — commutative ∧ semiprime ∧ nonzero socle ⟹ J-0
 
-**Proof.**  This project's own (Brauer's lemma; a search of DaRT's publications found no
-statement of the rule).  Let `R` be commutative and semiprime with a minimal ideal `I`, and
+**Proof.**  This project's own (Brauer's lemma; no published source is known for the rule).  Let
+`R` be commutative and semiprime with a minimal ideal `I`, and
 `0 ≠ a ∈ I`.  Semiprimeness gives `r` with `b = a r a ≠ 0`; minimality gives `R b = I ∋ a`, so
 `a = s b`.  Then `e = s r a ∈ I` satisfies `e a = a`, hence `e² = e ≠ 0`, and `I = R e`.  For
 any `c`, `c e ∈ I` is `0` or generates `I ∋ e`: `R e` is a field.  So `e` is an idempotent with

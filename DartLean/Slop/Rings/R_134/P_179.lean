@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.Injectivity.MininjectiveArtinian
 public import DartLean.Slop.Rings.R_134.P_107
 import DartLean.Slop.Rings.R_134.GlobalDim

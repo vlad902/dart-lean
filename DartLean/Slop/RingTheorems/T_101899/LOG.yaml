@@ -2,6 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,179)
 hyps: ring_deduced("has",2,92) AND ring_deduced("has",3,98)
-readable: ring is continuous on the left AND ring has simple socle on the right ===> ring is mininjective on the left
+readable: ring is continuous on the left AND ring is simple socle on the right ===> ring is mininjective on the left
 symmetric: false
 variety: 0

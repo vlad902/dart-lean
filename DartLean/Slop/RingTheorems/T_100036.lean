@@ -83,29 +83,19 @@ before the rule fires.
   domain is just a field."*  (Kept in the docstring only; the row is withdrawn, so there is no
   `CITE_3.yaml`.)
 
-T_100036's survey text originally recorded these as needing *"none needed (standard)"*.  That was
-wrong: Akizuki–Hopkins is a named theorem (Akizuki 1935 / Hopkins 1939), not an unfolding of
-definitions, and the other two are real arguments as well.  Both surviving rows now carry a
-`CITE*.yaml` pointing at an upstream DaRT publication.
+Citations: Akizuki–Hopkins is a named theorem (Akizuki 1935 / Hopkins 1939), not an unfolding of
+definitions, and the other two steps are real arguments as well; both rows carry a `CITE*.yaml`.
 
-## Subsumption — rule 3 is withdrawn as a DaRT row
+## Subsumption — rule 3 is withdrawn
 
-`LOG.yaml` and `LOG_2.yaml` are both **new** to DaRT's rule base, each with **ring-table
-impact 0**: every zero-dimensional cell in the table already has its
-consequences entered by hand, so these rules halve the input cost going forward rather than
-filling a blank today.
-
-Rule 3, however, comes out **SUBSUMED** *once rule 2 is adopted* (it is `NEW` against DaRT's
-base alone).  The engine's own derivation is
+Rule 3 comes out **SUBSUMED** once rule 2 is adopted.  The derivation is
 
 > `LOG_000065` domain ⟹ reduced; then **rule 2** gives von Neumann regular; `LOG_000063` domain ⟹
 > strongly connected; `LOG_000192` strongly connected ∧ von Neumann regular ⟺ division ring;
 > `LOG_000301` commutative ∧ division ring ⟺ field.
 
-So the row is not recorded (no `LOG_3.yaml`), per the `T_100002` precedent (rules subsumed by a sibling are dropped).  The *mathematics*
-is untouched: `T_100036_3` and `T_100036_3_iff` below are proved and kept, because `SUBSUMED`
-says only that DaRT can already reach the conclusion, not that the fact is uninteresting — and
-the `⟺` form is strictly more than DaRT's derivation gives.
+So no `LOG_3.yaml` is recorded.  The mathematics is kept in `T_100036_3` and `T_100036_3_iff`
+below: the `⟺` form is strictly more than the derivation above gives.
 -/
 
 section Aux

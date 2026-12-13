@@ -14,8 +14,7 @@ namespace DartLean
 
 **Proof.**  Let `R` be a Mori domain that is Goldman, with `u ≠ 0` in every nonzero prime.
 
-1. Every nonzero prime is maximal (`GoldmanMori.isMaximal_of_ne_bot`, the dimension bound used by
-   `T_101075`).
+1. Every nonzero prime is maximal (`GoldmanMori.isMaximal_of_ne_bot`).
 2. `R` has finitely many maximal ideals (`GoldmanMori.finite_maximal`, i.e. `T_101045`: V. Barucci,
    *Mori domains*, in S. T. Chapman, S. Glaz (eds.), *Non-Noetherian Commutative Ring Theory*,
    Kluwer (2000), 57–73, Theorem 3.3).
@@ -23,9 +22,8 @@ namespace DartLean
    singular locus is a subset of the finite set of closed points `{M₁, …, M_r}`, hence closed
    (`isOpen_regularLocus_of_finite_maximal`).
 
-The combination is this project's own: a search of DaRT's publications (Barucci, Goldman, Mori,
-J-1) found no source stating it.  Every hypothesis is used: Mori and Goldman each fail to imply J-1
-alone. -/
+The combination is this project's own; no published source is known.  Every hypothesis is used:
+Mori and Goldman each fail to imply J-1 alone. -/
 
 namespace GoldmanMoriJ1
 

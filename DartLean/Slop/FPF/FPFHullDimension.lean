@@ -1,14 +1,8 @@
 module
 
-public import DartLean.Slop.Regular.PiRegular
-public import DartLean.Slop.Regular.CleanContinuous
-public import DartLean.Slop.Annihilators.CentralCover
 public import DartLean.Slop.Annihilators.Rickart
-public import Mathlib.Data.Fintype.Pigeonhole
 public import DartLean.Slop.FPF.FPFBilateralDimension
-public import DartLean.Slop.Injectivity.InjectiveEndOrthogonalLift
 public import DartLean.Slop.FPF.FPFHullFiniteType
-public import DartLean.Slop.RingProperties.P_39.Def
 
 @[expose] public section
 

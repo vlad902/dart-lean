@@ -36,10 +36,7 @@ the left AND has global dimension `X` on the right."*
 
 Both are `WithBot ℕ∞`-valued in this repo, so `X` is transported literally with no type conversion.
 
-**Why it is worth adding.** No DaRT rule links `PROP_000116` (regular) to `DIM_000004`. Instantiated
-per value it fills 10 blank cells (both sides on `RING_000006`, `RING_000061`, `RING_000092` at
-`X = 2`, on `RING_000098`, `RING_000136` at `X = $n$`); on every one of DaRT's regular rings where
-both dimensions are recorded they agree.
+**Why it is worth adding.** No DaRT rule links `PROP_000116` (regular) to `DIM_000004`.
 
 **Citation.** Lam, *Lectures on Modules and Rings* (GTM 189), Theorem (5.94), pp. 199–200 — DaRT's
 own `PUB_000001`: for a commutative Noetherian ring whose localizations at primes are regular local
@@ -53,8 +50,8 @@ already covers the zero ring and the infinite-dimensional case (`RING_000100`, `
 equivalent to the two equations below, which also give the converse (both global dimensions `X`
 ⟹ Krull dimension `X`). The right one is stated with the Krull dimension of `Rᵐᵒᵖ`, the same
 value (`ringClassicalKrullDim_op`), so that each equation stays on one side.
-`LOG.yaml` nevertheless keeps `variety: 0` — the reverse direction would, via the engine's
-`logic_to_rulelist`, also re-derive regularity from dimension values, which is false. -/
+`LOG.yaml` nevertheless keeps `variety: 0` — the reverse direction would also assert that
+dimension values force regularity, which is false. -/
 @[dart_ring_theorem]
 theorem T_100053 : P_116 R →
     globalDimension.{u} R = ringClassicalKrullDim R ∧

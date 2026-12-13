@@ -20,10 +20,9 @@ needed by `IndependentValuations.lean`:
   Hahn field carries *two* maximal valuation subrings summing to it, i.e. Vámos's Theorem A for
   this field.
 
-The `IsAlgClosed` hypothesis is the one genuinely missing input: in characteristic `0` (with `Γ`
-archimedean) it is discharged by `HahnAlgClosed.isAlgClosed_hahnSeries`, but the case needed for
-`RING_000146` is characteristic `2`, where algebraic closedness of `k((Γ))` is Kaplansky's
-theorem and is not available here.
+The `IsAlgClosed` hypothesis is not discharged in the characteristic-`2` case needed for
+`RING_000146`: there algebraic closedness of `k((Γ))` is Kaplansky's theorem, whereas in
+characteristic `0` (with `Γ` archimedean) it follows from `HahnAlgClosed.isAlgClosed_hahnSeries`.
 -/
 
 noncomputable section

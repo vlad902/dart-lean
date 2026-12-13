@@ -15,17 +15,12 @@ variable {R : Type u} [Ring R]
 /-- *"ring is principal ideal domain on the left and right AND ring is V ring on the left `===>`
 ring is V ring on the right"* — and its `2 ↔ 3` mirror.
 
-**One `variety: 0` row — not a `variety: 1` row, and not two rows.** A `variety: 1` row would be
-wrong: both engines swap `hyps` and `concs` *wholesale* on its reverse reading, dropping the
-`PROP_000065` hypothesis and making the candidate look like it fires on nothing — this exact flaw
-produced a bogus result for T_100012 once already. The `2 ↔ 3` mirror, on the other hand, needs no
-second row: it is generated from `symmetric: false` by upstream RingApp itself
-(`LogicUtils.load_logic`: `parse_logic(logic, switch_sides=True)` for every non-`symmetric` rule)
-and by the engine's variant generation (`mirror_pred` applied to every variant). Recording the mirror
-*also* as an explicit `LOG_2.yaml` was tried and is counterproductive — each of the two rows is
-then reported `SUBSUMED` by the other's auto-mirror, whereas the single row is `NEW` on both
-variants. Both readings are nevertheless Lean-backed, as `T_100012` and `T_100012_mirror`, with
-`T_100012_iff` the common content.
+**One `variety: 0` row with `symmetric: false`.** A `variety: 1` row would be wrong: on its
+reverse reading the engine swaps `hyps` and `concs` *wholesale*, dropping the `PROP_000065`
+hypothesis. The `2 ↔ 3` mirror needs no second row: it is generated from `symmetric: false` by
+RingApp (`LogicUtils.load_logic`: `parse_logic(logic, switch_sides=True)` for every non-`symmetric`
+rule). Both readings are Lean-backed, as `T_100012` and `T_100012_mirror`, with `T_100012_iff` the
+common content.
 
 **Source.** S. K. Jain, T. Y. Lam, A. Leroy, *Ore extensions and V-domains*, Contemporary
 Mathematics **480** (2009), **Corollary 3.3** (DaRT's `PUB_000385`): *"Let `R` be an atomic
@@ -51,10 +46,10 @@ statement below is `P_65.left R ∧ P_65.right R ∧ P_75.left R → P_75.right 
 a single side; the auto-generated mirror swaps the two `PROP_000075` sides. Both are instances of
 the honest equivalence `T_100012_iff`.
 
-**Why it is worth adding.** DaRT has no rule crossing sides on `PROP_000075` at all (all nine
-rules mentioning it — `LOG_000024`, `069`, `172`, `233`, `373`, `379`, `382`, `387`, `409` — are
-same-side or two-sided in the conclusion), and two-sided PIDs are the only class for which the
-left/right V-domain question is known to have a positive answer. -/
+DaRT records no rule crossing sides on `PROP_000075`: all nine rules mentioning it — `LOG_000024`,
+`069`, `172`, `233`, `373`, `379`, `382`, `387`, `409` — are same-side or two-sided in the
+conclusion. Two-sided PIDs are the only class for which the left/right V-domain question is known
+to have a positive answer. -/
 theorem T_100012_iff (h : P_65.left R ∧ P_65.right R) : P_75.left R ↔ P_75.right R := by
   obtain ⟨⟨hdom, hpid⟩, _, hpidop⟩ := h
   have : IsDomain R := hdom
@@ -68,9 +63,9 @@ theorem T_100012_iff (h : P_65.left R ∧ P_65.right R) : P_75.left R ↔ P_75.r
 theorem T_100012 : P_65.left R ∧ P_65.right R ∧ P_75.left R → P_75.right R := fun h =>
   (T_100012_iff ⟨h.1, h.2.1⟩).mp h.2.2
 
-/-- **T_100012, the mirror rule** — `has(1,65) ∧ has(3,75) ⟹ has(2,75)`, which both engines generate
-from `LOG.yaml`'s `symmetric: false` rather than from a row of its own. See `T_100012_iff` for the
-mathematics and the provenance. -/
+/-- **T_100012, the mirror rule** — `has(1,65) ∧ has(3,75) ⟹ has(2,75)`, which RingApp
+generates from `LOG.yaml`'s `symmetric: false` rather than from a row of its own. See
+`T_100012_iff` for the mathematics and the provenance. -/
 theorem T_100012_mirror : P_65.left R ∧ P_65.right R ∧ P_75.right R → P_75.left R := fun h =>
   (T_100012_iff ⟨h.1, h.2.1⟩).mpr h.2.2
 

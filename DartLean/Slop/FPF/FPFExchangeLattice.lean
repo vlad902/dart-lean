@@ -3,20 +3,8 @@ module
 public import DartLean.Slop.Modules.Schanuel
 public import DartLean.Slop.Regular.StableRangeMatrix
 public import DartLean.Slop.RingProperties.P_158.Def
-public import DartLean.Slop.RingProperties.P_27.Def
-public import Mathlib.RingTheory.Finiteness.Basic
-public import Mathlib.RingTheory.Ideal.Span
-public import Mathlib.Algebra.Module.LinearMap.End
-public import TauCeti.Algebra.Ring.Units
-public import Mathlib.LinearAlgebra.Finsupp.Pi
-public import Mathlib.Data.Fintype.EquivFin
-public import Mathlib.Data.Fintype.Option
-public import Mathlib.Algebra.BigOperators.Ring.Finset
 public import DartLean.Slop.Matrix.CornerMorita
 public import Mathlib.RingTheory.Finiteness.Prod
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.StdBasis
 
 @[expose] public section
 

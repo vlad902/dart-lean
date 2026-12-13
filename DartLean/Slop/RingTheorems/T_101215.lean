@@ -11,10 +11,10 @@ namespace DartLean
 
 /-! # `T_101215` — left principal ideal ring ∧ right CS ⟹ right Bezout
 
-**Proof** (engine: `DartLean/Slop/Divisibility/LeftPIRCS.lean`, `LeftPIRCS.concl`).  By Johnson's decomposition
-(A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123, Springer 1970, II.4.1–4.2;
-`PIRSocleFactor.exists_primary_decomposition`) `R` is a finite product of left PIRs `B` with a
-nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
+**Proof** (`LeftPIRCS.concl`, `DartLean/Slop/Divisibility/LeftPIRCS.lean`).  By Johnson's
+decomposition (A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123, Springer 1970,
+II.4.1–4.2; `PIRSocleFactor.exists_primary_decomposition`) `R` is a finite product of left PIRs `B`
+with a nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
 (`PIRPrimaryQF.isCSRing_of_pi`) and the conclusion passes back to the product (`MP_5`).
 * `W = 0`: `B` is a prime left Goldie ring.
 * `W ≠ 0`: `B` is left Artinian (`LeftPIRCS.isArtinianRing_of_primary_of_cs`).  Right CS and left
@@ -31,11 +31,11 @@ Goldie + semiprime + left Bezout gives right Bezout (`GoldieBezout.isBezout_of_i
 `Rᵐᵒᵖ`); the quasi-Frobenius factors are right serial with simple `B ⧸ J`, hence right principal
 ideal rings (`PIRSerial.P_77_left_of_dual`, `PrimarySerialPIR`).
 
-The classical route goes through Goldie's structure theorem, Morita theory
-and matrix units; the formalization replaces those by uniform dimension and the rank trick.
-Citation: none found.  DaRT's publications were searched (Jategaonkar, CS / extending rings,
-principal ideal rings) and Jategaonkar's LNM 123 contains the structure theory used but not this
-statement; the rule is this project's.
+The proof uses uniform dimension and the rank trick in place of Goldie's structure theorem,
+Morita theory and matrix units.
+
+**Citation.**  None; Jategaonkar's LNM 123 contains the structure theory used but not this
+statement.
 -/
 
 variable {R : Type u} [Ring R]

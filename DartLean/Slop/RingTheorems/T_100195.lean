@@ -72,8 +72,7 @@ theorem T_100195 : P_95.right R ∧ P_81.right R → P_101.left R :=
 
 /-- **Sibling rule of `T_100195`, not part of its statement** (DaRT side codes `3, 3 ⟹ 2`): *right
 simple-injective ∧ right Kasch ⟹ the left socle is essential* (N-Y Proposition 6.14(5): for
-`b ≠ 0`, `0 ≠ cb ∈ Rb` with `cbR` simple, and right mininjectivity puts `cb` in the left socle).
-New relative to DaRT's rules, with no ring-table clash.  Not given a `LOG` row here. -/
+`b ≠ 0`, `0 ≠ cb ∈ Rb` with `cbR` simple, and right mininjectivity puts `cb` in the left socle). -/
 @[dart_ring_theorem]
 theorem T_100195_2 : P_107.right R ∧ P_81.right R → P_101.left R :=
   fun ⟨h107, h81⟩ => (RingProperty.left_iff_right_op R).2

@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Completion.MaximalRingAntichain
-public import Mathlib.RingTheory.Localization.AtPrime.Basic
-public import Mathlib.RingTheory.Localization.Ideal
 
 @[expose] public section
 

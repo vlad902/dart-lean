@@ -15,8 +15,7 @@ underlying set. A finitely solvable system `x ≡ cᵢ mod Lᵢ` with left ideal
 finitely solvable system modulo right ideals, and right linear compactness solves it.  Lean:
 `DuoTransfer.P_170_left_of_duo`.
 
-The side pairing matters: duo and the hypothesis on the *same* side do not suffice in general
-(there are ring-table clashes for the analogous same-side rows of CS and linear compactness).
+The side pairing matters: duo and the hypothesis on the *same* side do not suffice in general.
 No published source is known; the proof is this project's own.
 -/
 

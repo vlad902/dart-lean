@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_107.Def
 public import DartLean.Slop.RingProperties.P_100.Def
 public import Mathlib.RingTheory.SimpleModule.Isotypic
 public import Mathlib.RingTheory.Length
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

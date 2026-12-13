@@ -22,8 +22,8 @@ The implication this file proves is **(iv) ⟹ (i) ⟹ (ii)**, i.e. *a local FGC
 maximal valuation ring* — the same statement as Matlis, *Decomposable modules*, Trans. AMS **125**
 (1966) 147–179 for the domain case, and independently Lafon (C. R. Acad. Sci. Paris **268** (1969)
 1309–1311).  It is the converse of `Kaplansky.isFGCRing_of_isAlmostMaximalValuation` (`T_505`),
-which was already in the repository, and it is **ingredient 1 of kernel 2** of the FGC
-classification (Vámos Theorem B, `DartLean/Slop/Valuation/FGCStructure.lean` / `DartLean/Slop/Valuation/FGCWaist.lean`, fully closed).
+and it is **ingredient 1 of kernel 2** of the FGC classification (Vámos Theorem B,
+`DartLean/Slop/Valuation/FGCStructure.lean` / `DartLean/Slop/Valuation/FGCWaist.lean`).
 
 ## Route
 

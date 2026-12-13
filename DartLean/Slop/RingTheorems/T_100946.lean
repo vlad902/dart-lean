@@ -14,10 +14,10 @@ namespace DartLean
 
 /-! # `T_100946` — semiprime ∧ right uniserial ∧ ¬domain ⟹ subdirectly irreducible
 
-**Proof.**  Elementary.  No source states this result.  The informal argument this rule came with goes through
-Bessenrodt–Brungs–Törner, *Right Chain Rings, Part 1*, Schriftenreihe des Fachbereichs
-Mathematik, Universität Duisburg, SM-DU-181 (1990), Lemma 1.8(iii) and Theorem 1.15(ii), which
-show that `⋂ₙ Iⁿ` is completely prime.  The proof below is shorter and does not use them.
+**Proof.**  Elementary; no published source is known.  Bessenrodt–Brungs–Törner, *Right Chain
+Rings, Part 1*, Schriftenreihe des Fachbereichs
+Mathematik, Universität Duisburg, SM-DU-181 (1990), Lemma 1.8(iii) and Theorem 1.15(ii), show that
+`⋂ₙ Iⁿ` is completely prime; the proof below is shorter and does not use them.
 
 Let `R` be semiprime, with its right ideals linearly ordered (`RC`: for all `x, y`, `x ∈ yR` or
 `y ∈ xR`).  Since `R` is not a domain, there are `a, b ≠ 0` with `ab = 0`.

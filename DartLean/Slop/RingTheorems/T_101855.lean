@@ -7,9 +7,12 @@ public import DartLean.Slop.RingProperties.P_156.Def
 public import DartLean.Slop.RingTheorems.T_195
 public import DartLean.Slop.RingTheorems.T_100030
 public import DartLean.Slop.Socle.TopSimpleSocleHelpers
-public import DartLean.Slop.Socle.MarkovMaxPICore
 public import DartLean.Slop.Annihilators.LocalQuasiDuoMcCoy
-public import Mathlib.Algebra.Polynomial.Degree.Domain
+public import DartLean.Slop.Socle.MarkovMaxPICoreRing
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

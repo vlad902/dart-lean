@@ -1,14 +1,11 @@
 module
 
 public import DartLean.Slop.Rings.R_26.Def
-public import DartLean.Slop.Rings.R_110.Subsets
 public import DartLean.Slop.Matrix.SkewMatrixSubsets
 public import DartLean.Slop.Radicals.MatrixJacobson
-public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.PowerSeries.TrivExtFamilySubsets
 public import DartLean.Slop.Rings.R_197.SemifirMatrixIdempotents
 public import DartLean.Slop.RingProperties.P_63.Meta
-public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
 @[expose] public section
 

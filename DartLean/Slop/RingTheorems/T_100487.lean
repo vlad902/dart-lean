@@ -42,7 +42,7 @@ theorem P_119_of_isDomain_of_chain {R : Type u} [CommRing R] [IsDomain R]
   have : IsMulCommutative R := ⟨⟨mul_comm⟩⟩
   exact ⟨this, inferInstance, PrincipalMaximal.isNormalRing_adicCompletion hπ ht0⟩
 
-/-- **T_100487** (not a DaRT `LOG` id; the proposed row is `T_100487/LOG.yaml`): *"ring is
+/-- **T_100487**: *"ring is
 commutative AND ring is uniserial domain `===>` ring is analytically normal."*
 
 **Source.** R. Gilmer, *Multiplicative Ideal Theory*, §17 (in a valuation domain, `𝔪 ≠ 𝔪²` iff

@@ -26,8 +26,7 @@ uses that `R` is semiperfect and that `J` is T-nilpotent on the appropriate side
 follows.
 
 **Proof** (stated natively for the mirror `T_100889_right`: right perfect ∧ DCC on right
-annihilators ∧ right McCoy ⟹ left Kasch; `T_100889` is this for `Rᵐᵒᵖ`).  Our own argument; no
-statement was found in DaRT's publications.
+annihilators ∧ right McCoy ⟹ left Kasch; `T_100889` is this for `Rᵐᵒᵖ`).  Our own argument.
 1. *(PEIRCE-right, `peirce`.)*  For an idempotent `ε` and `q ∈ R[X]` with coefficients in
    `ε R (1 - ε)`, `f = ε + X q` and `g = (1 - ε) - X q` satisfy `f g = 0`; right McCoy gives
    `r ≠ 0` with `ε r = 0` and `q_i r = 0` for all `i`.

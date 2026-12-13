@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.AbelianSITNilHelpers
-public import DartLean.Slop.RingTheorems.T_101307
+public import DartLean.Slop.PerfectSelfInjective.Basic
 public import DartLean.Slop.RingTheorems.T_105
 public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
 public import DartLean.Slop.PI.PIRegularSelfInjective
@@ -31,7 +31,7 @@ is left self-injective; the T-nilpotence side stays free.  Call an idempotent `f
 2. *Good idempotents are dense* (`exists_good_le'`).  If `e ≠ 0` had no good idempotent below it,
    either the corner `eRe` (`e` central) has only trivial idempotents — then it is local (Osofsky),
    left self-injective, and its radical `eJ` is T-nilpotent on the given side, so it is perfect on
-   that side (Bass, `T_105`), and `T_101307` (one-sided self-injective ∧ one-sided perfect ⟹
+   that side (Bass, `T_105`), and `PerfectSelfInjective.semiprimary_of_perfect` (one-sided self-injective ∧ one-sided perfect ⟹
    semiprimary) makes `eJ` nilpotent (`exists_split'`) — or `e` splits into two nonzero orthogonal
    idempotents with no good idempotent below; iterating yields a sequence contradicting step 1.
 3. *Gluing* (`isNilpotent_jacobson'`).  Take a maximal orthogonal family `M` of good idempotents
@@ -40,7 +40,7 @@ is left self-injective; the T-nilpotence side stays free.  Call an idempotent `f
    `f' ≤ h` orthogonal to `M`, contradicting maximality.  Hence `h = 0` and `J ^ N = 0`.
 
 **Citation.**  No published source is known.  The ingredients are Utumi's `Z(_R R) = J(R)`, Osofsky's "self-injective with
-trivial idempotents ⟹ local", Bass's perfectness criterion and `T_101307`.
+trivial idempotents ⟹ local", Bass's perfectness criterion and `PerfectSelfInjective.semiprimary_of_perfect`.
 -/
 
 namespace AbelianSITNil
@@ -146,12 +146,12 @@ theorem exists_split' (hinjL : Module.Injective R R) (htn : P_97.left R ∨ P_97
   have h24 : P_24 he.Corner := (inferInstance : IsArtinianRing (he.Corner ⧸ Ring.jacobson he.Corner))
   have h20 : P_20 he.Corner := by
     rcases htn with hl | hr
-    · exact T_101307 ⟨Or.inl hSL, T_105.mpr ⟨MP_7_P_97 he hl, h24⟩⟩
+    · exact PerfectSelfInjective.semiprimary_of_perfect hSL (Or.inl (T_105.mpr ⟨MP_7_P_97 he hl, h24⟩))
     · have h97 : P_97.left (RingRelationMeta.idemOp he).Corner :=
         MP_7_P_97 (R := Rᵐᵒᵖ) (RingRelationMeta.idemOp he) hr
       have h97c : P_97.right he.Corner :=
         P_97.well_defined (RingRelationMeta.cornerOp he).symm h97
-      exact T_101307_right ⟨Or.inl hSL, T_105_right.mpr ⟨h97c, h24⟩⟩
+      exact PerfectSelfInjective.semiprimary_of_perfect hSL (Or.inr (T_105_right.mpr ⟨h97c, h24⟩))
   have : IsSemiprimaryRing he.Corner := h20
   obtain ⟨n, hn⟩ := IsSemiprimaryRing.isNilpotent (R := he.Corner)
   rw [Submodule.zero_eq_bot] at hn

@@ -20,7 +20,7 @@ The complement of the regular locus is the finite union of the closures of its p
 
 The Lean theorem allows dimension at most one. DaRT records the exact dimension-one case.
 The proof combines the linear compactness criterion with specialization of
-singular points. No source was found stating this rule. -/
+singular points. No published source is known for this rule. -/
 
 namespace DartLean
 

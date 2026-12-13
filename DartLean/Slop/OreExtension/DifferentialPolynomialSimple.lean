@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.OreExtension.DifferentialPolynomialDegree
 public import DartLean.Slop.Radicals.SimpleRing
 public import Mathlib.RingTheory.SimpleRing.Field
-public import Mathlib.Algebra.Algebra.Rat
 
 @[expose] public section
 

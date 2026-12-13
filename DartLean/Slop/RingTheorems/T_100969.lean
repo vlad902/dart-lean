@@ -18,7 +18,7 @@ The four side combinations are `T_100969_rr` (right McCoy, right Bezout), its mi
 `T_100969_rl` (right McCoy, left Bezout) and its mirror `T_100969_lr`.
 
 **Same-side proof** (`SimpleMcCoy.isDomain_of_isBezout_op`; this project's own argument, no
-literature source found).  Let `R` be simple, right McCoy and right Bezout, and suppose `a b = 0`
+published source is known).  Let `R` be simple, right McCoy and right Bezout, and suppose `a b = 0`
 with `a, b ≠ 0`.
 
 1. `R` is prime, so `n = b s a ≠ 0` for some `s`, and `n² = 0`.

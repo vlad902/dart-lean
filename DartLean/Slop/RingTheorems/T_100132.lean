@@ -74,7 +74,7 @@ theorem T_100132_left (hc : P_1 R) (hsi : P_178 R) (hacc : P_89.left R) : P_19 R
     exact hs0 (hab.mul_left_eq_zero.mp h0)
   exact T_266 ⟨Or.inl hart, hc, hloc, Or.inl (P_98_of_isLeast M hMne hmin)⟩
 
-/-- **T_100132** (not a DaRT `LOG` id; rule in `T_100132/LOG.yaml`): Faith, *Rings and Things*,
+/-- **T_100132**: Faith, *Rings and Things*,
 Corollary 7.11 (Shizhong) — a commutative subdirectly irreducible ring with ACC on annihilators is
 quasi-Frobenius. -/
 @[dart_ring_theorem]

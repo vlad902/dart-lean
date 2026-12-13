@@ -118,7 +118,7 @@ private theorem invertible_of_bounds (hp : P_9 R) (hf : P_79.{u}.right R)
     (I : Ideal R) [I.IsTwoSided] (hI : I ≠ ⊥) : Lenagan.IsInvertibleIn ι I := by
   have hsemi := Goldie.semiprime_of_prime hp
   have hpo := P_9.symmetric hp
-  let J := NCAdicCompletion.opIdeal I
+  let J := NCAdicCompletion.opIdeal' I
   have hJ : J ≠ ⊥ := by
     obtain ⟨a, ha, h0⟩ := (Submodule.ne_bot_iff I).mp hI
     exact (Submodule.ne_bot_iff J).mpr ⟨op a, ha, fun h => h0 (op_injective h)⟩
@@ -220,7 +220,7 @@ private theorem invertible_op_of_invertible
     (J : Ideal Rᵐᵒᵖ) (hJ : J.IsTwoSided) (hJ0 : J ≠ ⊥) :
     Lenagan.IsInvertibleIn (RingHom.op ι) J := by
   have := hJ
-  let I := NCAdicCompletion.opIdeal J
+  let I := NCAdicCompletion.opIdeal' J
   let I' : Ideal R := I.comap (RingEquiv.opOp R).toRingHom
   have hI0 : I' ≠ ⊥ := by
     obtain ⟨a, ha, h0⟩ := (Submodule.ne_bot_iff J).mp hJ0
@@ -259,17 +259,17 @@ private theorem semisimple_quotient_of_max
     (M : Ideal R) [M.IsTwoSided] (hM0 : M ≠ ⊥) (hMt : M ≠ ⊤)
     (hmax : ∀ I : Ideal R, I.IsTwoSided → M < I → I = ⊤) :
     IsSemisimpleRing (R ⧸ M) := by
-  let J := NCAdicCompletion.opIdeal M
+  let J := NCAdicCompletion.opIdeal' M
   have hJ0 : J ≠ ⊥ := by
     obtain ⟨a, ha, h0⟩ := (Submodule.ne_bot_iff M).mp hM0
     exact (Submodule.ne_bot_iff J).mpr ⟨op a, ha, fun e => h0 (op_injective e)⟩
-  have hJt : J ≠ ⊤ := NCAdicCompletion.opIdeal_ne_top hMt
+  have hJt : J ≠ ⊤ := NCAdicCompletion.opIdeal'_ne_top hMt
   have hMprime := Lenagan.isPrimeTS_of_max hMt hmax
   have hJprime : Lenagan.IsPrimeTS J := by
     intro a b hab
     have H (r : R) : b.unop * r * a.unop ∈ M := by
       simpa only [unop_mul, unop_op, mul_assoc] using
-        (NCAdicCompletion.mem_opIdeal.mp (hab (op r)))
+        (NCAdicCompletion.mem_opIdeal'.mp (hab (op r)))
     exact (hMprime _ _ H).symm
   let f : Rᵐᵒᵖ →+* (R ⧸ M)ᵐᵒᵖ := (Ideal.Quotient.mk M).op
   have hf : Function.Surjective f := fun x => by
@@ -295,7 +295,7 @@ private theorem isArtinian_quotient_left
     (B : Ideal R) [B.IsTwoSided] (hB0 : B ≠ ⊥) : IsArtinian R (R ⧸ B) := by
   let A := {I : Ideal R // I.IsTwoSided}
   let toOp (B : A) : Ideal Rᵐᵒᵖ :=
-    letI := B.property; NCAdicCompletion.opIdeal B.val
+    letI := B.property; NCAdicCompletion.opIdeal' B.val
   have hle (I J : A) : toOp I ≤ toOp J ↔ I.val ≤ J.val :=
     ⟨fun h x hx => h (show op x ∈ toOp I from hx), fun h _ hx => h hx⟩
   let f : (fun I J : A => J.val < I.val) ↪r (fun I J : Ideal Rᵐᵒᵖ => J < I) :=
@@ -315,10 +315,10 @@ private theorem isArtinian_quotient_left
       · have : Subsingleton (R ⧸ B) := Submodule.Quotient.subsingleton_iff.mpr hBt
         exact isArtinian_of_finite
       obtain ⟨M, hM, hBM, hMt, hmax⟩ := Lenagan.exists_max
-        (R := Rᵐᵒᵖ) (NCAdicCompletion.opIdeal_ne_top hBt)
+        (R := Rᵐᵒᵖ) (NCAdicCompletion.opIdeal'_ne_top hBt)
       let := hM
-      let M' := (NCAdicCompletion.opIdeal M).comap (RingEquiv.opOp R).toRingHom
-      have hB'M : B ≤ M' := fun x hx => hBM (show op x ∈ NCAdicCompletion.opIdeal B from hx)
+      let M' := (NCAdicCompletion.opIdeal' M).comap (RingEquiv.opOp R).toRingHom
+      have hB'M : B ≤ M' := fun x hx => hBM (show op x ∈ NCAdicCompletion.opIdeal' B from hx)
       have hM'0 : M' ≠ ⊥ := fun h => hB0 (le_bot_iff.mp (h ▸ hB'M))
       have hM't : M' ≠ ⊤ := fun e => hMt (eq_top_iff.mpr fun x _ =>
         show x.unop ∈ M' from e ▸ Submodule.mem_top)
@@ -326,11 +326,11 @@ private theorem isArtinian_quotient_left
         let := hD
         apply eq_top_iff.mpr
         intro x _
-        have h := hmax (NCAdicCompletion.opIdeal D) inferInstance (by
+        have h := hmax (NCAdicCompletion.opIdeal' D) inferInstance (by
           rw [lt_iff_le_not_ge] at hMD ⊢
           exact ⟨fun y hy => hMD.1 (show y.unop ∈ M' from hy),
-            fun hc => hMD.2 fun z hz => hc (show op z ∈ NCAdicCompletion.opIdeal D from hz)⟩)
-        change op x ∈ NCAdicCompletion.opIdeal D
+            fun hc => hMD.2 fun z hz => hc (show op z ∈ NCAdicCompletion.opIdeal' D from hz)⟩)
+        change op x ∈ NCAdicCompletion.opIdeal' D
         rw [h]
         exact Submodule.mem_top
       have := hss M' hM'0 hM't hmax'

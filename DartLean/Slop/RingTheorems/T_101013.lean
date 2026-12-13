@@ -28,7 +28,7 @@ gives `yₙ ≠ 0` with `Mₙ yₙ = 0`; put `bₙ = y₀ + ⋯ + yₙ₋₁`.
 The chain `R b₁ ⊊ R b₂ ⊊ ⋯` contradicts left ACCP.  So `R` has finitely many maximal left ideals,
 whose intersection is `J(R)`, and `R` is semilocal (`P_24_of_finite_maximal'`).
 
-**Citation.**  None: this project's own proof. -/
+**Citation.**  No published source is known; the proof is this project's own. -/
 
 namespace QuasiDuoKaschACCP
 

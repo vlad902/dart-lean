@@ -26,9 +26,8 @@ are right ideals (`idealFCog_of_P_103_right`); so is a left finitely cogenerated
 4. By left FPF, `G` is a generator: `Gⁿ ↠ R`, which splits, so `R ↪ Gⁿ`, and `_R R` is finitely
    cogenerated (`P78.fc_pi`, `IsFinitelyCogenerated.submodule`).
 
-No minimal two-sided ideals, matrix units or Wedderburn–Artin are needed.  What is really used of right finite cogeneration is
-only ideal-f.cog (`FPFCog.P_103_left_of_idealFCog`), which also follows from subdirect
-irreducibility (`T_100845`) and from left finite cogeneration.
+Of right finite cogeneration only ideal-f.cog is used (`FPFCog.P_103_left_of_idealFCog`), which also
+follows from subdirect irreducibility (`T_100845`) and from left finite cogeneration.
 
 **Citation.**  None: this project's own proof.  The general reference for FPF rings is C. Faith and
 S. Page, *FPF Ring Theory: Faithful Modules and Generators of Mod-R*, LMS Lecture Note Series 88,

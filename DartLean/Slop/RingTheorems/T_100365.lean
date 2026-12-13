@@ -12,10 +12,7 @@ namespace DartLean
 
 /-! # `T_100365` — fully semiprime and right semi-Noetherian ⟹ semiprimitive
 
-**Citation:** none (`citation: []`).  A bounded search (Shock, *Dual generalizations of the
-Artinian and Noetherian conditions*, Pacific J. Math. 54 (1974); Faith, *Rings whose modules have
-maximal submodules*, Publ. Mat. 39 (1995); Xue, *Quasi-Hamsher modules and quasi-max rings*, Math.
-J. Okayama Univ. 39 (1997); web search) found no published statement.
+**Citation:** none (`citation: []`).  No published source is known.
 
 The statement is exactly the entry (`0 ∧ 3 ⟹ 0`), with its mirror `T_100365_left`.  The proof
 uses only `J = J²`, which is the general form `SemiNoetherianRadical.jacobson_eq_bot_of_le_mul`

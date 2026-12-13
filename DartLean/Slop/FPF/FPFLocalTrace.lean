@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100443
 public import DartLean.Slop.RingProperties.P_79.Def
+public import DartLean.Slop.ChainConditions.LocalIdempotents
 
 /-! # Trace tests and local idempotents in left FPF rings -/
 

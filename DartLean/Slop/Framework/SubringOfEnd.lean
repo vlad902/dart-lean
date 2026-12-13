@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Framework.RingRelation
 public import DartLean.Slop.Rings.R_15.Def
 public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.LinearAlgebra.Dimension.Free
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
 public import Mathlib.Data.Finsupp.Encodable
 

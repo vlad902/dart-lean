@@ -25,7 +25,7 @@ regular, hence left Rickart (`l(a) = R (1 - a b)`), hence left nonsingular; then
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100115** (not a DaRT `LOG` id; rule in `T_100115/LOG.yaml`): Nicholson–Yousif, *Quasi-Frobenius
+/-- **T_100115**: Nicholson–Yousif, *Quasi-Frobenius
 Rings*, Example 7.38(9) — a left Kasch, right Rickart ring is semisimple. -/
 @[dart_ring_theorem]
 theorem T_100115 : P_81.left R ∧ P_72.right R → P_5 R := fun ⟨hk, hr⟩ =>

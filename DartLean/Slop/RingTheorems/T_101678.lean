@@ -9,7 +9,7 @@ public import DartLean.Slop.RingProperties.P_96.Def
 
 @[expose] public section
 
-/-! # One-sided quasi-duo Kasch CS rings are semiperfect
+/-! # Quasi-duo Kasch CS rings are semiperfect
 
 A left Kasch, left CS ring has finite essential left socle by the
 Gómez Pardo–Guil Asensio theorem. The simple socles of a finite primitive
@@ -25,6 +25,7 @@ Nicholson–Yousif and Camillo–Nicholson–Yousif for ingredients.
 namespace DartLean
 
 open TauCeti
+open MulOpposite
 open scoped BigOperators
 
 universe u
@@ -196,18 +197,39 @@ theorem exists_maximal_of_quasiDuo (hqd : P_96.left R) (e : R) (he : IsIdempoten
   obtain ⟨M, hM, h⟩ := hJ
   exact ⟨M, hM, ⟨fun a ha => hqd M hM _ ha a⟩, h⟩
 
+theorem exists_maximal_of_quasiDuo_right (hqd : P_96.right R) (e : R) (he : IsIdempotentElem e)
+    (h0 : e ≠ 0) : ∃ M : Ideal R, M.IsMaximal ∧ M.IsTwoSided ∧ e ∉ M := by
+  obtain ⟨M, hM, hMtwo, heM⟩ :=
+    exists_maximal_of_quasiDuo (R := Rᵐᵒᵖ) hqd (op e)
+      (by change op e * op e = op e; rw [← op_mul, he.eq]) (fun h => h0 (op_injective h))
+  have : M.IsTwoSided := hMtwo
+  have : M.IsMaximal := hM
+  let : DivisionRing (Rᵐᵒᵖ ⧸ M) := Ideal.Quotient.divisionRing M
+  let f : R →+* (Rᵐᵒᵖ ⧸ M)ᵐᵒᵖ :=
+    (RingHom.op (Ideal.Quotient.mk M)).comp (RingEquiv.opOp R).toRingHom
+  have hf : Function.Surjective f := by
+    intro z
+    obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective z.unop
+    exact ⟨x.unop, congrArg op hx⟩
+  refine ⟨RingHom.ker f, RingHom.ker_isMaximal_of_surjective f hf, inferInstance, ?_⟩
+  intro h
+  exact heM (Ideal.Quotient.eq_zero_iff_mem.mp (op_injective (RingHom.mem_ker.mp h)))
+
 end KaschCSQuasiDuo
 
-/-- A left Kasch, left CS and left quasi-duo ring is semiperfect. -/
+/-- A left Kasch, left CS and quasi-duo (either side) ring is semiperfect. -/
 @[dart_ring_theorem]
-theorem T_101678 {R : Type u} [Ring R] : P_81.left R ∧ P_110.left R ∧ P_96.left R → P_25 R :=
+theorem T_101678 {R : Type u} [Ring R] :
+    P_81.left R ∧ P_110.left R ∧ (P_96.left R ∨ P_96.right R) → P_25 R :=
   fun ⟨hK, hCS, hqd⟩ =>
     KaschCSQuasiDuo.semiperfect_of_exists_maximal hK hCS
-      (KaschCSQuasiDuo.exists_maximal_of_quasiDuo hqd)
+      (hqd.elim KaschCSQuasiDuo.exists_maximal_of_quasiDuo
+        KaschCSQuasiDuo.exists_maximal_of_quasiDuo_right)
 
 /-- The opposite-ring form. -/
 theorem T_101678_mirror {R : Type u} [Ring R] :
-    P_81.right R ∧ P_110.right R ∧ P_96.right R → P_25 R :=
-  fun h => (P_25.symmetric_iff' R).mpr (T_101678 (R := Rᵐᵒᵖ) h)
+    P_81.right R ∧ P_110.right R ∧ (P_96.left R ∨ P_96.right R) → P_25 R :=
+  fun ⟨hK, hCS, hqd⟩ => (P_25.symmetric_iff' R).mpr (T_101678 (R := Rᵐᵒᵖ) ⟨hK, hCS,
+    hqd.elim (fun h => Or.inr (P_96.right_op_of_left R h)) Or.inl⟩)
 
 end DartLean

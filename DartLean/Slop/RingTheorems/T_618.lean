@@ -58,7 +58,7 @@ Lawrence works with **right** self-injectivity; the file proves the left-handed 
   not QF; `ℤ` is countable and not self-injective.
 * The proof uses self-injectivity only for a **countably generated** left ideal (the left ideal
   `⋃ₙ f (k n)` is countable), so "left ℵ₀-injective" would suffice — not a DaRT property.
-* By-product: `Lawrence.P_89_left_of_countable_of_injective` is the mixed rule
+* Also: `Lawrence.P_89_left_of_countable_of_injective` is the mixed rule
   "countable ∧ left self-injective ⟹ left ACC on annihilators" (`PROP_000089`); it is implied by
   this rule together with QF ⟹ Noetherian ⟹ ACC on annihilators. -/
 

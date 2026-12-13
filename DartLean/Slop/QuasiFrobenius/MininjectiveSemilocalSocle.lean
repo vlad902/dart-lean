@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.QuasiFrobenius.MininjectiveKaschSocle
 public import DartLean.Slop.Injectivity.SimpleInjectiveGoldieQF
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Injectivity.FIInjective

@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # Left FPF rings with simple right socle are right mininjective (`T_101910`)
 
-This project's own argument (lemma "FPF-MIN"); no published source found.
+This project's own argument (lemma "FPF-MIN"); no published source is known.
 
 Let `R` be left finitely pseudo-Frobenius, `S = Soc(R_R)` simple, `kR` a minimal right ideal and
 `y ∈ R` with `r(k) ⊆ r(y)`.  Then `kR = S` and `y ∈ S`; `Δ = End(S_R)` is a division ring (Schur)

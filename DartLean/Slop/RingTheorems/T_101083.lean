@@ -7,7 +7,7 @@ public import DartLean.Slop.RingProperties.P_94.Def
 public import DartLean.Slop.RingProperties.P_105.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingTheorems.T_165
-public import DartLean.Slop.RingTheorems.T_101309
+public import DartLean.Slop.ChainConditions.SingularAnnihilatorDescent
 public import DartLean.Slop.Annihilators.SimpleMcCoyHelpers
 
 @[expose] public section
@@ -20,7 +20,7 @@ namespace DartLean
 
 *"ring is Noetherian on the right AND ring is uniform on the right AND ring is uniform on the left
 ===> ring is Ore ring on the right"*.  ACC on left annihilators, used in step 2, is implied by
-right Noetherian ∧ left uniform (`T_101309`, via `T_165`).
+right Noetherian ∧ left uniform (`P_89_left_of_noetherian_of_finDim`, via `T_165`).
 
 **Proof.**  Let `Z = {x | l(x) ≠ 0}` (left zero-divisors).
 1. *`Z` is a two-sided ideal* (left uniform): two nonzero left annihilators meet, and
@@ -37,7 +37,7 @@ right Noetherian ∧ left uniform (`T_101309`, via `T_165`).
    rank) gives the right Ore condition.
 
 The ingredients are standard (Lam §12, Chatters–Hajarnavis, Goodearl–Warfield), but no source
-states this combination, so the citation is empty.
+states this combination.
 -/
 
 namespace T101083
@@ -172,7 +172,7 @@ variable {R : Type u} [Ring R]
 @[dart_ring_theorem]
 theorem T_101083 : P_64.right R ∧ P_105.right R ∧ P_105.left R → P_94.right R := by
   rintro ⟨hN, hUr, hUl⟩
-  have hacc : P_89.left R := T_101309 ⟨hN, T_165 hUl⟩
+  have hacc : P_89.left R := P_89_left_of_noetherian_of_finDim ⟨hN, T_165 hUl⟩
   have : IsNoetherianRing Rᵐᵒᵖ := hN
   have := hUl.1
   -- ACC on right annihilators of `R` = ACC on left annihilators of `Rᵐᵒᵖ`.

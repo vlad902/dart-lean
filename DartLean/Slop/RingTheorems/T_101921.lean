@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.RingProperties.P_22.Def
 public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.Distributive.SerialHelpers

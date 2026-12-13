@@ -162,7 +162,7 @@ open Polynomial in
 `A` and a prime `Q ⊆ A[x]` lying over the maximal ideal of `A`, the local ring `A[x]_Q` has
 geometrically regular formal fibres.*
 
-This is now proved from `DartLean.hasGeometricallyRegularFormalFibers_polynomial_atPrime'`
+This follows from `DartLean.hasGeometricallyRegularFormalFibers_polynomial_atPrime'`
 (`DartLean/Slop/Excellence/PolynomialGRing.lean`), which assembles
 
 * Stacks' **steps 3–6** for `A` complete
@@ -180,7 +180,7 @@ Neither [07PT](https://stacks.math.columbia.edu/tag/07PT) nor
 [07NT](https://stacks.math.columbia.edu/tag/07NT) is needed: no step uses maximality of `Q`, and
 only the *composition* of regular maps is used, never the descent.
 
-This last step — [07QI] applied to the one instance the leaf needs — is proved by
+This last step — [07QI] applied to the one instance needed here — is proved by
 `DartLean.isRegularRing_tensor_localCompletion_polynomial` (`DartLean/Slop/Excellence/PolynomialGRing.lean`, via
 `DartLean/Slop/Excellence/RegularFibreCriterion.lean`). -/
 @[stacks 07PV]

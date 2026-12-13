@@ -12,9 +12,8 @@ namespace DartLean
 
 /-! # `T_100724` — NI ∧ left semi-Artinian ⟹ strongly π-regular
 
-**Proof.**  This project's own assembly (DaRT's publications were searched; no
-source states the rule as a whole); the last step is Fisher–Snider's theorem.  Let `R` be NI and
-left semi-Artinian, `J = J(R)`.
+**Proof.**  This project's own assembly; no published source is known.  The last step is
+Fisher–Snider's theorem.  Let `R` be NI and left semi-Artinian, `J = J(R)`.
 
 1. *`R ⧸ J` is reduced* (`MaxRingSA.reducedModJ_of_P_33_of_P_177_left`: `J` is nil, and in an NI
    ring nilpotents lie in `J`).  Hence modulo `J`, `ab ∈ J ⟹ ba ∈ J` and `ab ∈ J ⟹ arb ∈ J`.

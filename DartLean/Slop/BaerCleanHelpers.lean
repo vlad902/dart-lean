@@ -1,13 +1,10 @@
 module
 
 public import DartLean.Slop.RingProperties.P_7.Meta
-public import DartLean.Slop.RingProperties.P_14.Meta
-public import DartLean.Slop.RingProperties.P_21.Meta
 public import DartLean.Slop.RingProperties.P_31.Meta
 public import DartLean.Slop.RingProperties.P_46.Meta
-public import DartLean.RingProperties.P_52.Def
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Regular.StableRange
+public import DartLean.Slop.RingProperties.P_21.Def
 
 @[expose] public section
 

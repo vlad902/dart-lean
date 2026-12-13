@@ -39,11 +39,11 @@ theorem T_517_left_of_isDomain {R : Type u} [CommRing R] [IsDomain R] (hR : IsFG
   intro M _ _ _ _
   exact fpf_of_exists_dual_eq_one (hR.exists_dual_eq_one_of_isDomain M)
 
-/-! ## Where the content now lives
+/-! ## Proof from the FGC structure theorem
 
-`T_517` is now proved from the FGC **structure theorem** (Brandal, LNM 723, Main Theorem 9.1),
-which `DartLean/Slop/Valuation/FGCStructure.lean` states as `IsFGCRing.factor_induction` — now fully proved
-(both of Vámos's Lemmas 9 and 12 are discharged in `DartLean/Slop/Valuation/FGCWaist.lean`).  The passage
+`T_517` is proved from the FGC **structure theorem** (Brandal, LNM 723, Main Theorem 9.1),
+which `DartLean/Slop/Valuation/FGCStructure.lean` states as `IsFGCRing.factor_induction` (both of
+Vámos's Lemmas 9 and 12 are discharged in `DartLean/Slop/Valuation/FGCWaist.lean`).  The passage
 from it to this rule is `IsFGCRing.hasFaithfulSummand`, proved there: the three
 indecomposable types all have Vámos's faithful-summand property
 (`Vamos.hasFaithfulSummand_of_isAlmostMaximalValuation`, `Vamos.hasFaithfulSummand_of_isBezout_domain`,
@@ -60,7 +60,7 @@ non-finitely-generated case is *not* reachable by localization — over a genera
 Neumann regular, ring "`A` localizes to `0` at `𝔪`" does **not** imply "`Ann A ⊄ 𝔪`" (the Boolean
 ring of finite-or-cofinite subsets of `ℕ` is the counterexample) — which is why the FGC hypothesis
 has to be consumed globally, through the structure theory of `DartLean/Slop/Valuation/FGCStructure.lean` /
-`DartLean/Slop/Valuation/FGCWaist.lean` (Vámos Theorem B, fully closed).
+`DartLean/Slop/Valuation/FGCWaist.lean` (Vámos Theorem B).
 -/
 
 /-- An FGC ring is FPF (left-handed half), from `IsFGCRing.hasFaithfulSummand`. -/
@@ -86,8 +86,8 @@ hypothesis is `P_168 R`.  `PROP_000079` (FPF) has side `1` ("on the left and rig
 
 **The two-sided conclusion is redundant.** `P_168` is built with
 `SymmetricRingProperty.ofCommRingProperty`, i.e. an FGC ring is commutative by definition here, so
-`R ≃+* Rᵐᵒᵖ` and `P_79.left R ↔ P_79.right R` (`RingProperty.right_of_isMulCommutative`).  Worth
-flagging upstream: the "left and right" in this row carries no extra information.
+`R ≃+* Rᵐᵒᵖ` and `P_79.left R ↔ P_79.right R` (`RingProperty.right_of_isMulCommutative`), i.e. the
+"left and right" in this row carries no extra information.
 
 **Mathematical content** (Faith–Page, *FPF Ring Theory*, LMS 88, Ch. 3): every FGC ring is FPF. -/
 @[dart_ring_theorem]

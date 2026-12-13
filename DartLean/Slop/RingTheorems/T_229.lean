@@ -41,7 +41,7 @@ variable {R : Type u} [Ring R]
 left and right AND ring is Kasch on the left and right".
 
 **Sidedness — this statement was previously mis-transcribed.**  In
-`~/Development/dart_data/db/ringapp/logic/LOG_000229.yaml` all three occurrences carry side code
+`dart_data/db/ringapp/logic/LOG_000229.yaml` all three occurrences carry side code
 `1` = "on the left **and** right":
 
     hyps:  ring_deduced("has",1,91)

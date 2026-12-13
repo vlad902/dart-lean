@@ -14,8 +14,8 @@ universe u
 /-! # Cohn's witness for `R_118.Param`, part 3: non-innerness and assembly
 
 Step 3 of Cohn's witness, and the capstone
-`R_118.Param.nonempty_of_hasUniversalFieldOfFractions`: **B1 for Cohn's free algebra
-implies `Param` is inhabited**.  B1 is now proved
+`R_118.Param.nonempty_of_hasUniversalFieldOfFractions`: **a universal field of fractions for
+Cohn's free algebra makes `Param` inhabited**.  That existence holds
 (`FreeField.hasUniversalFieldOfFractions_freeAlgebra`), so `Param` is inhabited: `Param.nonempty`
 in `ParamNonempty.lean`.
 -/
@@ -76,9 +76,9 @@ namespace DartLean.R_118.Param
 
 universe u
 
-/-- **The vacuity gap, reduced to B1.**  If Cohn's free algebra `k⟨x_{ij}⟩` over a field of
-characteristic `0` has a universal field of fractions — B1, Cohn *Skew Fields* Cor. 4.5.9 — then
-`R_118.Param` is inhabited.  B1 is now proved
+/-- **Nonemptiness.**  If Cohn's free algebra `k⟨x_{ij}⟩` over a field of
+characteristic `0` has a universal field of fractions (Cohn *Skew Fields* Cor. 4.5.9), then
+`R_118.Param` is inhabited.  That existence holds
 (`FreeField.hasUniversalFieldOfFractions_freeAlgebra`, `FreeField/UniversalField.lean`), and the
 two are combined into `Param.nonempty` in `ParamNonempty.lean`. -/
 theorem nonempty_of_hasUniversalFieldOfFractions (k : Type u) [Field k] [CharZero k]

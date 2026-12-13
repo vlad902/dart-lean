@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100422` — a Gorenstein ring is simple-injective
 
-**Citation.**  None (no published source identified; `citation: []`).
+**Citation.**  No published source is known (`citation: []`).
 
 **Proof** (`SimpleInjectiveGorenstein.P_107_left_of_isGorensteinRing`).  The proof does not split
 `R` into QF factors and a zero-socle factor.  For `f : T → R` with simple image `R s ≅ R/𝔪`, `𝔪 =

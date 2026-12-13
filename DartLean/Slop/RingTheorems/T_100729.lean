@@ -26,9 +26,7 @@ namespace DartLean
 4. Every maximal ideal of `R` contains `J(R)`, so it is the preimage of a maximal ideal of `Q`;
    hence `R` has finitely many maximal ideals, i.e. it is semilocal.
 
-**Citation.**  None: a genuine search (Matsumura, Stacks' J-2 sections, DaRT's publications)
-found no source stating that a J-2 ring with von Neumann regular top is semilocal; the proof is
-this project's.
+**Citation.**  None: no published source is known; the proof is this project's.
 
 **Not an iff**, hence `variety: 0`: a semilocal ring is top regular, but need not be J-2
 (DaRT's `RING_000131`, Akizuki's local domain, is not even J-0).  Top regularity cannot be

@@ -23,7 +23,7 @@ prime; if `W = 0`, `B` is prime, otherwise `B` is Artinian by Goldie's Lemma 3.5
 ## Main results
 
 * `quotientInfToPiQuotient_surjective` — CRT surjectivity for pairwise comaximal two-sided ideals
-  of a noncommutative ring (Mathlib has it only for commutative rings).
+  of a noncommutative ring.
 * `ringEquivPiOfPairwiseSup` — `R ≃+* ∏ R ⧸ I i` when moreover `⋂ I i = 0`.
 * `isPrincipalIdealRing_op_quotient` — right principal ideal rings pass to quotients.
 * `exists_ringEquiv_pi` — Goldie's Theorem C.

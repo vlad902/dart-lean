@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFSocleDefectHelpers
-public import DartLean.Slop.FPF.FPFNoetherianOre
 
 @[expose] public section
 

@@ -19,8 +19,7 @@ namespace DartLean
 
 /-! # `T_100877` — Baer ∧ left linearly compact ⟹ left Ore
 
-**Proof.**  This project's own argument (no literature source found; DaRT's publications and the
-held texts on Baer rings and linear compactness were searched).  Let `R` be Baer and left
+**Proof.**  This project's own argument; no published source is known.  Let `R` be Baer and left
 linearly compact.  Every corner `fRf` is again Baer (`MP_7_P_7`) and left linearly compact
 (`MP_7_P_170`), hence of finite left uniform dimension (`T_520`) and left nonsingular (Baer), so
 over it a left-regular element is regular (Lam (11.14)(a), `Goldie.mem_nonZeroDivisors_of_…`).

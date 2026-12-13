@@ -16,20 +16,21 @@ variable {R : Type u} [Ring R]
 ⟹ ring is hereditary on the right".
 
 `P_64` (Noetherian, `IsNoetherianRing`), `P_71` (semihereditary) and `P_70` (hereditary) are all
-plain, non-symmetric `RingProperty`s, so the sidedness is real content; every one of them is stated in its Mathlib-default *left*-handed reading, which is
-DART's rule with "right" replaced by "left" throughout. The right-handed instance of DART's rule
-is `T_204` applied at `R := Rᵐᵒᵖ` (spelled out as `T_204'` below).
+plain, non-symmetric `RingProperty`s, so the sidedness is real content; each of them is stated in
+the *left*-handed reading, which is DART's rule with "right" replaced by "left" throughout. The
+right-handed instance of DART's rule is `T_204` applied at `R := Rᵐᵒᵖ` (spelled out as
+`T_204'` below).
 
-The proof is the classical one and needs nothing beyond DART's hypotheses: over a left Noetherian
-ring *every* left ideal is finitely generated (`IsNoetherian.noetherian`), so the semihereditary
-hypothesis — "every finitely generated left ideal is projective" — already applies to all left
-ideals, which is exactly left hereditary.
+The proof is the classical one: over a left Noetherian ring *every* left ideal is finitely
+generated (`IsNoetherian.noetherian`), so the semihereditary hypothesis — "every finitely
+generated left ideal is projective" — already applies to all left ideals, which is exactly left
+hereditary.
 
-Note this is the easy, Noetherian form of "semihereditary + chain condition ⟹ hereditary". The
-sibling rule `LOG_000190` (`DartLean/Slop/RingTheorems/T_190.lean`) has *semiprimary* in place of
-Noetherian and genuinely needs Bass's Theorem P (flat ⟹ projective over a left perfect ring) plus
-a directed-colimit argument. Here the Noetherian hypothesis makes
-the colimit/compactness step vacuous, so no such machinery is required. -/
+This is the Noetherian form of "semihereditary + chain condition ⟹ hereditary". The sibling rule
+`LOG_000190` (`DartLean/Slop/RingTheorems/T_190.lean`) has *semiprimary* in place of Noetherian
+and needs Bass's Theorem P (flat ⟹ projective over a left perfect ring) plus a directed-colimit
+argument; here the Noetherian hypothesis makes the colimit/compactness step vacuous, so no such
+machinery is required. -/
 @[dart_ring_theorem]
 theorem T_204 : P_64.left R ∧ P_71.left R → P_70.left R := by
   rintro ⟨hnoeth, hsh⟩

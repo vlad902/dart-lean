@@ -24,7 +24,7 @@ invariant", with the chain condition taken on annihilators instead).
 *Theorem.*  Fix `b, c`.  The left annihilators `W_k = l({cⁱb : i ≤ k})` descend, so by DCC
 `W_n = W_{n+1}` for some `n`.  Then `W_n c ⊆ W_n`, and Lemma DL propagates `W_m c ⊆ W_m` down to
 `m = 0`: for `y ∈ W_m` with `yc ∈ W_m` we get `y ∈ W_{m+1}`, hence `yc, yc² ∈ W_{m+1} ⊆ W_m`.
-So `ab = 0 ⟹ acb = 0`.  Nontriviality is not used.  The mirror (right distributive ∧ DCC on right
+So `ab = 0 ⟹ acb = 0`.  The mirror (right distributive ∧ DCC on right
 annihilators) follows since semicommutativity is self-dual.
 -/
 

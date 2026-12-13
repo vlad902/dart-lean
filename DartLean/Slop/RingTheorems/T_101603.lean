@@ -29,7 +29,7 @@ unit, which makes the ring semisimple by Goldie's theorem.
 
 The converse strengthens the implication to an equivalence. Faith–Page,
 *FPF Ring Theory*, Theorem 3.4(1) and Proposition 1.13B provide structure results
-used in the proof. No source was found for the equivalence.
+used in the proof. No published source is known for the equivalence.
 -/
 
 variable {R : Type u} [Ring R]

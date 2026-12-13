@@ -25,7 +25,7 @@ theorem T_100399_le_two (h : P_140 R ∧ P_24 R ∧ ringClassicalKrullDim R ≤ 
   exact ⟨hcomm, NagataDimTwo.isJ2_of_semilocal_dim_le_two R hJ'
     (AlmostDedekindDim.finite_maximal_of_P_24 hsl) hdim⟩
 
-/-- **T_100399** (not a DaRT `LOG` id; the proposed row is `T_100399/LOG.yaml`): *"ring is Nagata
+/-- **T_100399**: *"ring is Nagata
 AND ring is semilocal AND has Krull dimension (classical) 2 `===>` ring is J-2."*
 
 **Source.** The Stacks Project (DaRT `PUB_000108`), tag

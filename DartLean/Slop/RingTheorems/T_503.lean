@@ -41,11 +41,11 @@ valuation* form of the hypothesis, and is assembled from two shared modules:
 The two are glued by the `h`-local decomposition `R ⧸ I ≅ ∏_{m ⊇ I} R_m ⧸ I R_m` of
 `DartLean/Slop/CommutativeAlgebra/HLocal.lean`, in `Vamos.hasFaithfulSummand_quotient_of_isHLocal`.
 
-**Where the hypothesis now comes from.**  `P_169` is Brandal's "almost maximal ring + domain"
+**Recovering the hypothesis.**  `P_169` is Brandal's "almost maximal ring + domain"
 (see its docstring), so neither
-`h`-locality nor the shape of the localizations is given for free any more; both are recovered
-here, and the Bézout hypothesis — previously only used for Vámos's `I = 0` case — now also does
-the work of making the localizations *valuation* rings:
+`h`-locality nor the shape of the localizations is part of the hypothesis; both are recovered
+here, and the Bézout hypothesis supplies Vámos's `I = 0` case and makes the localizations
+*valuation* rings:
 
 * `isHLocal_of_isLinearlyCompact_quotient` gives `IsHLocal R` (Brandal 2.9, "⟹");
 * `valuationRing_localization_atPrime` (fed by `T_294.projective_span_singleton`, which makes a

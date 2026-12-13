@@ -10,18 +10,16 @@ namespace DartLean
 
 /-! # `T_101212` — left PIR ∧ right coherent ⟹ finitely generated right socle
 
-**Citation.**  None: this project's own proof, built on the structure theory of
+**Citation.**  None; no published source is known.  The proof is built on the structure theory of
 A. V. Jategaonkar, *Left Principal Ideal Rings*, Lecture Notes in Math. 123, Springer 1970
-(Ch. II, Johnson's theorems 4.1, 4.2, 4.6).  We searched DaRT's publications and the held text of
-LNM 123 for coherence and found no statement of the rule.
+(Ch. II, Johnson's theorems 4.1, 4.2, 4.6).
 
 **Proof** (`LeftPIRCoherent.P_89_right_and_P_94_left_and_P_99_right`).  A right coherent left PIR
 is a finite product of prime left PIRs and of rings that are left and right Artinian
 (`LeftPIRCoherent.exists_decomposition`).  A prime left PIR with nonzero right socle is left
 Artinian (`PIRSocleFactor.isArtinianRing_of_primary`), hence semisimple, so its right socle is
 finitely generated (`LeftPIRCoherent.P_99_right_of_prime`); a right Artinian ring is right
-Noetherian; finite generation of the socle passes to finite products (`MP_5_P_99`).  No
-`Nontrivial` hypothesis is needed.
+Noetherian; finite generation of the socle passes to finite products (`MP_5_P_99`).
 -/
 
 variable {R : Type u} [Ring R]

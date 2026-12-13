@@ -7,10 +7,6 @@ public import DartLean.Slop.Matrix.SkewMatrixSubsets
 public import DartLean.Slop.Radicals.MatrixJacobson
 public import DartLean.Slop.PowerSeries.TrivExtFamilySubsets
 public import DartLean.Slop.Rings.R_197.SemifirMatrixIdempotents
-public import DartLean.Slop.Socle.MinIdealSocle
-public import Mathlib.LinearAlgebra.FreeModule.PID
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
-public import Mathlib.RingTheory.Localization.FractionRing
 
 @[expose] public section
 

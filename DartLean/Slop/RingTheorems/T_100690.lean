@@ -13,13 +13,13 @@ namespace DartLean
 
 /-! # `T_100690` — almost Dedekind domain ∧ ¬Jacobson ⟹ Goldman domain
 
-**Proof.**  The standard G-domain argument; no literature source is known for this exact
-statement, so this is this project's own proof.  A field is Jacobson, so `D` is an almost
-Dedekind domain that is not a field: every localization at a maximal ideal is a DVR, hence `D` has
-Krull dimension `≤ 1` (`AlmostDedekindDim.krullDimLE_one_of_forall_dvr`).  A maximal ideal equals its
-own Jacobson radical, so the prime `Q` with `jac Q ≠ Q` witnessing ¬Jacobson is not maximal, hence
-`Q = (0)`, and `J(D) = jac (0) ≠ 0`.  A nonzero `u ∈ J(D)` lies in every nonzero prime (all are
-maximal), which makes `D` a Goldman domain (`P_145_of_dimensionLEOne_of_mem_jacobson`).
+**Proof.**  The standard G-domain argument; the proof is this project's own.  A field is Jacobson,
+so `D` is an almost Dedekind domain that is not a field: every localization at a maximal ideal is a
+DVR, hence `D` has Krull dimension `≤ 1` (`AlmostDedekindDim.krullDimLE_one_of_forall_dvr`).  A
+maximal ideal equals its own Jacobson radical, so the prime `Q` with `jac Q ≠ Q` witnessing
+¬Jacobson is not maximal, hence `Q = (0)`, and `J(D) = jac (0) ≠ 0`.  A nonzero `u ∈ J(D)` lies in
+every nonzero prime (all are maximal), which makes `D` a Goldman domain
+(`P_145_of_dimensionLEOne_of_mem_jacobson`).
 
 **Generalization.**  Only "domain of Krull dimension `≤ 1`" is used, not the DVR localizations:
 `T_100690_of_krullDimLE_one` proves *domain ∧ dim ≤ 1 ∧ ¬Jacobson ⟹ Goldman domain*.

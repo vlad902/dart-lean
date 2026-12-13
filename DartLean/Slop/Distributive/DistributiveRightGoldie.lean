@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # Right distributive rings with ACC on left annihilators: inputs to `LayerAnnihilatorDCC`
 
-Engine for `T_101327` (right distributive ∧ left Goldie ⟹ ACC on right annihilators).  Everything
+Engine for right distributive ∧ left Goldie ⟹ ACC on right annihilators.  Everything
 is right-handed in the distributivity (`P_104.right`) and left-handed in the chain condition
 (`P_89.left`), the orientation of the rule itself.
 

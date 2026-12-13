@@ -10,18 +10,16 @@ namespace DartLean
 
 /-! # `T_100430` — a right serial Abelian ring is right Ikeda–Nakayama
 
-**Citation:** none (no published source identified; own proof).
+**Citation:** none (`citation: []`); the proof is this project's own.
 
 **Generalization.**  The entry is *right serial ∧ (left or right) duo ⟹ right IN*.  The proof
 only uses that the serial idempotents are central, so the theorem `T_100430` (and `LOG.yaml`)
 assume *Abelian* (`P_40`, all idempotents central) instead of duo; one-sided duo rings are Abelian
-(`InjectivityRules.P_40_of_duo`), and the entry's form is `T_100430_duo`.  The Abelian row is new relative to
-DaRT's rules, with no ring-table clash.
+(`InjectivityRules.P_40_of_duo`), and the entry's form is `T_100430_duo`.
 
 Proof (`InjectivityRules.P_106_left_of_serial_abelian`, left-handed): the serial idempotents `xₗ`
 (`∑ xₗ = 1`, submodules of `R xₗ` a chain) are central, so `B xₗ ⊆ B ⊓ R xₗ`, and comparing
-`B ⊓ R xₗ` with `C ⊓ R xₗ` puts `xₗ a` in `r(B)` or `r(C)`.  Semiperfectness and locality of the
-factors are not needed. -/
+`B ⊓ R xₗ` with `C ⊓ R xₗ` puts `xₗ a` in `r(B)` or `r(C)`. -/
 
 variable {R : Type u} [Ring R]
 

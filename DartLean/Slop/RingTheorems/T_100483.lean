@@ -42,7 +42,7 @@ theorem isGorensteinRing (R : Type u) [CommRing R] [IsPrincipalIdealRing R] :
 
 end PIRLocal
 
-/-- **T_100483** (not a DaRT `LOG` id; the proposed row is `T_100483/LOG.yaml`): *"ring is
+/-- **T_100483**: *"ring is
 commutative AND ring is principal ideal ring on the left `===>` ring is Gorenstein."*
 
 **Source.** H. Matsumura, *Commutative Ring Theory*, Theorem 18.1 (a zero-dimensional Noetherian

@@ -15,7 +15,7 @@ namespace DartLean
 
 **Strengthened** from the pending form *top simple ∧ FI (L) ∧ ¬local ⟹ SI (L)*: the hypothesis
 `¬ local` is replaced by the weaker `¬ uniform (L)` (`P_105.left`).  A left P-injective, left
-uniform ring is local (already a consequence of the rule base), so `¬ local` implies
+uniform ring is local, so `¬ local` implies
 `¬ uniform (L)` for these rings.  Equivalently: a top simple left FI-injective ring is left uniform
 or left self-injective.
 

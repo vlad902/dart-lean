@@ -34,7 +34,7 @@ The argument is elementary and self-contained, in two steps.
   domain (`OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors`).
 
 The right-hand statement is obtained by transporting the whole filtration along
-`MulOpposite.op` (`DartLean.OreGrowth.PolyGrowth.op`): every hypothesis holds verbatim in `Rᵐᵒᵖ`
+`MulOpposite.op` (`DartLean.OreGrowth.PolyGrowth.op`): every hypothesis holds in `Rᵐᵒᵖ`
 and `finrank` is preserved, so the same theorem applies.  The mirror of step 1 (split a word by
 its **first** letter, from `aR ∩ bR = 0`) is likewise just step 1 applied inside `Rᵐᵒᵖ`.
 
@@ -44,8 +44,7 @@ without it the free algebra `k⟨x, y⟩` with `V n = ⊤` would satisfy every r
 while being a non-Ore domain.
 
 This is the folklore result that a finitely generated domain of subexponential growth is an Ore
-domain (usually stated in terms of Gelfand–Kirillov dimension); no reference has been verified
-here, and the proof above owes nothing to one.
+domain (usually stated in terms of Gelfand–Kirillov dimension).
 
 The intended use is a domain for which no PI-theoretic route is available, e.g. Bergman's ring
 `RING_000086`.

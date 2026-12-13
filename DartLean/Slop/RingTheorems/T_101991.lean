@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFHullDimension
 public import DartLean.Slop.RingTheorems.T_101991.GoldieOrder
-public import DartLean.Slop.RingTheorems.T_120
 
 @[expose] public section
 

@@ -35,18 +35,18 @@ DART's citation for this row is `CITE_000221` = **A. A. Tuganbaev, *Rings Close 
 Kluwer (Math. and its Applications 545), 2002, Remark 26.5, p. 212**, which reads: *"For a ring
 `A` the following are equivalent: (1) `A` is a π-regular orthogonally finite right max ring;
 (2) `A` is a strongly π-regular orthogonally finite right max ring; (3) `A` is a right perfect
-ring."*  The citation is **correct**; note in particular that this is *not* the form of Bass's
+ring."*  Note in particular that this is *not* the form of Bass's
 Theorem P stated in Lam, *FCNR* (23.20), p. 344 or in Camillo–Fuller, *On Loewy length of rings*,
 Pacific J. Math. **53** (1974) 347, both of which use the dual "every nonzero module has a
 *minimal* submodule" condition and carry no π-regularity clause.
 
 **Sidedness.** `P_82` (perfect) and `P_148` (max ring) both carry DART side code `3` ("on the
-right"), which is this repo's `.right` directly (`.right := toPred Rᵐᵒᵖ`; see the corrected note
-in `T_417`'s docstring). `P_46` (π-regular) and `P_39` (orthogonally finite) are
-`SymmetricRingProperty`s.  Both one-sided properties carry the same side consistently, so `T_390`
-below (DART's literal sentence) is the left-handed core `T_390_mirror` instantiated at `Rᵐᵒᵖ`.
+right"), which is this repo's `.right` directly (`.right := toPred Rᵐᵒᵖ`). `P_46` (π-regular) and
+`P_39` (orthogonally finite) are `SymmetricRingProperty`s.  Both one-sided properties carry the same
+side consistently, so `T_390` below (DART's literal sentence) is the left-handed core
+`T_390_mirror` instantiated at `Rᵐᵒᵖ`.
 
-**Status: fully proved.**  The four implications are:
+The four implications are:
 
 * `perfect ⟹ π-regular` — `IsLeftPerfectRing.exists_pow_eq_pow_succ_mul`
   (`DartLean/Slop/ChainConditions/BassTheoremP.lean`, the powers case of Bass's (1) ⟹ (3)) gives *strong*
@@ -63,11 +63,10 @@ below (DART's literal sentence) is the left-handed core `T_390_mirror` instantia
 
 **Weaker hypotheses suffice.**  The `⟸` direction never uses all three
 hypotheses at once: `P_148.left` alone gives left T-nilpotence of `J(R)`, and `P_46 ∧ P_39` alone
-give semilocality.  So DART's `LOG_000390` `⟸` direction splits into two independent rules,
-neither of which is in DART as far as this formalization can tell:
+give semilocality.  So DART's `LOG_000390` `⟸` direction splits into two independent rules:
 
 * *π-regular ∧ orthogonally finite ⟹ semilocal* (`PROP_000046 ∧ PROP_000039 ⟹ PROP_000024`);
-* *max ring on the right ⟹ T-nilpotent radical* (already recorded as `LOG_000388`). -/
+* *max ring on the right ⟹ T-nilpotent radical* (this is `LOG_000388`). -/
 theorem T_390_mirror : P_82.left R ↔ P_46 R ∧ P_148.left R ∧ P_39 R := by
   dsimp [P_82, P_46, P_148, P_39, RingProperty.left]
   constructor

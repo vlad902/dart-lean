@@ -13,9 +13,8 @@ namespace DartLean
 
 /-! # `T_100996` — Kasch (R) ∧ P-injective (R) ∧ f.g. socle (R) ⟹ semilocal
 
-No citation: this project's own proof. A search of Nicholson–Yousif,
-*Quasi-Frobenius Rings* (2003), Ch. 5 (Thm 5.51 needs the socle on the *other* side) and of their
-papers on P-injective and mininjective rings found no such statement.
+No published source is known. In particular Nicholson–Yousif,
+*Quasi-Frobenius Rings* (2003), Ch. 5, Thm 5.51 needs the socle on the *other* side.
 
 **Proof** (`KaschPInjSocle.P_24_of_P_81_left_of_P_95_left_of_P_99_left`, left-handed core: left
 Kasch ∧ left P-injective ∧ f.g. left socle `S` ⟹ semilocal).  Write `l`, `r` for element

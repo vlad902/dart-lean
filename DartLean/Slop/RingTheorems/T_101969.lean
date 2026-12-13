@@ -9,8 +9,8 @@ public import DartLean.Slop.FPF.ArmendarizSimpleInjective
 namespace DartLean
 
 /-- An Armendariz left FPF ring is right mininjective. -/
-theorem T_101969 {R : Type*} [Ring R] (ha : P_155 R) (hf : P_79.left R) :
-    P_179.right R :=
-  ArmendarizFPF.right_mininjective ha hf
+@[dart_ring_theorem]
+theorem T_101969 {R : Type*} [Ring R] : P_155 R ∧ P_79.left R → P_179.right R :=
+  fun ⟨ha, hf⟩ => ArmendarizFPF.right_mininjective ha hf
 
 end DartLean

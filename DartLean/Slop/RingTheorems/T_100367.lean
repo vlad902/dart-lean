@@ -10,7 +10,7 @@ namespace DartLean
 
 /-! # `T_100367` — PI left semi-Artinian rings are right max rings
 
-**Citation.**  No published source for the combined statement was identified (`citation: []`).
+**Citation.**  No published source is known (`citation: []`).
 Ingredients: A. A. Tuganbaev, *Rings whose nonzero modules have maximal submodules*, J. Math. Sci.
 109 (2002), no. 3, 1589–1640, Lemma 2.12 (left semi-Artinian ⟹ `J` right T-nilpotent; here
 `T_555_mirror`); I. Kaplansky, *Rings with a polynomial identity*, Bull. Amer. Math. Soc. 54

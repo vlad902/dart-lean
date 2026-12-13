@@ -26,8 +26,8 @@ namespace DartLean
 
 This is the semilocal form of Matsumura, *Commutative Ring Theory*, Thm 8.15 (a complete
 semilocal Noetherian ring is a finite product of complete local rings) plus Thm 32.6 /
-Stacks 07QW.  **Citation**: none recorded (the rule combines standard facts; no source states
-it; searched DaRT's publications for Zelinsky, Matsumura). -/
+Stacks 07QW.  **Citation**: none recorded; the rule combines standard facts and no source states
+it. -/
 
 open IsLocalRing
 

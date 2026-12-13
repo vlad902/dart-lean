@@ -601,9 +601,8 @@ applied by hand); and Nakayama for the left T-nilpotent radical of a left perfec
 `K = 0`, so `I ≅ P` is projective.
 
 Note this is stronger than the semiprimary statement of Lam (5.72) — "left perfect" is all the
-proof uses — and it avoids homological algebra entirely, which matters because Mathlib's
-`Module.Flat` requires a commutative base ring and so cannot even state Bass's flat ⟹ projective
-condition. -/
+proof uses — and it avoids homological algebra entirely: the flatness input is the equational
+criterion, which applies over a noncommutative base ring. -/
 theorem projective_of_isLeftPerfectRing (hR : IsLeftSemihereditaryRing R)
     (hperf : IsLeftPerfectRing R) (I : Ideal R) : Module.Projective R I := by
   obtain ⟨P, _, _, f, hf⟩ := hperf.hasEnoughProjectiveCovers (I : Type u)

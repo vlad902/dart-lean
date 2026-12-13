@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100664` — left serial ∧ left Kasch ⟹ essential left socle
 
-**Proof** (left modules; own argument — no literature source found).
+**Proof** (left modules; this project's own argument, no published source is known).
 Write `1 = ∑ aᵢ` with idempotents `aᵢ` and each `R aᵢ` uniserial (`P_77`); the nonzero `aᵢ` are
 local (`isLocalIdempotent_of_chain`) and `R` is semiperfect (`T_75_of_left`).
 1. For a local `e`, left Kasch gives a minimal left ideal `R x` with `e x = x` (the right

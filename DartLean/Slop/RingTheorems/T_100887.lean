@@ -12,8 +12,8 @@ namespace DartLean
 
 /-! # `T_100887` — a semicommutative left Bezout ring is left Ore
 
-**Source.**  None; this is the project's own proof.  It contains "reduced ∧ right FPF ∧ right Bezout ⟹ right Ore"
-(reduced ⟹ semicommutative).
+**Source.**  None; this is the project's own proof.  It contains "reduced ∧ right FPF ∧ right
+Bezout ⟹ right Ore" (reduced ⟹ semicommutative).
 
 **Proof.**  Only `(SC)`: `u v = 0 ⟹ u r v = 0` is used.  Fix `a` and a regular `s`.
 1. `R a + R s = R d`; write `a = x d`, `s = y d`, `d = α a + β s`.  With `e = 1 - α x - β y`,

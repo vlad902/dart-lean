@@ -17,10 +17,10 @@ namespace DartLean
 
 /-! # `T_100358` — a countable complete local ring is semiprimary
 
-**Citation.**  None found (`citation: []`).  The rule generalizes the complete-local hypothesis of W. Bruns and J. Herzog, *Cohen–Macaulay Rings*,
-revised ed., Cambridge Stud. Adv. Math. 39 (1998), Cor. 3.3.19: there the ring is Noetherian;
-here `P_143` is only "local and `𝔪`-adically complete (Hausdorff and precomplete)", with no
-Noetherian hypothesis.
+**Citation.**  None known (`citation: []`).  The rule generalizes the complete-local hypothesis of
+W. Bruns and J. Herzog, *Cohen–Macaulay Rings*, revised ed., Cambridge Stud. Adv. Math. 39 (1998),
+Cor. 3.3.19: there the ring is Noetherian; here `P_143` is only "local and `𝔪`-adically complete
+(Hausdorff and precomplete)", with no Noetherian hypothesis.
 
 **Proof.**  If `𝔪ⁿ ≤ 𝔪ⁿ⁺¹` for some `n`, then `𝔪ⁿ ≤ 𝔪ᵏ` for all `k`, so `𝔪ⁿ ⊆ ⋂ₖ 𝔪ᵏ = 0`
 (Hausdorff): `𝔪 = J(R)` is nilpotent and `R/𝔪` is a field, so `R` is semiprimary.  Otherwise pick

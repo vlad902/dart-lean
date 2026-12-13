@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # An `h`-local Bézout domain with a henselian place has stable range 1
 
-**Theorem Q.**  Let `D` be an `h`-local Bézout domain with a nonzero maximal ideal `J₀` at which
+**Theorem.**  Let `D` be an `h`-local Bézout domain with a nonzero maximal ideal `J₀` at which
 Hensel's lemma holds, in the two concrete forms `HenselCubic` (simple roots of monic
 polynomials lift, with the usual congruence) and `HenselQuad` (Newton's form for
 `X² - tX + 1`: a root exists once `g(λ) ∈ g'(λ)² J₀` locally).  Then `D` has stable range 1.

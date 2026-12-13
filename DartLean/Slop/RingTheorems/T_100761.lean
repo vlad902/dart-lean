@@ -16,12 +16,12 @@ namespace DartLean
 `x a = 0` coincide, so for every subset `X` the left annihilator `l(X)` and the right annihilator
 `r(X)` are the *same* subset of `R`.  The family of left annihilators and the family of right
 annihilators are therefore literally equal, and any chain condition on one is the same chain
-condition on the other.  Elementary; a search of DaRT's publications found no source stating it.
+condition on the other.  Elementary; no published source is known.
 
 **Strengthening.**  The proof gives the equivalences `P_89.left R ↔ P_89.right R`
 (`T_100761_iff`) and `P_90.left R ↔ P_90.right R` (`T_100761_iff_P_90`, DCC on annihilators) for
-every reversible ring; no `Nontrivial` hypothesis is used.  The DCC version is not a separate
-DaRT row: DaRT's base already identifies `89 (L)` with `90 (R)` and `89 (R)` with `90 (L)`.
+every reversible ring.  The DCC version has no separate DaRT row: DaRT's base already identifies
+`89 (L)` with `90 (R)` and `89 (R)` with `90 (L)`.
 -/
 
 namespace ReversibleAnnihilator

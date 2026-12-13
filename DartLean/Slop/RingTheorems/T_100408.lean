@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100408` — an arithmetical reduced ring is normal
 
-**Citation:** none (`citation: []`); no published source was identified.  It is the weakest form
+**Citation:** No published source is known (`citation: []`).  This is the weakest form
 of the weak-global-dimension-one case of S. Glaz, *Commutative Coherent Rings*, LNM 1371,
 Springer (1989), Cor. 4.2.6.
 

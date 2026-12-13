@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,67) AND ring_deduced("has",3,88)
+concs: ring_deduced("has",3,179)
+readable: ring is Bezout on the left AND ring is ACC principal on the right ===> ring is mininjective on the right
+symmetric: false
+variety: 0

@@ -10,8 +10,8 @@ namespace DartLean
 
 /-! # `T_100918` — nonsingular ∧ McCoy ⟹ simple-injective (same side)
 
-**Proof** (`McCoyMinIdem.P_107_left`).  Elementary; a search of the held McCoy literature found no
-source, so this is the project's own argument.
+**Proof** (`McCoyMinIdem.P_107_left`).  Elementary; no published source is known, so this is the
+project's own argument.
 1. In a left McCoy ring an idempotent `e` with `R e` a minimal left ideal is central:
    for `u = e r (1 - e) ≠ 0`, `f = e + u t`, `g = (1 - e) - u t` multiply to `0`, and a nonzero
    `ρ` with `ρ g = 0` lies in `R e` and kills `u`, so `R ρ = R e ∋ e` gives `u = e u = 0`; then

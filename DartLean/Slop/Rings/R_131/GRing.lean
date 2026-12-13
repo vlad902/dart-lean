@@ -97,10 +97,10 @@ theorem adjoin_gensT : Algebra.adjoin ℚ gensT = (⊤ : Subalgebra ℚ T131sub)
 
 /-! ### `Bᵢ` is an `Fᵢ`-algebra of finite type -/
 
-/-! Instance-search hygiene: once `algebraFB` below is in scope, unguided search for the scalar
-actions between `T'ᵢ`, `Fᵢ` and `Bᵢ` wanders into `Algebra.Generators.algebra` and unfolds
-`T131sub` (an `Algebra.adjoin`) thousands of times, blowing the synthesis budget.  Pinning the
-algebra structures — each *definitionally what search would have found* — keeps everything fast. -/
+/-! The algebra structures on `Fᵢ` and `Bᵢ` are pinned explicitly: unguided instance search for
+the scalar actions between `T'ᵢ`, `Fᵢ` and `Bᵢ` reaches `Algebra.Generators.algebra` and
+unfolds `T131sub` (an `Algebra.adjoin`) many times, which is expensive.  Each pinned structure is
+*definitionally what search would have found*. -/
 
 noncomputable instance (priority := 10000) algebraTpF (i : ℕ) : Algebra (Tp i) (F i) :=
   OreLocalization.instAlgebra

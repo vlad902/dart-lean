@@ -17,10 +17,7 @@ it, so `N = R x` (`SerialHelpers.isPrincipal_of_le_of_chain_of_accp`).  So each 
 Noetherian module, `1` lies in finitely many of them, and `R` is left Noetherian.  This is the
 ACCP analogue of `T_100364` (semi-Noetherian); the independence of the summands is not used.
 
-**Citation:** none (`citation: []`).  A bounded search (Puninski, *Serial Rings*, 2001;
-Facchini, *Module Theory*, 1998, which uses the chain-ring case "a chain ring with ACC on
-principal right ideals is right Noetherian" in the proof of Thm. 10.18; Warfield 1979) found no
-statement for one-sided serial rings. -/
+**Citation:** none (`citation: []`); no published statement for one-sided serial rings is known. -/
 
 variable {R : Type u} [Ring R]
 

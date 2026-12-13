@@ -14,11 +14,10 @@ namespace DartLean
 
 /-! # `T_100866` — semiprime ∧ top simple ∧ nonzero left socle ⟺ simple Artinian
 
-The informal rule was the implication `⟹`; the converse is elementary, so the theorem is stated as
-an iff.
+The converse of the rule's implication is elementary, so the theorem is stated as an iff.
 
-**Proof** (`⟹`).  Elementary; no published source is known, so this is the project's own
-proof.  Let `S = soc(_R R) ≠ 0`, a two-sided ideal with `J S = 0` (`J = J(R)`).
+**Proof** (`⟹`).  No published source is known; this is the project's own proof.  Let
+`S = soc(_R R) ≠ 0`, a two-sided ideal with `J S = 0` (`J = J(R)`).
 1. *`S ∩ J = 0`.*  For `x ∈ S ∩ J` and any `r`, `x r x = x (r x) ∈ J S = 0`; semiprime gives `x = 0`.
 2. *`S` contains a unit.*  Pick `0 ≠ s₀ ∈ S`; by 1 its image in the simple ring `R/J` is nonzero,
    and the image of `S` is a two-sided ideal of `R/J`, so it contains `1`: some `s ∈ S` has
@@ -124,8 +123,7 @@ theorem T_100866 : P_11 R ∧ P_29 R ∧ P_100.left R ↔ P_4 R :=
   ⟨fun ⟨h11, h29, h100⟩ => SemiprimeTopSimpleSocle.P_4_of h11 h29 h100,
     SemiprimeTopSimpleSocle.of_P_4⟩
 
-/-- The mirror (`0:11 ∧ 0:29 ∧ 3:100 ⟺ 0:4`), applied by the engine since the row is
-`symmetric: false`. -/
+/-- The mirror (`0:11 ∧ 0:29 ∧ 3:100 ⟺ 0:4`); the row is `symmetric: false`. -/
 theorem T_100866_right : P_11 R ∧ P_29 R ∧ P_100.right R ↔ P_4 R := by
   rw [SymmetricRingProperty.symmetric_iff' R P_11, SymmetricRingProperty.symmetric_iff' R P_29,
     SymmetricRingProperty.symmetric_iff' R P_4]

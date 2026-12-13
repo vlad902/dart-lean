@@ -11,8 +11,8 @@ namespace DartLean
 
 /-! # `T_100795` — right V ∧ left Rickart ⟹ right nonsingular
 
-**Proof** (this project's own; a search of the held V-ring / fully idempotent literature found no
-source).  Let `R` be right V and `z ∈ Z_r(R)` (right singular ideal, two-sided).  A right V ring
+**Proof** (this project's own; no published source is known).  Let `R` be right V and
+`z ∈ Z_r(R)` (right singular ideal, two-sided).  A right V ring
 is fully right idempotent, so `z ∈ zRzR`, i.e. `z = z w` with `w ∈ RzR ⊆ Z_r`.  Put `v = 1 - w`;
 then `z ∈ l(v)`, and `l(v) ⊆ Z_r` (`a v = 0` gives `a = a w`).  Left Rickart gives `l(v) = R e`
 with `e = e²`; then `e ∈ Z_r` is an idempotent, so `e = 0` (`eR ∩ r(e) = 0` with `r(e)` essential),

@@ -21,9 +21,9 @@ theorem isNilpotent_primeRadical_of_left {R : Type*} [Ring R]
     (hpi : P_51 R) (hacc : P_89.left R) :
     IsNilpotent (primeRadical R).asIdeal := by
   classical
-  let J := (NCAdicCompletion.opIdeal (primeRadical R).asIdeal).toTwoSided
+  let J := (NCAdicCompletion.opIdeal' (primeRadical R).asIdeal).toTwoSided
   have hmemJ (x : R) : op x ∈ J ↔ x ∈ (primeRadical R).asIdeal := by
-    exact Ideal.mem_toTwoSided.trans NCAdicCompletion.mem_opIdeal
+    exact Ideal.mem_toTwoSided.trans NCAdicCompletion.mem_opIdeal'
   obtain ⟨d, c, hc, hid⟩ := P51.Regev.exists_perm_identity (P_51.symmetric hpi)
   have hloc : LocNil J := by
     intro S hS

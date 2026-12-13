@@ -1,11 +1,7 @@
 module
 
 public import DartLean.Slop.Completion.MaximalRingPunctured
-public import DartLean.Slop.Completion.AlmostMaximalDomain
 public import DartLean.Slop.RingTheorems.T_100948
-public import DartLean.Slop.Excellence.UniversallyJapanese
-public import DartLean.Slop.TauCetiBridge.Catenary
-public import DartLean.Slop.RingProperties.P_131.Def
 
 @[expose] public section
 

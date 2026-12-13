@@ -16,7 +16,8 @@ namespace DartLean
 It contains "simple ∧ Armendariz ∧ Ore ⟹ domain", the Ore case of Herstein's 1961 question whether a
 simple McCoy ring is a domain.
 
-**Citation.**  None: this project's own proof.  The polynomial normalisation over the quotient ring is the one in C. Huh, Y. Lee,
+**Citation.**  This project's own proof.  The polynomial normalisation over the quotient ring is the
+one in C. Huh, Y. Lee,
 A. Smoktunowicz, *Armendariz rings and semicommutative rings*, Comm. Algebra 30 (2002) 751–761,
 proof of Theorem 12.
 

@@ -11,7 +11,7 @@ universe u
 
 namespace DartLean
 
-/-- **T_100488** (not a DaRT `LOG` id; the proposed row is `T_100488/LOG.yaml`): *"ring is regular
+/-- **T_100488**: *"ring is regular
 local `===>` ring is analytically normal."*
 
 **Source.** H. Matsumura, *Commutative Ring Theory*, Theorem 19.4 ("a regular ring is normal")

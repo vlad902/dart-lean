@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # `T_100667` — reversible ∧ left UGP ⟹ right UGP
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; no published source is known.
 Let `R` be reversible (`x y = 0 ⟹ y x = 0`), hence semicommutative (`x y = 0 ⟹ x r y = 0`).  Let
 `a R = b R`, say `a = b s` and `b = a t`.  Then `a (1 - t s) = 0`, so `a t (1 - t s) = 0`, i.e.
 `b (1 - t s) = 0`, so `(1 - t s) b = 0` and `t s b = b`.  Hence `R (s b) = R b`, and left UGP gives

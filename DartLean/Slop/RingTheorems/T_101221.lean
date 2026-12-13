@@ -15,10 +15,9 @@ namespace DartLean
 C. Faith and S. Page, *FPF Ring Theory: Faithful Modules and Generators of Mod-R*, LMS Lecture
 Note Series 88, Cambridge University Press (1984), Prop. 3.25 (Faith 1977) together with Cor. 2.1C
 and its footnote: a semiperfect semiprime right FPF ring is a finite product of full matrix rings
-over local domains that are right and left valuation rings. The rule here (mirrored to our
-left-handed convention) is that such a ring is FPF on the *other* side too. Faith–Page do not
-state this; the formal proof below is elementwise and uses no valuation theory beyond the chain
-conditions.
+over local domains that are right and left valuation rings.  In our left-handed convention the rule
+says that such a ring is FPF on the *other* side too.  The proof below is elementwise and uses only
+the chain conditions, not valuation theory.
 
 Let `R` be semiperfect, semiprime and left FPF; `e` a local idempotent with block idempotent `f`
 (`SPFPF.IsBlock`, `f ∈ ReR` central), and `V = eRe`.
@@ -47,8 +46,7 @@ The mirror
 
 **Citation.** Faith–Page 3.25 + 2.1C give the structure (a product of matrix rings over two-sided
 valuation domains, with the domain right FPF), but deducing FPF on the other side needs the extra
-boundedness transfer of step 4, which is not in the book; no published statement of the rule was
-found, so `citation: []`.
+boundedness transfer of step 4, which is not in the book (`citation: []`).
 -/
 
 namespace SPFPFRight

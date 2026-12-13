@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.FPF.FPFBoundedIndex
-public import DartLean.Slop.FPF.StronglyRegularFPF
 public import DartLean.Slop.Matrix.MatrixColumnLength
-public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.Regular.GoodearlBergmanRegular
 public import DartLean.Slop.RingProperties.P_42.Meta
 public import DartLean.Slop.RingTheorems.T_100089

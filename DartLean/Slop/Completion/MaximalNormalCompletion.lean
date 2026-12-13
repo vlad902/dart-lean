@@ -139,9 +139,9 @@ theorem dvd_or_dvd_of_not_isCic (hlc : IsLinearlyCompact R R) (hcic : ¬ IsCic R
       ((pow_dvd_pow_of_dvd hau k).trans (by rw [← pow_mul]; exact hcu _)), hc0⟩
   exact dvd_or_dvd_of_powInf_ne_bot hlc hLa b
 
-/-- **The non-Noetherian case of `T_101936`, assuming Lemma X.**  For a non-Noetherian linearly
-compact integrally closed local domain `R`, `R ⧸ ⋂ₙ 𝔪ⁿ` is a normal ring, provided that `R` is a
-valuation ring or Noetherian as soon as it is completely integrally closed (`hX`, Lemma X). -/
+/-- The non-Noetherian case of `T_101936`.  For a non-Noetherian linearly compact integrally
+closed local domain `R`, `R ⧸ ⋂ₙ 𝔪ⁿ` is a normal ring, provided that `R` is a valuation ring or
+Noetherian as soon as it is completely integrally closed (hypothesis `hX`). -/
 theorem isNormalRing_quotient_of_lemmaX (hlc : IsLinearlyCompact R R)
     (hN : ¬ IsNoetherianRing R)
     (hX : (∀ x : FractionRing R, (∃ c : R, c ≠ 0 ∧ ∀ n : ℕ, ∃ r : R,

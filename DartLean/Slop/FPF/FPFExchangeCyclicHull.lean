@@ -3,9 +3,7 @@ module
 public import DartLean.Slop.FPF.FPFExchangeHullRange
 public import DartLean.Slop.FPF.FPFExchangeCoreTest
 public import DartLean.Slop.FPF.FPFExchangeLocalTrace
-public import DartLean.Slop.FPF.FPFExchangeLattice
-public import DartLean.Slop.CSContinuous.QuasiContinuousNonsingularHull
-public import DartLean.Slop.RingProperties.P_110.Def
+public import DartLean.Slop.FPF.FPFExchangePierce
 
 @[expose] public section
 

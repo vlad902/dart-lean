@@ -13,10 +13,9 @@ namespace DartLean
 
 /-! # `T_101252` — Prüfer domain ∧ N-2 ∧ J-0 ⟹ J-1
 
-**Proof.**  Uncited: a search of DaRT's publications and of S. Lyu, *The Japanese and universally
-Japanese properties for valuation rings and Prüfer domains*, J. Algebra (2025), arXiv:2502.12357
-(which characterizes N-2 Prüfer domains but says nothing about J-1) found no source.  The half of
-Lyu's Lemma 18 that is needed is reproved here.  Let `D` be a Prüfer N-2 domain with
+**Proof.**  Uncited: no published source is known.  The half of S. Lyu's Lemma 18 (*The Japanese and
+universally Japanese properties for valuation rings and Prüfer domains*, J. Algebra (2025),
+arXiv:2502.12357) that is needed is reproved here.  Let `D` be a Prüfer N-2 domain with
 `D(f) ⊆ Reg` for some `f ≠ 0` (J-0); `D_P` is a valuation ring for every prime `P`.
 
 1. *A nonzero regular prime is maximal* (`PruferJ1.eq_of_isRegularLocalRing`): if `0 ≠ P ⊊ 𝔪`

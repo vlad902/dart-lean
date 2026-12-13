@@ -27,8 +27,8 @@ The commutative case is the special case.  Abelian cannot be dropped (`T_n(k)`, 
 Artinian, hence semiperfect with essential socle, and not Kasch), and semiperfect cannot be
 weakened to semilocal: the commutative semilocal ring `A ⋉ (K / A_{(x)})`,
 `A = k[x]_{(x),(x-1)}`, `K = k(x)`, has essential socle but `r((x-1)A ⋉ M) = 0`.
-Own proof; a search of DaRT's publications and the held Nicholson–Yousif texts found no
-statement of this implication (N–Y Thm 3.12 needs mininjectivity instead of Abelian).
+Own proof; no published source is known for this implication (N–Y Thm 3.12 needs mininjectivity
+instead of Abelian).
 -/
 
 namespace AbelianSemiperfectKasch

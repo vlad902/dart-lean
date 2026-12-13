@@ -11,10 +11,7 @@ namespace DartLean
 
 /-! # `T_100997` — commutative ∧ FPF ⟹ UGP
 
-No citation: this project's own proof. Not found stated in C. Faith and D. V.
-Pillay, *Classification of Commutative FPF Rings*, Notas de Matemática 4, Universidad de Murcia
-(1990), C. Faith and S. Page, *FPF Ring Theory*, LMS Lecture Note Series 88 (1984), or C. Faith,
-*Rings and Things and a Fine Array of Twentieth Century Associative Algebra* (1999).
+**Citation.**  No published source is known; the proof is this project's own.
 
 **Proof** (`CommFPFHensel.P_157_left_of_P_79_left`), with `Q` the classical quotient ring:
 

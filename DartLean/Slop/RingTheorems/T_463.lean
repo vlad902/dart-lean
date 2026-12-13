@@ -33,7 +33,7 @@ perfect, right simple-injective ring is right self-injective"* (p. 985), so the 
 of `semiprimary` to `left perfect` turns this row into an open problem.  Nor is simple-injectivity
 alone enough: Example 3, p. 984 (after Levy; cf. Hajarnavis–Norton) is a commutative, semiperfect,
 simple-injective, Kasch ring with essential socle and `J² = J` that is not self-injective.  And
-the hypothesis is not vacuous: Example 5, p. 984 (Camillo) is a commutative local semiprimary
+the hypothesis is not redundant: Example 5, p. 984 (Camillo) is a commutative local semiprimary
 principally injective ring that is *not* simple-injective.
 
 **Proof.**  Not via Proposition 1 of the cited PAMS paper (i-pairs, Nakayama permutation, Kasch,
@@ -49,8 +49,7 @@ and that is the route formalized here, in `DartLean/Slop/Injectivity/BabaOshiro.
   and Lemma 6.45 unnecessary;
 * `baer_of_isSemiprimaryRing_of_simpleInjective` — Theorem 6.47, assembled over a complete family
   of local idempotents (`exists_local_idempotents`).
-
-**Status.** Proved. -/
+-/
 @[dart_ring_theorem]
 theorem T_463 : P_20 R ∧ P_107.left R → P_80.left R := fun ⟨hsp, hsi⟩ =>
   (P_80_left_iff R).mpr (DartLean.baer_of_isSemiprimaryRing_of_simpleInjective hsp hsi)

@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # Left distributive rings with ACC on left annihilators and finite uniform dimension
 
-Engine of `T_100564`, left-handed.
+Engine of the right-distributive Ore implication, left-handed.
 
 ## Part 1: the minimal completely prime ideals (`exists_cp_family`)
 

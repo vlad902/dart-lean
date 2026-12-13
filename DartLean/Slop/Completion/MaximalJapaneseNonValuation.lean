@@ -1,17 +1,9 @@
 module
 
 public import DartLean.Slop.Completion.MaximalRingLemmaX
-public import DartLean.Slop.Completion.MaximalRingChart
 public import DartLean.Slop.Excellence.N2Japanese
-public import Mathlib.RingTheory.Trace.Basic
-public import Mathlib.FieldTheory.KummerPolynomial
-public import Mathlib.RingTheory.Localization.AsSubring
-public import Mathlib.Algebra.Polynomial.SpecificDegree
-public import DartLean.Slop.RingTheorems.T_101197.QuasiPruferUC
-public import DartLean.Slop.RingProperties.P_138.Def
-public import DartLean.Slop.RingProperties.P_139.Def
+public import DartLean.Slop.Valuation.QuasiPruferUC
 public import DartLean.Slop.RingProperties.P_171.Def
-public import DartLean.RingProperties.P_64.Def
 
 @[expose] public section
 

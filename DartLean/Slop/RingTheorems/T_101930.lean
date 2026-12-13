@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Divisibility.PIRNIDecomposition
 public import DartLean.Slop.Divisibility.PIRSocleFactor
 public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
-public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.RingProperties.P_92.Meta
 public import DartLean.Slop.RingTheorems.T_100106
 public import DartLean.Slop.RingTheorems.T_100267
@@ -14,7 +13,6 @@ public import DartLean.Slop.RingTheorems.T_156
 public import DartLean.Slop.RingTheorems.T_159
 public import DartLean.Slop.RingTheorems.T_270
 public import DartLean.Slop.RingTheorems.T_458
-public import DartLean.Slop.RingTheorems.T_86
 public import DartLean.Slop.RingTheorems.T_88
 public import DartLean.Slop.RingTheorems.T_91
 public import DartLean.Slop.RingTheorems.T_96

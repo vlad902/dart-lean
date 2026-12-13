@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Annihilators.ACCAnnihilator
 public import DartLean.Slop.ChainConditions.ACCPCorner
 public import DartLean.Slop.Completion.LinearCompactThreads
 public import DartLean.Slop.Duo.DuoINPerfect

@@ -17,10 +17,9 @@ namespace DartLean
 "every left ideal is essential in a summand, and `Re ⊕ Rf` is a summand when `Re ∩ Rf = 0`", and
 `P_106` is `r(B ∩ C) = r(B) + r(C)` for left ideals `B, C`.
 
-**Citation.**  None: this project's own proof.  A search of the held Ikeda–Nakayama literature
-(C. Camillo, W. K. Nicholson, M. F. Yousif, *Ikeda–Nakayama rings*, J. Algebra 226 (2000)
-1001–1010) found no such statement.  The converse, IN ⟹ quasi-continuous, is DaRT's `LOG_158`
-(CNY 2000, Thm 5), so for a nonsingular ring IN and quasi-continuity coincide (`T_100868_iff`).
+**Citation.**  None: this project's own proof.  The converse, IN ⟹ quasi-continuous, is (C.
+Camillo, W. K. Nicholson, M. F. Yousif, *Ikeda–Nakayama rings*, J. Algebra 226 (2000), Thm 5),
+DaRT's `LOG_158`, so for a nonsingular ring IN and quasi-continuity coincide (`T_100868_iff`).
 
 **Proof.**  Let `B, C` be left ideals and `(B ∩ C) a = 0`.
 1. By CS, `B ≤ₑ R e₁`, `C ≤ₑ R e₂`, `B ∩ C ≤ₑ R g` with `e₁, e₂, g` idempotent.  Nonsingularity
@@ -36,8 +35,8 @@ namespace DartLean
    `a = (w + k) a + v a` with `e₁ (w + k) a = 0` and `e₂ v a = 0`; as `B ≤ R e₁`, `C ≤ R e₂`, this
    is the required splitting `a ∈ r(B) + r(C)`.
 
-**Strengthening.**  None found: replacing quasi-continuous by CS, or left by right nonsingular,
-gives ring-table counterexamples (Baer CS rings that are not IN). -/
+**Strengthening.**  Neither hypothesis can be weakened: replacing quasi-continuous by CS, or left
+by right nonsingular, fails on Baer CS rings that are not IN. -/
 
 variable {R : Type u} [Ring R]
 

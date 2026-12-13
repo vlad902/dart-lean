@@ -19,8 +19,7 @@ namespace DartLean
 `P_134` (J-2) is commutative-only, so the sides collapse.
 
 **Citation.** None.  `P_134` carries no
-Noetherian clause (DaRT's definition taken literally); under the classical Noetherian reading the
-rule would be immediate.
+Noetherian clause; under the classical Noetherian reading the rule would be immediate.
 
 **Proof.**  Let `R` be commutative, J-2 and simple-injective, and suppose the socle is not finitely
 generated.
@@ -42,7 +41,7 @@ generated.
 
 Step 2 generalises `T_100520` (orthogonal idempotents `eₙ` are the case `cₙ = eₙ`).
 
-**Strengthening.**  None found: J-2 cannot be weakened to J-1 (`PROP_000141`), since `∏_ℕ 𝔽₂` is
+**Sharpness.**  J-2 cannot be weakened to J-1 (`PROP_000141`), since `∏_ℕ 𝔽₂` is
 J-1 (all local rings are fields) and self-injective, hence simple-injective, with socle `⊕_ℕ 𝔽₂`
 not finitely generated. -/
 

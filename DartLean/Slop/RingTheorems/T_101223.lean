@@ -19,8 +19,7 @@ with `f² = f`, so `R ∩ Q e = l(f R) = R (1 - f)` is a direct summand.  This i
 `GoldieCS.P_110_left_of_goldie_of_cs` with its right-CS hypothesis replaced by the right Rickart
 property.
 
-Citation: none found (DaRT's publications and the held texts were searched); the rule is this
-project's.
+Citation: none; the proof is this project's own.
 -/
 
 variable {R : Type u} [Ring R]

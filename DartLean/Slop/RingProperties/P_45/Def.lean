@@ -79,7 +79,7 @@ theorem mul_eq_one_comm (H : ∀ x : R, ∃ (n : ℕ) (y : R), 0 < n ∧ x ^ n =
   rw [huc, hvc]
 
 /-- The key lemma of Dischinger's proof, in T. Y. Lam's simplified form (*Excursions in Ring
-Theory*, Springer, 2026, Lemma 4.18; an earlier version of the same argument is in Y. Hirano,
+Theory*, Springer, 2026, Lemma 4.18; the same argument appears in Y. Hirano,
 *Some studies on strongly π-regular rings*, Math. J. Okayama Univ. **20** (1978), 141–149):
 if `X = X²Y`, `Y = Y²Z`, and `W := Z - X` satisfies `Wᵏ = Wᵏ⁺¹·r` for some `k ≥ 1`, then
 `X = XYX`. The proof is a purely equational computation: `X = XYZ` and `XW = 0`, whence

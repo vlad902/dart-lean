@@ -11,7 +11,7 @@ namespace DartLean
 /-! # `T_101127` — symmetric ∧ right ACCP ∧ left distributive ⟹ left ACC annihilator, left Ore,
 left coherent
 
-**Proof** (engine: `DartLean/Slop/Distributive/SymmetricDistributiveACCP.lean`).  Let `A` be symmetric
+**Proof** (`DartLean/Slop/Distributive/SymmetricDistributiveACCP.lean`).  Let `A` be symmetric
 (`abc = 0 ⟹ acb = 0`), left distributive, with ACC on principal right ideals.  "cp" = completely
 prime two-sided ideal.
 1. *Local nilpotence.*  If `P` is a minimal cp ideal and `u ∈ P`, then `s uᵏ = 0` for some
@@ -36,15 +36,13 @@ prime two-sided ideal.
    (`DistributiveRickartCoherent.fg_lcolon`).
 5. All three properties pass to finite products (`MP_5`).
 
-**Strengthening.**  The informal rule concluded only ACC on left annihilators; the decomposition
-also gives left Ore and left coherent (both new to DaRT's rule base).  The coherent conclusion
-subsumes T_101125 (commutative ∧ ACCP ∧ distributive ⟹ coherent).  Symmetric is used only in step 1 (the symmetric ideal `{0}`) and for the insertion
-property in step 2; the reversible, semicommutative, 2-primal and NI forms are open (local
-nilpotence at minimal cp ideals is not known for them).
+**Strengthening.**  The rule concluded only ACC on left annihilators; the decomposition also gives
+left Ore and left coherent.  The coherent conclusion subsumes T_101125 (commutative ∧ ACCP ∧
+distributive ⟹ coherent).  Symmetric is used only in step 1 (the symmetric ideal `{0}`) and for the
+insertion property in step 2; the reversible, semicommutative, 2-primal and NI forms are open
+(local nilpotence at minimal cp ideals is not known for them).
 
-**Citation.**  None: DaRT's publications and the held distributive-ring literature (Tuganbaev
-1998; Bessenrodt–Brungs–Törner 1990; Mazurek 1989; Shin 1973) were searched without finding the
-statement; the proof is this project's.
+**Citation.**  None (`citation: []`); the proof is this project's own.
 -/
 
 variable {R : Type u} [Ring R]

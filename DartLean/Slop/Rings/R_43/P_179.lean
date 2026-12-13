@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Rings.R_43.Socle
 public import DartLean.Slop.Rings.R_43.Subsets
 public import DartLean.Slop.RingProperties.P_179.Elementwise
 

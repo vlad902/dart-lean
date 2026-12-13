@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100683` — ¬IBN ∧ nonzero socle (right) ⟹ ¬DCC annihilator (right)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; the proof is this project's own.
 Stated for left ideals (the theorem applies it to `Rᵐᵒᵖ`).  Let `W` be a minimal left ideal of a
 ring without IBN.  If finitely many `u₁, …, uₙ ∈ W` had `l(u₁, …, uₙ) = l(W)`, the ring
 `R / l(W)` would embed as a left module in `Wⁿ`, hence be left Noetherian and have IBN, and IBN

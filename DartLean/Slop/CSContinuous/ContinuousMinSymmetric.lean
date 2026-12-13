@@ -2,11 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 public import DartLean.Slop.RingProperties.P_179.Elementwise
-public import DartLean.Slop.RingProperties.P_92.Def
-public import DartLean.Slop.RingProperties.P_98.Def
-public import DartLean.Slop.RingProperties.P_107.Def
-public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.LinearAlgebra.LinearPMap
 
 @[expose] public section
 

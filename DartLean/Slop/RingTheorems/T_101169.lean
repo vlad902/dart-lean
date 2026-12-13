@@ -12,9 +12,8 @@ import Mathlib.Tactic.NoncommRing
 
 /-! # `T_101169` — principal left ideal ring ∧ left primitive ⟹ right primitive
 
-This is a **strengthening** of the rule as it was proposed
-(`2:65 ∧ 3:69 ∧ 2:74 ⟹ 3:74`, principal left ideal *domain* ∧ right Ore ∧ left primitive):
-neither the domain hypothesis nor the right Ore condition is needed.
+This strengthens the rule `2:65 ∧ 3:69 ∧ 2:74 ⟹ 3:74` (principal left ideal *domain* ∧ right
+Ore ∧ left primitive): neither the domain hypothesis nor the right Ore condition is needed.
 
 **Proof.**  Let `M` be a faithful simple left `R`-module and `0 ≠ m ∈ M`; then
 `𝔪 = ann(m)` is a maximal left ideal and the only `r` with `rR ⊆ 𝔪` is `r = 0`.  As `R` is a
@@ -30,11 +29,11 @@ principal left ideal ring, `𝔪 = Ra`.
    `0 ≠ r ∈ I`.  Some `rt ∉ 𝔪`, and `rt ∈ I`, so `𝔪 + I = R`: `1 = sa + i`.  By (1)
    `as ≡ 1 (mod I)`, so `1 ∈ aR + I ⊆ 𝔐`, a contradiction.  So `I = 0`, i.e. `R/𝔐` is faithful.
 
-Neither the domain property nor the right Ore condition is used.  Literature search: Cohn,
+Neither the domain property nor the right Ore condition is used.  Cohn,
 *Free Ideal Rings and Localization in General Rings* (2006), Exercise 1.3.2 treats the two-sided
 PID case via unbounded atoms; Goodearl–Warfield (2004, Ch. 3) record that it is unknown whether
-right primitive Noetherian rings are left primitive.  No source stating this one-sided principal
-case was found, so the rule is uncited (this project's own proof).
+right primitive Noetherian rings are left primitive.  No published source states this one-sided
+principal case; the rule is uncited (this project's own proof).
 -/
 
 namespace DartLean
@@ -178,7 +177,7 @@ theorem T_101169_mirror : P_66.right R ∧ P_74.right R → P_74.left R := by
   have h := T101169.P_74_right_of_P_66_left (R := Rᵐᵒᵖ) h74
   exact P_74.well_defined (RingEquiv.opOp R).symm h
 
-/-- The rule as originally proposed (`2:65 ∧ 3:69 ∧ 2:74 ⟹ 3:74`), a corollary of `T_101169`. -/
+/-- The rule `2:65 ∧ 3:69 ∧ 2:74 ⟹ 3:74`, a corollary of `T_101169`. -/
 theorem T_101169_of_P_65 : P_65.left R ∧ P_69.right R ∧ P_74.left R → P_74.right R :=
   fun ⟨h65, _, h74⟩ => T_101169 ⟨h65.2, h74⟩
 

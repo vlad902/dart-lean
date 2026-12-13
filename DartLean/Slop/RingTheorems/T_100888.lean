@@ -11,8 +11,8 @@ namespace DartLean
 
 /-! # `T_100888` — `I₀` ∧ McCoy (left or right) ⟹ stably finite
 
-**Proof.**  Elementary, no literature source (DaRT's publications and the held `I₀`/McCoy papers
-were searched).  Let `R` be `I₀` and McCoy on some side, `T = R ⧸ J(R)`.
+**Proof.**  Elementary; no published source is known.  Let `R` be `I₀` and McCoy on some side,
+`T = R ⧸ J(R)`.
 1. *(T_100735 step 1, `T100735.peirce_mem_jacobson`.)*  `e R (1 - e) ⊆ J` for every idempotent `e`
    of `R`, so `ē` is central in `T`.
 2. *`T` has no nonzero square-zero elements.*  If `x̄² = 0`, `x ∉ J`, `I₀` gives a nonzero

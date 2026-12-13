@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101389.Regularity
-public import DartLean.Slop.RingTheorems.T_101390.Quotient
+public import DartLean.Slop.FPF.FPFQuotientAnnihilators
 public import DartLean.Slop.RingTheorems.T_101343.QSetup
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.Localization.GoldieQuotient

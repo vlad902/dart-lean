@@ -1,9 +1,8 @@
 module
 
-public import DartLean.RingProperties.P_41.Def
-public import DartLean.RingProperties.P_67.Def
 public import Mathlib.RingTheory.Idempotents
 public import Mathlib.Tactic.NoncommRing
+public import Mathlib.RingTheory.PrincipalIdealDomain
 
 @[expose] public section
 

@@ -23,7 +23,7 @@ type of `εⱼ`.  Every local idempotent `e` has the type of some `εⱼ` (`e = 
 simple left module (the top of some local `R e`) embeds in `R`: `R` is left Kasch.
 
 Only one finitely generated left ideal is required to be cyclic, and essentiality of the socle is
-used only to meet each `R εᵢ`.  By-product: `R ⧸ J ≅ R z ⊆ S`.  Uncited: own proof (a length count in place of multiplicity bookkeeping).  The conclusion f.g. left
+used only to meet each `R εᵢ`.  Also `R ⧸ J ≅ R z ⊆ S`.  Uncited: own proof (a length count in place of multiplicity bookkeeping).  The conclusion f.g. left
 socle (`2:99`) also holds but is already derivable from the hypotheses.
 -/
 

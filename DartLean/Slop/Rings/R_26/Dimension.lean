@@ -3,10 +3,7 @@ module
 public import DartLean.Slop.Rings.R_26.Subsets
 public import DartLean.Slop.Matrix.MatrixRowsDims
 public import DartLean.Slop.Dimension.MatrixWeakGlobalDim
-public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
-public import DartLean.Slop.Socle.LoewyLocal
 public import DartLean.Slop.RingProperties.P_24.Meta
-public import DartLean.Slop.RingTheorems.T_96
 public import DartLean.Slop.RingTheorems.T_100032
 
 @[expose] public section

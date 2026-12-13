@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Completion.MaximalRingJ1
-public import Mathlib.RingTheory.Spectrum.Prime.RingHom
 
 @[expose] public section
 

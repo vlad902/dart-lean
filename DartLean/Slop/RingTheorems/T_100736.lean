@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100736` — semicommutative ∧ nonzero socle ⟹ IBN
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; no literature source is known.
 Let `R x` be a minimal left ideal and `m = l.ann(x)`.  If `a x = 0` then `a r x = 0` for every `r`
 (semicommutative), so `m` is a two-sided ideal.  For `a ∉ m`, `R a x = R x` by minimality, so
 `b a x = x` for some `b`, i.e. `b a ≡ 1 (mod m)`.  So every nonzero element of `R / m` has a left

@@ -2,12 +2,12 @@ module
 
 public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_179.Def
-public import DartLean.Slop.RingProperties.P_107.Meta
-public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.Matrix.Morita
 public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.Triangular.TriangularSocle
-public import Mathlib.Data.Matrix.Basis
+public import DartLean.Slop.Polynomial.PolynomialPowerSeriesSocle
+public import DartLean.Slop.Products.PiIdealExtension
+public import DartLean.Slop.RingProperties.P_95.Meta
 
 @[expose] public section
 

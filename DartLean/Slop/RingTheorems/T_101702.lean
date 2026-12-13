@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Annihilators.Singular
 public import DartLean.Slop.CSContinuous.Continuous
-public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingProperties.P_109.Def
 public import DartLean.Slop.RingProperties.P_110.Def

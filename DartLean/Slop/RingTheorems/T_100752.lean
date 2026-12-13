@@ -11,12 +11,10 @@ namespace DartLean
 
 /-! # `T_100752` — a semiprime right coherent right FPF ring is Ore on both sides
 
-The proposed row concluded right Ore only; left Ore is free from `T_100737`, so the
-conclusion is Ore on both sides.
+Left Ore follows from `T_100737`, so the conclusion is Ore on both sides.
 
-**Source.**  This project's proof (no printed source found; searched DaRT's publications and the
-held FPF literature: Burgess 1984, Faith–Page 1984, Herbera–Menal 1989, Faticoni 1988).  It
-generalizes T_100740 (right semihereditary ⟹ right coherent).
+**Source.**  This project's proof.  It generalizes T_100740 (right semihereditary ⟹ right
+coherent).
 
 **Proof** (`DartLean/Slop/FPF/FPFSameSideOre.lean`, left-handed: `B` left FPF, `Q = Qˡ_max(B)`):
 * Burgess 1984, Thm 1.3 (`FPFSemiprimeOre.exists_isRightDenom_mul_eq_one`): `q t = c` with

@@ -30,7 +30,7 @@ variable {R : Type u} [Ring R]
 theorem T_100116_left : P_81.left R ∧ P_90.left R → P_24 R := fun ⟨hk, hd⟩ =>
   KaschNonsingular.isArtinianRing_quotient_jacobson_of_kasch_of_dcc hk hd
 
-/-- **T_100116** (not a DaRT `LOG` id; rule in `T_100116/LOG.yaml`): Stenström, *Rings of Quotients*,
+/-- **T_100116**: Stenström, *Rings of Quotients*,
 XI Exercise 16(ii) — a right Kasch ring with DCC on right annihilators is semilocal. -/
 @[dart_ring_theorem]
 theorem T_100116 : P_81.right R ∧ P_90.right R → P_24 R := fun h =>

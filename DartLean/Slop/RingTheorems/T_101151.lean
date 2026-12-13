@@ -43,8 +43,7 @@ variable {R : Type u} [Ring R]
 /-- *"ring is Bezout on the left or right AND ring is semilocal AND ring is ACC annihilator on
 the left `===>` ring is compressible."*
 
-**Citation.**  `citation: []`.  A search of DaRT's publications and the held compressibility papers
-(Armendariz–Park 1984, Bergman 1984, Cho–Kim–Lim–Park 1988, Castella 1987/1991) found no source.
+**Citation.**  `citation: []`.  No published source is known.
 
 **Proof, right Bezout** (`T101151.p144_of_right_acc` applied to `Rᵐᵒᵖ`).  `p144_of_lift` reduces
 (for left Bezout `R`) to lifting a central idempotent of `R ⧸ J`; `exists_left_identity_chain`
@@ -60,8 +59,7 @@ semilocal plus a lift of one central idempotent `f` of `R̄ = R ⧸ J` (the one 
 unit, `R = l(a) + R a`, and `a = t a²`.  ACC on the left annihilators `l(aᵏ)` gives `c = aᵐ` with
 `l(c²) = l(c)` and `c = s c²`.  Fitting: `ε = s c` is an idempotent, `R ε = R a`, and `ε̄ = f`.
 
-**Over the entry.**  Same statement.  Of ACC on left annihilators only "`l(aᵏ)` stabilises for each
-element `a`" is used. -/
+Of ACC on left annihilators only "`l(aᵏ)` stabilises for each element `a`" is used. -/
 @[dart_ring_theorem]
 theorem T_101151 : (P_67.left R ∨ P_67.right R) ∧ P_24 R ∧ P_89.left R → P_144 R
   | ⟨.inl hb, h24, hacc⟩ => BezoutCompressible.p144_of_acc hb h24 hacc

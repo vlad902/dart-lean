@@ -26,7 +26,7 @@ D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math. 7
 §6).  Jacobson cannot be dropped: a valuation domain whose primes form a chain of type `ω + 1` is
 local (so h-local) and has no saturated chain from `0` to its maximal ideal.
 
-Elementary; DaRT's publications were searched and no source states this rule, so `citation: []`. -/
+Elementary; no published source is known (`citation: []`). -/
 
 variable {R : Type u} [Ring R]
 

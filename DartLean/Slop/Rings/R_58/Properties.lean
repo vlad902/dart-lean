@@ -277,7 +277,7 @@ section
   `p` commuting with `d` with `y (1 − p) = 0`; but `Int(d)`, the transport of
   `Cl(d₀)` (`R_58.int_d`), says there is one.
 
-`¬ PROP_000163` (involutive) follows from the rule base (163 ⟹ 162). -/
+`¬ PROP_000163` (involutive) follows from `PROP_000163 ⟹ PROP_000162`. -/
 
 open R_58
 

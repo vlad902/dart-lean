@@ -42,7 +42,7 @@ of `PROP_000133`, let alone `PROP_000135`.  The chain underneath is closed:
 from `IsRegularLocalRing.isIntegrallyClosed`, and the fibre criterion for normality (Stacks
 [0C22](https://stacks.math.columbia.edu/tag/0C22)) from `DartLean/Slop/Excellence/NormalFiberCriterion.lean`.
 
-**No further strengthening taken.**  `normal` cannot be dropped — `R ↪ R̂` faithfully flat means a
+**Hypotheses.**  `normal` cannot be dropped — `R ↪ R̂` faithfully flat means a
 non-normal `R` that is already complete has a non-normal completion — and `local` cannot either,
 since `PROP_000119` ("analytically normal") literally embeds `IsLocalRing` and that conjunct is
 supplied verbatim by the hypothesis.  There is no free converse: `PROP_000119` is a statement about
@@ -59,8 +59,7 @@ formal fibres of `R`, geometrically regular hence regular hence normal by the G-
 Equivalently Matsumura's **Theorem 32.2 (i), p. 256** (*"`φ` faithfully flat and regular ⟹ `A` is
 regular (or normal, reduced, CM, or Gorenstein) if and only if `B` has the same property"*), and
 EGA IV 7.8.3 (v) / Stacks [0C23](https://stacks.math.columbia.edu/tag/0C23), all of which
-hypothesise only that `R → R̂` is regular.  DART's `LOG_000366` itself carries `citation: []`, but
-this is a real theorem rather than a definition unfolding, so it is cited here. -/
+hypothesise only that `R → R̂` is regular. -/
 @[dart_ring_theorem]
 theorem T_100047 : P_23 R ∧ P_118 R ∧ P_133 R → P_119 R := by
   dsimp [P_23, P_118, P_133, P_119]

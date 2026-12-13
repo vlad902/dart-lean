@@ -1,21 +1,10 @@
 module
 
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import DartLean.Slop.RingProperties.P_179.Meta
-public import DartLean.Slop.Radicals.LocalRingBasic
-public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import DartLean.Slop.Divisibility.PIRSerial
 public import DartLean.Slop.RingTheorems.T_214
-public import DartLean.Slop.Radicals.SimpleRing
-public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.TauCetiBridge.Semiperfect
-public import TauCeti.RingTheory.Idempotents.Corner.Basic
 public import DartLean.Slop.Divisibility.PIRSocleFactor
 public import DartLean.Slop.FPF.StronglyRegularFPF
-public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Matrix.CornerMorita
-public import DartLean.Slop.QuasiFrobenius.NakayamaKasch
-public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 
 @[expose] public section
 

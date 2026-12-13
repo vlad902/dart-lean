@@ -12,12 +12,12 @@ namespace DartLean
 
 /-! # `T_100801` — classical Krull dimension `0` ⟹ nil Jacobson radical
 
-**Proof.**  Elementary; this project's own argument (no published source states the rule).  Let `P` be a prime two-sided ideal and `m ⊇ P` a maximal
-left ideal.  The core `core(m) = {a | a R ⊆ m}` (a primitive ideal) is prime and contains `P`,
-so dimension `0` forces `P = core(m)`.  The Jacobson radical is two-sided and lies in `m`, hence
-in `core(m) = P`.  So `J` lies in the prime radical, which is nil.
+**Proof.**  Elementary; this project's own argument.  Let `P` be a prime two-sided ideal and
+`m ⊇ P` a maximal left ideal.  The core `core(m) = {a | a R ⊆ m}` (a primitive ideal) is prime
+and contains `P`, so dimension `0` forces `P = core(m)`.  The Jacobson radical is two-sided and
+lies in `m`, hence in `core(m) = P`.  So `J` lies in the prime radical, which is nil.
 
-**Strengthening.**  Proved for `ringClassicalKrullDim R ≤ 0`, which also covers the zero ring.
+**Strengthening.**  Proved for `ringClassicalKrullDim R ≤ 0`.
 -/
 
 namespace KrullDimZeroNil

@@ -2,7 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",3,85)
 hyps: ring_deduced("has",3,79) AND ring_deduced("has",3,89)
-readable: >-
-  ring is finitely pseudo-Frobenius on the right AND ring has ACC on right annihilators ===> ring has finite uniform dimension on the right
+readable: ring is finitely pseudo-Frobenius on the right AND ring is ACC annihilator on the right ===> ring is finite uniform dimension on the right
 symmetric: false
 variety: 0

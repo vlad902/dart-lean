@@ -19,8 +19,8 @@ annihilators and finite uniform dimension, so `T` is prime Goldie and the image 
 regular element `z̄₀`.  Then `z₀ = u z₀` (`u ∈ Z`, full idempotence) and `1 - u` kills `S` while
 `l(1 - u) = 0`, so Michler–Villamayor Lemma 2.3(a) makes `1` kill `S`: contradiction.
 
-Citation: none.  No source for the countable case is known (cf. Michler–Villamayor 1973, Baccella 1980/1988,
-Davvaz–Nazemian–Srivastava 2018, Medina-Bárcenas–Özcan 2018); this is the project's own proof.
+Citation: none.  No published source for the countable case is known; this is the project's own
+proof.
 -/
 
 /-- countable ∧ V ring (L) ⟹ nonsingular (L). -/

@@ -17,32 +17,24 @@ variable {R : Type u} [Ring R]
 | `LOG.yaml`   | `LOG_000549` (side 2, `SUBSET_000008` Left socle)  | `T_100039` |
 | `LOG_2.yaml` | `LOG_000550` (side 3, `SUBSET_000007` Right socle) | `T_100039_op` |
 
-**`citation: []`, and this is the narrow definitional case where that is right** — the two rows
-already carry `citation: []` upstream, and the added direction needs no more justification than
-the recorded one. `PROP_000100` *is* "nonzero socle": its DaRT definition is "Nonzero right
-socle", formalized here (left-handed convention) as `P_100.left R := socle R ≠ ⊥`, and
-`SUBSET_000008` is "Left socle", the sum of all minimal left ideals, i.e. `socle R`. So the
+Both rows carry `citation: []` upstream. `PROP_000100` *is* "nonzero socle": its DaRT definition is
+"Nonzero right socle", formalized here (left-handed convention) as `P_100.left R := socle R ≠ ⊥`,
+and `SUBSET_000008` is "Left socle", the sum of all minimal left ideals, i.e. `socle R`. So the
 hypothesis `ring_deduced("lacks",2,100)` unfolds to `¬ (socle R ≠ ⊥)` and the conclusion
 `ring_subset_deduced("$\{0\}$",8)` to `socle R = ⊥`. The two are the same proposition up to
-`not_not`; there is no ring theory in either direction, which is exactly why the converse costs
-nothing. (Compare `T_100009`, the other definitional entry, and `T_100038`, which is definitional
-in DaRT's own words the same way.)
+`not_not`; there is no ring theory in either direction. (Compare `T_100009`, the other definitional
+entry, and `T_100038`, which is definitional in DaRT's own words the same way.)
 
-**Why the flip is safe, which is the part that is not automatic.** `variety: 1` makes DaRT run
-`logic_to_rulelist(concs, hyps)`, deriving *each* hypothesis from the conclusion — the trap that
-forces `variety: 0` on `T_100037`'s rows and on **T_100036**. Here each rule has a **single**
+**Why the flip is safe.** `variety: 1` makes DaRT
+derive *each* hypothesis from the conclusion — the situation
+that forces `variety: 0` on `T_100037`'s rows and on **T_100036**. Here each rule has a **single**
 hypothesis, so the only rule that machinery can manufacture is the honest converse; and the
-contrapositive machinery skips these rows anyway, since `souffle_utils.negate()` refuses
+contrapositive machinery skips these rows anyway, since the contrapositive generator refuses
 non-`ring_deduced` atoms.
 
-**What it buys.** The engine can currently go only from the *property* cell to the *subset* cell.
-The reverse — a ring whose socle has been computed before its socle property was classified,
-which is the usual order of work — is the common case.
-
-**No strengthening beyond what T_100039 proposes.** The rows stay two and stay side-separated: left
-and right socle genuinely differ (which is why `PROP_000100` is `symmetric: false` and why
-`LOG_000549`/`550` are a hand-written pair rather than a mirrored rule), so there is nothing to
-merge. Nothing weaker than `Ring R` is needed; both statements are `not_not` on `socle R ≠ ⊥`.
+The rows stay two and stay side-separated: left and right socle genuinely differ (which is why
+`PROP_000100` is `symmetric: false` and why `LOG_000549`/`550` are a hand-written pair rather than a
+mirrored rule), so there is nothing to merge. Both statements are `not_not` on `socle R ≠ ⊥`.
 -/
 
 /-- **`T_100039`** (`LOG_000549` at `variety: 1`): *"ring is not nonzero socle on the left

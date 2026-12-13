@@ -46,7 +46,7 @@ the entry is lost.
 
 **Why `variety: 1`, even though DaRT can already derive the converse.** A division ring is
 simple and is quasi-duo on both sides, so the reverse implication is true, and
-`logic_to_rulelist(concs, hyps)` would derive from `has(0,2)` exactly the two atoms `has(0,3)`
+the converse-generation step would derive from `has(0,2)` exactly the two atoms `has(0,3)`
 and `has(4,96)` — both of them true, which is the only thing that can make `variety: 1` unsound
 (the `T_100037` trap is a hypothesis that does *not* follow from the conclusion, e.g.
 "has Left socle `X`" proving "ring is commutative"). The generated contrapositives are

@@ -2,7 +2,6 @@ active: true
 citation: []
 concs: ring_deduced("has",2,107)
 hyps: ring_deduced("has",2,91) AND ring_deduced("has",2,179)
-readable: ring is dual ring on the left AND ring is mininjective on the left ===> ring is simple-injective
-  on the left
+readable: ring is dual on the left AND ring is mininjective on the left ===> ring is simple-injective on the left
 symmetric: false
 variety: 0

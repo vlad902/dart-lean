@@ -36,7 +36,7 @@ theorem T_100128_left (hc : P_1 R) (hacc : P_89.left R) (hess : P_101.left R)
     CommACCSocle.isArtinianRing_of_comm_of_acc_of_socle hc hacc hess hfg
   exact ⟨hart, RingProperty.right_of_isMulCommutative hc hart⟩
 
-/-- **T_100128** (not a DaRT `LOG` id; rule in `T_100128/LOG.yaml`): Faith, *Rings and Things*,
+/-- **T_100128**: Faith, *Rings and Things*,
 Theorem 7.10, p. 140 — a commutative ring with ACC on annihilators and finitely generated essential
 socle is Artinian. -/
 @[dart_ring_theorem]

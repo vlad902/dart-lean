@@ -11,8 +11,8 @@ namespace DartLean
 
 /-! # `T_101048` — left FPF ∧ left Kasch ∧ PI ⟹ semilocal
 
-**Citation.**  None: this project's own proof.  It uses Kaplansky's theorem (a left primitive PI
-ring is simple Artinian, `Kaplansky.P_4_of_P_74_of_P_51`).
+**Citation.**  No published source is known; the proof is this project's own.  It uses
+Kaplansky's theorem (a left primitive PI ring is simple Artinian, `Kaplansky.P_4_of_P_74_of_P_51`).
 
 **Proof.**
 1. `FPFKaschFT.finite_primSet`: a left FPF, left Kasch ring has only finitely many

@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # Distributive rings: uniform dimension, completely prime covers and the Ore condition
 
-Shared API for T_100564/T_100565 (`T_100564`, `T_100565`), stated **left-handed** (left ideals are
+Shared API for the Ore theorems (`T_100565` and the right-distributive Ore result), stated **left-handed** (left ideals are
 Mathlib's `Ideal R`); the right-handed DaRT rows are obtained by applying them to `Rᵐᵒᵖ`.
 
 * `exists_sep`, `P_85_left_of_P_85_right` (**T_100565**, Lemma UD): in a left distributive ring, if the
@@ -72,7 +72,7 @@ theorem exists_sep (hd : P_104.left R) {ι : Type*} (x : ι → R) (j : ι) (S :
       · rw [mul_assoc, hv1]
       · rw [mul_assoc, hu2 k hk hkj, mul_zero]
 
-/-- **T_100565, left-handed (Lemma UD)**: left distributive ∧ finite right uniform dimension ⟹ finite
+/-- **T_100565, left-handed**: left distributive ∧ finite right uniform dimension ⟹ finite
 left uniform dimension. -/
 theorem P_85_left_of_P_85_right (hd : P_104.left R) (h85 : P_85.right R) : P_85.left R := by
   classical

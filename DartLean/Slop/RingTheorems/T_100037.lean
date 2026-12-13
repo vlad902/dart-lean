@@ -53,7 +53,7 @@ DaRT's schema today with no engine change.
 ideal) seen in `R` as `op ⁻¹' _` being the left one, each covering both rows of its pair; `T_100037_socle` and
 `T_100037_singularIdeal` are the same for a `CommRing`, as an equivalence in the value. **The
 `LOG*.yaml` rows must nevertheless stay `variety: 0` and stay four.** `variety: 1` would make DaRT
-build `logic_to_rulelist(concs, hyps)`, i.e. derive *each* hypothesis from the conclusion — letting
+derive *each* hypothesis from the conclusion — letting
 "has Left socle `X`" prove "ring is commutative", which is false. (Same trap noted in **T_100036**;
 `LOG_000479` is safe with `variety: 1` only because both its hypotheses really do follow from its
 conclusion.) So the honest DaRT encoding of the free `⟺` is the two `⟹` rows of each pair, which

@@ -21,9 +21,7 @@ can't be stated about every ring. Each ring's cell is stated by hand instead, as
 **Why it is worth adding.** `SUBSET_000010` is documented as *"the elements in the unique maximal
 ideal (applies only to local rings)"* and `SUBSET_000001` as the Jacobson radical, so on the only
 rings where the former is defined the two columns hold the *same* set — yet DaRT keeps them as two
-independently hand-entered columns and the second one has **four rows**. Of the
-four existing `SUBSET_000010` rows, three (`RING_000023`, `RING_000025`, `RING_000044`) also carry
-a Jacobson radical and in all three the two strings are character-identical.
+independently hand-entered columns.
 
 **Citation.** Lam, *A First Course in Noncommutative Rings*, 2nd ed. (GTM 131), Theorem (19.1) and
 Proposition (19.2)(a), pp. 279–281 — DaRT's own `PUB_000002`, already the citation attached to
@@ -40,15 +38,13 @@ of the maximal *left* ideals, which is the same set (`rad R` is two-sided), and 
 
 **Strengthening.** DaRT's proposed row is an implication (`variety: 0`); `T_100031` below is
 proved as an **equivalence** under the locality hypothesis — a recorded set is the Jacobson radical
-iff it is (the carrier of) a maximal left ideal. This is *not* an argument for promoting the DaRT
-row to `variety: 1`, and `LOG.yaml` keeps `variety: 0`: the engine's `logic_to_rulelist` would
-re-derive *every* hypothesis from the conclusion, including `ring is local`, and deriving locality
-from the mere presence of a `SUBSET_000010` value is sound only by DaRT's bookkeeping convention
-that the column is reserved for local rings, not by any theorem. The mathematics is symmetric; the
-bookkeeping is not.
+iff it is (the carrier of) a maximal left ideal.  `LOG.yaml` keeps `variety: 0`: the reverse
+direction would also assert `ring is local` from the mere presence of a `SUBSET_000010` value,
+which holds only by DaRT's bookkeeping convention that the column is reserved for local rings, not
+by any theorem.  The mathematics is symmetric; the bookkeeping is not.
 
-**Where the content lives.** The generic, reusable half of T_100031 was already in this repo and is
-*not* re-proved here: `IsLocalRing.nonunitsIdeal` and `eq_nonunitsIdeal_of_isMaximal`
+**Where the content lives.** The generic, reusable half of T_100031 is
+`IsLocalRing.nonunitsIdeal` and `eq_nonunitsIdeal_of_isMaximal`
 (`DartLean/Slop/Radicals/LocalRingBasic.lean`) and `IsLocalRing.nonunitsIdeal_isMaximal` /
 `IsLocalRing.jacobson_eq_nonunitsIdeal` (`DartLean/Slop/QuasiFrobenius/FrobeniusLocal.lean`), all stated for a
 general possibly-noncommutative `[Ring R] [IsLocalRing R]`. That is strictly more general than the

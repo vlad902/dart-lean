@@ -12,12 +12,9 @@ namespace DartLean
 
 /-! # `T_100364` — right serial and right semi-Noetherian ⟹ right Noetherian
 
-**Citation:** none (`citation: []`).  A bounded search (Shock, *Dual generalizations of the
-Artinian and Noetherian conditions*, Pacific J. Math. 54 (1974); Faith, *Rings whose modules have
-maximal submodules*, Publ. Mat. 39 (1995); Xue, *Quasi-Hamsher modules and quasi-max rings*, Math.
-J. Okayama Univ. 39 (1997); web search) found no published statement.
+**Citation:** none (`citation: []`).
 
-The statement is exactly the entry (`3 ∧ 3 ⟹ 3`), with its mirror `T_100364_left`.  The helper
+The statement is the rule (`3 ∧ 3 ⟹ 3`), with its mirror `T_100364_left`.  The helper
 `SemiNoetherianRadical.isNoetherianRing_of_chain_decomposition` is slightly more general: it needs
 only `⨆ i, f i = ⊤` with each `f i` uniserial, not the independence of the summands.  Proof: in a
 uniserial summand `U`, a nonzero `N ≤ U` has a maximal submodule `M`; for `x ∈ N ∖ M`,

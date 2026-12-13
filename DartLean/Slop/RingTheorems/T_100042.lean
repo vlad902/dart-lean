@@ -18,8 +18,8 @@ variable {R : Type u} [Ring R]
 right `===>` ring is simple."*
 
 **Source.** Tuganbaev, *Rings Close to Regular*, Proposition 26.13(1) (p. 218) — DaRT's
-`CITE_000222`, already attached upstream to `LOG_000392`, which is part (2) of the same
-proposition and is formalized here as `T_392`.
+`CITE_000222`, attached to `LOG_000392`, which is part (2) of the same proposition and is
+formalized here as `T_392`.
 
 **Handedness.** DaRT's rule would read `has(0,9) ∧ has(3,66) ∧ has(3,148) ⟹ has(0,3)`. `P_66`
 (principal ideal ring) and `P_148` (max ring) both carry side code `3` ("on the right"); since

@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Injectivity.AB5Star
-public import DartLean.Slop.Completion.MaximalRingReduction
+public import DartLean.Slop.Completion.MaximalRingPunctured
+public import Mathlib.Combinatorics.Matroid.Basic
 
 @[expose] public section
 
@@ -44,6 +45,36 @@ commutative dual rings are AB5\*.  This file collects the structure theory used 
 The arguments are this project's.  AB5\* background: W. K. Nicholson and M. F. Yousif, *Quasi-Frobenius
 Rings*, Cambridge Tracts in Math. 158 (2003), §6.5.
 -/
+
+/-- Discrete linear compactness implies lower continuity of the submodule lattice. -/
+theorem IsLinearlyCompact.isAB5Star {R M : Type*} [Ring R] [AddCommGroup M] [Module R M]
+    (h : IsLinearlyCompact R M) : IsAB5Star R M := by
+  classical
+  intro K T hT x hx
+  by_cases hne : T.Nonempty
+  · have decomp (X : T) : x ∈ K ⊔ (X : Submodule R M) := (Submodule.mem_iInf _).mp
+      ((Submodule.mem_iInf _).mp hx (X : Submodule R M)) X.property
+    choose a ha b hb heq using fun X => Submodule.mem_sup.mp (decomp X)
+    obtain ⟨z, hz⟩ := h.of_directed (fun X : T => K ⊓ (X : Submodule R M)) (fun X => a X)
+      (by
+        intro X Y
+        obtain ⟨Z, hZ, hZX, hZY⟩ := hT _ X.property _ Y.property
+        refine ⟨⟨Z, hZ⟩, ⟨⟨sub_mem (ha _) (ha _), ?_⟩, inf_le_inf_left _ hZX⟩,
+          ⟨⟨sub_mem (ha _) (ha _), ?_⟩, inf_le_inf_left _ hZY⟩⟩
+        · rw [show a ⟨Z, hZ⟩ - a X = b X - b ⟨Z, hZ⟩ by
+                rw [sub_eq_sub_iff_add_eq_add, heq, add_comm, heq]]
+          exact sub_mem (hb X) (hZX (hb ⟨Z, hZ⟩))
+        · rw [show a ⟨Z, hZ⟩ - a Y = b Y - b ⟨Z, hZ⟩ by
+                rw [sub_eq_sub_iff_add_eq_add, heq, add_comm, heq]]
+          exact sub_mem (hb Y) (hZY (hb ⟨Z, hZ⟩)))
+    obtain ⟨X₀, hX₀⟩ := hne
+    refine Submodule.mem_sup.mpr ⟨z, ?_, x - z, Submodule.mem_sInf.mpr fun X hX => ?_, by abel⟩
+    · rw [← sub_add_cancel z (a ⟨X₀, hX₀⟩)]
+      exact add_mem (hz ⟨X₀, hX₀⟩).1 (ha _)
+    · let i : T := ⟨X, hX⟩
+      rw [← heq i, show a i + b i - z = b i - (z - a i) by abel]
+      exact sub_mem (hb i) (hz i).2
+  · simp [Set.not_nonempty_iff_eq_empty.mp hne]
 
 /-! ### Transfer -/
 

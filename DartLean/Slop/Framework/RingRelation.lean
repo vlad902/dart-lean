@@ -23,7 +23,7 @@ definitionally equal).
 Each individual relation is formalized as `theorem RR_<n>` in
 `DartLean/Slop/RingRelations/RR_<n>.lean`.
 
-The meanings follow RingApp's `RingRelation.RelationType` labels (`ringapp/models.py`):
+The meanings follow DaRT's `RingRelation.RelationType` labels:
 `SUBRING_OF` "is a subring of", `IMAGE_OF` "is a homomorphic image of", `MORITA_EQ_TO`
 "is Morita equivalent to", `CORNER_OF` "is a corner ring of", `FULL_CORNER_OF` "is a full corner
 ring of", `MATRIX_RING_OF` "is a matrix ring of", `POLYNOMIAL_RING_OF` "is the polynomial ring

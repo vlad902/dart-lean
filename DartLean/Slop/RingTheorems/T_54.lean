@@ -18,17 +18,16 @@ DART states it "on the left or right" and the left-handed reading is the one for
 `P_15` is Cohn's semifir, a `SymmetricRingProperty`, spelled out as two clauses: every finitely
 generated (left) ideal is free, and `R` has invariant basis number.
 
-* **First clause — proved.**  A finitely generated ideal of a Bezout ring is principal,
+* **First clause.**  A finitely generated ideal of a Bezout ring is principal,
   `I = R * a`.  If `a = 0` then `I = ⊥`, which is free (on the empty basis).  If `a ≠ 0` then
   `r ↦ r * a` is an `R`-linear map `R → R` that is injective (`R` is a domain, so `a` is
   cancellable) with range exactly `I`, hence an isomorphism `R ≃ₗ[R] I`, and `I` is free
   because `R` is.
-* **Second clause — proved** (`invariantBasisNumber_of_isBezout_isDomain`, in
+* **Second clause** (`invariantBasisNumber_of_isBezout_isDomain`, in
   `DartLean/Slop/Regular/OreIBN.lean`).  A left Bezout domain satisfies the left Ore condition, so it
   embeds in its division ring of left fractions `R[R⁰⁻¹]`; IBN transfers backwards along *any*
   ring homomorphism into a ring with IBN, by mapping an invertible pair of rectangular matrices
-  entrywise.  This sidesteps Mathlib's open TODO at `LinearAlgebra/Dimension/Localization.lean`
-  (the `StrongRankCondition` half of Lam Exercise 10.21), which is *not* needed for IBN. -/
+  entrywise.  This gives IBN without the `StrongRankCondition` half of Lam Exercise 10.21. -/
 private theorem T_54_left : P_68.left R → P_15 R := by
   dsimp [P_68, P_15, P_44]
   rintro ⟨hdom, hbez⟩
@@ -66,21 +65,14 @@ disjunctive one.  The right-handed branch transports because the conclusion `P_1
 `SymmetricRingProperty` (Cohn's left-right symmetry of semifirs): a right Bezout domain is a left
 Bezout domain over `Rᵐᵒᵖ`, `T_54_left` gives `P_15 Rᵐᵒᵖ`, and `symmetric_iff` brings it back to `R`.
 
-**DART-accuracy note.**  `LOG_000054` carries `citation: []` — DART asserts this rule with no
-reference of its own.  Nothing here contradicts it (the rule is true, and is proved outright
-below), but the row itself supplies no source.
-
-DART *does* cite the fact elsewhere, on a stronger sibling row: `LOG_000186`
-("ring is Bezout domain on the right ⟺ ring is Ore domain on the right AND ring is semi free
-ideal ring") carries `CITE_000016` = `PUB_000011` p. 121 = P. M. Cohn, *Free Ideal Rings and
-Localization in General Rings*, CUP 2006.  `LOG_000054` is the forward half of `LOG_000186`, so
-that is the reference for this row too — **but the linkage 054 → 186 is this repo's
-identification, not something DART records**; DART leaves row 054 uncited.
-
-Two further DART bookkeeping oddities, reported but not defects: `LOG_000053` (Bezout domain ⟹
-Ore domain, the exact content of `nonempty_oreSet_of_isBezout`) is likewise `citation: []`; and
-rows 053/186 use side code 3 ("on the right") while row 054 uses side code 4 ("left or right"),
-even though all three are consequences of the same symmetric theorem. -/
+**Citation note.**  `LOG_000054` carries `citation: []`.  DART does cite the fact on a stronger
+sibling row, `LOG_000186` ("ring is Bezout domain on the right ⟺ ring is Ore domain on the right
+AND ring is semi free ideal ring"), which carries `CITE_000016` = `PUB_000011` p. 121 =
+P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006; `LOG_000054` is the
+forward half of `LOG_000186`.  `LOG_000053` (Bezout domain ⟹ Ore domain, the exact content of
+`nonempty_oreSet_of_isBezout`) is likewise `citation: []`; and rows 053/186 use side code 3 ("on
+the right") while row 054 uses side code 4 ("left or right"), even though all three are
+consequences of the same symmetric theorem. -/
 @[dart_ring_theorem]
 theorem T_54 : P_68.left R ∨ P_68.right R → P_15 R := by
   rintro (h | h)

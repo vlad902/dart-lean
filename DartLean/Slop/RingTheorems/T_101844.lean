@@ -7,7 +7,6 @@ public import DartLean.Slop.RingProperties.P_11.Def
 public import DartLean.Slop.RingProperties.P_41.Meta
 public import DartLean.Slop.RingProperties.P_7.Def
 public import DartLean.Slop.RingTheorems.T_100877
-public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

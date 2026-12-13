@@ -4,9 +4,6 @@ public import DartLean.Slop.RingProperties.P_95.Def
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.Rings.R_100008.NakayamaCycleWitness
 public import DartLean.Slop.Rings.R_217.Properties
-public import DartLean.Slop.Idealization.BjorkMatrixPInjective
-public import DartLean.Slop.Polynomial.ShiftField
-public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
 public import DartLean.Slop.Idealization.LocalizationMatlisIdealization
 
 @[expose] public section

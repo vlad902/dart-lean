@@ -12,10 +12,10 @@ namespace DartLean
 
 /-! # `T_100964` — right chain ∧ semiprime ∧ left co-Hopfian ⟹ right co-Hopfian
 
-**Citation.**  None: this project's own elementary proof.  The informal argument this rule came with goes through R. Mazurek,
-*Remarks on zero-divisors in chain rings*, Arch. Math. (1989), doi:10.1007/BF01198349,
-Props. 1 and 2(i) (the right zero divisors form an ideal `S`, and `J` lies in every nonzero ideal
-of a semiprime right chain ring); the proof below needs neither.
+**Citation.**  None: this project's own elementary proof.  Related: R. Mazurek, *Remarks on
+zero-divisors in chain rings*, Arch. Math. (1989), doi:10.1007/BF01198349, Props. 1 and 2(i) (the
+right zero divisors form an ideal `S`, and `J` lies in every nonzero ideal of a semiprime right
+chain ring).
 
 **Proof.**  Write `RC` for the elementwise right chain condition: for all `a, b`, `a ∈ bR` or
 `b ∈ aR`.  Let `x` have `r(x) = 0` and suppose `x` is not a unit.  Then `x ≠ 0` (as `R ≠ 0`), and
@@ -25,7 +25,7 @@ semiprimeness, a contradiction.  Apply `RC` to `r d` and `x`.
 * If `x = r d t`, apply `RC` to `x` and `t`.  If `x = t c`, then `x c = r d (t c) = r d x = 0`, so
   `c = 0` and `x = 0`.  If `t = x c`, then `x = r (d x) c = 0`.  Either way `x = 0`, impossible.
 
-The zero ring needs no `Nontrivial` assumption: there every element is a unit. -/
+In the zero ring every element is a unit. -/
 
 namespace ChainCoHopf
 

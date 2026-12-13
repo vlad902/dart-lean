@@ -17,10 +17,7 @@ ideal `N ≠ 0` fix a column `j` and let `k` be the *greatest* row with `y_{kj} 
 `y ∈ N`.  Then `M = {y ∈ N | y_{kj} = 0}` is a left ideal (`(c y)_{kj} = c_{kk} y_{kj}`) and is a
 maximal submodule of `N`: if `a ∈ M' ∖ M` then every `b ∈ N` is
 `(b - (t E_{kk}) a) + (t E_{kk}) a` with `t = b_{kj}/a_{kj}`.  The only ring elements used are the
-scaled matrix units `t E_{kk}`, which lie in `I ⊆ R_222`.
-
-(DART's informal proof instead splits on `L ⊆ I` and uses the chain description of left ideals in
-`I`; the entry-wise route avoids that.) -/
+scaled matrix units `t E_{kk}`, which lie in `I ⊆ R_222`. -/
 
 open R_222.SemiNA R_176 in
 /-- **`RING_000222` is left semi-Noetherian.** -/

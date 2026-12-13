@@ -36,30 +36,23 @@ theorem primeRadical_eq_bot_iff_P_11 : primeRadical R = ⊥ ↔ P_11 R := by
 
 **Why it is worth adding.** No rule anywhere in DaRT's base mentions `SUBSET_000011` (prime
 radical), and the column has three rows in the whole database against 104 for the Jacobson radical.
-140 rings are recorded semiprime and exactly one of them carries a prime-radical row, so the rule
-fills **139 new cells** with no clashes.
 
-**Citation — searched for, and found; this is *not* a definitional unfolding.**  DaRT words
+**Citation.**  DaRT words
 `PROP_000011` as *"no nonzero nilpotent right ideals"* and `SUBSET_000011` as *"the intersection of
 all prime ideals"*, two visibly different statements; the passage between them is Lam's
 (10.16) (1) ⟺ (2) ⟺ (3) ⟺ (4), resting on (10.9) (the elementwise `aRa ⊆ 𝔞 → a ∈ 𝔞` form used as
 `P_11`'s Lean definition), (10.10) (every n-system contains an m-system through any of its points)
-and (10.13) (`Nil_* R` is the intersection of the primes).  `CITE.yaml` therefore points at
+and (10.13) (`Nil_* R` is the intersection of the primes).  `CITE.yaml` points at
 `PUB_000002` (= Lam, *A First Course in Noncommutative Rings*, already DaRT's own publication
-record) rather than carrying `citation: []`.
+record).
 
 Concretely, the `←` direction below is Lam (10.10)+(10.11)(1)⟹(3) — it needs the m-system
 construction of `exists_isMSystem_of_semiprime` (`DartLean/Slop/Radicals/MSystem.lean`, Lam (10.16)'s
 Proposition 10.16 / Lemma 10.10 argument), Zorn for a prime disjoint from it, and a second Zorn to
-drop to a minimal prime.  That is a genuine theorem, not a restatement.
-
-**Strengthening.** Already stated as the natural `⟺` (`variety: 1`, matching `LOG_000482`/`485`),
-so there is nothing left to strengthen: both readings — "semiprime ⟹ radical is `{0}`" and
-"radical is `{0}` ⟹ semiprime" — are proved.  Note the `→` direction is the cheap one
-(`mem_of_snil` at depth `1`: `a * R * a = 0` puts `a` in every prime) and needs no m-systems.
+drop to a minimal prime.
 
 **Sides.** `P_11` is a `SymmetricRingProperty` and `primeRadical` is an intersection of *two-sided*
-ideals, so no sidedness question arises; the DaRT row is `symmetric: true`, matching.
+ideals, so no sidedness question arises; the DaRT row is `symmetric: true`.
 
 Stated on the *carrier*, so that the two sides are literally DaRT's own atoms:
 `ring_subset_deduced("$\{0\}$",11)` on the left and `ring_deduced("has",0,11)` on the right, read

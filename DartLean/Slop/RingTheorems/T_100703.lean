@@ -11,7 +11,8 @@ namespace DartLean
 /-! # `T_100703` — top simple ∧ dual (left) ∧ nilpotent radical ⟹ subdirectly irreducible
 
 **Proof** (`DualSI.P_178_of_P_29_of_P_91_left_of_P_21`, in `DualSubdirectlyIrreducible.lean`).  As
-for `T_100702`: in a top simple left dual ring, `l(J)` lies in every nonzero two-sided ideal
+for the nonzero-right-socle version (`P_178_of_P_29_of_P_91_left_of_P_100_right`): in a top
+simple left dual ring, `l(J)` lies in every nonzero two-sided ideal
 (`r(I)` is a proper ideal, hence inside `J`, and `l(J) ⊆ l(r(I)) = I`).  Here `l(J) ≠ 0` because
 `J` is nilpotent: for the least `n` with `Jⁿ = 0` we have `n ≥ 1` (a top simple ring is
 nontrivial) and `0 ≠ Jⁿ⁻¹ ⊆ l(J)`.

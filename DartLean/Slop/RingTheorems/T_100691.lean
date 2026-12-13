@@ -18,7 +18,7 @@ namespace DartLean
 
 /-! # `T_100691` — NI ∧ T-nilpotent radical (left) ⟹ 2-primal
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary, no literature source is known.
 1. *A prime ideal contains every T-nilpotent left ideal* (`mem_of_mem_jacobson`): if `x ∈ J ∖ P`
    with `P` prime, put `p₀ = x` and, given `pₙ ∉ P`, use primeness to pick `rₙ` with
    `pₙ rₙ x ∉ P`; set `pₙ₊₁ = pₙ rₙ x`.  The sequence `x, r₀x, r₁x, …` lies in `J` and all its

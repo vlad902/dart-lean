@@ -28,9 +28,9 @@ of `h`-locality of `R ⧸ P`.  Neither `P ≠ 0`, the uniseriality of `P`, the f
 `h`-locality nor "not local" is needed.  `R` need not be reduced, and the proof does not pass to
 `R ⧸ P`'s universal catenarity.
 
-**Literature.**  No published source states the rule (`citation: []`): we searched DaRT's
-publications and A. Bouvier, D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*,
-Adv. Math. 72 (1988) 211–238, whose theorems concern domains only.
+**Literature.**  No published source is known (`citation: []`).  The results of A. Bouvier,
+D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math. 72 (1988) 211–238
+concern domains only.
 -/
 
 namespace T100944
@@ -54,9 +54,9 @@ theorem isUniversallyCatenaryRing [IsJacobsonRing R]
 
 end T100944
 
-/-- **T_100944** (not a DaRT `LOG` id; the proposed row is `T_100944/LOG.yaml`): *"ring is
+/-- **T_100944**: *"ring is
 Jacobson AND ring is ?-ring `===>` ring is universally catenary."*  See the
-module docstring for the proof (no citation: no published source found). -/
+module docstring for the proof. -/
 @[dart_ring_theorem]
 theorem T_100944 {R : Type u} [Ring R] (h : P_125 R ∧ P_175 R) : P_132 R := by
   obtain ⟨⟨hc, hjac⟩, ⟨_, ⟨_, hdist⟩, ⟨P, _, hPp, hPmin, _, _, hhl⟩, _⟩⟩ := h

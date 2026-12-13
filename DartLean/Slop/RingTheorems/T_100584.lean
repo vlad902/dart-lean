@@ -83,7 +83,7 @@ theorem isUniversallyCatenaryRing
 
 end T100584
 
-/-- **T_100584** (not a DaRT `LOG` id; the proposed row is `T_100584/LOG.yaml`): *"ring is
+/-- **T_100584**: *"ring is
 arithmetical AND ring is catenary `===>` ring is universally catenary."*
 See the module docstring for the proof and literature (no citation: the published theorems are
 for domains). -/

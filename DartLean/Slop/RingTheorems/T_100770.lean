@@ -23,7 +23,7 @@ is a ring map with kernel `K = r(S)` (`KaschSISocle.ρ`).
 
 Only the left socle is used, and top simplicity only in step 1; without it the rule fails
 (a directly irreducible ring with simple socle on both sides and infinitely many orthogonal
-idempotents).  Uncited: own proof; no source found.
+idempotents).  No published source is known.
 -/
 
 variable {R : Type u} [Ring R]

@@ -1,9 +1,7 @@
 module
 
-public import DartLean.Slop.Completion.MaximalRingReduction
 public import DartLean.Slop.Completion.LinearCompactNoetherianComplete
 public import DartLean.Slop.Excellence.J2LocalDomainCone
-public import DartLean.Slop.RingProperties.P_138.Def
 public import DartLean.Slop.RingProperties.P_139.Def
 public import DartLean.Slop.RingProperties.P_171.Def
 public import DartLean.RingProperties.P_64.Def

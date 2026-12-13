@@ -16,16 +16,15 @@ namespace DartLean
 Left-handed throughout ("FPF" is `P_79.left`).  Re-proved on the
 free module `A = Rⁿ` with `A ≅ A × Rᵏ` instead of on the matrix ring `M_p(R)`.
 
-* `FPFCuntz.exists_isEssential_compress` — **Lemma C** (1)–(3) for modules: given `w n : G → F`,
+* `FPFCuntz.exists_isEssential_compress` — compression for modules: given `w n : G → F`,
   `v n : F → G` with `v m ∘ w n = δₘₙ`, and essential `E n ≤ G`, there is an essential `E' ≤ F`
   with `w m z ∈ E' → z ∈ E m`.  (`E' = ⨁ w n (E n) ⊕ K`, `K` a complement of `⨁ range (w n)`.)
 * `FPFCuntz.not_surjective_of_isEssential` — a module `F ⧸ E'` with `E'` essential is never a
   generator of a nontrivial ring (every map to `R` lands in the left singular ideal).
-* `FPFCuntz.exists_core_of_fpf` — **Corollary C1** (left, countable meets): over a left FPF ring
+* `FPFCuntz.exists_core_of_fpf` — countable meets of essential left ideals: over a left FPF ring
   with `Rⁿ ≅ Rⁿ × Rᵏ`, `k > 0`, every sequence of essential left ideals has a nonzero `a` with
   `a R` inside all of them.
-* `FPFCuntz.socle_ne_bot` — **Theorem H** (left): countable, nontrivial, left FPF, not IBN ⟹
-  `Ring.socle R ≠ ⊥`.
+* `FPFCuntz.socle_ne_bot` — countable, nontrivial, left FPF, not IBN ⟹ `Ring.socle R ≠ ⊥`.
 -/
 
 namespace FPFCuntz
@@ -130,7 +129,7 @@ theorem isEssentialIn_U_W {E : ℕ → Submodule R G} (hE : ∀ n, IsEssential (
   rw [hcon] at hmem
   simpa using hmem
 
-/-- **Lemma C (countable compression)**, module form. -/
+/-- Countable compression, module form. -/
 theorem exists_isEssential_compress {E : ℕ → Submodule R G} (hE : ∀ n, IsEssential (E n)) :
     ∃ E' : Submodule R F, IsEssential E' ∧ ∀ m z, I.w m z ∈ E' → z ∈ E m := by
   obtain ⟨K, hK⟩ := exists_maximal_disjoint (W I)
@@ -227,7 +226,7 @@ noncomputable def isometriesOfEquiv {A B : Type*} [AddCommGroup A] [Module R A] 
       rw [show m - n = d + 1 by omega, pow_succ, mul_apply_eq_comp, hρi, map_zero, map_zero]
       rfl
 
-/-- **Corollary C1** (left, countable meets of essential left ideals): over a left FPF ring
+/-- Left, countable meets of essential left ideals: over a left FPF ring
 with `Rⁿ ≅ Rⁿ × Rᵏ`, `k > 0`, any sequence `L` of essential left ideals has a nonzero `a` with
 `a R ⊆ L m` for every `m`. -/
 theorem exists_core_of_fpf [Nontrivial R] (hfpf : P_79.{u}.left R) {n k : ℕ} (hk : 0 < k)
@@ -282,7 +281,7 @@ theorem exists_equiv_prod_of_not_ibn (h : ¬ InvariantBasisNumber R) :
       (LinearEquiv.sumArrowLequivProdArrow (Fin n) (Fin (k + 1)) R R)
   exact ⟨n, k + 1, Nat.succ_pos k, ⟨e ≪≫ₗ e₂⟩⟩
 
-/-- **Theorem H** (left-handed, via `Rⁿ ≅ Rⁿ × Rᵏ` instead of `M_p(R)`):
+/-- Left-handed, via `Rⁿ ≅ Rⁿ × Rᵏ` instead of `M_p(R)`:
 a countable nontrivial left FPF ring without IBN has nonzero left socle. -/
 theorem socle_ne_bot [Nontrivial R] [Countable R] (hfpf : P_79.{u}.left R)
     (hibn : ¬ InvariantBasisNumber R) : Ring.socle R ≠ ⊥ := by

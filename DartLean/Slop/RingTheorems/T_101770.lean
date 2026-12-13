@@ -1,21 +1,9 @@
 module
 
-public import DartLean.Slop.CSContinuous.QuasiContinuousTypes
-public import DartLean.Slop.CSContinuous.QuasiContinuousOrthogonalCorners
 public import DartLean.Slop.Injectivity.UtumiUnitRegular
-public import DartLean.Slop.Matrix.Compressible
-public import DartLean.Slop.PI.PIRegularSelfInjective
-public import DartLean.Slop.QuasiFrobenius.DualRing
-public import DartLean.Slop.Radicals.JacobsonIdempotent
-public import DartLean.Slop.RingProperties.P_11.Meta
-public import DartLean.Slop.RingProperties.P_67.Meta
 public import DartLean.Slop.RingProperties.P_109.Def
-public import DartLean.Slop.RingProperties.P_144.Meta
-public import DartLean.Slop.RingTheorems.T_101373
 public import DartLean.Slop.RingTheorems.T_101742
 public import DartLean.Slop.RingTheorems.T_101462.LowerCorner
-public import DartLean.Slop.RingTheorems.T_370
-public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

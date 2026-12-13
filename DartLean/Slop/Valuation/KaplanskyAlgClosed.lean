@@ -30,7 +30,7 @@ Then `K` is algebraically closed.
 
 Let `K' = AlgebraicClosure K` and let `W` be a valuation subring of `K'` dominating `O`
 (Chevalley; `IsLocalRing.exists_factor_valuationRing`).  Write `w` for its valuation.  Domination
-gives `W ∩ K = O` (`mem_W_iff`), i.e. `w ∘ algebraMap K K'` is equivalent to `O.valuation`.
+gives `W ∩ K = O`, i.e. `w ∘ algebraMap K K'` is equivalent to `O.valuation`.
 
 1. **`W` adds no value** (`exists_val_eq`).  For `y ∈ K'` nonzero pick any nonzero `p ∈ K[X]`
    with `p(y) = 0`.  If `w y` were not in the value group of `K`, the valuations

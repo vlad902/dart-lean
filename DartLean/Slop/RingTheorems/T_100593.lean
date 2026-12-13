@@ -23,12 +23,10 @@ ideals to extend (left F-injectivity, not a DaRT property).
 The sides matter: the annihilator cosets are cosets of right ideals, so the linear compactness is
 needed on the side opposite to the injectivity.
 
-**Literature.**  A search (Nicholson–Yousif, *Quasi-Frobenius Rings*; Faith, *Rings and Things*;
-Müller 1970 and Onodera 1972 on linear compactness and Morita duality; Wisbauer, *Foundations*
-§47) found no statement of this implication.  The nearest route is Zimmermann's theorem
+**Literature.**  No published source is known.  The nearest route is Zimmermann's theorem
 (`_R M_S` with `M_S` linearly compact ⟹ `_R M` pure-injective) with "FP-injective ∧
 pure-injective ⟹ injective" (Faith, *Rings and Things* 6.B, 6.D'), but that needs left
-FP-injectivity, which FI-injectivity does not give; so this is the project's own proof.
+FP-injectivity, which FI-injectivity does not give.
 -/
 
 variable {R : Type u} [Ring R]

@@ -14,8 +14,9 @@ namespace DartLean
 
 /-! # `T_101050` — left serial ∧ right T-nilpotent radical ⟹ left Artinian
 
-**Proof.**  No published source is known for this exact statement; the argument is this project's own.  It is a direct chain argument, avoiding
-Bass's Theorem P (right perfect ⟹ DCC on principal left ideals), of which it is a special case.
+**Proof.**  No published source is known for this exact statement; the argument is this project's
+own.  It is a direct chain argument, avoiding Bass's Theorem P (right perfect ⟹ DCC on principal
+left ideals), of which it is a special case.
 
 1. Left serial ⟹ semiperfect (`T_75_of_left`), so `R ⧸ J` is semisimple.
 2. *Uniserial cyclic lemma* (`T101050.exists_mem_jacobson_smul`).  Let `M` be a uniserial left

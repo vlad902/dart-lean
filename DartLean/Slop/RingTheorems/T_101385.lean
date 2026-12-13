@@ -17,6 +17,7 @@ public import DartLean.Slop.Distributive.BezoutPInjSerial
 public import DartLean.Slop.RingTheorems.T_100353
 public import DartLean.Slop.PIRPrimaryOre.Basic
 public import DartLean.Slop.RingTheorems.T_606
+public import DartLean.Slop.Injectivity.InjectivityRules
 
 @[expose] public section
 

@@ -15,12 +15,12 @@ namespace DartLean
 
 /-! # `T_100869` — uniform (R) ∧ nonzero socle (L) ∧ f.g. socle (L) ⟹ subdirectly irreducible
 
-**Proof.**  Elementary; this is the project's own proof.  The left socle `S = soc(_R R)` is a two-sided ideal; being a
-nonzero finitely generated semisimple left module it has finite length, so among the nonzero
-two-sided ideals contained in `S` there is one, `T`, minimal (well-foundedness of the left
-submodules of `S`).  For a nonzero two-sided ideal `J`, `T` and `J` are nonzero right ideals, so
-`T ⊓ J ≠ 0` by right uniformity (`twoSided_inf_ne_bot`); minimality gives `T ⊓ J = T`, i.e.
-`T ≤ J`.  So `T` is the monolith.
+**Proof.**  Elementary; this is the project's own proof.  The left socle `S = soc(_R R)` is a
+two-sided ideal; being a nonzero finitely generated semisimple left module it has finite length,
+so among the nonzero two-sided ideals contained in `S` there is one, `T`, minimal
+(well-foundedness of the left submodules of `S`).  For a nonzero two-sided ideal `J`, `T` and
+`J` are nonzero right ideals, so `T ⊓ J ≠ 0` by right uniformity (`twoSided_inf_ne_bot`);
+minimality gives `T ⊓ J = T`, i.e. `T ≤ J`.  So `T` is the monolith.
 
 Only "any two nonzero two-sided ideals meet" and "the left socle is a nonzero left Artinian
 module" are used.  The mirror `T_100869_left` follows by passing to `Rᵐᵒᵖ`.

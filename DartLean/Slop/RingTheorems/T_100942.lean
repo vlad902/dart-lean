@@ -14,17 +14,15 @@ namespace DartLean
 
 /-! # `T_100942` — dual ∧ ACC on annihilators ⟹ Noetherian (one-sided)
 
-**No citation.**  A one-line observation; a search of DaRT's publications found no source stating
-it as a result.
+**No citation.**  A one-line observation; no published source is known.
 
 **Proof.**  In a right dual ring every right ideal `B` satisfies `B = r(l(B))`, so it is a right
 annihilator; ACC on right annihilators is therefore ACC on right ideals
 (`IkedaNakayama.isNoetherianRing_op_of_p91_right`).
 
-**Strengthening.**  The converse `Noetherian ⟹ ACC on annihilators` holds in every ring
+**Converse.**  `Noetherian ⟹ ACC on annihilators` holds in every ring
 (`DistributiveNoetherianDuo.P_89_left_of_noetherian`), so under duality the two are equivalent
-(`T_100942_iff`, `T_100942_left_iff`).  DaRT's base already has that converse, so the LOG row is the
-implication. -/
+(`T_100942_iff`, `T_100942_left_iff`). -/
 
 variable {R : Type u} [Ring R]
 

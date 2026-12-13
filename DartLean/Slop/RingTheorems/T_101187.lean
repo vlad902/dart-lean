@@ -32,9 +32,8 @@ essential: `K ∩ l(x) = 0` for some `K ≠ 0`.  For `0 ≠ k ∈ K`, `k x ≠ 0
 
 **Strengthening.**  Lemma S shows more than the rule: in a ring without IBN with ACC on left
 annihilators every minimal left ideal `W` has `W² = 0` (a minimal left ideal with `W² ≠ 0` contains
-a nonzero idempotent, Brauer).  That is not a DaRT-expressible conclusion.  The semiprime and left
-Rickart forms of the rule are already derived by DaRT's engine; right nonsingular in place of left
-nonsingular is not proved (the argument needs `l(x)` non-essential).
+a nonzero idempotent, Brauer).  That is not a DaRT-expressible conclusion.  Right nonsingular in
+place of left nonsingular is not proved (the argument needs `l(x)` non-essential).
 
 **Citation.**  None; the proof is this project's.
 -/
@@ -151,7 +150,7 @@ theorem T_101187 {R : Type u} [Ring R] :
   obtain ⟨e, he, he0, hat⟩ := T101187.exists_isAtom_idempotent h73 h100
   exact T101187.not_P_89_left hat (Ideal.mem_span_singleton_self e) he he0 h44 h89
 
-/-- **T_101187, mirror** (DaRT sides `¬0:44 ∧ 3:89 ∧ 3:73 ⟹ ¬3:100`, the engine's reflection of
+/-- **T_101187, mirror** (DaRT sides `¬0:44 ∧ 3:89 ∧ 3:73 ⟹ ¬3:100`, the mirror of
 `T_101187`): *no IBN ∧ right ACC annihilator ∧ right nonsingular ⟹ zero right socle.* -/
 theorem T_101187_right {R : Type u} [Ring R] :
     ¬ P_44 R ∧ P_89.right R ∧ P_73.right R → ¬ P_100.right R :=

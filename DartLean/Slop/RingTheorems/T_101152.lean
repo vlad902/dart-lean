@@ -14,8 +14,7 @@ namespace DartLean
 
 The mixed form left co-Hopfian ∧ right McCoy is false.
 
-**Proof.**  This project's own (DaRT's publications were searched for McCoy together with
-co-Hopfian / internal cancellation / unit-regular; none states this).  IC is equivalent to
+**Proof.**  This project's own.  IC is equivalent to
 "every regular element is unit-regular" (D. Khurana, T. Y. Lam, *Rings with internal
 cancellation*, J. Algebra 284 (2005), (1.5); here `ICAndACCP.p158_of_regUReg`).  Let `x = x y₀ x`,
 put `y = y₀ x y₀`, so `x y x = x`, `y x y = y`; let `e = x y`, `e' = y x`.
@@ -27,9 +26,7 @@ put `y = y₀ x y₀`, so `x y x = x`, `y x y = y`; let `e = x y`, `e' = y x`.
    `1 - e'`) `w x = 0`, hence `w e = 0`, and then `w = w e'`; `eq_zero_of_mem` gives `w = 0`.
 3. Left co-Hopfian makes `u` a unit, and `u e' = x`, so `x u⁻¹ x = u e' e' = x`.
 
-Only the degree-1 instance of left McCoy is used (left *linearly* McCoy suffices).  No
-`Nontrivial` hypothesis is needed.
--/
+Only the degree-1 instance of left McCoy is used (left *linearly* McCoy suffices). -/
 
 namespace CoHopfianMcCoyIC
 

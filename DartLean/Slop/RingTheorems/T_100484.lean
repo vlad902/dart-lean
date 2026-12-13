@@ -86,7 +86,7 @@ theorem isOpen_regularLocus (R : Type u) [CommRing R] [IsPrincipalIdealRing R] :
 
 end PIRLocal
 
-/-- **T_100484** (not a DaRT `LOG` id; the proposed row is `T_100484/LOG.yaml`): *"ring is
+/-- **T_100484**: *"ring is
 commutative AND ring is principal ideal ring on the left `===>` ring is J-1."*
 
 **Source.** O. Zariski, P. Samuel, *Commutative Algebra* I, Ch. IV §15, Theorem 33 (a commutative

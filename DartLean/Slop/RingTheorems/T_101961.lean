@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Completion.AB5StarJ1
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.RingProperties.P_1.Def
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_131.Def
 public import DartLean.Slop.RingProperties.P_141.Def

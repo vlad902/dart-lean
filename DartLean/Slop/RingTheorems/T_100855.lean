@@ -33,8 +33,8 @@ namespace DartLean
 
 The proof uses only "`R ⧸ J(R)` has no nonzero square-zero elements ∧ `I₀`" from Abelian.  The
 finite pivoting argument replaces a Pierce-sheaf/Baire-category argument (embedding countable
-subrings of `R ⧸ J(R)` in products of division rings).  Our own argument: no statement was found
-in DaRT's publications or the held `I₀`/semipotent papers.
+subrings of `R ⧸ J(R)` in products of division rings).  No published source is known; the proof
+is this project's own.
 -/
 
 namespace T100855

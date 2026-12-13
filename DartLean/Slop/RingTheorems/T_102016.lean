@@ -5,7 +5,7 @@ public import DartLean.Slop.Annihilators.ACCAnnihilator
 public import DartLean.Slop.ChainConditions.JonahACCP
 public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
 public import DartLean.Slop.RingProperties.P_88.Def
-public import DartLean.Slop.CSContinuous.Continuous
+public import DartLean.Slop.RingProperties.P_92.Def
 
 @[expose] public section
 

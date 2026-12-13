@@ -20,12 +20,11 @@ variable {R : Type u} [Ring R]
 > ring is Artinian on the left or right AND ring is commutative AND ring is serial on the left or
 > right `===>` ring is quasi-Frobenius.
 
-**DART records no citation for this rule** (`citation: []` in `ringapp/logic/LOG_000269.yaml`), so
-there is no source to check the statement against.  It is nevertheless classical: a commutative
-serial ring is a finite direct product of chain rings (Nakayama; Anderson–Fuller, *Rings and
-Categories of Modules*, §25), and an artinian chain ring is quasi-Frobenius because its socle is
-the unique minimal ideal, hence simple (Lam, *Lectures on Modules and Rings*, GTM 189, (16.1)–
-(16.2), pp. 422–423, and Exercise (16.1), p. 453).
+**DART records no citation for this rule** (`citation: []` in `ringapp/logic/LOG_000269.yaml`).
+The statement is nevertheless classical: a commutative serial ring is a finite direct product of
+chain rings (Nakayama; Anderson–Fuller, *Rings and Categories of Modules*, §25), and an artinian
+chain ring is quasi-Frobenius because its socle is the unique minimal ideal, hence simple (Lam,
+*Lectures on Modules and Rings*, GTM 189, (16.1)–(16.2), pp. 422–423, and Exercise (16.1), p. 453).
 
 Both `P_63` (Artinian) and `P_77` (serial) carry DART side code `4`, "on the left or right", which
 this repo spells `P.left R ∨ P.right R`; `P_1` (commutative) and `P_19` (quasi-Frobenius) are side

@@ -10,9 +10,7 @@ namespace DartLean
 
 /-! # `T_101128` — a semiprime, left hereditary, right FPF ring is left Noetherian
 
-**Source.**  This project's own proof; a search of the held FPF literature (Faith–Page, *FPF Ring
-Theory* (1984), which has the Noetherian prime case only; Burgess 1984; Kobayashi 1985; Page 1982)
-found no statement of it.
+**Source.**  This project's own proof; no published source is known.
 
 **Proof** (`DartLean/Slop/FPF/FPFHereditaryNoetherian.lean`).  Let `Q = Qʳ_max(R)`.
 1. By Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984), Thm 1.3 (T_100737,

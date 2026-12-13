@@ -14,12 +14,11 @@ namespace DartLean
 
 /-! # `T_100380` — normal with ACC on annihilators ⟹ Baer
 
-**Citation:** none (`citation: []`); no published statement was identified.
+**Citation:** none (`citation: []`).
 
 **Strengthening.**  The entry assumes ACC on annihilators on both sides; since `normal` forces
 commutativity the theorem takes it on the left *or* on the right (equivalent, here).  The proof
-uses only that every localization at a maximal ideal is a domain (not integral closedness), and
-it avoids the minimal-prime / Chinese-remainder route of the informal sketch.
+uses only that every localization at a maximal ideal is a domain (not integral closedness).
 
 Proof (commutative `R`, `l(X)` the annihilator).
 1. ACC on annihilators gives, for every `X`, a finite `G ⊆ X` with `l(G) = l(X)`

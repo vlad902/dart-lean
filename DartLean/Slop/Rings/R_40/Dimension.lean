@@ -2,13 +2,13 @@ module
 
 public import DartLean.Slop.Rings.R_40.Def
 public import DartLean.Slop.Rings.R_54.Dimension
-public import DartLean.Slop.Rings.R_54.Subsets
 public import DartLean.Slop.Framework.CardinalityTools
 public import DartLean.Slop.Dimension.MatrixWeakGlobalDim
 public import DartLean.Slop.Dimension.ClassicalKrullConstructions
 public import DartLean.Slop.RingTheorems.T_100456
 public import DartLean.Slop.RingTheorems.T_100032
 public import DartLean.Slop.Matrix.MatrixRowsDims
+public import DartLean.Slop.Rings.R_54.Properties
 
 @[expose] public section
 

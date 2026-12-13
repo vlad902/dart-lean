@@ -16,7 +16,7 @@ namespace DartLean
 
 /-! # `ringKrullDim Int(ℤ) = 2` (DART `RING_000193`, `DIM_000001`)
 
-DART records classical Krull dimension `2` for `RING_000193 = Int(ℤ)`, and that value is correct:
+DART records classical Krull dimension `2` for `RING_000193 = Int(ℤ)`:
 Cahen–Chabert, *Integer-Valued Polynomials* (AMS Surveys and Monographs **48**, 1997),
 Remark VI.1.8(i), p. 127 — "*whenever `D` is Noetherian, `dim(Int(D)) = dim(D) + 1`
 [Proposition V.1.8]; in particular `Int(Z)` is a two-dimensional Prüfer domain*".
@@ -30,10 +30,10 @@ of `Int(E,D)` is an overring of `D[dX]`, whence
 reverse inequality.  That argument is short on paper but its upper bound rests entirely on
 `dimᵥ(ℤ[X]) = dim(ℤ[X])`, i.e. on *Jaffard's theorem that a Noetherian domain has valuative
 dimension equal to its Krull dimension* — a genuine piece of valuation theory (every valuation
-overring of a Noetherian domain of dimension `n` has rank `≤ n`).  Neither the valuative dimension
-nor that theorem exists in Mathlib, so the V.1.8 route is **more** expensive here, not less.
+overring of a Noetherian domain of dimension `n` has rank `≤ n`).  That route would need the
+valuative dimension and Jaffard's theorem, whereas the fiber argument below needs neither.
 
-Instead we run the fiber argument of §V.1 directly, which for `D = ℤ` needs no valuation theory,
+We run the fiber argument of §V.1 directly, which for `D = ℤ` needs no valuation theory,
 no `p`-adic integers and no classification of the maximal ideals:
 
 * **Upper bound.**  Let `𝔓` be a prime of `Int(ℤ)`.
@@ -50,8 +50,8 @@ no `p`-adic integers and no classification of the maximal ideals:
   * A chain `𝔓₀ ⊊ 𝔓₁ ⊊ 𝔓₂ ⊊ 𝔓₃` would have `𝔓₀, 𝔓₁, 𝔓₂` all non-maximal, hence all disjoint from
     `ℤ ∖ {0}`, hence a chain of length `2` in `Spec ℚ[X]`: impossible.
 * **Lower bound.**  The explicit chain `(0) ⊊ ker(ev₀) ⊊ ev₀⁻¹(2ℤ)`, where `ev₀ : Int(ℤ) ↠ ℤ` is
-  evaluation at `0`.  Note that the chain suggested earlier — `(0) ⊊ p·Int(ℤ) ⊊
-  𝔐_{p,0}` — does **not** work: `p·Int(ℤ)` is *not* prime (it is the intersection of the
+  evaluation at `0`.  Note that the chain `(0) ⊊ p·Int(ℤ) ⊊
+  𝔐_{p,0}` does **not** work: `p·Int(ℤ)` is *not* prime (it is the intersection of the
   uncountably many maximal ideals `𝔐_{p,α}`, `α ∈ ℤ_p`).
 
 `R_193_krullDim_eq` is the resulting `ringKrullDim R_193 = 2`.

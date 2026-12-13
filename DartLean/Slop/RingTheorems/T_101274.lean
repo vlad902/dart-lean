@@ -34,7 +34,7 @@ simple image `V = sR`.
    vacuously right simple-injective (`T_575`).  Otherwise `A` is right Kasch (`T_252`), right duo
    (`T_160`, `T_100706`), right CS (`T_100586`), left Kasch (`T_100991`), left and then right
    T-nilpotent (`T_101028`, `radical_tNilpotent_left_of_left_duo`), right perfect (`T_105`), hence quasi-Frobenius
-   (`T_101080`) and right self-injective.
+   and right self-injective.
 
 **Left self-injective form.**  Left self-injective implies FI-injective (L) and Ikeda–Nakayama (L)
 (`T_91`, `T_100139`), so the rule with left self-injective in their

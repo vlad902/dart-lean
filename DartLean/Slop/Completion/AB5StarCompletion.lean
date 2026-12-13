@@ -4,11 +4,6 @@ public import DartLean.Slop.Completion.AB5StarRing
 public import DartLean.Slop.Excellence.CompleteLocalJ2
 public import TauCeti.RingTheory.AdicCompletion.Algebra
 public import TauCeti.RingTheory.AdicCompletion.Flat.Basic
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
-public import TauCeti.RingTheory.RegularLocalRing.Flat
-public import Mathlib.RingTheory.AdicCompletion.LocalRing
-public import Mathlib.RingTheory.AdicCompletion.AsTensorProduct
-public import Mathlib.RingTheory.Filtration
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.ChainConditions.PFSymmetry
 public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.RingProperties.P_83.Def

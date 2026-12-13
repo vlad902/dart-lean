@@ -102,7 +102,7 @@ universe u
 
 /-! ### `RING_000068` is not coherent (`PROP_000087`)
 
-Lemma CX (`R_68.sepZeroOne_of_coherent`): coherence of `C(X, ℝ)` separates the fibres
+Coherence of `C(X, ℝ)` (`R_68.sepZeroOne_of_coherent`) separates the fibres
 `{f = 0}`, `{f = 1}` of every `f` by clopen sets, which makes `βX` zero-dimensional
 (`R_68.isTopologicalBasis_clopens_stoneCech_of_sepZeroOne`), contrary to the choice of `X`. -/
 

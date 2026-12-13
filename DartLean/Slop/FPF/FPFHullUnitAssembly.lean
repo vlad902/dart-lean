@@ -1,14 +1,12 @@
 module
 
-public import DartLean.Slop.FPF.FPFHullMatrix
 public import DartLean.Slop.Regular.BiregularPatching
 public import DartLean.Slop.Matrix.CornerSimple
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
-public import DartLean.Slop.FPF.FPFHullFiniteType
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.RingProperties.P_12.Meta
 public import DartLean.Slop.RingTheorems.T_101441
+public import DartLean.Slop.FPF.FPFHullTrace
+public import DartLean.Slop.Injectivity.InjectiveEndQuotient
 
 @[expose] public section
 

@@ -13,11 +13,7 @@ namespace DartLean
 *Ring is Rickart on the left AND ring is finitely pseudo-Frobenius on the left ===> ring is CS on
 the left and right.*
 
-No citation: this project's own proof; searched Faith–Page, *FPF Ring Theory*
-(LMS LN 88, 1984), Burgess, *On nonsingular right FPF rings* (Comm. Algebra 12, 1984),
-Page, *FPF rings and some conjectures of C. Faith* (Canad. Math. Bull. 26, 1983) and
-Ghashghaei–Koşan–Quynh, *A look at FPF rings* (J. Algebra Appl., 2025) without finding either
-half.
+No published source is known; this is this project's own proof.
 
 **Proof, left CS** (`FPFRickartCS.isCSRing_of_P_72_left_of_P_79_left`).  Left Rickart ⟹ left
 nonsingular (`T_61`) ⟹ semiprime (`T_609`, left FPF).  Let `Q = Qˡ_max(R)`, regular and left

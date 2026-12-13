@@ -305,11 +305,10 @@ from the G-ring hypothesis on `S`:
   the **single** formal fibre over `(0)`, i.e. of `Frac(S_𝔪) ⊗_{S_𝔪} (S_𝔪)^∧`.
 
 So `DartLean.hasGeometricallyRegularFormalFibers_polynomial_atPrime` is a strictly stronger
-statement than `T_358` needs — the weaker obligation stated here would still require all of the
+statement than `T_358` needs, and the weaker obligation stated here would still require all of the
 equal-characteristic-`p` heart of Stacks [07PV](https://stacks.math.columbia.edu/tag/07PV), just
-none of the regular-homomorphism calculus of Stacks §15.42 — but since the leaf is now proved in
-full, the distinction is moot for `T_358`'s own axiom-cleanliness; it remains useful as the
-precise statement of what the G-ring hypothesis is *for*. -/
+none of the regular-homomorphism calculus of Stacks §15.42.  It is the precise statement of what the
+G-ring hypothesis is *for*. -/
 theorem isN1_of_isAnalyticallyUnramified_of_isJ2 {S : Type u} [CommRing S] [IsNoetherianRing S]
     [IsDomain S] (hJ2 : IsJ2 S)
     (h : ∀ (m : Ideal S) [m.IsMaximal], IsReduced (localCompletion (Localization.AtPrime m))) :

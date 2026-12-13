@@ -19,11 +19,11 @@ The left FPF half is proved below for left quasi-duo (`SPFPFQD.isReduced_of_P_96
 right FPF half is the left FPF argument in `Rᵐᵒᵖ`, where left quasi-duo becomes right quasi-duo
 (`SPFPFQD.isReduced_of_P_96_right`); semiprime and reduced are two-sided.
 
-**Literature.**  We searched DaRT's publications and the held FPF literature (Faith–Page, *FPF Ring
+**Literature.**  No published source is known (`citation: []`).  Background: Faith–Page, *FPF Ring
 Theory*, LMS LN 88 (1984); W. D. Burgess, *On nonsingular right FPF rings*, Comm. Algebra 12 (1984)
-1729–1750; Lam–Dugas, *Quasi-duo rings and stable range descent*, JPAA 195 (2005) 243–259) and
-found no statement of this rule, so `citation: []`.  The proof below uses Burgess's Pierce-stalk
-machinery (Thm 1.3, already formalized in `FPFSemiprimeOre`) but not his deeper structure theory.
+1729–1750; Lam–Dugas, *Quasi-duo rings and stable range descent*, JPAA 195 (2005) 243–259.  The
+proof below uses Burgess's Pierce-stalk machinery (Thm 1.3, already formalized in `FPFSemiprimeOre`)
+but not his deeper structure theory.
 
 **The only use of quasi-duo** is through the following annihilator condition (`lemmaG_left`,
 `lemmaG_right`): if `∑ sⱼ yⱼ = 1` and `z yⱼ = 0` for all `j`, then `z ∈ K` for a two-sided ideal `K`
@@ -49,8 +49,7 @@ it is stated for the abstract `K` in `SPFPFQD.isReduced_of`.
    maximal `𝔪` contains a central idempotent `z` with `b z = b`; the `1 - z` generate the centre,
    so `b = 0`.
 
-The proof uses the semisimplicity of the stalks of `Q`: no primeness of the stalks of `R` is
-needed.
+The proof uses the semisimplicity of the stalks of `Q`.
 -/
 
 namespace SPFPFQD

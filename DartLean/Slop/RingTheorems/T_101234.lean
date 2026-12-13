@@ -16,11 +16,10 @@ namespace DartLean
 
 `2:77 ∧ 2:79 ⟹ 3:77`.
 
-**Citation.**  None: this project's own proof.  A search of DaRT's publications and of the held FPF
-literature (Faith–Page, *FPF Ring Theory*, LMS Lecture Note Series 88 (1984); Faticoni,
+**Citation.**  This project's own proof.  The relevant FPF literature is Faith–Page, *FPF Ring
+Theory*, LMS Lecture Note Series 88 (1984); Faticoni,
 *Semi-perfect FPF rings and applications* (1987); Camillo, *How injective is a semiperfect F.P.F.
-ring?* (1989); Ghashghaei–Koşan–Quynh–Thuyet, *A look at FPF rings* (2025)) found no such
-statement.
+ring?* (1989); Ghashghaei–Koşan–Quynh–Thuyet, *A look at FPF rings* (2025).
 
 **Proof** (elementwise; no Morita reduction to a basic ring).  Write `1 = Σ eₘ` with orthogonal
 idempotents and every `R eₘ` uniserial (left serial).
@@ -45,7 +44,7 @@ idempotents and every `R eₘ` uniserial (left serial).
 
 So each `eᵢ R` has comparable principal right ideals, i.e. is uniserial, and `R` is right serial.
 
-**Strengthening.**  None found: the hypotheses are used on the same side (left serial supplies the
+**Sharpness.**  The hypotheses are used on the same side (left serial supplies the
 semiperfect structure and the chain of left annihilators that makes the two-generator module
 faithful), and the mirror with right FPF is open. -/
 

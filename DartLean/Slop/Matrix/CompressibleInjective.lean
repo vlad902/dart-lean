@@ -38,9 +38,9 @@ Three theorems come out of this, differing only in how `φ` is realized:
   because a central idempotent `w ≥ f` has `Rw` injective (`IsInjectiveCorner w`, Baer's criterion
   relativized to `w`); central covers (`DartLean/Slop/Annihilators/CentralCover.lean`) supply faithfulness;
 * `cornerCenter_eq_centerCorner_of_isFull` — the **Morita** case: if `f` is a *full* idempotent
-  (`1 = ∑ᵢ aᵢ f bᵢ`) then `J = R` and `φ` is realized by `z = φ 1`, with no hypothesis beyond
-  semiprimeness.  Consequence: **every simple ring is compressible** (`p144_of_isSimpleRing`), a
-  fact DART does not record.
+  (`1 = ∑ᵢ aᵢ f bᵢ`) then `J = R` and `φ` is realized by `z = φ 1`, under semiprimeness alone.
+  Consequence: **every simple ring is compressible** (`p144_of_isSimpleRing`), a fact DART does
+  not record.
 -/
 
 variable {R : Type u} [Ring R]

@@ -5,7 +5,6 @@ public import DartLean.RingProperties.P_3.Def
 public import DartLean.Slop.RingProperties.P_9.Def
 public import DartLean.Slop.RingProperties.P_148.Def
 public import DartLean.Slop.Socle.MaxRingFreeIdeal
-public import DartLean.Slop.Socle.MaxRingPrincipal
 
 @[expose] public section
 

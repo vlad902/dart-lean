@@ -3,8 +3,6 @@ module
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.RingTheorems.T_101806
 public import DartLean.Slop.Annihilators.ACCAnnihilator
-public import DartLean.Slop.ChainConditions.PFSymmetry
-public import DartLean.Slop.Distributive.DistributiveUniformDimHelpers
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingProperties.P_83.Def
 public import DartLean.Slop.RingProperties.P_85.Def

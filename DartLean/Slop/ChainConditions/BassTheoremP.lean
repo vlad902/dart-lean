@@ -47,14 +47,12 @@ Supporting material developed here: Lam (24.7) — for a projective module
 `exists_isCoatom_of_projective`) — and the converse half of Nakayama for T-nilpotent ideals,
 Lam (23.16)(2) ⟹ (1) (`isLeftTNilpotent_of_forall_smul_top_ne_top`).
 
-**Condition (2) is not stated.**  Mathlib's `Module.Flat` (and `TensorProduct` itself) requires a
-*commutative* base ring — `Mathlib/RingTheory/Flat/Basic.lean` carries the explicit TODO
-"Generalize flatness to noncommutative semirings" — so "flat left `R`-module" cannot even be
-written down for a general ring without first building noncommutative flatness.  Lam routes
-(1) ⟹ (3) through (2); the proof of `IsLeftPerfectRing.isDCCPrincipalRight` below therefore
-replaces the flatness input of (24.24)/(24.25) by the elementary `mem_smul_bassKer`
-(`K ∩ J·F = J·K` for Bass's relation submodule, proved by reading coordinates off in increasing
-order), which is all that Lam's argument actually uses.
+**Condition (2) is not stated**, since `Module.Flat` is only available over a commutative base
+ring.  Lam routes (1) ⟹ (3) through (2); the proof of
+`IsLeftPerfectRing.isDCCPrincipalRight` below therefore replaces the flatness input of
+(24.24)/(24.25) by the elementary `mem_smul_bassKer` (`K ∩ J·F = J·K` for Bass's relation
+submodule, proved by reading coordinates off in increasing order), which is all that Lam's
+argument actually uses.
 -/
 
 section Dfinsupp
@@ -945,10 +943,10 @@ theorem IsDCCPrincipalRight.orthogonallyFinite (h : IsDCCPrincipalRight R) :
 /-- **Bass's Theorem P, (3) ⟹ the semisimplicity half of (1)**: DCC on principal right ideals
 makes `R ⧸ J(R)` semisimple.
 
-This was the one arrow of Theorem P missing from this file.  Rather than Lam's route through
-(4), it is obtained from the two consequences of the chain condition proved just above —
-strong π-regularity and orthogonal finiteness — via Tuganbaev's Proposition 23.4(5)
-(`isSemisimpleRing_quotient_jacobson_of_isPiRegular` in `DartLean/Slop/Regular/PiRegular.lean`). -/
+Rather than Lam's route through (4), the proof uses the two consequences of the chain condition
+proved just above — strong π-regularity and orthogonal finiteness — via Tuganbaev's
+Proposition 23.4(5) (`isSemisimpleRing_quotient_jacobson_of_isPiRegular` in
+`DartLean/Slop/Regular/PiRegular.lean`). -/
 theorem IsDCCPrincipalRight.isSemisimpleRing_quotient_jacobson (h : IsDCCPrincipalRight R) :
     IsSemisimpleRing (R ⧸ Ring.jacobson R) :=
   isSemisimpleRing_quotient_jacobson_of_isPiRegular

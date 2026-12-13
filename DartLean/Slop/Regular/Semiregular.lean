@@ -37,10 +37,10 @@ nothing is lost.)
 `IsSemiregularRing` is that condition, and `p50_of_isSemiregularRing` is the bridge to `P_50`.
 
 The lifting argument `exists_isIdempotentElem_sub_mem_jacobson_of_lift` and the unit criterion
-`isUnit_of_mul_sub_one_mem_jacobson` were originally proved for dual rings in
-`DartLean/Slop/QuasiFrobenius/DualRing.lean` (Nicholson–Yousif, *Quasi-Frobenius Rings*, CUP 2003, §6.4); they
-are pure ring theory and live here now, so that `DualRing.lean` and
-`DartLean/Slop/CSContinuous/Continuous.lean` (Utumi's theorem for continuous rings) share one copy.
+`isUnit_of_mul_sub_one_mem_jacobson` are pure ring theory, stated here so that
+`DartLean/Slop/QuasiFrobenius/DualRing.lean` (which uses them for dual rings) and
+`DartLean/Slop/CSContinuous/Continuous.lean` (Utumi's theorem for continuous rings) share one copy
+(Nicholson–Yousif, *Quasi-Frobenius Rings*, CUP 2003, §6.4).
 -/
 
 section Semiregular

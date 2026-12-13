@@ -2,18 +2,12 @@ module
 
 public import DartLean.Slop.Localization.PrimeGoldieFractionalQuotient
 public import DartLean.Slop.NCAdicCompletion.Op
-public import DartLean.Slop.FPF.FPFSemiprimeGoldie
 public import DartLean.Slop.RingTheorems.T_263
-public import DartLean.Slop.RingTheorems.T_274
-public import DartLean.Slop.FPF.FPFNoetherianPrimeInvertible
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
-public import DartLean.Slop.RingTheorems.T_609
 public import DartLean.Slop.RingTheorems.T_58
 public import DartLean.Slop.RingTheorems.T_59
-public import DartLean.Slop.RingTheorems.T_61
 public import DartLean.Slop.RingTheorems.T_100227
 public import DartLean.Slop.RingTheorems.T_100522
-public import DartLean.Slop.RingProperties.P_70.Meta
 
 @[expose] public section
 
@@ -66,7 +60,7 @@ variable {R : Type u} [Ring R]
 /-- A nonzero two-sided ideal of a prime right Noetherian ring contains a regular element. -/
 theorem exists_reg [IsNoetherianRing Rᵐᵒᵖ] {I : Ideal R} [I.IsTwoSided] (hp : P_9 R)
     (hI : I ≠ ⊥) : ∃ c ∈ I, c ∈ nonZeroDivisors R := by
-  let J := NCAdicCompletion.opIdeal I
+  let J := NCAdicCompletion.opIdeal' I
   have hJ : J ≠ ⊥ := by
     obtain ⟨x, hx, hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hI
     exact (Submodule.ne_bot_iff J).mpr ⟨op x, hx, fun h => hn (op_injective h)⟩
@@ -292,7 +286,7 @@ section Bimodule
 variable (P : Ideal R) [P.IsTwoSided]
 
 /-- `P` as a right ideal (a left ideal of `Rᵐᵒᵖ`). -/
-abbrev PO : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal P
+abbrev PO : Ideal Rᵐᵒᵖ := NCAdicCompletion.opIdeal' P
 
 /-- `P²` inside `P`, as right modules. -/
 abbrev Nsq : Submodule Rᵐᵒᵖ (PO P) := PO P • ⊤

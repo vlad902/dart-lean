@@ -8,7 +8,7 @@ public import DartLean.Slop.RingProperties.P_176.Def
 
 /-! # Left Bezout rings with ACC on principal right ideals: maximal submodules
 
-The engine of `T_101265`: a **semiprime, left Goldie, left Bezout ring with ACC on principal right
+A **semiprime, left Goldie, left Bezout ring with ACC on principal right
 ideals is left semi-Noetherian** (every nonzero left ideal has a maximal submodule).
 
 ## Lattice preliminaries

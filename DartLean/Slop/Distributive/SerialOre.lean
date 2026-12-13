@@ -52,38 +52,52 @@ def GL (e : ι → A) (j : ι) (x : A) : Prop := ∀ b, e j * b = b → x * b = 
 /-- `x` is right-cancellable on `A e i`. -/
 def GR (e : ι → A) (i : ι) (x : A) : Prop := ∀ c, c * e i = c → c * x = 0 → c = 0
 
+/-- The complete orthogonal idempotents used in a Peirce decomposition. -/
+structure Frame (e : ι → A) : Prop where
+  coi : CompleteOrthogonalIdempotents e
+
+theorem Fam.frame {e : ι → A} (h : Fam e) : Frame e := ⟨h.coi⟩
+
+/-- Entries in distinct columns of a row have comparable principal right ideals. -/
+def RowComparable (e : ι → A) : Prop :=
+  ∀ i j k, j ≠ k → ∀ x y, e i * x = x → e i * y = y →
+    x * e j = x → y * e k = y → (∃ r, x = y * r) ∨ ∃ r, y = x * r
+
+theorem Fam.rowComparable {e : ι → A} (h : Fam e) : RowComparable e :=
+  fun i _ _ _ x y hx hy _ _ => h.ru i x y hx hy
+
 section Basic
 
-variable {e : ι → A} (h : Fam e)
+variable {e : ι → A} (h : Frame e)
 include h
 
-theorem Fam.idem (i : ι) : e i * e i = e i := (h.coi.idem i).eq
+theorem Frame.idem (i : ι) : e i * e i = e i := (h.coi.idem i).eq
 
-theorem Fam.ortho {i j : ι} (hij : i ≠ j) : e i * e j = 0 := h.coi.ortho hij
+theorem Frame.ortho {i j : ι} (hij : i ≠ j) : e i * e j = 0 := h.coi.ortho hij
 
-theorem Fam.sum_eq : ∑ i, e i = 1 := h.coi.complete
+theorem Frame.sum_eq : ∑ i, e i = 1 := h.coi.complete
 
-theorem Fam.sum_mul_eq (x : A) : ∑ i, e i * x = x := by
+theorem Frame.sum_mul_eq (x : A) : ∑ i, e i * x = x := by
   rw [← Finset.sum_mul, h.sum_eq, one_mul]
 
-theorem Fam.mul_sum_eq (x : A) : ∑ i, x * e i = x := by
+theorem Frame.mul_sum_eq (x : A) : ∑ i, x * e i = x := by
   rw [← Finset.mul_sum, h.sum_eq, mul_one]
 
 /-- A row of `x` is the sum of its entries. -/
-theorem Fam.row_eq (x : A) (i : ι) : e i * x = ∑ j, e i * x * e j := by
+theorem Frame.row_eq (x : A) (i : ι) : e i * x = ∑ j, e i * x * e j := by
   rw [← Finset.mul_sum, h.sum_eq, mul_one]
 
 /-- A column of `x` is the sum of its entries. -/
-theorem Fam.col_eq (x : A) (j : ι) : x * e j = ∑ i, e i * x * e j := by
+theorem Frame.col_eq (x : A) (j : ι) : x * e j = ∑ i, e i * x * e j := by
   rw [← Finset.sum_mul, ← Finset.sum_mul, h.sum_eq, one_mul]
 
-theorem Fam.eq_zero_of_ent (x : A) (hx : ∀ i j, e i * x * e j = 0) : x = 0 := by
+theorem Frame.eq_zero_of_ent (x : A) (hx : ∀ i j, e i * x * e j = 0) : x = 0 := by
   rw [← h.sum_mul_eq x]
   exact Finset.sum_eq_zero fun i _ => by
     rw [h.row_eq]; exact Finset.sum_eq_zero fun j _ => hx i j
 
 /-- Entries of a product. -/
-theorem Fam.ent_mul (x y : A) (i j : ι) :
+theorem Frame.ent_mul (x y : A) (i j : ι) :
     e i * (x * y) * e j = ∑ k, (e i * x * e k) * (e k * y * e j) := by
   have : x * y = ∑ k, x * e k * (e k * y) := by
     simp_rw [mul_assoc, ← mul_assoc (e _) (e _), h.idem, ← mul_assoc, ← Finset.sum_mul,
@@ -92,7 +106,7 @@ theorem Fam.ent_mul (x y : A) (i j : ι) :
   simp only [mul_assoc]
 
 /-- A diagonal element is the sum of its diagonal entries. -/
-theorem Fam.eq_sum_diag (x : A) (hx : ∀ i j, i ≠ j → e i * x * e j = 0) :
+theorem Frame.eq_sum_diag (x : A) (hx : ∀ i j, i ≠ j → e i * x * e j = 0) :
     x = ∑ i, e i * x * e i := by
   conv_lhs => rw [← h.sum_mul_eq x]
   refine Finset.sum_congr rfl fun i _ => ?_
@@ -100,6 +114,37 @@ theorem Fam.eq_sum_diag (x : A) (hx : ∀ i j, i ≠ j → e i * x * e j = 0) :
   rw [mul_assoc (e i * x), h.idem]
 
 end Basic
+
+section
+
+variable {e : ι → A} (h : Fam e)
+
+include h
+
+theorem Fam.idem (i : ι) : e i * e i = e i := h.frame.idem i
+
+theorem Fam.ortho {i j : ι} (hij : i ≠ j) : e i * e j = 0 := h.frame.ortho hij
+
+theorem Fam.sum_eq : ∑ i, e i = 1 := h.frame.sum_eq
+
+theorem Fam.sum_mul_eq (x : A) : ∑ i, e i * x = x := h.frame.sum_mul_eq x
+
+theorem Fam.mul_sum_eq (x : A) : ∑ i, x * e i = x := h.frame.mul_sum_eq x
+
+theorem Fam.row_eq (x : A) (i : ι) : e i * x = ∑ j, e i * x * e j := h.frame.row_eq x i
+
+theorem Fam.col_eq (x : A) (j : ι) : x * e j = ∑ i, e i * x * e j := h.frame.col_eq x j
+
+theorem Fam.eq_zero_of_ent (x : A) (hx : ∀ i j, e i * x * e j = 0) : x = 0 :=
+  h.frame.eq_zero_of_ent x hx
+
+theorem Fam.ent_mul (x y : A) (i j : ι) :
+    e i * (x * y) * e j = ∑ k, (e i * x * e k) * (e k * y * e j) := h.frame.ent_mul x y i j
+
+theorem Fam.eq_sum_diag (x : A) (hx : ∀ i j, i ≠ j → e i * x * e j = 0) :
+    x = ∑ i, e i * x * e i := h.frame.eq_sum_diag x hx
+
+end
 
 /-- `1 - N` is a unit when `N² = 0`. -/
 theorem isUnit_one_sub {N : A} (hN : N * N = 0) : IsUnit (1 - N) :=
@@ -147,8 +192,9 @@ omit h [Fintype ι] in
 theorem good_e (i : ι) : GL e i (e i) ∧ GR e i (e i) :=
   ⟨fun _ hb h0 => hb ▸ h0, fun _ hc h0 => hc ▸ h0⟩
 
+omit h in
 /-- A diagonal element with good diagonal entries is regular. -/
-theorem mem_nonZeroDivisors_sum (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
+theorem Frame.mem_nonZeroDivisors_sum (h : Frame e) (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
     (ht2 : ∀ i, t i * e i = t i) (hg : ∀ i, GL e i (t i) ∧ GR e i (t i)) :
     ∑ i, t i ∈ nonZeroDivisors A := by
   have hrow : ∀ i, e i * ∑ k, t k = t i := fun i => by
@@ -166,8 +212,9 @@ theorem mem_nonZeroDivisors_sum (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
     refine Finset.sum_eq_zero fun i _ => (hg i).2 _ (by rw [mul_assoc, h.idem]) ?_
     rw [mul_assoc, ht1, ← hcol, ← mul_assoc, hx, zero_mul]
 
+omit h in
 /-- The diagonal entries of a regular diagonal element are good. -/
-theorem good_of_diag {s : A} (hs : s ∈ nonZeroDivisors A)
+theorem Frame.good_of_diag (h : Frame e) {s : A} (hs : s ∈ nonZeroDivisors A)
     (hd : ∀ i j, i ≠ j → e i * s * e j = 0) (i : ι) :
     GL e i (e i * s * e i) ∧ GR e i (e i * s * e i) := by
   rw [mem_nonZeroDivisors_iff] at hs
@@ -187,6 +234,14 @@ theorem good_of_diag {s : A} (hs : s ∈ nonZeroDivisors A)
     by_cases hki : i = k
     · subst hki; exact hcs
     · rw [hd i k hki, mul_zero]
+
+theorem mem_nonZeroDivisors_sum (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
+    (ht2 : ∀ i, t i * e i = t i) (hg : ∀ i, GL e i (t i) ∧ GR e i (t i)) :
+    ∑ i, t i ∈ nonZeroDivisors A := h.frame.mem_nonZeroDivisors_sum t ht1 ht2 hg
+
+theorem good_of_diag {s : A} (hs : s ∈ nonZeroDivisors A)
+    (hd : ∀ i j, i ≠ j → e i * s * e j = 0) (i : ι) :
+    GL e i (e i * s * e i) ∧ GR e i (e i * s * e i) := h.frame.good_of_diag hs hd i
 
 omit h [Fintype ι] in
 /-- In a finite family of comparable principal right ideals there is a smallest one. -/
@@ -219,9 +274,14 @@ theorem exists_min_of_comparable [Finite ι] [Nonempty ι] (y : ι → A)
       · obtain ⟨s, hs⟩ := hi₀ i hi
         exact ⟨s * r, by rw [hr, hs, mul_assoc]⟩
 
+omit h in
 /-- **Tuganbaev 11.70(1).**  Diagonal elements with good entries form a right Ore set: for such
 `t = ∑ tᵢ` and any `a` there is such a `u = ∑ uⱼ` with `a u ∈ t A`. -/
-theorem exists_diag_mul_eq (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
+theorem Frame.exists_diag_mul_eq (h : Frame e) (hru : ∀ i, RU (e i))
+    (hfactor : ∀ {i j : ι} {v w : A}, e i * v = v → v * e j = v →
+      e j * w = w → w * e i = w → v ≠ 0 → GL e i (v * w) → GR e i (v * w) →
+      GL e j v ∧ GR e i v ∧ GL e i w ∧ GR e j w)
+    (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
     (ht2 : ∀ i, t i * e i = t i) (hg : ∀ i, GL e i (t i) ∧ GR e i (t i)) (a : A) :
     ∃ u : ι → A, (∀ j, e j * u j = u j) ∧ (∀ j, u j * e j = u j) ∧
       (∀ j, GL e j (u j) ∧ GR e j (u j)) ∧ ∃ z, a * ∑ j, u j = (∑ i, t i) * z := by
@@ -237,21 +297,21 @@ theorem exists_diag_mul_eq (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
       ⟨e j, h.idem j, h.idem j, good_e j, r, by rw [hx2, hr]⟩
     by_cases hx0 : x = 0
     · exact case1 ⟨0, by rw [hx0, mul_zero]⟩
-    rcases h.ru i x (t i) hx1 (ht1 i) with hr | ⟨r, hr⟩
+    rcases hru i x (t i) hx1 (ht1 i) with hr | ⟨r, hr⟩
     · exact case1 hr
     set b := e j * r * e i with hb
     have htb : t i = x * b := by
       rw [hb, ← mul_assoc, ← mul_assoc, hx2, ← hr, ht2]
     have hb1 : e j * b = b := by rw [hb, ← mul_assoc, ← mul_assoc, h.idem]
     have hb2 : b * e i = b := by rw [hb, mul_assoc, h.idem]
-    obtain ⟨hxL, hxR, hbL, hbR⟩ := good_of_mul h hx1 hx2 hb1 hb2 hx0
+    obtain ⟨hxL, hxR, hbL, hbR⟩ := hfactor hx1 hx2 hb1 hb2 hx0
       (htb ▸ (hg i).1) (htb ▸ (hg i).2)
     refine ⟨b * x, by rw [← mul_assoc, hb1], by rw [mul_assoc, hx2],
       good_mul hb2 hx1 hbL hbR hxL hxR, x, by rw [← mul_assoc, ← htb]⟩
   choose w hw1 hw2 hwg z hz using step
   have hmin : ∀ j, ∃ i₀, ∀ i, ∃ s, w i₀ j = w i j * s := fun j => by
     have : Nonempty ι := ⟨j⟩
-    exact exists_min_of_comparable (fun i => w i j) fun i k => h.ru j _ _ (hw1 i j) (hw1 k j)
+    exact exists_min_of_comparable (fun i => w i j) fun i k => hru j _ _ (hw1 i j) (hw1 k j)
   choose i₀ s hs using hmin
   refine ⟨fun j => w (i₀ j) j, fun j => hw1 _ j, fun j => hw2 _ j, fun j => hwg _ j,
     ∑ j, ∑ i, e i * z i j * s j i, ?_⟩
@@ -264,6 +324,12 @@ theorem exists_diag_mul_eq (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [hs j i, ← mul_assoc, hz, ← hcol]
   simp only [mul_assoc]
+
+theorem exists_diag_mul_eq (t : ι → A) (ht1 : ∀ i, e i * t i = t i)
+    (ht2 : ∀ i, t i * e i = t i) (hg : ∀ i, GL e i (t i) ∧ GR e i (t i)) (a : A) :
+    ∃ u : ι → A, (∀ j, e j * u j = u j) ∧ (∀ j, u j * e j = u j) ∧
+      (∀ j, GL e j (u j) ∧ GR e j (u j)) ∧ ∃ z, a * ∑ j, u j = (∑ i, t i) * z :=
+  h.frame.exists_diag_mul_eq h.ru (good_of_mul h) t ht1 ht2 hg a
 
 end Good
 
@@ -305,7 +371,7 @@ theorem fix_one_sub {S : Finset ι} {N : A} (hN : N * N = 0)
   ⟨isUnit_one_sub hN, fun i hi => ⟨by rw [mul_sub, mul_one, (hS i hi).1, sub_zero],
     by rw [sub_mul, one_mul, (hS i hi).2, sub_zero]⟩⟩
 
-variable (h : Fam e)
+variable (h : Frame e)
 include h
 
 theorem Supp.row_eq_zero {S T : Finset ι} {x : A} (hx : Supp e S T x) {i : ι} (hi : i ∉ S) :
@@ -448,7 +514,8 @@ theorem exists_pmono_of_clean [DecidableEq ι] {S : Finset ι} {i₁ : ι} (hi�
 their column (row operations), pick an entry `(i₁, l)` generating the largest right ideal of
 row `i₁`, clear the rest of the row with column operations and the rest of column `l` with a
 row operation, and finish with `exists_pmono_of_clean`. -/
-theorem exists_pmono_step [DecidableEq ι] {S : Finset ι} {i₁ : ι} (hi₁ : i₁ ∈ S)
+theorem exists_pmono_step [DecidableEq ι] (hrow : RowComparable e)
+    (hcu : ∀ i, CU (e i)) {S : Finset ι} {i₁ : ι} (hi₁ : i₁ ∈ S)
     (ih : ∀ (T : Finset ι) (b : A), Supp e (S.erase i₁) T b →
       ∃ U V, Fix e (S.erase i₁) U ∧ Fix e T V ∧ PMono e (U * b * V))
     (T : Finset ι) (b : A) (hb : Supp e S T b) :
@@ -553,7 +620,12 @@ theorem exists_pmono_step [DecidableEq ι] {S : Finset ι} {i₁ : ι} (hi₁ : 
   have hρ1 : ∀ l, e i₁ * ρ l = ρ l := fun l => by
     simp only [ρ, ← mul_assoc, h.idem]
   have : Nonempty ι := ⟨i₁⟩
-  obtain ⟨l, hl⟩ := exists_max_of_comparable ρ fun i k => h.ru i₁ _ _ (hρ1 i) (hρ1 k)
+  obtain ⟨l, hl⟩ := exists_max_of_comparable ρ fun i k => by
+    by_cases hik : i = k
+    · subst k
+      exact Or.inl ⟨1, (mul_one _).symm⟩
+    exact hrow i₁ i k hik _ _ (hρ1 i) (hρ1 k)
+      (by simp only [ρ, mul_assoc, h.idem]) (by simp only [ρ, mul_assoc, h.idem])
   choose y hy using hl
   by_cases hρ0 : ρ l = 0
   · -- row `i₁` is already zero, and `c' = d`
@@ -649,7 +721,7 @@ theorem exists_pmono_step [DecidableEq ι] {S : Finset ι} {i₁ : ι} (hi₁ : 
     obtain ⟨m, hm⟩ : ∃ m, m = e k * d * e l := ⟨_, rfl⟩
     have hm2 : m * e l = m := by rw [hm, mul_assoc, h.idem]
     obtain ⟨w, hw⟩ : ∃ w, m = w * ρ l := by
-      rcases h.cu l m (ρ l) hm2 hρ2 with hw | ⟨w, hw⟩
+      rcases hcu l m (ρ l) hm2 hρ2 with hw | ⟨w, hw⟩
       · exact hw
       · exact absurd ⟨k, hkl, w, by rw [← hρl, hw, hm]⟩ hnβ
     obtain ⟨N₃, hN₃⟩ : ∃ N₃, N₃ = e k * w * e i₁ := ⟨_, rfl⟩
@@ -692,13 +764,14 @@ end Mono
 
 section Diag
 
-variable {e : ι → A} (h : Fam e)
+variable {e : ι → A} (h : Frame e)
 include h
 
 /-- **Tuganbaev 11.53(2)(i).**  Every element supported on `S × T` becomes monomial after
 multiplication by units fixing the rows outside `S` and the columns outside `T`. -/
-theorem exists_pmono (S : Finset ι) : ∀ (T : Finset ι) (b : A), Supp e S T b →
-    ∃ U V, Fix e S U ∧ Fix e T V ∧ PMono e (U * b * V) := by
+theorem Frame.exists_pmono (hrow : RowComparable e) (hcu : ∀ i, CU (e i)) (S : Finset ι) :
+    ∀ (T : Finset ι) (b : A), Supp e S T b →
+      ∃ U V, Fix e S U ∧ Fix e T V ∧ PMono e (U * b * V) := by
   classical
   induction S using Finset.strongInduction with
   | H S ih =>
@@ -707,7 +780,7 @@ theorem exists_pmono (S : Finset ι) : ∀ (T : Finset ι) (b : A), Supp e S T b
     · refine ⟨1, 1, fix_one _, fix_one _, ?_⟩
       rw [supp_empty h hb]
       exact ⟨fun i j j' h0 => absurd (by simp) h0, fun i i' j h0 => absurd (by simp) h0⟩
-    · exact exists_pmono_step h hi₁ (fun T b hb => ih _ (Finset.erase_ssubset hi₁) T b hb) T b hb
+    · exact exists_pmono_step h hrow hcu hi₁ (fun T b hb => ih _ (Finset.erase_ssubset hi₁) T b hb) T b hb
 
 omit h [Fintype ι] in
 /-- A monomial element is supported on the graph of a permutation. -/
@@ -758,16 +831,32 @@ theorem pow_of_perm (π : Equiv.Perm ι) {x : A} (hx : ∀ i j, j ≠ π i → e
 
 /-- **Tuganbaev 11.55(1).**  For every `r` there are units `U, V` and `n ≥ 1` with `(U r V)ⁿ`
 diagonal. -/
-theorem exists_pow_diag (r : A) :
+theorem Frame.exists_pow_diag (hrow : RowComparable e) (hcu : ∀ i, CU (e i)) (r : A) :
     ∃ U V : A, IsUnit U ∧ IsUnit V ∧ ∃ n, 0 < n ∧
       ∀ i j, i ≠ j → e i * (U * r * V) ^ n * e j = 0 := by
-  obtain ⟨U, V, hU, hV, hP⟩ := exists_pmono h Finset.univ Finset.univ r
+  obtain ⟨U, V, hU, hV, hP⟩ := h.exists_pmono hrow hcu Finset.univ Finset.univ r
     (fun i j _ => ⟨Finset.mem_univ i, Finset.mem_univ j⟩)
   obtain ⟨π, hπ⟩ := exists_perm_of_pmono hP
   refine ⟨U, V, hU.1, hV.1, orderOf π, orderOf_pos π, fun i j hij => ?_⟩
   refine pow_of_perm π hπ (fun _ _ => h.ortho) h.sum_eq h.idem _ i j ?_
   rw [pow_orderOf_eq_one]
   exact Ne.symm hij
+
+end Diag
+
+section
+
+variable {e : ι → A} (h : Fam e)
+include h
+
+theorem exists_pmono (S : Finset ι) (T : Finset ι) (b : A) (hb : Supp e S T b) :
+    ∃ U V, Fix e S U ∧ Fix e T V ∧ PMono e (U * b * V) :=
+  h.frame.exists_pmono h.rowComparable h.cu S T b hb
+
+theorem exists_pow_diag (r : A) :
+    ∃ U V : A, IsUnit U ∧ IsUnit V ∧ ∃ n, 0 < n ∧
+      ∀ i j, i ≠ j → e i * (U * r * V) ^ n * e j = 0 :=
+  h.frame.exists_pow_diag h.rowComparable h.cu r
 
 /-- **Tuganbaev 11.70(2), right Ore condition.**  In a serial ring, for a regular `r` and any `a`
 there is a regular `x` with `a x ∈ r A`. -/
@@ -789,7 +878,7 @@ theorem exists_mul_eq_of_mem_nonZeroDivisors (a : A) {r : A}
   rw [← mul_assoc U a, hz, hD_def, pow_succ', Nat.add_sub_cancel]
   simp only [mul_assoc]
 
-end Diag
+end
 
 /-! ### Assembly -/
 
@@ -809,11 +898,14 @@ theorem P_94_left_of_forall_exists {R : Type u} [Ring R]
 
 variable {e : ι → A}
 
+theorem Frame.mop (h : Frame e) : Frame (fun i => MulOpposite.op (e i)) :=
+  ⟨⟨⟨fun i => show MulOpposite.op (e i) * MulOpposite.op (e i) = MulOpposite.op (e i) by
+          rw [← MulOpposite.op_mul, h.idem],
+        fun i j hij => by simp [← MulOpposite.op_mul, h.ortho hij.symm]⟩,
+      by rw [← Finset.op_sum, h.sum_eq, MulOpposite.op_one]⟩⟩
+
 theorem Fam.mop (h : Fam e) : Fam (fun i => MulOpposite.op (e i)) where
-  coi := ⟨⟨fun i => show MulOpposite.op (e i) * MulOpposite.op (e i) = MulOpposite.op (e i) by
-        rw [← MulOpposite.op_mul, h.idem],
-      fun i j hij => by simp [← MulOpposite.op_mul, h.ortho hij.symm]⟩,
-    by rw [← Finset.op_sum, h.sum_eq, MulOpposite.op_one]⟩
+  coi := h.frame.mop.coi
   ru i := ru_op (h.cu i)
   cu i := cu_op (h.ru i)
 

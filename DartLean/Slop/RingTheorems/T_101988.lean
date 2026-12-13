@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.FPF.FPFHullUnitAssembly
 public import DartLean.RingProperties.P_80.Def
+public import DartLean.Slop.FPF.FPFHullFiniteType
 
 @[expose] public section
 

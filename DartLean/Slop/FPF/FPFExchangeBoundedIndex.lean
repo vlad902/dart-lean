@@ -4,7 +4,7 @@ public import DartLean.Slop.Matrix.JacobsonMatrixUnits
 public import DartLean.Slop.Matrix.CornerMorita
 public import DartLean.Slop.Regular.ExchangeMaximalBadIdeal
 public import DartLean.Slop.RingProperties.P_47.Meta
-public import DartLean.Slop.RingTheorems.T_101
+public import Mathlib.Tactic.Positivity.Finset
 
 @[expose] public section
 

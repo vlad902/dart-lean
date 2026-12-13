@@ -76,12 +76,11 @@ localization over a Noetherian ring (Mathlib's
 (`T_306.isGorensteinRing_of_injectiveDimension_ne_top`).
 
 **The socle conjunct of `P_18` is not used.** What is actually proved is the stronger
-`P_19 R ∧ P_1 R → P_121 R` (commutative quasi-Frobenius ⟹ Gorenstein). This is not a gap in DART:
-`LOG_000184` ("ring is commutative AND ring is quasi-Frobenius `===>` ring is Frobenius") already
-lets DART's engine derive the stronger form from this rule, so nothing is missing upstream.
+`P_19 R ∧ P_1 R → P_121 R` (commutative quasi-Frobenius ⟹ Gorenstein); `LOG_000184` ("ring is
+commutative AND ring is quasi-Frobenius `===>` ring is Frobenius") supplies the Frobenius form.
 
 **Citation.** DART records `citation: []` for `LOG_000306` — it asserts the rule with no
-reference at all, so there is no source to check the statement against. The standard textbook
+reference. The standard textbook
 statement is Bruns–Herzog, *Cohen–Macaulay Rings*, Thm. 3.2.10 together with Def. 3.1.18: a
 Noetherian ring is Gorenstein iff its localizations have finite self-injective dimension, and a
 commutative quasi-Frobenius (= zero-dimensional self-injective) ring is Artinian Gorenstein. The

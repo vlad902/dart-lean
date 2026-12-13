@@ -39,11 +39,11 @@ idempotent splitting in `DartLean/Slop/Valuation/FGCDecomposition.lean`:
 1. `IsFGCRing.finite_minimalPrimes` — **Brandal & Wiegand 1978, Lemma 3**: an FGC ring has only
    finitely many minimal primes (proof: patch topology on `spec R`, `βℕ ∖ ℕ`, Hindman's theorem);
 2. `IsFGCFactor.of_isFGCRing_of_unique_minimalPrime` — **Vámos 1977, Theorem B**: an FGC ring with
-   a unique minimal prime is one of the three types.  This is now **assembled here**, from Gill's
-   theorem (`isAlmostMaximalValuation_of_isFGCRing`, `DartLean/Slop/Valuation/GillLocalFGC.lean`), kernel 1
-   again, and the machinery of `DartLean/Slop/Valuation/FGCWaist.lean` — including **Vámos's Lemmas 9 and 12**
-   (`IsFGCRing.le_total_of_le_minimalPrime`, `IsFGCRing.existsUnique_maximal_of_isDomain`), which
-   are now proved there.
+   a unique minimal prime is one of the three types.  This is assembled from Gill's
+   theorem (`isAlmostMaximalValuation_of_isFGCRing`, `DartLean/Slop/Valuation/GillLocalFGC.lean`),
+   kernel 1 again, and the machinery of `DartLean/Slop/Valuation/FGCWaist.lean` — including
+   **Vámos's Lemmas 9 and 12** (`IsFGCRing.le_total_of_le_minimalPrime`,
+   `IsFGCRing.existsUnique_maximal_of_isDomain`).
 Everything else — comaximality of the minimal primes, the Chinese remainder theorem, lifting the
 idempotents through the nilradical, and the passage from a finite product to iterated binary
 products — is machine-checked in `DartLean/Slop/Valuation/FGCDecomposition.lean`.
@@ -134,11 +134,10 @@ generated modules and fractionally self-injective rings*, J. LMS (2) 16 (1977), 
 minimal prime: an FGC ring whose spectrum has a smallest point is a maximal valuation ring, an
 almost maximal Bézout domain, or a torch ring.
 
-This is the **second of the two remaining kernels** of the FGC classification (the first is
-`IsFGCRing.finite_minimalPrimes`, Brandal–Wiegand 1978 Lemma 3).  Everything between them and the
-two consuming rules is machine-checked below.
+This is the second of the two kernels of the FGC classification (the first is
+`IsFGCRing.finite_minimalPrimes`, Brandal–Wiegand 1978 Lemma 3).
 
-The trichotomy is now fully assembled, and its three ingredients are separated out:
+The trichotomy is assembled from three ingredients:
 
 * **`A` local** — Gill's theorem (`isAlmostMaximalValuation_of_isFGCRing`, `DartLean/Slop/Valuation/GillLocalFGC.lean`)
   makes `A` an almost maximal valuation ring outright;

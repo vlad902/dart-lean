@@ -20,7 +20,7 @@ on this ideal and kills a disjoint ideal whose sum with it is essential. Thus `(
 and belongs to the Jacobson radical. A uniform bound on the index of nilpotents then
 bounds the power of `a` killing `y`. Principal injectivity turns this into strong
 π-regularity. In the NI case this also yields a regular Jacobson quotient.
-No published source was found for this projection argument. Nicholson–Yousif, *Quasi-Frobenius
+No published source is known for this projection argument. Nicholson–Yousif, *Quasi-Frobenius
 Rings*, Theorem 5.14, supplies the singular-ideal step.
 -/
 

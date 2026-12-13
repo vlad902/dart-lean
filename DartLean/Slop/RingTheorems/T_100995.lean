@@ -11,9 +11,8 @@ namespace DartLean
 
 /-! # `T_100995` — semiperfect + FPF (L) + essential socle (R) ⟹ Kasch (R)
 
-No citation: this project's own proof; a search of Faticoni, *Semi-perfect
-FPF rings and applications* (J. Algebra 107 (1987)) and Faith–Page, *FPF Ring Theory* found only the
-same-sided statement.
+No citation: this project's own proof.  The same-sided statement is in Faticoni, *Semi-perfect
+FPF rings and applications* (J. Algebra 107 (1987)) and Faith–Page, *FPF Ring Theory*.
 
 **Proof** (`SPFPFKaschCross.P_81_left_of_P_25_of_P_79_right_of_P_101`, left-handed core:
 semiperfect ∧ right FPF ∧ essential left socle ⟹ left Kasch).  Write `1 = ε₁ + ⋯ + εₙ` with

@@ -12,8 +12,8 @@ namespace DartLean
 
 /-! # `T_100705` — Abelian ∧ left cogenerator ⟹ left pseudo-Frobenius
 
-**Proof.**  This project's own (no source found: Kasch, *Modules and Rings* 12.5.2 and
-Faith–Walker 1967 need "semilocal" in place of "Abelian").  It reuses the Faith–Walker proof of
+**Proof.**  This project's own.  Kasch, *Modules and Rings* 12.5.2 and Faith–Walker 1967 state the
+result with "semilocal" in place of "Abelian".  It reuses the Faith–Walker proof of
 `CogeneratorSemilocal.lean`.  For every maximal left ideal `m`, the injective hull `E(R ⧸ m)`
 embeds in `R` because `R` cogenerates it (`exists_hullData`): an injective left ideal `R f_m`,
 `f_m² = f_m`, containing `u_m` with `ann u_m = m`.  In an Abelian ring `f_m` is central, so
@@ -22,7 +22,7 @@ embeds in `R` because `R` cogenerates it (`exists_hullData`): an injective left 
 left self-injective.  A left cogenerator ring is left Kasch, and left self-injective ∧ left Kasch
 is left PF (`p78_left_iff_injective_and_kasch`).
 
-The original proof also shows `R` is a finite product of local rings; that is not needed
+The argument also shows `R` is a finite product of local rings; that is not needed
 for the conclusion.  Abelian cannot be dropped: a ring cogenerator need not be self-injective (B. L. Osofsky,
 *A generalization of quasi-Frobenius rings*, J. Algebra 4 (1966) 373–387, Example 2), hence need
 not be PF.

@@ -18,9 +18,8 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-/-! `LOG_000256` carries no citation in DART (`citation: []` in
-`ringapp/logic/LOG_000256.yaml`), so there is no source to cross-check the statement against; the
-classical content below is standard quasi-Frobenius-ring theory (Faith, *Lectures on Injective
+/-! `LOG_000256` carries no citation in DART (`citation: []`).  The classical content below is
+standard quasi-Frobenius-ring theory (Faith, *Lectures on Injective
 Modules and Quasi-Frobenius Rings*; Nicholson–Yousif, *Quasi-Frobenius Rings*; Faith–Page,
 *FPF Ring Theory*), not any single pinned theorem. -/
 

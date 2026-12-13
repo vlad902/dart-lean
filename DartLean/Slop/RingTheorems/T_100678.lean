@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100678` — simple socle (left) ∧ π-regular ⟹ nonzero socle (right)
 
-**Proof.**  Elementary, no literature source (DaRT's publications were searched).
+**Proof.**  Elementary; no published source is known.
 Let `L = soc(_R R)` be a minimal left ideal; it is two-sided, so for each `r` right
 multiplication by `r` on `L` is `0` or injective (`SimpleSocle.mul_eq_zero_of_mem`).  Fix
 `0 ≠ ℓ ∈ L` and `r` with `ℓ r ≠ 0`.  Then `ℓ r^n ≠ 0` for all `n`.  π-regularity gives `n > 0`

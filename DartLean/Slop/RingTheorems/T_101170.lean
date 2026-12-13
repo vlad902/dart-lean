@@ -11,9 +11,9 @@ namespace DartLean
 
 /-! # `T_101170` — right serial ∧ right Artinian ∧ left P-injective ⟹ right CS
 
-**Literature.**  None found for the statement (Puninski–Wisbauer–Yousif 1995 treat two-sided
-serial P-injective rings; see also Nicholson–Yousif, *Quasi-Frobenius Rings*).  This is the
-project's own proof.
+**Literature.**  No published source is known for the statement (Puninski–Wisbauer–Yousif 1995
+treat two-sided serial P-injective rings; see also Nicholson–Yousif, *Quasi-Frobenius Rings*).
+This is the project's own proof.
 
 **Proof** (left-module form `PInjCS.isCSRing_of_serial`, for `A = Rᵐᵒᵖ`: `A` left Artinian, left
 serial, right P-injective, i.e. `r(a) ⊆ r(b) ⟹ b ∈ A a`).
@@ -34,10 +34,7 @@ serial, right P-injective, i.e. `r(a) ⊆ r(b) ⟹ b ∈ A a`).
    if `N ∩ A εᵢ = 0` for some `i`, the graph of `N → A εᵢ` is `N = N e_{T'} (1 + y)` with
    `y ∈ e_{T'} A εᵢ`, `y² = 0`, and induction on `T' = T ∖ {i}` applies to `N (1 - y)`; otherwise
    `N` meets every uniform row and is essential in `⊕_{i ∈ T} A εᵢ`.
-
-Right
-quasi-continuous in place of right CS is already derivable from this row and the rule base; dropping
-right Artinian clashes with the ring table. -/
+-/
 
 open PInjCS
 

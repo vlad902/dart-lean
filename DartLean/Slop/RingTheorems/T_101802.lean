@@ -1,13 +1,10 @@
 module
 
 public import DartLean.Slop.RingProperties.P_29.Def
-public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.RingProperties.P_178.Def
 public import DartLean.Slop.QuasiFrobenius.DualHeartHelpers
 public import DartLean.Slop.QuasiFrobenius.DualSubdirectlyIrreducible
-public import DartLean.Slop.NCAdicCompletion.Op
-public import Mathlib.RingTheory.SimpleModule.Isotypic
 
 @[expose] public section
 

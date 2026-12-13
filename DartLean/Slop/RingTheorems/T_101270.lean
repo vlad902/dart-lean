@@ -36,7 +36,7 @@ the thread, countability only to enumerate the `Iₙ`.  The argument works verba
 with left s-unital ideals and a countable coinitial family of nonzero ideals.
 
 **Extra hypothesis `[Nontrivial R]`.** The zero ring satisfies the elementwise `P_9` vacuously and
-is a countable V ring, but has no simple module; same artefact as in `T_577`.
+is a countable V ring, but has no simple module; as in `T_577`.
 
 **Literature.** Generalizes J. W. Fisher, R. L. Snider, *Prime von Neumann regular rings and
 primitive group algebras*, Proc. Amer. Math. Soc. **44** (1974), 244–250, Theorem 1.1 (which needs

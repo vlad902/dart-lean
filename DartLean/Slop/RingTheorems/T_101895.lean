@@ -7,7 +7,6 @@ public import DartLean.RingProperties.P_43.Def
 public import DartLean.Slop.RingProperties.P_19.Def
 public import DartLean.Slop.RingProperties.P_80.Meta
 public import DartLean.Slop.RingProperties.P_179.Meta
-public import DartLean.Slop.RingProperties.P_179.Elementwise
 public import TauCeti.RingTheory.Idempotents.Corner.Basic
 
 @[expose] public section

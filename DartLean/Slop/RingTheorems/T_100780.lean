@@ -15,11 +15,11 @@ namespace DartLean
 **Proof.**  In a reversible ring (`P_35`: `a b = 0 ⟹ b a = 0`) the left annihilator
 `l(x) = {y | y x = 0}` and the right annihilator `r(x) = {y | x y = 0}` of every element coincide
 (the same argument as `T_100761`).  co-Hopfian (L) says `l(x) = 0 ⟹ x` is a unit, co-Hopfian (R)
-says `r(x) = 0 ⟹ x` is a unit; the hypotheses are the same.  Elementary; a search of DaRT's
-publications found no source stating it.
+says `r(x) = 0 ⟹ x` is a unit; the hypotheses are the same.  Elementary; no published source is
+known.
 
 **Strengthening.**  The proof gives the equivalence `P_83.left R ↔ P_83.right R`
-(`T_100780_iff`) for every reversible ring; no `Nontrivial` hypothesis is used.
+(`T_100780_iff`) for every reversible ring.
 -/
 
 namespace ReversibleCoHopfian

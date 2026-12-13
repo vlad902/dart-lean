@@ -12,7 +12,7 @@ namespace DartLean
 
 /-! # `T_100915` — reversible ∧ essential right socle ∧ right ACC on annihilators ⟹ essential left socle
 
-**Citation.**  None: this project's own proof.
+**Citation.**  None; no published source is known.
 
 **Proof.**  By Lemma Rev (`RevSocle.isMinElt_of_isRMinElt`), in a reversible ring every `z` with
 `zR` a minimal right ideal also has `Rz` a minimal left ideal.  Suppose `x ≠ 0` and no `a x`

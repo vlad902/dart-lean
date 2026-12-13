@@ -38,17 +38,17 @@ un-mirrored original is this theorem at `Rᵐᵒᵖ`. Mathlib's `OreLocalization
 **left** Ore condition (`oreDenom r s * r = oreNum r s * s`, i.e. `Sr ∩ Rs ≠ ∅`), so `P_69.left`
 lines up with `P_147.left` on the same side, as Damiano's Theorem 1(b) asserts.
 
-**Nothing is strengthened here, and nothing can be.** The converse fails outright — any field is
+**Remarks on the hypotheses.** The converse fails outright — any field is
 simple, a domain and Ore, yet semisimple, so it refutes the `lacks semisimple` half of a
 reversed reading; hence `variety: 0`. Neither hypothesis can be dropped: without
 `lacks semisimple` the conclusion is false for `Mat₂(ℚ)` (semisimple, hence PCI, and not a
 domain), and without PCI it is false for `ℤ` (not semisimple, not simple). The hypothesis
 `lacks semisimple` *could* equivalently be written `lacks left self-injective` — for a left PCI
 ring the two coincide, `isSemisimpleRing_iff_selfInjective_of_isLeftPCIRing` — but that is a
-restatement, not a weakening. The one real strengthening available, adding `IsNoetherianRing` and
-hereditariness to the conclusion, is already `LOG_000382`/`T_382` and so is left out.
+restatement, not a weakening. Adding `IsNoetherianRing` and hereditariness to the conclusion gives
+the stronger statement `LOG_000382`/`T_382`.
 
-**Status.** Essentially pure extraction: `Damiano.thm1` in
+**Proof.** `Damiano.thm1` in
 `DartLean/Slop/Injectivity/PCI.lean` (Damiano's Theorem 1, proved there in full) already produces the
 disjunction `IsSemisimpleRing R ∨ (IsDomain R ∧ IsSimpleRing R ∧ …)`, so the first two conjuncts
 fall out of discharging the first disjunct against the `lacks` hypothesis. The Ore conjunct is
@@ -56,8 +56,7 @@ fall out of discharging the first disjunct against the `lacks` hypothesis. The O
 PCI domain any two nonzero principal left ideals meet"* — repackaged through
 `OreLocalization.nonempty_oreSet_iff_of_noZeroDivisors` into the data-carrying `OreSet`.
 
-**Two of the three conclusions are redundant inside DaRT**, which the `LOG.yaml` keeps anyway so
-that the recorded rule matches Damiano's own sentence. Within DaRT's rules, the hypotheses
+**Two of the three conclusions are redundant inside DaRT.** Within DaRT's rules, the hypotheses
 `has(3,147) ∧ lacks(0,5) ∧ has(0,8)` — i.e. with the `domain` conclusion alone — already yield `has(0,3)` and `has(3,69)` from the rest of
 the base (`LOG_000382` gives right Noetherian, which with `simple ⟹ semiprime` runs through
 `LOG_000253`/`LOG_000273` to finite right uniform dimension and then to `PROP_000069`). So the

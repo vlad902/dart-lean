@@ -13,9 +13,9 @@ namespace DartLean
 
 /-! # `T_100905` — distributive ∧ CS ⟹ Ikeda–Nakayama (same side)
 
-**Proof** (left-handed; no literature source found — Camillo–Nicholson–Yousif, *Ikeda–Nakayama
-rings*, J. Algebra 226 (2000), and DaRT's publications were searched).  Let `R` be left
-distributive and left CS, let `A, B` be left ideals and `(A ∩ B) x = 0`.
+**Proof** (left-handed; no published source is known — cf. Camillo–Nicholson–Yousif,
+*Ikeda–Nakayama rings*, J. Algebra 226 (2000)).  Let `R` be left distributive and left CS, let
+`A, B` be left ideals and `(A ∩ B) x = 0`.
 
 1. Right multiplication by `x` preserves this intersection: if `a x = b x` with
    `a ∈ A`, `b ∈ B`, then `a ∈ A ∩ (B + K)` with `K = l(x)`, so by distributivity

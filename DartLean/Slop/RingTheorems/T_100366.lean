@@ -20,7 +20,7 @@ and is semilocal (`P_24_of_finite_maximal`).
 
 **Generalization over the entry.**  Only the first h-local clause is used (the domain hypothesis
 and "every nonzero prime lies in a unique maximal ideal" are not).  The corollary
-`T_100366_semiNoetherian` (no row; derivable with `T_639`) adds semi-Noetherian on both sides. -/
+`T_100366_semiNoetherian` (derivable with `T_639`) adds semi-Noetherian on both sides. -/
 
 variable {R : Type u} [Ring R]
 
@@ -38,7 +38,7 @@ theorem T_100366 :
   rw [Ring.jacobson_eq_sInf_isMaximal]
   exact sInf_le hm
 
-/-- Corollary of **T_100366** and **T_639** (no row): such a ring is semi-Noetherian on both sides. -/
+/-- Corollary of **T_100366** and **T_639**: such a ring is semi-Noetherian on both sides. -/
 theorem T_100366_semiNoetherian (h166 : P_166 R) (h24 : ¬ P_24 R) :
     P_176.left R ∧ P_176.right R :=
   T_639 (T_100366 ⟨h166, h24⟩)

@@ -23,10 +23,7 @@ cogenerated": a family of ideals with zero intersection has a finite subfamily w
 intersection.  Applied to the chain `𝔪ⁿ`, it gives `𝔪ᴺ = 0` for `N` the largest index of the finite
 subfamily.  So `J(R) = 𝔪` is nilpotent.
 
-(The cofinite-intersection formulation of `P_103` makes the finite-dimensional essential socle
-unnecessary.)
-Only `⋂ₙ 𝔪ⁿ = 0` is used from completeness; DaRT has no property for that.  Uncited: a search of
-DaRT's publications found no source stating this rule; it is the
+Only `⋂ₙ 𝔪ⁿ = 0` is used from completeness.  No published source is known; the proof is the
 folklore Krull-intersection argument.
 
 Since `R` is commutative the side of `P_103` is immaterial: `T_100697` uses DaRT's side code `2`

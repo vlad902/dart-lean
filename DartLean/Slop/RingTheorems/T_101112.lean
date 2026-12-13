@@ -14,7 +14,7 @@ variable {R : Type u} [Ring R]
 
 /-- *"ring is Bezout on the left AND ring is NI `===>` ring is stably finite."*
 
-**Citation.**  No published source for the rule was found (`citation: []`).  The domain step is
+**Citation.**  None (`citation: []`).  The domain step is
 folklore (a left Bezout domain is left Ore).
 
 **Proof** (`BezoutNI.isStablyFiniteRing` in `DartLean/Slop/RingTheorems/T_101112/BezoutNIStablyFinite.lean`).  Only
@@ -29,8 +29,7 @@ folklore (a left Bezout domain is left Ore).
 3. *NI.*  The nilpotents form an ideal `N` inside `J(R)`; `R ⧸ N` is reduced, hence stably finite
    by step 2, and stable finiteness lifts modulo an ideal inside `J`
    (`isStablyFiniteRing_of_forall_isMaximal`).
-
-**Over the entry.**  Same statement. -/
+-/
 @[dart_ring_theorem]
 theorem T_101112 : P_67.left R ∧ P_33 R → P_42 R := by
   rintro ⟨hbez, hNI⟩

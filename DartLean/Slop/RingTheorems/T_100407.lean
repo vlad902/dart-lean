@@ -31,11 +31,9 @@ namespace DartLean
 
 Self-injectivity is used only in step 3; steps 1–2 show more generally that a right coherent left
 perfect ring has ACC on left annihilators.  (`⟸`: QF rings are Artinian, hence semiprimary and
-perfect, Noetherian hence coherent, and self-injective.)  No extra hypothesis (not even
-`Nontrivial`) is needed.  No published source for the combined statement was located; the
-citation (`T_100407/CITE.yaml`) points at Björk's theorem, the one ingredient not already in DaRT's
-rule base.  This settles Faith's conjecture for right coherent rings in the left perfect, left
-self-injective case.
+perfect, Noetherian hence coherent, and self-injective.)  No published source for the combined
+statement is known; the citation (`T_100407/CITE.yaml`) points at Björk's theorem.  This settles
+Faith's conjecture for right coherent rings in the left perfect, left self-injective case.
 -/
 
 variable {R : Type u} [Ring R]

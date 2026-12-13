@@ -61,7 +61,8 @@ end DartLean
 
 namespace DartLean
 
-/-! Local shortcuts for the bimodule actions on `R_126N` (instance search for these is slow). -/
+/-! Local instances for the bimodule actions on `R_126N`; instance search does not find them
+here. -/
 noncomputable local instance (prm : R_126.Param) : DistribMulAction (ℤ × R_66) (R_126N prm) :=
   inferInstance
 noncomputable local instance (prm : R_126.Param) : DistribMulAction (ℤ × R_66)ᵐᵒᵖ (R_126N prm) :=

@@ -13,9 +13,9 @@ namespace DartLean
 
 /-! # `T_100975` — semiprime ∧ Armendariz ∧ nil radical ⟹ semiprimitive
 
-**Proof.**  The project's own argument; a search of the held Armendariz literature found no
-statement of it.  The proof shows more: *a semiprime Armendariz ring has no nonzero nil two-sided
-ideal* (`eq_bot_of_forall_isNilpotent`); the rule is the case `N = J(R)`.
+**Proof.**  No published source is known; the proof is this project's own.  It shows more: *a
+semiprime Armendariz ring has no nonzero nil two-sided ideal* (`eq_bot_of_forall_isNilpotent`); the
+rule is the case `N = J(R)`.
 
 1. Let `N` be a nil two-sided ideal, `a ∈ N` with `a² = 0`.  For every nilpotent `s`,
    Armendariz gives `a s a = 0` (`ArmendarizTwoPrimal.mul_mul_eq_zero_of_P_155`, from the

@@ -11,8 +11,8 @@ namespace DartLean
 /-! # `T_100651` — a ring with R/J simple Artinian and nonzero left socle is left Kasch
 
 Classical (every simple left module and every minimal left ideal have annihilator J when R/J is
-simple Artinian, so they are isomorphic), but not in the rule base
-(`FPFKasch.P_81_left_of_P_30_of_P_100`). -/
+simple Artinian, so they are isomorphic); the general form is
+`FPFKasch.P_81_left_of_P_30_of_P_100`. -/
 
 variable {R : Type u} [Ring R]
 

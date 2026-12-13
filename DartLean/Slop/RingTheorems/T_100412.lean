@@ -11,7 +11,7 @@ namespace DartLean
 
 /-! # `T_100412` — a commutative ring of global dimension `2` is normal
 
-**Citation:** none (`citation: []`); no single published source was identified.  The local
+**Citation:** none (`citation: []`).  No published source is known.  The local
 ingredients are S. Glaz, *Commutative Coherent Rings*, LNM 1371, Springer (1989), §6.3 (a local
 ring of global dimension `≤ 2` is a GCD domain).
 
@@ -19,7 +19,7 @@ ring of global dimension `≤ 2` is a GCD domain).
 (`globalDimension_localization_le`), and a commutative local ring of global dimension `≤ 2` is a
 domain (`GlazDimTwo.isDomain_of_globalDimension_le_two`) and a GCD domain
 (`GlazDimTwo.isGCDMonoid_of_globalDimension_le_two`, via projectivity of `ker (R² → (a, b))`),
-hence integrally closed.  The proof does not go through T_100295 and T_100411.
+hence integrally closed.
 
 **Scope.** Global dimension `≤ 2` (`T_100412_le`; this also covers the values `0`, `1`), and only
 the **left** global dimension is used (mirror: `T_100412_right`). -/

@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.Annihilators.ACCAnnihilator
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.Ideal.Maps
-public import Mathlib.RingTheory.Ideal.Operations
 public import DartLean.Slop.RingTheorems.T_120
 public import DartLean.Slop.NCAdicCompletion.Comparison
 public import DartLean.Slop.RingProperties.P_11.Def

@@ -237,7 +237,7 @@ theorem eq_top_of_trace (I : Ideal R) [I.IsTwoSided] (hmax : P_148.right R)
     obtain ⟨l, rfl, hl⟩ := levels k
     exact extends_of_list I a l 0 1 (by simpa using hl)
   obtain ⟨b, p, hp0, hp, hn⟩ := exists_branch I a hext
-  let J := NCAdicCompletion.opIdeal I
+  let J := NCAdicCompletion.opIdeal' I
   let d : ℕ → J := fun n => ⟨op (b n : R), (b n).property⟩
   have hstage (j : ℕ) (hj : 0 ≤ j) :
       trans J d 0 j hj (Submodule.Quotient.mk 1) = Submodule.Quotient.mk (op (p j)) := by
@@ -252,8 +252,8 @@ theorem eq_top_of_trace (I : Ideal R) [I.IsTwoSided] (hmax : P_148.right R)
   obtain ⟨j, hj, hjz⟩ := Module.DirectLimit.of.zero_exact hz
   rw [hstage, Submodule.Quotient.mk_eq_zero] at hjz
   apply hn j
-  change op (p j) ∈ (NCAdicCompletion.opIdeal I) ^ (j + 1) at hjz
-  rw [← NCAdicCompletion.opIdeal_pow, NCAdicCompletion.mem_opIdeal] at hjz
+  change op (p j) ∈ (NCAdicCompletion.opIdeal' I) ^ (j + 1) at hjz
+  rw [← NCAdicCompletion.opIdeal'_pow, NCAdicCompletion.mem_opIdeal'] at hjz
   exact hjz
 
 end DartLean.MaxTrace

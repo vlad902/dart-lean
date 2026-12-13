@@ -151,14 +151,14 @@ end P47
 /-- DART `PROP_000047` ("exchange"): if `a + b = 1` then there are `r` and `s` such that `a * r`
 and `b * s` are idempotents with `a * r + b * s = 1`.
 
-This is DART's definition transcribed verbatim. It is the usual *right* exchange condition:
+This is DART's definition: the usual *right* exchange condition:
 taking `b = 1 - a`, it says there is an idempotent `e = a * r ∈ a * R` with
 `1 - e = b * s ∈ (1 - a) * R`.
 
 **DART marks this `symmetric = true`.** That is Nicholson's theorem (W. K. Nicholson,
 *Lifting idempotents and exchange rings*, Trans. Amer. Math. Soc. **229** (1977), 269–278,
-Proposition 1.1): the exchange condition is left-right symmetric. The `symmetric` field below
-is a real proof, following the element-wise exchange-equation method of Khurana–Lam–Nielsen
+Proposition 1.1): the exchange condition is left-right symmetric. The `symmetric` field below is
+proved by the element-wise exchange-equation method of Khurana–Lam–Nielsen
 (Trans. Amer. Math. Soc. **369** (2017), 495–516); see the `P47` namespace above. -/
 @[dart_property]
 def P_47 : SymmetricRingProperty where

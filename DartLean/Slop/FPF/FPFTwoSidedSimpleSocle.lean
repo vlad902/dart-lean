@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.FPF.FPFSimpleInjectiveHelpers
-public import DartLean.Slop.FPF.FPFSocleFinite
-public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers
+public import DartLean.Slop.FPF.FPFSimpleInjectiveHelpers -- shake: keep
+public import DartLean.Slop.FPF.FPFSocleFinite -- shake: keep
+public import DartLean.Slop.FPF.FPFKaschSemilocalHelpers -- shake: keep
 
 /-!
 # Two-sided minimal left ideals of a right FPF ring lie in the right socle

@@ -81,7 +81,7 @@ section
 
 Through `R_110EquivOpDual : R_110 prm ≃+* (SkewSquareZero.Dual k)ᵐᵒᵖ`: the left ideals of
 `(Dual k)ᵐᵒᵖ` are exactly `0 ⊆ kx ⊆ R` (`SkewSquareZero.op_ideal_total`), since `a + bx` with
-`a ≠ 0` is a unit and `R·bx = kx` for `b ≠ 0`.  This is the mirror of `P_76_right_R_40`. -/
+`a ≠ 0` is a unit and `R·bx = kx` for `b ≠ 0`. -/
 
 @[dart_ring_property]
 theorem P_76_left_R_110 (prm : R_110.Param.{u}) : P_76.left (R_110 prm) :=

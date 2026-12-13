@@ -27,7 +27,7 @@ right socle.  Left P-injectivity says `r l(a) = aR`.
    minimal right ideal, so `rz ∈ fR`, and `zf = 0` gives `zRz = 0`, so `z = 0` by semiprimeness.
    Hence `f = 1`, `S_r = R`, and `R` is semisimple.
 
-Own proof (DaRT's publications were searched); step 1 is N–Y Lemma 8.6(2).
+Own proof; step 1 is N–Y Lemma 8.6(2).
 -/
 
 /-- **T_100686**: a semiprime, left P-injective ring with ACC on right annihilators is semisimple. -/

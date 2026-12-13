@@ -40,10 +40,8 @@ and `a y ≠ 0`, so `a ∉ l(r(B))`.
    with `x d = 0 ⟹ x = 0`.  Write `c = y d`.  Then `(b y) d = b c = 0`, so `b y = 0` for
    `b ∈ B`, and `(a y) d = a c = u ≠ 0`, so `a y ≠ 0`.
 
-**Citation.**  None for the rule: this project's own proof (Page 1983 Thm 2.1 is the only input,
-and is itself formalized).  A search of DaRT's publications and the held FPF literature
-(Faith–Page, *FPF Ring Theory* (1984); Faticoni, *Semi-perfect FPF rings and applications* (1987);
-Camillo (1989)) found no statement of it.  Faticoni 1987 Thm 5.1 (c) ⟹ (a) claims the much
+**Citation.**  None for the rule: this project's own proof, with Page 1983 Thm 2.1 as the only
+input (itself formalized).  Faticoni 1987 Thm 5.1 (c) ⟹ (a) claims the much
 stronger *semiperfect ∧ right FPF ∧ right Kasch ⟹ right PF*, which is false (`docs/errata.md`,
 Dubrovin's chain ring `R_100365`); that ring is right dual, as this theorem shows. -/
 

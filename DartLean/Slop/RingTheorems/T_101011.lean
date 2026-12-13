@@ -24,9 +24,7 @@ This contains the local rule "left chain ∧ nil radical ⟹ symmetric"
 (`DistribPiReg.P_36_of_P_76_left_of_P_22`), since a left chain ring with nil radical is π-regular
 and left distributive.
 
-No citation: this project's own proof.  Searched Tuganbaev,
-*Rings Close to Regular* (2002) §32 (Pierce stalks of distributive exchange rings) and the
-distributive-ring papers held; none states it.
+No published source is known: this project's own proof.
 -/
 
 variable {R : Type u} [Ring R]

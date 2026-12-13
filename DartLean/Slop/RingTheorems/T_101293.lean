@@ -18,8 +18,7 @@ with zero left product on the old one and nonzero left product on the new one. I
 descending chain of principal left annihilators (and a strictly ascending chain of
 principal right ideals). Only the principal case of left DCC annihilator is needed.
 
-This is the project's own proof. A search for the stated chain-condition implication
-found no literature source.
+This is the project's own proof; no published source is known.
 -/
 
 namespace BezoutMcCoyCorners

@@ -14,7 +14,7 @@ namespace DartLean
 
 /-! # `T_100862` — reversible ∧ essential left socle ⟹ stably finite
 
-**Citation.**  None: this project's own proof.
+**Citation.**  None; no published source is known.
 
 **Proof.**  Let `S = soc(_R R)` and `K = {y | y k = 0 for every minimal left ideal R k}`.
 

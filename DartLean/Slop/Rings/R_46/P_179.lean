@@ -1,8 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_179.Elementwise
-public import DartLean.Slop.Injectivity.MininjectiveArtinian
-public import DartLean.Slop.Rings.R_46.P_107
+public import DartLean.Slop.Rings.R_46.Properties
 
 @[expose] public section
 

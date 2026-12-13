@@ -13,7 +13,7 @@ namespace DartLean
 
 /-! # `T_100520` — a J-2 ring is orthogonally finite
 
-**Citation.** None found.  Under the classical reading of J-2 (a *Noetherian* ring all of whose
+**Citation.** None.  Under the classical reading of J-2 (a *Noetherian* ring all of whose
 finite-type algebras have closed singular locus) the row is immediate, since a Noetherian ring is
 orthogonally finite.  DaRT's `PROP_000134` and this repo's `P_134` carry no Noetherian clause, and
 the proof below is for that literal reading.  It is the IDEM obstruction of

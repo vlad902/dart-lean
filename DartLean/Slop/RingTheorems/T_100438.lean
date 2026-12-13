@@ -12,8 +12,7 @@ namespace DartLean
 
 /-! # `T_100438` — a π-regular Dedekind-finite ring is co-Hopfian on both sides
 
-**Citation.**  None: no published source was identified (`citation: []`); the argument is the
-project's own (conjecture search, round 5).
+**Citation.**  None (`citation: []`); the argument is the project's own.
 
 **Statement.**  π-regular (`P_46`) ∧ Dedekind finite (`P_41`) ⟹ co-Hopfian on the left and on
 the right (`P_83`).

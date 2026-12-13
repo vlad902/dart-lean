@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,91) AND ring_deduced("has",0,24) AND ring_deduced("has",3,176) AND ring_deduced("has",3,99)
+concs: ring_deduced("has",0,20)
+readable: ring is dual on the left AND ring is semilocal AND ring is semi-Noetherian on the right AND ring is finitely generated socle on the right ===> ring is semiprimary
+symmetric: false
+variety: 0

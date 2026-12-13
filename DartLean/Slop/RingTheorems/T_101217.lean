@@ -11,10 +11,10 @@ namespace DartLean
 
 /-! # `T_101217` — left principal ideal ring ∧ right CS ⟹ left CS
 
-**Proof** (engine: `DartLean/Slop/Divisibility/LeftPIRCS.lean`, `LeftPIRCS.concl`).  By Johnson's decomposition
-(A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123, Springer 1970, II.4.1–4.2;
-`PIRSocleFactor.exists_primary_decomposition`) `R` is a finite product of left PIRs `B` with a
-nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
+**Proof** (`LeftPIRCS.concl` in `DartLean/Slop/Divisibility/LeftPIRCS.lean`).  By Johnson's
+decomposition (A. V. Jategaonkar, *Left Principal Ideal Rings*, LNM 123, Springer 1970,
+II.4.1–4.2; `PIRSocleFactor.exists_primary_decomposition`) `R` is a finite product of left PIRs
+`B` with a nilpotent two-sided `W` and `B ⧸ W` prime; right CS passes to each factor
 (`PIRPrimaryQF.isCSRing_of_pi`) and the conclusion passes back to the product (`MP_5`).
 * `W = 0`: `B` is a prime left Goldie ring.
 * `W ≠ 0`: `B` is left Artinian (`LeftPIRCS.isArtinianRing_of_primary_of_cs`).  Right CS and left
@@ -32,9 +32,8 @@ dual rings, hence CS (`isCSRing_of_dual`).
 
 The classical route goes through Goldie's structure theorem, Morita theory
 and matrix units; the formalization replaces those by uniform dimension and the rank trick.
-Citation: none found.  DaRT's publications were searched (Jategaonkar, CS / extending rings,
-principal ideal rings) and Jategaonkar's LNM 123 contains the structure theory used but not this
-statement; the rule is this project's.
+Citation: none; no published source is known (Jategaonkar's LNM 123 contains the structure theory
+used but not this statement).
 -/
 
 variable {R : Type u} [Ring R]

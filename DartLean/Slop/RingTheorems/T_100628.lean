@@ -10,11 +10,10 @@ namespace DartLean
 
 /-! # `T_100628` — a semilocal FI-injective ring has finite uniform dimension (same side)
 
-**No citation.**  The argument is original to this project; a search of Nicholson–Yousif,
-*Quasi-Frobenius Rings* (CUP 2003) and of the held papers found no prior statement.  Left-handed
-form (`FISemilocal.p85_left`): if `R x₀ ⊕ R x₁ ⊕ …` is an infinite direct sum of nonzero left
-ideals, FI-injectivity applied to the projection `(⨁_{m ≠ n} R xₘ) ⊕ R xₙ → R xₙ` (cyclic image)
-gives `gₙ` with `xₘ gₙ = 0` for `m ≠ n` and `xₙ gₙ = xₙ`.  The right ideals
+**No citation.**  No published source is known.  Left-handed form
+(`FISemilocal.p85_left`): if `R x₀ ⊕ R x₁ ⊕ …` is an infinite direct sum of nonzero left
+ideals, FI-injectivity applied to the projection `(⨁_{m ≠ n} R xₘ) ⊕ R xₙ → R xₙ` (cyclic
+image) gives `gₙ` with `xₘ gₙ = 0` for `m ≠ n` and `xₙ gₙ = xₙ`.  The right ideals
 `Aₙ = {r | xᵢ r ∈ xᵢ J for all i < n}` contain `J` and strictly decrease (`gₙ ∈ Aₙ ∖ Aₙ₊₁` by
 Nakayama), contradicting the right Artinianity of the semisimple ring `R ⧸ J`.  (Equivalently:
 `R ↠ ⨁ᵢ₌₀ⁿ xᵢ R` is onto, so `n` is bounded by the length of `R ⧸ J`.) -/

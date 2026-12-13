@@ -132,7 +132,7 @@ end T_100109Aux
 
 variable {R : Type u} [Ring R]
 
-/-- **T_100109** (not a DaRT `LOG` id; rule in `T_100109/LOG.yaml`): Nicholson–Yousif, *Quasi-Frobenius
+/-- **T_100109**: Nicholson–Yousif, *Quasi-Frobenius
 Rings*, Lemma 8.6(1), p. 204 — a **right Noetherian, left P-injective** ring has nilpotent
 Jacobson radical.  Stated exactly as the entry. -/
 @[dart_ring_theorem]

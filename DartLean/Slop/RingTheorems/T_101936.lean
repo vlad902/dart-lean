@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Completion.MaximalRingReduction
 public import DartLean.Slop.Completion.AdicCompletionLinearlyCompact
 public import DartLean.Slop.Completion.LinearCompactNoetherianComplete
 public import DartLean.Slop.RingProperties.P_119.Def
@@ -8,6 +7,14 @@ public import DartLean.Slop.RingProperties.P_171.Def
 public import DartLean.RingProperties.P_127.Def
 public import DartLean.Slop.Completion.MaximalNormalCompletion
 public import DartLean.Slop.Completion.MaximalRingLemmaX
+public import Mathlib.Algebra.Order.Field.Power
+public import Mathlib.Analysis.Normed.Group.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.RingTheory.AdicCompletion.Noetherian
+public import Mathlib.Topology.Algebra.InfiniteSum.Order
+public import Mathlib.Topology.MetricSpace.Bounded
+public import TauCeti.RingTheory.Coherent.Basic
 
 @[expose] public section
 

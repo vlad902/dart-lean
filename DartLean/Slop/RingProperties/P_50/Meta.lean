@@ -28,10 +28,10 @@ The corner metaproperties run entirely through Nicholson's elementwise criterion
 * `isSemiregularRing_of_p50` — the `P_50 ⟹ (2′)` half of Nicholson–Yousif's Lemma B.40, whose
   delicate step (`exists_isIdempotentElem_mem_span_of_lift`) conjugates an arbitrary lift of an
   idempotent into the principal left ideal it has to live in;
-* `IsSemiregularRing.corner` — the criterion restricts to `eRe` in three lines, because the
+* `IsSemiregularRing.corner` — the criterion restricts to `eRe`, because the
   witness `g ∈ R q` for `q ∈ eRe` automatically satisfies `g e = g`, so `e g` is already an
   idempotent of `eRe` doing the job;
-* `p50_of_isSemiregularRing` — Lemma B.40's other half, already in the repository.
+* `p50_of_isSemiregularRing` — Lemma B.40's other half.
 
 Note this needs neither `hfull` nor any Morita machinery; in particular it does *not* factor
 through `P_47`'s own corner metaproperty (corners of exchange rings are exchange), which says
@@ -118,8 +118,7 @@ Nicholson's **elementwise** criterion `IsSemiregularRing`
 is hypothesis-free (`JacobsonQuotient.map_jacobson_le`), so pushing the witness forward works —
 `JacobsonQuotient.isSemiregularRing`, established in the `MP_3`/`MP_4` toolkit.
 
-The properness hypothesis `I ≠ ⊤` is never used: the statement holds for every surjective ring
-hom, the zero ring included (it is semiregular).  Nicholson, *Semiregular modules and rings*,
+The statement holds for every surjective ring hom.  Nicholson, *Semiregular modules and rings*,
 Canad. J. Math. **28** (1976) 1105–1120. -/
 @[dart_metaproperty]
 theorem MP_4_P_50 : MP_4 P_50 := by

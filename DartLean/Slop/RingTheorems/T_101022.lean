@@ -11,8 +11,7 @@ namespace DartLean
 
 /-! # `T_101022` — left FPF ∧ ACC on principal right ideals ⟹ finitely generated left socle
 
-No citation: this project's own proof; it is not stated in the FPF literature
-(Faith–Page, *FPF Ring Theory*, LMS Lecture Note Series 88, 1984, and later FPF papers).
+No citation: this project's own proof.
 
 **Proof** (`FPFSocle.fg_socle_of_P_88_right`, in `DartLean/Slop/FPF/FPFSocleChainHelpers.lean`).
 `FPFSocle.fg_socle`: a left FPF ring with no infinite independent family `(I j)` of nonzero

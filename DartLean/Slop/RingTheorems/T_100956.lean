@@ -12,12 +12,11 @@ namespace DartLean
 
 /-! # `T_100956` — semiprime ∧ countable ⟹ (left simple-injective ⟹ right simple-injective)
 
-**Strengthening.**  The rule was found as "left V ring ∧ countable ⟹ right simple-injective".
-The proof only uses that a left V ring is semiprime (`J(R) = 0`) and left simple-injective
-(Villamayor), so it is formalized with those weaker hypotheses; the original statement is
-`T_100956_of_P_75`.
+**Strengthening.**  The proof only uses that a left V ring is semiprime (`J(R) = 0`) and left
+simple-injective (Villamayor), so the rule is formalized with those weaker hypotheses;
+`T_100956_of_P_75` is the V-ring version.
 
-**Proof** (no literature source found; this project's own argument).  `R` semiprime, left SI and
+**Proof** (this project's own argument).  `R` semiprime, left SI and
 countable; `f : T → R` a right-linear map from a right ideal with simple image `S`.
 1. Brauer: `S = e R`, `e² = e`, and `R e` is a minimal left ideal.  Left SI makes `R e` injective
    (`baer_of_P_107_left`: a map into `R e` has image `0` or `R e`; extend it to `h`, then
@@ -383,7 +382,7 @@ theorem T_100956 : P_11 R ∧ P_107.left R ∧ P_149 R → P_107.right R := fun 
   haveI : Countable R := h149
   CountableSimpleInjective.P_107_right_of_countable h11 h107
 
-/-- The rule as found: a countable left V ring is right simple-injective. -/
+/-- The rule: a countable left V ring is right simple-injective. -/
 theorem T_100956_of_P_75 (h75 : P_75.left R) (h149 : P_149 R) : P_107.right R := by
   refine T_100956 ⟨fun a ha => ?_, SimpleInjectiveRules.P_107_left_of_P_75_left h75, h149⟩
   have := factorSemiprime_of_vRing h75 ⊥ inferInstance a (fun r => by simp only [ha r, zero_mem])

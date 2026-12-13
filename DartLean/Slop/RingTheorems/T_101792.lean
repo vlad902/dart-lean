@@ -9,8 +9,6 @@ public import DartLean.Slop.RingProperties.P_100.Def
 public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.FPF.FPFExchangeBezoutHelpers
 public import DartLean.Slop.RingTheorems.T_602
-public import DartLean.Slop.Socle.Socle
-public import Mathlib.RingTheory.FiniteLength
 
 /-!
 # T_101792

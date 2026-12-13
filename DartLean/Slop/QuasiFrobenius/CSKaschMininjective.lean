@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.CSContinuous.ContinuousKaschSocle
 public import DartLean.Slop.QuasiFrobenius.KaschNonsingular
 public import DartLean.Slop.RingProperties.P_179.Elementwise
-public import DartLean.Slop.Injectivity.OsofskySmith
 
 @[expose] public section
 

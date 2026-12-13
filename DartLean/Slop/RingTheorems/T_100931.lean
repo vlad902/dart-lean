@@ -22,8 +22,8 @@ the transpose is an involution of `M_d`, i.e. the conjugate transpose for the tr
 Transport along the isomorphism (`P_163.well_defined`).
 
 "Finite" cannot be dropped: a semisimple ring `M_n(D)` with `D` a division ring not
-anti-isomorphic to itself has no anti-automorphism.  A search of DaRT's publications and the held
-papers found no source stating this rule; the argument above is this project's.
+anti-isomorphic to itself has no anti-automorphism.  No published source is known; the argument
+above is this project's.
 -/
 
 variable {R : Type u} [Ring R]
