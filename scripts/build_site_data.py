@@ -12,6 +12,7 @@ Output layout (compact, everything keyed by DaRT number as a string):
     meta:   {commit, date, github, dart_url, dart_data_commit}
     files:  [path, ...]                      -- source files, referenced by index
     subsets / dimensions / metaprops: {n: name}
+    symmetric_dimensions: [n, ...]         -- dimension IDs with the same value on both sides
     props:  {n: {name, sym, comm, src, mps: {mp: cell}}}   -- comm: defined only for commutative rings
     rings:  {n: {name, src, comm, family, props: {p: [left, right] | cell},
                  subsets: {n: cell}, dims: {n: [left, right]}}}
@@ -191,7 +192,9 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
         ["git", "-C", str(repo), "show", "-s", "--format=%cI", "HEAD"], text=True).strip()
 
     subsets = {num(p.stem): load(p)["name"] for p in sorted((ra / "subset").glob("*.yaml"))}
-    dimensions = {num(p.stem): load(p)["name"] for p in sorted((ra / "dimension").glob("*.yaml"))}
+    dimension_data = {num(p.stem): load(p) for p in sorted((ra / "dimension").glob("*.yaml"))}
+    dimensions = {n: d["name"] for n, d in dimension_data.items()}
+    symmetric_dimensions = [n for n, d in dimension_data.items() if d["symmetric"]]
     metaprops = {num(p.stem): load(p)["name"] for p in sorted((ra / "metaproperty").glob("*.yaml"))}
 
     # ---- properties -------------------------------------------------------
@@ -370,6 +373,7 @@ def build(closure: dict, dart: Path, repo: Path) -> dict:
                  "dart_data_commit": dart_commit},
         "files": files.list,
         "subsets": subsets, "dimensions": dimensions, "metaprops": metaprops,
+        "symmetric_dimensions": symmetric_dimensions,
         "props": props, "rings": rings, "theorems": theorems, "pubs": pubs, "rels": rels,
         "prov": provenance(closure["closure"]["provenance"]),
     }

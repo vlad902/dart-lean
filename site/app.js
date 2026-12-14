@@ -112,13 +112,22 @@ function valueHtml(v) {
 
 // ---------------------------------------------------------------- pages
 
+const symmetricDimension = i => D.symmetric_dimensions.includes(String(i));
+
+// Pick the side with a direct proof when both sides describe the same value.
+function dimensionSides(r, i, cells) {
+  if (!r.comm && !symmetricDimension(i)) return [0, 1];
+  const [left, right] = cells;
+  return [right && (!left || (!left[1] && right[1])) ? 1 : 0];
+}
+
 // Undecided rows on a ring's page (same counting as the Undecided filter there).
 function undecidedCounts(r) {
   const subsets = Object.keys(D.subsets).filter(i => !r.subsets[i] && !subsetNA(r, i)).length;
   let dims = 0;
   for (const i of Object.keys(D.dimensions)) {
-    const [l, rt] = r.dims[i] || [null, null];
-    dims += r.comm ? (l || rt ? 0 : 1) : (l ? 0 : 1) + (rt ? 0 : 1);
+    const cells = r.dims[i] || [];
+    dims += dimensionSides(r, i, cells).filter(side => !cells[side]).length;
   }
   let props = 0;
   for (const p of Object.keys(D.props)) {
@@ -178,7 +187,8 @@ function atomHtml([kind, n, side, neg, rhs]) {
   const name = id => {
     const hl = String(id) === sel ? ' class="hl"' : "";
     const to = href("theorems", kind === "s" ? {subset: id} : {dim: id});
-    return `${SIDE_WORD[side]}<a${hl} href="${to}">${esc(names[id])}</a>`;
+    const prefix = kind === "d" && symmetricDimension(id) ? "" : SIDE_WORD[side];
+    return `${prefix}<a${hl} href="${to}">${esc(names[id])}</a>`;
   };
   const value = typeof rhs === "number" ? name(rhs) : valueHtml(rhs);
   return `${name(n)} ${neg ? "≠" : "="} ${value}`;
@@ -235,8 +245,8 @@ function homePage() {
 }
 
 // How many cells are proved directly in Lean, derived by the closure, or undecided: a ring's
-// property (one cell for a symmetric property, one per side otherwise), subset, dimension (one
-// per side) and a property's metaproperty. A not-applicable subset (`subsetNA`) is not undecided.
+// property (one cell for a symmetric property, one per side otherwise), subset, dimension and a
+// property's metaproperty. Dimension cells are counted as on ring pages.
 function provenanceTable() {
   const props = [], subs = [], dims = [], mps = [];
   let nProps = 0, nSubs = 0, nDims = 0, nMps = 0;
@@ -251,8 +261,11 @@ function provenanceTable() {
       if (!subsetNA(r, i)) nSubs++;
     }
     for (const i of Object.keys(D.dimensions)) {
-      nDims += 2;
-      if (r.dims[i]) dims.push(...r.dims[i]);
+      const cells = r.dims[i] || [];
+      for (const side of dimensionSides(r, i, cells)) {
+        nDims++;
+        dims.push(cells[side]);
+      }
     }
   }
   for (const P of Object.values(D.props)) {
@@ -315,12 +328,14 @@ function ringPage(n) {
     .map(i => subsetNA(r, i) ? naRow(D.subsets[i], "not local")
       : valueRow(D.subsets[i], r.subsets[i], valueWhy(n, "s", i, false, r.subsets[i])));
 
-  const dims = Object.keys(D.dimensions).sort(byNum).map(i => {
-    const [l, rt] = r.dims[i] || [null, null];
-    if (r.comm) return [valueRow(D.dimensions[i], l || rt, valueWhy(n, "d", i, !l, l || rt))];
-    return [valueRow(`${D.dimensions[i]} (left)`, l, valueWhy(n, "d", i, false, l)),
-            valueRow(`${D.dimensions[i]} (right)`, rt, valueWhy(n, "d", i, true, rt))];
-  }).flat();
+  const dims = Object.keys(D.dimensions).sort(byNum).flatMap(i => {
+    const cells = r.dims[i] || [];
+    const sides = dimensionSides(r, i, cells);
+    return sides.map(side => {
+      const suffix = sides.length === 1 ? "" : side ? " (right)" : " (left)";
+      return valueRow(D.dimensions[i] + suffix, cells[side], valueWhy(n, "d", i, !!side, cells[side]));
+    });
+  });
 
   const propHead = r.comm
     ? "<tr><th>ID</th><th>Property</th><th class='c'>Value</th><th class='c'>Source</th></tr>"
@@ -494,7 +509,7 @@ function factText(ring, a, right) {
   const info = valueInfo(atom, right);
   const name = (inf) => inf.k === "s"
     ? (inf.id != null ? esc(D.subsets[inf.id]) : `${esc(D.subsets[inf.base])} of Rᵒᵖ`)
-    : `${inf.op ? "right" : "left"} ${esc(D.dimensions[inf.id])}`;
+    : `${symmetricDimension(inf.id) ? "" : inf.op ? "right " : "left "}${esc(D.dimensions[inf.id])}`;
   const rhs = typeof atom.v === "object"
     ? name({k: atom.v.head[0], id: Number(atom.v.head.slice(1)), op: info.op, base: Number(atom.v.head.slice(1))})
     : valueHtml(atom.v);
