@@ -442,7 +442,8 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-private theorem isSimpleRing_quotient (I : TwoSidedIdeal R) (hI : IsCoatom I) :
+/-- The quotient by a maximal proper two-sided ideal is a simple ring. -/
+theorem isSimpleRing_quotient (I : TwoSidedIdeal R) (hI : IsCoatom I) :
     IsSimpleRing I.ringCon.Quotient := by
   let π := I.ringCon.mk'
   have hker (x : R) : π x = 0 ↔ x ∈ I :=

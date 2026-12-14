@@ -139,11 +139,12 @@ private def piBlockEquiv {d : isotypicComponents S S → ℕ} {k : ℕ} :
 
 include hU hE in
 /-- Choose powers whose multiplicities agree for at least one simple type. -/
-private theorem block_map [Nontrivial S] {n : ℕ} (f : (Fin n → X) →ₗ[S] S)
+theorem block_map [Nontrivial S] {n : ℕ} (f : (Fin n → X) →ₗ[S] S)
     (hf : Surjective f) :
     ∃ (k t : ℕ) (_ : 0 < k) (i : isotypicComponents S S)
       (q : (Fin k → X) →ₗ[S] (Fin t → S)), Surjective q ∧
-        ∀ g : U i →ₗ[S] (Fin k → X), q.comp g = 0 → g = 0 := by
+        (∀ g : U i →ₗ[S] (Fin k → X), q.comp g = 0 → g = 0) ∧
+        (k ≤ t → ∃ p : X →ₗ[S] S, Surjective p) := by
   classical
   have hI : Nonempty (isotypicComponents S S) := by
     obtain ⟨A, hA⟩ := IsAtomic.exists_atom (Submodule S S)
@@ -170,7 +171,20 @@ private theorem block_map [Nontrivial S] {n : ℕ} (f : (Fin n → X) →ₗ[S] 
       (Fin.castLE_injective (hsize j)).surjective_comp_right' (fun _ => (0 : U j)) (v j)
     exact ⟨w, funext hw⟩
   refine ⟨m i, d i, hm i, i, ES.symm.toLinearMap.comp (F.comp EX.toLinearMap),
-    ES.symm.surjective.comp (hF.comp EX.surjective), ?_⟩
+    ES.symm.surjective.comp (hF.comp EX.surjective), ?_, ?_⟩
+  swap
+  · intro hkt
+    have hle (j) : m j ≤ d j := by
+      have h := (Nat.mul_le_mul_right (m j) hkt).trans (hsize j)
+      exact Nat.le_of_mul_le_mul_left h (hm i)
+    let p : (∀ j, Fin (d j) → U j) →ₗ[S] (∀ j, Fin (m j) → U j) :=
+      LinearMap.pi fun j => (LinearMap.funLeft S (U j) (Fin.castLE (hle j))).comp (LinearMap.proj j)
+    refine ⟨eS.symm.toLinearMap.comp (p.comp eX.toLinearMap),
+      eS.symm.surjective.comp ((show Surjective p from ?_).comp eX.surjective)⟩
+    intro v
+    choose w hw using fun j =>
+      (Fin.castLE_injective (hle j)).surjective_comp_right' (fun _ => (0 : U j)) (v j)
+    exact ⟨w, funext hw⟩
   intro g hg
   apply LinearMap.ext
   intro x
@@ -288,7 +302,8 @@ private theorem topMap_injective_of_split (f : M →ₗ[R] N) (g : N →ₗ[R] M
   rw [topMap_mk, topMap_mk]
   exact congrArg (cutoff R M).mkQ (LinearMap.congr_fun hfg a)
 
-private theorem topGenerator {n : ℕ} (f : (Fin n → M) →ₗ[R] R) (hf : Surjective f) :
+/-- A generator surjection descends to the detected top. -/
+theorem topGenerator {n : ℕ} (f : (Fin n → M) →ₗ[R] R) (hf : Surjective f) :
     ∃ g : (Fin n → Top R M) →ₗ[S] S, Surjective g := by
   let e := LinearEquiv.ofBijective _ (topPi_bijective (R := R) (M := M) n)
   have htop : Surjective (topRMap (R := R)) := by
@@ -324,7 +339,8 @@ private theorem faithful_of_prime_embedding (hp : P_9 R)
   have heq := congrFun (congrArg e h) i
   simpa [map_smul, smul_eq_mul, mul_assoc] using heq
 
-private theorem exists_kernel_retraction {M N : Type*}
+/-- The kernel of a split surjection is a retract of its domain. -/
+theorem exists_kernel_retraction {M N : Type*}
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     (f : M →ₗ[R] N) (g : N →ₗ[R] M) (hfg : f.comp g = LinearMap.id) :
     ∃ p : M →ₗ[R] f.ker, p.comp f.ker.subtype = LinearMap.id := by
@@ -340,32 +356,20 @@ private theorem exists_kernel_retraction {M N : Type*}
   change (x : M) - g (f x) = (x : M)
   simp [LinearMap.mem_ker.mp x.property]
 
-/-- A nonzero split kernel would itself be a generator. This would force its detected top
-to have the simple type excluded by the reduced map. -/
-private theorem ker_eq_bot_of_missing_block (hprime : P_9 R) (hfpf : P_79.left R)
-    {M : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
-    {ι : Type*} (e : M →ₗ[R] (ι → R)) (he : Injective e) {k t : ℕ}
+/-- The split kernel cannot generate when the reduced map is injective on one simple type. -/
+theorem not_generator_ker_of_missing_block
+    {M : Type u} [AddCommGroup M] [Module R M] {k t : ℕ}
     (q : (Fin k → Top R M) →ₗ[S] (Fin t → S))
     (W : Ideal S) [IsSimpleModule S W]
     (hkill : ∀ g : W →ₗ[S] (Fin k → Top R M), q.comp g = 0 → g = 0)
     (f : (Fin k → M) →ₗ[R] (Fin t → R)) (s : (Fin t → R) →ₗ[R] (Fin k → M))
     (hs : f.comp s = LinearMap.id)
     (hfq : ∀ x j, π (f x j) = q (fun i => (cutoff R M).mkQ (x i)) j) :
-    f.ker = ⊥ := by
+    ¬ ∃ l : ℕ, ∃ gen : (Fin l → f.ker) →ₗ[R] R, Surjective gen := by
   classical
-  by_contra hne
+  rintro ⟨l, gen, hgen⟩
   let N := f.ker
-  have : Nontrivial N := Submodule.nontrivial_iff_ne_bot.mpr hne
   obtain ⟨p, hp⟩ := exists_kernel_retraction f s hs
-  have : Module.Finite R N := Module.Finite.of_surjective p fun x =>
-    ⟨N.subtype x, LinearMap.congr_fun hp x⟩
-  let emb : (Fin k → M) →ₗ[R] (Fin k → ι → R) :=
-    LinearMap.pi fun j => e.comp (LinearMap.proj j)
-  have hemb : Injective emb := fun a b hab => funext fun j => he (congrFun hab j)
-  let eN := (LinearEquiv.piCurry R (fun (_ : Fin k) (_ : ι) => R)).symm.toLinearMap.comp
-    (emb.comp N.subtype)
-  obtain ⟨l, gen, hgen⟩ := hfpf N inferInstance (faithful_of_prime_embedding hprime eN
-    (by exact (LinearEquiv.piCurry R _).symm.injective.comp (hemb.comp N.subtype_injective)))
   obtain ⟨gen', hgen'⟩ := topGenerator gen hgen
   obtain ⟨right, hright⟩ := gen'.exists_rightInverse_of_surjective
     (LinearMap.range_eq_top.mpr hgen')
@@ -424,11 +428,24 @@ theorem projective_of_prime (hprime : P_9 R) (hfpf : P_79.left R) (hlocal : P_24
       (faithful_of_prime_embedding hprime e he)
     obtain ⟨g₀, hg₀⟩ := topGenerator f₀ hf₀
     choose U hU hE using fun i : isotypicComponents S S => i.property
-    obtain ⟨k, t, hk, i, q, hq, hkill⟩ := block_map U hU hE g₀ hg₀
+    obtain ⟨k, t, hk, i, q, hq, hkill, -⟩ := block_map U hU hE g₀ hg₀
     obtain ⟨f, hf, hfq⟩ := exists_surjective_lift R M hlocal (q.restrictScalars R) hq
     obtain ⟨s, hs⟩ := f.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hf)
-    have hker : f.ker = ⊥ :=
-      ker_eq_bot_of_missing_block hprime hfpf e he q (U i) hkill f s hs hfq
+    have hker : f.ker = ⊥ := by
+      by_contra hne
+      let N := f.ker
+      have : Nontrivial N := Submodule.nontrivial_iff_ne_bot.mpr hne
+      obtain ⟨p, hp⟩ := exists_kernel_retraction f s hs
+      have : Module.Finite R N := Module.Finite.of_surjective p fun x =>
+        ⟨N.subtype x, LinearMap.congr_fun hp x⟩
+      let emb : (Fin k → M) →ₗ[R] (Fin k → ι → R) :=
+        LinearMap.pi fun j => e.comp (LinearMap.proj j)
+      have hemb : Injective emb := fun a b hab => funext fun j => he (congrFun hab j)
+      let eN := (LinearEquiv.piCurry R (fun (_ : Fin k) (_ : ι) => R)).symm.toLinearMap.comp
+        (emb.comp N.subtype)
+      exact not_generator_ker_of_missing_block q (U i) hkill f s hs hfq
+        (hfpf N inferInstance (faithful_of_prime_embedding hprime eN
+          ((LinearEquiv.piCurry R _).symm.injective.comp (hemb.comp N.subtype_injective))))
     have hproj : Module.Projective R (Fin k → M) := by
       let iso := LinearEquiv.ofBijective f ⟨LinearMap.ker_eq_bot.mp hker, hf⟩
       exact Module.Projective.of_split iso.toLinearMap iso.symm.toLinearMap (by ext; simp)

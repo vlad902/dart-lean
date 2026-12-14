@@ -128,34 +128,6 @@ private theorem wellFoundedLT_leftAnn (hdcc : P_90.left R) :
     (fun n => f.monotone (Nat.le_succ n))
   exact ⟨n, hn⟩
 
-private theorem center_of_left_identity [IsBezout R] [IsDedekindFiniteMonoid R]
-    {T : Ideal R} [T.IsTwoSided] {t : R} (ht : t ∈ T)
-    (hfix : ∀ x ∈ T, t * x = x) : t ∈ Set.center R := by
-  have he : IsIdempotentElem t := hfix _ ht
-  have hl (r : R) : (1 - t) * r * t = 0 := by
-    rw [mul_assoc, sub_mul, one_mul, hfix _ (T.mul_mem_left r ht), sub_self]
-  have hr (r : R) : t * r * (1 - t) = 0 :=
-    BezoutSemiperfect.mul_one_sub_eq_zero_of_dedekindFinite he (fun r => hl r ▸ zero_mem _) r
-  exact Semigroup.mem_center_iff.mpr fun r => by
-    have h₁ : r * t = t * (r * t) := (sub_eq_zero.mp (by simpa [sub_mul, mul_assoc] using hl r))
-    have h₂ : t * r = t * (r * t) := (sub_eq_zero.mp (by simpa [mul_sub, mul_assoc] using hr r))
-    exact h₁.trans h₂.symm
-
-private theorem center_of_right_identity [IsBezout R] [IsDedekindFiniteMonoid R]
-    {T : Ideal R} [T.IsTwoSided] {t : R} (ht : t ∈ T)
-    (hfix : ∀ x ∈ T, x * t = x) : t ∈ Set.center R := by
-  have he : IsIdempotentElem t := hfix _ ht
-  have hr (r : R) : t * r * (1 - t) = 0 := by
-    rw [mul_sub, mul_one, hfix _ (T.mul_mem_right r ht), sub_self]
-  have hl (r : R) : (1 - t) * r * t = 0 := by
-    simpa [sub_sub_cancel] using
-      BezoutSemiperfect.mul_one_sub_eq_zero_of_dedekindFinite he.one_sub
-        (fun a => by rw [sub_sub_cancel, hr]; exact zero_mem _) r
-  exact Semigroup.mem_center_iff.mpr fun r => by
-    have h₁ : r * t = t * (r * t) := (sub_eq_zero.mp (by simpa [sub_mul, mul_assoc] using hl r))
-    have h₂ : t * r = t * (r * t) := (sub_eq_zero.mp (by simpa [mul_sub, mul_assoc] using hr r))
-    exact h₁.trans h₂.symm
-
 private theorem map_trace {S : Type*} [Ring S] (f : R →+* S) (hf : Function.Surjective f)
     (e : R) : Ideal.map f (Trace e) = Trace (f e) := by
   rw [Trace, Ideal.map_span]
@@ -259,7 +231,7 @@ private theorem trace_top_of_annihilator_complements [IsBezout R] (hacc : P_89.r
     have hfix (x : R) (hx : x ∈ T) : x * t = x := by
       have h := congrArg (x * ·) hta
       rwa [mul_add, ha _ hx, add_zero, mul_one] at h
-    have hc := Semigroup.mem_center_iff.mp (center_of_right_identity ht hfix)
+    have hc := Semigroup.mem_center_iff.mp (BezoutSemiperfect.center_of_right_identity ht hfix)
     have hmem : 1 - t ∈ leftAnnihilator (T : Set R) := by
       intro x hx
       rw [sub_mul, one_mul, ← hc x, hfix _ hx, sub_self]
@@ -456,7 +428,7 @@ private theorem trace_central_identity [IsBezout R] (hacc : P_89.right R) {e : R
     have h := hHt x hx
     rw [sub_mul, one_mul, sub_eq_zero] at h
     exact h.symm
-  have hcen := center_of_left_identity ht hfix
+  have hcen := BezoutSemiperfect.center_of_left_identity ht hfix
   exact ⟨t, ht, hcen, (Semigroup.mem_center_iff.mp hcen e).trans (hfix e (self_mem_trace e))⟩
 
 end DartLean.BezoutAnnihilator

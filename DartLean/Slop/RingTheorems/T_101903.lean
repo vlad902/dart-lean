@@ -23,8 +23,8 @@ namespace DartLean
    `Bᵢ` is left mininjective (`MinInjSIHelpers.P_179_left_of_pi`).
 3. If `soc(Bᵢ) = 0`, `Bᵢ` is vacuously left simple-injective.  Otherwise `T_645` (mirror) gives
    `soc(Bᵢ)` nonzero on the right, so `Bᵢ` is left Artinian
-   (`PIRSocleFactor.isArtinianRing_of_primary`).  `Bᵢ` is right mininjective by `T_101885`
-   (`PIRMininjective.P_179_right_of_isPrincipalIdealRing`), and left Artinian gives ACC on left
+   (`PIRSocleFactor.isArtinianRing_of_primary`).  `Bᵢ` is right mininjective by
+   `PIRMininjective.P_179_right_of_isPrincipalIdealRing`, and left Artinian gives ACC on left
    annihilators and essential left socle, so `Bᵢ` is quasi-Frobenius (Shen–Chen, Theorem 2.13,
    `MinInjArtinian.P_19_of_P_179_left`), hence left self-injective and left simple-injective.
 

@@ -212,15 +212,16 @@ variable {R : Type u} [Ring R]
 
 attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 open PIRSerial in
-/-- **A semiperfect left Bezout ring with ACC on left annihilators is right mininjective.**
-
-Let `kR` be a minimal right ideal and `b` with `r(k) ⊆ r(b)`.  The left annihilator-side maximal
-ideal `r(k)` yields a local idempotent `e` with `k e = k`, `b e = b`; as `R e` is uniserial
-(`T_100836` and the block condition), `k` and `b` generate the same left ideals as elements
-`yₖ, y_b` of the local corner `e R e` (`exists_corner_gen`), which is a local left chain ring with
-ACC on left annihilators (`MP_7_P_89`) in which `exists_mul_eq_of_local` applies. -/
-theorem P_179_right_of_semiperfect_bezout (h25 : P_25 R) (h67 : P_67.left R)
-    (h89 : P_89.left R) : P_179.right R := by
+/-- Right mininjectivity of a semiperfect left Bézout ring reduces to comparing
+elements killed by the radical in its local corners. The generators arising from
+an extension problem can be moved into the same local corner without changing
+their principal left ideals. -/
+theorem P_179_right_of_local_corners (h25 : P_25 R) (h67 : P_67.left R)
+    (hlocal : ∀ {e : R} (he : IsIdempotentElem e), IsLocalRing he.Corner →
+      (∀ a b : he.Corner, (∃ r, a = r * b) ∨ ∃ r, b = r * a) →
+      ∀ {k b : he.Corner}, (∀ j ∈ Ring.jacobson he.Corner, k * j = 0) →
+        (∀ j ∈ Ring.jacobson he.Corner, b * j = 0) → k ≠ 0 → ∃ d, b = d * k) :
+    P_179.right R := by
   have hBez : IsBezout R := h67
   have hsemi : IsSemiperfectRing R := ContKasch.isSemiperfectRing_of_P_25 h25
   have : IsArtinianRing (R ⧸ Ring.jacobson R) := by
@@ -306,8 +307,7 @@ theorem P_179_right_of_semiperfect_bezout (h25 : P_25 R) (h67 : P_67.left R)
     apply Subtype.ext
     change yb * j.val = 0
     rw [← hr, mul_assoc, hbJ _ hjR, mul_zero]
-  obtain ⟨d, hd⟩ := exists_mul_eq_of_local (PIRMininjective.corner_chain hei hch)
-    (MP_7_P_89 hei h89) hKJ hBJ hK0
+  obtain ⟨d, hd⟩ := hlocal hei hloc (PIRMininjective.corner_chain hei hch) hKJ hBJ hK0
   have hyb : yb = d.val * yk := congrArg Subtype.val hd
   -- `b' ∈ R yb ⊆ R yk = R k`
   have hb'mem : b' ∈ Ideal.span {yb} := by
@@ -317,6 +317,13 @@ theorem P_179_right_of_semiperfect_bezout (h25 : P_25 R) (h67 : P_67.left R)
   refine ⟨op (r1 * d.val * r2), ?_⟩
   rw [← op_mul, ← hr1, hyb, ← hr2]
   simp only [mul_assoc]
+
+/-- A semiperfect left Bézout ring with ACC on left annihilators is right mininjective. -/
+theorem P_179_right_of_semiperfect_bezout (h25 : P_25 R) (h67 : P_67.left R)
+    (h89 : P_89.left R) : P_179.right R := by
+  refine P_179_right_of_local_corners h25 h67 ?_
+  intro e he hloc hchain k b hkJ hbJ hk0
+  exact exists_mul_eq_of_local hchain (MP_7_P_89 he h89) hkJ hbJ hk0
 
 end Main
 

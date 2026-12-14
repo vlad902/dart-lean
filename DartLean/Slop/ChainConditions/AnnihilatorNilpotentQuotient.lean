@@ -84,16 +84,19 @@ private theorem left_prod {T : Type*} [Ring T]
   have hc' : C (n + 1) = C n := congrArg Subtype.val hc
   exact ⟨hb' ▸ hxb, hc' ▸ hxc⟩
 
-private theorem preimage_leftAnn (I K : Ideal R) [I.IsTwoSided]
-    (hI : I = leftAnnihilator (K : Set R)) (Y : Set (R ⧸ I)) :
-    ∃ X : Set R, Ideal.Quotient.mk I ⁻¹' (leftAnnihilator Y : Set (R ⧸ I)) = leftAnnihilator X := by
+open scoped Pointwise
+
+/-- Annihilators in a quotient by a left annihilator pull back to left annihilators. -/
+theorem preimage_leftAnnihilator_quotient {I : Ideal R} [I.IsTwoSided] {X : Set R}
+    (hI : I = leftAnnihilator X) (Y : Set (R ⧸ I)) :
+    Ideal.Quotient.mk I ⁻¹' (leftAnnihilator Y : Set (R ⧸ I)) =
+      leftAnnihilator ((Ideal.Quotient.mk I ⁻¹' Y) * X) := by
   let f := Ideal.Quotient.mk I
-  refine ⟨{x | ∃ y ∈ f ⁻¹' Y, ∃ k ∈ K, y * k = x}, ?_⟩
   ext x
-  simp only [Set.mem_preimage]
+  change (∀ y ∈ Y, f x * y = 0) ↔ ∀ z ∈ (f ⁻¹' Y) * X, x * z = 0
   constructor
   · intro hx z hz
-    obtain ⟨y, hy, k, hk, rfl⟩ := hz
+    obtain ⟨y, hy, k, hk, rfl⟩ := Set.mem_mul.mp hz
     rw [← mul_assoc]
     have hxy : x * y ∈ I := Ideal.Quotient.eq_zero_iff_mem.mp (by rw [map_mul]; exact hx _ hy)
     rw [hI] at hxy
@@ -103,19 +106,25 @@ private theorem preimage_leftAnn (I K : Ideal R) [I.IsTwoSided]
     rw [← map_mul]
     apply Ideal.Quotient.eq_zero_iff_mem.mpr
     rw [hI]
-    exact fun k hk => by rw [mul_assoc]; exact hx _ ⟨z, hy, k, hk, rfl⟩
-private theorem left_of_quot_leftAnn (h : P_89.left R) (I K : Ideal R) [I.IsTwoSided]
-    (hI : I = leftAnnihilator (K : Set R)) : P_89.left (R ⧸ I) := by
+    exact fun k hk => by rw [mul_assoc]; exact hx _ (Set.mul_mem_mul hy hk)
+
+/-- ACC on left annihilators descends through a quotient by a two-sided left annihilator. -/
+theorem P_89_left_quotient_leftAnnihilator (h : P_89.left R) {I : Ideal R} [I.IsTwoSided]
+    {X : Set R} (hI : I = leftAnnihilator X) : P_89.left (R ⧸ I) := by
   intro A hA hmono
   let f := Ideal.Quotient.mk I
-  have pre (n : ℕ) : ∃ X : Set R, f ⁻¹' A n = leftAnnihilator X := by
+  obtain ⟨n, hn⟩ := h (fun n => f ⁻¹' A n) (fun n => by
     obtain ⟨Y, hY⟩ := hA n
-    rw [hY]
-    exact preimage_leftAnn I K hI Y
-  obtain ⟨n, hn⟩ := h (fun n => f ⁻¹' A n) (fun n => pre n) (fun n => Set.preimage_mono (hmono n))
+    exact ⟨(f ⁻¹' Y) * X, hY ▸ preimage_leftAnnihilator_quotient hI Y⟩)
+    (fun n => Set.preimage_mono (hmono n))
   refine ⟨n, fun x hx => ?_⟩
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact hn hx
+
+/-- ACC on left annihilators descends through the annihilator of a left ideal. -/
+theorem P_89_left_quotient_annihilator (h : P_89.left R) (Y : Ideal R) :
+    P_89.left (R ⧸ Y.annihilator) :=
+  P_89_left_quotient_leftAnnihilator h (leftAnnihilator_eq_annihilator Y).symm
 
 private theorem right_of_quot_leftAnn (h : P_89.right R) (I K : Ideal R) [I.IsTwoSided]
     (hI : I = leftAnnihilator (K : Set R)) : P_89.right (R ⧸ I) := by
@@ -125,13 +134,46 @@ private theorem right_of_quot_leftAnn (h : P_89.right R) (I K : Ideal R) [I.IsTw
   have pre (n : ℕ) : ∃ X : Set R, f ⁻¹' A n = leftAnnihilator X := by
     obtain ⟨Y, hY⟩ := hA n
     rw [hY]
-    exact preimage_leftAnn I K hI Y
+    exact ⟨(f ⁻¹' Y) * (K : Set R), preimage_leftAnnihilator_quotient hI Y⟩
   obtain ⟨n, hn⟩ := T_120.mp h (fun n => f ⁻¹' A n) (fun n => pre n)
     (fun n => Set.preimage_mono (hmono n))
   refine ⟨n, fun x hx => ?_⟩
   obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact hn hx
 
+
+/-- ACC on left annihilators descends through a quotient by a right annihilator.
+Use the equivalent DCC on right annihilators and pull this chain back. -/
+theorem P_89_left_quotient_rightAnnihilator (h : P_89.left R) {I K : Ideal R}
+    [I.IsTwoSided] [K.IsTwoSided] (hI : I = rightAnnihilatorIdeal K) :
+    P_89.left (R ⧸ I) := by
+  apply T_120.accLann_iff_dccRann.mpr
+  intro A hA hmono
+  let f := Ideal.Quotient.mk I
+  have pre (Y : Set (R ⧸ I)) :
+      f ⁻¹' T_120.rann Y = T_120.rann ((K : Set R) * (f ⁻¹' Y)) := by
+    ext x
+    change (∀ y ∈ Y, y * f x = 0) ↔ ∀ z ∈ (K : Set R) * (f ⁻¹' Y), z * x = 0
+    constructor
+    · intro hx z hz
+      obtain ⟨k, hk, y, hy, rfl⟩ := Set.mem_mul.mp hz
+      have hyx : y * x ∈ I := Ideal.Quotient.eq_zero_iff_mem.mp (by rw [map_mul]; exact hx _ hy)
+      rw [hI, mem_rightAnnihilatorIdeal] at hyx
+      rw [mul_assoc]
+      exact hyx k hk
+    · intro hx y hy
+      obtain ⟨z, rfl⟩ := Ideal.Quotient.mk_surjective y
+      rw [← map_mul]
+      apply Ideal.Quotient.eq_zero_iff_mem.mpr
+      rw [hI, mem_rightAnnihilatorIdeal]
+      exact fun k hk => by rw [← mul_assoc]; exact hx _ (Set.mul_mem_mul hk hy)
+  obtain ⟨n, hn⟩ := T_120.accLann_iff_dccRann.mp h (fun n => f ⁻¹' A n) (fun n => by
+    obtain ⟨Y, hY⟩ := hA n
+    exact ⟨(K : Set R) * (f ⁻¹' Y), hY ▸ pre Y⟩)
+    (fun n => Set.preimage_mono (hmono n))
+  refine ⟨n, fun x hx => ?_⟩
+  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
+  exact hn hx
 
 open MulOpposite
 
@@ -159,11 +201,8 @@ private theorem both_of_quot_rightAnn (hl : P_89.left R) (hr : P_89.right R)
     obtain ⟨x, hx⟩ := Ideal.Quotient.mk_surjective y.unop
     exact ⟨op x, congrArg op hx⟩)
   have hl' : P_89.left (R ⧸ I)ᵐᵒᵖ :=
-    P_89.well_defined e (left_of_quot_leftAnn hr _ K' heq)
-  have hr' : P_89.right (R ⧸ I)ᵐᵒᵖ :=
-    P_89.well_defined e.op (right_of_quot_leftAnn
-      ((RingProperty.left_iff_right_op R).mp hl) _ K' heq)
-  exact ⟨(RingProperty.left_iff_right_op _).mpr hr', hl'⟩
+    P_89.well_defined e (P_89_left_quotient_leftAnnihilator hr heq)
+  exact ⟨P_89_left_quotient_rightAnnihilator hl hI, hl'⟩
 
 private theorem both_of_quot_inf (A B : Ideal R) [A.IsTwoSided] [B.IsTwoSided] [(A ⊓ B).IsTwoSided]
     (hA : P_89.left (R ⧸ A) ∧ P_89.right (R ⧸ A))
@@ -214,7 +253,7 @@ private theorem both_of_quot_sqZero_ann (hl : P_89.left R) (hr : P_89.right R)
     have := Ideal.mul_mem_mul hy hx
     rwa [hJ, Submodule.mem_bot] at this
   refine ⟨D, inferInstance, ?_, ?_, both_of_quot_inf A B
-    ⟨left_of_quot_leftAnn hl A K rfl, right_of_quot_leftAnn hr A K rfl⟩
+    ⟨P_89_left_quotient_leftAnnihilator hl (I := A) (X := (K : Set R)) rfl, right_of_quot_leftAnn hr A K rfl⟩
     (both_of_quot_rightAnn hl hr B L rfl)⟩
   · intro x hx
     exact ⟨fun _ hy => hy _ hx, fun _ hy => hy _ hx⟩

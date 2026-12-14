@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",0,137)
+concs: ring_deduced("has",2,88)
+readable: ring is J-2 AND ring is an N-1 domain ===> ring satisfies ACC on principal left ideals
+symmetric: false
+variety: 0

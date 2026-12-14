@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,26)
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",2,91)
+readable: ring is semicommutative AND ring is dual on the left ===> ring lifts idempotents modulo the Jacobson radical
+symmetric: false
+variety: 0

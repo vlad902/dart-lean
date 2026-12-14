@@ -1,0 +1,8 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,134) AND ring_deduced("has",0,138)
+concs: ring_deduced("has",2,176)
+readable: ring is J-2 AND ring is Japanese
+  ===> ring is semi-Noetherian on the left
+symmetric: false
+variety: 0

@@ -1,7 +1,8 @@
 module
 
-public import DartLean.Slop.Completion.LinearCompact
+public import DartLean.Slop.Completion.LinearCompactSemiperfect
 public import DartLean.Slop.RingTheorems.T_520
+public import DartLean.Slop.RingTheorems.T_189
 public import DartLean.Slop.Radicals.ArmendarizPrimeRadical
 
 @[expose] public section
@@ -237,6 +238,12 @@ theorem eq_bot_of_nil_leftIdeal (hLC : IsLinearlyCompact R R) (hR : P_11 R)
     fun a ha => pow_eq_zero_of_nonsingular_nil I hZ d hd ha (hI a ha)
   exact eq_bot_iff.mpr fun a ha =>
     (Submodule.mem_bot R).mpr (P_11.eq_zero_of_forall_pow_eq_zero hR I d hbound a ha)
+
+/-- A semiprime left linearly compact ring with nil Jacobson radical is semisimple. -/
+theorem isSemisimpleRing_of_nil_jacobson (hR : P_11 R) (hLC : IsLinearlyCompact R R)
+    (hnil : ∀ x ∈ Ring.jacobson R, IsNilpotent x) : IsSemisimpleRing R := by
+  have hJ := eq_bot_of_nil_leftIdeal hLC hR (Ring.jacobson R) hnil
+  exact T_189.mpr ⟨p24_of_isLinearlyCompact hLC, hJ⟩
 
 end LinearCompactNil
 

@@ -120,7 +120,9 @@ private theorem cross_eq_zero [IsPrincipalIdealRing R] {e f : R} (he : IsIdempot
   rw [hxp, hp0, mul_zero]
 
 
-private theorem central_lift [IsPrincipalIdealRing R] {e : R} (he : IsIdempotentElem e)
+/-- An idempotent of a left principal ideal ring is central if its image modulo the
+Jacobson radical is central. -/
+theorem central_lift [IsPrincipalIdealRing R] {e : R} (he : IsIdempotentElem e)
     (hc : ∀ r : R ⧸ Ring.jacobson R,
       Ideal.Quotient.mk (Ring.jacobson R) e * r = r * Ideal.Quotient.mk (Ring.jacobson R) e) :
     ∀ r : R, e * r = r * e := by

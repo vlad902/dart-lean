@@ -34,6 +34,10 @@ abbrev ann (x : R) : Ideal R := LinearMap.ker (LinearMap.mulRight R x)
 
 abbrev Maximal (R : Type*) [Ring R] := {M : Ideal R // M.IsMaximal}
 
+private abbrev SplitsDisjoint (R : Type*) [Ring R] : Prop :=
+  ∀ {x y : R}, Disjoint (Ideal.span {x}) (Ideal.span {y}) →
+    ∃ d : R, d * x = 0 ∧ (1 - d) * y = 0
+
 private theorem span_disjoint_of_disjoint {I K : Ideal R}
     (h : Disjoint I K) {x y : R} (hx : x ∈ I) (hy : y ∈ K) :
     Disjoint (Ideal.span {x}) (Ideal.span {y}) :=
@@ -55,7 +59,7 @@ private theorem eq_span_of_mem_atom {T : Ideal R} (hT : IsAtom T) {x : R} (hx : 
   refine ((Ideal.span_singleton_le_iff_mem T).mpr hx).eq_of_not_lt fun h => ?_
   exact hx0 (by simpa [hT.2 _ h] using Ideal.mem_span_singleton_self x)
 
-private theorem mul_mem_atom (hd : P_104.left R) {T : Ideal R} (hT : IsAtom T)
+private theorem mul_mem_atom_of_split (hsplit : SplitsDisjoint R) {T : Ideal R} (hT : IsAtom T)
     {x : R} (hx : x ∈ T) (y : R) : x * y ∈ T := by
   by_contra hn
   have hx0 : x ≠ 0 := fun h => hn (by simp [h])
@@ -71,9 +75,13 @@ private theorem mul_mem_atom (hd : P_104.left R) {T : Ideal R} (hT : IsAtom T)
     rw [disjoint_iff_inf_le]
     refine (hatom.2 _ (lt_of_le_of_ne inf_le_right fun he => hn ?_)).le
     exact (show x * y ∈ T ⊓ Ideal.span {x * y} from he.symm ▸ Ideal.mem_span_singleton_self _).1
-  obtain ⟨a, ha, hay⟩ := exists_mul_eq_zero_of_disjoint hd
+  obtain ⟨a, ha, hay⟩ := hsplit
     (span_disjoint_of_disjoint hdis hx (Ideal.mem_span_singleton_self (x * y)))
   exact hy0 (by simpa [sub_mul, ← mul_assoc, ha] using hay)
+
+private theorem mul_mem_atom (hd : P_104.left R) {T : Ideal R} (hT : IsAtom T)
+    {x : R} (hx : x ∈ T) (y : R) : x * y ∈ T :=
+  mul_mem_atom_of_split (exists_mul_eq_zero_of_disjoint hd) hT hx y
 
 structure Factor (M : Maximal R) where
   t : R
@@ -107,41 +115,55 @@ theorem disjoint (F : Factor M) : Disjoint F.C F.T := by
     F.t_notMem ((show F.t ∈ F.C ⊓ F.T from h.symm ▸
       (Ideal.mem_span_singleton_self F.t : F.t ∈ F.T)).1))).le
 
-theorem le_C (F : Factor M) (hd : P_104.left R) {I : Ideal R} (hI : Disjoint I F.T) : I ≤ F.C := by
+private theorem le_C_of_split (F : Factor M) (hsplit : SplitsDisjoint R)
+    {I : Ideal R} (hI : Disjoint I F.T) : I ≤ F.C := by
   by_contra h
   have hlt : F.C < F.C ⊔ I := lt_of_le_of_ne le_sup_left fun heq =>
     h (heq ▸ (le_sup_right : I ≤ F.C ⊔ I))
-  have hs : F.t ∈ F.T ⊓ (F.C ⊔ I) := ⟨Ideal.mem_span_singleton_self F.t, F.maximal_avoid _ hlt⟩
-  rw [hd, F.disjoint.symm.eq_bot, hI.symm.eq_bot, bot_sup_eq] at hs
-  exact F.t_ne (by simpa using hs)
+  obtain ⟨c, hc, i, hi, hci⟩ := Submodule.mem_sup.mp (F.maximal_avoid _ hlt)
+  obtain ⟨d, hdi, hdt⟩ := hsplit
+    (span_disjoint_of_disjoint hI hi (Ideal.mem_span_singleton_self F.t))
+  have hdc : d * c = F.t := by
+    rw [sub_mul, one_mul, sub_eq_zero] at hdt
+    rw [hdt, ← hci, mul_add, hdi, add_zero]
+  exact F.t_notMem (hdc ▸ F.C.mul_mem_left d hc)
 
-theorem twoSided (F : Factor M) (hd : P_104.left R) : F.C.IsTwoSided := by
+theorem le_C (F : Factor M) (hd : P_104.left R) {I : Ideal R} (hI : Disjoint I F.T) : I ≤ F.C :=
+  F.le_C_of_split (exists_mul_eq_zero_of_disjoint hd) hI
+
+private theorem twoSided_of_split (F : Factor M) (hsplit : SplitsDisjoint R) : F.C.IsTwoSided := by
   constructor
   intro x r hx
   let f := LinearMap.mulRight R r
   have hj : Disjoint (Submodule.map f F.C) F.T := by
     rw [Submodule.disjoint_def]
     rintro z ⟨x, hx, rfl⟩ hz
-    obtain ⟨a, ha, hz'⟩ := exists_mul_eq_zero_of_disjoint hd
+    obtain ⟨a, ha, hz'⟩ := hsplit
       (span_disjoint_of_disjoint F.disjoint hx hz)
     change (1 - a) * (x * r) = 0 at hz'
     change x * r = 0
     simpa [sub_mul, ← mul_assoc, ha] using hz'
-  exact F.le_C hd hj ⟨x, hx, rfl⟩
+  exact F.le_C_of_split hsplit hj ⟨x, hx, rfl⟩
+
+theorem twoSided (F : Factor M) (hd : P_104.left R) : F.C.IsTwoSided :=
+  F.twoSided_of_split (exists_mul_eq_zero_of_disjoint hd)
 
 theorem complement (F : Factor M) (hdual : P_91.left R) :
     ∃ y : R, ∀ x, x * y = 0 ↔ x ∈ F.C :=
   real_of_dual hdual F.t_notMem F.maximal_avoid
 
-theorem le_maximal (F : Factor M) (hd : P_104.left R) : F.C ≤ M.val := by
-  let := F.twoSided hd
+private theorem le_maximal_of_split (F : Factor M) (hsplit : SplitsDisjoint R) : F.C ≤ M.val := by
+  let := F.twoSided_of_split hsplit
   intro x hx
   have hxt : x * F.t = 0 := Submodule.disjoint_def.mp F.disjoint _ (F.C.mul_mem_right _ hx)
     (F.T.mul_mem_left _ (Ideal.mem_span_singleton_self _))
   rw [← F.ann_t]
   simpa [mem_ann] using hxt
 
-theorem disjoint_of_ne (F : Factor M) (G : Factor N) (hd : P_104.left R)
+theorem le_maximal (F : Factor M) (hd : P_104.left R) : F.C ≤ M.val :=
+  F.le_maximal_of_split (exists_mul_eq_zero_of_disjoint hd)
+
+private theorem disjoint_of_ne_of_quasiDuo (F : Factor M) (G : Factor N) (hqd : P_96.left R)
     (h : M ≠ N) : Disjoint F.T G.T := by
   rw [Submodule.disjoint_def]
   intro x hx hx'
@@ -152,7 +174,6 @@ theorem disjoint_of_ne (F : Factor M) (G : Factor N) (hd : P_104.left R)
   have hs : G.t ∈ F.T := he.symm ▸ (Ideal.mem_span_singleton_self _ : G.t ∈ G.T)
   obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp ht
   obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp hs
-  have hqd := DistributiveQuasiDuo.P_96_left_of_P_104_left hd
   apply h
   apply Subtype.ext
   apply le_antisymm
@@ -171,15 +192,21 @@ theorem disjoint_of_ne (F : Factor M) (G : Factor N) (hd : P_104.left R)
     rw [← F.ann_t]
     simpa [mem_ann, ← ha, ← mul_assoc] using hc'
 
+theorem disjoint_of_ne (F : Factor M) (G : Factor N) (hd : P_104.left R)
+    (h : M ≠ N) : Disjoint F.T G.T :=
+  F.disjoint_of_ne_of_quasiDuo G (DistributiveQuasiDuo.P_96_left_of_P_104_left hd) h
+
 /-- If multiplication by `y` has kernel `C`, its image is an essential extension of `T`. -/
-theorem disjoint_span_of_disjoint (F : Factor M) (hd : P_104.left R) {I : Ideal R} {y : R} (hI : Disjoint I F.T)
+private theorem disjoint_span_of_disjoint_of_split (F : Factor M) (hsplit : SplitsDisjoint R)
+    {I : Ideal R} {y : R} (hI : Disjoint I F.T)
     (hy : ∀ x, x * y = 0 ↔ x ∈ F.C) : Disjoint I (Ideal.span {y}) := by
   let L : Ideal R := Submodule.comap (LinearMap.mulRight R y) I
   have htL : F.t ∉ L := by
     intro ht
     have hty0 : F.t * y ≠ 0 := fun h => F.t_notMem ((hy _).mp h)
     exact hty0 (Submodule.disjoint_def.mp hI _
-      (show F.t * y ∈ I from ht) (mul_mem_atom hd F.atom (Ideal.mem_span_singleton_self _) y))
+      (show F.t * y ∈ I from ht)
+      (mul_mem_atom_of_split hsplit F.atom (Ideal.mem_span_singleton_self _) y))
   have hCL : F.C ≤ L := fun x hx => by
     change x * y ∈ I
     rw [(hy _).mpr hx]
@@ -190,16 +217,28 @@ theorem disjoint_span_of_disjoint (F : Factor M) (hd : P_104.left R) {I : Ideal 
   exact (hy c).mpr ((hCL.eq_of_not_lt fun h => htL (F.maximal_avoid L h)).symm ▸
     (show c ∈ L from hz))
 
-/-- The selected maximal left ideal is the only one containing `C`. -/
-theorem eq_of_le (F : Factor M) (G : Factor N) (hd : P_104.left R) (hdual : P_91.left R)
+theorem disjoint_span_of_disjoint (F : Factor M) (hd : P_104.left R)
+    {I : Ideal R} {y : R} (hI : Disjoint I F.T) (hy : ∀ x, x * y = 0 ↔ x ∈ F.C) :
+    Disjoint I (Ideal.span {y}) :=
+  F.disjoint_span_of_disjoint_of_split (exists_mul_eq_zero_of_disjoint hd) hI hy
+
+private theorem eq_of_le_of_split (F : Factor M) (G : Factor N) (hsplit : SplitsDisjoint R)
+    (hqd : P_96.left R) (hdual : P_91.left R)
     (hC : F.C ≤ N.val) : M = N := by
   by_contra hne
   obtain ⟨y, hy⟩ := F.complement hdual
-  have hdis := F.disjoint_span_of_disjoint hd (F.disjoint_of_ne G hd hne).symm hy
-  obtain ⟨a, ha, hay⟩ := exists_mul_eq_zero_of_disjoint hd hdis
+  have hdis := F.disjoint_span_of_disjoint_of_split hsplit
+    (F.disjoint_of_ne_of_quasiDuo G hqd hne).symm hy
+  obtain ⟨a, ha, hay⟩ := hsplit hdis
   have haN : a ∈ N.val := by rw [← G.ann_t]; exact mem_ann.mpr ha
   have hayN : 1 - a ∈ N.val := hC ((hy _).mp hay)
   exact N.property.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using N.val.add_mem hayN haN))
+
+/-- The selected maximal left ideal is the only one containing `C`. -/
+theorem eq_of_le (F : Factor M) (G : Factor N) (hd : P_104.left R) (hdual : P_91.left R)
+    (hC : F.C ≤ N.val) : M = N :=
+  F.eq_of_le_of_split G (exists_mul_eq_zero_of_disjoint hd)
+    (DistributiveQuasiDuo.P_96_left_of_P_104_left hd) hdual hC
 
 /-- The left ideal of right annihilators of `C`. -/
 def rightAnn (F : Factor M) (hd : P_104.left R) : Ideal R where
@@ -277,39 +316,61 @@ private theorem finite_of_rightAnn (hd : P_104.left R) (hdual : P_91.left R)
   exact Finite.of_injective (fun M => (⟨M, hall M⟩ : {M // M ∈ S})) fun _ _ h =>
     congrArg Subtype.val h
 
-private theorem eq_zero_of_forall_mem_C (hd : P_104.left R) (hdual : P_91.left R)
+private theorem eq_zero_of_forall_mem_C (hsplit : SplitsDisjoint R) (hdual : P_91.left R)
     {x : R} (hx : ∀ M : Maximal R, x ∈ (factor hdual M).C) : x = 0 := by
-  let I : Ideal R := ⨅ M : Maximal R, (factor hdual M).C
-  have hxI : x ∈ I := (Submodule.mem_iInf _).mpr hx
   by_contra hx0
-  have hI : I ≠ ⊥ := fun h => hx0 (by simpa [h] using hxI)
-  have hsoc := T_100665 (R := R) ⟨hd, T_121 hdual⟩
-  let J := I ⊓ Ring.socle R
-  have hJ : J ≠ ⊥ := fun h => hsoc I hI (by rwa [inf_comm])
-  let : Nontrivial J := Submodule.nontrivial_iff_ne_bot.mpr hJ
-  let : IsSemisimpleModule R J := IsSemisimpleModule.of_injective
-    (Submodule.inclusion (inf_le_right : J ≤ Ring.socle R)) (Submodule.inclusion_injective _)
-  obtain ⟨S, hS⟩ := IsSemisimpleModule.exists_simple_submodule R J
-  let T : Ideal R := Submodule.map J.subtype S
-  have hT : IsAtom T := by
-    rw [← isSimpleModule_iff_isAtom]
-    exact ((Submodule.equivMapOfInjective J.subtype Subtype.val_injective S).isSimpleModule_iff).mp hS
-  have hTI : T ≤ I := fun z ⟨w, _, hwz⟩ => hwz ▸ w.property.1
-  obtain ⟨t, ht, ht0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hT.ne_bot
-  let M : Maximal R := ⟨ann t, ann_maximal_iff_span_atom.mpr
-    ((eq_span_of_mem_atom hT ht ht0).symm ▸ hT)⟩
-  let F : Factor M := factor hdual M
-  have hTF : T = F.T := by
+  have hn : ann x ≠ ⊤ := (Ideal.ne_top_iff_one _).mpr (by simpa using hx0)
+  obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ hn
+  let F := factor hdual ⟨M, hM⟩
+  obtain ⟨d, hdx, hdt⟩ := hsplit
+    (span_disjoint_of_disjoint F.disjoint (hx ⟨M, hM⟩) (Ideal.mem_span_singleton_self F.t))
+  have hd : d ∈ M := hle (mem_ann.mpr hdx)
+  have hc : 1 - d ∈ (⟨M, hM⟩ : Maximal R).val :=
+    F.ann_t ▸ (mem_ann.mpr hdt : 1 - d ∈ ann F.t)
+  exact (Ideal.ne_top_iff_one _).mp hM.ne_top (by simpa using M.add_mem hc hd)
+
+/-- The kernels of the local factors separate points. For distinct maximal left ideals
+`M, N`, some element outside `M` vanishes in every factor whose maximal ideal avoids a
+fixed element outside `N`. -/
+public theorem exists_separating_local_kernels (hqd : P_96.left R)
+    (hdual : P_91.left R)
+    (hsplit : ∀ {x y : R}, Disjoint (Ideal.span {x}) (Ideal.span {y}) →
+      ∃ d : R, d * x = 0 ∧ (1 - d) * y = 0) :
+    ∃ C : {M : Ideal R // M.IsMaximal} → Ideal R,
+      (∀ M, (C M).IsTwoSided) ∧ (∀ M, C M ≤ M.val) ∧
+      (∀ x, (∀ M, x ∈ C M) → x = 0) ∧
+      ∀ M N : {M : Ideal R // M.IsMaximal}, M ≠ N →
+        ∃ d ∉ N.val, ∃ c ∉ M.val, ∀ P, d ∉ P.val → c ∈ C P := by
+  let F := factor hdual
+  refine ⟨fun M => (F M).C, fun M => (F M).twoSided_of_split hsplit,
+    fun M => (F M).le_maximal_of_split hsplit, fun _ hx => eq_zero_of_forall_mem_C hsplit hdual hx,
+    ?_⟩
+  intro M N hMN
+  have hNM : ¬ (F N).C ≤ M.val := fun h =>
+    hMN ((F N).eq_of_le_of_split (F M) hsplit hqd hdual h).symm
+  obtain ⟨c, hc, hcM⟩ := not_le_iff_exists_mem_notMem.mp hNM
+  obtain ⟨y, hy⟩ := (F N).complement hdual
+  have hdis := (F N).disjoint_span_of_disjoint_of_split hsplit (F N).disjoint hy
+  obtain ⟨d, hdc, hdy⟩ := hsplit
+    (hdis.mono_left ((Ideal.span_singleton_le_iff_mem _).mpr hc))
+  have hdN : d ∉ N.val := fun h =>
+    N.property.ne_top ((Ideal.eq_top_iff_one _).mpr (by
+      simpa using N.val.add_mem h ((F N).le_maximal_of_split hsplit ((hy _).mp hdy))))
+  refine ⟨d, hdN, c, hcM, fun P hdP => ?_⟩
+  have htop : (F P).C ⊔ Ideal.span {d} = ⊤ := by
     by_contra hn
-    have hdis : Disjoint T F.T := hT.disjoint_of_ne F.atom hn
-    obtain ⟨a, ha, hb⟩ := exists_mul_eq_zero_of_disjoint hd (span_disjoint_of_disjoint hdis ht
-      (Ideal.mem_span_singleton_self F.t))
-    have haM : a ∈ M.val := mem_ann.mpr ha
-    have hbM : 1 - a ∈ M.val := F.ann_t ▸ (mem_ann.mpr hb : 1 - a ∈ ann F.t)
-    exact M.property.ne_top ((Ideal.eq_top_iff_one _).mpr (by simpa using M.val.add_mem hbM haM))
-  apply F.t_notMem
-  exact (iInf_le (fun M => (factor hdual M).C) M) (hTI (hTF.symm ▸
-    (Ideal.mem_span_singleton_self F.t : F.t ∈ F.T)))
+    obtain ⟨Q, hQ, hle⟩ := Ideal.exists_le_maximal _ hn
+    have he := (F P).eq_of_le_of_split (F ⟨Q, hQ⟩) hsplit hqd hdual (le_sup_left.trans hle)
+    exact hdP (he.symm ▸ (show d ∈ (⟨Q, hQ⟩ : Maximal R).val from
+      hle (Submodule.mem_sup_right (Ideal.mem_span_singleton_self d))))
+  obtain ⟨u, hu, v, hv, huv⟩ := Submodule.mem_sup.mp
+    (htop ▸ Submodule.mem_top (x := (1 : R)))
+  obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hv
+  let := (F P).twoSided_of_split hsplit
+  have he : u * c = c := calc
+    u * c = (u + r * d) * c := by rw [add_mul, mul_assoc, hdc, mul_zero, add_zero]
+    _ = c := by rw [huv, one_mul]
+  exact he ▸ (F P).C.mul_mem_right c hu
 
 private theorem finite_of_uniformDim (hd : P_104.left R) (hdual : P_91.left R)
     (h85 : P_85.left R) : Finite (Maximal R) := by
@@ -378,7 +439,7 @@ private theorem rightAnn_of_finite (hd : P_104.left R) (hdual : P_91.left R)
   intro hle
   have hy : y ∈ F.rightAnn hd := by
     intro c hc
-    exact eq_zero_of_forall_mem_C hd hdual fun N => by
+    exact eq_zero_of_forall_mem_C (exists_mul_eq_zero_of_disjoint hd) hdual fun N => by
       by_cases h : N = M
       · subst N
         let := F.twoSided hd

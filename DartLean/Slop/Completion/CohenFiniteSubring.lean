@@ -584,11 +584,11 @@ The final disjunct records which of the two cases occurred, in the form actually
 a field, the shape Stacks 07PR consumes — or `Λ` has **characteristic zero**, in which case so do
 `Λ⟦X⟧` and its fraction field, and every finite extension of the latter is separable. -/
 @[stacks 032D]
-theorem exists_mvPowerSeries_injective_finite (R : Type u) [CommRing R] [IsNoetherianRing R]
+theorem exists_mvPowerSeries_injective_finite_dim_le_one (R : Type u) [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] [IsDomain R] [IsAdicComplete (maximalIdeal R) R] :
     ∃ (e : ℕ) (Λ : Type u) (_ : CommRing Λ) (_ : IsLocalRing Λ) (_ : IsRegularLocalRing Λ)
       (_ : IsAdicComplete (maximalIdeal Λ) Λ) (F : MvPowerSeries (Fin e) Λ →+* R),
-      Function.Injective F ∧ F.Finite ∧ (IsField Λ ∨ CharZero Λ) := by
+      Function.Injective F ∧ F.Finite ∧ (IsField Λ ∨ CharZero Λ) ∧ ringKrullDim Λ ≤ 1 := by
   by_cases hchar : CharZero (ResidueField R)
   · obtain ⟨f, hf⟩ := exists_section_of_charZero (R := R) hchar
     have : IsAdicComplete (maximalIdeal (ResidueField R)) (ResidueField R) := by
@@ -596,7 +596,8 @@ theorem exists_mvPowerSeries_injective_finite (R : Type u) [CommRing R] [IsNoeth
     obtain ⟨e, F, hinj, hfin⟩ := exists_finite_injective_of_coefficientField f
       (fun y ↦ ⟨y, by simpa using RingHom.congr_fun hf y⟩)
     exact ⟨e, ResidueField R, inferInstance, inferInstance, inferInstance, inferInstance,
-      F, hinj, hfin, Or.inl (Field.toIsField _)⟩
+      F, hinj, hfin, Or.inl (Field.toIsField _),
+      by rw [ringKrullDim_eq_zero_of_field]; norm_num⟩
   · obtain ⟨V, _, _, _, g, _, hgbij⟩ := exists_isCohenRing_residueField_map_bijective (R := R) hchar
     by_cases hz : (maximalIdeal V).map g = ⊥
     · have hker : ∀ a ∈ maximalIdeal V, g a = 0 := fun a ha ↦ by
@@ -613,7 +614,8 @@ theorem exists_mvPowerSeries_injective_finite (R : Type u) [CommRing R] [IsNoeth
         exact ⟨IsLocalRing.residue V x, by
           rw [hcres, ← IsLocalRing.ResidueField.map_residue]; exact hzy⟩)
       exact ⟨e, ResidueField V, inferInstance, inferInstance, inferInstance, inferInstance,
-        F, hinj, hfin, Or.inl (Field.toIsField _)⟩
+        F, hinj, hfin, Or.inl (Field.toIsField _),
+      by rw [ringKrullDim_eq_zero_of_field]; norm_num⟩
     · have hmV : maximalIdeal V = Ideal.span {((ringChar (ResidueField V) : ℕ) : V)} :=
         IsCohenRing.span
       set q : V := ((ringChar (ResidueField V) : ℕ) : V) with hq
@@ -656,7 +658,18 @@ theorem exists_mvPowerSeries_injective_finite (R : Type u) [CommRing R] [IsNoeth
         · have : CharP V 0 := h0 ▸ hcp
           exact CharP.charP_to_charZero V
       exact ⟨e, V, inferInstance, inferInstance, inferInstance, inferInstance, F, hinj, hfin,
-        Or.inr hV0⟩
+        Or.inr hV0, (IsDiscreteValuationRing.ringKrullDim_eq_one (R := V)).le⟩
+
+/-- Cohen's finite-subring theorem, retaining the field or characteristic-zero
+alternative for the coefficient ring. -/
+theorem exists_mvPowerSeries_injective_finite (R : Type u) [CommRing R] [IsNoetherianRing R]
+    [IsLocalRing R] [IsDomain R] [IsAdicComplete (maximalIdeal R) R] :
+    ∃ (e : ℕ) (Λ : Type u) (_ : CommRing Λ) (_ : IsLocalRing Λ) (_ : IsRegularLocalRing Λ)
+      (_ : IsAdicComplete (maximalIdeal Λ) Λ) (F : MvPowerSeries (Fin e) Λ →+* R),
+      Function.Injective F ∧ F.Finite ∧ (IsField Λ ∨ CharZero Λ) := by
+  obtain ⟨e, Λ, _, _, _, _, F, hinj, hfin, hcase, -⟩ :=
+    exists_mvPowerSeries_injective_finite_dim_le_one R
+  exact ⟨e, Λ, inferInstance, inferInstance, inferInstance, inferInstance, F, hinj, hfin, hcase⟩
 
 /-- **Stacks [032D](https://stacks.math.columbia.edu/tag/032D)**, abstract form: a Noetherian
 complete local domain is a finite module over a regular local subring. -/

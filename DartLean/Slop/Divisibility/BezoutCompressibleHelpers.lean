@@ -208,7 +208,7 @@ theorem p144_of_goldie (hbez : P_67.left R) (hsemi : P_11 R) (h86 : P_86.left R)
   obtain ⟨u, hu, heu, hmem⟩ := exists_central_of_goldie hsemi h86 he
   exact cornerCenter_eq_centerCorner_of_mem_span he hu heu hmem
 
-/-! ### Rule `T_101151`: left Bezout ∧ semilocal ∧ ACC on left annihilators -/
+/-! ### Left Bézout rings with semilocality and ACC on left annihilators -/
 
 /-- **Fitting step.**  If `c = s c²` and `l(c²) ⊆ l(c)`, then `ε = s c` is an idempotent with
 `ε c = c` and `c ε = c`. -/

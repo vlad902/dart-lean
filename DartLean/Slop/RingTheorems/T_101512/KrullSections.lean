@@ -17,12 +17,14 @@ open IsLocalRing IsDiscreteValuationRing
 
 variable {B : Type*} [CommRing B] [IsDomain B]
 
-private abbrev HeightOne (B : Type*) [CommRing B] :=
+/-- A height-one prime ideal. -/
+abbrev HeightOne (B : Type*) [CommRing B] :=
   {P : Ideal B // P.IsPrime ∧ P.height = 1}
 
-private instance (P : HeightOne B) : P.val.IsPrime := P.property.1
+instance (P : HeightOne B) : P.val.IsPrime := P.property.1
 
-private abbrev Loc (P : HeightOne B) := Localization.AtPrime P.val
+/-- The localization at a height-one prime. -/
+abbrev Loc (P : HeightOne B) := Localization.AtPrime P.val
 
 private noncomputable def symbolic (P : HeightOne B) (n : ℕ) : Ideal B :=
   ((maximalIdeal (Loc P)) ^ n).comap (algebraMap B (Loc P))
@@ -37,7 +39,8 @@ private theorem symbolic_one (P : HeightOne B) : symbolic P 1 = P.val := by
   simp only [symbolic, pow_one]
   exact Ideal.ext fun x => IsLocalization.AtPrime.to_map_mem_maximal_iff _ _ x
 
-private theorem exists_uniformizer (hB : IsKrullDomainPred B) (P : HeightOne B) :
+/-- A uniformizer of a height-one localization can be chosen from the base ring. -/
+theorem exists_uniformizer (hB : IsKrullDomainPred B) (P : HeightOne B) :
     ∃ a : B, Irreducible (algebraMap B (Loc P) a) := by
   let : IsDiscreteValuationRing (Loc P) := hB.1 _ P.property.1 P.property.2
   obtain ⟨π, hπ⟩ := exists_irreducible (Loc P)
@@ -53,7 +56,9 @@ private theorem not_le_of_ne {P Q : HeightOne B} (h : P ≠ Q) : ¬ Q.val ≤ P.
   rw [P.property.2, Q.property.2] at hh
   exact (lt_irrefl _) hh
 
-private theorem exists_compensator (hB : IsKrullDomainPred B) (P : HeightOne B)
+/-- For a nonzero element and a chosen height-one prime, some element outside that prime is
+divisible by the nonzero element at every other height-one localization. -/
+theorem exists_compensator (hB : IsKrullDomainPred B) (P : HeightOne B)
     {a : B} (ha : a ≠ 0) :
     ∃ b : B, b ∉ P.val ∧ ∀ Q : HeightOne B, P ≠ Q →
       algebraMap B (Loc Q) a ∣ algebraMap B (Loc Q) b := by
@@ -96,7 +101,8 @@ private theorem exists_compensator (hB : IsKrullDomainPred B) (P : HeightOne B)
       exact hkey.trans (Finset.dvd_prod_of_mem (fun x : ↥S => g (f x)) (Finset.mem_univ Qs))
     · exact ((IsLocalization.AtPrime.isUnit_to_map_iff _ _ a).2 hm).dvd
 
-private theorem exists_of_local_dvd (hB : IsKrullDomainPred B) {a z : B} (ha : a ≠ 0)
+/-- Divisibility in a Krull domain can be checked in the height-one localizations. -/
+theorem exists_of_local_dvd (hB : IsKrullDomainPred B) {a z : B} (ha : a ≠ 0)
     (h : ∀ Q : HeightOne B, algebraMap B (Loc Q) a ∣ algebraMap B (Loc Q) z) :
     a ∣ z := by
   let K := FractionRing B

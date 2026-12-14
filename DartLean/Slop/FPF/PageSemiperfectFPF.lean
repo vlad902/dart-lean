@@ -559,6 +559,26 @@ theorem exists_eq_span_singleton (h25 : P_25 R) (hFPF : P_79.{u}.left R)
       exact hx
     simpa using h0
 
+/-- In an essential extension of a semiperfect left FPF ring, every element has the same
+left annihilator as some element of the ring. Apply Page's theorem to the submodule generated
+by the element and the image of `1`. -/
+theorem exists_mul_eq_zero_iff_smul_eq_zero (h25 : P_25 R) (hFPF : P_79.{u}.left R)
+    {E : Type u} [AddCommGroup E] [Module R E] {ι : R →ₗ[R] E}
+    (hι : Function.Injective ι) (hess : IsEssential (LinearMap.range ι)) (c : E) :
+    ∃ y : R, ∀ b : R, b * y = 0 ↔ b • c = 0 := by
+  let N := Submodule.span R {ι 1, c}
+  have hN : N.FG := Submodule.fg_span (Set.toFinite _)
+  have hle : LinearMap.range ι ≤ N := by
+    rintro _ ⟨r, rfl⟩
+    rw [show ι r = r • ι 1 by rw [← map_smul, smul_eq_mul, mul_one]]
+    exact N.smul_mem r (Submodule.subset_span (Set.mem_insert _ _))
+  obtain ⟨d, -, hNd, hd⟩ := exists_eq_span_singleton h25 hFPF hι hess hN hle
+  have hc : c ∈ N := Submodule.subset_span (Set.mem_insert_of_mem _ rfl)
+  obtain ⟨y, hy⟩ := Submodule.mem_span_singleton.mp (hNd ▸ hc)
+  refine ⟨y, fun b => ?_⟩
+  rw [← hy, ← mul_smul]
+  exact ⟨fun h => by rw [h, zero_smul], hd _⟩
+
 end PageFPF
 
 end DartLean

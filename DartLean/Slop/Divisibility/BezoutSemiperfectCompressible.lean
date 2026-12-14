@@ -276,6 +276,36 @@ theorem p144 [IsBezout R] (h25 : P_25 R) : P_144 R := by
   obtain ⟨u, hu, heu, hmem⟩ := exists_central h25 he
   exact cornerCenter_eq_centerCorner_of_mem_span he hu heu hmem
 
+/-- A left identity of a two-sided ideal in a directly finite left Bézout ring is central. -/
+theorem center_of_left_identity [IsBezout R] [IsDedekindFiniteMonoid R]
+    {T : Ideal R} [T.IsTwoSided] {t : R} (ht : t ∈ T)
+    (hfix : ∀ x ∈ T, t * x = x) : t ∈ Set.center R := by
+  have he : IsIdempotentElem t := hfix _ ht
+  have hl (r : R) : (1 - t) * r * t = 0 := by
+    rw [mul_assoc, sub_mul, one_mul, hfix _ (T.mul_mem_left r ht), sub_self]
+  have hr (r : R) : t * r * (1 - t) = 0 :=
+    BezoutSemiperfect.mul_one_sub_eq_zero_of_dedekindFinite he (fun r => hl r ▸ zero_mem _) r
+  exact Semigroup.mem_center_iff.mpr fun r => by
+    have h₁ : r * t = t * (r * t) := sub_eq_zero.mp (by simpa [sub_mul, mul_assoc] using hl r)
+    have h₂ : t * r = t * (r * t) := sub_eq_zero.mp (by simpa [mul_sub, mul_assoc] using hr r)
+    exact h₁.trans h₂.symm
+
+/-- A right identity of a two-sided ideal in a directly finite left Bézout ring is central. -/
+theorem center_of_right_identity [IsBezout R] [IsDedekindFiniteMonoid R]
+    {T : Ideal R} [T.IsTwoSided] {t : R} (ht : t ∈ T)
+    (hfix : ∀ x ∈ T, x * t = x) : t ∈ Set.center R := by
+  have he : IsIdempotentElem t := hfix _ ht
+  have hr (r : R) : t * r * (1 - t) = 0 := by
+    rw [mul_sub, mul_one, hfix _ (T.mul_mem_right r ht), sub_self]
+  have hl (r : R) : (1 - t) * r * t = 0 := by
+    simpa [sub_sub_cancel] using
+      BezoutSemiperfect.mul_one_sub_eq_zero_of_dedekindFinite he.one_sub
+        (fun a => by rw [sub_sub_cancel, hr]; exact zero_mem _) r
+  exact Semigroup.mem_center_iff.mpr fun r => by
+    have h₁ : r * t = t * (r * t) := sub_eq_zero.mp (by simpa [sub_mul, mul_assoc] using hl r)
+    have h₂ : t * r = t * (r * t) := sub_eq_zero.mp (by simpa [mul_sub, mul_assoc] using hr r)
+    exact h₁.trans h₂.symm
+
 end BezoutSemiperfect
 
 end DartLean

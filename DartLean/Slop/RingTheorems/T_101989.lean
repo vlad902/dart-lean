@@ -38,9 +38,11 @@ private theorem modDF_of_end {E : Type u} [AddCommGroup E] [Module R E]
   rw [← hx]
   exact (e (g x)).property
 
-/-- Left-handed formulation of stable finiteness of FPF rings. -/
-theorem T_101989_left (h79 : P_79.left R) : P_42 R := by
-  obtain ⟨E, _, _, ι, hι⟩ := exists_isInjectiveHull (R := R) R
+/-- An injective hull of the left regular module of an FPF ring has directly finite
+endomorphism ring. -/
+theorem FPFHullInvariant.hull_dedekindFinite {E : Type u} [AddCommGroup E] [Module R E]
+    {ι : R →ₗ[R] E} (hι : IsInjectiveHull ι) (h79 : P_79.left R) :
+    IsDedekindFiniteMonoid (Module.End R E) := by
   let A := Module.End R E
   let Δ := QCNonIBN.singularIdeal R E
   let Q := A ⧸ Δ
@@ -50,18 +52,22 @@ theorem T_101989_left (h79 : P_79.left R) : P_42 R := by
     (P_14.symmetric_iff Q).mp (InjectiveEndQuotient.regular hι.injective_module)
   let : IsStablyFiniteRing Q := (P_42.symmetric_iff Q).mpr
     (FPFHullInvariant.isStablyFiniteRing_of_full_abelian hreg he hab hfull)
-  have hdf : IsDedekindFiniteMonoid A := by
-    refine ⟨fun {a b} hab => ?_⟩
-    have hab' : π a * π b = 1 := by rw [← map_mul, hab, map_one]
-    have hba' := mul_eq_one_comm.mp hab'
-    apply eq_one_of_isIdempotentElem_of_sub_one_mem_jacobson
-    · change (b * a) * (b * a) = b * a
-      rw [mul_assoc, ← mul_assoc a, hab, one_mul]
-    · rw [← InjectiveEndQuotient.singular_eq_jacobson hι.injective_module]
-      apply Ideal.Quotient.eq_zero_iff_mem.mp
-      change π (b * a - 1) = 0
-      rw [map_sub, map_mul, hba', map_one, sub_self]
-  exact InjectiveStablyFinite.isStablyFiniteRing_of_modDF hι (modDF_of_end hdf)
+  refine ⟨fun {a b} hab => ?_⟩
+  have hab' : π a * π b = 1 := by rw [← map_mul, hab, map_one]
+  have hba' := mul_eq_one_comm.mp hab'
+  apply eq_one_of_isIdempotentElem_of_sub_one_mem_jacobson
+  · change (b * a) * (b * a) = b * a
+    rw [mul_assoc, ← mul_assoc a, hab, one_mul]
+  · rw [← InjectiveEndQuotient.singular_eq_jacobson hι.injective_module]
+    apply Ideal.Quotient.eq_zero_iff_mem.mp
+    change π (b * a - 1) = 0
+    rw [map_sub, map_mul, hba', map_one, sub_self]
+
+/-- Left-handed formulation of stable finiteness of FPF rings. -/
+theorem T_101989_left (h79 : P_79.left R) : P_42 R := by
+  obtain ⟨E, _, _, ι, hι⟩ := exists_isInjectiveHull (R := R) R
+  exact InjectiveStablyFinite.isStablyFiniteRing_of_modDF hι
+    (modDF_of_end (FPFHullInvariant.hull_dedekindFinite hι h79))
 
 /-- A right FPF ring is stably finite. -/
 @[dart_ring_theorem]

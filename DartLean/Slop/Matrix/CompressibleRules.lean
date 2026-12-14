@@ -22,8 +22,7 @@ namespace DartLean
 
 /-! # Sufficient conditions for compressibility (`PROP_000144`)
 
-Shared lemmas for `T_100400` (top simple ⟹ compressible), `T_100401` (Bezout + ACCP ⟹
-compressible) and `T_100402` (PCI ⟹ compressible).
+Shared lemmas for compressibility of top-simple rings, principal ideal rings and PCI rings.
 
 * `cornerCenter_eq_centerCorner_of_sum` — the **Morita step**, with no semiprimeness: if a central
   element `u` with `e * u = e` lies in `R e R` (`u = ∑ aᵢ e bᵢ`), then `Z(eRe) = e Z(R) e`.  For
@@ -226,7 +225,7 @@ theorem isNoetherianRing_of_isBezout_of_wellFoundedGT [IsBezout R]
   rw [← hPeq]
   exact hP.fg
 
-/-- **A left principal ideal ring is compressible** (T_100401, left-handed core). -/
+/-- A left principal ideal ring is compressible. -/
 theorem p144_of_isPrincipalIdealRing [IsPrincipalIdealRing R] : P_144 R := by
   intro e he
   set T : Ideal R := Submodule.span R (Set.range (e * ·)) with hTdef
