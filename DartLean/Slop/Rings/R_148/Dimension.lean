@@ -112,12 +112,6 @@ theorem isFlat_right :
   rw [MulOpposite.unop_op, ← SkewPolynomial.monomial_zero_left,
     SkewPolynomial.X_pow_mul_monomial, zero_add, phi_iterate_phiInv]
 
-/-- **`weakGlobalDim R_148ᵐᵒᵖ = ⊤`** (right weak global dimension). -/
-theorem weakGlobalDim_op_eq_top : weakGlobalDim R_148ᵐᵒᵖ = ⊤ := by
-  have h := weakGlobalDim_le_of_retract inclOp retrOp retrOp_inclOp isFlat_right
-  rw [R_158_weakGlobalDim_eq] at h
-  exact top_le_iff.mp h
-
 end R_148
 
 /-- **`DIM_000001` for `RING_000148`: classical Krull dimension `∞`.**  The constant-coefficient

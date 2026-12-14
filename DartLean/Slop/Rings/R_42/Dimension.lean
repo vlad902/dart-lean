@@ -47,38 +47,6 @@ noncomputable def tailVal : Tail k →ₗ[PowerSeries k] PowerSeries k where
 theorem weakGlobalDim_lam_eq_top : weakGlobalDim (Lam k) = ⊤ :=
   GlobalDimNonReduced.weakGlobalDim_tsze_eq_top (tailVal (k := k)) (m := Tail.mk 1) rfl
 
-open MulOpposite in
-/-- **Right loop**: `y R = k y ≅ R ⧸ J` is a right direct summand of `J` (via the constant term of
-the `y`-coefficient), and `y ∉ J y`. -/
-theorem weakGlobalDim_lam_op_eq_top : weakGlobalDim (Lam k)ᵐᵒᵖ = ⊤ := by
-  let χ₀ : Lam k →+* k := PowerSeries.constantCoeff.comp GlobalDimNonReduced.tszeFst
-  let χ : (Lam k)ᵐᵒᵖ →+* k := χ₀.fromOpposite fun _ _ => Commute.all _ _
-  have hχ : ∀ a, χ a = PowerSeries.constantCoeff (unop a).fst := fun _ => rfl
-  refine GlobalDimNonReduced.weakGlobalDim_eq_top_of_loop_char' χ
-    (fun c => ⟨op (pair (PowerSeries.C c) 0), by simp [hχ]⟩) (v := op (yElt k))
-    (by simp [hχ, yElt]) (fun a ha => ?_) (fun a ha h => ?_)
-    ⟨⟨fun x => PowerSeries.constantCoeff (unop x.val).snd.val,
-      map_zero (PowerSeries.constantCoeff (R := k))⟩,
-      fun x y => map_add (PowerSeries.constantCoeff (R := k)) (unop x.val).snd.val
-        (unop y.val).snd.val⟩ (fun r x => ?_) ?_
-  · rw [hχ] at ha
-    change op (yElt k * unop a) = 0
-    rw [← pair_fst_snd (unop a), yElt, pair_mul]
-    simp [ha]
-  · rw [hχ] at ha
-    have h' : unop a * yElt k = yElt k := congrArg unop h
-    rw [← pair_fst_snd (unop a), yElt, pair_mul, pair_inj] at h'
-    have := congrArg PowerSeries.constantCoeff h'.2
-    simp [ha] at this
-  · obtain ⟨x, hx⟩ := x
-    have hx' : PowerSeries.constantCoeff (unop x).fst = 0 := hx
-    change PowerSeries.constantCoeff (unop x * unop r).snd.val =
-      PowerSeries.constantCoeff (unop r).fst * PowerSeries.constantCoeff (unop x).snd.val
-    rw [← pair_fst_snd (unop x), ← pair_fst_snd (unop r), pair_mul, snd_val_pair]
-    simp [hx', mul_comm]
-  · change PowerSeries.constantCoeff (yElt k).snd.val = 1
-    simp [yElt]
-
 end R_42
 
 /-- **`DIM_000005` for `RING_000042`: weak global dimension `∞`.**  `R = k[[x]] ⋉ k[[x]]y`, and
