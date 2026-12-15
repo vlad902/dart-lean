@@ -33,7 +33,8 @@ private theorem eq_zero_of_mul_proj_eq_zero {M : Set A}
   rw [heq, H.hatRank_toHat, H.rank_proj hP.one_sub, H.dim.one_sub hP, hD] at h
   linarith
 
-private theorem commute_toHat_algebraMap (t : ℂ) (x : H.Hat) :
+/-- Complex scalars from the original C*-algebra remain central in the rank completion. -/
+theorem commute_toHat_algebraMap (t : ℂ) (x : H.Hat) :
     Commute (H.toHat (algebraMap ℂ A t)) x := by
   change H.toHat (algebraMap ℂ A t) * x = x * H.toHat (algebraMap ℂ A t)
   induction x using Completion.induction_on with
