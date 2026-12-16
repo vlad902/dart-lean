@@ -19,6 +19,9 @@ degree, but not `t` as a whole.
 * **Units** (`SUB_2`): `t` is a unit iff its constant coefficient is a unit of `R_222`
   (`PowerSeries.isUnit_iff_constantCoeff`, valid over any ring), iff every `tᵢᵢ` has nonzero
   constant term.
+* **Nilpotents** (`SUB_3`): the diagonal vanishes, and there is a uniform length at which all
+  weighted sums over strictly increasing chains vanish. The weight of a chain is the product
+  of the entries along it.
 * **Idempotents** (`SUB_4`): exactly the conjugates `u e u⁻¹` (`u ∈ R_223ˣ`) of the constant
   idempotents `e ∈ R_222` (described in `R_222_idempotents_eq`).  For an idempotent `f` with
   constant term `e`, `f - e ∈ J`, and `u = e f + (1 - e)(1 - f)` has constant term `1` (a unit)
@@ -127,6 +130,48 @@ theorem mem_primeRadical_of_InL {f : R_223} (hf : InL f) : f ∈ primeRadical R_
 noncomputable def evalDiag (m : ℕ) : R_223 →+* ℚ⟦X⟧ := (Pi.evalRingHom _ m).comp Dim.diagHom
 
 theorem evalDiag_apply (m : ℕ) (t : R_223) : evalDiag m t = ent t m m := rfl
+
+/-- Sum of products of entries along strictly increasing chains of length `n` from `i` to `j`. -/
+noncomputable def chainSum (f : R_223) : ℕ → ℕ → ℕ → ℚ⟦X⟧
+  | 0, i, j => if i = j then 1 else 0
+  | n + 1, i, j => ∑ k ∈ Finset.Ico i j, chainSum f n i k * ent f k j
+
+/-- In the absence of diagonal entries, each entry of a power is the corresponding chain sum. -/
+theorem ent_pow_eq_chainSum (f : R_223) (hdiag : ∀ i, ent f i i = 0) (n i j : ℕ) :
+    ent (f ^ n) i j = chainSum f n i j := by
+  induction n generalizing i j with
+  | zero => rw [pow_zero, ent_one, chainSum]
+  | succ n ih =>
+    rw [pow_succ, ent_mul, chainSum]
+    simp_rw [← ih]
+    symm
+    apply Finset.sum_subset
+    · intro k hk
+      rw [Finset.mem_Ico] at hk
+      exact Finset.mem_range.mpr (by omega)
+    · intro k hk hki
+      rw [Finset.mem_range] at hk
+      rw [Finset.mem_Ico] at hki
+      by_cases h : k < i
+      · rw [ent_eq_zero_of_lt _ h, zero_mul]
+      · have : k = j := by omega
+        subst k
+        rw [hdiag, mul_zero]
+
+theorem isNilpotent_iff_chainSum (f : R_223) :
+    IsNilpotent f ↔ (∀ i, ent f i i = 0) ∧ ∃ n > 0, ∀ i j, chainSum f n i j = 0 := by
+  constructor
+  · intro hf
+    have hdiag : ∀ i, ent f i i = 0 := fun i =>
+      isNilpotent_iff_eq_zero.mp (hf.map (evalDiag i))
+    obtain ⟨n, hn⟩ := hf
+    have hnpos : 0 < n := Nat.pos_of_ne_zero fun h => by
+      subst n
+      simp at hn
+    exact ⟨hdiag, n, hnpos, fun i j => by
+      rw [← ent_pow_eq_chainSum f hdiag, hn, ent_zero]⟩
+  · rintro ⟨hdiag, n, _, hn⟩
+    exact ⟨n, ent_ext fun i j => by rw [ent_pow_eq_chainSum f hdiag, hn, ent_zero]⟩
 
 /-- Elements with infinitely many nonzero rows. -/
 def InfRows (f : R_223) : Prop := ∀ n, ∃ i, n ≤ i ∧ ∃ j, ent f i j ≠ 0
@@ -348,6 +393,13 @@ nonzero constant term. -/
 @[dart_ring_fact]
 theorem R_223_units_eq : units R_223 = {f | ∀ i, constantCoeff (ent f i i) ≠ 0} :=
   Set.ext fun f => isUnit_iff f
+
+/-- The nilpotents are the zero-diagonal matrices whose chain sums vanish at a common length. -/
+@[dart_ring_fact]
+theorem R_223_nilpotents_eq :
+    nilpotents R_223 =
+      {f | (∀ i, ent f i i = 0) ∧ ∃ n > 0, ∀ i j, chainSum f n i j = 0} :=
+  Set.ext isNilpotent_iff_chainSum
 
 /-- `SUBSET_000004` for `RING_000223`: the idempotents are the conjugates (by units of `R_223`) of
 the constant idempotents of `R_222`. -/

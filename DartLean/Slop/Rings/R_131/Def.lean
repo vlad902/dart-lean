@@ -21,6 +21,9 @@ namespace DartLean
 
 /-! # DART `RING_000131`: a Noetherian domain that is not N-1
 
+Source: M. Hochster, *Non-openness of loci in Noetherian rings*, Duke Math. J. 40 (1973),
+215–219, Example 1, p. 217.
+
 DART's description: *"Let `xᵢ` be countably many indeterminates, and
 `T = ℚ[{xᵢ² ∣ i ∈ ℕ} ∪ {xᵢ³ ∣ i ∈ ℕ}]`.  Let `S₀` be the multiplicative set that is the
 intersection of complements of `(xᵢ², xᵢ³)` in `ℚ[{xᵢ ∣ i ∈ ℕ}]`, and `S = S₀ ∩ T`.  The desired

@@ -13,9 +13,10 @@ namespace DartLean
 
 /-! # Metaproperties of `P_42` (stably finite)
 
-DART records `PROP_000042` as having `MP_2` (matrix rings, `METAPROP_000002`), `MP_5`/`MP_6`
-(finite/arbitrary products, `METAPROP_000005`/`METAPROP_000006`), `MP_12` (polynomial rings,
-`METAPROP_000012`), and `MP_14` (power series rings, `METAPROP_000014`). `PROP_000042` has no
+DART records `PROP_000042` as having `MP_2` (matrix rings), `MP_3` (subrings), `MP_5`/`MP_6`
+(finite/arbitrary products), `MP_10` (centers), `MP_12` (polynomial rings), and `MP_14` (power
+series rings). The center case follows from `MP_3` via `MP_10_of_MP_3`. DART refutes `MP_4`
+(quotients) using `RR_16`, the surjection from `R_165` to `R_119`. `PROP_000042` has no
 recorded `METAPROP_000001` (Morita invariance), so `MP_2` needs a direct argument rather than the
 generic `MP_2_of_MP_1` bridge.
 
@@ -152,7 +153,7 @@ theorem MP_15_P_42 : MP_15 P_42 :=
 
 /-! ### Subrings (`MP_3`) — **TRUE**, and quotients (`MP_4`) — **FALSE** -/
 
-/-- **Subrings** (`MP_3`).  DART-unrecorded (`METAPROP_000003` has no record for `PROP_000042`).
+/-- **Subrings** (`MP_3`). DART cites Lam, *Lectures on Modules and Rings*, Proposition 1.9.
 
 Free: Mathlib's `IsStablyFiniteRing` is inherited by
 every subsemiring (the low-priority `SubsemiringClass` instance in `Mathlib/Data/Matrix/Mul.lean`,
