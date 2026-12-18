@@ -122,8 +122,7 @@ theorem p94_left_of_uniformFactors (hACC : P_89.left R) (hACCr : P_89.right R)
       have hi := lC.get_mem i
       let hei := hcomplete.idem (some i)
       have hr : P_89.right hei.Corner :=
-        P_89.well_defined (RingRelationMeta.cornerOp hei).symm
-          (MP_7_P_89 (RingRelationMeta.idemOp hei) hACCr)
+        RingProperty.right_corner_of_MP_7 MP_7_P_89 hei hACCr
       exact hUniform (MP_7_P_89 hei hACC) hr
         (AbelianCSMinimalFactor.left_corner_of_MP_100001 MP_100001_P_106 hei (hec (some i)) hIN)
         (uniform_centralCorner hei (hprim _ (hC.subset hi)).ne_zero (hec (some i))

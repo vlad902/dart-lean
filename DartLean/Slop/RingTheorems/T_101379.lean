@@ -72,8 +72,7 @@ theorem main (h104 : P_104.left R) (h25 : P_25 R) (h176 : P_176.right R) :
         (by rw [Ideal.span_singleton_one]; exact le_top)
         (by rw [Ideal.span_singleton_one]; exact le_top)
     have h176C : P_176.right (hco.idem i).Corner :=
-      P_176.well_defined (opCornerEquiv' he (RingRelationMeta.idemOp he)).symm
-        (MP_7_P_176 (RingRelationMeta.idemOp he) h176)
+      RingProperty.right_corner_of_MP_7 MP_7_P_176 he h176
     have h88 : P_88.right (hco.idem i).Corner := T_100363 ⟨hlocC, h176C⟩
     exact ⟨h88, ChainACCP.P_66_left h76 h88⟩
   exact ⟨PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_88 _ E fun i => (hfac i).1,

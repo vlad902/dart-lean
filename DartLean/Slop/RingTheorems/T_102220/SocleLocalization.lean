@@ -1,10 +1,11 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102220.Graph
+public import DartLean.Slop.FPF.FPFHullUnitAssembly
 public import DartLean.Slop.Localization.GoldieQuotient
 public import DartLean.Slop.Localization.HereditaryOre
 public import DartLean.Slop.RingTheorems.T_100122
-public import DartLean.Slop.RingTheorems.T_102219.Orders
+public import DartLean.Slop.Localization.SimpleArtinianOrders
 public import DartLean.Slop.RingTheorems.T_214
 public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.ChainConditions.Semiperfect

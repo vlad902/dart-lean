@@ -25,7 +25,7 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-private theorem orth_span_of_sqFree_central {e f : R} (he : IsIdempotentElem e)
+theorem orth_span_of_sqFree_central {e f : R} (he : IsIdempotentElem e)
     (hc : e ∈ Set.center R) (hf : IsIdempotentElem f) (hfe : f * e = f)
     (hsq : SqFree (Ideal.span {e})) :
     Orth (Ideal.span {f}) (Ideal.span {1 - f}) := by

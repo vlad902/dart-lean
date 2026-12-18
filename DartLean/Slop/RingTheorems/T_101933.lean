@@ -31,11 +31,11 @@ done in `R` itself, measuring "smallness" modulo `C`, so no quotient ring is nee
 4. *Return*: `J^k ⊆ C ⊆ C (k+1)` forces `S (k+1) = S k`, and left T-nilpotence applied to
    `R / S k` forces `S k = R`, i.e. `J^k = 0`.
 
-No published source states this form: the nilpotence results of Nicholson–Yousif,
+No published source is known for this form: the nilpotence results of Nicholson–Yousif,
 *Quasi-Frobenius Rings*, Goodearl, *Ring Theory: Nonsingular Rings and Modules*,
-Dung–Huynh–Smith–Wisbauer, *Extending Modules*, and Anderson–Fuller all need a chain condition
-on annihilators.  The argument is this project's.  Right self-injectivity with left T-nilpotence
-(equivalently, left self-injectivity with right T-nilpotence) is not covered and appears open.
+Dung–Huynh–Smith–Wisbauer, *Extending Modules*, and Anderson–Fuller all assume a chain condition
+on annihilators.  The argument is this project's own.  The right self-injective, left
+T-nilpotent variant (equivalently, left self-injective with right T-nilpotence) appears open.
 -/
 
 namespace DartLean
@@ -46,7 +46,9 @@ namespace SelfInjectiveTNil
 
 variable {R : Type*} [Ring R]
 
-private theorem exists_mul_step_of_tnil {J : Ideal R}
+/-- Over a T-nilpotent ideal `J`, a property failing at `0` has a last element under right
+multiplication by `J`. -/
+theorem exists_mul_step_of_tnil {J : Ideal R}
     (hT : ∀ f : ℕ → R, (∀ i, f i ∈ J) →
       ∃ n : ℕ, (List.ofFn (fun i : Fin (n + 1) => f i)).prod = 0)
     {P : R → Prop} (hzero : ¬ P 0) {x : R} (hx : P x) :

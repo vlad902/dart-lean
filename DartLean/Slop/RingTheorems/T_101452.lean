@@ -63,8 +63,7 @@ theorem T_101452_mirror [Nontrivial R] :
   have h39 := T_114 (Or.inr (T_100284 ⟨hd, h90⟩))
   have hb := bezout_of_finite_blocks h39 hd hfpf fun he _ i hd' hfpf' hu h85' => by
     have h90' : P_90.right (he.idem i).Corner :=
-      P_90.well_defined (RingRelationMeta.cornerOp (he.idem i)).symm
-        (MP_7_P_90 (RingRelationMeta.idemOp (he.idem i)) h90)
+      RingProperty.right_corner_of_MP_7 MP_7_P_90 (he.idem i) h90
     exact bezout_of_regular_top_colons (MP_7_P_31 (he.idem i) htop) hd' hu fun _ _ h =>
       exists_regular_colon_of_dcc hd' hfpf' h85' hu h90' h
   exact ⟨distrib_of_bezout hd hb, hb⟩

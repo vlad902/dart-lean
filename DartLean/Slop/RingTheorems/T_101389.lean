@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101389.Regularity
 public import DartLean.Slop.FPF.FPFQuotientAnnihilators
-public import DartLean.Slop.RingTheorems.T_101343.QSetup
+public import DartLean.Slop.FPF.FPFQuotRing
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.Localization.GoldieQuotient
 
@@ -91,8 +91,8 @@ private theorem goldie_right_of_acc_left (h25 : P_25 R) (h79 : P_79.{u}.left R)
   have h89r := FPFRegularity.P_89_right_of_regular h79 h85 h89 hr
   obtain ⟨inst⟩ := FPFOre.P_94_right_of_P_79_left h79 h85 h89r
   let _ := inst
-  have : IsArtinianRing (QF101343.QuotRing R)ᵐᵒᵖ :=
-    QF101343.isArtinianRing_op_quotRing h79 h85 h89r
+  have : IsArtinianRing (FPFQuotRing.QuotRing R)ᵐᵒᵖ :=
+    FPFQuotRing.isArtinianRing_op_quotRing h79 h85 h89r
   have : IsArtinianRing (OreLocalization (nonZeroDivisors Rᵐᵒᵖ) Rᵐᵒᵖ) :=
     (RingEquiv.opOp (OreLocalization (nonZeroDivisors Rᵐᵒᵖ) Rᵐᵒᵖ)).symm.isArtinianRing
   exact T_116.mpr ⟨h89r, P_85_of_leftOreLocalization
@@ -103,10 +103,10 @@ private theorem acc_left_of_goldie_right (h79 : P_79.{u}.left R) (h85 : P_85.lef
   have h89 := (T_116.mp h86).1
   obtain ⟨inst⟩ := FPFOre.P_94_right_of_P_79_left h79 h85 h89
   let _ := inst
-  have : IsArtinianRing (QF101343.QuotRing R) := QF101343.isArtinianRing_quotRing h79 h85 h89
-  let φ := FaticoniQF.ιQ (R := R)
+  have : IsArtinianRing (FPFQuotRing.QuotRing R) := FPFQuotRing.isArtinianRing_quotRing h79 h85 h89
+  let φ := FPFQuotRing.ιQ (R := R)
   have he := RingEquiv.ofLeftInverse (Function.leftInverse_invFun
-    (f := φ) FaticoniQF.isRightQuot_ιQ.inj)
+    (f := φ) FPFQuotRing.isRightQuot_ιQ.inj)
   exact P_89.well_defined he.symm (MP_3_P_89 φ.range
     (DistributiveNoetherianDuo.P_89_left_of_noetherian inferInstance))
 

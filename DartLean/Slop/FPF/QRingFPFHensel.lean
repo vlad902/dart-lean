@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.FPF.CommFPFHensel
-public import DartLean.Slop.RingTheorems.T_101349.HLocalPruferStableRange
+public import DartLean.Slop.CommutativeAlgebra.HLocalPruferStableRange
 
 @[expose] public section
 

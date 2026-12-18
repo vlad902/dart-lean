@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101305
+public import DartLean.Slop.FPF.FPFLocalTrace
+public import DartLean.Slop.FPF.FPFQuasiContinuous
 public import DartLean.Slop.RingTheorems.T_180
 public import DartLean.Slop.RingProperties.P_110.Def
 public import DartLean.Slop.RingProperties.P_7.Def
@@ -28,17 +29,18 @@ every value of the map, and `z = z · 1 = 0`.
 **Lemma B** (`T101567.exists_rightAnn_split`).  If `Rx ∩ Ry = 0`, then `R/Rx ⊕ R/Ry` is faithful,
 and left FPF gives `U` with `xU = 0` and `yU = y` (i.e. `r(x) + r(y) = R`).
 
-**Proof.**  Let `A ≠ 0` be a right ideal and `J = RA`.  `R` is left CS (`T_101305` gives left
-quasi-continuous) and Abelian (`T_180`), so `J` is essential in `Re` with `e` central, and
-`A ⊆ Re = eR`.  Let `C ⊆ eR` be a right ideal with `A ∩ C = 0` and `y ∈ C`.  Each `x ∈ A`
+**Proof.**  Let `A ≠ 0` be a right ideal and `J = RA`.  `R` is left CS
+(`FPFQuasiContinuous.annSplit_of_semicommutative`) and Abelian (`T_180`),
+so `J` is essential in `Re` with `e` central, and `A ⊆ Re = eR`.
+Let `C ⊆ eR` be a right ideal with `A ∩ C = 0` and `y ∈ C`.  Each `x ∈ A`
 has `xR ∩ yR ⊆ A ∩ C = 0`, so Lemmas A and B give `U` with `xU = 0`, `yU = y`.  The set of `z`
 admitting such a `U` is a left ideal (`U₁U₂` works for a sum), so it contains `J`.  If `y ≠ 0`,
 then `Ry ⊆ Re` meets `J` in some `z = by ≠ 0`, but `z = byU = zU = 0`.  So `C = 0`, and `A` is
 essential in the summand `eR`.
 
-No published source is known beyond the left-sided criterion used in `T_101305`.  Semicommutativity
-cannot be weakened to Abelian, NI or 2-primal here.  This rule subsumes the specialization
-"semiperfect ∧ semicommutative ∧ left FPF ⟹ right CS".
+No published source is known; the proof uses only the left-sided criterion in
+`FPFQuasiContinuous`.  Semicommutativity cannot be weakened to Abelian, NI or 2-primal here.
+This rule subsumes the specialization "semiperfect ∧ semicommutative ∧ left FPF ⟹ right CS".
 -/
 
 namespace T101567
@@ -46,22 +48,6 @@ namespace T101567
 open MulOpposite
 
 variable {R : Type u} [Ring R]
-
-/-- **The FPF trace decomposition.**  If `(Fin m → R) ⧸ K` is faithful, a left FPF ring writes
-`1 = ∑ᵢ gᵢ(pᵢ)` with each `gᵢ : Rᵐ → R` linear and vanishing on `K`. -/
-theorem exists_sum_eq_one (h79 : P_79.{u}.left R) {m : ℕ} (K : Submodule R (Fin m → R))
-    (hf : FaithfulSMul R ((Fin m → R) ⧸ K)) :
-    ∃ (n : ℕ) (g : Fin n → (Fin m → R) →ₗ[R] R) (p : Fin n → Fin m → R),
-      (∀ i, ∀ k ∈ K, g i k = 0) ∧ ∑ i, g i (p i) = 1 := by
-  obtain ⟨n, f, hfs⟩ := h79 ((Fin m → R) ⧸ K) (Module.Finite.quotient R K) hf
-  obtain ⟨v, hv⟩ := hfs 1
-  choose p hp using fun i => Submodule.Quotient.mk_surjective K (v i)
-  refine ⟨n, fun i => f ∘ₗ LinearMap.single R (fun _ => (Fin m → R) ⧸ K) i ∘ₗ K.mkQ, p,
-    fun i k hk => ?_, ?_⟩
-  · simp [(Submodule.Quotient.mk_eq_zero K).mpr hk]
-  · rw [← hv]
-    conv_rhs => rw [← Finset.univ_sum_single v, map_sum]
-    simp [hp]
 
 variable (h32 : P_32 R)
 include h32
@@ -89,7 +75,7 @@ theorem disjoint_left_of_disjoint_right (h79 : P_79.{u}.left R) {x y : R}
     have : s₂ * (a * x) = (s₁ + s₂) * a * x - s₁ * (b * y) := by
       rw [← hab]; noncomm_ring
     rw [this, h1, ← mul_assoc, h2]; simp
-  obtain ⟨n, g, p, hg, hsum⟩ := exists_sum_eq_one h79 K hfaith
+  obtain ⟨n, g, p, hg, hsum⟩ := FPFTrace.exists_sum_eq_one h79 K hfaith
   have key : ∀ i q, z * g i q = 0 := by
     intro i q
     have hv1 := hg i _ (Submodule.subset_span (Set.mem_insert _ _))
@@ -165,7 +151,8 @@ variable {R : Type u} [Ring R]
 theorem T_101567 : P_32 R ∧ P_79.{u}.left R → P_110.right R := by
   rintro ⟨h32, h79⟩
   have h40 : P_40 R := T_180 h32
-  have hcs : IsCSRing R := (T_101305 ⟨h79, h32⟩).1
+  have hcs : IsCSRing R :=
+    isCSRing_of_annSplit (FPFQuasiContinuous.annSplit_of_semicommutative h79 h32)
   change ∀ I : Ideal Rᵐᵒᵖ, I ≠ ⊥ →
     ∃ D : Ideal Rᵐᵒᵖ, (∃ D' : Ideal Rᵐᵒᵖ, IsCompl D D') ∧ IsEssentialIn I D
   intro I _

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.FPF.FPFNoetherianSemiprime
 public import DartLean.Slop.RingTheorems.T_100522
-public import DartLean.Slop.RingTheorems.T_101303.Prime
+public import DartLean.Slop.FPF.SemilocalFPF.PrimeProjective
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ implies left CS in a left FPF ring by `T_100522`.
 
 namespace DartLean
 
-open FPFNoetherianSemiprime T101303
+open FPFNoetherianSemiprime SemilocalFPF
 
 universe u
 

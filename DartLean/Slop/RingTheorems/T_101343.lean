@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101343.FPFNakayama
+public import DartLean.Slop.FPF.FPFQuotRing
 public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section
@@ -13,7 +14,7 @@ namespace DartLean
 
 **Source** (`T_101343/CITE.yaml`, first step only): T. G. Faticoni, *Localization in finite dimensional FPF rings*, Pacific J. Math. 134
 (1988) 79–99, Thm 4.3, Thm 4.6, Cor 4.7: such an `R` has a QF two-sided classical ring of
-quotients `Q` (formalized, left-handed, in `T_100738` and `T_100738/FaticoniQF.lean`).
+quotients `Q` (formalized, left-handed, in `T_100738` and `FPF/FPFQuotRing.lean`).
 No published source is known for the second step.
 
 **Proof of the second step** (left-handed core `P_107_left_of_FPF`, mirrored: `R` left FPF, `Q` its QF classical quotient ring,
@@ -34,13 +35,13 @@ of `Q eᵢ`, `ν` the Nakayama map `Sᵢ ≅ top(Q e_{ν i})`, and `𝒜 = {i | 
   `Sᵢ`, so `ν i ∈ 𝒜` and `i ∈ 𝒜`.  Hence `V ε = V` for `ε = ∑_{i ∈ 𝒜} eᵢ`, and `c = u ε ∈ R`
   extends `f`.
 
-The steps live in `T_101343/`: `QSetup` (the order `R ⊆ Q`), `SmallAlgebra` (idempotent and
-block lemmas), `Conductor`, `OrderBlock` (the order step) and `FPFNakayama` (the FPF and
-counting steps); the Nakayama data `(eᵢ, Sᵢ, ν)` is `exists_nakayama_data`. -/
+The steps live in `T_101343/`: `OrderBlock` (the order step) and `FPFNakayama` (the FPF and
+counting steps). The order `R ⊆ Q` is in `FPFQuotRing`, the conductor lemma in `TwoSidedOrders`,
+and the idempotent and block lemmas in `SemiprimaryTops`; the Nakayama data `(eᵢ, Sᵢ, ν)` is `exists_nakayama_data`. -/
 
 variable {R : Type u} [Ring R]
 
-open QF101343 FaticoniQF in
+open QF101343 FPFQuotRing TwoSidedSpan SemiprimaryTop TwoSidedOrder in
 /-- **Left-handed core of T_101343**: a left FPF ring of finite left uniform dimension with the
 ACC on right annihilators is left simple-injective. -/
 theorem P_107_left_of_FPF (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R) :

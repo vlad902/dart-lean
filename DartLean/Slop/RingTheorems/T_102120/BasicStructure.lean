@@ -957,7 +957,7 @@ theorem semiprimary_of_basic_case
   let : ∀ i, DivisionRing (D i) := hD
   have hc : P_20 he.Corner :=
     basicCase (MP_8_P_91 he hfull hd) (MP_7_P_24 he h24)
-      (P_176.well_defined (cornerOp he).symm (MP_7_P_176 (idemOp he) hsn))
+      (RingProperty.right_corner_of_MP_7 MP_7_P_176 he hsn)
       (P_99.well_defined (cornerOp he).symm (MP_8_P_99 (idemOp he) (span_op_eq_top hfull) hs)) E
   let : Algebra ℤ he.Corner := Ring.toIntAlgebra _
   have hmp : MP_1.{u} P_20 := MP_1_of_MP_2_and_MP_8 MP_2_P_20 MP_8_P_20

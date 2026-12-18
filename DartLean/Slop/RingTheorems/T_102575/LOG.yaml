@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,157)
+hyps: ring_deduced("has",0,9) AND ring_deduced("has",2,104)
+readable: ring is prime AND ring is distributive on the left ===> ring is UGP ring on
+  the left
+symmetric: false
+variety: 0

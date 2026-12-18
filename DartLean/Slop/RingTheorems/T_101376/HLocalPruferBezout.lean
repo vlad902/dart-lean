@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101349.HLocalPruferStableRange
+public import DartLean.Slop.CommutativeAlgebra.HLocalPruferStableRange
 
 @[expose] public section
 

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Distributive.SymmetricDistributiveACCP
-public import DartLean.Slop.RingTheorems.T_101612.Saturation
+public import DartLean.Slop.Distributive.Saturation
 public import DartLean.Slop.Distributive.DistributiveNilpotents
 
 @[expose] public section

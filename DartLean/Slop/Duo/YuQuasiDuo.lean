@@ -281,6 +281,46 @@ theorem P_31_and_P_97_left_iff_P_148_left (hqd : P_96.left R) :
   ⟨fun h => P_148_left_of_P_96_left_of_P_31 hqd h.1 h.2,
     fun h => ⟨P_31_of_P_96_left_of_P_148_left hqd h, T_388_mirror h⟩⟩
 
+open MulOpposite in
+/-- If the Jacobson quotient is regular, a finite family in a maximal right ideal
+has a common left annihilator modulo the Jacobson radical outside that maximal ideal. -/
+theorem exists_mul_mem_jacobson_of_P_31 (hqd : P_96.left R) (h31 : P_31 R)
+    {M : Ideal Rᵐᵒᵖ} (hM : M.IsMaximal) (F : Finset R)
+    (hF : ∀ b ∈ F, op b ∈ M) :
+    ∃ a : R, op a ∉ M ∧ ∀ b ∈ F, a * b ∈ Ring.jacobson R := by
+  classical
+  let π := Ideal.Quotient.mk (Ring.jacobson R)
+  have hred : IsReduced (R ⧸ Ring.jacobson R) :=
+    YuQD.isReduced_quotient_jacobson_of_P_96_left hqd
+  induction F using Finset.induction_on with
+  | empty => exact ⟨1, fun h => hM.ne_top (M.eq_top_of_isUnit_mem h isUnit_one), by simp⟩
+  | @insert b F hb ih =>
+    obtain ⟨a, ha, haF⟩ := ih (fun c hc => hF c (Finset.mem_insert_of_mem hc))
+    obtain ⟨q, hq⟩ := h31 (π b)
+    obtain ⟨v, rfl⟩ := Ideal.Quotient.mk_surjective q
+    let d := b * v
+    have hdb : π d * π b = π b := by rw [show π d = π b * π v from map_mul _ _ _]; exact hq.symm
+    have hd : π d * π d = π d := by
+      calc
+        π d * π d = π d * (π b * π v) := by rw [map_mul π b v]
+        _ = π d * π b * π v := (mul_assoc _ _ _).symm
+        _ = π d := by rw [hdb, map_mul π b v]
+    have hdM : op d ∈ M := M.mul_mem_left (op v) (hF b (Finset.mem_insert_self _ _))
+    refine ⟨(1 - d) * a, ?_, ?_⟩
+    · intro h
+      have h' : op (d * a) ∈ M := M.mul_mem_left (op a) hdM
+      have hsum : (1 - d) * a + d * a = a := by noncomm_ring
+      exact ha (by simpa only [← op_add, hsum] using M.add_mem h h')
+    · intro c hc
+      rcases Finset.mem_insert.mp hc with rfl | hc
+      · apply Ideal.Quotient.eq_zero_iff_mem.mp
+        rw [show (1 - d) * a * c = a * c - d * a * c by noncomm_ring]
+        rw [map_sub, map_mul, map_mul, map_mul,
+          IsIdempotentElem.mul_comm_of_isReduced hd (π a), mul_assoc, hdb, sub_self]
+      · rw [mul_assoc]
+        exact (Ring.jacobson R).mul_mem_left _ (haF c hc)
+
+
 end YuQD
 
 end DartLean

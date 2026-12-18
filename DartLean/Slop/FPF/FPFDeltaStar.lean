@@ -13,16 +13,16 @@ universe u
 
 namespace DartLean
 
-/-! # Faticoni's embedding theorem for FPF rings (Theorem Δ\*)
+/-! # Faticoni's embedding theorem for FPF rings
 
-Everything is stated in this repo's left-handed convention:
+Everything is stated in the left-handed convention:
 "FPF" is `P_79.left` (every f.g. faithful *left* module is a generator) and `E` is an injective
 hull of `R` as a *left* module over itself.
 
 Source: T. G. Faticoni, *Localization in finite dimensional FPF rings*, Pacific J. Math. 134
 (1988) 79–99, Lemma 2.1(b) and Theorem 2.6 ("if `R` is right FPF of finite right uniform
-dimension, every f.g. submodule of `E(R_R)` embeds in `R`").  Here in the generalized form
-**Theorem Δ\***: finite uniform dimension of `R` is replaced by
+dimension, every f.g. submodule of `E(R_R)` embeds in `R`").  Here in generalized form:
+finite uniform dimension of `R` is replaced by
 the hypothesis (FD) that *some* f.g. faithful module has finite uniform dimension; the submodule
 `X ⊆ E` must have finite uniform dimension.
 
@@ -35,26 +35,25 @@ the hypothesis (FD) that *some* f.g. faithful module has finite uniform dimensio
   singular for maps `γᵢ : ∏ₖ Vₖ → T` (finitely many uniform `Vₖ`), then `ψ ∘ γᵢ` is injective on
   some `Vₖ` for some `i`.
 * `MixedFor ι L` — Faticoni's mixed-projection hypothesis (Cor. 2.10) on a left ideal `L`;
-  `base`/`main` embed into any such `L`, and `mixedFor_top` gives Theorem Δ\* (`L = ⊤`).
+  `base`/`main` embed into any such `L`, and `mixedFor_top` gives the case `L = ⊤`.
 * `HasUniformFaithfulData R` — the (FD) data: finitely many f.g. uniform-or-zero modules whose
   product is faithful.  `hasUniformFaithfulData_of_faithful` produces it from any f.g. faithful
   module of finite uniform dimension, and `hasUniformFaithfulData_of_P_85` from `P_85.left R`.
-* `exists_ker_le` — **Theorem Δ\*, relative form**: over a left FPF ring with (FD), for `E`
+* `exists_ker_le` — relative form: over a left FPF ring with (FD), for `E`
   injective containing `R` essentially (via `ι`), every `h : X → E` from a f.g. module whose
   range has finite uniform dimension factors injectively through `R`: some `γ : X → R` has
   `ker γ ≤ ker h`.
-* `deltaStar` — **Theorem Δ\***: an injective `h : X ↪ E` with `X` f.g. of finite uniform
+* `deltaStar` — an injective `h : X ↪ E` with `X` f.g. of finite uniform
   dimension gives an embedding `X ↪ R`.
 * `exists_injective_of_isEssential` — the essential-extension form: a f.g. module `M` of finite
   uniform dimension containing `R` essentially embeds in `R`.  `faticoni` is the case
   (FD) = `P_85.left R` (Faticoni 1988, Thm 2.6).
 * `exists_pushout`, `injective_of_forall_retraction` — Baer's criterion without injective hulls:
   `R` is left self-injective as soon as every f.g. essential extension `R ↪ M` retracts.
-* `injective_of_P_83` (**Theorem Ψ**) and `injective_of_P_95` (**Theorem Φ**, strengthened to
-  self-injectivity) — left FPF ∧ finite left uniform dimension ∧ (left co-Hopfian, resp. left
-  P-injective) ⟹ left self-injective.
+* `injective_of_P_83` and `injective_of_P_95` — left FPF ∧ finite left uniform dimension ∧
+  (left co-Hopfian, resp. left P-injective) ⟹ left self-injective.
 
-## Proof of Theorem Δ\* (no decomposition of `E`)
+## Proof of the embedding theorem (no decomposition of `E`)
 
 Faticoni decomposes `E` into indecomposable injectives and changes complements one summand at a
 time.  We only decompose the injective hull `A` of `X` inside `E`, and keep, instead of a
@@ -108,7 +107,7 @@ theorem isEssential_finset_inf {M ι : Type*} [AddCommGroup M] [Module R M] (s :
     (N : ι → Submodule R M) (h : ∀ i ∈ s, IsEssential (N i)) : IsEssential (s.inf N) :=
   Finset.inf_induction isEssential_top (fun _ h₁ _ h₂ => essential_inf h₁ h₂) h
 
-/-- **(m1) A non-injective map out of a uniform module has singular image.**  If `W` is uniform
+/-- **A non-injective map out of a uniform module has singular image.**  If `W` is uniform
 and `φ : W → Y` is not injective, then for every `w` the annihilator of `φ w` is an essential left
 ideal: for `I ≠ 0`, either `I w = 0`, or `I w` meets `ker φ ≠ 0`. -/
 theorem isEssential_ker_toSpanSingleton {W Y : Type*} [AddCommGroup W] [Module R W]
@@ -349,15 +348,15 @@ section DeltaStar
 
 variable {R : Type u} [Ring R]
 
-/-- **The (FD) data of Theorem Δ\***: finitely many f.g. modules, each uniform or zero, whose
+/-- The (FD) data: finitely many f.g. modules, each uniform or zero, whose
 product is faithful.  By `hasUniformFaithfulData_of_faithful` it exists as soon as some f.g.
-faithful module has finite uniform dimension (step 0 of Δ\*). -/
+faithful module has finite uniform dimension. -/
 def HasUniformFaithfulData (R : Type u) [Ring R] : Prop :=
   ∃ (t : ℕ) (N : Fin t → Type u) (_ : ∀ k, AddCommGroup (N k)) (_ : ∀ k, Module R (N k)),
     (∀ k, PairwiseMeet R (N k)) ∧ (∀ k, Module.Finite R (N k)) ∧
       FaithfulSMul R ((k : Fin t) → N k)
 
-/-- **Step 0 of Theorem Δ\*.**  A f.g. faithful module of finite uniform dimension yields the
+/-- A f.g. faithful module of finite uniform dimension yields the
 (FD) data: decompose its injective hull into uniform pieces and take the projections of `N`. -/
 theorem hasUniformFaithfulData_of_faithful {N : Type u} [AddCommGroup N] [Module R N]
     [Module.Finite R N] [FaithfulSMul R N] (hN : HasFiniteUniformDimension R N) :
@@ -404,8 +403,9 @@ def MixedFor (ι : R →ₗ[R] E) (L : Submodule R R) : Prop :=
 theorem mixedFor_top (ι : R →ₗ[R] E) : MixedFor ι ⊤ :=
   fun _ _ _ _ h => ⟨1, Submodule.mem_top, h⟩
 
-/-- The uniform case of Theorem Δ\* (Faticoni's "Step 1", the "same uniform injective" trick),
-with target a left ideal `L` with `MixedFor ι L` (Faticoni Cor. 2.10; `L = ⊤` is Theorem Δ\*).
+/-- The uniform case of the embedding theorem (Faticoni's "Step 1", the "same uniform injective"
+trick), with target a left ideal `L` with `MixedFor ι L` (Faticoni Cor. 2.10; `L = ⊤` gives
+`deltaStar`).
 `A ≤ E` is uniform and injective, `B` is disjoint from `A`, and `h : X → E` lands in `A`.  Then
 some `γ : X → L` has `ker γ ≤ ker h` and image (inside `E`) disjoint from `B`.  The FPF generator
 `F : Wⁿ ↠ R` produces maps `W → L` through right multiplication by the `ℓ ∈ L` that `MixedFor`
@@ -567,8 +567,8 @@ theorem base (hfpf : P_79.{u}.left R) {t : ℕ} (N : Fin t → Type u) [∀ k, A
     · rintro _ ⟨n, rfl⟩
       exact (ψ (τ (σ' n))).property
 
-/-- **The induction of Theorem Δ\*** (on the length of independent chains in `A`), with target a
-left ideal `L` with `MixedFor ι L`. -/
+/-- The induction step for the embedding theorem (on the length of independent chains in `A`),
+with target a left ideal `L` with `MixedFor ι L`. -/
 theorem main (hfpf : P_79.{u}.left R) {t : ℕ} (N : Fin t → Type u) [∀ k, AddCommGroup (N k)]
     [∀ k, Module R (N k)] (hNpm : ∀ k, PairwiseMeet R (N k))
     (hNfin : ∀ k, Module.Finite R (N k)) (hNfaith : FaithfulSMul R ((k : Fin t) → N k))
@@ -648,9 +648,9 @@ theorem main (hfpf : P_79.{u}.left R) {t : ℕ} (N : Fin t → Type u) [∀ k, A
         rw [Submodule.mem_bot, LinearMap.comp_apply, LinearMap.comp_apply, LinearMap.add_apply,
           h2, add_zero, hb x hB1, map_zero, map_zero]
 
-/-- **Theorem Δ\*, relative form.**  `R` left FPF with (FD); `E` injective containing `R`
-essentially via `ι`.  Every `h : X → E` from a f.g. module whose range has no independent chain
-of length `n` factors injectively through `R`: some `γ : X → R` has `ker γ ≤ ker h`. -/
+/-- Relative form.  `R` left FPF with (FD); `E` injective containing `R` essentially via `ι`.
+Every `h : X → E` from a f.g. module whose range has no independent chain of length `n` factors
+injectively through `R`: some `γ : X → R` has `ker γ ≤ ker h`. -/
 theorem exists_ker_le (hfpf : P_79.{u}.left R) (hD : HasUniformFaithfulData R)
     (hE : Module.Injective R E) {ι : R →ₗ[R] E} (hι : Function.Injective ι)
     (hess : IsEssential (LinearMap.range ι)) {X : Type u} [AddCommGroup X] [Module R X]
@@ -663,10 +663,9 @@ theorem exists_ker_le (hfpf : P_79.{u}.left R) (hD : HasUniformFaithfulData R)
     (fun hc => hn (hc.of_isEssentialIn hXA)) disjoint_bot_right X inferInstance h hXA.le
   exact ⟨Submodule.subtype ⊤ ∘ₗ γ, fun x hx => hγ x (Subtype.ext hx)⟩
 
-/-- **Theorem Δ\*** (Faticoni 1988 Thm 2.6 when (FD) comes from
-`R`).  Over a left FPF ring with (FD), every f.g. submodule of finite uniform dimension of an
-injective hull of `R` embeds in `R`.  (`h : X ↪ E` is the submodule; `E` need only be injective
-with `ι(R)` essential.) -/
+/-- The embedding theorem (Faticoni 1988 Thm 2.6 when (FD) comes from `R`).  Over a left FPF ring
+with (FD), every f.g. submodule of finite uniform dimension of an injective hull of `R` embeds
+in `R`.  (`h : X ↪ E` is the submodule; `E` need only be injective with `ι(R)` essential.) -/
 theorem deltaStar (hfpf : P_79.{u}.left R) (hD : HasUniformFaithfulData R)
     (hE : Module.Injective R E) {ι : R →ₗ[R] E} (hι : Function.Injective ι)
     (hess : IsEssential (LinearMap.range ι)) {X : Type u} [AddCommGroup X] [Module R X]
@@ -677,9 +676,9 @@ theorem deltaStar (hfpf : P_79.{u}.left R) (hD : HasUniformFaithfulData R)
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
   exact fun x hx => hh (by rw [hγ x hx, map_zero])
 
-/-- **Theorem Δ\*, essential-extension form** (no injective hull in the statement).  Over a left
-FPF ring with (FD), every f.g. module `M` of finite uniform dimension containing `R` essentially
-(via an injective `j : R → M`) embeds in `R`. -/
+/-- Essential-extension form of the embedding theorem (no injective hull in the statement).  Over
+a left FPF ring with (FD), every f.g. module `M` of finite uniform dimension containing `R`
+essentially (via an injective `j : R → M`) embeds in `R`. -/
 theorem exists_injective_of_isEssential (hfpf : P_79.{u}.left R) (hD : HasUniformFaithfulData R)
     {M : Type u} [AddCommGroup M] [Module R M] [Module.Finite R M]
     (hM : HasFiniteUniformDimension R M) {j : R →ₗ[R] M} (hj : Function.Injective j)
@@ -811,8 +810,7 @@ theorem apply_eq_mul_of_injective {M : Type*} [AddCommGroup M] [Module R M] {j :
   have : j y = 0 := hθ (by rw [h1, hy, map_zero])
   exact hj (by rw [this, map_zero])
 
-/-- **Theorem Ψ**: left FPF ∧ finite left uniform
-dimension ∧ left co-Hopfian ⟹ left self-injective.  Embed an essential extension `M ⊇ R` in `R`
+/-- Left FPF ∧ finite left uniform dimension ∧ left co-Hopfian ⟹ left self-injective.  Embed an essential extension `M ⊇ R` in `R`
 (`faticoni`); `x = θ (j 1)` has zero left annihilator, hence is a unit, and `θ · x⁻¹` retracts. -/
 theorem injective_of_P_83 (hfpf : P_79.{u}.left R) (h85 : P_85.left R) (h83 : P_83.left R) :
     Module.Injective R R := by
@@ -824,8 +822,8 @@ theorem injective_of_P_83 (hfpf : P_79.{u}.left R) (h85 : P_85.left R) (h83 : P_
   rw [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply, h1, ← hu, smul_eq_mul, mul_assoc,
     Units.mul_inv, mul_one]
 
-/-- **Theorem Φ, strengthened**: left FPF ∧ finite
-left uniform dimension ∧ left P-injective ⟹ left self-injective.  As in Ψ, but `x = θ (j 1)`
+/-- Left FPF ∧ finite left uniform dimension ∧ left P-injective ⟹ left self-injective,
+strengthening the co-Hopfian case.  As in `injective_of_P_83`, but `x = θ (j 1)`
 with zero left annihilator only has a right inverse `x d = 1` (P-injectivity at `R x`), which
 already makes `θ · d` a retraction. -/
 theorem injective_of_P_95 (hfpf : P_79.{u}.left R) (h85 : P_85.left R) (h95 : P_95.left R) :
@@ -839,6 +837,23 @@ theorem injective_of_P_95 (hfpf : P_79.{u}.left R) (h85 : P_85.left R) (h95 : P_
     mul_one]
 
 end Baer
+
+/-- **Faticoni 1988, Cor. 2.10 for `X = R`** (left-handed).  Over a left FPF ring of finite left
+uniform dimension, with `E` injective containing `R` essentially via `ι`, `R` embeds in every
+left ideal `L` with mixed projections (`MixedFor ι L`). -/
+theorem exists_injective_of_mixedFor {R E : Type u} [Ring R] [AddCommGroup E] [Module R E]
+    (hfpf : P_79.{u}.left R) (h85 : P_85.left R)
+    (hE : Module.Injective R E) {ι : R →ₗ[R] E} (hι : Function.Injective ι)
+    (hess : IsEssential (LinearMap.range ι)) {L : Submodule R R} (hmix : MixedFor ι L) :
+    ∃ γ : R →ₗ[R] L, Function.Injective γ := by
+  obtain ⟨t, N, _, _, hNpm, hNfin, hNfaith⟩ := hasUniformFaithfulData_of_P_85 h85
+  obtain ⟨A, hXA, -, -, hAinj⟩ := exists_isCompl_isEssentialIn_of_injective hE (LinearMap.range ι)
+  obtain ⟨γ, hγ, -⟩ := main hfpf N hNpm hNfin hNfaith hι hess hmix ((udim R R).toNat + 1) A ⊥ hAinj
+    (fun hc => not_hasIndepChain_range (M := R) h85 hι (hc.of_isEssentialIn hXA))
+    disjoint_bot_right R inferInstance ι hXA.le
+  refine ⟨γ, ?_⟩
+  rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
+  exact fun x hx => hι (by rw [hγ x hx, map_zero])
 
 end FPFDeltaStar
 

@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100518
+public import DartLean.RingProperties.P_41.Def
+public import DartLean.Slop.Injectivity.FIInjectiveDedekindFinite
 public import DartLean.Slop.RingProperties.P_110.Def
 import DartLean.Slop.RingProperties.P_7.Def
 import DartLean.Slop.RingTheorems.T_460
@@ -11,7 +12,7 @@ namespace DartLean
 
 /-! # Left FI-injective, right CS rings are Dedekind finite
 
-The shift argument of `T_100518` only requires that no nonzero principal
+The shift argument only requires that no nonzero principal
 right ideal disjoint from a right ideal `I` be killed by all left
 annihilators of `I`. Right CS gives a summand `eR` in which `I` is
 essential. The principal ideal is disjoint from `eR`, so multiplication

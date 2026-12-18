@@ -3,7 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import Mathlib.RingTheory.Localization.FractionRing
 public import Mathlib.RingTheory.Localization.Integer
-public import DartLean.Slop.RingTheorems.T_101512.KrullSections
+public import DartLean.Slop.CommutativeAlgebra.KrullSections
 public import DartLean.Slop.RingProperties.P_138.Def
 public import DartLean.Slop.CommutativeAlgebra.FiniteIntegralClosureOfLocal
 public import TauCeti.RingTheory.Etale.IntegralClosure

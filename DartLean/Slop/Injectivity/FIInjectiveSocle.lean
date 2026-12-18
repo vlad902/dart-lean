@@ -54,6 +54,19 @@ theorem IsMinElem.eq_zero {n y : R} (hn : IsMinElem n) (hny : n * y ≠ 0) {r : 
   obtain ⟨u, hu⟩ := hn r h
   exact hny (by rw [← hu, show u * (r * n) * y = u * (r * n * y) by noncomm_ring, hr, mul_zero])
 
+/-- A nonzero element of a minimal left ideal generates a simple left ideal. -/
+theorem IsMinElem.isSimpleModule_span {q : R} (hq : IsMinElem q) (hq0 : q ≠ 0) :
+    IsSimpleModule R (Ideal.span {q}) := by
+  rw [isSimpleModule_iff_isAtom]
+  refine ⟨by rwa [Ne, Ideal.span_singleton_eq_bot], fun N hN => ?_⟩
+  by_contra hN0
+  obtain ⟨z, hzN, hz0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hN0
+  obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp (hN.le hzN)
+  obtain ⟨u, hu⟩ := hq r hz0
+  refine hN.ne (le_antisymm hN.le ?_)
+  rw [Ideal.span_singleton_le_iff_mem, ← hu]
+  exact N.smul_mem u hzN
+
 /-- A nonzero element of a minimal left ideal lies in every essential left ideal. -/
 theorem IsMinElem.mem {n : R} (hn : IsMinElem n) (hn0 : n ≠ 0) {E : Ideal R}
     (hE : IsEssential E) : n ∈ E := by

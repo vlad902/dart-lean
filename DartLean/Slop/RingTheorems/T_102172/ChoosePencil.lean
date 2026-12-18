@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101512.KrullSections
+public import DartLean.Slop.CommutativeAlgebra.KrullSections
 public import Mathlib.Algebra.Polynomial.Roots
 public import TauCeti.RingTheory.Derivation.Localization
 public import TauCeti.RingTheory.Derivation.Basic

@@ -170,6 +170,39 @@ theorem singularIdeal_eq_jacobson_of_pInjective (hpi : P_95.left R) :
     fun hz => mem_singularIdeal.mpr
       (isEssential_leftAnnihilator_of_mem_jacobson_of_pInjective hpi hz)⟩
 
+/-- A finite family taken into the Jacobson radical by left multiplication by a
+nonsingular element has a nonzero common left annihilator in its principal left ideal. -/
+theorem exists_common_left_annihilator_of_mul_mem_jacobson (h95 : P_95.left R) (F : Finset R)
+    {a : R} (ha : a ∉ Ring.jacobson R) (hF : ∀ b ∈ F, a * b ∈ Ring.jacobson R) :
+    ∃ x : R, x * a ≠ 0 ∧ ∀ b ∈ F, (x * a) * b = 0 := by
+  classical
+  let A (G : Finset R) : Ideal R := leftAnnihilator ((fun b => a * b) '' (G : Set R))
+  have hess (G : Finset R) (hG : G ⊆ F) : IsEssential (A G) := by
+    induction G using Finset.induction_on with
+    | empty =>
+      have heq : A ∅ = ⊤ := by ext x; simp [A, mem_leftAnnihilator]
+      rw [heq]
+      exact isEssential_top
+    | @insert b G hb ih =>
+      have heq : A (insert b G) = leftAnnihilator {a * b} ⊓ A G := by
+        ext x
+        simp [A, mem_leftAnnihilator]
+      rw [heq]
+      exact essential_inf (isEssential_leftAnnihilator_of_mem_jacobson_of_pInjective h95
+        (hF b (hG (Finset.mem_insert_self _ _))))
+        (ih (fun c hc => hG (Finset.mem_insert_of_mem hc)))
+  by_contra hn
+  push Not at hn
+  apply ha (mem_jacobson_of_isEssential_leftAnnihilator_pInjective h95
+    ((hess F (fun _ hx => hx)).mono ?_))
+  intro x hx
+  apply mem_leftAnnihilator_singleton.mpr
+  by_contra hx0
+  obtain ⟨b, hb, hxb⟩ := hn x hx0
+  apply hxb
+  rw [mul_assoc]
+  exact mem_leftAnnihilator.mp hx _ ⟨b, hb, rfl⟩
+
 /-! ### The radical is nilpotent -/
 
 /-- **First step of Rutter's theorem** (Nicholson–Yousif, Proposition 5.15, p. 100: *"`J` is

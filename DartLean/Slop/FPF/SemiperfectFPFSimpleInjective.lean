@@ -34,10 +34,14 @@ f.g. `N ⊇ ι R` is `R d` with `x ↦ x d` injective.  Writing `ι 1 = c d`, ri
   simple-injectivity reduces to *min*-injectivity (extend `v c ↦ v` on the simple left ideal `V c`).
 * T_100543, step 2: min-injectivity, following Camillo, *How injective is a semiperfect F.P.F. ring?*,
   Comm. Algebra 17 (1989) 1951–1954.  Fix local idempotents `εᵢ` with uniform `R εᵢ`.
-  - **Camillo's condition 1** (`exists_mul_of_not_iso`): a map from `X ≤ R g` into `R e` with
-    `R g ≇ R e` is right multiplication.  (Extend to `τ : R → E(R e)`, `u = τ g`; if `u ∉ R e`,
-    `U = R e + R u` is f.g. uniform and contains `R e`, so the FPF splitting makes `U ≅ R e`, and
-    locality of `e R e` makes `U = R u` an image of `R g`.)
+  - **Camillo's conditions 1 and 2** (`exists_mul_of_not_iso_or_ker`): a map `σ` from
+    `X ≤ R g` into `R e` is right multiplication if `R g ≇ R e` (condition 1,
+    `exists_mul_of_not_iso`) or `σ` has a nonzero kernel (condition 2, Camillo p. 1953, there with
+    `g = e`).  Extend to `τ : R → E(R e)`, `u = τ g`; if `u ∉ R e`, `U = R e + R u` is f.g.
+    uniform and contains `R e`, so the FPF splitting makes `U ≅ R e`, and locality of `e R e`
+    gives `e = c y` with `y` the image of `u`, `c ∈ e R g`.  Under condition 1 this splits `R e`
+    off `R g`; under condition 2, uniformity of `R g` gives `0 ≠ s c = s' x₀` with `σ x₀ = 0`, so
+    `s e = s c y = s' x₀ y = 0` and `s c = s e c = 0`.
   - **Same type** (`exists_mul_of_le_span`): an endomorphism `σ` of `S = soc(R e)`.  Pick
     representatives `T` of the isomorphism types, `e₀ = ∑_T εₕ`, and a generator `k = e' k` of `S`
     with `e' ∈ T`.  Right FPF applied to the cyclic right module `R / (k R + (1 - e₀) R)` gives a
@@ -357,16 +361,18 @@ theorem inf_ne_bot_of_hull {A : Type u} [AddCommGroup A] [Module R A]
   rw [map_zero]
   exact congrArg Subtype.val h
 
-/-- **Camillo's condition 1** (V. Camillo, *How injective is a semiperfect F.P.F. ring?*, Comm.
-Algebra 17 (1989) 1951–1954): over a left FPF ring, presented by complete orthogonal local
-idempotents with uniform principal left ideals, a map from a left ideal `X ≤ R εⱼ` into
-`R εᵢ ≇ R εⱼ` is right multiplication. -/
-theorem exists_mul_of_not_iso (hFPF : P_79.{u}.left R) (hc : CompleteOrthogonalIdempotents ε)
-    (hloc : ∀ j, IsLocalIdempotent (ε j))
+/-- **Camillo's conditions 1 and 2** (V. Camillo, *How injective is a semiperfect F.P.F. ring?*,
+Comm. Algebra 17 (1989) 1951–1954): over a left FPF ring, presented by complete orthogonal local
+idempotents with uniform principal left ideals, a map `σ` from a left ideal `X ≤ R εⱼ` into `R εᵢ`
+is right multiplication, provided `R εᵢ ≇ R εⱼ` (condition 1) or `σ` has a nonzero kernel
+(condition 2, stated by Camillo for `j = i`; the argument works for any `j`). -/
+theorem exists_mul_of_not_iso_or_ker (hFPF : P_79.{u}.left R)
+    (hc : CompleteOrthogonalIdempotents ε) (hloc : ∀ j, IsLocalIdempotent (ε j))
     (huni : ∀ i, IsUniformSubmodule (Ideal.span {ε i} : Submodule R R)) (i j : Fin n)
-    (hnot : ¬ Nonempty (↥(Ideal.span ({ε i} : Set R)) ≃ₗ[R] ↥(Ideal.span ({ε j} : Set R))))
     (X : Ideal R) (hX : X ≤ Ideal.span {ε j}) (σ : X →ₗ[R] R)
-    (hσ : LinearMap.range σ ≤ Ideal.span {ε i}) :
+    (hσ : LinearMap.range σ ≤ Ideal.span {ε i})
+    (h : (¬ Nonempty (↥(Ideal.span ({ε i} : Set R)) ≃ₗ[R] ↥(Ideal.span ({ε j} : Set R)))) ∨
+      ∃ x₀, ∃ hx₀ : x₀ ∈ X, x₀ ≠ 0 ∧ σ ⟨x₀, hx₀⟩ = 0) :
     ∃ a : R, ∀ (x : R) (hx : x ∈ X), σ ⟨x, hx⟩ = x * a := by
   set e := ε i with he_def
   set g := ε j with hg_def
@@ -452,27 +458,67 @@ theorem exists_mul_of_not_iso (hFPF : P_79.{u}.left R) (hc : CompleteOrthogonalI
   have hA2l : e * A2 = A2 := by simp only [A2, ← mul_assoc, hei.eq]
   have hA2r : A2 * e = A2 := by simp only [A2, mul_assoc, hy]
   rcases (hloc i).mem_jacobson_or_isUnit A1 hA1l hA1r with hJ1 | ⟨b, -, -, -, hb⟩
-  · rcases (hloc i).mem_jacobson_or_isUnit A2 hA2l hA2r with hJ2 | ⟨b, -, -, -, hb⟩
+  · rcases (hloc i).mem_jacobson_or_isUnit A2 hA2l hA2r with hJ2 | ⟨b, heb, -, -, hb⟩
     · have : e ∈ Ring.jacobson R := by rw [hA]; exact Ideal.add_mem _ hJ1 hJ2
       exact (hloc i).not_mem_jacobson this
-    · -- `R e` splits off `R g`
-      set t : R := b * e * r * g
-      have ht : t * g = t := by simp only [t, mul_assoc, hgi.eq]
-      set α : Pe →ₗ[R] ↥(Ideal.span ({g} : Set R)) := mulRightMap ht hgi
-      set β : ↥(Ideal.span ({g} : Set R)) →ₗ[R] Pe :=
-        ρ ∘ₗ LinearMap.toSpanSingleton R U Uu ∘ₗ (Ideal.span ({g} : Set R)).subtype
-      have hgUu : g • Uu = Uu := Subtype.ext (by simpa [Uu] using hgu)
-      have hβα : ∀ x, β (α x) = x := by
-        intro x
-        apply Subtype.ext
-        have h1 : (x : R) * t = ((x : R) * b * e * r) * g := by simp only [t, mul_assoc]
-        change (ρ (((x : R) * t) • Uu) : R) = x
-        rw [h1, ← smul_smul, hgUu, map_smul]
-        change (x : R) * b * e * r * y = x
-        have : (x : R) * b * e * r * y = (x : R) * (b * A2) := by simp only [A2, mul_assoc]
-        rw [this, hb]
-        exact (TauCeti.mem_span_singleton_iff_mul_eq_self hei).mp x.property
-      exact hnot (nonempty_linearEquiv_of_split (hloc i) (hloc j) α β hβα)
+    · have hgUu : g • Uu = Uu := Subtype.ext (by simpa [Uu] using hgu)
+      rcases h with hnot | ⟨x₀, hx₀X, hx₀, hσx₀⟩
+      · -- condition 1: `R e` splits off `R g`
+        set t : R := b * e * r * g
+        have ht : t * g = t := by simp only [t, mul_assoc, hgi.eq]
+        set α : Pe →ₗ[R] ↥(Ideal.span ({g} : Set R)) := mulRightMap ht hgi
+        set β : ↥(Ideal.span ({g} : Set R)) →ₗ[R] Pe :=
+          ρ ∘ₗ LinearMap.toSpanSingleton R U Uu ∘ₗ (Ideal.span ({g} : Set R)).subtype
+        have hβα : ∀ x, β (α x) = x := by
+          intro x
+          apply Subtype.ext
+          have h1 : (x : R) * t = ((x : R) * b * e * r) * g := by simp only [t, mul_assoc]
+          change (ρ (((x : R) * t) • Uu) : R) = x
+          rw [h1, ← smul_smul, hgUu, map_smul]
+          change (x : R) * b * e * r * y = x
+          have : (x : R) * b * e * r * y = (x : R) * (b * A2) := by simp only [A2, mul_assoc]
+          rw [this, hb]
+          exact (TauCeti.mem_span_singleton_iff_mul_eq_self hei).mp x.property
+        exact hnot (nonempty_linearEquiv_of_split (hloc i) (hloc j) α β hβα)
+      · -- condition 2, Camillo's annihilator argument: `c y = e` with `c ∈ e R g`, `x₀ y = 0`
+        rw [← he_def] at heb hb
+        have hgy : g * y = y := by
+          change g * (ρ Uu : R) = ρ Uu
+          rw [← smul_eq_mul, ← Submodule.coe_smul, ← map_smul, hgUu]
+        have hx₀y : x₀ * y = 0 := by
+          have hx₀u : x₀ • u = 0 := by
+            rw [← hxu x₀ hx₀X]
+            have : σ' ⟨x₀, hx₀X⟩ = 0 := Subtype.ext hσx₀
+            rw [this, map_zero]
+          have : x₀ • Uu = 0 := Subtype.ext (by simpa [Uu] using hx₀u)
+          change x₀ * (ρ Uu : R) = 0
+          rw [← smul_eq_mul, ← Submodule.coe_smul, ← map_smul, this, map_zero,
+            Submodule.coe_zero]
+        set c : R := b * e * r * g
+        have hcy : c * y = e := by
+          calc c * y = b * (e * r * (g * y)) := by simp only [c, mul_assoc]
+            _ = e := by rw [hgy]; exact hb
+        have hcg : c * g = c := by simp only [c, mul_assoc, hgi.eq]
+        have hec : e * c = c := by
+          calc e * c = (e * b) * e * r * g := by simp only [c, mul_assoc]
+            _ = c := by rw [heb]
+        have hc0 : c ≠ 0 := fun h => (hloc i).ne_zero (show e = 0 by rw [← hcy, h, zero_mul])
+        have hcle : Ideal.span {c} ≤ Ideal.span {g} := (Ideal.span_le).mpr
+          (Set.singleton_subset_iff.mpr ((TauCeti.mem_span_singleton_iff_mul_eq_self hgi).mpr hcg))
+        have hx₀le : Ideal.span {x₀} ≤ Ideal.span {g} :=
+          (Ideal.span_le).mpr (Set.singleton_subset_iff.mpr (hX hx₀X))
+        obtain ⟨w, hw, hw0⟩ := (Submodule.ne_bot_iff _).mp
+          ((huni j).2 (Ideal.span {c}) (Ideal.span {x₀}) hcle hx₀le
+            (fun h => hc0 (Ideal.span_singleton_eq_bot.mp h))
+            (fun h => hx₀ (Ideal.span_singleton_eq_bot.mp h)))
+        obtain ⟨s, rfl⟩ := Ideal.mem_span_singleton'.mp (Submodule.mem_inf.mp hw).1
+        obtain ⟨s', hs'⟩ := Ideal.mem_span_singleton'.mp (Submodule.mem_inf.mp hw).2
+        have hse : s * e = 0 := by
+          calc s * e = s * c * y := by rw [mul_assoc, hcy]
+            _ = s' * (x₀ * y) := by rw [← hs', mul_assoc]
+            _ = 0 := by rw [hx₀y, mul_zero]
+        apply hw0
+        rw [← hec, ← mul_assoc, hse, zero_mul]
   · -- `u` lies in `R e`
     apply hu
     set q : R := b * e * p
@@ -487,6 +533,18 @@ theorem exists_mul_of_not_iso (hFPF : P_79.{u}.left R) (hc : CompleteOrthogonalI
       exact Subtype.ext (by change y = y * e; exact hy.symm)
     have := hρinj hyU
     exact ⟨(y * q) • ee, congrArg Subtype.val this.symm⟩
+
+/-- **Camillo's condition 1** (Camillo 1989): over a left FPF ring, presented by complete
+orthogonal local idempotents with uniform principal left ideals, a map from a left ideal
+`X ≤ R εⱼ` into `R εᵢ ≇ R εⱼ` is right multiplication. -/
+theorem exists_mul_of_not_iso (hFPF : P_79.{u}.left R) (hc : CompleteOrthogonalIdempotents ε)
+    (hloc : ∀ j, IsLocalIdempotent (ε j))
+    (huni : ∀ i, IsUniformSubmodule (Ideal.span {ε i} : Submodule R R)) (i j : Fin n)
+    (hnot : ¬ Nonempty (↥(Ideal.span ({ε i} : Set R)) ≃ₗ[R] ↥(Ideal.span ({ε j} : Set R))))
+    (X : Ideal R) (hX : X ≤ Ideal.span {ε j}) (σ : X →ₗ[R] R)
+    (hσ : LinearMap.range σ ≤ Ideal.span {ε i}) :
+    ∃ a : R, ∀ (x : R) (hx : x ∈ X), σ ⟨x, hx⟩ = x * a :=
+  exists_mul_of_not_iso_or_ker hFPF hc hloc huni i j X hX σ hσ (Or.inl hnot)
 
 end Camillo
 

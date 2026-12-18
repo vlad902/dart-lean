@@ -442,33 +442,6 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-/-- The quotient by a maximal proper two-sided ideal is a simple ring. -/
-theorem isSimpleRing_quotient (I : TwoSidedIdeal R) (hI : IsCoatom I) :
-    IsSimpleRing I.ringCon.Quotient := by
-  let π := I.ringCon.mk'
-  have hker (x : R) : π x = 0 ↔ x ∈ I :=
-    (RingCon.eq I.ringCon).trans (I.mem_iff x).symm
-  have : Nontrivial I.ringCon.Quotient := nontrivial_iff.mpr ⟨1, 0, fun h =>
-    hI.1 ((TwoSidedIdeal.one_mem_iff _).mp ((hker 1).mp h))⟩
-  apply IsSimpleRing.of_eq_bot_or_eq_top
-  intro J
-  let K := J.comap π
-  have hIK : I ≤ K := fun x hx => by
-    change π x ∈ J
-    rw [(hker _).mpr hx]
-    exact J.zero_mem
-  rcases eq_or_lt_of_le hIK with h | h
-  · left
-    apply le_antisymm _ bot_le
-    intro x hx
-    obtain ⟨y, rfl⟩ := I.ringCon.mk'_surjective x
-    exact (TwoSidedIdeal.mem_bot _).mpr ((hker _).mpr (h.symm ▸ (show y ∈ K from hx)))
-  · right
-    apply TwoSidedIdeal.eq_top J
-    have H : (1 : R) ∈ K := (hI.2 K h) ▸ TwoSidedIdeal.mem_top R
-    change π 1 ∈ J at H
-    simpa only [map_one] using H
-
 private theorem p12_of_surjective {S : Type u} [Ring S] (f : R →+* S)
     (hf : Function.Surjective f) (h : P_12 R) : P_12 S := by
   refine ⟨?_, isReduced_of_exists_mul_self_mul ?_⟩
@@ -528,7 +501,7 @@ theorem exists_trace_assembly_of_support
     let T := I.ringCon.Quotient
     let π : R →+* T := I.ringCon.mk'
     have hπ := I.ringCon.mk'_surjective
-    let : IsSimpleRing T := isSimpleRing_quotient I hI
+    let : IsSimpleRing T := TwoSidedIdeal.isSimpleRing_ringCon_quotient_of_isCoatom hI
     let ε := π e
     have hε : IsIdempotentElem ε := he.map π
     have hs' : ∑ i, π (a i) * ε * π (b i) = 1 := by

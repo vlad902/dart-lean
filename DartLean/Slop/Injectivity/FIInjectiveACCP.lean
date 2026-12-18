@@ -1,9 +1,8 @@
 module
 
 public import DartLean.Slop.Injectivity.FIInjectiveIZero
-public import DartLean.Slop.Injectivity.FIInjectiveSocle
+public import DartLean.Slop.Injectivity.PInjectiveSingular
 public import DartLean.Slop.RingProperties.P_88.Def
-public import DartLean.Slop.RingProperties.P_107.Def
 
 @[expose] public section
 
@@ -13,7 +12,7 @@ namespace DartLean
 
 /-! # The ACCP tower: P-injective rings with ACC on principal ideals are `I₀` once seeded
 
-Shared engine of `T_101158` and `T_101160`.  Left-handed throughout: `Ideal S` is
+Shared engine of `T_101158`.  Left-handed throughout: `Ideal S` is
 the lattice of left ideals, `P_95.left S` is left P-injectivity and `P_88.left S` is ACC on
 principal left ideals.
 
@@ -26,9 +25,8 @@ Fix `a ∉ J`, `b ≠ 0` with `S b ∩ l(a) = 0`, and `K ⊇ l(a)` maximal with 
 * The idempotent `e` is seeded, so `l(a) ⊆ K ⊆ l(e)` puts `e ∈ a S`, and `b e = b ≠ 0`.
 So every `a ∉ J` has a nonzero idempotent in `a S`, and `S` is `I₀` (`p48_of_seed`).
 
-A seed exists when the projection `K ⊕ S b → S b` extends to a right multiplication: by
-FI-injectivity always (`p48_of_P_108`), by simple-injectivity when `S b` is simple, which an
-essential left socle allows (`p48_of_P_107`).
+FI-injectivity supplies a seed by extending the projection `K ⊕ S b → S b` to a right
+multiplication (`p48_of_P_108`).
 -/
 
 namespace FIACCP
@@ -132,39 +130,6 @@ theorem p48_of_P_108 (hL : P_108.left S) (hacc : P_88.left S) : P_48 S := by
   obtain ⟨v, hKv, hv⟩ :=
     FIInjective.exists_mul_of_disjoint hL hmax.1.symm (Submodule.fg_span_singleton b)
   exact ⟨v, hKv, hv b (Ideal.mem_span_singleton_self b)⟩
-
-/-- A nonzero element of a minimal left ideal generates a simple left ideal. -/
-theorem isSimpleModule_span_of_isMinElem {q : S} (hq : FISocle.IsMinElem q) (hq0 : q ≠ 0) :
-    IsSimpleModule S (Ideal.span {q}) := by
-  rw [isSimpleModule_iff_isAtom]
-  refine ⟨by rwa [Ne, Ideal.span_singleton_eq_bot], fun N hN => ?_⟩
-  by_contra hN0
-  obtain ⟨z, hzN, hz0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hN0
-  obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp (hN.le hzN)
-  obtain ⟨u, hu⟩ := hq r hz0
-  refine hN.ne (le_antisymm hN.le ?_)
-  rw [Ideal.span_singleton_le_iff_mem, ← hu]
-  exact N.smul_mem u hzN
-
-/-- **T_101160, left-handed**: left simple-injective ∧ left P-injective ∧ ACC on
-principal left ideals ∧ essential left socle ⟹ `I₀`.  The seed comes from a minimal left ideal
-`S q` with `q a ≠ 0`, where simple-injectivity replaces FI. -/
-theorem p48_of_P_107 (hsi : P_107.left S) (hpi : P_95.left S) (hacc : P_88.left S)
-    (hS : P_101.left S) : P_48 S := by
-  refine p48_of_seed hpi hacc fun a ha => ?_
-  obtain ⟨q, hq, hqa⟩ := FISocle.exists_minElem_mul_ne_zero_of_P_95 hpi hS ha
-  have hq0 : q ≠ 0 := fun h => hqa (by rw [h, zero_mul])
-  refine ⟨q, hq0, ?_, fun K hmax => ?_⟩
-  · rw [Submodule.disjoint_def]
-    intro z hz hza
-    obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hz
-    by_contra hrq
-    obtain ⟨u, hu⟩ := hq r hrq
-    exact hqa (by rw [← hu, mul_assoc, mem_leftAnnihilator_singleton.mp hza, mul_zero])
-  · have hsimple := isSimpleModule_span_of_isMinElem hq hq0
-    obtain ⟨v, hKv, hv⟩ := FIInjective.exists_mul_of_disjoint_of_extends hmax.1.symm
-      fun T f hf => hsi T f (by rw [hf]; exact hsimple)
-    exact ⟨v, hKv, hv q (Ideal.mem_span_singleton_self q)⟩
 
 end FIACCP
 

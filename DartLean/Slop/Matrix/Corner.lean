@@ -567,4 +567,31 @@ theorem exists_isAtom_span_singleton (he : IsIdempotentElem e) (hreg : IsVonNeum
 
 end Corner
 
+/-! ### The corner at a central idempotent -/
+
+section CentralCorner
+
+variable {A : Type*} [Ring A]
+
+/-- Multiplication by a central idempotent `e` is a ring map `A →+* e A e`. -/
+def cornerHom {e : A} (he : IsIdempotentElem e) (hc : ∀ y : A, e * y = y * e) :
+    A →+* he.Corner where
+  toFun x := ⟨e * x, (Subsemigroup.mem_corner_iff he).mpr
+    ⟨by rw [← mul_assoc, he.eq], by rw [mul_assoc, ← hc x, ← mul_assoc, he.eq]⟩⟩
+  map_one' := Subtype.ext (mul_one e)
+  map_mul' x y := Subtype.ext (by
+    change e * (x * y) = e * x * (e * y)
+    rw [← mul_assoc (e * x), mul_assoc e x e, ← hc x, ← mul_assoc e e x, he.eq, mul_assoc])
+  map_zero' := Subtype.ext (mul_zero e)
+  map_add' x y := Subtype.ext (mul_add e x y)
+
+theorem cornerHom_val {e : A} (he : IsIdempotentElem e) (hc : ∀ y : A, e * y = y * e) (x : A) :
+    (cornerHom he hc x).val = e * x := rfl
+
+theorem cornerHom_surjective {e : A} (he : IsIdempotentElem e) (hc : ∀ y : A, e * y = y * e) :
+    Function.Surjective (cornerHom he hc) :=
+  fun c => ⟨c.val, Subtype.ext ((Subsemigroup.mem_corner_iff he).mp c.property).1⟩
+
+end CentralCorner
+
 end DartLean

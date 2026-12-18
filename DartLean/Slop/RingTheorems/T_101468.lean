@@ -5,7 +5,7 @@ public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.RingProperties.P_54.Def
 public import DartLean.Slop.RingTheorems.T_100370
 public import DartLean.Slop.RingTheorems.T_100708.FieldIdempotentJ0
-public import DartLean.Slop.RingTheorems.T_101415.Spectrum
+public import DartLean.Slop.Excellence.J2Spectrum
 
 @[expose] public section
 

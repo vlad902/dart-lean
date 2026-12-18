@@ -237,8 +237,7 @@ theorem bezout_of_finite_blocks [Nontrivial R] (h39 : P_39 R) (hd : P_104.right 
   refine PIRNIDecomposition.left_of_ringEquiv_pi MP_5_P_67 S φ fun i => ?_
   let hci := he.idem i
   have hSd : P_104.right (S i) :=
-    P_104.well_defined (RingRelationMeta.cornerOp hci).symm
-      (MP_7_P_104 (RingRelationMeta.idemOp hci) hd)
+    RingProperty.right_corner_of_MP_7 MP_7_P_104 hci hd
   have hSfpf := FPFNoetherianSemiprime.P_79_left_corner hci (hc i) hfpf
   have hS37 : P_37 (S i) := DuoIN.corner_indecomposable (hprim i)
   have : Nontrivial (S i) := nontrivial_iff.mpr ⟨0, 1, fun h =>

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Excellence.J2NilradicalTNilpotent
-public import DartLean.Slop.RingTheorems.T_101415.Spectrum
+public import DartLean.Slop.Excellence.J2Spectrum
 
 @[expose] public section
 

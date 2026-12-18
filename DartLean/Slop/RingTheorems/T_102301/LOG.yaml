@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,99)
+hyps: ring_deduced("has",2,88) AND ring_deduced("has",2,107)
+readable: ring has ACC on principal left ideals AND ring is left simple-injective ===> ring has finitely generated left socle
+symmetric: false
+variety: 0

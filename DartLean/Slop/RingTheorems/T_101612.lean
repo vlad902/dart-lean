@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101612.Saturation
+public import DartLean.Slop.Distributive.Saturation
 public import DartLean.Slop.RingProperties.P_176.Def
 public import DartLean.Slop.NCAdicCompletion.Op
 

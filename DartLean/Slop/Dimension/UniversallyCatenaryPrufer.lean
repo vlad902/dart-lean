@@ -712,4 +712,30 @@ theorem isUniversallyCatenaryRing_of_prufer {R : Type u} [CommRing R] [IsDomain 
 
 end UCPrufer
 
+open UCPrufer in
+/-- **Arithmetical rings are locally chain rings.** If the ideal lattice of `R` is distributive,
+then for every prime `q` and all `a, b` one divides the other after multiplying by an element
+outside `q`.  From `(a) ⊆ (b) + (a - b)` and distributivity, `a = x b + y (a - b)` with
+`y (a - b) ∈ (a)`; then `(1 - y) a = (x - y) b` and `y b ∈ (a)`, and one of `1 - y`, `y` is
+outside `q`. -/
+theorem locallyChain_of_distrib {R : Type*} [CommRing R]
+    (h : ∀ I J K : Ideal R, I ⊓ (J ⊔ K) = (I ⊓ J) ⊔ (I ⊓ K)) (q : Ideal R) [hq : q.IsPrime] :
+    LocallyChain q := by
+  intro a b
+  have ha : a ∈ Ideal.span {a} ⊓ (Ideal.span {b} ⊔ Ideal.span {a - b}) := by
+    refine ⟨Ideal.mem_span_singleton_self a, ?_⟩
+    have := Ideal.add_mem (Ideal.span {b} ⊔ Ideal.span {a - b})
+      (Ideal.mem_sup_left (Ideal.mem_span_singleton_self b))
+      (Ideal.mem_sup_right (Ideal.mem_span_singleton_self (a - b)))
+    simpa using this
+  rw [h] at ha
+  obtain ⟨u, ⟨-, hub⟩, v, ⟨hva, hvab⟩, huv⟩ := Submodule.mem_sup.mp ha
+  obtain ⟨x, rfl⟩ := Ideal.mem_span_singleton'.mp hub
+  obtain ⟨y, rfl⟩ := Ideal.mem_span_singleton'.mp hvab
+  obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.mp hva
+  by_cases hy : 1 - y ∈ q
+  · have hy' : y ∉ q := fun h' => one_notMem q (by simpa using q.add_mem hy h')
+    exact ⟨y, hy', y - t, Or.inr (by linear_combination ht)⟩
+  · exact ⟨1 - y, hy, x - y, Or.inl (by linear_combination -huv)⟩
+
 end DartLean

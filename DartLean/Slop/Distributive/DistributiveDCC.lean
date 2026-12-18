@@ -6,7 +6,7 @@ public import DartLean.Slop.RingProperties.P_90.Meta
 public import DartLean.Slop.RingTheorems.T_100982
 public import DartLean.Slop.RingTheorems.T_101206
 public import DartLean.Slop.RingTheorems.T_101310
-public import DartLean.Slop.RingTheorems.T_101612.Saturation
+public import DartLean.Slop.Distributive.Saturation
 public import DartLean.Slop.RingTheorems.T_146
 public import DartLean.Slop.RingTheorems.T_166
 public import DartLean.Slop.RingProperties.P_157.Def

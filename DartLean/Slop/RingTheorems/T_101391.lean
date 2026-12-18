@@ -2,7 +2,15 @@ module
 
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
 public import DartLean.Slop.FPF.LeftPIRFPF
-public import DartLean.Slop.RingTheorems.T_101385
+public import DartLean.Slop.FPF.LeftPIRRightFPFPrime
+public import DartLean.Slop.RingProperties.P_66.Meta
+public import DartLean.Slop.RingTheorems.T_100353
+public import DartLean.Slop.RingTheorems.T_101215
+public import DartLean.Slop.RingTheorems.T_102366
+public import DartLean.Slop.RingTheorems.T_102373
+public import DartLean.Slop.RingTheorems.T_221
+public import DartLean.Slop.RingTheorems.T_49
+public import DartLean.Slop.RingTheorems.T_606
 public import DartLean.Slop.RingTheorems.T_13
 
 @[expose] public section
@@ -144,7 +152,8 @@ theorem T_101391_of_noetherian :
     P_66.left R ∧ P_79.left R ∧ P_64.right R → P_79.right R ∧ P_66.right R := by
   rintro ⟨h66, h79, h64⟩
   have hf := T_101391 ⟨h66, h79, T_11 (R := Rᵐᵒᵖ) h64, T_13 (R := Rᵐᵒᵖ) h64⟩
-  exact ⟨hf, T_101385 ⟨h66, hf⟩⟩
+  have h110 := T_102366_right ⟨hf, (T_102373 ⟨((T_49 (R := R)).mp h66).1, hf⟩).2.2⟩
+  exact ⟨hf, (T_49 (R := Rᵐᵒᵖ)).mpr ⟨h64, T_101215 ⟨h66, h110⟩⟩⟩
 
 /-- The opposite-ring form gives left FPF. -/
 theorem T_101391_right :

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Excellence.MoriNagataKrull
-public import DartLean.Slop.RingTheorems.T_101512.KrullSections
+public import DartLean.Slop.CommutativeAlgebra.KrullSections
 public import TauCeti.RingTheory.AdicCompletion.BoundedQuotient
 public import TauCeti.RingTheory.AdicCompletion.Pow
 public import DartLean.Slop.Completion.CohenFiniteSubring

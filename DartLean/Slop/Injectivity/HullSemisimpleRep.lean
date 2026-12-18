@@ -36,6 +36,68 @@ namespace DartLean
 
 namespace HullSemisimpleRep
 
+/-- If `E` has finite uniform dimension, `End_B E ⧸ Δ` is orthogonally finite: it has no infinite
+sequence of nonzero orthogonal idempotents. -/
+theorem orthogonallyFinite_end_quotient {B E : Type u} [Ring B] [AddCommGroup E] [Module B E]
+    (hdim : HasFiniteUniformDimension B E) :
+    OrthogonallyFinite (Module.End B E ⧸ QCNonIBN.singularIdeal B E) := by
+  classical
+  rintro ⟨g, hg, hne⟩
+  set n := (udim B E).toNat + 1 with hn
+  choose e he using fun i => Ideal.Quotient.mk_surjective (I := QCNonIBN.singularIdeal B E) (g i)
+  -- `eⱼ eᵢ ≡ δⱼᵢ eᵢ` modulo `Δ`
+  have hrel : ∀ i j, e j * e i - (if j = i then e i else 0) ∈ QCNonIBN.singularIdeal B E := by
+    intro i j
+    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, he, he]
+    split_ifs with hji
+    · subst hji; rw [he, hg.idem j, sub_self]
+    · rw [hg.ortho hji, map_zero, sub_zero]
+  let W : ℕ → Submodule B E := fun i =>
+    (Finset.range n).inf fun j => LinearMap.ker (e j * e i - (if j = i then e i else 0))
+  have hW : ∀ i, IsEssential (W i) := fun i =>
+    FPFDeltaStar.isEssential_finset_inf _ _ fun j _ => hrel i j
+  have hWmem : ∀ i, ∀ w ∈ W i, ∀ j < n, e j (e i w) = if j = i then e i w else 0 := by
+    intro i w hw j hj
+    have := (Finset.inf_le (Finset.mem_range.mpr hj) : W i ≤ _) hw
+    rw [LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero, mul_apply_eq_comp] at this
+    rw [this]
+    split_ifs <;> simp
+  let Y : ℕ → Submodule B E := fun i => (W i).map (e i)
+  have hY : ∀ i, ∀ y ∈ Y i, ∀ j < n, e j y = if j = i then y else 0 := by
+    rintro i _ ⟨w, hw, rfl⟩ j hj
+    exact hWmem i w hw j hj
+  have hYne : ∀ i, Y i ≠ ⊥ := by
+    intro i hY0
+    apply hne i
+    rw [← he, Ideal.Quotient.eq_zero_iff_mem]
+    refine (hW i).mono fun w hw => ?_
+    rw [LinearMap.mem_ker]
+    have : e i w ∈ Y i := ⟨w, hw, rfl⟩
+    rwa [hY0, Submodule.mem_bot] at this
+  let C : ℕ → Submodule B E := fun k => ⨅ (j : ℕ) (_ : j < k), LinearMap.ker (e j)
+  have hC : ∀ k y, y ∈ C k ↔ ∀ j < k, e j y = 0 := fun k y => by
+    simp [C, Submodule.mem_iInf]
+  have key : ∀ d, d ≤ n → HasIndepChain d (C (n - d)) := by
+    intro d
+    induction d with
+    | zero => intro _; trivial
+    | succ d ih =>
+      intro hd
+      have hk : n - (d + 1) < n := by omega
+      refine ⟨Y (n - (d + 1)), C (n - d), hYne _, fun y hy => (hC _ y).mpr fun j hj => ?_,
+        fun y hy => (hC _ y).mpr fun j hj => ((hC _ y).mp hy) j (by omega), ?_, ih (by omega)⟩
+      · rw [hY _ y hy j (by omega)]
+        simp [show j ≠ n - (d + 1) by omega]
+      · refine Submodule.disjoint_def.mpr fun y hy hyC => ?_
+        have h1 := hY _ y hy (n - (d + 1)) hk
+        simp only [↓reduceIte] at h1
+        rw [← h1]
+        exact (hC _ y).mp hyC _ (by omega)
+  have := hasIndepChain_le_udim ((key n le_rfl).mono le_top)
+  rw [udim_eq_toNat hdim] at this
+  norm_cast at this
+  omega
+
 variable {R : Type u} [Ring R] {E : Type u} [AddCommGroup E] [Module R E] {ι : R →ₗ[R] E}
   (hι : IsInjectiveHull ι)
 
@@ -104,65 +166,9 @@ theorem isVonNeumannRegular : IsVonNeumannRegular (Module.End R E ⧸ QCNonIBN.s
 include hι in
 /-- **`End_R E ⧸ Δ` is orthogonally finite** when `R` has finite left uniform dimension. -/
 theorem orthogonallyFinite (h85 : HasFiniteUniformDimension R R) :
-    OrthogonallyFinite (Module.End R E ⧸ QCNonIBN.singularIdeal R E) := by
-  classical
-  rintro ⟨g, hg, hne⟩
-  have hfin : HasFiniteUniformDimension R E :=
-    FPFDeltaStar.hasFiniteUniformDimension_of_isEssential h85 hι.injective_map hι.essential_range
-  set n := (udim R E).toNat + 1 with hn
-  choose e he using fun i => Ideal.Quotient.mk_surjective (I := QCNonIBN.singularIdeal R E) (g i)
-  -- `eⱼ eᵢ ≡ δⱼᵢ eᵢ` modulo `Δ`
-  have hrel : ∀ i j, e j * e i - (if j = i then e i else 0) ∈ QCNonIBN.singularIdeal R E := by
-    intro i j
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, he, he]
-    split_ifs with hji
-    · subst hji; rw [he, hg.idem j, sub_self]
-    · rw [hg.ortho hji, map_zero, sub_zero]
-  let W : ℕ → Submodule R E := fun i =>
-    (Finset.range n).inf fun j => LinearMap.ker (e j * e i - (if j = i then e i else 0))
-  have hW : ∀ i, IsEssential (W i) := fun i =>
-    FPFDeltaStar.isEssential_finset_inf _ _ fun j _ => hrel i j
-  have hWmem : ∀ i, ∀ w ∈ W i, ∀ j < n, e j (e i w) = if j = i then e i w else 0 := by
-    intro i w hw j hj
-    have := (Finset.inf_le (Finset.mem_range.mpr hj) : W i ≤ _) hw
-    rw [LinearMap.mem_ker, LinearMap.sub_apply, sub_eq_zero, mul_apply_eq_comp] at this
-    rw [this]
-    split_ifs <;> simp
-  let Y : ℕ → Submodule R E := fun i => (W i).map (e i)
-  have hY : ∀ i, ∀ y ∈ Y i, ∀ j < n, e j y = if j = i then y else 0 := by
-    rintro i _ ⟨w, hw, rfl⟩ j hj
-    exact hWmem i w hw j hj
-  have hYne : ∀ i, Y i ≠ ⊥ := by
-    intro i hY0
-    apply hne i
-    rw [← he, Ideal.Quotient.eq_zero_iff_mem]
-    refine (hW i).mono fun w hw => ?_
-    rw [LinearMap.mem_ker]
-    have : e i w ∈ Y i := ⟨w, hw, rfl⟩
-    rwa [hY0, Submodule.mem_bot] at this
-  let C : ℕ → Submodule R E := fun k => ⨅ (j : ℕ) (_ : j < k), LinearMap.ker (e j)
-  have hC : ∀ k y, y ∈ C k ↔ ∀ j < k, e j y = 0 := fun k y => by
-    simp [C, Submodule.mem_iInf]
-  have key : ∀ d, d ≤ n → HasIndepChain d (C (n - d)) := by
-    intro d
-    induction d with
-    | zero => intro _; trivial
-    | succ d ih =>
-      intro hd
-      have hk : n - (d + 1) < n := by omega
-      refine ⟨Y (n - (d + 1)), C (n - d), hYne _, fun y hy => (hC _ y).mpr fun j hj => ?_,
-        fun y hy => (hC _ y).mpr fun j hj => ((hC _ y).mp hy) j (by omega), ?_, ih (by omega)⟩
-      · rw [hY _ y hy j (by omega)]
-        simp [show j ≠ n - (d + 1) by omega]
-      · refine Submodule.disjoint_def.mpr fun y hy hyC => ?_
-        have h1 := hY _ y hy (n - (d + 1)) hk
-        simp only [↓reduceIte] at h1
-        rw [← h1]
-        exact (hC _ y).mp hyC _ (by omega)
-  have := hasIndepChain_le_udim ((key n le_rfl).mono le_top)
-  rw [udim_eq_toNat hfin] at this
-  norm_cast at this
-  omega
+    OrthogonallyFinite (Module.End R E ⧸ QCNonIBN.singularIdeal R E) :=
+  orthogonallyFinite_end_quotient
+    (FPFDeltaStar.hasFiniteUniformDimension_of_isEssential h85 hι.injective_map hι.essential_range)
 
 include hι in
 /-- **`End_R E ⧸ Δ` is semisimple** when `R` has finite left uniform dimension. -/

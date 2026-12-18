@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100738.FaticoniQF
+public import DartLean.Slop.FPF.FPFQuotRing
 public import DartLean.Slop.RingTheorems.T_417
 public import DartLean.Slop.Distributive.DistributiveNoetherianDuo
 
@@ -16,7 +16,7 @@ ACC on right annihilators then descends to the source.
 
 namespace DartLean.FPFRegularity
 
-open MulOpposite FaticoniQF
+open MulOpposite FPFQuotRing
 
 universe u
 

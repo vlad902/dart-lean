@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",2,75) AND ring_deduced("has",3,108) AND ring_deduced("has",0,45)
+concs: ring_deduced("has",2,108)
+readable: A strongly pi-regular left V ring that is right FI-injective is left FI-injective.
+symmetric: false
+variety: 0

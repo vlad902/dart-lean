@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",3,75) AND ring_deduced("has",3,109)
+concs: ring_deduced("has",0,41)
+readable: A right V ring that is right quasi-continuous is directly finite.
+symmetric: false
+variety: 0

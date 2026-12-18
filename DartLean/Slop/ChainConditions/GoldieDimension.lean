@@ -690,6 +690,21 @@ theorem udimIn_mono {A B : Submodule R M} (hAB : A ≤ B) : udimIn A ≤ udimIn 
 
 theorem udimIn_le_udim (A : Submodule R M) : udimIn A ≤ udim R M := udimIn_mono le_top
 
+/-- A submodule of at least the same uniform dimension as a larger one is essential in it,
+when the ambient module has finite uniform dimension. -/
+theorem isEssentialIn_of_udimIn_le (hdim : HasFiniteUniformDimension R M)
+    {U N : Submodule R M} (hUN : U ≤ N) (h : udimIn N ≤ udimIn U) : IsEssentialIn U N := by
+  refine ⟨hUN, fun C hC hC0 hdisj => ?_⟩
+  obtain ⟨n, E, hE, hUE⟩ := exists_isUniformSum_isEssentialIn hdim U
+  have hd : Disjoint E C :=
+    disjoint_iff.mpr (le_antisymm (hdisj ▸ inf_le_inf_right _ hUE.le) bot_le)
+  have hdimle : ((n + 1 : ℕ) : ℕ∞) ≤ udimIn U :=
+    ((hasIndepChain_le_udimIn
+      (HasIndepChain.add hd hE.hasIndepChain (hasIndepChain_one_iff.mpr hC0))).trans
+      (udimIn_mono (sup_le (hUE.le.trans hUN) hC))).trans h
+  rw [udimIn_eq_of_isUniformSum hE hUE] at hdimle
+  exact absurd (ENat.natCast_le_natCast.mp hdimle) (by omega)
+
 /-- **Uniform dimension is unchanged by essential extensions.** -/
 theorem udimIn_eq_of_isEssentialIn (h : HasFiniteUniformDimension R M) {E A : Submodule R M}
     (hEA : IsEssentialIn E A) : udimIn E = udimIn A := by

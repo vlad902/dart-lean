@@ -32,6 +32,8 @@ realises the whole infinite shift.
   `C` (`a = g m g`, `b = g m' g`), left nonsingularity upgrades "`a b` and `g` agree on `C`" to
   `a b = g`, while `h 0 * b = 0` forbids `b a = g`.  Adding `1 - g` to both transports the pair to
   `a' b' = 1`, `b' a' ≠ 1`.
+* `shift_products` — conversely, `u v = 1` and an idempotent `f` with `u f = f v = 0` give the
+  matrix-unit relations `(f uⁱ) (vʲ f) = δᵢⱼ f`.
 -/
 
 variable {R : Type u} [Ring R]
@@ -204,5 +206,32 @@ theorem not_isDedekindFiniteMonoid_of_orthogonal_iso_family (hcs : IsCSRing R)
   have h3 : b * a + (1 - g) = 1 := by simpa using this
   have h4 : b * a = 1 - (1 - g) := eq_sub_of_add_eq h3
   rw [h4, sub_sub_cancel]
+
+/-! ### Powers of a split monomorphism -/
+
+/-- An idempotent orthogonal to the split monomorphism and its left inverse gives
+a family of left and right factors whose products are diagonal. -/
+theorem shift_products {B : Type*} [Ring B] {u v f : B} (huv : u * v = 1) (hf : IsIdempotentElem f)
+    (huf : u * f = 0) (hfv : f * v = 0) (i j : ℕ) :
+    (f * u ^ i) * (v ^ j * f) = if i = j then f else 0 := by
+  induction i generalizing j with
+  | zero =>
+    cases j with
+    | zero => simp [hf.eq]
+    | succ j => simp [pow_succ' v j, ← mul_assoc, hfv]
+  | succ i ih =>
+    cases j with
+    | zero => simp [pow_succ u i, mul_assoc, huf]
+    | succ j =>
+      have hcancel : u ^ (i + 1) * v ^ (j + 1) = u ^ i * v ^ j := by
+        calc
+          u ^ (i + 1) * v ^ (j + 1) = u ^ i * ((u * v) * v ^ j) := by
+            simp only [pow_succ u i, pow_succ' v j, mul_assoc]
+          _ = u ^ i * v ^ j := by rw [huv, one_mul]
+      calc
+        (f * u ^ (i + 1)) * (v ^ (j + 1) * f) =
+            f * ((u ^ (i + 1) * v ^ (j + 1)) * f) := by simp only [mul_assoc]
+        _ = (f * u ^ i) * (v ^ j * f) := by simp only [hcancel, mul_assoc]
+        _ = _ := by simpa only [Nat.succ.injEq] using ih j
 
 end DartLean

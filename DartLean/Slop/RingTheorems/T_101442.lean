@@ -265,12 +265,10 @@ theorem leftSerial_of_rightSerial (hserial : P_77.right R) (hIN : P_106.left R)
   let : IsLocalRing ei.Corner := hl
   have hlocop : P_23 ei.Cornerᵐᵒᵖ := inferInstanceAs (IsLocalRing ei.Cornerᵐᵒᵖ)
   have hserialop : P_77.left ei.Cornerᵐᵒᵖ :=
-    P_77.well_defined (RingRelationMeta.cornerOp ei).symm
-      (MP_7_P_77 (RingRelationMeta.idemOp ei) hserial)
+    RingProperty.right_corner_of_MP_7 MP_7_P_77 ei hserial
   have hchainop : P_76.right ei.Corner := (T_71 (R := ei.Cornerᵐᵒᵖ)).mpr ⟨hlocop, hserialop⟩
   have hLCcorner : P_170.right ei.Corner :=
-    P_170.well_defined (RingRelationMeta.cornerOp ei).symm
-      (MP_7_P_170 (RingRelationMeta.idemOp ei) hLC)
+    RingProperty.right_corner_of_MP_7 MP_7_P_170 ei hLC
   have hINcorner : P_106.left ei.Corner := IN_factor (P_106.well_defined equiv hIN) i
   exact ((T_71 (R := ei.Corner)).mp
     (leftChain_of_rightChain hchainop hINcorner hLCcorner (MP_7_P_32 ei hsemi))).2

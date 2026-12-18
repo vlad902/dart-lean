@@ -219,6 +219,42 @@ theorem projective_of_one_mem (hι : Function.Injective ι) (I : Ideal R)
 
 /-! ### Lenagan's argument -/
 
+/-- **Invertible ideals are finitely generated**: `1 ∈ I⁻¹ · I` exhibits finitely many left
+generators. -/
+theorem fg_of_isInvertibleIn (hι : Function.Injective ι) (B : Ideal R) (hB : IsInvertibleIn ι B) :
+    B.FG := by
+  classical
+  have H (z : S) (hz : z ∈ AddSubgroup.closure
+      (Set.image2 (fun q b => q * ι b) (invSet ι B) (B : Set R))) :
+      ∃ s : Finset R, (↑s : Set R) ⊆ B ∧
+        ∀ x ∈ B, ∃ y ∈ Ideal.span (↑s : Set R), ι x * z = ι y := by
+    induction hz using AddSubgroup.closure_induction with
+    | mem q hq =>
+      obtain ⟨p, hp, b, hb, rfl⟩ := hq
+      refine ⟨{b}, by simpa, fun x hx => ?_⟩
+      obtain ⟨r, hr⟩ := hp.2 x hx
+      exact ⟨r * b, Ideal.mul_mem_left _ _ (Ideal.subset_span (by simp)),
+        by rw [← mul_assoc, ← hr, map_mul]⟩
+    | zero => exact ⟨∅, by simp, fun _ _ => ⟨0, Submodule.zero_mem _, by simp⟩⟩
+    | add z w _ _ hz hw =>
+      obtain ⟨s, hs, hzs⟩ := hz
+      obtain ⟨t, ht, hwt⟩ := hw
+      refine ⟨s ∪ t, by simpa using And.intro hs ht, fun x hx => ?_⟩
+      obtain ⟨y, hy, e⟩ := hzs x hx
+      obtain ⟨v, hv, f⟩ := hwt x hx
+      exact ⟨y + v, (Ideal.span _).add_mem
+        (Ideal.span_mono (by simp) hy) (Ideal.span_mono (by simp) hv),
+        by rw [mul_add, e, f, map_add]⟩
+    | neg z _ hz =>
+      obtain ⟨s, hs, hzs⟩ := hz
+      refine ⟨s, hs, fun x hx => ?_⟩
+      obtain ⟨y, hy, e⟩ := hzs x hx
+      exact ⟨-y, (Ideal.span (↑s : Set R)).neg_mem hy, by rw [mul_neg, e, map_neg]⟩
+  obtain ⟨s, hs, h⟩ := H 1 hB.2
+  refine ⟨s, le_antisymm (Ideal.span_le.mpr hs) fun x hx => ?_⟩
+  obtain ⟨y, hy, e⟩ := h x hx
+  rwa [hι (by simpa using e : ι x = ι y)]
+
 section Main
 
 /-- **Step 2: nonzero prime ideals are maximal.** -/

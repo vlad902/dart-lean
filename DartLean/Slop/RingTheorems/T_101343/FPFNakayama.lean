@@ -22,7 +22,8 @@ tops, `Sᵢ` a simple left ideal essential in `Q eᵢ`, and `f` an idempotent wi
    central idempotent with `Q̄ ē Q̄ = Q̄ h̄`) has `e ε = ε e = e`, `ε ∈ Q e Q` and `ε̄` central;
    so `Q ε Q ⊆ ι(R)`, and `ε = e + ∑ τₖ σₖ` with `σₖ ∈ e Q (ε - e)`.
 2. `K' = R x + ∑ R x σₖ` is a left ideal of `R`.  `R / K'` is not a generator: a map
-   `R / K' → R` is `· a` with `K' a = 0`, so `e a, σₖ a ∈ J` (B4) and `ε a ∈ J`; the left ideal
+   `R / K' → R` is `· a` with `K' a = 0`, so `e a, σₖ a ∈ J`
+   (`mem_jacobson_of_mul_eq_zero`) and `ε a ∈ J`; the left ideal
    `{a | ε a ∈ J}` misses `1`.  Since `R` is left FPF, `R / K'` is not faithful.
 3. The core `I₀ = {z | z R ⊆ K'}` is a nonzero two-sided ideal with `I₀ Q ⊆ I₀` (as `z = z ε`
    and `ε Q ⊆ R`), hence `Q I₀ = I₀` (injective endomorphisms `y ↦ s y` of the right Artinian
@@ -30,12 +31,13 @@ tops, `Sᵢ` a simple left ideal essential in `Q eᵢ`, and `f` an idempotent wi
 
 **`forall_mul_mem_range_of_nu` (F).**  If `ν` is injective on isomorphism classes of tops and
 `𝒜 eᵢ ⟹ 𝒜 e_{ν i}` for all `i`, then also `𝒜 e_{ν i} ⟹ 𝒜 eᵢ` (counting,
-`exists_rel_of_finite`, and saturation under isomorphic tops, B5).
+`exists_rel_of_finite`, and saturation under isomorphic tops,
+`forall_mul_mem_range_of_nonempty_linearEquiv`).
 -/
 
 namespace QF101343
 
-open MulOpposite
+open MulOpposite TwoSidedSpan SemiprimaryTop TwoSidedOrder
 
 section Block
 

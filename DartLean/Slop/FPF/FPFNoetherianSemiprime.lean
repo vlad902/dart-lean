@@ -147,7 +147,7 @@ theorem P_79_right_corner (h : P_79.{u}.right R) : P_79.{u}.right he.Corner :=
 omit hc in
 /-- Right Noetherian passes to every corner. -/
 theorem P_64_right_corner (h : P_64.right R) : P_64.right he.Corner :=
-  P_64.well_defined (opCornerEquiv' he (DartLean.RingRelationMeta.idemOp he)).symm (MP_7_P_64 (DartLean.RingRelationMeta.idemOp he) h)
+  RingProperty.right_corner_of_MP_7 MP_7_P_64 he h
 
 /-- A central idempotent of the corner `eRe` (`e` central) is a central idempotent of `R`. -/
 theorem val_mem_center (q : he.Corner) (hq : ∀ x : he.Corner, q * x = x * q) :

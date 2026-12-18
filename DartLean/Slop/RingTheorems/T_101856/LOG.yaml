@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,21)
+hyps: ring_deduced("has",0,29) AND ring_deduced("has",3,80) AND ring_deduced("has",2,97)
+readable: ring is top simple AND ring is self-injective on the right AND ring is T-nilpotent radical on the left ===> ring is nilpotent radical
+symmetric: false
+variety: 0

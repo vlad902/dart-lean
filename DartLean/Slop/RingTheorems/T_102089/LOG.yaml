@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,81)
+hyps: ring_deduced("has",2,88) AND ring_deduced("has",3,91)
+readable: ring is ACC principal on the left AND ring is dual on the right ===> ring is Kasch on the left
+symmetric: false
+variety: 0

@@ -253,19 +253,6 @@ private theorem not_leftAnnihilator_singularTarget_le (hacc : P_89.right R)
   rw [mul_one] at hr hrF
   exact hr (hle (he ▸ hrF))
 
-private theorem isEssentialIn_of_udimIn_le (hdim : HasFiniteUniformDimension Rᵐᵒᵖ Rᵐᵒᵖ)
-    {U M : Submodule Rᵐᵒᵖ Rᵐᵒᵖ} (hUM : U ≤ M) (h : udimIn M ≤ udimIn U) :
-    IsEssentialIn U M := by
-  refine ⟨hUM, fun C hC hC0 hdisj => ?_⟩
-  obtain ⟨n, E, hE, hUE⟩ := exists_isUniformSum_isEssentialIn hdim U
-  have hd : Disjoint E C := disjoint_iff.mpr (le_antisymm (hdisj ▸ inf_le_inf_right _ hUE.le) bot_le)
-  have hdimle : ((n + 1 : ℕ) : ℕ∞) ≤ udimIn U :=
-    ((hasIndepChain_le_udimIn
-      (HasIndepChain.add hd hE.hasIndepChain (hasIndepChain_one_iff.mpr hC0))).trans
-      (udimIn_mono (sup_le (hUE.le.trans hUM) hC))).trans h
-  rw [udimIn_eq_of_isUniformSum hE hUE] at hdimle
-  exact absurd (ENat.natCast_le_natCast.mp hdimle) (by omega)
-
 private def killedTarget (M : TwoSidedIdeal R) (I : Ideal R) [I.IsTwoSided] : TwoSidedIdeal R :=
   TwoSidedIdeal.mk' (M.asIdeal ⊓ killedBy I : Submodule R R)
     (Submodule.zero_mem _) (Submodule.add_mem _) (Submodule.neg_mem _)

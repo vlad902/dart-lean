@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.PI.WedderburnLayerCorners
-public import DartLean.Slop.RingTheorems.T_101458.Column
+public import DartLean.Slop.PI.WedderburnColumn
 
 @[expose] public section
 

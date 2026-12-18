@@ -146,6 +146,13 @@ theorem moritaEqTo_of_fullCorner {A B : Type u} [Ring A] [Ring B] {n : ℕ} (hn 
     (IsMoritaEquivalent.trans ℤ (Corner.corner_isMoritaEquivalent he hfull)
       (IsMoritaEquivalent.of_algEquiv ℤ φ.symm.toIntAlgEquiv))
 
+/-- **`MP_7` also gives the *right*-hand corner cell.**  `MP_7 P` says `P.left R → P.left (e R e)`;
+applying it to `Rᵐᵒᵖ` at `op e` and transporting along
+`RingRelationMeta.cornerOp : (e R e)ᵐᵒᵖ ≃+* (op e) Rᵐᵒᵖ (op e)` gives `P.right R → P.right (e R e)`. -/
+theorem _root_.DartLean.RingProperty.right_corner_of_MP_7 {P : RingProperty} (h : MP_7.{u} P)
+    {R : Type u} [Ring R] {e : R} (he : IsIdempotentElem e) (hR : P.right R) : P.right he.Corner :=
+  P.well_defined (cornerOp he).symm (h (idemOp he) hR)
+
 end RingRelationMeta
 
 open RingRelationMeta

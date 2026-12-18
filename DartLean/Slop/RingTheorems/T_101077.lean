@@ -75,7 +75,7 @@ theorem P_84_right_and_P_64_right (hd : P_104.right R) (hN : P_64.left R) :
     have : Nontrivial (hco.idem i).Corner :=
       ⟨⟨1, 0, fun h => hb.2.2.1 (congrArg Subtype.val h)⟩⟩
     have hdT : P_104.right (hco.idem i).Corner :=
-      P_104.well_defined (opCornerEquiv' he (DartLean.RingRelationMeta.idemOp he)).symm (MP_7_P_104 (DartLean.RingRelationMeta.idemOp he) hd)
+      RingProperty.right_corner_of_MP_7 MP_7_P_104 he hd
     have hNT : IsNoetherianRing (hco.idem i).Corner := MP_7_P_64 (hco.idem i) hN
     have hNT' : IsNoetherianRing ((hco.idem i).Corner)ᵐᵒᵖᵐᵒᵖ :=
       isNoetherianRing_of_ringEquiv _ (RingEquiv.opOp _)

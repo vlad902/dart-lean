@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Annihilators.CentralCover
+public import Mathlib.RingTheory.SimpleRing.Congr
 
 @[expose] public section
 
@@ -50,6 +51,55 @@ theorem TwoSidedIdeal.exists_le_coatom {J : TwoSidedIdeal R} (hJ : J ≠ ⊤) :
   by_contra hK
   exact hIK.not_ge (hI.2 ⟨hI.1.1.trans hIK.le,
     fun hone => hK ((TwoSidedIdeal.one_mem_iff K).mp hone)⟩ hIK.le)
+
+/-- The quotient by a maximal two-sided ideal, as a ring congruence quotient, is simple. -/
+theorem TwoSidedIdeal.isSimpleRing_ringCon_quotient_of_isCoatom {I : TwoSidedIdeal R}
+    (hI : IsCoatom I) :
+    IsSimpleRing I.ringCon.Quotient := by
+  let π := I.ringCon.mk'
+  have hker (x : R) : π x = 0 ↔ x ∈ I :=
+    (RingCon.eq I.ringCon).trans (I.mem_iff x).symm
+  have : Nontrivial I.ringCon.Quotient := nontrivial_iff.mpr ⟨1, 0, fun h =>
+    hI.1 ((TwoSidedIdeal.one_mem_iff _).mp ((hker 1).mp h))⟩
+  apply IsSimpleRing.of_eq_bot_or_eq_top
+  intro J
+  let K := J.comap π
+  have hIK : I ≤ K := fun x hx => by
+    change π x ∈ J
+    rw [(hker _).mpr hx]
+    exact J.zero_mem
+  rcases eq_or_lt_of_le hIK with h | h
+  · left
+    apply le_antisymm _ bot_le
+    intro x hx
+    obtain ⟨y, rfl⟩ := I.ringCon.mk'_surjective x
+    exact (TwoSidedIdeal.mem_bot _).mpr ((hker _).mpr (h.symm ▸ (show y ∈ K from hx)))
+  · right
+    apply TwoSidedIdeal.eq_top J
+    have H : (1 : R) ∈ K := (hI.2 K h) ▸ TwoSidedIdeal.mem_top R
+    change π 1 ∈ J at H
+    simpa only [map_one] using H
+
+/-- The quotient by a maximal two-sided ideal is simple. -/
+theorem TwoSidedIdeal.isSimpleRing_quotient_of_isCoatom {P : TwoSidedIdeal R} (hP : IsCoatom P) :
+    IsSimpleRing (R ⧸ P.asIdeal) := by
+  let mk := Ideal.Quotient.mk P.asIdeal
+  refine isSimpleRing_iff_isTwoSided_imp.mpr ⟨Ideal.Quotient.nontrivial_iff.mpr fun h => hP.1 ?_,
+    fun J hJ => ?_⟩
+  · exact (TwoSidedIdeal.one_mem_iff P).mp
+      (TwoSidedIdeal.mem_asIdeal.mp (h ▸ Submodule.mem_top))
+  · have hle : P ≤ (J.comap mk).toTwoSided := fun x hx => Ideal.mem_toTwoSided.mpr <| by
+      rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr (TwoSidedIdeal.mem_asIdeal.mpr hx)]
+      exact J.zero_mem
+    rcases hle.eq_or_lt with h | h
+    · refine Or.inl ((Submodule.eq_bot_iff _).mpr fun q hq => ?_)
+      obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective q
+      refine Ideal.Quotient.eq_zero_iff_mem.mpr (TwoSidedIdeal.mem_asIdeal.mpr ?_)
+      rw [h]
+      exact Ideal.mem_toTwoSided.mpr hq
+    · refine Or.inr ((Ideal.eq_top_iff_one J).mpr ?_)
+      have h1 : (1 : R) ∈ (J.comap mk).toTwoSided := hP.2 _ h ▸ TwoSidedIdeal.mem_top R
+      simpa using Ideal.mem_toTwoSided.mp h1
 
 /-- Patch units from maximal two-sided quotients using central supports. The eligible
 elements are closed under addition and multiplication by central idempotents. -/

@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingProperties.P_159.Def
 public import DartLean.Slop.Dimension.CatenaryChainBound
 public import DartLean.Slop.Dimension.UniversallyCatenaryPrufer
-public import DartLean.Slop.RingTheorems.T_100398
 
 
 @[expose] public section
@@ -35,9 +34,8 @@ Prüfer domains (S. Malik, J. L. Mott, *Strong S-domains*, J. Pure Appl. Algebra
 p. 256; A. Bouvier, M. Fontana, *The catenarian property of the polynomial rings over a Prüfer
 domain*, Lecture Notes in Math. 1146 (1985) 340–354, Thm 1.2; both quoted in A. Bouvier,
 D. E. Dobbs, M. Fontana, *Universally catenarian integral domains*, Adv. Math. 72 (1988) 211–238,
-p. 212).  Those statements assume a domain, which this rule does not, so the row carries no
-citation; DaRT's publication list has no Bouvier/Dobbs/Fontana/Malik/Mott entry either.  The proof
-here goes through the non-domain version directly and does not reduce to minimal primes.
+p. 212).  Those statements assume a domain, which this rule does not.  The proof goes through
+the non-domain version directly and does not reduce to minimal primes.
 -/
 
 namespace T100584
@@ -85,8 +83,8 @@ end T100584
 
 /-- **T_100584**: *"ring is
 arithmetical AND ring is catenary `===>` ring is universally catenary."*
-See the module docstring for the proof and literature (no citation: the published theorems are
-for domains). -/
+See the module docstring for the proof and literature (the published theorems are for
+domains). -/
 @[dart_ring_theorem]
 theorem T_100584 {R : Type u} [Ring R] (h : P_159 R ∧ P_131 R) : P_132 R := by
   obtain ⟨⟨hc, h159⟩, ⟨_, h131⟩⟩ := h

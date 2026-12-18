@@ -4,7 +4,7 @@ public import DartLean.RingProperties.P_10.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_139.Def
 public import DartLean.Slop.RingTheorems.T_101415
-public import DartLean.Slop.RingTheorems.T_101512.KrullSections
+public import DartLean.Slop.CommutativeAlgebra.KrullSections
 public import Mathlib.RingTheory.Finiteness.Quotient
 
 @[expose] public section

@@ -84,9 +84,8 @@ theorem orthogonallyFinite_of_P_89_right (h89 : P_89.right R) :
 
 /-- ACC on right annihilators passes to corners. -/
 theorem P_89_right_corner {e : R} (he : IsIdempotentElem e) (h : P_89.right R) :
-    P_89.right he.Corner := by
-  have he' : IsIdempotentElem (op e) := by rw [IsIdempotentElem, ← op_mul, he.eq]
-  exact P_89.well_defined (opCornerEquiv' he he').symm (MP_7_P_89 he' h)
+    P_89.right he.Corner :=
+  RingProperty.right_corner_of_MP_7 MP_7_P_89 he h
 
 /-- The corner of a primitive idempotent has only the idempotents `0` and `1`. -/
 theorem corner_indecomposable {e : R} (hp : TauCeti.IsPrimitiveIdempotent e)

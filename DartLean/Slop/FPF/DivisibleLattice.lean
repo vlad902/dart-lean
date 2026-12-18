@@ -24,7 +24,7 @@ and every regular element would be a unit (`LeftPIRCoherent.forall_isUnit_of_div
 `L = ∑ u_U D`.  A `Q`-submodule `X ≤ L` projects into the orbit `u_U D` in each summand; the
 projection is a `Q`-submodule of the simple `U`, so it is `0` (it cannot be `U`).
 
-This is the module-theoretic core of the opposite-side FPF argument for `T_101385`.
+This is the module-theoretic core of `LPIRFPFPrimary.isArtinianRing_of_P_79_right`.
 -/
 
 namespace DartLean

@@ -5,6 +5,7 @@ public import DartLean.Slop.CSContinuous.QuasiContinuousNonsingularHull
 public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 public import DartLean.Slop.Regular.GoodearlPrimitive
 public import DartLean.Slop.Regular.GoodearlBergmanRegular
+public import DartLean.Slop.Regular.InternalCancellation
 
 @[expose] public section
 
@@ -59,7 +60,8 @@ private theorem idem_apply_of_mem_range {p : A} (hp : IsIdempotentElem p)
   obtain ⟨y, rfl⟩ := hx
   exact congrArg (fun f : A => f y) hp.eq
 
-private theorem nonzero_of_proj {p : A} (hp : IsIdempotentElem p)
+/-- A nonzero projection remains nonzero modulo the ideal of essential kernels. -/
+theorem nonzero_of_proj {p : A} (hp : IsIdempotentElem p)
     (hne : LinearMap.range p ≠ ⊥) : π p ≠ 0 := by
   intro hpz
   have hk := (QCNonIBN.mem_singularIdeal.mp (Ideal.Quotient.eq_zero_iff_mem.mp hpz)) _ hne
@@ -356,5 +358,46 @@ theorem isCSRing_op (hE : Module.Injective R E) : IsCSRing Qᵐᵒᵖ := by
       have hm : op (π k) ∈ L ⊓ K := ⟨hkL, hkK⟩
       rw [hdisj] at hm
       exact hm))
+
+/-! ## Injective hulls inside the range of an idempotent -/
+
+/-- Take an injective hull inside the range of `d` and extend its projection by zero on the
+kernel of `d`. -/
+theorem exists_subprojection (hE : Module.Injective R E) {d : Module.End R E}
+    (hd : IsIdempotentElem d) {P : Submodule R E} (hP : P ≤ LinearMap.range d) :
+    ∃ p : Module.End R E, IsIdempotentElem p ∧ d * p = p ∧ p * d = p ∧
+      IsEssentialIn P (LinearMap.range p) := by
+  let D := LinearMap.range d
+  have hD : Module.Injective R D := injective_of_isCompl hE (LinearMap.IsIdempotentElem.isCompl hd)
+  obtain ⟨S, hPS, _, ⟨C, hSC⟩, _⟩ :=
+    exists_isCompl_isEssentialIn_of_injective hD (P.comap D.subtype)
+  let q := S.projection C hSC
+  let p : Module.End R E := D.subtype ∘ₗ q ∘ₗ d.rangeRestrict
+  have hdq (x : D) : d.rangeRestrict (x : E) = x :=
+    Subtype.ext ((LinearMap.IsIdempotentElem.mem_range_iff hd).mp x.property)
+  have hrange : LinearMap.range p = S.map D.subtype := by
+    change LinearMap.range (D.subtype ∘ₗ q ∘ₗ d.rangeRestrict) = _
+    rw [LinearMap.range_comp, LinearMap.range_comp, LinearMap.range_eq_top.mpr
+      d.surjective_rangeRestrict, Submodule.map_top, Submodule.range_projection]
+  have hpfix {x : E} (hx : x ∈ LinearMap.range p) : p x = x := by
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp (hrange ▸ hx)
+    change (q (d.rangeRestrict y) : E) = y
+    rw [hdq, Submodule.projection_apply_of_mem_left hSC hy]
+  refine ⟨p, ?_, ?_, ?_, ?_⟩
+  · ext x
+    exact hpfix (LinearMap.mem_range_self p x)
+  · ext x
+    change d (p x) = p x
+    apply (LinearMap.IsIdempotentElem.mem_range_iff hd).mp
+    have hx := LinearMap.mem_range_self p x
+    rw [hrange] at hx
+    exact Submodule.map_subtype_le _ _ hx
+  · ext x
+    change (q (d.rangeRestrict (d x)) : E) = q (d.rangeRestrict x)
+    rw [show d.rangeRestrict (d x) = d.rangeRestrict x from hdq (d.rangeRestrict x)]
+  · rw [hrange]
+    have h := InternalCancellation.isEssentialIn_map_of_injective D.subtype D.injective_subtype hPS
+    change P ≤ D at hP
+    simpa [Submodule.map_comap_subtype, inf_eq_right.mpr hP] using h
 
 end DartLean.InjectiveEndQuotient

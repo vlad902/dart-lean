@@ -1,8 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101343.QSetup
-public import DartLean.Slop.RingTheorems.T_101343.SmallAlgebra
-public import DartLean.Slop.RingTheorems.T_101343.Conductor
+public import DartLean.Slop.Localization.TwoSidedOrders
+public import DartLean.Slop.Radicals.SemiprimaryTops
 
 @[expose] public section
 
@@ -29,17 +28,18 @@ Let `ι : R → Q` be a two-sided order (`IsOrder`) in a semiprimary ring `Q`, `
    `ρ(s)` a unit the chain `R̄ h ρ(s)ᵐ ⊆ M` stabilizes, so `h ρ(s)⁻¹ ∈ R̄`, and right fractions
    give `Q̄ h ⊆ R̄`.
 4. Lift `h` to an idempotent `ε ∈ R` (the kernel of `ρ` is nil) and apply the conductor lemma
-   (`Conductor.lean`) on both sides.
+   (`TwoSidedOrders.lean`) on both sides.
 
 **`forall_mul_mem_range_of_simple`.**  Any idempotent `e` with simple top and `e Q x₀ ≠ 0` has
-`Q e Q ⊆ ι(R)` (B3 gives `ē ε̄ = ē`, then B1 puts `e` in `Q ι(ε) Q`).  Its hypotheses are
+`Q e Q ⊆ ι(R)` (`mk_mul_eq_zero_or_eq` gives `ē ε̄ = ē`, then
+`mem_of_isIdempotentElem_of_sub_mem_jacobson` puts `e` in `Q ι(ε) Q`).  Its hypotheses are
 supplied for `x₀` in a simple left ideal `S` by `isSimpleModule_span_of_mem` and, when
 `S ≅ top(e)`, by `exists_mul_mul_ne_zero_of_nonempty_linearEquiv`.
 -/
 
 namespace QF101343
 
-open MulOpposite
+open MulOpposite TwoSidedSpan SemiprimaryTop TwoSidedOrder
 
 /-! ### Generic module lemmas -/
 

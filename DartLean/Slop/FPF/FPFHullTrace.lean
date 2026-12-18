@@ -1,6 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101343.SmallAlgebra
+public import DartLean.Slop.Radicals.TwoSidedSpan
+public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.NNReal.Defs
@@ -174,7 +175,7 @@ theorem central_mem_right_ideal (h79 : P_79.left R) (T : Ideal Qᵐᵒᵖ) {q f 
     (hT : ∀ s : Rᵐᵒᵖ, op (multiplierClass hι s * q) ∈ T)
     (hfc : f ∈ Set.center Q) (hf : f ∈ TwoSidedIdeal.span {q}) : op f ∈ T := by
   classical
-  obtain ⟨k, l, r, h⟩ := QF101343.exists_sum_of_mem_span hf
+  obtain ⟨k, l, r, h⟩ := TwoSidedSpan.exists_sum_of_mem_span hf
   choose L hL using fun j => Ideal.Quotient.mk_surjective (l j)
   obtain ⟨n, g, a, hg, hgL, hsum⟩ := exists_simultaneous_trace hι h79 L
   have hc := Semigroup.mem_center_iff.mp hfc

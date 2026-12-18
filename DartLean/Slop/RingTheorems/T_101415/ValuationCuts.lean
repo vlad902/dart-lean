@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101415.Spectrum
+public import DartLean.Slop.Excellence.J2Spectrum
 public import Mathlib.RingTheory.Valuation.LocalSubring
 
 @[expose] public section

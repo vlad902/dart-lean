@@ -162,8 +162,7 @@ private theorem rightSerial_of_cs [Nontrivial R] (hs : P_77.left R) (hc : P_170.
   let : IsLocalRing (C i) := hl
   have hchain : P_76.left (C i) := T_71.mpr ⟨hl, MP_7_P_77 ei hs⟩
   have hcompact : P_170.right (C i) :=
-    P_170.well_defined (RingRelationMeta.cornerOp ei).symm
-      (MP_7_P_170 (RingRelationMeta.idemOp ei) hc)
+    RingProperty.right_corner_of_MP_7 MP_7_P_170 ei hc
   have hu : PIRUniform.RightUniform (C i) := PIRUniform.rightUniform_factor C
     (P_110.well_defined (RingEquiv.op E) hcs) i fun _ h => h.eq_zero_or_eq_one_of_isLocalRing
   exact (T_71.mp (rightChain hchain hcompact hu (MP_7_P_35 ei hr))).2

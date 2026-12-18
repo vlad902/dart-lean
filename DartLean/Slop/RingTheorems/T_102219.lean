@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102219.OreGraph
-public import DartLean.Slop.RingTheorems.T_102219.Patching
+public import DartLean.Slop.FPF.FPFOreGraph
+public import DartLean.Slop.Localization.OreStructureTheorems
 
 @[expose] public section
 
@@ -30,7 +30,8 @@ theorem T_102219_common (hl : P_79.left R) (hr : P_79.right R) {J : Type*} [Fini
   have hunit (K : OreHull R) (hu : ∀ j, IsUnit (K.hom (s j)))
       (I : TwoSidedIdeal K.B) (hI : IsCoatom I) :
       ∃ c ∈ oreColon a s, IsUnit (K.stalk I c) := by
-    let : IsSimpleRing I.ringCon.Quotient := FPFHullTrace.isSimpleRing_quotient I hI
+    let : IsSimpleRing I.ringCon.Quotient :=
+      TwoSidedIdeal.isSimpleRing_ringCon_quotient_of_isCoatom hI
     let : IsSemisimpleRing I.ringCon.Quotient := K.semisimple I hI
     simpa only [zero_add] using exists_unit_add (K.stalk I) (K.stalk_clears I)
       (oreColon a s) (oreColon_annihilator hr (K.stalk I) (K.stalk_clears I) a s hs

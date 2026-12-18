@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,148)
+hyps: ring_deduced("has",2,91) AND ring_deduced("has",0,48) AND ring_deduced("has",2,97)
+readable: ring is dual on the left AND ring is semipotent AND ring has left T-nilpotent Jacobson radical
+  ===> ring is a left max ring
+symmetric: false
+variety: 0

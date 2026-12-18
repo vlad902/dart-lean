@@ -1,0 +1,7 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",2,106)
+concs: ring_deduced("has",3,156)
+readable: ring is semicommutative AND ring is Ikeda-Nakayama on the left ===> ring is McCoy on the right
+symmetric: false
+variety: 0

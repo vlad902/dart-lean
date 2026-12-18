@@ -4,6 +4,7 @@ public import DartLean.Slop.RingProperties.P_97.Def
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.RingTheory.Jacobson.TNilpotent
+public import Mathlib.RingTheory.Jacobson.Radical
 
 /-! # Left T-nilpotence
 
@@ -30,7 +31,7 @@ abbrev IsLeftTNilpotent (J : Ideal R) : Prop := TauCeti.IsLeftTNilpotent (J : Se
 theorem isLeftTNilpotent_iff_tc {J : Ideal R} :
     IsLeftTNilpotent J ↔ TauCeti.IsLeftTNilpotent (J : Set R) := Iff.rfl
 
-/-- Spec lemma: the `n + 1`-indexed spelling of left T-nilpotence, as `P_97.left` states it.
+/-- The `n + 1`-indexed spelling of left T-nilpotence, as `P_97.left` states it.
 The existential absorbs the shift between `Fin (n + 1)` and `List.range n` products. -/
 theorem isLeftTNilpotent_iff_old {J : Ideal R} :
     IsLeftTNilpotent J ↔
@@ -170,5 +171,20 @@ theorem exists_radical_word_bound (hT : P_97.left R)
   obtain ⟨_, hm, _, hne⟩ := (seq (n + 1)).property 0
   have hz : (seq (n + 1)).val = 0 := (heq _).trans hn
   exact hne (by rw [hz, zero_mul])
+
+/-- Left T-nilpotence of the Jacobson radical passes to quotients by two-sided ideals contained
+in the radical. -/
+theorem P_97_left_quotient_of_le_jacobson (I : Ideal R) [I.IsTwoSided]
+    (hI : I ≤ Ring.jacobson R) (hT : P_97.left R) : P_97.left (R ⧸ I) := by
+  let π := Ideal.Quotient.mk I
+  intro b hb
+  have hlift (n : ℕ) : ∃ c ∈ Ring.jacobson R, π c = b n := by
+    have h := hb n
+    rw [Ring.jacobson_quotient_of_le hI] at h
+    exact h
+  choose c hc hπ using hlift
+  obtain ⟨n, hn⟩ := hT c hc
+  refine ⟨n, ?_⟩
+  simpa only [map_list_prod, map_zero, List.map_ofFn, Function.comp_def, hπ] using congrArg π hn
 
 end DartLean

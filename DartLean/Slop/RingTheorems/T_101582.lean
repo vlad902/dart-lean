@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.PI.PISemisimpleFiniteCenter
-public import DartLean.Slop.RingTheorems.T_101458.Filtration
+public import DartLean.Slop.PI.SemiprimaryPIFiltration
 
 @[expose] public section
 

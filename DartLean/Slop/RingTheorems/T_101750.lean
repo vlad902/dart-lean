@@ -242,8 +242,7 @@ theorem mem_socle_of_equivalent_orthogonal_top (hfi : P_108.left R)
   have hregOp : IsVonNeumannRegular (he'.map Q).Cornerᵐᵒᵖ :=
     P_14.symmetric (cornerRegular hreg (he'.map Q))
   have hsaOp : P_177.left (he'.map Q).Cornerᵐᵒᵖ :=
-    P_177.well_defined (RingRelationMeta.cornerOp (he'.map Q)).symm
-      (MP_7_P_177 (RingRelationMeta.idemOp (he'.map Q)) hsa)
+    RingProperty.right_corner_of_MP_7 MP_7_P_177 (he'.map Q) hsa
   have hss := socle_eq_top_of_natInterpolation hregOp
     (isSemiprime_of_isVonNeumannRegular hregOp) hsaOp (T_552_mirror hsaOp)
     (corner_op_interpolation hfi hnil he' hf' hf'e' hiso')

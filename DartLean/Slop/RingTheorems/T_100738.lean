@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_100738.FaticoniQF
+public import DartLean.Slop.FPF.FPFQuotRing
 public import DartLean.Slop.RingProperties.P_86.Def
 
 @[expose] public section
@@ -35,8 +35,8 @@ Both halves are proved left-handed (hypotheses `79:2`, `85:2`, `89:3`) and mirro
    step 1 to `sᴺ`).  So the regular elements are exactly the elements with `l(s) = 0`, and step 1
    is the right Ore condition for them.
 
-**Same-side half: left Ore** (core `FaticoniQF.P_94_left_of_P_79_left`, in
-`T_100738/FaticoniQF.lean`).  By the cross-side half the classical right quotient ring
+**Same-side half: left Ore** (core `FPFQuotRing.P_94_left_of_P_79_left`, in
+`FPF/FPFQuotRing.lean`).  By the cross-side half the classical right quotient ring
 `Q = R R⁰⁻¹` exists.
 
 1. `Q ≅ E(_R R)` as left `R`-modules (Faticoni Thm. 4.3), via Faticoni's Thm. 2.6: every f.g.
@@ -46,7 +46,7 @@ Both halves are proved left-handed (hypotheses `79:2`, `85:2`, `89:3`) and mirro
    `FaithMixed`), in particular left Kasch.
 3. For regular `s` and any `r`, the left ideal `L = (R s : r)` has `r_Q(L) = 0`, so `Q L = Q`
    (Kasch), so every projection of `L` onto an indecomposable summand of `E` is mixed (Thm. 4.6
-   (a) ⟹ (c)), so `R` embeds in `L` (Cor. 2.10, `FPFDeltaStarIdeal`).  The image `t` of `1` is
+   (a) ⟹ (c)), so `R` embeds in `L` (Cor. 2.10, `FPFDeltaStar.exists_injective_of_mixedFor`).  The image `t` of `1` is
    regular and `t r ∈ R s`: the left Ore condition.
 -/
 
@@ -61,14 +61,14 @@ theorem T_100738 : P_79.{u}.right R ∧ P_85.right R ∧ P_89.left R →
     have h89' := (RingProperty.left_iff_right_op R).mp h89
     ⟨(RingProperty.left_iff_right_op R).mpr
         (FPFOre.P_94_right_of_P_79_left (R := Rᵐᵒᵖ) h79 h85 h89'),
-      FaticoniQF.P_94_left_of_P_79_left (R := Rᵐᵒᵖ) h79 h85 h89'⟩
+      FPFQuotRing.P_94_left_of_P_79_left (R := Rᵐᵒᵖ) h79 h85 h89'⟩
 
 /-- Mirror of **T_100738**: left FPF ∧ finite left uniform dimension ∧ ACC on right annihilators ⟹
 Ore on both sides. -/
 theorem T_100738_mirror : P_79.{u}.left R ∧ P_85.left R ∧ P_89.right R →
     P_94.left R ∧ P_94.right R :=
   fun ⟨h79, h85, h89⟩ =>
-    ⟨FaticoniQF.P_94_left_of_P_79_left h79 h85 h89, FPFOre.P_94_right_of_P_79_left h79 h85 h89⟩
+    ⟨FPFQuotRing.P_94_left_of_P_79_left h79 h85 h89, FPFOre.P_94_right_of_P_79_left h79 h85 h89⟩
 
 /-- **Faticoni 1988, Cor. 4.7 (d) ⟹ (a) with Thm. 4.6**, as printed: right FPF ∧ right Goldie ∧
 ACC on left annihilators ⟹ Ore on both sides. -/

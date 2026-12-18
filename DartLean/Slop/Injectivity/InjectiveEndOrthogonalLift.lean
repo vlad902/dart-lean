@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Injectivity.InjectiveEndQuotient
-public import DartLean.Slop.RingTheorems.T_100618.FISemiregularUnitRegular
+public import DartLean.Slop.Regular.JacobsonOrthogonalLift
 
 @[expose] public section
 

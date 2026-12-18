@@ -22,7 +22,6 @@ variable {R : Type u} [Ring R]
 /-- Right ACCP passes to every corner. -/
 theorem P_88_right_corner {e : R} (he : IsIdempotentElem e) (h : P_88.right R) :
     P_88.right he.Corner :=
-  have he' : IsIdempotentElem (op e) := by rw [IsIdempotentElem, ← op_mul, he.eq]
-  P_88.well_defined (opCornerEquiv' he he').symm (MP_7_P_88 he' h)
+  RingProperty.right_corner_of_MP_7 MP_7_P_88 he h
 
 end DartLean.ACCPCorner

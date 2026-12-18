@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,45)
+hyps: ring_deduced("has",2,110) AND ring_deduced("has",0,31) AND ring_deduced("has",3,148)
+readable: ring is CS on the left AND ring is top regular AND ring is max ring on the right ===> ring is strongly π-regular
+symmetric: false
+variety: 0

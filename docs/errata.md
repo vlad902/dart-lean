@@ -1776,3 +1776,89 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   injective, so Theorem 4.1 makes the two-sided ideal lattice distributive. That lattice is now the ideal
   lattice on each side.
   [Journal article](https://doi.org/10.1017/S0017089500031657).
+
+## P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, §7.6, Theorem 7.6.10(iii), p. 464
+
+- **Result / Claim:** Theorem 7.6.10 (R a semifir, U its universal field of fractions, p ∈ U), part (iii): "If A and B
+  are left full admissible matrices for p, then we can pass by a full operation λ′ from A to an admissible matrix A″
+  and by a full operation ρ′ from B to an admissible matrix B″ such that A″ and B″ are stably biassociated." Not used
+  by DaRT.
+- **Status:** false. The statement is false as printed, and also false with the two operations swapped between A and B.
+  The proof on pp. 464–465 proves the two-sided version: A is changed by a full λ′ and then a full ρ′, and B by a full
+  ρ′ and then a full λ′. That version is the one stated in Cohn, Proc. London Math. Soc. (3) 44 (1982), Theorem
+  4.7(iii), and in *Free Rings and their Relations*, 2nd ed. (1985), Theorem 7.6.10(iii), p. 429, as "by full
+  operations λ′, ρ′ from A to … A″ and from B to … B″". Informal, independently checked.
+- **Definitions:** (§7.6, pp. 455–456) A ∈ ʳRᵐ⁺¹ is admissible for p if Au = 0 has a unique solution over U with
+  u₀ = 1, and that solution has u_∞ = p. The denominator is A without its first column. λ replaces A by PA and ρ
+  replaces A by AQ*, where Q* is bordered (its first and last rows are those of the identity), in both cases with the
+  result again admissible for p. λ′ and ρ′ are the inverse operations: "cancelling a left or a bordered right factor
+  from A". An operation is full if P or Q* is full, that is, square with inner rank equal to its size. "Stably
+  biassociated" is stable association with a bordered transforming matrix. By Proposition 7.6.2, stably biassociated
+  matrices have stably associated denominators.
+- **Defect:** Theorem 7.6.10(iii) says A″ comes from A by a single full λ′ and B″ comes from B by a single full ρ′.
+  The proof first applies λ′ to A and ρ′ to B (Lemma 7.6.7). It then cancels the common left factor of (P′, B′), which
+  is a λ′ on B′, and the bordered right factor of (A′; Q′*), which is a ρ′ on A′.
+- **Counterexample:** R = k⟨x,y⟩ (a fir), p = 1, A = [[−1, y, 0], [0, −y, 1]], B = (−1, 1).
+  - *Admissible and left full.* Au = 0 forces u = (1, y⁻¹, 1), and den A = [[1,0],[−1,1]]·diag(y,1) is invertible
+    over U. B has u = (1, 1) and den B = (1). Columns 0 and 2 of A form diag(−1,1), so A is left full. B is left full.
+  - *A full λ′ on A leaves its denominator associated to diag(y,1).* Suppose A = P·A″. Then P is 2×2 full and
+    den A = P·den A″. den A is a matrix atom, because its torsion module is R/yR and y is an atom (FIRL p. 195: Tor-simple
+    ⇔ matrix atom). So P or den A″ is a unit. If den A″ were a unit, then A″ = den A″·(den A)⁻¹·A would have first
+    column den A″·(−y⁻¹, −1)ᵀ ∉ R². So den A″ is a non-unit.
+  - *A full ρ′ on B is trivial.* A full bordered Q* with B = B″Q* is 2×2, so Q* = I and B″ = B.
+  - *Conclusion.* If A″ and B″ were stably biassociated, then den A″ ⊕ I would be associated to (1) ⊕ I, which is
+    invertible. So den A″ would be invertible, a contradiction.
+  - *Swapped orientation.* A = (−y, y), B = (−1, 1), both left full and admissible for 1. A full ρ′ on A is trivial
+    (bordered 2×2 means Q* = I). A full λ′ on B is trivial ((−1,1) = c·(b₀,b₁) forces c to be a unit). The denominators
+    (y) and (1) are not stably associated.
+- **Repair:** state (iii) as in 1982 and 1985: one can pass from A by a full λ′ followed by a full ρ′ to A″, and from B
+  by a full ρ′ followed by a full λ′ to B″, with A″ and B″ stably biassociated. This is exactly what the printed proof
+  shows. In the first counterexample, a ρ′ with Q* = 1 ⊕ y ⊕ 1 takes A to A₁ = [[−1,1,0],[0,−1,1]], and the comaximal
+  relation (1,1)·A₁ = (−1,1)·[[1,0,0],[0,0,1]] shows that A₁ and B are stably biassociated. Part (iv) and its proof
+  ("B admits no non-trivial operations λ′ or ρ′") already use the two-sided form.
+- **Lean:** none.
+- **Published errata / prior reports:** none known. The 1982 and 1985 statements are correct (two-sided).
+### Downstream citations
+- P. M. Cohn, Proc. London Math. Soc. (3) 44 (1982), Proposition 5.3, p. 27: its proof applies Theorem 4.7(iii) in the
+  one-sided form ("By further full operations λ′ applied to A′, and ρ′ applied to B′, we pass to admissible matrices
+  A″ and B″ which are stably biassociated"). That step is unjustified. FIRL Exercise 7.7.3 (p. 470) asks for the same
+  argument. Whether Proposition 5.3 itself holds was not checked.
+- FIRL Theorem 7.7.4 (p. 470) cites (iii) in the two-sided form. Its step "B = B″Q*" omits the λ′ on B's side, but the
+  conclusion survives: den B = D·den B″·Q̃ with all factors square, so den B″ is invertible over K.
+
+## P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, §4.3, p. 238 (example after the definition of "absolute" and "persistent")
+
+- **Result / Claim:** "if E is a commutative field extension of k, then the tensor ring E_k⟨X⟩ (defined in Section
+  2.4) for X ≠ ∅ is an absolute fir if and only if E is a regular field extension of k (recall that E/k is a regular
+  extension if E ⊗_k F is an integral domain for all commutative field extensions F/k), and a persistent fir if and only
+  if E is algebraic over k." The same sentence is in *Free Rings and their Relations*, 2nd ed. (1985), §4.3, p. 205.
+  Not used by DaRT.
+- **Status:** false. The "only if" of the persistence clause fails: E_k⟨X⟩ is a persistent fir for every commutative
+  field extension E of k. The absolute-fir clause is correct. The whole sentence is correct for the free E-algebra
+  E⟨X⟩ = E ⊗_k k⟨X⟩, which may be the ring intended. Informal, independently checked.
+- **Definitions:**
+  - p. 238: a property is *persistent (over k)* "if it holds for R ⊗ k(t), where t is a central indeterminate".
+  - The tensor ring K_k⟨X⟩ is defined in §2.5, p. 134 ("the tensor K-ring over X (with base field k)") on the bimodule
+    "V = (K° ⊗_k K)^(X)" (p. 137). So E_k⟨X⟩ = E ∗_k k⟨X⟩: the elements of X centralize k but not E. This differs from
+    the free E-ring E⟨X⟩ of p. 135, where cxᵢ = xᵢc.
+- **Defect:** for transcendental E, the ring E ⊗_k k(t) is a principal ideal domain rather than a field. The
+  coproduct of firs over a field is still a fir, so persistence does not force E to be algebraic.
+- **Counterexample:** E = k(s), s transcendental over k, X ≠ ∅, F = k(t).
+  - *Base change.* −⊗_k F preserves coproducts of k-algebras (it is left adjoint to restriction), so
+    E_k⟨X⟩ ⊗_k F ≅ (E ⊗_k F) ∗_F F⟨X⟩.
+  - *E ⊗_k F is a PID.* E ⊗_k F = (k[t]∖0)⁻¹ E[t] is a localization of the PID E[t]. It is not a field: t − s divides no
+    nonzero element of k[t].
+  - *Both factors are firs.* E ⊗_k F is a PID, F⟨X⟩ is a free algebra, and both are faithful F-rings.
+  - *Coproduct theorem.* By Cohn, *Skew Fields* (CUP 1995), Theorem 5.3.9, p. 222 ("The coproduct of a family of firs
+    over a field is a fir"), E_k⟨X⟩ ⊗_k k(t) is a fir. So E_k⟨X⟩ is a persistent fir, but E is not algebraic over k.
+  - *Cohn's own later statements agree.* Cohn, Proc. London Math. Soc. (3) 50 (1985), p. 99, says that "any skew field
+    K which is a k-algebra is a persistent fir over k". Proposition 3.8 (p. 101) says that a coproduct over a skew field
+    K, matrix algebraic over k, of persistent semifirs is a persistent semifir, "and a corresponding result … holds for
+    persistent firs". Applied with K = k, R = E, S = k⟨X⟩, it gives the same conclusion.
+- **Repair:** "… E_k⟨X⟩ (X ≠ ∅) is an absolute fir if and only if E/k is regular, and it is a persistent fir for every
+  E." The original equivalence holds for the free E-algebra E⟨X⟩ = E ⊗_k k⟨X⟩. If E is algebraic, then E ⊗ k(t) =
+  E(t), and E(t)⟨X⟩ is a fir. If E is transcendental, then A = E ⊗ k(t) is not a field, and for a non-unit a ≠ 0 in A
+  and x ∈ X, the right ideal aA⟨X⟩ + xA⟨X⟩ is not principal although ax = xa, so A⟨X⟩ is not a 2-fir. This is the case
+  Cohn notes on p. 240 for E[x].
+- **Lean:** none.
+- **Published errata / prior reports:** none known.

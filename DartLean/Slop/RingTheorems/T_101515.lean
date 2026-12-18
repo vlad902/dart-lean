@@ -13,7 +13,7 @@ universe u v
 
 namespace DartLean
 
-open MulOpposite QF101343
+open MulOpposite QF101343 FPFQuotRing TwoSidedSpan SemiprimaryTop TwoSidedOrder
 
 /-! # Simple-injectivity on both sides of a finite-dimensional left FPF order
 
@@ -241,7 +241,6 @@ theorem right_simpleInjective_of_order (hι : IsOrder ι) (hfpf : P_79.{u}.left 
 
 end QF101515
 
-open FaticoniQF in
 /-- A left FPF ring of finite left uniform dimension with ACC on right annihilators is
 simple-injective on both sides. -/
 @[dart_ring_theorem]

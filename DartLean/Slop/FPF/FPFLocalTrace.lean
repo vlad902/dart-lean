@@ -11,6 +11,28 @@ universe u
 
 namespace DartLean
 
+namespace FPFTrace
+
+variable {R : Type u} [Ring R]
+
+/-- **The FPF trace decomposition.**  If `(Fin m → R) ⧸ K` is faithful, a left FPF ring writes
+`1 = ∑ᵢ gᵢ(pᵢ)` with each `gᵢ : Rᵐ → R` linear and vanishing on `K`. -/
+theorem exists_sum_eq_one (h79 : P_79.{u}.left R) {m : ℕ} (K : Submodule R (Fin m → R))
+    (hf : FaithfulSMul R ((Fin m → R) ⧸ K)) :
+    ∃ (n : ℕ) (g : Fin n → (Fin m → R) →ₗ[R] R) (p : Fin n → Fin m → R),
+      (∀ i, ∀ k ∈ K, g i k = 0) ∧ ∑ i, g i (p i) = 1 := by
+  obtain ⟨n, f, hfs⟩ := h79 ((Fin m → R) ⧸ K) (Module.Finite.quotient R K) hf
+  obtain ⟨v, hv⟩ := hfs 1
+  choose p hp using fun i => Submodule.Quotient.mk_surjective K (v i)
+  refine ⟨n, fun i => f ∘ₗ LinearMap.single R (fun _ => (Fin m → R) ⧸ K) i ∘ₗ K.mkQ, p,
+    fun i k hk => ?_, ?_⟩
+  · simp [(Submodule.Quotient.mk_eq_zero K).mpr hk]
+  · rw [← hv]
+    conv_rhs => rw [← Finset.univ_sum_single v, map_sum]
+    simp [hp]
+
+end FPFTrace
+
 namespace FPFSemiperfectFud
 
 variable {R : Type u} [Ring R]

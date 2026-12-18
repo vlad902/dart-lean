@@ -9,7 +9,7 @@ public import DartLean.Slop.RingProperties.P_79.Def
 
 /-! # A primary, non-prime, left PIR that is right FPF is left Artinian
 
-Engine of `T_101385` (left PIR ∧ right FPF ⟹ right PIR), non-prime primary factors.  Let `B` be a
+Let `B` be a
 left principal ideal ring with a nonzero nilpotent two-sided ideal `W` such that `A = B ⧸ W` is
 prime, and suppose `B` is **right** FPF.  Then every regular element of `A` is a unit, so `A` is
 semisimple (Goldie) and `B` is left Artinian (`isArtinianRing_of_P_79_right`).

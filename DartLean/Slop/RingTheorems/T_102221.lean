@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102221.FreeSummand
+public import DartLean.Slop.FPF.FPFSemilocalHull
 public import DartLean.Slop.FPF.AbelianTopFPFOre
 public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.ChainConditions.ReducedRank
@@ -21,7 +21,7 @@ one then gives a common left multiple. For right Ore, apply the same dimension
 argument to the span of the numerator fraction and the image of the ring generator
 in the injective hull. This strengthens the left Ore conclusion to both sides.
 
-No published source for the full implication was found.
+No published source is known.
 -/
 
 namespace DartLean
@@ -36,42 +36,6 @@ private theorem injective_mulRight {d : R} (hd : ∀ a, a * d = 0 → a = 0) :
     Injective (LinearMap.mulRight R d) := by
   intro a b hab
   exact sub_eq_zero.mp (hd _ (by simpa [sub_mul, sub_eq_zero] using hab))
-
-private theorem exists_equiv_of_dimension_le {M : Type u} [AddCommGroup M] [Module R M]
-    [Module.Finite R M] (h24 : P_24 R) (h79 : P_79.left R)
-    (hdim : HasFiniteUniformDimension R R)
-    (j : R →ₗ[R] M) (hj : Injective j) (hle : udim R M ≤ udim R R) :
-    Nonempty (M ≃ₗ[R] R) := by
-  obtain ⟨f, hf⟩ := SemilocalFPF.exists_surjective_of_embedding h24 h79 hdim j hj
-  obtain ⟨s, hs⟩ := f.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hf)
-  let N := f.ker
-  let e : (R × N) →ₗ[R] M := s.coprod N.subtype
-  have he : Injective e := by
-    intro a b hab
-    have hcomp (v : R × N) : f (e v) = v.1 := by
-      change f (s v.1 + (v.2 : M)) = v.1
-      rw [map_add, LinearMap.mem_ker.mp v.2.property, add_zero]
-      exact LinearMap.congr_fun hs v.1
-    have h₁ : a.1 = b.1 := by rw [← hcomp a, hab, hcomp]
-    have h₂ : a.2 = b.2 := by
-      change s a.1 + (a.2 : M) = s b.1 + (b.2 : M) at hab
-      rw [h₁] at hab
-      exact Subtype.ext (add_left_cancel hab)
-    exact Prod.ext h₁ h₂
-  have hdimM : HasFiniteUniformDimension R M :=
-    udim_lt_top_iff.mp (hle.trans_lt (udim_lt_top_iff.mpr hdim))
-  have hdimN := PIRules.hasFiniteUniformDimension_of_injective N.subtype N.subtype_injective hdimM
-  have h := (udim_le_of_injective he).trans hle
-  rw [udim_prod hdim hdimN] at h
-  have hn := ENat.toNat_le_toNat h (udim_ne_top hdim)
-  rw [ENat.toNat_add (udim_ne_top hdim) (udim_ne_top hdimN)] at hn
-  have hz : (udim R N).toNat = 0 := by omega
-  have hbot : (⊤ : Submodule R N) = ⊥ := udim_eq_zero_iff.mp (by
-    rw [udim_eq_toNat hdimN, hz, Nat.cast_zero])
-  refine ⟨LinearEquiv.ofBijective f ⟨LinearMap.ker_eq_bot.mp (eq_bot_iff.mpr ?_), hf⟩⟩
-  intro x hx
-  have hzero : (⟨x, hx⟩ : N) ∈ (⊥ : Submodule R N) := hbot ▸ Submodule.mem_top
-  exact (Submodule.mem_bot R).mpr (congrArg Subtype.val ((Submodule.mem_bot R).mp hzero))
 
 /-- If `d` is left regular and `u * d` is right regular, then `u` is right regular.
 In the quotient by the relation `(x, -d)`, the first coordinate embeds a copy of the
@@ -127,7 +91,8 @@ private theorem semilocalFPF_leftOre (h24 : P_24 R) (h79 : P_79.left R)
   have : Module.Finite R I := Module.Finite.iff_fg.mpr (Submodule.fg_span (by simp))
   let j := (LinearMap.mulRight R s).codRestrict I fun a => I.smul_mem a hsI
   have hj : Injective j := fun _ _ h => injective_mulRight hsL (congrArg Subtype.val h)
-  obtain ⟨F⟩ := exists_equiv_of_dimension_le h24 h79 hdim j hj (udim_le_of_injective I.subtype_injective)
+  obtain ⟨F⟩ := FPFSemilocalHull.exists_equiv_of_udim_le h24 h79 hdim j hj
+    (udim_le_of_injective I.subtype_injective)
   let d : R := F.symm 1
   have hdec (z : I) : (z : R) = F z * d := by
     have h := F.symm.map_smul (F z) (1 : R)
@@ -177,7 +142,7 @@ private theorem semilocalFPF_rightEquation (h24 : P_24 R) (h79 : P_79.left R)
     rw [udim_def, ← udimIn_eq_of_isEssentialIn hdimE
       (isEssentialIn_top_iff.mpr hhull.essential_range), udimIn_eq_udim_coe]
     exact (udim_congr (LinearEquiv.ofInjective ι hhull.injective_map)).symm
-  obtain ⟨F⟩ := exists_equiv_of_dimension_le h24 h79 hdim j hj
+  obtain ⟨F⟩ := FPFSemilocalHull.exists_equiv_of_udim_le h24 h79 hdim j hj
     ((udim_le_of_injective M.subtype_injective).trans heq.le)
   let x := j 1
   let z : M := ⟨q, Submodule.subset_span (by simp)⟩
@@ -204,7 +169,7 @@ private theorem semilocalFPF_rightEquation (h24 : P_24 R) (h79 : P_79.left R)
 @[dart_ring_theorem]
 theorem T_102221 : P_24 R ∧ P_79.left R → P_94.left R ∧ P_94.right R := by
   rintro ⟨h24, h79⟩
-  have hdim := T_101414_left ⟨h79, h24⟩
+  have hdim := SemilocalFPF.P_85_left h79 h24
   refine ⟨semilocalFPF_leftOre h24 h79 hdim, ⟨T_254Aux.oreSetOfExists fun r s => ?_⟩⟩
   obtain ⟨t, ht, b, hb⟩ := semilocalFPF_rightEquation h24 h79 hdim r.unop s.val.unop
     (unop_mem_nonZeroDivisors s.property)

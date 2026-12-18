@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_101343.QSetup
+public import DartLean.Slop.FPF.FPFQuotRing
 public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.Annihilators.ACCAnnihilator
 
@@ -28,7 +28,7 @@ private theorem common_left_multiple
   obtain ⟨u, hu⟩ := hs
   obtain ⟨v, hv⟩ := ht
   let q : Fin 2 → Q := ![↑(u⁻¹), ↑(v⁻¹)]
-  obtain ⟨d, hd, hq⟩ := QF101343.exists_left_denom hfrac q
+  obtain ⟨d, hd, hq⟩ := TwoSidedOrder.exists_left_denom hfrac q
   obtain ⟨c, hc⟩ := hq 0
   obtain ⟨e, he⟩ := hq 1
   change ι d * (↑(u⁻¹) : Q) = ι c at hc
@@ -139,13 +139,13 @@ theorem bilateralGoldie_of_finiteDim {R : Type u} [Ring R]
     (h79 : P_79.{u}.left R) (h85 : P_85.left R) (h89 : P_89.right R) :
     P_86.left R ∧ P_86.right R := by
   obtain ⟨_⟩ := FPFOre.P_94_right_of_P_79_left h79 h85 h89
-  let Q := QF101343.QuotRing R
-  let i : R →+* Q := FaticoniQF.ιQ
-  have hOrder : QF101343.IsOrder i := QF101343.isOrder_ιQ h79 h85 h89
-  have hQ : IsSemiprimaryRing Q := QF101343.isSemiprimaryRing_quotRing h79 h85 h89
+  let Q := FPFQuotRing.QuotRing R
+  let i : R →+* Q := FPFQuotRing.ιQ
+  have hOrder : TwoSidedOrder.IsOrder i := FPFQuotRing.isOrder_ιQ h79 h85 h89
+  have hQ : IsSemiprimaryRing Q := FPFQuotRing.isSemiprimaryRing_quotRing h79 h85 h89
   have hN : IsNoetherianRing Q := IsSemiprimaryRing.isNoetherian_iff_isArtinian.mpr
-    (QF101343.isArtinianRing_quotRing h79 h85 h89)
-  have hNo : IsNoetherianRing Qᵐᵒᵖ := QF101343.isNoetherianRing_op_quotRing h79 h85 h89
+    (FPFQuotRing.isArtinianRing_quotRing h79 h85 h89)
+  have hNo : IsNoetherianRing Qᵐᵒᵖ := FPFQuotRing.isNoetherianRing_op_quotRing h79 h85 h89
   have hOppInj : Function.Injective i.op := fun a b h =>
     MulOpposite.unop_injective (hOrder.inj (congrArg MulOpposite.unop h))
   have hOppFrac : ∀ q : Qᵐᵒᵖ, ∃ a s : Rᵐᵒᵖ,

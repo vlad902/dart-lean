@@ -16,8 +16,8 @@ The unit-regularity argument is left-handed throughout (`Ideal R` = left ideals,
 
 1. **(N1)** `eq_zero_of_orthogonal_family`: in a ring FI-injective on both sides there is no
    sequence `e₀, e₁, …` of pairwise orthogonal elements with `e₀ ≠ 0` and `R e₀ ≲ R eₙ` for all
-   `n ≥ 1` (witnessed by `bₙ ∈ eₙ R e₀`, `aₙ bₙ = e₀`).  The argument of `T_100518`
-   (Dedekind finiteness) with the shift replaced by arbitrary embeddings.
+   `n ≥ 1` (witnessed by `bₙ ∈ eₙ R e₀`, `aₙ bₙ = e₀`). This generalizes the shift argument
+   for Dedekind finiteness to arbitrary embeddings.
 2. **Iteration** `eq_zero_of_strongly_orthogonal`: if `c`, `d` are idempotents with
    `c R d = 0 = d R c` and `1 - c ~ 1 - d`, then `c = 0`.  Put `K = P - c - d`; then
    `P - c = K + d ~ K + c = P - d`, and the image `c'` of `c` under this equivalence is a copy of
