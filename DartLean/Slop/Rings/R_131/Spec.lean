@@ -141,6 +141,12 @@ theorem p131_eq_span (i : ℕ) : p131 i = Ideal.span ({Xsq i, Xcu i} : Set T131s
 theorem p131_fg (i : ℕ) : (p131 i).FG :=
   ⟨{Xsq i, Xcu i}, by rw [p131_eq_span]; simp⟩
 
+/-- **DART's wording**: `S` is the intersection of the complements of the primes `(xᵢ², xᵢ³)T`
+(prime by `p131_isPrime`). -/
+theorem mem_S_131_iff_dart (f : T131sub) :
+    f ∈ S_131 ↔ ∀ i : ℕ, f ∉ Ideal.span ({Xsq i, Xcu i} : Set T131sub) := by
+  simp only [← p131_eq_span, mem_p131, mem_S_131]
+
 /-! ### The sign trick
 
 The heart of the classification.  If `f ∈ T` is divisible by `xᵢ`, write `f = xᵢᵉ g` with

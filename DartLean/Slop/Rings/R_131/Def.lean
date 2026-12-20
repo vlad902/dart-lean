@@ -25,9 +25,9 @@ Source: M. Hochster, *Non-openness of loci in Noetherian rings*, Duke Math. J. 4
 215–219, Example 1, p. 217.
 
 DART's description: *"Let `xᵢ` be countably many indeterminates, and
-`T = ℚ[{xᵢ² ∣ i ∈ ℕ} ∪ {xᵢ³ ∣ i ∈ ℕ}]`.  Let `S₀` be the multiplicative set that is the
-intersection of complements of `(xᵢ², xᵢ³)` in `ℚ[{xᵢ ∣ i ∈ ℕ}]`, and `S = S₀ ∩ T`.  The desired
-ring is the localization `T S⁻¹`."*
+`T = ℚ[{xᵢ² ∣ i ∈ ℕ} ∪ {xᵢ³ ∣ i ∈ ℕ}]`.  Let `S` be the multiplicative set that is the
+intersection of complements of the prime ideals `(xᵢ², xᵢ³)` in `T`.  The desired ring is the
+localization `S⁻¹T`."*
 
 This is the standard example (see the *Nagata ring* article, attributed to Akizuki, and the
 `N-1`/Japanese-ring discussion in the Stacks project, Section 10.161): the subring of a
@@ -36,24 +36,16 @@ variables, localized at the elements lying in none of the ideals `(xᵢ)`, is a 
 Noetherian domain whose integral closure in its fraction field is not a finite module (it has a
 cusp at *every* closed point, so its singular locus is not closed).
 
-### Reading DART's multiplicative set
+### The multiplicative set
 
-Taken absolutely literally, DART's `S₀` is not multiplicatively closed: in the *big* ring
-`ℚ[{xᵢ}]` one has `(xᵢ², xᵢ³) = (xᵢ²)`, and the complement of `(xᵢ²)` contains `xᵢ` but not
-`xᵢ · xᵢ`.  The intended (and standard) set is the complement of the *prime* `(xᵢ)`; and the two
-readings **agree after intersecting with `T`**, which is all DART's `S = S₀ ∩ T` uses.  That is
-exactly the content of `mem_S_131_iff_dart` below: for `f ∈ T`,
-
-  `xᵢ ∤ f  ↔  f ∉ (xᵢ², xᵢ³) = (xᵢ²) ⊆ ℚ[{xᵢ}]`,
-
-because every monomial of an element of `T` has `xᵢ`-exponent `≠ 1` (`T_131_le_noExpOne`), so
-`xᵢ ∣ f` already forces `xᵢ² ∣ f`.  `S_131` is defined with the prime-complement reading (which
-is manifestly a submonoid) and `mem_S_131_iff_dart` certifies that it is DART's set.
+`S_131` is defined as `{f ∈ T : xᵢ ∤ f in ℚ[{xᵢ}] for all i}`, which is manifestly a submonoid.
+DART's prime `(xᵢ², xᵢ³)T` is `{f ∈ T : xᵢ ∣ f}` (`R_131.p131_eq_span`, `Spec.lean`), so this is
+DART's set (`R_131.mem_S_131_iff_dart`).
 
 ### DART's recorded data
 
-* Krull dimension `1` — `R_131_krullDim_eq`, proved in
-  `DartLean/Slop/Rings/R_131/KrullDim.lean`.
+* Krull dimension `1` — `R_131_krullDim_eq` (`Dimension.lean`, via
+  `R_131.ringKrullDim_eq_one` in `KrullDim.lean`).
 * Nilpotents `{0}`, idempotents `{0,1}`, zero divisors `{0}` — forced by being a domain.
 * `PROP_000149` (countable) — `R_131_countable`.
 * `PROP_000064` (Noetherian) — `P_64_left_R_131` (`Properties.lean`, via `Spec.lean`).
@@ -61,16 +53,14 @@ is manifestly a submonoid) and `mem_S_131_iff_dart` certifies that it is DART's 
 * `PROP_000137` (¬ N-1) — `not_P_137_R_131` (`Properties.lean`) and `PROP_000142` (¬ J-0) —
   `not_P_142_R_131` (`Properties.lean`), both from the cusp `xᵢ³/xᵢ² ∉ R_131`
   (`IntegralClosure.lean`).
-* `PROP_000133` (Grothendieck) — `P_133_R_131` (`P_133.lean`, via `GRing.lean`).
-  None of these notions beyond Noetherian exist in Mathlib; they are developed in
-  `DartLean/Slop/`.
+* `PROP_000133` (Grothendieck) — `P_133_R_131` (`Properties.lean`, via `GRing.lean`).
 -/
 
 /-! ### The subalgebra `T` -/
 
 /-- The subalgebra of `ℚ[{xᵢ}]` of polynomials no monomial of which uses any variable to the
-first power.  It contains all `xᵢ²` and `xᵢ³`, so it contains `T`; this is the tool used to see
-that `xᵢ ∣ f` and `xᵢ² ∣ f` agree for `f ∈ T`. -/
+first power.  It contains all `xᵢ²` and `xᵢ³`, so it contains `T` (in fact it equals `T`,
+`R_131.T131sub_eq_noExpOne`). -/
 def noExpOne : Subalgebra ℚ (MvPolynomial ℕ ℚ) where
   carrier := {f | ∀ m ∈ f.support, ∀ i, m i ≠ 1}
   mul_mem' := by
@@ -161,36 +151,10 @@ theorem X_dvd_iff_support {i : ℕ} {f : MvPolynomial ℕ ℚ} :
   rw [X_eq_monomial_single, monomial_one_dvd_iff_support]
   exact forall₂_congr fun m _ => Finsupp.single_le_iff
 
-theorem X_sq_dvd_iff_support {i : ℕ} {f : MvPolynomial ℕ ℚ} :
-    (X i : MvPolynomial ℕ ℚ) ^ 2 ∣ f ↔ ∀ m ∈ f.support, 2 ≤ m i := by
-  rw [MvPolynomial.X_pow_eq_monomial, monomial_one_dvd_iff_support]
-  exact forall₂_congr fun m _ => Finsupp.single_le_iff
-
-/-- The key identification: on an element of `T` (indeed of `noExpOne`), being divisible by `xᵢ`
-is the same as being divisible by `xᵢ²`. -/
-theorem X_dvd_iff_X_sq_dvd {i : ℕ} {f : MvPolynomial ℕ ℚ} (hf : f ∈ noExpOne) :
-    (X i : MvPolynomial ℕ ℚ) ∣ f ↔ (X i : MvPolynomial ℕ ℚ) ^ 2 ∣ f := by
-  rw [X_dvd_iff_support, X_sq_dvd_iff_support]
-  refine ⟨fun h m hm => ?_, fun h m hm => (h m hm).trans' (by norm_num)⟩
-  have h1 := h m hm
-  have h2 := hf m hm i
-  omega
-
-/-- The ideal `(xᵢ², xᵢ³)` of `ℚ[{xᵢ}]` from DART's description is just `(xᵢ²)`. -/
-theorem span_pair_eq (i : ℕ) :
-    Ideal.span ({(X i : MvPolynomial ℕ ℚ) ^ 2, (X i : MvPolynomial ℕ ℚ) ^ 3} : Set _) =
-      Ideal.span ({(X i : MvPolynomial ℕ ℚ) ^ 2} : Set _) := by
-  refine le_antisymm (Ideal.span_le.mpr ?_) (Ideal.span_mono (by simp))
-  rintro g (rfl | hg)
-  · exact Ideal.subset_span rfl
-  · rw [Set.mem_singleton_iff] at hg
-    subst hg
-    exact Ideal.mem_span_singleton.mpr ⟨X i, by ring⟩
-
 /-! ### The multiplicative set `S` and the ring -/
 
-/-- DART's `S = S₀ ∩ T`: the elements of `T` lying in none of the primes `(xᵢ)` of `ℚ[{xᵢ}]`.
-See `mem_S_131_iff_dart` for the identification with DART's own wording. -/
+/-- DART's `S`: the elements of `T` lying in none of the primes `(xᵢ)` of `ℚ[{xᵢ}]`.
+See `R_131.mem_S_131_iff_dart` for the identification with DART's own wording. -/
 def S_131 : Submonoid T131sub where
   carrier := {f | ∀ i : ℕ, ¬ (X i : MvPolynomial ℕ ℚ) ∣ (f : MvPolynomial ℕ ℚ)}
   one_mem' := by
@@ -207,23 +171,13 @@ def S_131 : Submonoid T131sub where
 theorem mem_S_131 {f : T131sub} :
     f ∈ S_131 ↔ ∀ i : ℕ, ¬ (X i : MvPolynomial ℕ ℚ) ∣ (f : MvPolynomial ℕ ℚ) := Iff.rfl
 
-/-- **DART's own wording, verified**: for `f ∈ T`, membership of `S_131` is exactly membership
-of `S₀ = ⋂ᵢ ((xᵢ², xᵢ³) ⊆ ℚ[{xᵢ}])ᶜ`. -/
-theorem mem_S_131_iff_dart (f : T131sub) :
-    f ∈ S_131 ↔ ∀ i : ℕ, (f : MvPolynomial ℕ ℚ) ∉
-      Ideal.span ({(X i : MvPolynomial ℕ ℚ) ^ 2, (X i : MvPolynomial ℕ ℚ) ^ 3} : Set _) := by
-  rw [mem_S_131]
-  refine forall_congr' fun i => not_congr ?_
-  rw [span_pair_eq, Ideal.mem_span_singleton]
-  exact X_dvd_iff_X_sq_dvd (T_131_le_noExpOne f.property)
-
 theorem S_131_le_nonZeroDivisors : S_131 ≤ nonZeroDivisors T131sub := by
   intro f hf
   refine mem_nonZeroDivisors_of_ne_zero ?_
   intro h
   exact hf 0 (by rw [h]; simp)
 
-/-- DART `RING_000131`: the localization `T S⁻¹`. -/
+/-- DART `RING_000131`: the localization `S⁻¹T`. -/
 @[implicit_reducible]
 noncomputable def R_131 := Localization S_131
 
@@ -262,8 +216,9 @@ instance : Countable R_131 := R_131_countable
 
 /-! ### Krull dimension
 
-DART records Krull dimension `1`.  **Proved** as `R_131.ringKrullDim_eq_one` in
-`DartLean/Slop/Rings/R_131/KrullDim.lean`, and re-exported there as `R_131_krullDim_eq`. -/
+DART records Krull dimension `1`.  `R_131.ringKrullDim_eq_one` in
+`DartLean/Slop/Rings/R_131/KrullDim.lean` proves it, and `R_131_krullDim_eq` in
+`DartLean/Slop/Rings/R_131/Dimension.lean` states it for `ringClassicalKrullDim`. -/
 
 attribute [dart_ring] R_131
 

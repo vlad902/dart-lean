@@ -36,12 +36,6 @@ Cᵢ₊₁ = Cᵢ ∪ {x_S aⱼ, x_S bⱼ, cⱼ y_S, dⱼ y_S : j ∈ ℕ, S ⊆
 
 with `Bᵢ = Aᵢ/(Cᵢ)`, and `R = ⋃ᵢ Bᵢ`.
 
-Note that DART's expanded-details page mis-transcribes the last display in two ways (it writes
-`S ∈ Σᵢ₊₁ ∖ Σᵢ`, conflating the new *variables* with the *subsets* indexing them, and it reuses
-`i` for both the tower level and the variable index, so the `x_S aᵢ` family gets quantified over
-the stage rather than over all `j ∈ ℕ`).  The version above is the paper's, and is what is
-formalized here.
-
 ### Why this is a single `RingQuot`, with no colimit
 
 Free algebras and quotients both commute with filtered colimits, so with `Σ_∞ = colim Σᵢ` and
