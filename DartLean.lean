@@ -2353,6 +2353,10 @@ public import DartLean.Slop.RingRelations.RR_659
 public import DartLean.Slop.RingRelations.RR_660
 public import DartLean.Slop.RingRelations.RR_661
 public import DartLean.Slop.RingRelations.RR_66
+public import DartLean.Slop.RingRelations.RR_662
+public import DartLean.Slop.RingRelations.RR_663
+public import DartLean.Slop.RingRelations.RR_664
+public import DartLean.Slop.RingRelations.RR_665
 public import DartLean.Slop.RingRelations.RR_67
 public import DartLean.Slop.RingRelations.RR_68
 public import DartLean.Slop.RingRelations.RR_69
@@ -2659,7 +2663,6 @@ public import DartLean.Slop.RingTheorems.T_100349
 public import DartLean.Slop.RingTheorems.T_100350
 public import DartLean.Slop.RingTheorems.T_100350.FactorialGorenstein
 public import DartLean.Slop.RingTheorems.T_100353
-public import DartLean.Slop.RingTheorems.T_100356
 public import DartLean.Slop.RingTheorems.T_100358
 public import DartLean.Slop.RingTheorems.T_100360
 public import DartLean.Slop.RingTheorems.T_100361
@@ -4251,6 +4254,8 @@ public import DartLean.Slop.RingTheorems.T_644
 public import DartLean.Slop.RingTheorems.T_645
 public import DartLean.Slop.RingTheorems.T_646
 public import DartLean.Slop.RingTheorems.T_647
+public import DartLean.Slop.RingTheorems.T_648
+public import DartLean.Slop.RingTheorems.T_649
 public import DartLean.Slop.RingTheorems.T_66
 public import DartLean.Slop.RingTheorems.T_67
 public import DartLean.Slop.RingTheorems.T_68
@@ -5767,6 +5772,12 @@ public import DartLean.Slop.Rings.R_224.P_148
 public import DartLean.Slop.Rings.R_224.Properties
 public import DartLean.Slop.Rings.R_224.Subsets
 public import DartLean.Slop.Rings.R_224.Trace
+public import DartLean.Slop.Rings.R_225.Def
+public import DartLean.Slop.Rings.R_225.Properties
+public import DartLean.Slop.Rings.R_225.Subsets
+public import DartLean.Slop.Rings.R_226.Def
+public import DartLean.Slop.Rings.R_226.Properties
+public import DartLean.Slop.Rings.R_226.Subsets
 public import DartLean.Slop.Rings.R_23.Def
 public import DartLean.Slop.Rings.R_23.Dimension
 public import DartLean.Slop.Rings.R_23.Elements
