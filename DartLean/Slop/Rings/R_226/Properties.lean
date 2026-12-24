@@ -2,14 +2,17 @@ module
 
 public import DartLean.Slop.Rings.R_226.Def
 public import DartLean.Slop.Completion.AdicCompletionSection
+public import DartLean.Slop.Excellence.MvPolynomialInfiniteN2
+public import DartLean.Slop.Excellence.N2Japanese
 public import DartLean.Slop.RingProperties.P_143.Def
+public import DartLean.Slop.Rings.R_155.P_150
 public import DartLean.RingProperties.P_149.Def
 public import DartLean.RingProperties.P_160.Def
 public import Mathlib.Analysis.Real.Cardinality
 
 @[expose] public section
 
-/-! # The DVR, completion and cardinality of real-analytic germs -/
+/-! # Real-analytic germs: DVR, completion, cardinality, N-2 and Henselian -/
 
 namespace DartLean
 
@@ -79,5 +82,90 @@ theorem not_P_143_R_226 : ¬ P_143 R_226 := by
   obtain ⟨a, ha⟩ := AdicCompletion.of_surjective (Ideal.span {R_226.X}) R_226
     (R_226.completionEquiv.symm y)
   exact ⟨a, by rw [← R_226.completionEquiv_of, ha, RingEquiv.apply_symm_apply]⟩
+
+instance : CharZero R_226 := R_226.eval.charZero
+
+/-- A normal Noetherian domain of characteristic zero is N-2 (Stacks 032M). -/
+@[dart_ring_property]
+theorem P_138_R_226 : P_138 R_226 := InfPolyN2.P_138_of_isN2 (isN2_of_charZero R_226)
+
+/-! ### `RING_000226` is Henselian (`PROP_000150`)
+
+Let `f = ∑ cᵢ Tⁱ` be a polynomial over the ring of analytic germs and `a₀` a germ with
+`f(a₀) ∈ 𝔪` and `f'(a₀)` a unit.  With analytic representatives `gᵢ` of `cᵢ` and `h` of `a₀`, the
+function `F(x, t) = ∑ gᵢ(x) tⁱ` is analytic at `u = (0, h 0)`, `F u = 0` and `∂F/∂t(u) ≠ 0`.  The
+implicit function theorem at smoothness `ω` gives an analytic `ψ` with `ψ 0 = h 0` and
+`F(x, ψ x) = 0` near `0`; its germ is the required root. -/
+
+section Henselian
+
+open Filter Topology Polynomial
+open scoped ContDiff
+
+namespace R_226
+
+theorem eval_eq {a : R_226} {f : ℝ → ℝ} (h : val a = ↑f) : eval a = f 0 := by
+  change R_225.evalGerm (val a) = f 0
+  rw [h]
+  rfl
+
+end R_226
+
+open R_226 in
+/-- **The ring of real-analytic germs is a Henselian local ring.** -/
+@[dart_ring_property]
+theorem P_150_R_226 : P_150 R_226 := by
+  refine ⟨⟨⟨mul_comm⟩⟩, ?_⟩
+  refine { (inferInstance : IsLocalRing R_226) with is_henselian := ?_ }
+  intro f _ a₀ hf0 hf1
+  rw [mem_maximalIdeal_iff] at hf0
+  choose rep hrepA hrep using exists_rep
+  set N := f.natDegree + 1
+  let g : ℕ → ℝ → ℝ := fun i => rep (f.coeff i)
+  set h := rep a₀
+  let F : ℝ × ℝ → ℝ := fun p => ∑ i ∈ Finset.range N, g i p.1 * p.2 ^ i
+  let u : ℝ × ℝ := (0, h 0)
+  let P : ℝ[X] := f.map R_226.eval
+  have hPdeg : P.natDegree < N := natDegree_map_le.trans_lt (Nat.lt_succ_self _)
+  have hFP (t : ℝ) : F (0, t) = P.eval t := by
+    rw [eval_eq_sum_range' hPdeg]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [coeff_map, eval_eq (hrep _)]
+  have hev0a : R_226.eval a₀ = h 0 := eval_eq (hrep a₀)
+  have hFu : F u = 0 := by
+    rw [hFP, eval_map, ← hev0a, eval₂_hom, hf0]
+  have hcd : ContDiffAt ℝ ω F u := ContDiffAt.sum fun i _ =>
+    ((hrepA (f.coeff i)).contDiffAt.comp u contDiffAt_fst).mul (contDiffAt_snd.pow i)
+  have hpn : (ω : WithTop ℕ∞) ≠ 0 := by simp
+  have hd0 : P.derivative.eval (h 0) ≠ 0 := by
+    rw [derivative_map, eval_map, ← hev0a, eval₂_hom]
+    exact (hf1.map R_226.eval).ne_zero
+  have hL1 : (fderiv ℝ F u ∘L .inr ℝ ℝ ℝ) 1 = P.derivative.eval (h 0) := by
+    have h1 : HasFDerivAt (fun t => F (u.1, t)) (fderiv ℝ F u ∘L .inr ℝ ℝ ℝ) u.2 :=
+      (hcd.differentiableAt (by simp)).hasFDerivAt.comp u.2 (hasFDerivAt_prodMk_right u.1 u.2)
+    have h2 : HasDerivAt (fun t => F (u.1, t)) (P.derivative.eval (h 0)) u.2 := by
+      rw [show (fun t => F (u.1, t)) = fun t => P.eval t from funext hFP]
+      exact P.hasDerivAt _
+    exact (hasFDerivAt_iff_hasDerivAt.mp h1).unique h2
+  have hinv : (fderiv ℝ F u ∘L .inr ℝ ℝ ℝ).IsInvertible :=
+    R_155.isInvertible_of_apply_one_ne_zero (hL1 ▸ hd0)
+  set ψ := hcd.implicitFunction hpn hinv
+  have hψ : AnalyticAt ℝ ψ 0 := (hcd.contDiffAt_implicitFunction hpn hinv).analyticAt
+  have hψ0 : ψ 0 = h 0 := hcd.implicitFunction_apply_self hpn hinv
+  have hψeq : ∀ᶠ x in 𝓝 (0 : ℝ), F (x, ψ x) = F u := hcd.eventually_apply_implicitFunction hpn hinv
+  refine ⟨mk ψ hψ, val_injective ?_, ?_⟩
+  · rw [eval_eq_sum_range' (Nat.lt_succ_self _), map_sum, map_zero]
+    have : (∑ i ∈ Finset.range N, val (f.coeff i * mk ψ hψ ^ i))
+        = Germ.coeRingHom (𝓝 (0 : ℝ)) (fun x => F (x, ψ x)) := by
+      rw [show (fun x => F (x, ψ x)) = ∑ i ∈ Finset.range N, g i * ψ ^ i by
+        funext x; simp [F], map_sum]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [map_mul, map_pow, map_mul, map_pow, hrep]
+      rfl
+    rw [this]
+    exact Germ.coe_eq.mpr (hψeq.mono fun x hx => hx.trans hFu)
+  · rw [mem_maximalIdeal_iff, map_sub, eval_mk, hev0a, hψ0, sub_self]
+
+end Henselian
 
 end DartLean

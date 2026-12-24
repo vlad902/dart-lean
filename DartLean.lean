@@ -5898,9 +5898,12 @@ public import DartLean.Slop.Rings.R_224.Properties
 public import DartLean.Slop.Rings.R_224.Subsets
 public import DartLean.Slop.Rings.R_224.Trace
 public import DartLean.Slop.Rings.R_225.Def
+public import DartLean.Slop.Rings.R_225.Dimension
+public import DartLean.Slop.Rings.R_225.P_139
 public import DartLean.Slop.Rings.R_225.Properties
 public import DartLean.Slop.Rings.R_225.Subsets
 public import DartLean.Slop.Rings.R_226.Def
+public import DartLean.Slop.Rings.R_226.Dimension
 public import DartLean.Slop.Rings.R_226.Properties
 public import DartLean.Slop.Rings.R_226.Subsets
 public import DartLean.Slop.Rings.R_23.Def
