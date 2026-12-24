@@ -3,21 +3,16 @@ module
 public import Mathlib.Algebra.QuadraticAlgebra.Discriminant
 public import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 public import Mathlib.RingTheory.Etale.Descent
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import Mathlib.RingTheory.TensorProduct.Quotient
 public import TauCeti.RingTheory.Etale.AdjoinRoot
 public import TauCeti.RingTheory.Etale.Discriminant
 public import Mathlib.RingTheory.Polynomial.DegreeLT
 public import TauCeti.RingTheory.DiscreteValuationRing.Eisenstein
 public import TauCeti.RingTheory.DiscreteValuationRing.Etale
 public import TauCeti.RingTheory.Etale.Normal
-public import Mathlib.Algebra.Ring.GeomSum
 public import TauCeti.Algebra.Polynomial.QuadraticDiscriminant
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 public import TauCeti.RingTheory.Ideal.GoingUp
 public import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
-public import Mathlib.RingTheory.Localization.BaseChange
-public import Mathlib.RingTheory.LocalProperties.Basic
 
 @[expose] public section
 

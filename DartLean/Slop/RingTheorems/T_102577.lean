@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.FPF.NISemilocalFPF.Geometry
 public import DartLean.Slop.RingProperties.P_106.Def
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 

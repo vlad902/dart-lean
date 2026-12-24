@@ -2,10 +2,7 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.LinearAlgebra.Isomorphisms
 public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Divisibility.BezoutAnnihilatorSeparation
 public import DartLean.Slop.RingTheorems.T_113
-public import DartLean.Slop.Regular.StablyFiniteLifting
 
 @[expose] public section
 

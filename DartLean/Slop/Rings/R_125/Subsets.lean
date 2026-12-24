@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Rings.R_125.LocalizationDetection
 public import DartLean.Slop.Rings.R_125.P_27
 public import DartLean.Slop.Rings.R_66.Subsets
-public import Mathlib.Algebra.Polynomial.Degree.Units
 
 @[expose] public section
 

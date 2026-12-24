@@ -1,8 +1,8 @@
 module
 
 public import DartLean.Slop.FPF.SemilocalFPF.FreeSummand
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.ChainConditions.ReducedRank
+public import DartLean.Slop.FPF.SemilocalFPF.UniformDimension
 
 @[expose] public section
 

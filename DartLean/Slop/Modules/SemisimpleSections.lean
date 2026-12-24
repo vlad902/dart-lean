@@ -1,7 +1,5 @@
 module
 
-public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.LinearAlgebra.Prod
 public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.Algebra.Module.Torsion.QuotientLinearMap

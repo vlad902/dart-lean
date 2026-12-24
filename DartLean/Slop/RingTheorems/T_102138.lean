@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Completion.LinearCompact
 public import DartLean.Slop.RingTheorems.T_520
 public import DartLean.Slop.RingTheorems.T_100078
-public import Mathlib.SetTheory.Cardinal.Arithmetic
 
 @[expose] public section
 

@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_97.Def
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.Artinian.Module
 public import TauCeti.RingTheory.Jacobson.TNilpotent
-public import Mathlib.RingTheory.Jacobson.Radical
 
 /-! # Left T-nilpotence
 

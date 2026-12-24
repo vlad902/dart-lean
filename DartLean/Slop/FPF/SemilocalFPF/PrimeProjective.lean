@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_9.Def
-public import DartLean.RingProperties.P_24.Def
 public import DartLean.Slop.FPF.SemilocalFPF.DetectedTop
 
 @[expose] public section

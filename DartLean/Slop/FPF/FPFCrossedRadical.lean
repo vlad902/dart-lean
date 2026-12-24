@@ -5,9 +5,7 @@ public import DartLean.Slop.FPF.FPFNiceIdeals
 public import DartLean.Slop.FPF.FPFOneSidedHereditary
 public import DartLean.Slop.FPF.FPFTriangularSplit
 public import DartLean.Slop.Injectivity.BimoduleRegular
-public import DartLean.Slop.RingTheorems.T_100029
 public import DartLean.Slop.RingTheorems.T_214
-public import DartLean.Slop.RingTheorems.T_256
 
 @[expose] public section
 

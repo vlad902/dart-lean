@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.PerfectSelfInjective.CrossedTNil
 public import DartLean.Slop.RingProperties.P_87.Def
-public import DartLean.Slop.Injectivity.UtumiAnnihilatorSplitting
-public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

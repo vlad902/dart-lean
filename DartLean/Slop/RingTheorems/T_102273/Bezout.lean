@@ -1,16 +1,8 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102273.Duals
-public import DartLean.Slop.ChainConditions.BassPrincipalLeft
 public import DartLean.Slop.Radicals.SemilocalMaxIdeals
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
-public import Mathlib.RingTheory.Length
-public import Mathlib.LinearAlgebra.Quotient.Pi
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.RingTheory.Jacobson.Radical
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 public import Mathlib.RingTheory.Congruence.Hom
-public import Mathlib.RingTheory.SimpleRing.Congr
 
 /-! # T_102273: full top support forces Bézout
 

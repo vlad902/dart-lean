@@ -1,12 +1,9 @@
 module
 
-public import DartLean.Slop.Divisibility.PIRJohnson
 public import DartLean.Slop.FPF.FPFCrossedPrime
 public import DartLean.Slop.FPF.FPFCrossedRadical
-public import DartLean.Slop.RingTheorems.T_100029
 public import DartLean.Slop.RingTheorems.T_101378
 public import DartLean.Slop.RingTheorems.T_101455
-public import DartLean.Slop.RingTheorems.T_256
 
 @[expose] public section
 

@@ -5,11 +5,6 @@ public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.RingProperties.P_24.Def
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.Regular.StableRange
-public import Mathlib.Algebra.Polynomial.Div
-public import Mathlib.RingTheory.Artinian.Module
-public import Mathlib.RingTheory.Coprime.Lemmas
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.LinearAlgebra.DFinsupp
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_67.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Radicals.NITwoPrimal
 public import TauCeti.RingTheory.Jacobson.Basic
 

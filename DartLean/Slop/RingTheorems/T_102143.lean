@@ -2,10 +2,9 @@ module
 
 public import DartLean.Slop.ChainConditions.AnnihilatorNilpotentQuotient
 public import DartLean.Slop.Divisibility.BezoutAnnihilatorSeparation
-public import DartLean.Slop.Divisibility.BezoutCompressibleHelpers
-public import DartLean.Slop.RingTheorems.T_101638
 public import DartLean.Slop.RingTheorems.T_118
 public import DartLean.Slop.RingTheorems.T_151
+public import DartLean.Slop.Divisibility.BezoutSemiperfectCompressible
 
 @[expose] public section
 

@@ -1,16 +1,9 @@
 module
 
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.RingTheory.Localization.FractionRing
-public import Mathlib.RingTheory.Localization.Integer
 public import DartLean.Slop.CommutativeAlgebra.KrullSections
-public import DartLean.Slop.RingProperties.P_138.Def
 public import DartLean.Slop.CommutativeAlgebra.FiniteIntegralClosureOfLocal
 public import TauCeti.RingTheory.Etale.IntegralClosure
-public import Mathlib.RingTheory.TensorProduct.Finite
 public import DartLean.Slop.RingTheorems.T_102172.FormalCurve
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
-public import TauCeti.RingTheory.Localization.AtPrime.FractionRing
 
 @[expose] public section
 

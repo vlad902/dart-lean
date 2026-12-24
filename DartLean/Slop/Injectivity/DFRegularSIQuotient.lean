@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Regular.SimpleRegularRank
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.Regular.CuntzRegularHelpers
-public import DartLean.Slop.FPF.FPFRegularSelfInjective
 public import DartLean.Slop.FPF.FPFBoundedIndex
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
 public import DartLean.Slop.Regular.BiregularPatching

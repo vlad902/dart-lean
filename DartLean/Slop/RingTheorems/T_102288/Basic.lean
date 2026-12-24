@@ -1,7 +1,6 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102287
-public import DartLean.Slop.Radicals.MaximalLeftIdeals
+public import DartLean.Slop.Distributive.Saturation
 
 /-! # Saturation at maximal left ideals
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.RingProperties.P_44.Def
 public import DartLean.Slop.CountableIBNHelpers
-public import DartLean.Slop.Injectivity.Essential
 public import DartLean.Slop.QuasiFrobenius.DualHeartHelpers
 public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.RingProperties.P_33.Def

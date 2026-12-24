@@ -5,6 +5,7 @@ public import DartLean.Slop.Dimension.InjectiveDimensionDerived
 public import TauCeti.CategoryTheory.Abelian.Injective.Ext
 public import DartLean.Slop.Dimension.OsofskyExact
 public import Mathlib.LinearAlgebra.TensorProduct.Prod
+public import Mathlib.Algebra.Homology.LinearYonedaObj
 
 @[expose] public section
 

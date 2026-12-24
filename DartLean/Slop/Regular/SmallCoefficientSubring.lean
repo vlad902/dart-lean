@@ -1,11 +1,7 @@
 module
 
 public import Mathlib.SetTheory.Cardinal.Free
-public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.Data.List.OfFn
-public import Mathlib.Data.Nat.Pairing
 public import DartLean.Slop.Regular.MatrixSemiregular
-public import Mathlib.Algebra.Ring.Subring.Basic
 
 @[expose] public section
 

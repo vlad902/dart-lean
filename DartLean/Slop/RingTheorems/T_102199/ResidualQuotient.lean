@@ -1,11 +1,8 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102199.CommutatorIdeals
 public import DartLean.Slop.RingTheorems.T_102199.FiniteTruncations
 public import DartLean.Slop.RingTheorems.T_102199.ResidualStructure
 public import DartLean.Slop.Socle.DuoSocleMirror
-public import TauCeti.RingTheory.Jacobson.MulOpposite
-public import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section
 

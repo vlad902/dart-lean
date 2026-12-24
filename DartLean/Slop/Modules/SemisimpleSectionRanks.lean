@@ -4,17 +4,8 @@ public import DartLean.RingProperties.P_2.Def
 public import DartLean.Slop.Modules.QuotientModuleBridge
 public import DartLean.Slop.Modules.SemisimpleSections
 public import Mathlib.Algebra.Module.Injective
-public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.BilinearMap
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
-public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.LinearAlgebra.Dimension.RankNullity
-public import Mathlib.Order.Zorn
 public import Mathlib.RingTheory.Jacobson.Semiprimary
-public import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
-public import TauCeti.RingTheory.Jacobson.Basic
 public import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section

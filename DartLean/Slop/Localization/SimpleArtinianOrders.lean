@@ -1,10 +1,7 @@
 module
 
 public import DartLean.Slop.Radicals.TwoSidedSpan
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
-public import Mathlib.Tactic.NoncommRing
-public import Mathlib.RingTheory.Artinian.Module
 
 @[expose] public section
 

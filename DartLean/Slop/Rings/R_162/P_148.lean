@@ -6,8 +6,6 @@ public import DartLean.Slop.Rings.R_162.RankCompletion
 public import DartLean.Slop.Regular.CentralRankPacking
 public import DartLean.Slop.Socle.MaxRingCyclicBlocks
 public import DartLean.Slop.LinearAlgebra.EventuallyIndependentRows
-public import Mathlib.SetTheory.Cardinal.Continuum
-public import Mathlib.Analysis.SpecificLimits.Basic
 public import DartLean.Slop.Regular.RankSeparatedColumns
 
 /-! # R_162 fails the Max condition on both sides

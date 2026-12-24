@@ -4,8 +4,7 @@ public import DartLean.Slop.Injectivity.VRingSummation
 public import DartLean.Slop.Injectivity.VRingCapturedIdeal
 public import DartLean.Slop.Localization.FIMaximalQuotient
 public import DartLean.Slop.Injectivity.FIPiRegular
-public import DartLean.Slop.Injectivity.OrthogonalShift
-public import DartLean.Slop.RingTheorems.T_233
+public import DartLean.Slop.RingProperties.P_6.Def
 
 @[expose] public section
 

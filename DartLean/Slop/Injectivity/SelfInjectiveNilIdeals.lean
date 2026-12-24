@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.RingProperties.P_34.Def
 public import DartLean.Slop.Distributive.DistribSI
-public import DartLean.Slop.Injectivity.PInjective
 
 @[expose] public section
 

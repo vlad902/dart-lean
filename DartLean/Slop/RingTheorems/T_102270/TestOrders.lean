@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.FPF.FPFOreGraph
 public import DartLean.Slop.Framework.ProdRingProperty
-public import DartLean.Slop.RingProperties.P_79.Meta
 public import DartLean.Slop.Matrix.SkewMatrixSubsets
-public import DartLean.Slop.ChainConditions.GoldieSemiprime
 
 @[expose] public section
 

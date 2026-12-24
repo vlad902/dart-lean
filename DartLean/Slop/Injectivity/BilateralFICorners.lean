@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Injectivity.FIHullMap
-public import TauCeti.RingTheory.Jacobson.MulOpposite
+public import DartLean.Slop.Injectivity.InjectiveEndQuotient
 
 @[expose] public section
 

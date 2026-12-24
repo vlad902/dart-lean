@@ -1,8 +1,10 @@
 module
 
-public import DartLean.Slop.Radicals.NITwoPrimal
 public import DartLean.Slop.RingProperties.P_33.Def
 public import DartLean.Slop.RingProperties.P_34.Def
+public import Mathlib.RingTheory.Ideal.Quotient.Defs
+public import Mathlib.Tactic.ContinuousFunctionalCalculus
+public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

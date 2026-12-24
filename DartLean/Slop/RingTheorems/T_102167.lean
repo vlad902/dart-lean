@@ -3,11 +3,9 @@ module
 public import DartLean.Slop.RingProperties.P_31.Def
 public import DartLean.Slop.CSContinuous.SemiregularCSQuotient
 public import DartLean.Slop.Injectivity.CSRegularMaxStronglyPiRegular
-public import DartLean.Slop.Injectivity.UtumiUnitRegular
 public import DartLean.Slop.Radicals.TNilpotentStronglyPiRegular
 public import DartLean.Slop.RingTheorems.T_101714
 public import DartLean.Slop.RingTheorems.T_153
-public import DartLean.Slop.RingTheorems.T_387
 public import DartLean.Slop.RingTheorems.T_620
 
 @[expose] public section

@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_87.Def
 public import DartLean.Slop.Dimension.KrullDeviationGenerators
 public import DartLean.Slop.Rings.R_125.KrullDeviation
 public import DartLean.Slop.Rings.R_224.Trace
-public import Mathlib.RingTheory.SimpleRing.Congr
 
 @[expose] public section
 

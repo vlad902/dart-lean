@@ -2,12 +2,9 @@ module
 
 public import DartLean.Slop.ChainConditions.ReducedRank
 public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
-public import DartLean.Slop.FPF.FPFDeltaStar
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
 public import DartLean.Slop.Injectivity.InjectiveEndQuotient
-public import DartLean.Slop.Injectivity.InjectiveHull
-public import DartLean.Slop.Regular.OrthogonalLiftRegular
 
 @[expose] public section
 

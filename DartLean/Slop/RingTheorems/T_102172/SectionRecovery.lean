@@ -1,9 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102172.SectionLocalization
-public import DartLean.Slop.RingTheorems.T_102172.ChartOrders
 public import DartLean.Slop.RingTheorems.T_102172.PencilOrders
-public import DartLean.Slop.RingTheorems.T_102172.PencilProjection
+public import DartLean.Slop.RingTheorems.T_102172.Certificate
 
 @[expose] public section
 

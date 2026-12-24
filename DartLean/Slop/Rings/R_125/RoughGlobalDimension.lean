@@ -5,8 +5,6 @@ public import DartLean.Slop.Dimension.PolynomialGlobalDim
 public import DartLean.Slop.OreExtension.DifferentialPolynomialRightGlobalDim
 public import DartLean.Slop.OreExtension.WeylAlgebraField
 public import DartLean.Slop.Rings.R_125.Properties
-public import DartLean.Slop.Rings.R_66.P_70
-public import Mathlib.Algebra.Polynomial.FieldDivision
 
 @[expose] public section
 

@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.PerfectSelfInjective.Basic
 public import DartLean.Slop.RingProperties.P_29.Def
 public import DartLean.Slop.RingTheorems.T_101856.GoodTrace
+public import DartLean.Slop.RingTheorems.T_105
 
 @[expose] public section
 

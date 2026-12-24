@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Completion.LinearCompactCyclic
 public import DartLean.Slop.Modules.SemisimpleSections
-public import DartLean.Slop.RingTheorems.T_100907
 public import DartLean.Slop.RingTheorems.T_102199.CommutatorIdeals
 
 @[expose] public section

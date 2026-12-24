@@ -4,8 +4,6 @@ public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.Completion.LinearCompact
 public import DartLean.Slop.RingProperties.P_85.Def
 public import DartLean.Slop.RingProperties.P_91.Def
-public import DartLean.Slop.RingProperties.P_170.Def
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 
 @[expose] public section
 

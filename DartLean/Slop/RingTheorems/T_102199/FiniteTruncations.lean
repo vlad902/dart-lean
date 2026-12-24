@@ -7,9 +7,6 @@ public import DartLean.Slop.Duo.IdealSectionRanks
 public import DartLean.Slop.Injectivity.ResidueFieldHullSectionRanks
 public import DartLean.Slop.Modules.SemisimpleSections
 public import DartLean.Slop.RingTheorems.T_102199.CommutatorIdeals
-public import DartLean.Slop.RingTheorems.T_102199.LocalCases
-public import DartLean.Slop.RingTheorems.T_96
-public import DartLean.Slop.Socle.LoewyLength
 
 @[expose] public section
 

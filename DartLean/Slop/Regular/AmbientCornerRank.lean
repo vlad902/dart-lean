@@ -2,8 +2,8 @@ module
 
 public import DartLean.Slop.Regular.RankFunction
 public import DartLean.Slop.Matrix.Corner
-public import Mathlib.Data.Matrix.Basis
-public import Mathlib.LinearAlgebra.Matrix.Diagonal
+public import Aesop.Frontend.Tactic
+public import Aesop.Main
 
 @[expose] public section
 

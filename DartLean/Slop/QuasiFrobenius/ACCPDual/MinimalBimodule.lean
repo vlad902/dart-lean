@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.QuasiFrobenius.ACCPDual.Defs
 public import DartLean.Slop.QuasiFrobenius.ACCPDual.MinimalBimoduleGeneric
 public import Mathlib.LinearAlgebra.Isomorphisms
+public import DartLean.Slop.RingProperties.P_88.Def
 
 @[expose] public section
 

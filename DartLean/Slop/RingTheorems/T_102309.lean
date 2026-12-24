@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.RingProperties.P_106.Def
 public import DartLean.Slop.RingProperties.P_156.Def
-public import Mathlib.Algebra.BigOperators.Fin
 public import Mathlib.Algebra.Polynomial.Inductions
 public import Mathlib.RingTheory.Polynomial.Opposites
 public import Mathlib.Tactic.NoncommRing

@@ -1,9 +1,9 @@
 module
 
 public import DartLean.Slop.FPF.SemilocalFPF.PrimeProjective
-public import DartLean.Slop.FPF.SemilocalFPF.UniformDimension
 public import DartLean.Slop.PI.PIRules
 public import DartLean.Slop.Regular.StableRange
+public import Mathlib.Data.Nat.Choose.Multinomial
 
 @[expose] public section
 

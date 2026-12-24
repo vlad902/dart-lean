@@ -3,8 +3,8 @@ module
 public import DartLean.Slop.CSContinuous.QuasiContinuousHullDescent
 public import DartLean.Slop.Distributive.SerialSemiprimeSIHelpers
 public import DartLean.Slop.Injectivity.SPRRegularSelfInjective
-public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Injectivity.FIHullMap
+public import DartLean.Slop.Injectivity.InjectiveEndQuotient
 
 @[expose] public section
 

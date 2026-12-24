@@ -1,8 +1,7 @@
 module
 
-public import DartLean.Slop.RingTheorems.T_102170.Hull
-public import DartLean.Slop.Annihilators.Annihilator
 public import DartLean.Slop.NCAdicCompletion.Op
+public import DartLean.Slop.RingTheorems.T_101989
 
 @[expose] public section
 

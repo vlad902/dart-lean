@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.Socle.MaxRingOrthogonalIdempotents
 public import DartLean.Slop.Injectivity.SelfInjectiveOrthogonal
-public import Mathlib.SetTheory.Cardinal.Arithmetic
+public import DartLean.Slop.Injectivity.InjectiveHull
+public import DartLean.Slop.RingProperties.P_148.Def
 
 /-! # Independent cyclic copies from matrix blocks
 

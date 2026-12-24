@@ -1,11 +1,8 @@
 module
 
-public meta import Lean.Elab.Tactic.ElabTerm
 public import DartLean.Slop.RingTheorems.T_102172.PencilProjection
 public import DartLean.Slop.RingTheorems.T_102172.SectionIntegrality
-public import DartLean.Slop.RingTheorems.T_102172.SectionLocalization
 public import DartLean.Slop.RingTheorems.T_102172.SectionRecovery
-public import DartLean.Slop.RingTheorems.T_102172.PencilOrders
 
 @[expose] public section
 

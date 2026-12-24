@@ -1,11 +1,9 @@
 module
 
 public import Mathlib.RingTheory.Etale.Basic
-public import Mathlib.RingTheory.Localization.BaseChange
 public import Mathlib.RingTheory.Unramified.Field
 public import DartLean.Slop.RingTheorems.T_102172.SectionSpecialization
 public import DartLean.Slop.RingTheorems.T_102172.SectionLocalization
-public import TauCeti.RingTheory.Localization.AtPrime.FractionRing
 
 @[expose] public section
 

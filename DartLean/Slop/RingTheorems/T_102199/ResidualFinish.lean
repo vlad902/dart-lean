@@ -1,11 +1,7 @@
 module
 
-public import DartLean.Slop.Completion.LinearCompactPerfect
-public import DartLean.Slop.Duo.IdealSectionRanks
-public import DartLean.Slop.RingTheorems.T_102199.AnnihilatorTransport
 public import DartLean.Slop.RingTheorems.T_102199.CoreQuotient
 public import DartLean.Slop.RingTheorems.T_102199.FiniteTruncations
-public import DartLean.Slop.RingTheorems.T_102199.LocalCases
 public import DartLean.Slop.RingTheorems.T_102199.ResidualQuotient
 public import DartLean.Slop.RingTheorems.T_102199.ResidualSections
 

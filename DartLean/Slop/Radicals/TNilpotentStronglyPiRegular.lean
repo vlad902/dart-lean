@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
 public import DartLean.Slop.RingProperties.P_45.Def
 public import DartLean.Slop.RingProperties.P_97.Def

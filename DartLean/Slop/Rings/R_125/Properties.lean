@@ -4,7 +4,6 @@ public import DartLean.Slop.Rings.R_125.Def
 public import DartLean.Slop.Rings.R_66.Properties
 public import DartLean.Slop.OreExtension.DifferentialPolynomialCommField
 public import DartLean.RingProperties.P_69.Def
-public import DartLean.RingProperties.P_64.Def
 
 @[expose] public section
 

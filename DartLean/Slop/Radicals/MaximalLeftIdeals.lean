@@ -1,8 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Ideal.Maximal
-public import Mathlib.Order.CompactlyGenerated.Basic
-public import Mathlib.RingTheory.Ideal.Span
 
 /-! # Finite covers of maximal left ideals
 

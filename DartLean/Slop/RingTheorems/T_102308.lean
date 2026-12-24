@@ -1,7 +1,6 @@
 module
 
 public import DartLean.RingProperties.P_42.Def
-public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 public import DartLean.Slop.Injectivity.BilateralFIHull
 
 @[expose] public section

@@ -1,20 +1,11 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102172.Certificate
-public import TauCeti.RingTheory.AdicCompletion.Finite
-public import TauCeti.RingTheory.AdicCompletion.Algebra
 public import DartLean.Slop.Completion.AdicLayers
-public import TauCeti.RingTheory.AdicCompletion.LocalRing
-public import TauCeti.RingTheory.KrullDimension.Quotient
-public import TauCeti.RingTheory.AdicCompletion.Basic
 public import TauCeti.RingTheory.Length
-public import TauCeti.RingTheory.LocalRing.SystemOfParameters
-public import Mathlib.RingTheory.OrderOfVanishing.Basic
-public import DartLean.Slop.Excellence.J2LocalMaximalFG
-public import Mathlib.RingTheory.Localization.LocalizationLocalization
 public import TauCeti.RingTheory.RegularLocalRing.CohenMacaulay
-public import TauCeti.RingTheory.RegularLocalRing.Locus
 public import DartLean.Slop.Excellence.CompleteLocalDomains
+public import TauCeti.RingTheory.LocalRing.Module
 
 @[expose] public section
 

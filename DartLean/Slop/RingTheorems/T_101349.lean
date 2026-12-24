@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.RingProperties.P_175.Def
 public import DartLean.Slop.FPF.QRingFPFHensel
-public import DartLean.Slop.CommutativeAlgebra.HLocalPruferStableRange
 
 @[expose] public section
 

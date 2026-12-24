@@ -4,7 +4,6 @@ public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Rings.R_196.Socle
 public import DartLean.Slop.Rings.R_196.WGDLoc
 public import Mathlib.LinearAlgebra.Charpoly.Basic
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section
 

@@ -6,7 +6,6 @@ public import Mathlib.Data.Rat.Encodable
 public import DartLean.Attributes
 public import Mathlib.Basic.Countable.Basic
 public import Mathlib.Data.Rat.Cast.Order
-public import Mathlib.RingTheory.Ideal.Span
 public import Mathlib.RingTheory.Localization.Defs
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.Abs

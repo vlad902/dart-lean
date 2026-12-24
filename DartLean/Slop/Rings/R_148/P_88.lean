@@ -4,9 +4,6 @@ public import DartLean.Slop.Rings.R_148.Coeff
 public import DartLean.Slop.Rings.R_148.Nil
 public import DartLean.Slop.Rings.R_148.P_163
 public import DartLean.Slop.Divisibility.NotAccPrincipal
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Degree.Operations
-import Mathlib.LinearAlgebra.Quotient.Basic
 
 /-! # Failure of ACC on principal ideals for the progression ring -/
 

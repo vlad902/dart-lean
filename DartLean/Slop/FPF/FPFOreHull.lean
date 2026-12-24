@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.Localization.SimpleArtinianOrders
 public import DartLean.Slop.FPF.FPFExchangeOre
-public import DartLean.Slop.FPF.FPFHullMatrix
 public import DartLean.Slop.FPF.FPFHullUnitAssembly
-public import DartLean.Slop.Annihilators.Singular
 
 @[expose] public section
 

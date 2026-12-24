@@ -7,7 +7,6 @@ public import DartLean.Slop.RingTheorems.T_58
 public import DartLean.Slop.RingTheorems.T_263
 public import DartLean.Slop.RingTheorems.T_273
 public import Mathlib.RingTheory.OreLocalization.Ring
-public import Mathlib.RingTheory.Ideal.Operations
 
 /-! # Duals of left ideals in a left Ore domain
 

@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102172.SectionSpecialization
-public import Mathlib.RingTheory.Localization.Integer
-public import Mathlib.RingTheory.Localization.FractionRing
 
 @[expose] public section
 

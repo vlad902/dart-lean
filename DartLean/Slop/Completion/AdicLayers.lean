@@ -1,18 +1,13 @@
 module
 
-public import Mathlib.RingTheory.Regular.Flat
 public import TauCeti.RingTheory.Length.SMulTop
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
 public import TauCeti.RingTheory.CohenMacaulay.RegularSequence
 public import TauCeti.RingTheory.LocalRing.SystemOfParameters
 public import TauCeti.RingTheory.Regular.Monomial
-public import Mathlib.RingTheory.Localization.Module
-public import Mathlib.RingTheory.FiniteStability
 public import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
 public import TauCeti.Algebra.Module.LocalizedModule.DirectSum
-public import TauCeti.Algebra.Module.Torsion.QuotientLinearMap
 public import TauCeti.RingTheory.GradedAlgebra.FiniteType
-public import TauCeti.RingTheory.LocalRing.Module
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_102204
 public import DartLean.Slop.RingTheorems.T_100706
-public import DartLean.Slop.RingTheorems.T_475
 import DartLean.Slop.Annihilators.ArmendarizDual
 
 /-! # Idempotent lifting in a semicommutative dual ring

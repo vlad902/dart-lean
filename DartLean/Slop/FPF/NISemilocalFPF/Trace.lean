@@ -1,9 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_79.Def
-public import Mathlib.LinearAlgebra.Pi
 public import DartLean.RingProperties.P_24.Def
-public import TauCeti.RingTheory.Jacobson.Basic
 
 @[expose] public section
 

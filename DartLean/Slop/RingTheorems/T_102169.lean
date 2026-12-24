@@ -1,13 +1,9 @@
 module
 
 public import DartLean.Slop.FPF.FPFSocleFinite
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.RingTheory.SimpleModule.Isotypic
 public import DartLean.Slop.Divisibility.BezoutSemiperfectCompressible
 public import DartLean.Slop.RingProperties.P_67.Meta
 public import DartLean.Slop.RingProperties.P_179.Def
-public import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 
 @[expose] public section
 

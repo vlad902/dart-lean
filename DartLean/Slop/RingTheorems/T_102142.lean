@@ -1,22 +1,13 @@
 module
 
 public import DartLean.Slop.ChainConditions.AnnihilatorNilpotentQuotient
-public import DartLean.Slop.ChainConditions.BezoutNilSupports
-public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Distributive.DistributivePiRegularHelpers
 public import DartLean.Slop.Divisibility.BezoutAnnihilatorSeparation
 public import DartLean.Slop.Divisibility.BezoutMininjective
-public import DartLean.Slop.Injectivity.PInjectiveArtinian
 public import DartLean.Slop.Injectivity.RightMininjectiveHelpers
 public import DartLean.Slop.Radicals.JacobsonKerNil
 public import DartLean.Slop.RingProperties.P_22.Meta
-public import DartLean.Slop.RingProperties.P_67.Meta
-public import DartLean.Slop.RingTheorems.T_100046
 public import DartLean.Slop.RingTheorems.T_152
-public import DartLean.Slop.RingTheorems.T_29
-public import Mathlib.LinearAlgebra.Dual.Lemmas
-public import Mathlib.RingTheory.Ideal.Quotient.Operations
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
 
 @[expose] public section
 

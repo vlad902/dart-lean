@@ -3,9 +3,6 @@ module
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Dimension.KrullDeviation
 public import DartLean.Slop.RingTheorems.T_214
-public import Mathlib.RingTheory.SimpleRing.Basic
-public import Mathlib.RingTheory.Ideal.Span
-public import Mathlib.Data.Fin.Tuple.Basic
 
 @[expose] public section
 

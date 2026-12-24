@@ -1,16 +1,10 @@
 module
 
 public import DartLean.Slop.Injectivity.InjectiveHull
-public import DartLean.Slop.Radicals.LocalRingBasic
-public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
-public import Mathlib.LinearAlgebra.Pi
-public import Mathlib.LinearAlgebra.StdBasis
-public import Mathlib.RingTheory.Jacobson.Semiprimary
-public import Mathlib.RingTheory.LocalRing.RingHom.Basic
 public import TauCeti.Algebra.Module.Injective.Bidual
-public import TauCeti.Algebra.Module.Injective.Cogenerator.LocalRing
 public import TauCeti.LinearAlgebra.Submodule.DirectedUnion
 public import TauCeti.RingTheory.MatlisDuality.FiniteLength
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.CommutativeAlgebra.KrullSections
-public import Mathlib.Algebra.Polynomial.Roots
-public import TauCeti.RingTheory.Derivation.Localization
-public import TauCeti.RingTheory.Derivation.Basic
 public import DartLean.Slop.Excellence.CompleteLocalDomains
 
 @[expose] public section

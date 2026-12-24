@@ -1,16 +1,9 @@
 module
 
-public import DartLean.Slop.Modules.QuotientModuleBridge
 public import DartLean.Slop.Modules.SemisimpleSectionRanks
-public import DartLean.Slop.Modules.SemisimpleSections
 public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.Socle.DuoSocleMirror
 public import Mathlib.LinearAlgebra.Dimension.ErdosKaplansky
-public import Mathlib.LinearAlgebra.Dimension.Finite
-public import Mathlib.LinearAlgebra.Isomorphisms
-public import Mathlib.LinearAlgebra.StdBasis
-public import TauCeti.RingTheory.Jacobson.MulOpposite
-public import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section
 

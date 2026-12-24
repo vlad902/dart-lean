@@ -2,10 +2,6 @@ module
 
 public import DartLean.Slop.Injectivity.ResidueFieldHullScalars
 public import DartLean.Slop.Modules.SemisimpleSectionRanks
-public import DartLean.Slop.Modules.SemisimpleSections
-public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.RingTheory.LocalRing.ResidueField.Basic
-public import TauCeti.RingTheory.SimpleModule.Basic
 
 @[expose] public section
 

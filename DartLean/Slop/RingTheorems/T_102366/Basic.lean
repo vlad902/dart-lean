@@ -1,12 +1,7 @@
 module
 
 public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
-public import Mathlib.Data.Set.Finite.Lattice
-public import Mathlib.Tactic.NoncommRing
 public import DartLean.Slop.FPF.FPFBezoutHull
-public import DartLean.Slop.Radicals.FiniteRingData
-public import DartLean.Slop.CSContinuous.CSHalving
 
 @[expose] public section
 

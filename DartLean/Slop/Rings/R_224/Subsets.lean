@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_224.P_94
 public import DartLean.Slop.Rings.R_125.Subsets
-public import DartLean.Slop.Products.PiSocle
 public import DartLean.Slop.Socle.SubsetsOpposite
-public import Mathlib.Algebra.GroupWithZero.Idempotent
 
 @[expose] public section
 

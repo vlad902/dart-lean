@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Regular.RankFunction
 public import DartLean.Slop.Regular.SmallCoefficientSubring
-public import Mathlib.SetTheory.Cardinal.Basic
 
 @[expose] public section
 

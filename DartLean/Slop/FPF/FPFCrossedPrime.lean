@@ -1,10 +1,7 @@
 module
 
-public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.ChainConditions.InvertibleIdealLenagan
-public import DartLean.Slop.ChainConditions.ReducedRankNilpotent
 public import DartLean.Slop.FPF.FPFNiceIdeals
-public import DartLean.Slop.FPF.FPFOneSidedHereditary
 public import DartLean.Slop.FPF.FPFOreGraph
 public import DartLean.Slop.FPF.LeftPIRRightFPFPrime
 public import DartLean.Slop.Injectivity.BimoduleRegular

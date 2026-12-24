@@ -4,7 +4,6 @@ public import DartLean.Slop.RingTheorems.T_102172.SectionSpecialization
 public import DartLean.Slop.RingTheorems.T_102172.SectionCharts
 public import DartLean.Slop.RingTheorems.T_102172.ChartOrders
 public import DartLean.Slop.RingTheorems.T_102172.ChoosePencil
-public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 public import DartLean.Slop.RingTheorems.T_102172.SectionLocalization
 
 @[expose] public section

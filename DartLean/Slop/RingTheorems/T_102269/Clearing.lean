@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFOreHull
-public import DartLean.Slop.FPF.FPFHullDimension
 
 @[expose] public section
 

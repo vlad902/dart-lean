@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFSemilocalHull
 public import DartLean.Slop.FPF.AbelianTopFPFOre
-public import DartLean.Slop.FPF.FPFDeltaStar
-public import DartLean.Slop.ChainConditions.ReducedRank
 public import DartLean.Slop.Localization.OpNonZeroDivisors
 public import DartLean.Slop.RingTheorems.T_99
 public import DartLean.Slop.RingTheorems.T_254

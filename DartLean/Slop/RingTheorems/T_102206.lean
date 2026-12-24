@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFHullDimension
 public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
-public import Mathlib.RingTheory.SimpleModule.Isotypic
 
 @[expose] public section
 

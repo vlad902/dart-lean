@@ -1,11 +1,8 @@
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Positivity
-public import Mathlib.Tactic.Ring
 public import DartLean.Slop.Regular.AmbientCornerRank
-public import DartLean.Slop.Regular.SeparatedRankCuts
+public import DartLean.Slop.Regular.MatrixSemiregular
 
 /-! # Rank-separated column bundles
 

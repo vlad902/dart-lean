@@ -5,10 +5,8 @@ public import DartLean.Slop.RingTheorems.T_102273.DCC
 public import DartLean.Slop.ChainConditions.BassPrincipalLeft
 public import DartLean.Slop.Radicals.SemilocalMaxIdeals
 public import DartLean.Slop.Modules.ProjectiveQuotientTransfer
-public import DartLean.Slop.RingTheorems.T_58
 public import DartLean.Slop.RingTheorems.T_59
 public import DartLean.Slop.RingTheorems.T_100004
-public import DartLean.Slop.ChainConditions.PFSemilocal
 public import DartLean.Slop.RingProperties.P_176.Def
 
 /-! # Descent to the endomorphism ring of a non-generator

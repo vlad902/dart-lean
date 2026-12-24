@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Modules.QuotientModuleBridge
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.RingTheorems.T_100621.VRingSocleDuality
 public import DartLean.Slop.RingTheorems.T_102223

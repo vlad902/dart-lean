@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.CSContinuous.QCShiftExtend
 public import DartLean.Slop.Endomorphism.EndSkewNotMax
-public import DartLean.Slop.Matrix.CornerMorita
 public import DartLean.Slop.RingProperties.P_148.Meta
 public import DartLean.Slop.RingTheorems.T_100621.VRingSocleDuality
 public import DartLean.Slop.RingTheorems.T_102528

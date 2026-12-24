@@ -2,13 +2,14 @@ module
 
 public import DartLean.Slop.RingTheorems.T_101533
 public import DartLean.Slop.RingTheorems.T_101161
-public import DartLean.Slop.RingTheorems.T_101441
 public import DartLean.Slop.RingProperties.P_39.Meta
 public import DartLean.Slop.Divisibility.LeftPIRCoherent
-public import DartLean.Slop.RingProperties.P_91.Meta
 public import DartLean.Slop.RingProperties.P_110.Meta
 public import DartLean.Slop.Regular.ContinuousRegularUnitRegular
 public import DartLean.Slop.Socle.VRingSimpleInjective
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
 
 @[expose] public section
 

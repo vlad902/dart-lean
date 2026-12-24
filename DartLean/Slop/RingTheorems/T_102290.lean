@@ -5,7 +5,7 @@ public import DartLean.Slop.FPF.NISemilocalFPF.Trace
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingProperties.P_96.Def
 public import DartLean.Slop.Socle.VRingRightNonsingularHelpers
-public import TauCeti.RingTheory.Jacobson.MulOpposite
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 

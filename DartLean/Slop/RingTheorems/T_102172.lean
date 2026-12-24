@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.ChainConditions.SemiNoetherianCommutative
-public import DartLean.Slop.Excellence.J2LocalMaximalFG
-public import DartLean.Slop.RingProperties.P_139.Meta
-public import DartLean.Slop.RingTheorems.T_101415
 public import DartLean.Slop.CommutativeAlgebra.KrullSections
 public import DartLean.Slop.RingTheorems.T_102172.Certificate
 public import DartLean.Slop.RingTheorems.T_102172.FormalCurve
@@ -11,7 +8,6 @@ public import DartLean.Slop.RingTheorems.T_102172.PencilGenericFibre
 public import DartLean.Slop.RingTheorems.T_102172.PencilOrders
 public import DartLean.Slop.RingTheorems.T_102172.ProjectionAtKernel
 public import DartLean.Slop.RingTheorems.T_102172.TransverseSurface
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
 
 @[expose] public section
 

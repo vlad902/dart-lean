@@ -1,14 +1,10 @@
 module
 
-public import DartLean.Slop.RingProperties.P_77.Def
 public import DartLean.Slop.RingProperties.P_79.Def
 public import DartLean.Slop.Matrix.BasicIdempotentRadical
 public import DartLean.Slop.FPF.CamilloExtension
 public import DartLean.Slop.FPF.StrongBoundedFPF
 public import DartLean.Slop.Distributive.SerialRowComparison
-public import DartLean.Slop.Injectivity.InjectivityRules
-public import DartLean.Slop.CSContinuous.KaschCSSemiperfect
-public import DartLean.Slop.Distributive.AzumayaExchange
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.RingTheorems.T_102303.Scalar
 public import Mathlib.RingTheory.SimpleModule.Basic
-public import Mathlib.Algebra.Module.LinearMap.End
 
 @[expose] public section
 

@@ -4,26 +4,12 @@ public import DartLean.RingProperties.P_80.Def
 public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
-public import DartLean.Slop.Injectivity.SimpleInjective
-public import DartLean.Slop.NewMetaProperties.MP_100001
 public import DartLean.Slop.PI.PIRegularSelfInjective
-public import DartLean.Slop.QuasiFrobenius.PFRing
-public import DartLean.Slop.QuasiFrobenius.QuasiFrobeniusSymmetry
-public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.RingProperties.P_101.Def
 public import DartLean.Slop.RingProperties.P_170.Def
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingTheorems.T_100588
-public import DartLean.Slop.RingTheorems.T_100706
-public import DartLean.Slop.RingTheorems.T_100907
 public import DartLean.Slop.RingTheorems.T_101526
-public import DartLean.Slop.RingTheorems.T_230
-public import DartLean.Slop.RingTheorems.T_252
-public import DartLean.Slop.RingTheorems.T_475
-public import DartLean.Slop.RingTheorems.T_71
-public import DartLean.Slop.RingTheorems.T_90
-public import DartLean.Slop.Socle.SocleAtom
-public import Mathlib.Tactic.NoncommRing
 
 @[expose] public section
 

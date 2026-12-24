@@ -2,9 +2,9 @@ module
 
 public import DartLean.Slop.FPF.NISemilocalFPF.Singular
 public import DartLean.Slop.FPF.NISemilocalFPF.Trace
-public import Mathlib.RingTheory.Length
 public import DartLean.Slop.RingTheorems.T_99
 public import DartLean.Slop.RingTheorems.T_135
+public import DartLean.Slop.Radicals.NITwoPrimal
 
 @[expose] public section
 

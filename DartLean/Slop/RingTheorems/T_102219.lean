@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFOreGraph
-public import DartLean.Slop.Localization.OreStructureTheorems
 
 @[expose] public section
 

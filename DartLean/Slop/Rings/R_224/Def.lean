@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_125.Def
 public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
-public import Mathlib.Order.Filter.Finite
 
 @[expose] public section
 

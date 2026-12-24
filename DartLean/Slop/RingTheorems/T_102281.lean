@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.FPF.SqFreeIdealMcCoy
 public import DartLean.Slop.Annihilators.SquareFreeMcCoy
+public import DartLean.Slop.FPF.SqFreeIdeals
 
 @[expose] public section
 

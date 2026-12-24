@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101742
-public import DartLean.Slop.RingTheorems.T_146
 
 @[expose] public section
 

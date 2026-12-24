@@ -1,9 +1,6 @@
 module
 
 public import Mathlib.RingTheory.Jacobson.Ring
-public import DartLean.RingProperties.P_112.Def
-public import DartLean.Slop.RingProperties.P_159.Def
-public import DartLean.Slop.Dimension.ClassicalKrullDimension
 public import DartLean.Slop.Dimension.UniversallyCatenaryPrufer
 
 @[expose] public section

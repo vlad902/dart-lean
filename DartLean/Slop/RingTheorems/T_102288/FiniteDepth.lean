@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102288.PrimeFibers
+public import DartLean.Slop.RingTheorems.T_102287
 
 /-! # Maximal left ideals of finite depth
 

@@ -5,7 +5,6 @@ public import DartLean.Slop.CSContinuous.QuasiContinuousNonsingularHull
 public import DartLean.Slop.Injectivity.InjectiveDirectlyFiniteStablyFinite
 public import DartLean.Slop.Regular.GoodearlPrimitive
 public import DartLean.Slop.Regular.GoodearlBergmanRegular
-public import DartLean.Slop.Regular.InternalCancellation
 
 @[expose] public section
 

@@ -4,9 +4,6 @@ public import DartLean.RingProperties.P_42.Def
 public import DartLean.Slop.RingProperties.P_81.Def
 public import DartLean.Slop.RingTheorems.T_120
 public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.Order.OrderIsoNat
-public import Mathlib.RingTheory.Finiteness.Basic
 
 @[expose] public section
 

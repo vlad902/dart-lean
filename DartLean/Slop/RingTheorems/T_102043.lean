@@ -4,7 +4,6 @@ public import DartLean.Slop.ChainConditions.PerfectDualHelpers
 public import DartLean.RingProperties.P_20.Def
 public import DartLean.Slop.RingProperties.P_82.Def
 public import DartLean.Slop.RingProperties.P_91.Def
-public import DartLean.Slop.TauCetiBridge.Semiperfect
 
 @[expose] public section
 

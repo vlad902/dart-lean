@@ -2,8 +2,6 @@ module
 
 public import DartLean.Slop.Duo.IdealSectionRanks
 public import DartLean.Slop.RingTheorems.T_102199.ResidualStructure
-public import DartLean.Slop.Socle.DuoSocleMirror
-public import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section
 

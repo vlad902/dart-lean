@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.OreExtension.WeylDivisionRing
+public import DartLean.Slop.OreExtension.DiffPolyCoeffDeriv
 
 @[expose] public section
 

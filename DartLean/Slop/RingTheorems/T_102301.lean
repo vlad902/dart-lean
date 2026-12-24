@@ -1,13 +1,11 @@
 module
 
 public import Mathlib.Algebra.Colimit.Module
-public import Mathlib.LinearAlgebra.Finsupp.LSum
 public import DartLean.Slop.ChainConditions.LocalIdempotents
 public import DartLean.Slop.Injectivity.SimpleInjective
 public import DartLean.Slop.Modules.FinitelyCogenerated
 public import DartLean.Slop.RingTheorems.T_117
 public import DartLean.Slop.Regular.GoodearlPrimitive
-public import DartLean.Slop.Regular.PiRegular
 public import DartLean.Slop.RingProperties.P_88.Def
 public import DartLean.Slop.RingProperties.P_99.Def
 public import DartLean.Slop.Socle.ModuleSocle

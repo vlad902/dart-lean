@@ -1,12 +1,7 @@
 module
 
 public import DartLean.Slop.Regular.CentralRankPacking
-public import DartLean.Slop.RingProperties.P_14.Meta
-public import Mathlib.Data.Nat.Log
 public import Mathlib.FieldTheory.Finite.GaloisField
-public import Mathlib.LinearAlgebra.Dimension.Free
-public import Mathlib.LinearAlgebra.Matrix.ToLin
-public import Mathlib.RingTheory.SimpleRing.Field
 
 /-! # Characteristic-uniform corner rank packing
 

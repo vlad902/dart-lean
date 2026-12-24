@@ -2,12 +2,8 @@ module
 
 public import DartLean.Slop.ChainConditions.Semiperfect
 public import DartLean.Slop.TauCetiBridge.Semiperfect
-public import DartLean.Slop.Radicals.TNilpotent
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.QuasiFrobenius.SemiprimaryINDualHelpers
 public import DartLean.Slop.QuasiFrobenius.DualHeartHelpers
-public import DartLean.Slop.Injectivity.Essential
-public import Mathlib.RingTheory.SimpleModule.Basic
 public import TauCeti.RingTheory.Idempotents.Semiperfect
 
 @[expose] public section

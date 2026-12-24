@@ -2,14 +2,9 @@ module
 
 public import DartLean.Slop.Regular.SimpleRegularRank
 public import DartLean.Slop.Regular.CornerPackingAnyChar
-public import DartLean.Slop.Regular.CentralRankPacking
-public import DartLean.Slop.Regular.SeparatedRankCuts
-public import DartLean.Slop.Regular.SmallCoefficientSubring
 public import DartLean.Slop.Regular.RankSeparatedColumns
 public import DartLean.Slop.Socle.MaxRingCyclicBlocks
 public import DartLean.Slop.LinearAlgebra.EventuallyIndependentRows
-public import Mathlib.Analysis.SpecificLimits.Basic
-public import Mathlib.SetTheory.Cardinal.Continuum
 
 /-!
 # Simple non-Artinian regular self-injective directly finite rings are not Max

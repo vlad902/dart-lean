@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_125.Def
 public import DartLean.Slop.Rings.R_66.P_148
-import DartLean.Slop.OreExtension.DiffPolyLift
 
 /-! # The second Weyl algebra is not a left max ring
 

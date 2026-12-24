@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.Distributive.DistribSIPierceStalk
-public import DartLean.Slop.Distributive.PIRDistributive
 public import DartLean.Slop.PI.PIRegularSelfInjective
 public import DartLean.Slop.RingTheorems.T_102239.Semicomm
 public import DartLean.Slop.RingTheorems.T_102239.StalkComparison

@@ -2,10 +2,8 @@ module
 
 public import DartLean.RingProperties.P_69.Def
 public import DartLean.Slop.Annihilators.CentralCover
-public import DartLean.Slop.CSContinuous.QuasiContinuousIC
 public import DartLean.Slop.CSContinuous.QuasiContinuousNonsingularSplit
 public import DartLean.Slop.Framework.RingRelationMeta
-public import DartLean.Slop.Localization.HereditaryOre
 public import DartLean.Slop.Regular.GoodearlBergmanRegular
 public import DartLean.Slop.RingProperties.P_70.Meta
 public import DartLean.Slop.RingProperties.P_176.SemiNoetherian

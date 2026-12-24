@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Distributive.SerialOre
 public import DartLean.Slop.RingTheorems.T_101497.PureEntries
 public import DartLean.Slop.RingTheorems.T_71
-public import DartLean.Slop.Radicals.LocalRingBasic
 public import DartLean.Slop.RingTheorems.T_100878
 public import DartLean.Slop.Duo.DuoINPerfect
 public import DartLean.Slop.RingTheorems.T_75

@@ -1,19 +1,13 @@
 module
 
-public import DartLean.Slop.Radicals.JacobsonIdempotent
 public import DartLean.Slop.Distributive.DistributiveCorner
 public import DartLean.RingProperties.P_80.Def
-public import DartLean.Slop.RingProperties.P_97.Meta
 public import DartLean.Slop.RingProperties.P_21.Def
-public import DartLean.Slop.RingProperties.P_82.Def
-public import DartLean.Slop.RingTheorems.T_105
 public import DartLean.Slop.Injectivity.UtumiUnitRegular
 public import DartLean.Slop.Injectivity.SelfInjectiveOrthogonal
 public import DartLean.Slop.Regular.JacobsonOrthogonalLift
 public import DartLean.Slop.Regular.OrthogonalLiftRegular
 public import DartLean.Slop.Regular.EquivalentIdempotents
-public import DartLean.Slop.Radicals.JacobsonQuotient
-public import Mathlib.Data.Matrix.Basic
 
 @[expose] public section
 

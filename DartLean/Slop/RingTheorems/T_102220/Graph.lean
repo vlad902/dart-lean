@@ -3,8 +3,6 @@ module
 public import DartLean.Slop.QuasiFrobenius.JohnsRing
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.RingProperties.P_110.Def
-public import Mathlib.RingTheory.PrincipalIdealDomain
-public import TauCeti.RingTheory.Idempotents.Primitive.Basic
 
 @[expose] public section
 

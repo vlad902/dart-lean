@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.Injectivity.FIInjectiveDisjointSup
 public import DartLean.Slop.PI.PIRegularSelfInjective
 public import DartLean.Slop.Injectivity.FIPiRegular
 public import DartLean.Slop.RingTheorems.T_125
 public import DartLean.Slop.RingTheorems.T_101245
-public import DartLean.Slop.RingProperties.P_6.Def
 
 @[expose] public section
 

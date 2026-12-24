@@ -6,9 +6,7 @@ public import DartLean.Slop.Regular.ContinuousRegularUnitRegular
 public import DartLean.Slop.Injectivity.RegularSelfInjectiveTypes
 public import DartLean.Slop.Socle.SemiArtinianComparability
 public import DartLean.Slop.Injectivity.SelfInjectiveOrthogonal
-public import DartLean.Slop.Radicals.SimpleRing
 public import DartLean.Slop.FPF.FPFSimpleTop
-public import DartLean.Slop.RingProperties.P_14.Meta
 public import DartLean.Slop.RingProperties.P_13.Meta
 public import Mathlib.RingTheory.SimpleRing.Matrix
 

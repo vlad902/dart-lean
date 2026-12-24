@@ -1,8 +1,8 @@
 module
 
-public import DartLean.Slop.ChainConditions.SemilocalBezoutACCPSemiNoetherian
 public import DartLean.Slop.RingProperties.P_176.Def
 public import DartLean.Slop.RingTheorems.T_101374
+public import DartLean.Slop.Distributive.SerialRightACCP
 
 @[expose] public section
 

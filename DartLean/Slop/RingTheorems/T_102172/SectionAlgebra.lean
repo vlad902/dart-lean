@@ -1,18 +1,10 @@
 module
 
-public import Mathlib.Algebra.MonoidAlgebra.Module
 public import Mathlib.Algebra.Polynomial.Laurent
 public import Mathlib.Algebra.QuadraticAlgebra.Basic
-public import Mathlib.Algebra.Module.Torsion.Free
 public import Mathlib.Algebra.Module.Torsion.Prod
 public import Mathlib.Data.Int.Interval
-public import Mathlib.LinearAlgebra.Prod
-public import Mathlib.RingTheory.Finiteness.Finsupp
 public import Mathlib.RingTheory.Finiteness.Prod
-public import Mathlib.RingTheory.Noetherian.Basic
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.Tactic.Ring
-public import Mathlib.Algebra.Algebra.Subalgebra.Prod
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 
 @[expose] public section

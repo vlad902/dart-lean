@@ -2,19 +2,11 @@ module
 
 public import DartLean.Slop.Excellence.MoriNagataKrull
 public import DartLean.Slop.CommutativeAlgebra.KrullSections
-public import TauCeti.RingTheory.AdicCompletion.BoundedQuotient
 public import TauCeti.RingTheory.AdicCompletion.Pow
-public import DartLean.Slop.Completion.CohenFiniteSubring
-public import Mathlib.RingTheory.AdicCompletion.Basic
-public import Mathlib.RingTheory.Localization.Integer
-public import Mathlib.RingTheory.Localization.Finiteness
-public import Mathlib.RingTheory.IntegralClosure.IsIntegralClosure.Basic
 public import Mathlib.RingTheory.MvPowerSeries.Derivative
-public import Mathlib.RingTheory.Unramified.Field
-public import Mathlib.RingTheory.Etale.Field
 public import TauCeti.RingTheory.Derivation.Localization
 public import TauCeti.RingTheory.Derivation.FormallyEtale
-public import TauCeti.RingTheory.Derivation.Ideal
+public import TauCeti.RingTheory.AdicCompletion.Finite
 
 @[expose] public section
 

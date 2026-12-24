@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102270.Patch
-public import DartLean.Slop.Localization.OreStructureTheorems
 
 @[expose] public section
 

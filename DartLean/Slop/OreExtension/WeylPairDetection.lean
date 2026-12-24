@@ -2,7 +2,6 @@ module
 
 public import Mathlib.LinearAlgebra.Trace
 public import Mathlib.Tactic.NoncommRing
-public import Mathlib.Algebra.Polynomial.Div
 public import DartLean.Slop.OreExtension.AdNilpotent
 
 @[expose] public section

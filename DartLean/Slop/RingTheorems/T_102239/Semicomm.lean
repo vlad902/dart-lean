@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Distributive.DistribSICosets
-public import DartLean.Slop.Distributive.DistributiveHelpers
+public import DartLean.Slop.Injectivity.SelfInjective
 
 @[expose] public section
 

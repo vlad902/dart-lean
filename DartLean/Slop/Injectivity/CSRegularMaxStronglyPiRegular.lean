@@ -1,14 +1,11 @@
 module
 
-public import DartLean.RingProperties.P_41.Def
 public import DartLean.Slop.Injectivity.DFRegularSIQuotient
 public import DartLean.Slop.Injectivity.SPRRegularSelfInjective
 public import DartLean.Slop.Regular.DirectlyInfiniteNotMax
 public import DartLean.Slop.Regular.SimpleRegularNotMax
 public import DartLean.Slop.RingProperties.P_45.Meta
-public import DartLean.Slop.RingProperties.P_148.Meta
 public import DartLean.Slop.RingTheorems.T_39
-public import DartLean.Slop.Socle.MarkovMaxPI
 
 @[expose] public section
 

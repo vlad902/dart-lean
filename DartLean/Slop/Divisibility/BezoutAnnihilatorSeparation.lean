@@ -1,13 +1,9 @@
 module
 
-public import DartLean.Slop.Annihilators.ACCAnnihilator
-public import DartLean.Slop.ChainConditions.InvertibleIdealLenagan
 public import DartLean.Slop.Divisibility.BezoutAnnihilatorLocalization
-public import DartLean.Slop.RingTheorems.T_100046
 public import DartLean.Slop.RingTheorems.T_100720
 public import DartLean.Slop.RingTheorems.T_207
 public import DartLean.Slop.RingTheorems.T_214
-public import Mathlib.RingTheory.OreLocalization.Ring
 
 @[expose] public section
 

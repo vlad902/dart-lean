@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Distributive.DistributiveCorner
 public import DartLean.Slop.Distributive.DistributiveNilpotents
 public import DartLean.Slop.Distributive.Saturation
 

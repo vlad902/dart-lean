@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_101638
-public import DartLean.Slop.RingTheorems.T_101292
 public import Mathlib.RingTheory.OreLocalization.Ring
 public import DartLean.Slop.Injectivity.UtumiUnitRegular
 public import DartLean.Slop.RingProperties.P_67.Meta

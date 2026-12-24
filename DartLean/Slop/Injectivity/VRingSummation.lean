@@ -4,8 +4,6 @@ public import DartLean.Slop.Regular.VonNeumannRegular
 public import DartLean.Slop.Regular.CleanContinuous
 public import DartLean.Slop.Injectivity.OrthogonalShift
 public import Mathlib.Algebra.Module.Injective
-public import Mathlib.LinearAlgebra.Finsupp.LSum
-public import Mathlib.RingTheory.SimpleModule.Basic
 
 @[expose] public section
 

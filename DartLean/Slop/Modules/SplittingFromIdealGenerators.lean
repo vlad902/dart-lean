@@ -1,6 +1,5 @@
 module
 
-public import Mathlib.LinearAlgebra.Pi
 public import Mathlib.RingTheory.Noetherian.Defs
 public import Mathlib.RingTheory.SimpleRing.Basic
 

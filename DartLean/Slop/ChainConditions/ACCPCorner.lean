@@ -1,7 +1,7 @@
 module
 
-public import DartLean.Slop.FPF.StronglyRegularFPF
 public import DartLean.Slop.RingProperties.P_88.Meta
+public import DartLean.Slop.Framework.RingRelationMeta
 
 @[expose] public section
 

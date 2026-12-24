@@ -1,22 +1,13 @@
 module
 
 public import DartLean.Slop.Completion.LinearCompact
-public import DartLean.Slop.Distributive.DuoDistributiveHereditary
 public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.Injectivity.QuotientInjective
-public import DartLean.Slop.Injectivity.SimpleInjectiveRules
-public import DartLean.Slop.QuasiFrobenius.DualRing
 public import DartLean.Slop.QuasiFrobenius.FrobeniusLocal
-public import DartLean.Slop.Radicals.LocalRingBasic
-public import DartLean.Slop.RingProperties.P_84.Meta
 public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingTheorems.T_102199.LocalCases
 public import DartLean.Slop.RingTheorems.T_112
-public import Mathlib.LinearAlgebra.Quotient.Basic
 public import Mathlib.Order.Ideal
-public import Mathlib.RingTheory.Ideal.Colon
-public import Mathlib.RingTheory.Ideal.Operations
-public import Mathlib.Tactic.NoncommRing
 public import Mathlib.Topology.NatEmbedding
 
 @[expose] public section

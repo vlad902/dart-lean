@@ -4,7 +4,6 @@ public import DartLean.Slop.Matrix.SemiperfectBasicCorner
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.RingProperties.P_77.Meta
 public import DartLean.Slop.RingProperties.P_79.Meta
-public import DartLean.Slop.RingTheorems.T_75
 public import DartLean.Slop.TauCetiBridge.Semiperfect
 public import DartLean.Slop.FPF.SemiperfectFPFSimpleInjective
 public import DartLean.Slop.ChainConditions.LocalIdempotents

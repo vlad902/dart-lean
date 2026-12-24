@@ -1,26 +1,14 @@
 module
 
 public import DartLean.Slop.RingProperties.P_130.KrullLocalization
-public import DartLean.Slop.Excellence.J2LocalMaximalFG
 public import DartLean.Slop.RingTheorems.T_101415
-public import Mathlib.RingTheory.Noetherian.Nilpotent
 public import TauCeti.RingTheory.AdicCompletion.Algebra
 public import TauCeti.RingTheory.AdicCompletion.Basic
-public import TauCeti.RingTheory.AdicCompletion.LocalRing
-public import TauCeti.RingTheory.AdicCompletion.Noetherian
 public import TauCeti.RingTheory.LocalRing.SystemOfParameters
-public import TauCeti.RingTheory.KrullDimension.Quotient
 public import DartLean.Slop.Excellence.J2NilradicalNilpotent
 public import TauCeti.RingTheory.Ideal.AssociatedGraded
 public import TauCeti.RingTheory.Spectrum.Prime.GenericFreeness
-public import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
-public import Mathlib.RingTheory.Ideal.MinimalPrime.Noetherian
 public import TauCeti.RingTheory.KrullDimension.Module
-public import TauCeti.RingTheory.KrullDimension.Regular
-public import TauCeti.RingTheory.RegularLocalRing.Basic
-public import Mathlib.RingTheory.Filtration
-public import Mathlib.Order.SuccPred.WithBot
-public import Mathlib.Order.SuccPred.ENat
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Regular.CleanContinuous
 public import DartLean.Slop.Injectivity.OrthogonalShift
-public import Mathlib.Data.Nat.Pairing
 
 @[expose] public section
 

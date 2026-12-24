@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.Completion.LinearCompact
 public import Mathlib.Algebra.Module.Torsion.Basic
-public import Mathlib.RingTheory.Finiteness.Basic
 public import TauCeti.RingTheory.Jacobson.Basic
-public import TauCeti.RingTheory.SimpleModule.Socle
 
 @[expose] public section
 

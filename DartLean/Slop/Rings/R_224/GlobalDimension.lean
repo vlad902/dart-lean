@@ -1,18 +1,14 @@
 module
 
 public import DartLean.Slop.Rings.R_224.P_87
-public import DartLean.Slop.Rings.R_224.Properties
 public import DartLean.Slop.Rings.R_125.Dimension
 public import DartLean.Slop.Dimension.GlazGlobalDimTwo
-public import DartLean.Slop.Dimension.WeakGlobalDimFGIdeals
-public import DartLean.Slop.Dimension.WeakGlobalDimSymmetric
-public import DartLean.Slop.Modules.FlatKernelNoncomm
 public import DartLean.Slop.Rings.R_224.Dimension
-public import DartLean.Slop.Dimension.OsofskyExact
 public import DartLean.Slop.Rings.R_177.Def
 import DartLean.Slop.Rings.R_224.Properties
 import DartLean.Slop.Rings.R_177.Dimension
 import DartLean.Slop.Rings.R_224.KoszulDual
+public import DartLean.Slop.Dimension.AlephIndex
 
 @[expose] public section
 

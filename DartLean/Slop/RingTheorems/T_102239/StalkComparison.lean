@@ -5,8 +5,7 @@ public import DartLean.Slop.Annihilators.Annihilator
 public import Mathlib.Algebra.Module.Torsion.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import Mathlib.RingTheory.LocalRing.Basic
-public import Mathlib.RingTheory.Ideal.Quotient.Defs
-public import Mathlib.RingTheory.Nilpotent.Basic
+public import Mathlib.RingTheory.Nilpotent.Defs
 
 @[expose] public section
 

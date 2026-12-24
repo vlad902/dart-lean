@@ -6,10 +6,6 @@ public import DartLean.Slop.RingProperties.P_91.Def
 public import DartLean.Slop.RingProperties.P_148.Def
 public import DartLean.Slop.RingTheorems.T_100942
 public import DartLean.Slop.RingTheorems.T_102220.Blocks
-public import DartLean.Slop.RingTheorems.T_387
-public import DartLean.Slop.QuasiFrobenius.JohnsRing
-public import DartLean.Slop.ChainConditions.Semiperfect
-public import DartLean.Slop.Socle.MarkovMaxPI
 
 @[expose] public section
 

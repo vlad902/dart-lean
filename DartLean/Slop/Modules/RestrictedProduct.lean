@@ -4,7 +4,6 @@ public import DartLean.Slop.Modules.Semihereditary
 public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.RingProperties.P_84.Def
 public import Mathlib.Topology.Algebra.RestrictedProduct.Basic
-public import Mathlib.Order.Filter.Finite
 
 @[expose] public section
 

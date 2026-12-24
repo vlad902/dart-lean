@@ -1,13 +1,12 @@
 module
 
-public import DartLean.Slop.Completion.LinearCompactCyclic
 public import DartLean.Slop.Completion.LinearCompactExtension
-public import DartLean.Slop.Completion.LinearCompactSemiNoetherian
 public import DartLean.Slop.Duo.IdealSectionRanks
 public import DartLean.Slop.Framework.UnitsConstructions
 public import DartLean.Slop.Modules.SemisimpleSectionRanks
 public import DartLean.Slop.RingTheorems.T_102199.DenominatorCore
 public import Mathlib.Order.TeichmullerTukey
+public import DartLean.Slop.Completion.LinearCompactPerfect
 
 @[expose] public section
 

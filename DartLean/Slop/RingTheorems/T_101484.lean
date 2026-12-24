@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Completion.LinearCompactSemiperfect
 public import DartLean.Slop.Regular.FisherSniderPrimeFactors
 public import DartLean.Slop.RingTheorems.T_100470
 public import DartLean.Slop.RingTheorems.T_101465

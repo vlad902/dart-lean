@@ -5,6 +5,7 @@ public import DartLean.Slop.Rings.R_161.RankCompletionCard
 public import DartLean.Slop.Socle.MaxRingCyclicBlocks
 public import DartLean.Slop.LinearAlgebra.EventuallyIndependentRows
 public import Mathlib.SetTheory.Cardinal.Continuum
+public import DartLean.Slop.Socle.MaxRingOrthogonalIdempotents
 
 /-! # The rank completion is Max on neither side
 

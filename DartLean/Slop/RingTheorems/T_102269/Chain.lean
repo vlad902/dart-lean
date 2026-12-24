@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_102269.Clearing
 public import DartLean.Slop.RingProperties.P_88.Def
+public import DartLean.Slop.FPF.FPFHullDimension
 
 @[expose] public section
 

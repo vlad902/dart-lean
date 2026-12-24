@@ -2,8 +2,7 @@ module
 
 public import DartLean.Slop.RingTheorems.T_102288.Basic
 public import DartLean.Slop.Distributive.PIRDistributive
-public import DartLean.Slop.Radicals.TNilpotent
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import DartLean.Slop.Radicals.MaximalLeftIdeals
 
 @[expose] public section
 

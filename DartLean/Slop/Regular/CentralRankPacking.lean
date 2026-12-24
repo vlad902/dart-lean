@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Regular.AmbientCornerRank
-public import Mathlib.Algebra.Algebra.Basic
-public import DartLean.Slop.Matrix.Corner
 public import DartLean.Slop.Regular.SeparatedRankCuts
 public import Mathlib.SetTheory.Cardinal.Continuum
 

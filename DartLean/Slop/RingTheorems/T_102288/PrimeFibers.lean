@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.RingTheorems.T_102288.Basic
+public import DartLean.Slop.Radicals.MaximalLeftIdeals
 
 /-! # Prime fibers of a left distributive ring
 

@@ -2,8 +2,6 @@ module
 
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.SetTheory.Cardinal.Arithmetic
-public import Mathlib.Data.Fin.Tuple.Basic
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.FPF.SqFreeIdealMcCoy
 public import DartLean.Slop.RingTheorems.T_102281
 public import DartLean.Slop.RingProperties.P_48.Def
 public import DartLean.Slop.RingProperties.P_156.Def

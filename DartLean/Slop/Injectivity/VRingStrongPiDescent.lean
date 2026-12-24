@@ -1,11 +1,9 @@
 module
 
-public import DartLean.Slop.Injectivity.PInjective
 public import DartLean.Slop.Injectivity.VRingCapturedIdeal
 public import DartLean.Slop.Localization.FIMaximalQuotient
 public import DartLean.Slop.RingTheorems.T_160
 public import DartLean.Slop.PI.PIRegularSelfInjective
-public import DartLean.Slop.Matrix.CornerMorita
 public import DartLean.Slop.RingProperties.P_45.Def
 
 @[expose] public section

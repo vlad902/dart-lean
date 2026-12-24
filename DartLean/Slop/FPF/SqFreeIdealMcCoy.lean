@@ -1,8 +1,10 @@
 module
 
-public import DartLean.Slop.FPF.SqFreeIdeals
 public import DartLean.Slop.FPF.FPFN0Helpers
 public import DartLean.Slop.RingProperties.P_156.Def
+public import DartLean.Slop.FPF.SqFreeIdealBasics
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

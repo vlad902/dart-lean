@@ -4,7 +4,6 @@ public import DartLean.Slop.RingTheorems.T_102273.Duals
 public import DartLean.Slop.RingProperties.P_70.Meta
 public import DartLean.Slop.Framework.ProdRingProperty
 public import DartLean.Slop.Framework.RingRelationMeta
-public import TauCeti.RingTheory.Jacobson.Basic
 
 /-! # The endomorphism ring of a left ideal of a hereditary Ore domain
 

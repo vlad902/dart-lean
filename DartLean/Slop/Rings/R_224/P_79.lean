@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.Modules.SerreSplitting
 public import DartLean.Slop.Rings.R_125.KrullDeviation
 public import DartLean.Slop.Rings.R_224.Properties
-public import Mathlib.RingTheory.SimpleRing.Congr
 public import DartLean.Slop.Rings.R_224.Trace
 
 @[expose] public section

@@ -1,9 +1,5 @@
 module
 
-public import DartLean.Slop.FPF.FPFOneSidedHereditary
-public import DartLean.Slop.FPF.LeftPIRFPF
-public import DartLean.Slop.FPF.LeftPIRRightFPFPrime
-public import DartLean.Slop.RingProperties.P_66.Meta
 public import DartLean.Slop.RingTheorems.T_100353
 public import DartLean.Slop.RingTheorems.T_101215
 public import DartLean.Slop.RingTheorems.T_102366

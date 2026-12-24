@@ -1,13 +1,10 @@
 module
 
-public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.ChainConditions.InvertibleIdealLenagan
 public import DartLean.Slop.ChainConditions.ReducedRankNilpotent
 public import DartLean.Slop.ChainConditions.SingularAnnihilatorDescent
 public import DartLean.Slop.FPF.FPFLocalTrace
 public import DartLean.Slop.FPF.FPFNoetherianDivisible
-public import DartLean.Slop.FPF.FPFNoetherianOre
-public import DartLean.Slop.FPF.FPFSocleFinite
 public import DartLean.Slop.Injectivity.HullSemisimpleRep
 public import DartLean.Slop.Radicals.FisherNilSubring
 public import DartLean.Slop.Regular.BiregularPatching

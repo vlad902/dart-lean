@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_224.Def
 public import DartLean.Slop.Rings.R_66.P_148
-public import DartLean.Slop.OreExtension.DiffPolyCoeffDeriv
 public import DartLean.Slop.Socle.MaxRingCentralRegular
 
 @[expose] public section

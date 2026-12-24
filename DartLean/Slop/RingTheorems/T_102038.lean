@@ -4,7 +4,6 @@ public import DartLean.RingProperties.P_35.Def
 public import DartLean.RingProperties.P_80.Def
 public import DartLean.RingProperties.P_84.Def
 public import DartLean.Slop.Injectivity.ReversibleDuoSelfInjective
-public import Mathlib.Algebra.Module.Torsion.Basic
 
 @[expose] public section
 

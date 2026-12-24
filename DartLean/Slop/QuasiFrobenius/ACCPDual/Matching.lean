@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.QuasiFrobenius.ACCPDual.Idempotent
 public import DartLean.Slop.QuasiFrobenius.ACCPDual.MinimalBimodule
 public import Mathlib.Tactic.NoncommRing
+public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 
 @[expose] public section
 

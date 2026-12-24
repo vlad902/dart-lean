@@ -2,7 +2,6 @@ module
 
 public import Mathlib.RingTheory.SimpleModule.Isotypic
 public import Mathlib.SetTheory.Ordinal.Basic
-public import Mathlib.LinearAlgebra.DFinsupp
 public import Mathlib.LinearAlgebra.Finsupp.Span
 
 @[expose] public section

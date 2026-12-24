@@ -1,9 +1,6 @@
 module
 
 public import DartLean.Slop.FPF.FPFOreHull
-public import DartLean.Slop.Injectivity.HullSemisimpleRep
-public import Mathlib.RingTheory.SimpleModule.WedderburnArtin
-public import Mathlib.LinearAlgebra.Matrix.ToLin
 
 @[expose] public section
 

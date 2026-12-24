@@ -2,9 +2,7 @@ module
 
 public import DartLean.Slop.FPF.NISemilocalFPF.Sequence
 public import DartLean.Slop.FPF.NISemilocalFPF.Singular
-public import DartLean.Slop.Annihilators.Annihilator
 public import TauCeti.LinearAlgebra.Submodule.DirectedUnion
-public import DartLean.Slop.FPF.SqFreeIdealBasics
 
 @[expose] public section
 

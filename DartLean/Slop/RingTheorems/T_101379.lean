@@ -8,10 +8,10 @@ public import DartLean.Slop.RingProperties.P_176.Meta
 public import DartLean.Slop.RingProperties.P_66.Meta
 public import DartLean.Slop.RingProperties.P_88.Meta
 public import DartLean.Slop.TauCetiBridge.Semiperfect
-public import DartLean.Slop.FPF.StronglyRegularFPF
 public import DartLean.Slop.Divisibility.PIRNIDecomposition
 public import DartLean.Slop.Injectivity.LocalSimpleInjectiveSocle
 public import DartLean.Slop.ChainConditions.BezoutACCPSemiNoetherian
+public import DartLean.Slop.Framework.RingRelationMeta
 
 @[expose] public section
 

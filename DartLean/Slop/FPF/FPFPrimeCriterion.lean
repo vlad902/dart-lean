@@ -1,6 +1,16 @@
 module
 
-public import DartLean.Slop.FPF.FPFNoetherianSemiprime
+public import DartLean.RingProperties.P_64.Def
+public import DartLean.Slop.Localization.GoldieQuotient
+public import DartLean.Slop.Modules.Semihereditary
+public import DartLean.Slop.RingProperties.P_79.Def
+public import DartLean.Slop.RingProperties.P_9.Def
+public import Mathlib.Algebra.Order.Algebra
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.Combinatorics.Matroid.Init
+public import Mathlib.Data.Nat.Choose.Multinomial
+public import Mathlib.Geometry.Convex.ConvexSpace.Defs
+public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
 

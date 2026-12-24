@@ -1,8 +1,6 @@
 module
 
 public import DartLean.Slop.Localization.GoldieQuotient
-public import Mathlib.RingTheory.OreLocalization.Ring
-public import Mathlib.Algebra.Star.Basic
 
 @[expose] public section
 

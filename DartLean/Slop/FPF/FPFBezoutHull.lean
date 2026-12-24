@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperties.P_67.Def
 public import DartLean.Slop.FPF.FPFHullUnitAssembly
 public import DartLean.Slop.FPF.FPFHullFiniteType
-public import DartLean.Slop.FPF.FPFHullBiregular
 public import DartLean.Slop.FPF.FPFHullMatrix
 
 @[expose] public section

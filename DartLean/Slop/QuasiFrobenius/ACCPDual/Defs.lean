@@ -1,8 +1,12 @@
 module
 
-public import DartLean.Slop.RingProperties.P_88.Def
-public import DartLean.Slop.RingProperties.P_91.Def
-public import Mathlib.RingTheory.TwoSidedIdeal.Operations
+public import Mathlib.Data.Rat.Cast.Order
+public import Mathlib.RingTheory.Ideal.Defs
+public import Mathlib.RingTheory.TwoSidedIdeal.Basic
+public import Mathlib.Tactic.NormNum.Abs
+public import Mathlib.Tactic.NormNum.DivMod
+public import Mathlib.Tactic.NormNum.OfScientific
+public import Mathlib.Tactic.NormNum.Pow
 
 @[expose] public section
 

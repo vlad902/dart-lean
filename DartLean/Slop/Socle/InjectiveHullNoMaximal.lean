@@ -1,6 +1,5 @@
 module
 
-public import DartLean.Slop.Injectivity.InjectiveHull
 public import DartLean.Slop.Injectivity.OrthogonalShift
 public import DartLean.Slop.Regular.CleanContinuous
 public import DartLean.Slop.RingProperties.P_148.Def

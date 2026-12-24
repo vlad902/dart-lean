@@ -1,8 +1,8 @@
 module
 
 public import DartLean.Slop.QuasiFrobenius.ACCPDual.Defs
-public import Mathlib.Algebra.BigOperators.Ring.Finset
-public import Mathlib.Data.Fintype.EquivFin
+public import DartLean.Slop.RingProperties.P_88.Def
+public import DartLean.Slop.RingProperties.P_91.Def
 
 @[expose] public section
 

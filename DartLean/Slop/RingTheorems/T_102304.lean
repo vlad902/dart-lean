@@ -1,6 +1,9 @@
 module
 
-public import DartLean.Slop.Injectivity.FIInjectiveSquareFree
+public import DartLean.Slop.Annihilators.SquareFreeMcCoy
+public import DartLean.Slop.Injectivity.FIInjectiveDisjointSup
+public import DartLean.Slop.Injectivity.PInjective
+public import DartLean.Slop.RingTheorems.T_160
 
 @[expose] public section
 

@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Rings.R_125.P_71
 public import DartLean.Slop.Rings.R_125.Localization
-public import DartLean.Slop.Rings.R_125.RoughGlobalDimension
 public import DartLean.Slop.Dimension.GlobalDimensionBounds
 public import DartLean.Slop.OreExtension.WeylRankOneGlobalDimension
 

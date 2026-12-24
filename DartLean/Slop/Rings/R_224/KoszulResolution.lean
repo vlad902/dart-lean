@@ -2,13 +2,8 @@ module
 
 public import DartLean.Slop.Rings.R_224.Def
 public import DartLean.Slop.Rings.R_125.P_71
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Quotient.Basic
-public import Mathlib.Data.Nat.Pairing
-public import Mathlib.Algebra.Category.ModuleCat.Ext.HasExt
-public import Mathlib.Algebra.Homology.LinearYonedaObj
-public import Mathlib.Algebra.Category.ModuleCat.Projective
 public import Mathlib.Algebra.Homology.ShortComplex.ModuleCat
+public import Mathlib.CategoryTheory.Preadditive.Projective.Resolution
 
 @[expose] public section
 

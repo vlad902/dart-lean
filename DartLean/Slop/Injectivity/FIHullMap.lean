@@ -1,8 +1,11 @@
 module
 
-public import DartLean.Slop.Injectivity.InjectiveEndQuotient
 public import DartLean.Slop.Injectivity.PInjectiveSingular
 public import DartLean.Slop.RingTheorems.T_160
+public import DartLean.Slop.CSContinuous.QuasiContinuousNonIBN
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+public import Mathlib.Basic.NNReal.Defs
+public import Mathlib.Combinatorics.Matroid.Init
 
 @[expose] public section
 

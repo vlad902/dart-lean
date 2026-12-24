@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.OreExtension.WeylDivisionRing
 public import DartLean.Slop.Rings.R_66.Noetherian
-public import Mathlib.RingTheory.OreLocalization.Ring
+public import Mathlib.Tactic.Linter.HaveILetI
 
 @[expose] public section
 

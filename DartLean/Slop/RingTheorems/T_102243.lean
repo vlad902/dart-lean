@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.FPF.FPFHullDimension
 public import DartLean.Slop.RingProperties.P_29.Def
-public import TauCeti.RingTheory.LocalRing.Residue
 
 @[expose] public section
 
