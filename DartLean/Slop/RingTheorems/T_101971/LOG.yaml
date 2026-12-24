@@ -2,7 +2,7 @@ active: true
 citation: []
 concs: ring_deduced("has",2,85)
 hyps: ring_deduced("has",3,170) AND ring_deduced("has",2,91)
-readable: ring is linearly compact on the right AND ring is dual on the left ===> ring has finite
+readable: ring is linearly compact on the right AND ring is dual on the left ===> ring is finite
   uniform dimension on the left
 symmetric: false
 variety: 0

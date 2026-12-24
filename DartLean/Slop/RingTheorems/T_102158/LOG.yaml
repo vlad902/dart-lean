@@ -1,0 +1,8 @@
+active: true
+citation: []
+hyps: ring_deduced("has",0,32) AND ring_deduced("has",3,95) AND ring_deduced("has",0,25)
+concs: ring_deduced("has",2,110)
+readable: ring is semicommutative AND ring is principally injective on the right AND ring is
+  semiperfect ===> ring is CS on the left
+symmetric: false
+variety: 0

@@ -87,14 +87,6 @@ theorem isNiceFamily : IsNiceFamily (fun l : Lam prm ↦ incl prm (eA prm l)) :=
 
 end R_188.GD
 
-/-- **`DIM_000004` (left) for `RING_000188`: `l.gl.dim R_188 = alephIndex |Λ| + 1`.** -/
-@[dart_ring_fact]
-theorem R_188_globalDimension_eq (prm : R_188.Param.{u}) :
-    globalDimension.{u} (R_188 prm) =
-      ((alephIndexENat #prm.Λ + 1 : ℕ∞) : WithBot ℕ∞) :=
-  (R_188.GD.isNiceFamily prm).globalDimension_eq_of_vonNeumannRegular (P_14_R_188 prm)
-    (R_188_card_eq prm).le (aleph_one_le_continuum.trans (R_188.continuum_lt_card_Lam prm).le)
-
 /-- **`DIM_000004` (right) for `RING_000188`: `r.gl.dim R_188 = alephIndex |Λ| + 1`.** -/
 @[dart_ring_fact]
 theorem R_188_globalDimension_op_eq (prm : R_188.Param.{u}) :

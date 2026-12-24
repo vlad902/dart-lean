@@ -81,19 +81,4 @@ theorem R_49_socle_eq : Ring.socle R_49 = Ideal.span {eps_49} := by
       simp [TrivSqZeroExt.snd_mul, hx, hj]
     exact key j x hj' hx
 
-/-- **`SUB_6`**: the left singular ideal of `ℝ[x]/(x²)` is `(x)`. -/
-@[dart_ring_fact]
-theorem R_49_singularIdeal_eq :
-    (singularIdeal R_49 : Set R_49) = {x | TrivSqZeroExt.fst x = 0} := by
-  ext z
-  rw [SetLike.mem_coe, mem_singularIdeal_iff_socle_mul_of_isArtinianRing, R_49_socle_eq]
-  change _ ↔ TrivSqZeroExt.fst z = 0
-  rw [← eps_49_mul_eq_zero_iff]
-  constructor
-  · intro h
-    exact h _ (Ideal.mem_span_singleton_self _)
-  · intro h s hs
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hs
-    rw [mul_assoc, h, mul_zero]
-
 end DartLean

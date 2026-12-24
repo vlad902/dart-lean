@@ -29,7 +29,7 @@ public import DartLean.Slop.RingTheorems.T_100264
 public import DartLean.Slop.RingTheorems.T_100327
 public import DartLean.Slop.RingTheorems.T_100364
 public import DartLean.Slop.RingTheorems.T_100446
-public import DartLean.Slop.RingTheorems.T_101076
+public import DartLean.Slop.RingTheorems.T_102118
 public import DartLean.Slop.RingTheorems.T_103
 public import DartLean.Slop.RingTheorems.T_141
 public import DartLean.Slop.RingTheorems.T_286
@@ -47,6 +47,7 @@ public import DartLean.Slop.RingTheorems.T_609
 public import DartLean.Slop.RingTheorems.T_615
 public import DartLean.Slop.RingTheorems.T_74
 public import DartLean.Slop.Rings.R_84.Def
+public import DartLean.Slop.Rings.R_84.Dimension
 public import DartLean.Slop.Rings.R_84.Properties
 
 @[expose] public section
@@ -279,12 +280,12 @@ theorem P_122_R_84 : P_122 R_84 := by
   have t0 := T_286 (R := R_84)
   tauto
 
-/-- Derived (LOG_101076). -/
+/-- Derived (LOG_102118). -/
 theorem P_176_both_R_84 : (P_176.left R_84 ∧ P_176.right R_84) := by
-  have h0 : P_145 R_84 := P_145_R_84
-  have h1 : P_122 R_84 := P_122_R_84
+  have h0 : P_122 R_84 := P_122_R_84
+  have h1 : ringClassicalKrullDim R_84 = 1 := R_84_krullDim_eq
   have c176 := RingProperty.left_iff_right_of_isMulCommutative (P := P_176) (R := R_84) (P_1_R_84)
-  have t0 := T_101076 (R := R_84)
+  have t0 := T_102118 (R := R_84)
   tauto
 
 /-- Derived (std). -/

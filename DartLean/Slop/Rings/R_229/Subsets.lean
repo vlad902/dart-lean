@@ -102,10 +102,4 @@ theorem R_229_socle_eq :
   ext x
   exact ⟨fun h => ⟨x.snd, Unitization.ext (Eq.symm h) rfl⟩, by rintro ⟨v, rfl⟩; rfl⟩
 
-/-- The right socle of `R_229` is the ideal `⊕ ℚ`. -/
-@[dart_ring_fact]
-theorem R_229_socle_op_eq : (Ring.socle R_229ᵐᵒᵖ : Set R_229ᵐᵒᵖ) =
-    MulOpposite.op '' Set.range (Unitization.inr : (ℕ →₀ ℚ) → R_229) :=
-  coe_socle_op_eq _ R_229_socle_eq
-
 end DartLean

@@ -4,7 +4,7 @@ public import DartLean.Slop.Distributive.DistributiveRightGoldie
 public import DartLean.Slop.Divisibility.PIRMininjective
 public import DartLean.Slop.RingProperties.P_90.Meta
 public import DartLean.Slop.RingTheorems.T_100982
-public import DartLean.Slop.RingTheorems.T_101206
+public import DartLean.Slop.RingTheorems.T_101950
 public import DartLean.Slop.RingTheorems.T_101310
 public import DartLean.Slop.Distributive.Saturation
 public import DartLean.Slop.RingTheorems.T_146
@@ -260,6 +260,12 @@ universe u
 
 variable {R : Type u} [Ring R]
 
+/-- A left distributive ring with DCC on left annihilators is semicommutative: it is Armendariz,
+has ACC on right annihilators and has finite left uniform dimension. -/
+theorem P_32_of_P_104_left_of_P_90_left (hd : P_104.left R) (hDCC : P_90.left R) : P_32 R :=
+  T_101950 ⟨DistributiveArmendariz.P_155_of_P_104_left hd, T_120.mpr hDCC,
+    DistributiveUniform.P_85_left_of_P_90_left hd hDCC⟩
+
 private def killsUniform (hd : P_104.left R) (U : Ideal R) : Set R :=
   {s | ∃ x ∈ hat hd U, x ≠ 0 ∧ s * x = 0}
 
@@ -344,7 +350,7 @@ private theorem exists_mul_isNilpotent_of_mem_minCP (hd : P_104.left R) (hDCC : 
     rw [hQ.2 _ hS hle]
     exact hx
   obtain ⟨s, hs, hsx⟩ := hx'
-  refine ⟨s, hs, isNilpotent_of_P_34 (T_195 (T_101206 ⟨hd, hDCC⟩)) fun P hP => ?_⟩
+  refine ⟨s, hs, isNilpotent_of_P_34 (T_195 (P_32_of_P_104_left_of_P_90_left hd hDCC)) fun P hP => ?_⟩
   let I := cpIdeal hP.1
   have ht : I.IsTwoSided := ⟨fun r hz => hP.1.mul_right r hz⟩
   have hp : I.IsPrime :=
@@ -382,7 +388,7 @@ private theorem not_exists_mul_isNilpotent (hd : P_104.left R) (hDCC : P_90.left
   let B : Set R := {s | s ∉ M ∧ IsNilpotent (s * x)}
   let G : Set R := {g | ∃ s ∈ B, ∃ t ∈ B, ∃ e : ℕ,
     (s * (1 - t)) ^ e = 0 ∧ g = s ^ (e + 1)}
-  have hsc := T_101206 ⟨hd, hDCC⟩
+  have hsc := P_32_of_P_104_left_of_P_90_left hd hDCC
   have h34 := T_195 hsc
   have hMcp := isCP_of_isMaximal hd hM
   have hstep {s : R} (hs : s ∈ B) :
@@ -476,7 +482,7 @@ private theorem not_regular_of_mem_minCP (hd : P_104.left R) (hDCC : P_90.left R
 private theorem finite_minCP (hd : P_104.left R) (hDCC : P_90.left R) :
     {P : Set R | IsMinCP P}.Finite := by
   classical
-  have hsc := T_101206 ⟨hd, hDCC⟩
+  have hsc := P_32_of_P_104_left_of_P_90_left hd hDCC
   have h85 := DistributiveUniform.P_85_left_of_P_90_left hd hDCC
   obtain ⟨F, hF, hcover⟩ := finite_zero_divisor_cover hd hsc h85
   let S := {P : Set R // IsMinCP P}
@@ -506,7 +512,7 @@ theorem right_of_factors {P : RingProperty} (hProd : MP_5.{u} P) [Nontrivial R]
     (hfactor : ∀ {A : Type u} [Ring A], P_104.left A → P_90.left A →
       ∀ Q : Set A, IsCP Q → Q ⊆ Ring.jacobson A →
       (∀ a ∈ Q, IsNilpotent a) → P.right A) : P.right R := by
-  have h34 := T_195 (T_101206 ⟨hd, hDCC⟩)
+  have h34 := T_195 (P_32_of_P_104_left_of_P_90_left hd hDCC)
   obtain ⟨m, Q, e, hQmin, hQall, hco, hcen, hQe, hQe'⟩ :=
     exists_decomposition hd (finite_minCP hd hDCC)
       (fun z hz => isNilpotent_of_P_34 h34 hz)

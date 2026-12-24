@@ -254,13 +254,6 @@ theorem R_222_units_eq :
     (units R_222 : Set R_222) = {x : R_222 | ∀ i, R_222.diagHom x i ≠ 0} :=
   Set.ext fun y => R_222.mem_units_iff y
 
-/-- **`SUBSET_000003`**: the nilpotents of `R_222` are the elements with zero diagonal
-(`R_222.isNilpotent_iff`). -/
-@[dart_ring_fact]
-theorem R_222_nilpotents_eq :
-    (nilpotents R_222 : Set R_222) = {x : R_222 | R_222.diagHom x = 0} :=
-  Set.ext fun y => R_222.isNilpotent_iff y
-
 /-- **`SUBSET_000004`**: the idempotents of `R_222` are the elements acting on `ℚ^(ℕ)` as the
 projection onto a subspace along a complement. -/
 @[dart_ring_fact]

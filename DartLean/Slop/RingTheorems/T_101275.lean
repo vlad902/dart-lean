@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Injectivity.AbelianCSMinimalFactor
 public import DartLean.Slop.RingTheorems.T_100139
 public import DartLean.Slop.RingProperties.P_176.Meta
-public import DartLean.Slop.RingTheorems.T_100363
+public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
 
 @[expose] public section
 
@@ -21,7 +21,8 @@ Ikeda–Nakayama (L) (`T_100348`, via `T_160`, `T_158`, `T_157`).
 **Proof.**  No published source is known; the proof is this project's own.  It is the argument of `T_101274`.  A minimal right ideal lies in the
 corner `A = hRh` at a primitive central idempotent `h` (`AbelianCSMinimalFactor`).  `A` is local
 and inherits every hypothesis.  Left semi-Noetherian passes to corners (`MP_7_P_176`), and in the
-local ring `A` it gives ACC on principal left ideals (`T_100363`).  Then the local case of
+local ring `A` it gives ACC on principal left ideals
+(`SemiNoetherianRadical.wellFoundedGT_principal_of_isLocalRing`).  Then the local case of
 `T_101274` applies.  Unlike ACCP (L), semi-Noetherian (L) does not make `R` semiperfect: an
 infinite product of fields is an example.  So the reduction here really needs the primitive
 central idempotent, not a finite decomposition into local rings.
@@ -38,7 +39,8 @@ theorem T_101275 :
   fun ⟨h108, h106, h32, h176⟩ =>
     AbelianCSMinimalFactor.P_107_right_of_corner_P_88
       (T_100348_left ⟨T_160 h108, T_157 (T_158 h106)⟩) h108 h106 h32
-      fun he _ h23 => T_100363_left ⟨h23, MP_7_P_176 he h176⟩
+      fun he _ h23 => haveI : IsLocalRing _ := h23
+        SemiNoetherianRadical.wellFoundedGT_principal_of_isLocalRing (MP_7_P_176 he h176)
 
 /-- The mirror of `T_101275` (`3:108 ∧ 3:106 ∧ 0:32 ∧ 3:176 ⟹ 2:107`), on `Rᵐᵒᵖ`. -/
 theorem T_101275_mirror :

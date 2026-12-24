@@ -83,23 +83,6 @@ theorem R_195_jacobson_eq : (Ring.jacobson R_195 : Set R_195) = J_195 := by
     · have : (1 - n + n * n) * (1 + n) = 1 + n * n * n := by noncomm_ring
       rw [this, h0, add_zero]
 
-/-- **`SUBSET_000003` for `RING_000195`**: the nilpotents are the set of strictly upper
-triangular elements.  The four diagonal quotients land in the reduced rings `ℤ` and `𝔽₂`, so a
-nilpotent element is strictly upper triangular; conversely `J³ = 0`. -/
-@[dart_ring_fact]
-theorem R_195_nilpotents_eq : nilpotents R_195 = J_195 := by
-  ext x
-  simp only [nilpotents, Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨n, hn⟩
-    rw [mem_J_195_iff]
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · exact IsReduced.eq_zero _ ⟨n, by rw [← map_pow, hn, map_zero]⟩
-    · exact IsReduced.eq_zero _ ⟨n, by rw [← map_pow, hn, map_zero]⟩
-    · exact IsReduced.eq_zero _ ⟨n, by rw [← map_pow, hn, map_zero]⟩
-    · exact IsReduced.eq_zero _ ⟨n, by rw [← map_pow, hn, map_zero]⟩
-  · exact J_195_isNilpotent
-
 namespace R_195
 
 theorem mem_jacobson_of_mem_J {j : R_195} (hj : j ∈ J_195) : j ∈ Ring.jacobson R_195 := by

@@ -10,7 +10,7 @@ universe u
 /-! # Radical arguments for semi-Noetherian (`P_176`) rings
 
 Elementary consequences of "every nonzero left ideal has a maximal submodule" (Shock's
-*Max* condition on `R` as a left module over itself), used by `T_100363`, `T_100364`,
+*Max* condition on `R` as a left module over itself), used by `T_100364`,
 `T_100365`.  The engine is `smul_mem_of_maximal`: if `M` is a maximal submodule of `N` then
 `J(R) • N ≤ M` (the Jacobson radical annihilates the simple module `N ⧸ M`), proved elementwise
 from the left-quasi-regularity characterization `Ideal.mem_jacobson_iff`.

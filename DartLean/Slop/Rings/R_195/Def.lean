@@ -72,7 +72,8 @@ Parameter dictionary (`m195 a b c d u v w z`):
 
 * Jacobson radical (`SUBSET_000001`), nilpotents (`SUBSET_000003`) and prime radical
   (`SUBSET_000011`) are all recorded as *"the subset of strictly upper triangular matrices"*,
-  i.e. `a = u = w = z = 0` — `J_195`, with `R_195_jacobson_eq` and `R_195_nilpotents_eq`.
+  i.e. `a = u = w = z = 0` — `J_195`, with `R_195_jacobson_eq` (the nilpotents then follow in the
+  closure).
   `J_195` is a two-sided ideal with `J³ = 0` (`J_195_mul_mul_eq_zero`), so it is *the* largest
   nil ideal and therefore also the prime radical (the prime radical always contains every
   nilpotent ideal and consists of nilpotent elements when it is nilpotent), which is why DART

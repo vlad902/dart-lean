@@ -2,6 +2,7 @@ active: true
 citation: []
 hyps: ring_deduced("has",2,75) AND ring_deduced("has",3,108)
 concs: ring_deduced("has",3,75)
-readable: A left V ring that is right FI-injective is a right V ring.
+readable: ring is V ring on the left AND ring is FI-injective on the right ===> ring is V ring on
+  the right
 symmetric: false
 variety: 0

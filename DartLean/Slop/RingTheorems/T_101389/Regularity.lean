@@ -18,7 +18,7 @@ universe u
 
 variable {R : Type u} [Ring R]
 
-section
+@[expose] public section
 
 abbrev principal (e : R) : Ideal R := Ideal.span {e}
 

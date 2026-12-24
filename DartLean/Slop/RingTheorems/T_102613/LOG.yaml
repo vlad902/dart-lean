@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,3)
+hyps: ring_deduced("has",0,9) AND ring_dim_deduced("0",0,1)
+readable: ring is prime AND has Krull dimension (classical) 0 <==> ring is simple
+symmetric: true
+variety: 1

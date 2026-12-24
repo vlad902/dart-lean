@@ -88,11 +88,13 @@ theorem mem_denominators_of_split (hacc : P_89.left R) {c : R}
   obtain ⟨u, rfl⟩ := Ideal.mem_span_singleton'.mp hy
   exact hy0 (hn u (by rw [pow_succ, ← mul_assoc, mem_leftAnnihilator_singleton.mp hyK]))
 
-/-- In a left Bézout ring with annihilator ACC the elements having zero left
-annihilator admit a left ring of fractions. -/
-theorem nonempty_oreSet [IsBezout R] (hacc : P_89.left R) :
+/-- In a directly finite left Bézout ring the elements having zero left annihilator admit a
+left ring of fractions, provided every generator of an essential cyclic left ideal with split
+presentation is such an element. -/
+theorem nonempty_oreSet_of_split [IsBezout R] [IsDedekindFiniteMonoid R]
+    (hsplit : ∀ c g : R, IsEssential (Ideal.span {c}) → g * c = c →
+      (∀ z : R, z * c = 0 → z * g = 0) → c ∈ nonZeroDivisorsRight R) :
     Nonempty (OreSet (nonZeroDivisorsRight R)) := by
-  let : IsDedekindFiniteMonoid R := dedekindFinite hacc
   refine OreLocalization.nonempty_oreSet_iff.mpr ⟨?_, ?_⟩
   · intro a b s h
     have hab := s.property (a - b) (by rw [sub_mul, h, sub_self])
@@ -143,9 +145,16 @@ theorem nonempty_oreSet [IsBezout R] (hacc : P_89.left R) :
         exact (Submodule.ne_bot_iff _).mpr
           ⟨v * z, ⟨Ideal.mem_span_singleton'.mpr ⟨t, ht⟩, Ideal.mul_mem_left K v hzK⟩,
             fun hzero => hw0 (by rw [← hv, ← mul_assoc, hzero, zero_mul])⟩
-    refine ⟨-q, ⟨c, mem_denominators_of_split hacc hess hgc hker⟩, ?_⟩
+    refine ⟨-q, ⟨c, hsplit c g hess hgc hker⟩, ?_⟩
     change c * x = -q * (s : R)
     rw [hx, hs, ← mul_assoc, ← mul_assoc, neg_mul, eq_neg_of_add_eq_zero_left hq]
+
+/-- In a left Bézout ring with annihilator ACC the elements having zero left
+annihilator admit a left ring of fractions. -/
+theorem nonempty_oreSet [IsBezout R] (hacc : P_89.left R) :
+    Nonempty (OreSet (nonZeroDivisorsRight R)) :=
+  let : IsDedekindFiniteMonoid R := dedekindFinite hacc
+  nonempty_oreSet_of_split fun _ _ hess hgc => mem_denominators_of_split hacc hess hgc
 
 /-- Units lift across ideals contained in the Jacobson radical. -/
 theorem isUnit_of_quotient {I : Ideal R} [I.IsTwoSided] (hI : I ≤ Ring.jacobson R)

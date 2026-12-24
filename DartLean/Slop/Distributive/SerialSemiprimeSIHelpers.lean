@@ -30,7 +30,8 @@ domain criterion for semiprime linearly compact chain rings.
 * `SerialSemiprimeSI.isSemisimpleRing_of_corners` — if `Σ eₗ = 1` (idempotents), `R` is
   semiprime and every nonzero element of every corner `eₗReₗ` has a right inverse there, then
   every `eₗR` is a minimal right ideal and `R` is semisimple.
-* `SerialSemiprimeSI.chainData`, `SerialSemiprimeSI.isDomain_of_chain_semiprime_LC` — the `B = {0, 1}` instance of the
+* `SerialSemiprimeSI.chainData`, `SerialSemiprimeSI.isDomain_of_chain_semiprime_cosets` and its
+  linearly compact case `SerialSemiprimeSI.isDomain_of_chain_semiprime_LC` — the `B = {0, 1}` instance of the
   fibred chain core `FibredChain.false_of_full`.
 -/
 
@@ -212,12 +213,15 @@ theorem isSemisimpleRing_of_corners (h11 : P_11 R) {κ : Type*} [Fintype κ] (x 
     (eq_top_iff.mpr (htop ▸ iSup_le hp))
 
 open FibredChain in
-/-- The fibred chain data of a semiprime local right chain ring with `S_S` linearly compact
-(central idempotents `{0, 1}`, `supp a = [a ≠ 0]`).  (F3) is the chain condition, (F4) is
-primeness (`a S b = 0 ⟹ b S a = 0` by semiprimeness, then compare `a`, `b`), and
-(F6) is linear compactness restricted to cosets of principal right ideals. -/
+/-- The fibred chain data of a semiprime local right chain ring in which totally ordered families
+of cosets of principal right ideals have a common point (central idempotents `{0, 1}`,
+`supp a = [a ≠ 0]`).  (F3) is the chain condition, (F4) is primeness (`a S b = 0 ⟹ b S a = 0`
+by semiprimeness, then compare `a`, `b`), and (F6) is the coset hypothesis. -/
 noncomputable def chainData {S : Type u} [Ring S] [IsLocalRing S] (hrc : UniserialNoeth.RC S)
-    (h11 : P_11 S) (h170 : P_170.right S) : FibredChainData S :=
+    (h11 : P_11 S)
+    (hcos : ∀ {ι : Type u} (w z : ι → S),
+      (∀ i j, CosetLE (w i) (z i) (w j) (z j) ∨ CosetLE (w j) (z j) (w i) (z i)) →
+      ∃ y, ∀ i, ∃ r, y - w i = z i * r) : FibredChainData S :=
   open Classical in
   { supp := fun a => if a = 0 then 0 else 1
     supp_ci := fun a => by split_ifs; exacts [isCI_zero, isCI_one]
@@ -255,31 +259,43 @@ noncomputable def chainData {S : Type u} [Ring S] [IsLocalRing S] (hrc : Uniseri
             _ = b * r * a * u := by simp only [mul_assoc]
             _ = 0 := by rw [hba r, zero_mul]
       rcases this with h | h <;> simp [h]
-    cosets := fun {ι} w z _ hch => by
-      have hfin : ∀ s : Finset ι, ∃ x : Sᵐᵒᵖ, ∀ i ∈ s,
-          x - MulOpposite.op (w i) ∈ Ideal.span {MulOpposite.op (z i)} := by
-        intro s
-        obtain ⟨y, hy⟩ := exists_common_of_total w z hch s
-        refine ⟨MulOpposite.op y, fun i hi => ?_⟩
-        obtain ⟨r, hr⟩ := hy i hi
-        exact Ideal.mem_span_singleton'.mpr ⟨MulOpposite.op r, by rw [← op_mul, ← op_sub, hr]⟩
-      have h170' : ∀ (ι : Type u) (I : ι → Ideal Sᵐᵒᵖ) (c : ι → Sᵐᵒᵖ),
-          (∀ s : Finset ι, ∃ x, ∀ i ∈ s, x - c i ∈ I i) → ∃ x, ∀ i, x - c i ∈ I i := h170
-      obtain ⟨x, hx⟩ := h170' ι (fun i => Ideal.span {MulOpposite.op (z i)})
-        (fun i => MulOpposite.op (w i)) hfin
-      refine ⟨unop x, fun i => ?_⟩
-      obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp (hx i)
-      refine ⟨unop a, ?_⟩
-      have := congrArg unop ha
-      simp only [unop_mul, unop_op, unop_sub] at this
-      exact this.symm }
+    cosets := fun w z _ hch => hcos w z hch }
 
-/-- A nontrivial semiprime right chain
-ring that is right linearly compact is a domain.  `S` is local (`T_71`); a zero divisor gives a
-nonzero square-zero `t`, which lies in `J` and is full for `chainData`, so
+open FibredChain in
+/-- In a right linearly compact ring, totally ordered families of cosets of principal right
+ideals have a common point. -/
+theorem exists_common_of_P_170_right {S : Type u} [Ring S] (h170 : P_170.right S)
+    {ι : Type u} (w z : ι → S)
+    (hch : ∀ i j, CosetLE (w i) (z i) (w j) (z j) ∨ CosetLE (w j) (z j) (w i) (z i)) :
+    ∃ y, ∀ i, ∃ r, y - w i = z i * r := by
+  have hfin : ∀ s : Finset ι, ∃ x : Sᵐᵒᵖ, ∀ i ∈ s,
+      x - MulOpposite.op (w i) ∈ Ideal.span {MulOpposite.op (z i)} := by
+    intro s
+    obtain ⟨y, hy⟩ := exists_common_of_total w z hch s
+    refine ⟨MulOpposite.op y, fun i hi => ?_⟩
+    obtain ⟨r, hr⟩ := hy i hi
+    exact Ideal.mem_span_singleton'.mpr ⟨MulOpposite.op r, by rw [← op_mul, ← op_sub, hr]⟩
+  have h170' : ∀ (ι : Type u) (I : ι → Ideal Sᵐᵒᵖ) (c : ι → Sᵐᵒᵖ),
+      (∀ s : Finset ι, ∃ x, ∀ i ∈ s, x - c i ∈ I i) → ∃ x, ∀ i, x - c i ∈ I i := h170
+  obtain ⟨x, hx⟩ := h170' ι (fun i => Ideal.span {MulOpposite.op (z i)})
+    (fun i => MulOpposite.op (w i)) hfin
+  refine ⟨unop x, fun i => ?_⟩
+  obtain ⟨a, ha⟩ := Ideal.mem_span_singleton'.mp (hx i)
+  refine ⟨unop a, ?_⟩
+  have := congrArg unop ha
+  simp only [unop_mul, unop_op, unop_sub] at this
+  exact this.symm
+
+open FibredChain in
+/-- A nontrivial semiprime right chain ring in which totally ordered families of cosets of
+principal right ideals have a common point is a domain.  `S` is local (`T_71`); a zero divisor
+gives a nonzero square-zero `t`, which lies in `J` and is full for `chainData`, so
 `FibredChain.false_of_full` applies. -/
-theorem isDomain_of_chain_semiprime_LC (S : Type u) [Ring S] [Nontrivial S] (h76 : P_76.right S)
-    (h11 : P_11 S) (h170 : P_170.right S) : P_8 S := by
+theorem isDomain_of_chain_semiprime_cosets (S : Type u) [Ring S] [Nontrivial S]
+    (h76 : P_76.right S) (h11 : P_11 S)
+    (hcos : ∀ {ι : Type u} (w z : ι → S),
+      (∀ i j, CosetLE (w i) (z i) (w j) (z j) ∨ CosetLE (w j) (z j) (w i) (z i)) →
+      ∃ y, ∀ i, ∃ r, y - w i = z i * r) : P_8 S := by
   classical
   have hrc : UniserialNoeth.RC S := UniserialNoeth.rc_of_lc_op (UniserialNoeth.lc_of_P76 h76)
   have hloc : IsLocalRing Sᵐᵒᵖ := ((T_71 (R := Sᵐᵒᵖ)).mp h76).1
@@ -294,10 +310,10 @@ theorem isDomain_of_chain_semiprime_LC (S : Type u) [Ring S] [Nontrivial S] (h76
         (by abel) with h | h
       · exact h
       · exact absurd (by simpa using h.neg) hn
-    have hs : (chainData hrc h11 h170).supp t = 1 := by
+    have hs : (chainData hrc h11 hcos).supp t = 1 := by
       change (if t = 0 then (0 : S) else 1) = 1
       simp [ht0]
-    exact FibredChain.false_of_full (chainData hrc h11 h170) hJ ht2 hs
+    exact FibredChain.false_of_full (chainData hrc h11 hcos) hJ ht2 hs
   have : NoZeroDivisors S := ⟨fun {x y} hxy => by
     by_contra h
     push Not at h
@@ -310,6 +326,11 @@ theorem isDomain_of_chain_semiprime_LC (S : Type u) [Ring S] [Nontrivial S] (h76
           rw [show y * x * (y * x) = y * (x * y) * x by simp only [mul_assoc], hxy, mul_zero,
             zero_mul])⟩
   exact NoZeroDivisors.to_isDomain S
+
+/-- A nontrivial semiprime right chain ring that is right linearly compact is a domain. -/
+theorem isDomain_of_chain_semiprime_LC (S : Type u) [Ring S] [Nontrivial S] (h76 : P_76.right S)
+    (h11 : P_11 S) (h170 : P_170.right S) : P_8 S :=
+  isDomain_of_chain_semiprime_cosets S h76 h11 (exists_common_of_P_170_right h170)
 
 end SerialSemiprimeSI
 

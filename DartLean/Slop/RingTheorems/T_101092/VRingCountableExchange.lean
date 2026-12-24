@@ -1,6 +1,8 @@
 module
 
+public import DartLean.Slop.Socle.SemiprimeMaxNonsingular
 public import DartLean.Slop.Socle.VRingCountableNonsingular
+public import DartLean.Slop.RingTheorems.T_387
 public import DartLean.Slop.ChainConditions.GoldieDimension
 public import DartLean.Slop.RingProperties.P_14.Def
 public import DartLean.Slop.RingProperties.P_47.Meta
@@ -30,7 +32,7 @@ Left-handed (`P_75.left`).  This is the countable case of Davvaz–Nazemian–Sr
    `T(1 − fₙ)` increase and miss `1`; a maximal left ideal `M` containing all of them with `1 ∉ M`
    (V ring) gives a simple, injective, countable `S = T / M` with `fₙ ∉ M`, so every `Cₙ` acts
    nontrivially on `S`: `MaxRingIND.exists_injective_set_of_baer` gives `Set ℕ ↪ S`, impossible.
-3. **Semisimplicity.**  `T` is left nonsingular (`VRingCountableNonsingular`), so Goldie's theorem
+3. **Semisimplicity.**  `T` is left nonsingular (`SemiprimeMaxNonsingular`), so Goldie's theorem
    puts a regular element in every nonzero two-sided ideal, which is then `T` (Michler–Villamayor):
    `T` is a simple ring.  A uniform left ideal contains a nonzero idempotent `g`, and `T g` is
    minimal (any nonzero `B ≤ T g` contains an idempotent `g'`, and `T g ∩ T(1 − g') = 0` by
@@ -233,7 +235,8 @@ theorem isSemisimpleRing_of_prime [Countable R] [Nontrivial R] (hV : P_75.left R
     (hprime : ∀ a b : R, (∀ r : R, a * r * b = 0) → a = 0 ∨ b = 0) : IsSemisimpleRing R := by
   have hfud := hasFiniteUniformDimension hV hex hprime
   have hsemi := semiprime_of_prime hprime
-  have hns := isLeftNonsingular_of_countable_of_P_75_left hV
+  have hns : IsLeftNonsingular R :=
+    SemiprimeMaxNonsingular.P_73_left_of_P_11_of_P_148_left_of_P_149 hsemi (T_387 hV) ‹_›
   have : IsSimpleRing R := by
     refine IsSimpleRing.of_eq_bot_or_eq_top fun I => ?_
     by_cases hI : I = ⊥

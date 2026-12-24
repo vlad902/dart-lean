@@ -1,11 +1,7 @@
 module
 
-public import DartLean.RingProperties.P_149.Def
 public import DartLean.Slop.ChainConditions.Goldie
 public import DartLean.Slop.Socle.MaxRingOrthogonalIdempotents
-public import DartLean.Slop.RingProperties.P_73.Def
-public import DartLean.Slop.Socle.VRingRightNonsingularHelpers
-public import DartLean.Slop.RingProperties.P_75.Def
 public import Mathlib.Data.Sym.Sym2.Init
 public import Mathlib.Tactic.NormNum.GCD
 public import Mathlib.Tactic.Positivity.Finset
@@ -16,9 +12,7 @@ universe u
 
 namespace DartLean
 
-/-! # A countable left V ring is left nonsingular
-
-Left-handed throughout (`P_75.left`, the left singular ideal `Z = {z | l(z) essential}`).
+/-! # Rings with a faithful countable Baer module
 
 **Counting lemma** (`exists_injective_of_baer_chain`).  Let `S` be a Baer module, `A₀ ≤ A₁ ≤ ⋯`
 left ideals, and `yₙ ∈ S` with `Aₙ yₙ = 0` but `aₙ yₙ ≠ 0` for some `aₙ ∈ Aₙ₊₁`.  For `B ⊆ ℕ` the
@@ -27,19 +21,11 @@ which contains every `Aₙ`) extends to `R`, i.e. is `z ↦ z ξ_B`; and `B ↦ 
 at `aₖ` for the least `k` where `B` and `B'` differ).  So `|S| ≥ 2^ℵ₀`.  This is the "injective of
 size `< 2^ℵ₀` is Σ-injective" lemma in the form used here.
 
-**Theorem A** (`FaithfulCountable`).  Let `T` have a faithful module `S` that is countable, Baer,
+**Main theorem** (`FaithfulCountable`).  Let `T` have a faithful module `S` that is countable, Baer,
 and transitive (`T s = S` for `s ≠ 0`, e.g. simple).  Then `T` is prime; it has ACC on left
 annihilators (counting lemma: `l_T(X) = ann_T(X S)`); it has finite left uniform dimension
 (`MaxRingIND.exists_injective_set_of_baer`); so it is semiprime left Goldie, and every nonzero
 two-sided ideal contains a regular element (Goldie's theorem, `DartLean/Slop/ChainConditions/Goldie.lean`).
-
-**Main theorem** (`isLeftNonsingular_of_countable_of_P_75_left`).  Let `R` be a countable left V
-ring and `0 ≠ z ∈ Z`.  Take a simple `S = R / M` with `z S ≠ 0` (`J(R) = 0`); `S` is injective
-(Villamayor) and countable.  Let `T ⊆ End(S)` be the image of `R`.  Theorem A applies to `T`, and
-the image of `Z` is a nonzero two-sided ideal of `T`, so it contains a regular element `c = z̄₀`
-(`z₀ ∈ Z`).  Hence `r z₀ = 0 ⟹ r S = 0`.  Full left idempotence of `Z` gives `z₀ = u z₀`, `u ∈ Z`;
-so `v = 1 - u` kills `S`.  But `l(v) = 0` (`l(u)` is essential), and a two-sided ideal of a left V
-ring containing such a `v` is the whole ring (Michler–Villamayor Lemma 2.3(a)): so `1` kills `S`.
 -/
 
 namespace VRingCountableNonsingular
@@ -204,7 +190,7 @@ theorem hasFiniteUniformDimension_of_faithful : HasFiniteUniformDimension T T :=
   exact false_of_injective F hF
 
 include hB hfaith htrans in
-/-- **Regular element form of Theorem A.**  Every nonzero two-sided ideal of `T` contains a
+/-- **Regular element form.**  Every nonzero two-sided ideal of `T` contains a
 regular element. -/
 theorem exists_mem_nonZeroDivisors_of_faithful {I : Ideal T} (hIr : ∀ a ∈ I, ∀ r : T, a * r ∈ I)
     (hI : I ≠ ⊥) : ∃ c ∈ I, c ∈ nonZeroDivisors T := by
@@ -247,95 +233,6 @@ theorem baer_range {S : Type*} [AddCommGroup S] [Module R S] (hB : Module.Baer R
   obtain ⟨x, rfl⟩ := hsurj t
   rw [LinearMap.toSpanSingleton_apply, hφ, ← map_smul, smul_eq_mul, mul_one]
   exact hG x ht
-
-/-- **A countable left V ring is left nonsingular** (left-handed form of T_101089/T_101090). -/
-theorem isLeftNonsingular_of_countable_of_P_75_left [Countable R] (hV : P_75.left R) :
-    IsLeftNonsingular R := by
-  intro z hz
-  by_contra hz0
-  obtain ⟨M, hM, -, hzM⟩ := exists_isMaximal_notMem_of_vRing hV ⊥ (a := z)
-    (by simpa using hz0)
-  let S := R ⧸ M
-  have : IsSimpleModule R S := isSimpleModule_iff_isCoatom.mpr ((Ideal.isMaximal_def).mp hM)
-  have : Countable S := (Submodule.mkQ_surjective M).countable
-  have hBR : Module.Baer R S := P75.baer_of_simple hV
-  set e : S := Submodule.Quotient.mk 1 with he
-  have hze : z • e ≠ 0 := by
-    rw [he, ← Submodule.Quotient.mk_smul, smul_eq_mul, mul_one, Ne,
-      Submodule.Quotient.mk_eq_zero]
-    exact hzM
-  let T := (Module.toAddMonoidEnd R S).range
-  let φ : R →+* T := (Module.toAddMonoidEnd R S).rangeRestrict
-  have hφ : ∀ (r : R) (s : S), φ r • s = r • s := fun _ _ => rfl
-  have hsurj : Surjective φ := RingHom.rangeRestrict_surjective _
-  have hfaith : ∀ t : T, (∀ s : S, t • s = 0) → t = 0 := by
-    intro t ht
-    apply Subtype.ext
-    ext s
-    exact ht s
-  have htrans : ∀ s : S, s ≠ 0 → ∀ s' : S, ∃ t : T, t • s = s' := by
-    intro s hs s'
-    have hspan : Submodule.span R {s} = ⊤ :=
-      (IsSimpleOrder.eq_bot_or_eq_top _).resolve_left (by simpa using hs)
-    obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (hspan ▸ Submodule.mem_top : s' ∈ _)
-    exact ⟨φ r, by rw [hφ, hr]⟩
-  -- the image of the singular ideal
-  let Zs := singularSubmodule R R
-  have hZr : ∀ a ∈ Zs, ∀ r : R, a * r ∈ Zs := fun a ha r => mem_singularSubmodule_self.mpr
-    (isEssential_leftAnnihilator_mul_right (mem_singularSubmodule_self.mp ha) r)
-  let J : Ideal T :=
-    { carrier := φ '' Zs
-      add_mem' := by
-        rintro _ _ ⟨p, hp, rfl⟩ ⟨q, hq, rfl⟩
-        exact ⟨p + q, Zs.add_mem hp hq, map_add φ p q⟩
-      zero_mem' := ⟨0, Zs.zero_mem, map_zero φ⟩
-      smul_mem' := by
-        rintro t _ ⟨p, hp, rfl⟩
-        obtain ⟨r, rfl⟩ := hsurj t
-        exact ⟨r * p, Zs.smul_mem r hp, map_mul φ r p⟩ }
-  have hJr : ∀ a ∈ J, ∀ t : T, a * t ∈ J := by
-    rintro _ ⟨p, hp, rfl⟩ t
-    obtain ⟨r, rfl⟩ := hsurj t
-    exact ⟨p * r, hZr p hp r, map_mul φ p r⟩
-  have hJ : J ≠ ⊥ := by
-    intro h
-    have hmem : φ z ∈ J := ⟨z, mem_singularSubmodule_self.mpr hz, rfl⟩
-    rw [h, Submodule.mem_bot] at hmem
-    apply hze
-    rw [← hφ, hmem, zero_smul]
-  obtain ⟨c, ⟨z₀, hz₀, rfl⟩, hc⟩ := exists_mem_nonZeroDivisors_of_faithful (baer_range hBR)
-    hfaith htrans hJr hJ
-  -- `r z₀ = 0 ⟹ r` kills `S`
-  have hker : ∀ r : R, r * z₀ = 0 → r ∈ Module.annihilator R S := by
-    intro r hr
-    have : φ r = 0 := by
-      apply (mem_nonZeroDivisors_iff.mp hc).2
-      rw [← map_mul, hr, map_zero]
-    rw [Module.mem_annihilator]
-    intro s
-    rw [← hφ, this, zero_smul]
-  obtain ⟨u, hu, hzu⟩ :=
-    VRingRightNonsingular.exists_mem_mul_eq_of_vRing hV (mem_singularSubmodule_self.mp hz₀)
-  have hv : (1 - u) ∈ Module.annihilator R S :=
-    hker _ (by rw [sub_mul, one_mul, ← hzu, sub_self])
-  have hone : (1 : R) ∈ Module.annihilator R S :=
-    one_mem_of_leftRegular_of_vRing hV
-      (fun x hx r => by
-        rw [Module.mem_annihilator] at hx ⊢
-        intro s
-        rw [mul_smul, hx])
-      hv fun y hy => VRingRightNonsingular.eq_zero_of_mul_one_sub_eq_zero hu hy
-  apply hze
-  rw [← one_smul R (z • e), (Module.mem_annihilator.mp hone)]
-
-/-- Countable ∧ left V ⟹ left nonsingular, in `P_*` form (T_101090). -/
-theorem P_73_left_of_P_75_left_of_P_149 (hV : P_75.left R) (hc : P_149 R) : P_73.left R :=
-  have : Countable R := hc
-  isLeftNonsingular_of_countable_of_P_75_left hV
-
-/-- Countable ∧ right V ⟹ right nonsingular (T_101089). -/
-theorem P_73_right_of_P_75_right_of_P_149 (hV : P_75.right R) (hc : P_149 R) : P_73.right R :=
-  P_73_left_of_P_75_left_of_P_149 (R := Rᵐᵒᵖ) hV (P_149.symmetric hc)
 
 end Main
 

@@ -2,6 +2,7 @@ active: true
 citation: []
 hyps: ring_deduced("has",2,108) AND ring_deduced("has",3,108)
 concs: ring_deduced("has",0,42)
-readable: ring is FI-injective on both sides ===> ring is stably finite
+readable: ring is FI-injective on the left AND ring is FI-injective on the right ===> ring is stably
+  finite
 symmetric: true
 variety: 0

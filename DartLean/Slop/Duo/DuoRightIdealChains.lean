@@ -2,7 +2,6 @@ module
 
 public import DartLean.Slop.Duo.DuoINPerfect
 public import DartLean.Slop.Duo.YuQuasiDuo
-public import DartLean.Slop.RingProperties.P_88.Meta
 public import DartLean.Slop.RingProperties.P_176.Def
 public import DartLean.Slop.RingTheorems.T_111
 public import DartLean.Slop.Radicals.TNilpotent
@@ -12,23 +11,12 @@ public import DartLean.Slop.Radicals.TNilpotent
 /-! # Right ideals of left duo rings with left T-nilpotent radical
 
 Write `J = J(R)`. In a left duo ring (`P_84.left`: every left ideal is two-sided) every product
-`x b` can be rewritten as `c x`. This file shows that `c` can be taken in `J` when `b ∈ J`, under
-two sets of hypotheses, and derives two chain conditions on right ideals.
+`x b` can be rewritten as `c x`. This file shows that `c` can be taken in `J` when `b ∈ J` and
+`R ⧸ J` is strongly regular, and deduces that a left duo left max ring is right semi-Noetherian.
 
-* `DuoRC.false_of_chain`: if `x b ∈ J x` for every `x` and every `b ∈ J`, and `J` is left
-  T-nilpotent, there is no sequence `x₀ ≠ 0`, `xₙ = xₙ₊₁ rₙ` with every `rₙ ∈ J`. Rewriting
-  `xₙ₊₁ rₙ = cₙ xₙ₊₁` gives `x₀ = c₀ c₁ ⋯ cₙ xₙ₊₁`, a forward product that never vanishes.
-* `DuoRC.transport_of_isLocalRing`: the rewriting in a local ring with nil `J`. If `x ≠ 0` and
-  `x b = c x` with `c` a unit, then `cᵏ x = x bᵏ = 0` forces `x = 0`.
 * `DuoRC.transport`: the rewriting when `J` is nil and `R ⧸ J` is reduced and von Neumann
   regular. Then `c̄ = w̄ c̄ᵏ⁺¹` for some `w` (`DuoRC.exists_eq_mul_pow`), and `c - w cᵏ⁺¹ ∈ J`
   acts on `x` as `c` does, because `cᵏ⁺¹ x = x bᵏ⁺¹ = 0`.
-* `DuoRC.P_88_right_of_isLocalRing`: a local left duo ring with left T-nilpotent `J` has ACC on
-  principal right ideals. In a strictly ascending chain `xₙ R ⊊ xₙ₊₁ R` with `xₙ = xₙ₊₁ rₙ`, no
-  `rₙ` is a unit, so all lie in `J`.
-* `DuoRC.P_88_right_of_P_84_left_of_P_82_left`: the same for a left duo left perfect ring. Such a
-  ring is semiperfect with central idempotents, so it is a finite product of local corners
-  (as in `DuoIN.P_19_of_perfect`), and ACC on principal right ideals passes to finite products.
 * `DuoRC.smul_top_ne_top`: in a left duo left max ring every nonzero right ideal `I` has
   `I J ≠ I`. Otherwise `I ⊆ J I` by `DuoRC.transport`, so the left ideal `M = R I` satisfies
   `J M = M`, which T-nilpotence forbids.
@@ -47,46 +35,11 @@ open MulOpposite
 
 variable {R : Type u} [Ring R]
 
-/-- If `x b ∈ J x` for all `x` and all `b ∈ J`, and `J` is left T-nilpotent, then there is no
-sequence with `x₀ ≠ 0` and `xₙ = xₙ₊₁ rₙ`, `rₙ ∈ J`. -/
-theorem false_of_chain {J : Ideal R} (hT : IsLeftTNilpotent J)
-    (htr : ∀ x : R, ∀ b ∈ J, ∃ c ∈ J, x * b = c * x)
-    (x r : ℕ → R) (hr : ∀ n, r n ∈ J) (hx : ∀ n, x n = x (n + 1) * r n) (h0 : x 0 ≠ 0) :
-    False := by
-  choose c hcJ hc using fun n => htr (x (n + 1)) (r n) (hr n)
-  have key : ∀ n, x 0 = (List.ofFn (fun i : Fin (n + 1) => c i)).prod * x (n + 1) := by
-    intro n
-    induction n with
-    | zero =>
-      conv_lhs => rw [hx 0, hc 0]
-      simp
-    | succ n ih =>
-      have hlast : (List.ofFn (fun i : Fin (n + 1 + 1) => c i)).prod
-          = (List.ofFn (fun i : Fin (n + 1) => c i)).prod * c (n + 1) := by
-        rw [List.ofFn_succ_last, List.prod_append, List.prod_singleton]
-        simp
-      rw [ih, hlast, hx (n + 1), hc (n + 1), mul_assoc]
-  obtain ⟨n, hn⟩ := (isLeftTNilpotent_iff_old.mp hT) c hcJ
-  exact h0 (by rw [key n, hn, zero_mul])
-
 /-- In a left duo ring, `x b = c x` gives `x bʲ = cʲ x`. -/
 theorem mul_pow_eq {x b c : R} (hc : x * b = c * x) (j : ℕ) : x * b ^ j = c ^ j * x := by
   induction j with
   | zero => simp
   | succ j ih => rw [pow_succ, ← mul_assoc, ih, mul_assoc, hc, ← mul_assoc, ← pow_succ]
-
-/-- **Transport in a local ring.** A local left duo ring with nil `J`: `x b ∈ J x` for `b ∈ J`. -/
-theorem transport_of_isLocalRing [IsLocalRing R] (h84 : P_84.left R)
-    (hnil : ∀ b ∈ Ring.jacobson R, IsNilpotent b) :
-    ∀ x : R, ∀ b ∈ Ring.jacobson R, ∃ c ∈ Ring.jacobson R, x * b = c * x := by
-  intro x b hb
-  obtain ⟨c, hc⟩ := DuoIN.duoL h84 x b
-  by_cases hx : x = 0
-  · exact ⟨0, zero_mem _, by simp [hx]⟩
-  refine ⟨c, TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr fun hu => hx ?_, hc⟩
-  obtain ⟨k, hk⟩ := hnil b hb
-  have : c ^ k * x = 0 := by rw [← mul_pow_eq hc, hk, mul_zero]
-  exact (hu.pow k).mul_right_eq_zero.mp this
 
 /-- In a reduced von Neumann regular ring, `a = w aᵏ⁺¹` for some `w`. -/
 theorem exists_eq_mul_pow {A : Type*} [Ring A] (hred : IsReduced A)
@@ -120,66 +73,6 @@ theorem transport (h84 : P_84.left R) (hT : IsLeftTNilpotent (Ring.jacobson R))
   refine ⟨c - w' * c ^ (k + 1), ?_, ?_⟩
   · rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_mul, map_pow, ← hw, sub_self]
   · rw [sub_mul, mul_assoc, hck, mul_zero, sub_zero, hc]
-
-/-- A local left duo ring with left T-nilpotent radical has ACC on principal right ideals. -/
-theorem P_88_right_of_isLocalRing [IsLocalRing R] (h84 : P_84.left R)
-    (hT : IsLeftTNilpotent (Ring.jacobson R)) : P_88.right R := by
-  have htr := transport_of_isLocalRing h84 fun b hb => hT.isNilpotent hb
-  change WellFoundedGT {I : Ideal Rᵐᵒᵖ // I.IsPrincipal}
-  refine wellFounded_iff_isEmpty_descending_chain.2 ⟨fun ⟨f, hf⟩ => ?_⟩
-  -- `f n < f (n + 1)`; generators `g n`
-  choose g hg using fun n => (f n).property.principal
-  have hspan : ∀ n, Ideal.span {g n} = (f n).val := fun n => (hg n).symm
-  have hlt : ∀ n, (f n).val < (f (n + 1)).val := fun n => hf n
-  have hmem : ∀ n, ∃ a, a * g (n + 1) = g n := fun n => by
-    have : g n ∈ (f (n + 1)).val := (hlt n).le (by rw [← hspan n]; exact Ideal.mem_span_singleton_self _)
-    rw [← hspan (n + 1)] at this
-    exact Ideal.mem_span_singleton'.mp this
-  choose a ha using hmem
-  have hnot : ∀ n, g (n + 1) ∉ (f n).val := fun n h => by
-    apply (hlt n).not_ge
-    rw [← hspan (n + 1)]
-    exact (Ideal.span_singleton_le_iff_mem _).mpr h
-  have hr : ∀ n, unop (a n) ∈ Ring.jacobson R := fun n => by
-    refine TauCeti.IsLocalRing.mem_jacobson_iff_not_isUnit.mpr fun hu => hnot n ?_
-    obtain ⟨u, hu'⟩ : IsUnit (a n) := by simpa using hu.op
-    have : g (n + 1) = ↑u⁻¹ * g n := by
-      rw [← ha n, ← mul_assoc, ← hu', Units.inv_mul, one_mul]
-    rw [this, ← hspan n]
-    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
-  refine false_of_chain hT htr (fun n => unop (g (n + 1))) (fun n => unop (a (n + 1)))
-    (fun n => hr (n + 1)) (fun n => ?_) ?_
-  · rw [← unop_mul, ha]
-  · intro h0
-    apply hnot 0
-    rw [show g (0 + 1) = 0 from unop_injective h0]
-    exact zero_mem _
-
-/-- **A left duo left perfect ring has ACC on principal right ideals.** -/
-theorem P_88_right_of_P_84_left_of_P_82_left (h84 : P_84.left R) (h82 : P_82.left R) :
-    P_88.right R := by
-  rcases subsingleton_or_nontrivial R with hR | hR
-  · change WellFoundedGT {I : Ideal Rᵐᵒᵖ // I.IsPrincipal}
-    refine wellFounded_iff_isEmpty_descending_chain.2 ⟨fun ⟨f, hf⟩ => ?_⟩
-    exact (hf 0).ne (Subtype.ext (Subsingleton.elim _ _))
-  obtain ⟨n, ε, hco, hloc⟩ := DuoPInjective.exists_completeOrthogonalIdempotents_of_P_25
-    (T_106 (Or.inl h82))
-  have hcen : ∀ i, IsMulCentral (ε i) := fun i =>
-    Semigroup.mem_center_iff.mpr fun z => (DuoIN.comm_of_duo h84 (hco.idem i) z).symm
-  have hne : Nonempty (Fin n) := by
-    by_contra h
-    rw [not_nonempty_iff] at h
-    have := hco.complete
-    rw [Finset.univ_eq_empty, Finset.sum_empty] at this
-    exact zero_ne_one this
-  let eop : Rᵐᵒᵖ ≃+* ∀ i, ((hco.idem i).Corner)ᵐᵒᵖ :=
-    (RingEquiv.op (hco.ringEquivOfIsMulCentral hcen)).trans (RingEquiv.piMulOpposite _)
-  refine PIRNIDecomposition.left_of_ringEquiv_pi (R := Rᵐᵒᵖ) MP_5_P_88
-    (fun i => ((hco.idem i).Corner)ᵐᵒᵖ) eop fun i => ?_
-  obtain ⟨_, hlocal⟩ := isLocalIdempotent_iff.mp (hloc i)
-  have h82c : P_82.left (hco.idem i).Corner := MP_7_P_82 (hco.idem i) h82
-  exact P_88_right_of_isLocalRing (MP_7_P_84 (hco.idem i) h84)
-    (isLeftTNilpotent_iff_old.mpr h82c.2)
 
 /-- A coatom of the submodule lattice of `↥I` gives a maximal proper subideal of `I`
 (the spelled-out form in `P_176`). -/

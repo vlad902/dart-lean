@@ -59,7 +59,6 @@ Everything is driven by "`R_44` is local with maximal ideal `S_44`, and `S_44` i
 
 * `R_44_isUnit_iff` — **DART's `Units = R ∖ S`**;
 * `R_44_nilpotents_eq` — **DART's `Nilpotents = S`**;
-* `R_44_zeroDivisors_eq` — **DART's `Zero divisors = S`**;
 * `R_44_jacobson_eq` — **DART's `Jacobson radical = S`**, which is also DART's `Unique maximal
   ideal = S` and (`S_44` being nil with `R/S ≅ ℚ` reduced) its `prime radical = S`;
 * `R_44_not_forall_mul_comm` — DART's `is_commutative = false`.

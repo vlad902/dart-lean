@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,178)
+hyps: ring_deduced("has",0,17) AND ring_dim_deduced("1",0,1)
+readable: ring is fully prime AND has Krull dimension (classical) 1 ===> ring is subdirectly irreducible
+symmetric: true
+variety: 0

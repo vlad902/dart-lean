@@ -36,6 +36,7 @@ Its Applications 449, Kluwer (1998) (DaRT `PUB_000003`), whose statements are ri
   **two-sided** (the elementwise content of Tuganbaev 4.37(1): closed left ideals are ideals).
 * `exists_mul_eq_mul_ne_zero_of_P_105_left` / `_right`: uniformity in element form.
 * `exists_mem_not_mem_of_not_le`: a subgroup is not a union of two proper subgroups.
+* `mul_mem_of_distrib`: a left ideal `L` with `y ∈ L ∧ y c ∈ L ⟹ y c² ∈ L` satisfies `L c ⊆ L`.
 * `mem_span_singleton_of_forall_isMaximal`: `z ∈ Rw` once every maximal left ideal `M` misses some
   `g` with `gz ∈ Rw` (local–global principle for the colon left ideal `(Rw : z)`).
 
@@ -70,6 +71,59 @@ theorem exists_stephenson (hd : P_104.left R) (u v : R) :
   obtain ⟨d, hd'⟩ := Ideal.mem_span_singleton'.mp h1
   obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp h2
   exact ⟨σ, c, d, hc.symm, hd'.symm⟩
+
+/-- In a left distributive ring, if `L` is a left ideal and `c ∈ R` with
+`y ∈ L ∧ y c ∈ L ⟹ y c² ∈ L`, then `L c ⊆ L`. -/
+theorem mul_mem_of_distrib (hD : P_104.left R) (L : Ideal R) (c : R)
+    (h : ∀ y ∈ L, y * c ∈ L → y * c * c ∈ L) : ∀ y ∈ L, y * c ∈ L := by
+  let ρ : R →ₗ[R] R := LinearMap.toSpanSingleton R R c
+  have hρ : ∀ y, ρ y = y * c := fun y => rfl
+  let W : Ideal R := L ⊓ Submodule.comap ρ L
+  have hW : ∀ y, y ∈ W ↔ y ∈ L ∧ y * c ∈ L := fun y => by
+    simp [W, hρ]
+  have hWc : ∀ y ∈ W, y * c ∈ W := fun y hy => by
+    rw [hW] at hy ⊢; exact ⟨hy.2, h y hy.1 hy.2⟩
+  let σ : R →ₗ[R] R := LinearMap.id + ρ
+  have hσ : ∀ y, σ y = y + y * c := fun y => rfl
+  let G : Ideal R := Submodule.map σ L ⊔ W
+  let K : Ideal R := Submodule.map ρ L ⊔ W
+  have hLG : L ⊓ G ≤ W := by
+    rintro g ⟨hgL, hgG⟩
+    obtain ⟨a, ha, w, hw, rfl⟩ := Submodule.mem_sup.mp hgG
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp ha
+    have hwL : w ∈ L := ((hW w).mp hw).1
+    have hyc : y * c ∈ L := by
+      have : y * c = (σ y + w) - y - w := by
+        rw [hσ]; abel
+      rw [this]; exact L.sub_mem (L.sub_mem hgL hy) hwL
+    have hyW : y ∈ W := (hW y).mpr ⟨hy, hyc⟩
+    rw [hσ]
+    exact W.add_mem (W.add_mem hyW (hWc y hyW)) hw
+  have hLK : L ⊓ K ≤ W := by
+    rintro z ⟨hzL, hzK⟩
+    obtain ⟨a, ha, w, hw, rfl⟩ := Submodule.mem_sup.mp hzK
+    obtain ⟨y, hy, rfl⟩ := Submodule.mem_map.mp ha
+    have hwL : w ∈ L := ((hW w).mp hw).1
+    have hyc : y * c ∈ L := by
+      have : y * c = (ρ y + w) - w := by rw [hρ]; abel
+      rw [this]; exact L.sub_mem hzL hwL
+    have hyW : y ∈ W := (hW y).mpr ⟨hy, hyc⟩
+    rw [hρ]
+    exact W.add_mem (hWc y hyW) hw
+  have hLGK : L ≤ G ⊔ K := by
+    intro y hy
+    have h1 : σ y ∈ G :=
+      Submodule.mem_sup_left (Submodule.mem_map_of_mem hy)
+    have h2 : ρ (-y) ∈ K := Submodule.mem_sup_left (Submodule.mem_map_of_mem (L.neg_mem hy))
+    have : y = σ y + ρ (-y) := by rw [hσ, hρ, neg_mul]; abel
+    rw [this]
+    exact Submodule.add_mem_sup h1 h2
+  have hLW : L ≤ W := by
+    have : L ≤ L ⊓ (G ⊔ K) := le_inf le_rfl hLGK
+    rw [hD L G K] at this
+    exact this.trans (sup_le hLG hLK)
+  intro y hy
+  exact ((hW y).mp (hLW hy)).2
 
 /-- In a left distributive ring, `Rw ∩ R(wr) = 0` forces `wr = 0`. -/
 theorem mul_eq_zero_of_disjoint_span_mul (hd : P_104.left R) {w r : R}

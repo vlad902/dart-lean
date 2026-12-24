@@ -2,6 +2,6 @@ active: true
 citation: []
 hyps: ring_deduced("has",2,75) AND ring_deduced("has",3,108)
 concs: ring_deduced("has",0,144)
-readable: A left V ring that is right FI-injective is compressible.
+readable: ring is V ring on the left AND ring is FI-injective on the right ===> ring is compressible
 symmetric: false
 variety: 0

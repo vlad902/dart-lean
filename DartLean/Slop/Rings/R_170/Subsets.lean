@@ -58,8 +58,8 @@ open MulOpposite
 
 DART records *"subset of strictly upper triangular matrices"* — the four elements
 `U_170 = {c170 0 p 0 s}` — as the value of **five** subsets of `RING_000170`: the Jacobson
-radical (`SUBSET_000001`, `R_170_jacobson_eq`), the nilpotents (`SUBSET_000003`,
-`R_170_nilpotents_eq`), the left socle (`SUBSET_000008`, `R_170_socle_eq`), the **right socle**
+radical (`SUBSET_000001`, `R_170_jacobson_eq`), the nilpotents (`SUBSET_000003`, derived in the
+closure from the radical), the left socle (`SUBSET_000008`, `R_170_socle_eq`), the **right socle**
 (`SUBSET_000007`, `R_170_socle_op_eq`) and the **right and left singular ideals**
 (`SUBSET_000005` / `SUBSET_000006`, obtained from the nilpotents by the closure).
 This namespace holds the theory; the DART cells themselves are stated after `end R170`.
@@ -154,21 +154,6 @@ theorem R_170_socle_op_eq : (Ring.socle R_170ᵐᵒᵖ : Set R_170ᵐᵒᵖ) = o
   rw [SetLike.mem_coe, mem_socle_congr revEquiv, socle_eq_jacobson, ← SetLike.mem_coe,
     R_170_jacobson_eq]
   exact revEquiv_symm_mem_U_170_iff
-
-/-- **DART's `SUBSET_000003` for `RING_000170`**: the nilpotents are exactly the strictly upper
-triangular elements. (`a` and `r` are ring homomorphisms to a field, so they vanish on any
-nilpotent; conversely `U_170` is square-zero.) -/
-@[dart_ring_fact]
-theorem R_170_nilpotents_eq : nilpotents R_170 = U_170 := by
-  ext x
-  constructor
-  · rintro ⟨n, hn⟩
-    rw [mem_U_170_iff]
-    have ha : α_170 x ^ n = 0 := by rw [← map_pow, hn, map_zero]
-    have hr : ρ_170 x ^ n = 0 := by rw [← map_pow, hn, map_zero]
-    exact ⟨pow_eq_zero_iff'.mp ha |>.1, pow_eq_zero_iff'.mp hr |>.1⟩
-  · intro hx
-    exact ⟨2, by rw [pow_two]; exact U_170_mul_eq_zero hx hx⟩
 
 /-- **DART's `SUBSET_000004` for `RING_000170`**: the idempotents are the elements with
 `a + r = 1` or `p = s = 0`, i.e. the eight elements with `a ≠ r`, together with `0` and `1`. -/

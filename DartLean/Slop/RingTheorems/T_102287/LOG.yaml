@@ -2,7 +2,7 @@ active: true
 citation: []
 concs: ring_deduced("has",3,97)
 hyps: ring_deduced("has",2,97) AND ring_deduced("has",3,104)
-readable: ring has left T-nilpotent Jacobson radical AND ring is right distributive
-  ===> ring has right T-nilpotent Jacobson radical
+readable: ring is T-nilpotent radical on the left AND ring is distributive on the right ===> ring is
+  T-nilpotent radical on the right
 symmetric: false
 variety: 0

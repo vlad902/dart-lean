@@ -35,7 +35,7 @@ parameters `a p r s` (`c170` below), and restricting such a matrix to rows/colum
 * Cardinality `16` (`DIM_000003`) — `R_170_natCard_eq`.
 * Jacobson radical, nilpotents, left/right socle, left/right singular ideal all recorded as
   *"subset of strictly upper triangular matrices"* — that subset is `U_170` below, and
-  `R_170_jacobson_eq` / `R_170_nilpotents_eq` prove the first two.
+  `R_170_jacobson_eq` states the radical; the closure derives the nilpotents from it.
 * Units (`SUBSET_000002`), *"all elements with `a = r = 1`"* — `R_170_units_eq`.
 * Idempotents (`SUBSET_000004`), *"elements with `a + r = 1` or `p = s = 0`"* —
   `R_170_idempotents_eq`.

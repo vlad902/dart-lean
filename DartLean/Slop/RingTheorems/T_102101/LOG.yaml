@@ -3,6 +3,7 @@ citation:
 - CITE
 concs: ring_deduced("has",2,148)
 hyps: ring_deduced("has",2,89) AND ring_deduced("has",2,91)
-readable: ring is ACC annihilator on the left AND ring is dual on the left ===> ring is a left max ring
+readable: ring is ACC annihilator on the left AND ring is dual on the left ===> ring is max ring on
+  the left
 symmetric: false
 variety: 0

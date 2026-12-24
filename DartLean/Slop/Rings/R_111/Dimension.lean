@@ -8,7 +8,7 @@ public import Mathlib.Algebra.Polynomial.Cardinal
 
 public import DartLean.Slop.RingTheorems.T_71
 public import DartLean.Slop.RingTheorems.T_100310
-public import DartLean.Slop.RingTheorems.T_100363
+public import DartLean.Slop.ChainConditions.SemiNoetherianRadical
 public import DartLean.Slop.RingTheorems.T_425
 public import DartLean.Slop.Dimension.AuslanderFiltration
 public import DartLean.Slop.Dimension.CountablyGeneratedIdealsGlobalDim
@@ -697,8 +697,10 @@ theorem two_le_globalDimension_R_111_op (prm : R_111.Param.{u}) :
     (2 : WithBot ℕ∞) ≤ globalDimension.{u} (R_111 prm)ᵐᵒᵖ := by
   have h23 : P_23 (R_111 prm) :=
     (T_71.mp ((T_425 (R := R_111 prm)).mpr (P_154_left_R_111 prm)).2).1
+  have : IsLocalRing (R_111 prm)ᵐᵒᵖ := P_23.symmetric h23
   exact two_le_of_not_le_one fun h =>
-    not_P_88_right_R_111 prm (T_100363 ⟨h23, T_100310 ((globalDimension_le_one_iff _).mp h)⟩)
+    not_P_88_right_R_111 prm (SemiNoetherianRadical.wellFoundedGT_principal_of_isLocalRing
+      (T_100310 ((globalDimension_le_one_iff _).mp h)))
 
 /-- The right global dimension of `RING_000111` is `2` (`DIM_000004`). -/
 @[dart_ring_fact]

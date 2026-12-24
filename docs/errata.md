@@ -1862,3 +1862,127 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
   Cohn notes on p. 240 for E[x].
 - **Lean:** none.
 - **Published errata / prior reports:** none known.
+
+## P. M. Cohn, *Free Ideal Rings and Localization in General Rings*, CUP 2006, §7.11 (localization of firs and semifirs): Lemma 7.11.3 (p. 503), Theorem 7.11.4 (p. 504), Theorem 7.11.7 (p. 507), Exercise 7.11.12
+
+- **Result / Claim:** DaRT relevance: `PROP_000093` (fir) and `PROP_000015` (semifir) for localizations of free algebras.
+  - Lemma 7.11.3: "Let R be a semifir and Σ a factor-inverting set of matrices over R. Given any matrix X ∈ ᵐRⁿ, there
+    exists T ∈ GL(R_Σ) such that XT is a matrix over R whose non-zero columns are right R_Σ-linearly independent."
+  - Theorem 7.11.4: "Let R be a semifir and Σ any set of full matrices over R. Then the universal localization R_Σ is
+    again a semifir."
+  - Theorem 7.11.7: "Let R be a fir and Σ a factor-inverting set of matrices. Then R_Σ is a fir."
+  - Exercise 7.11.12: "Let R be a Sylvester domain with a homomorphism to an Hermite ring. Show that the set Σ of all
+    matrices inverted is factor-complete and R_Σ is a Sylvester domain."
+- **Status:** all four are false. The hypothesis needed is *factor-complete*, as in P. M. Cohn, W. Dicks, *Localization in
+  semifirs II*, J. London Math. Soc. (2) 13 (1976) 411–418, Theorem 1. The counterexample to 7.11.4 and 7.11.7 is
+  Bergman's and was published there. Informal, independently checked. The argument for Exercise 7.11.12 also relies on
+  Bergman's theorem on projectives, cited below.
+- **Definitions:**
+  - *Factor-inverting* (§7.5, p. 447): a multiplicative set Σ of full matrices such that "for any square matrices A, B such
+    that AB ∈ Σ, A is invertible over R_Σ".
+  - *Factor-complete* (p. 501): the same for rectangular factors: if AB ∈ Σ, then A can be completed to an invertible
+    square matrix over R_Σ. A factor-complete set is factor-inverting.
+  - An *Hermite ring* (§0.4) has IBN, and its stably free modules are free.
+- **Defect:** the proof of Lemma 7.11.3 reaches (X, 0) = (Y, 0)C, with C invertible over R_Σ of size N ≥ n and Y with fewer than
+  n columns, and stops ("which proves the result"). This gives X and Y the same column space. It does not give an n × n
+  matrix T with XT = (Y, 0): the complement of the column space is only stably free. Theorem 7.11.4 uses the lemma, and
+  Theorem 7.11.7 uses Theorem 7.11.4. Cohn and Dicks (p. 412) point out the same gap in Cohn, *Localization in semifirs*,
+  Bull. London Math. Soc. 6 (1974) 13–20.
+- **Counterexample to Theorem 7.11.4 as printed.** R = k⟨x, y⟩, Σ = {xy}. Then u = (xy)⁻¹ makes e = yux an idempotent of R_Σ. It is
+  neither 0 nor 1: let x and y act on a space with basis e₀, e₁, … as the left and right shifts, so that xy = 1, u = 1 and e = yx is a
+  proper nonzero projection. So R_Σ is not a domain. The book makes this remark itself on p. 500, four pages before
+  the theorem. Its proof replaces Σ by the set of all matrices inverted over R_Σ and claims, by Corollary 2.3.2, that this set is
+  factor-inverting. Here it is not, since x is not inverted.
+- **Counterexample to all three results with Σ factor-inverting** (Bergman). R = k⟨x₁, x₂, y₁, y₂⟩, z = x₁y₁ + x₂y₂, S = R[z⁻¹]. The
+  argument below takes k = ℝ. For any field k see Cohn–Dicks, p. 412.
+  - *A stably free module.* The row X = (x₁, x₂) maps S² onto S, with right inverse (y₁, y₂)ᵀz⁻¹. So Q = ker X satisfies
+    Q ⊕ S ≅ S².
+  - *A specialization.* Let A = ℍ[s, t] with s, t central, a = s + i, b = t + j. Then ab − ba = 2k is a unit, so
+    a·b(2k)⁻¹ + b·(−a)(2k)⁻¹ = 1. Hence x₁ ↦ a, x₂ ↦ b, y₁ ↦ b(2k)⁻¹, y₂ ↦ −a(2k)⁻¹ defines a homomorphism S → A with z ↦ 1. In
+    particular S has UGN.
+  - *Q is not free.* If it were, it would have rank 1, and so would Q ⊗_S A = ker((a, b) : A² → A) ≅ aA ∩ bA. So aA ∩ bA = cA for some
+    c ≠ 0. This right ideal contains (s² + 1)b = a(s − i)b = b(s² + 1) and (t² + 1)a = b(t − j)a = a(t² + 1), so the leading form of c
+    divides both s²t and st². Hence it is a scalar times a divisor of st. Write c = ap = bq. Its leading form is a multiple of s
+    and of t, so it is st after scaling c on the right. So p = t + α and q = s + β with α, β ∈ ℍ. Comparing coefficients in
+    (s + i)(t + α) = (t + j)(s + β) gives α = j, β = i and iα = jβ, that is k = −k. This is a contradiction.
+  - *Conclusion.* S is not an Hermite ring, so it is not a semifir and not a fir, although R is a fir.
+  - *The set is factor-inverting.* Let Σ′ be the set of all matrices over R that are invertible over S, so R_Σ′ = S. It is
+    multiplicative, and its members are full because S has UGN. If AB ∈ Σ′ with A, B square, then A has a right inverse over
+    S, so A is invertible, because S is weakly finite. For weak finiteness use Bergman's presentation of the monoid of
+    finitely generated projective S-modules, with generators [S], [Q] and the relation 2[S] = [S] + [Q] (Cohn–Dicks, p. 412).
+    Both generators have rank 1, so S^N ≅ S^N ⊕ P forces P = 0. This refutes Theorem 7.11.7.
+  - *Lemma 7.11.3 for X = (x₁, x₂) and Σ′.* Suppose XT = (u, v) with T ∈ GL₂(S) and the nonzero entries right independent. The
+    entries generate S. If both are nonzero, then S² ≅ S, against IBN. If one is zero, the other is a unit, and Q ≅ S is free,
+    a contradiction.
+- **Counterexample to Exercise 7.11.12.** With R, S, Q as above, let S′ be the S-ring obtained by adjoining a universal isomorphism
+  Q ≅ S. By G. M. Bergman, *Coproducts and some universal ring constructions*, Trans. Amer. Math. Soc. 200 (1974) 33–88,
+  Theorem 5.2, every finitely generated projective S′-module is free of unique rank, so S′ is Hermite. Moreover M ⊗_S S′ ≠ 0 for
+  every nonzero S-module M. So a square matrix over S that is invertible over S′ is surjective over S, hence invertible
+  by weak finiteness. The matrices inverted by R → S′ are therefore those in Σ′, the localization is S, and Σ′ is not
+  factor-complete, by Cohn–Dicks, Theorem 1.
+- **Repair:** Cohn–Dicks, Theorem 1 (p. 411): for a semifir R and a set Σ of matrices over R, the following are equivalent: Σ is
+  factor-complete; every stably free left R_Σ-module is free of unique rank; R_Σ is a semifir. By their §3 (p. 415) the same holds with
+  "fir", "left fir" or "right fir" in place of "semifir".
+  - Not affected: Theorem 7.11.6 (localization preserves left hereditary rings, for any Σ) and Proposition 7.5.9(ii) (the embedding for
+    factor-inverting Σ).
+  - Two conclusions drawn from Theorem 7.11.7 remain true: k⟨X⟩_rat is a fir (Cohn–Dicks, Corollary 6 and p. 416), and
+    the group algebra of a free group over a field is a fir, Corollary 7.11.8 (Cohn–Dicks, p. 411).
+  - Exercise 7.11.12 holds when the homomorphism is onto (compare Exercise 7.11.7): complete the image of A, and lift the
+    completion.
+- **Lean:** none.
+- **Published errata / prior reports:** no erratum known. Cohn–Dicks (1976) give the correct theorem and the counterexample.
+  The notes to Chapter 7 name that paper as the source of Theorem 7.11.4. The previous edition, *Free Rings and their
+  Relations*, 2nd ed., Academic Press 1985, §7.10, has the lemma and the theorem correctly: Lemma 10.3 assumes that Σ is
+  factor-complete, and Theorem 10.4 (p. 457) says that R_Σ is a semifir if and only if Σ is factor-complete. The 2006 edition
+  rewrote both the statements and the proofs ("Clearly R_Σ′ = R_Σ so we may assume Σ to be factor-inverting"), so the change is
+  not a misprint.
+
+## P. M. Cohn, *The divisor group of a fir*, Publ. Sec. Mat. Univ. Autònoma Barcelona 26 (1982), no. 1, 131–163, Theorem 6.5 (proof on pp. 158–159)
+
+- **Result / Claim:** Theorem 6.5: "Let k⟨X⟩ be the free algebra on an infinite set X, let X′ be a subset of X with an infinite
+  complement in X, and denote be Σ = Σ(X′) the set of all full matrices over k⟨X⟩ totally coprime to X′, then the
+  localization k⟨X⟩_Σ is a fir." ("Totally coprime to X′": no factor is stably associated to an element of X′.) DaRT
+  relevance: `PROP_000093` (fir). Theorem 6.6 of the paper (a simple principal ideal domain) builds on it.
+- **Status:** true, proof repaired. The step that shows Σ(X′) to be factor-complete is invalid. The repair below is
+  informal, independently checked. Given Theorem 6.5, Theorem 6.6 was also re-proved informally, and it holds.
+- **Defect:** let C = AB ∈ Σ(X′) with A of size n × N, and let D be an (N−n) × N matrix of distinct letters of X∖X′ that do not
+  occur in A or B. Cohn must show that (A; D), that is A on top of D, has no factor stably associated to x ∈ X′. He supposes that
+  (A; D) = PTQ with T = x ∔ I_{N−1}, puts x = 0, and gets D = (0, P̄₂′)Q̄. "But this means that D ∈ ᴺ⁻ⁿRᴺ has inner rank at most
+  N−n−1, which is clearly false."
+  - The block P̄₂′ has size (N−n) × (N−1). So the factorization bounds the inner rank of D only by min(N−n, N−1) = N−n, which is the
+    true value. There is no contradiction.
+  - The argument never uses that C is totally coprime to X′, and without this the claim is false. For A = (x, 0),
+    B = (1, 0)ᵀ, C = x and D = (d₁, d₂), the matrix (A; D) = diag(x, 1)·[[1, 0], [d₁, d₂]] does have the factor x.
+- **Counterexample:** none; the statement is true.
+- **Repair:** *Lemma.* Let F₀ be a free algebra over a field k, p an atom of F₀, and C = AB a full matrix over F₀ with no factor
+  stably associated to p, where A is n × N, B is N × n and n < N. Let D be an (N−n) × N matrix of new letters and F = F₀ ∗ k⟨D⟩. Then (A; D) is
+  full over F and has no factor stably associated to p.
+  1. *A localization where p is not a unit.* Let Σ_p be the set of full matrices over F₀ without a factor stably associated to p, and let
+     Λ be the localization of F₀ at Σ_p. Σ_p is multiplicative and closed under square factors, so Λ embeds in the free field U
+     of F₀ (Cohn 2006, Proposition 7.5.9(ii)). The number of factors stably associated to p extends to an additive
+     ℤ-valued function on U∖{0} (Cohn 2006, Theorem 7.10.2). It is ≥ 0 on Λ∖{0} and equals 1 at p. So p is not a unit of the
+     domain Λ, and Λ/Λp ≠ 0.
+  2. *Making the complement free.* C is invertible over Λ. So the rows of A span a free direct summand of rank n of the left module Λᴺ,
+     with a finitely generated projective complement P, and U ⊗ P has rank N−n. Let Λ′ be the Λ-ring obtained by adjoining a universal
+     isomorphism P ≅ Λᴺ⁻ⁿ. By Bergman, *Modules over coproducts of rings* and *Coproducts and some universal ring constructions*,
+     Trans. Amer. Math. Soc. 200 (1974) 1–32 and 33–88 (Theorem 5.2 and its proof), every Λ-module M embeds in Λ′ ⊗ M, and every
+     finitely generated projective Λ′-module is Λ′ ⊗ M with M finitely generated projective over Λ.
+  3. *Λ′ is weakly finite and has UGN.* An isomorphism U ⊗ P ≅ Uᴺ⁻ⁿ gives a homomorphism Λ′ → U, so Λ′ has UGN. If
+     Λ′ʳ ≅ Λ′ʳ ⊕ (Λ′ ⊗ M) with M projective over Λ, then U ⊗ M = 0 by ranks. As M embeds in some Λˢ ⊆ Uˢ, M = 0.
+  4. *Evaluation.* Let D₀ be the matrix over Λ′ whose rows are a basis of the free complement Λ′ ⊗ P. Then (A; D₀) is invertible over
+     Λ′. Let ρ: F → Λ′ extend F₀ → Λ′ with ρ(D) = D₀. If (A; D) were not full, then (A; D₀) would contradict UGN. If (A; D) had a factor E
+     stably associated to p, then ρ(E) would be invertible by weak finiteness, and so p would be a unit of Λ′. Then
+     Λ′ ⊗ (Λ/Λp) = 0, so Λ/Λp = 0 by step 2. This contradicts step 1. ∎
+
+  *Theorem 6.5.* Let AB ∈ Σ(X′) with A, B rectangular. As X∖X′ is infinite, take the entries of D among its letters that do not occur
+  in A or B. The lemma, applied to each p ∈ X′, gives (A; D) ∈ Σ(X′). So Σ(X′) is factor-complete, and k⟨X⟩_Σ(X′) is a fir by Cohn–Dicks 1976,
+  Theorem 1 and §3 (see the previous entry).
+- **Lean:** none.
+- **Published errata / prior reports:** none known. Cohn, *The Rational Hull of a Semifir*, J. London Math. Soc. (2) 35 (1987) 263–275,
+  Lemma 5.1, proves a similar statement with a different argument, which does use the hypothesis on C. That proof was
+  not checked.
+
+### Downstream citations
+
+- P. M. Cohn, A. H. Schofield, *Two examples of principal ideal domains* (1985), quotes Theorem 6.6. That paper has defects of its own; see
+  its entry above.

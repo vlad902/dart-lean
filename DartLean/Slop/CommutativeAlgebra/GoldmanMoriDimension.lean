@@ -3,7 +3,6 @@ module
 public import DartLean.Slop.RingTheorems.T_101045
 public import DartLean.Slop.CommutativeAlgebra.GoldmanSemilocal
 public import DartLean.Slop.RingProperties.P_166.Def
-public import DartLean.Slop.ChainConditions.SemiNoetherianCommutative
 
 
 @[expose] public section
@@ -38,10 +37,6 @@ Divisorial ideals are spelled inside `R` as in `P_122` (`IsDivisorialIdeal`), an
   pick `x ∉ T n` with `(uR : x)` maximal.  Some `z ∈ P` has `x z ∉ T n` (else `x ∈ T (n+1)`), so
   `(uR : x z) = (uR : x)`.  With `r` least such that `u ∣ x zʳ` (`r ≥ 2`),
   `z^(r-1) ∈ (uR : x z) = (uR : x)` contradicts minimality of `r`.
-* `GoldmanMori.P_176_left`: a Goldman Mori domain is semi-Noetherian.  If `𝔪 N = N` for every
-  maximal ideal (finitely many by `T_101045`), then `Π N = N` for `Π` their product.  `Π ⊆ rad(uR)`
-  since every prime over `u` is maximal, so `N ⊆ u N`, and `N ⊆ u^(k+1) N` for every `k`.  A
-  nonzero `x ∈ N` divides some `uᵏ`, which forces `u` to be a unit.
 -/
 
 namespace GoldmanMori
@@ -247,66 +242,6 @@ theorem isHLocal {π : R} (hπ : π ≠ 0)
   refine ⟨fun I _ _ => hfin.subset fun m hm => hm.1, fun Q hQ hQ0 => ?_⟩
   have hQm := isMaximal_of_ne_bot hπ hP hwf hQ hQ0
   exact ⟨Q, ⟨hQm, le_rfl⟩, fun m ⟨hm, hQle⟩ => (hQm.eq_of_le hm.ne_top hQle).symm⟩
-
-/-- **A Goldman Mori domain is semi-Noetherian.** -/
-theorem P_176_left {u : R} (hu : u ≠ 0) (hdvd : ∀ b : R, b ≠ 0 → ∃ n : ℕ, b ∣ u ^ n)
-    (hwf : WellFoundedGT {I : Ideal R // I ≠ ⊥ ∧ IsDivisorialIdeal I}) : P_176.left R := by
-  classical
-  have hP : ∀ P : Ideal R, P.IsPrime → P ≠ ⊥ → u ∈ P := fun P hP hP0 =>
-    mem_of_isPrime_of_ne_bot_of_forall_dvd_pow hdvd hP hP0
-  refine P_176_of_forall_exists_maximal_mul_ne fun N hN => ?_
-  by_cases hunit : IsUnit u
-  · obtain ⟨m, hm⟩ := Ideal.exists_maximal R
-    have hm0 : m = ⊥ := by
-      by_contra hm0
-      exact hm.ne_top (Ideal.eq_top_of_isUnit_mem _ (hP m hm.isPrime hm0) hunit)
-    exact ⟨m, hm, by rw [hm0, Ideal.bot_mul]; exact hN.symm⟩
-  by_contra hall
-  push Not at hall
-  obtain ⟨s, hs⟩ : ∃ s : Finset (Ideal R), ∀ m, m ∈ s ↔ m.IsMaximal :=
-    ⟨(finite_maximal hu hP hwf).toFinset, fun m => by simp⟩
-  -- `(∏ 𝔪) N = N`
-  have hprodN : ∀ t ⊆ s, (∏ m ∈ t, m) * N = N := by
-    intro t
-    induction t using Finset.induction_on with
-    | empty => intro _; simp
-    | insert a t hat ih =>
-      intro hts
-      rw [Finset.prod_insert hat, mul_assoc, ih ((Finset.subset_insert a t).trans hts)]
-      exact hall a ((hs a).mp (hts (Finset.mem_insert_self a t)))
-  have hprodP : (∏ m ∈ s, m) ≤ (Ideal.span {u}).radical := by
-    rw [Ideal.radical_eq_sInf]
-    refine le_sInf fun J ⟨huJ, hJ⟩ => ?_
-    have hJ0 : J ≠ ⊥ := fun h => hu (by
-      have := huJ (Ideal.mem_span_singleton_self u)
-      rwa [h, Ideal.mem_bot] at this)
-    have hJs : J ∈ s := (hs J).mpr (isMaximal_of_ne_bot hu hP hwf hJ hJ0)
-    exact Ideal.prod_le_inf.trans (Finset.inf_le hJs)
-  obtain ⟨n, hn⟩ := exists_pow_radical_le hu hwf
-  have hpowN : ∀ k, (∏ m ∈ s, m) ^ k * N = N := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih => rw [pow_succ, mul_assoc, hprodN s le_rfl, ih]
-  have hNu : N ≤ Ideal.span {u} * N := by
-    calc N = (∏ m ∈ s, m) ^ n * N := (hpowN n).symm
-      _ ≤ Ideal.span {u} * N := Ideal.mul_mono ((Ideal.pow_right_mono hprodP n).trans hn) le_rfl
-  have hNk : ∀ k, N ≤ Ideal.span {u ^ k} * N := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      calc N ≤ Ideal.span {u ^ k} * N := ih
-        _ ≤ Ideal.span {u ^ k} * (Ideal.span {u} * N) := Ideal.mul_mono le_rfl hNu
-        _ = Ideal.span {u ^ (k + 1)} * N := by
-          rw [← mul_assoc, Ideal.span_singleton_mul_span_singleton, pow_succ]
-  obtain ⟨x, hxN, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hN
-  obtain ⟨k, c, hc⟩ := hdvd x hx0
-  obtain ⟨z, -, hz⟩ := Ideal.mem_span_singleton_mul.mp (hNk (k + 1) hxN)
-  apply hunit
-  refine IsUnit.of_mul_eq_one (z * c) (mul_left_cancel₀ (pow_ne_zero k hu) ?_)
-  rw [← hz] at hc
-  linear_combination -hc
 
 /-- **A Mori domain is Goldman iff it is semilocal of Krull dimension `≤ 1`.**  Forward:
 `krullDimLE_one` and `finite_maximal` (`T_101045`).  Backward needs no Mori hypothesis: any domain

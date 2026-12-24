@@ -100,14 +100,6 @@ theorem R_26_mem_jacobson_iff (X : R_26 prm) :
   rw [ring_jacobson_matrix, Ideal.mem_matrix]
   exact forall₂_congr fun i j => R_110_mem_jacobson_iff prm _
 
-/-- `Ring.jacobson (R_26 prm)` as a set (`R_26_mem_jacobson_iff`). -/
-@[dart_ring_fact]
-theorem R_26_jacobson_eq :
-    (Ring.jacobson (R_26 prm) : Set (R_26 prm)) = {X : R_26 prm | ∀ i j,
-      TrivSqZeroExt.fst (R_110EquivOpDual prm ((X : Matrix (Fin 2) (Fin 2) (R_110 prm)) i j)).unop
-        = 0} :=
-  Set.ext (R_26_mem_jacobson_iff prm)
-
 /-- **`SUB_11` (prime radical) for `RING_000026`**: `M₂(J(R_110))`, since `k` is a domain and
 `J(R_110)² = 0` (`MatrixRows.mem_primeRadical_iff_of_sq_ker`). -/
 theorem R_26_mem_primeRadical_iff (X : R_26 prm) :

@@ -16,7 +16,9 @@ solve the Ore equations.
   denominators are units.
 * `colon_kernel_of_leftRegular`, `colon_kernel_of_supported`: the same at a test.
 * `isUnit_of_leftRegular`, `isUnit_of_supported`: hence right-monic elements act invertibly in a
-  test under a regularity or support condition. -/
+  test under a regularity or support condition.
+* `exists_denominators`: the solutions of one Ore equation over a left FPF ring generate the unit left
+  ideal. -/
 
 namespace DartLean.BilateralFPF
 
@@ -318,5 +320,49 @@ theorem LeftOrder.colon_annihilator (o : LeftOrder R) (h79 : P_79.right R) (b s 
     (hu : IsUnit (o.f s)) (x : o.A)
     (hx : ∀ c ∈ oreColon (fun _ : Unit => b) (fun _ => s), o.f c * x = 0) : x = 0 :=
   oreColon_annihilator h79 o.f (Or.inl o.clears) _ _ (fun _ => hs) (fun _ => hu) x hx
+
+/-- **Solutions of an Ore equation over a left FPF ring.** For `s` regular, finitely many solutions
+`a dᵢ = s bᵢ` have `dᵢ`, `bᵢ` generating the unit left ideal: apply the FPF trace to the faithful
+module `R² / R (a, -s)`. -/
+theorem exists_denominators (hfpf : P_79.{u}.left R) (a s : R)
+    (hs : s ∈ nonZeroDivisors R) :
+    ∃ (n : ℕ) (d : Fin n → R), ∃ (b c k : Fin n → R),
+      (∀ i, a * d i = s * b i) ∧ (∑ i, (c i * d i + k i * b i)) = 1 := by
+  classical
+  have hsL := (mem_nonZeroDivisors_iff.mp hs).2
+  let K : Submodule R (R × R) := R ∙ ((a, -s) : R × R)
+  let q := K.mkQ
+  have hinj (r : R) (hr : q (r, 0) = 0) : r = 0 := by
+    obtain ⟨z, hz⟩ := Submodule.mem_span_singleton.mp ((Submodule.Quotient.mk_eq_zero K).mp hr)
+    have hzs : z * s = 0 := by simpa using congrArg Prod.snd hz
+    simpa [hsL z hzs] using (congrArg Prod.fst hz).symm
+  have hfaith : FaithfulSMul R ((R × R) ⧸ K) := ⟨fun {r₁ r₂} h => by
+    have h' := h (q (1, 0))
+    rw [← map_smul, ← map_smul, ← sub_eq_zero, ← map_sub] at h'
+    exact sub_eq_zero.mp (hinj _ (by simpa using h'))⟩
+  obtain ⟨n, f, hf⟩ := hfpf _ inferInstance hfaith
+  obtain ⟨w, hw⟩ := hf 1
+  let F (i : Fin n) : R × R →ₗ[R] R := f.comp ((LinearMap.single R _ i).comp q)
+  let d (i : Fin n) := F i (1, 0)
+  let b (i : Fin n) := F i (0, 1)
+  have hF (i : Fin n) (r t : R) : F i (r, t) = r * d i + t * b i := by
+    rw [show (r, t) = r • ((1, 0) : R × R) + t • ((0, 1) : R × R) by simp,
+      map_add, map_smul, map_smul]
+    rfl
+  have hab (i : Fin n) : a * d i = s * b i := by
+    have hzero : q (a, -s) = 0 :=
+      (Submodule.Quotient.mk_eq_zero K).mpr (Submodule.mem_span_singleton_self _)
+    have hi := hF i a (-s)
+    have hFi : F i (a, -s) = 0 := by simp [F, hzero]
+    rw [hFi, neg_mul, ← sub_eq_add_neg] at hi
+    exact sub_eq_zero.mp hi.symm
+  choose p hp using fun i => Submodule.mkQ_surjective K (w i)
+  refine ⟨n, d, b, fun i => (p i).1, fun i => (p i).2, hab, ?_⟩
+  calc
+    _ = ∑ i, f (Pi.single i (w i)) := Finset.sum_congr rfl fun i _ => by
+      rw [← hF i]
+      change f (Pi.single i (q (p i))) = _
+      rw [hp i]
+    _ = 1 := by rw [← map_sum, Finset.univ_sum_single, hw]
 
 end DartLean.CrossedFPFOre

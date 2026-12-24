@@ -225,21 +225,6 @@ theorem R_44_nilpotents_eq : nilpotents R_44 = R_44.J := by
   obtain ⟨n, hn⟩ := hx
   exact not_isUnit_zero (hn ▸ (R_44.isUnit_iff.mpr hxJ).pow n)
 
-/-- **DART's `SUBSET_000009`**: `Zero divisors = S`. -/
-@[dart_ring_fact]
-theorem R_44_zeroDivisors_eq : zeroDivisors R_44 = R_44.J := by
-  ext x
-  constructor
-  · intro hx
-    by_contra hxJ
-    exact hx (IsUnit.mem_nonZeroDivisors (R_44.isUnit_iff.mpr hxJ))
-  · intro hx hmem
-    obtain ⟨m, hm⟩ := R_44.isNilpotent_of_mem_J hx
-    have hzero : (0 : R_44) ∈ nonZeroDivisors R_44 := by
-      have hp : x ^ m ∈ nonZeroDivisors R_44 := pow_mem hmem m
-      rwa [hm] at hp
-    exact one_ne_zero ((mem_nonZeroDivisors_iff.mp hzero).2 1 (mul_zero 1))
-
 /-- **DART's `SUBSET_000008` (left socle) for `RING_000044`**: the left socle is exactly the set of
 elements of `S` that are nonzero only on the top row. -/
 @[dart_ring_fact]

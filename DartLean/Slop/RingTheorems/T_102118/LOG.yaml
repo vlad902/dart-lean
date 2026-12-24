@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,176)
+hyps: ring_deduced("has",0,122) AND ring_dim_deduced("1",0,1)
+readable: ring is Mori domain AND has Krull dimension (classical) 1 ===> ring is semi-Noetherian on the left
+symmetric: false
+variety: 0

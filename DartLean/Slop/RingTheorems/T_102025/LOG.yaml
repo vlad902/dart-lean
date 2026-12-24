@@ -1,0 +1,7 @@
+active: true
+citation: []
+concs: ring_deduced("has",0,34) AND ring_deduced("has",0,45)
+hyps: ring_deduced("has",3,96) AND ring_dim_deduced("0",0,1)
+readable: ring is quasi-duo on the right AND has Krull dimension (classical) 0 <==> ring is 2-primal AND ring is strongly $\pi$-regular
+symmetric: false
+variety: 1

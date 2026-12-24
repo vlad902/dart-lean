@@ -1,0 +1,8 @@
+active: true
+citation: []
+concs: ring_deduced("has",2,101)
+hyps: ring_deduced("has",2,73) AND ring_deduced("has",2,100) AND ring_deduced("has",0,178)
+readable: ring is nonsingular on the left AND ring is nonzero socle on the left AND ring is
+  subdirectly irreducible ===> ring is essential socle on the left
+symmetric: false
+variety: 0
