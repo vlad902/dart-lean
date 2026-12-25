@@ -27,7 +27,7 @@ What is proved here:
 
 DART's other recorded subsets for this ring (both singular ideals, both socles) it marks as
 *derived* from nonsingularity/socle properties, so they are not restated here.  Its recorded
-Krull dimension `≥ 𝔠` is `DartLean/Slop/Rings/R_37/EntireKrullDim.lean`; its recorded weak global
+Krull dimension `≥ 𝔠` is derived by the closure as `⊤`; its recorded weak global
 dimension `1` is in `DartLean/Slop/Rings/R_37/Dimension.lean`.
 -/
 

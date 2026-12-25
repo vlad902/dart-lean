@@ -16,7 +16,7 @@ public import DartLean.Slop.RingProperties.P_27.Def
 public import DartLean.Slop.RingProperties.P_6.Def
 public import DartLean.Slop.Rings.R_37.Subsets
 public import DartLean.Slop.Rings.R_37.EntireBezout
-public import DartLean.Slop.Rings.R_37.EntireKrullDim
+public import DartLean.Slop.Rings.R_37.EntireOrder
 public import Mathlib.Tactic.ENatToNat
 
 @[expose] public section
@@ -114,7 +114,7 @@ generate `H` (Wedderburn/Helmer, `R_37.exists_bezout_of_no_common_zero`) — con
 `f_A, q, a ∈ M₁` resp. `f_B, b ∈ M₂`.
 
 Since `dim H = ∞` there is a nonzero non-maximal prime `P` (the growth-rate primes of
-`DartLean/Slop/Rings/R_37/EntireKrullDim.lean`), and then `P ⊊ M` = the intersection of the maximal ideals
+`DartLean/Slop/Rings/R_37/EntireOrder.lean`), and then `P ⊊ M` = the intersection of the maximal ideals
 over `P`, so `H` is not Jacobson. -/
 
 namespace R_37
@@ -259,7 +259,7 @@ DaRT argues with an ultrafilter construction showing that
 no saturated chain joins two particular primes.  In the pair-local reading that `P_131`
 formalizes (see `DartLean/Slop/RingProperties/P_131/Def.lean`) much less is needed, exactly as
 for `ℝ[x₁, x₂, …]` (`Slop/Rings/R_88/P_131.lean`): the growth-rate primes
-`⋯ ⊊ I₃ ⊊ I₂ ⊊ I₁` of `DartLean/Slop/Rings/R_37/EntireKrullDim.lean` give chains
+`⋯ ⊊ I₃ ⊊ I₂ ⊊ I₁` of `DartLean/Slop/Rings/R_37/EntireOrder.lean` give chains
 `(0) ⊊ I_{N+1} ⊊ I_N ⊊ ⋯ ⊊ I₁` of every length between the fixed pair `((0), I₁)`, and a catenary
 order bounds such chains (`not_isCatenaryOrder_of_unbounded_chains`). -/
 

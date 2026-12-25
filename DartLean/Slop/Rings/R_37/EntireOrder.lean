@@ -12,28 +12,21 @@ namespace DartLean
 open Filter
 
 /-!
-# The ring of entire functions has infinite Krull dimension
+# Vanishing-order profiles of entire functions
 
-`R_37` (`DartLean/Slop/Rings/R_37/Def.lean`) is the ring of entire functions `ℂ → ℂ`.  DART
-records its Krull dimension (`DIM_000001`) as `≥ 𝔠`; in this repo such a cell is stated as
-`ringKrullDim R = ⊤`.  That the dimension is infinite is classical — Henriksen, *On the prime
-ideals of the ring of entire functions*, Pacific J. Math. **3** (1953), 711–720, and *On the
-ideal structure of the ring of entire functions*, Pacific J. Math. **2** (1952), 179–184; the
-true value is in fact at least `2 ^ 𝔠`.
+For the ring `R_37` of entire functions `ℂ → ℂ`, the vanishing orders at the sample points `n + 1`
+give an `ℕ`-indexed family of valuations `entireOrder f n = analyticOrderAt f (n + 1)`.  Every
+growth profile `n ↦ n ^ k` is realized (`exists_entireOrder_pow`), by Weierstrass' factorization
+theorem in the form `exists_entire_prescribed_orders`
+(`DartLean/Slop/Rings/R_37/WeierstrassProduct.lean`): the sample points are distinct and escape to
+infinity.
 
-The proof here is the standard one, packaged through the abstract criterion
-`ringKrullDim_eq_top_of_orderValuation` (`DartLean/Slop/Dimension/KrullDimTopOfOrderValuation.lean`):
-
-* the family of vanishing orders at the sample points `zₙ = n + 1` gives an `ℕ`-indexed family
-  of valuations `entireOrder f n = analyticOrderAt f (n + 1)` on `R_37`;
-* a free ultrafilter on `ℕ` (the `Filter.hyperfilter`) turns the growth-rate comparison of these
-  order profiles into a strictly decreasing chain of prime ideals — this is all done inside the
-  criterion;
-* the only analytic input is that *every* order profile is realized, which is Weierstrass'
-  factorization theorem in the form `exists_entire_prescribed_orders`
-  (`DartLean/Slop/Rings/R_37/WeierstrassProduct.lean`): the sample points `n + 1` are distinct and escape
-  to infinity, so any prescription of multiplicities at them — here `n ↦ n ^ k` — is the divisor
-  of some entire function.
+These are the inputs to the growth-rate primes `orderIdeal`
+(`DartLean/Slop/Dimension/KrullDimTopOfOrderValuation.lean`), an infinite strictly decreasing chain
+of primes of `R_37`, which `DartLean/Slop/Rings/R_37/Properties.lean` uses.  The construction is
+Henriksen's: *On the prime ideals of the ring of entire functions*, Pacific J. Math. **3** (1953),
+711–720, and *On the ideal structure of the ring of entire functions*, Pacific J. Math. **2**
+(1952), 179–184.
 -/
 
 /-- The order profile of an entire function, sampled at the points `1, 2, 3, …`:
@@ -82,12 +75,5 @@ theorem exists_entireOrder_pow (k : ℕ) :
   obtain ⟨f, hf, -, hord⟩ := exists_entire_prescribed_orders (fun n : ℕ => (n : ℂ) + 1)
     entireSample_injective entireSample_tendsto (fun n => n ^ k)
   exact ⟨⟨f, hf⟩, fun n => hord n⟩
-
-/-- **The ring of entire functions has infinite Krull dimension.**  Classical (Henriksen 1952,
-1953); proved here from the order valuations at the integers `1, 2, 3, …`, a free ultrafilter on
-`ℕ`, and Weierstrass factorization. -/
-theorem ringKrullDim_R_37_eq_top : ringKrullDim R_37 = ⊤ :=
-  ringKrullDim_eq_top_of_orderValuation entireOrder entireOrder_one entireOrder_zero
-    entireOrder_mul le_entireOrder_add exists_entireOrder_pow
 
 end DartLean

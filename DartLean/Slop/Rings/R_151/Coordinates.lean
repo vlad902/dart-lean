@@ -80,35 +80,15 @@ theorem prod_mul_snd (x y : AB) : (x * y).2 = x.2 * y.2 := rfl
 theorem inf_mul_apply (f g : InfiniteAdeleRing ℚ) (w : InfinitePlace ℚ) :
     (f * g) w = f w * g w := rfl
 
-theorem finIdem_isIdempotentElem (v : HeightOneSpectrum ℤ) : IsIdempotentElem (finIdem v) := by
-  refine Prod.ext (by simp []) ?_
-  rw [prod_mul_snd, finIdem_snd, mul_fsingle, fsingle_same, one_mul]
-
 theorem finIdem_ne_zero (v : HeightOneSpectrum ℤ) : finIdem v ≠ 0 := by
   intro h
   exact one_ne_zero (fsingle_eq_zero_iff.mp (congrArg Prod.snd h))
-
-theorem infIdem_isIdempotentElem (v : InfinitePlace ℚ) : IsIdempotentElem (infIdem v) := by
-  refine Prod.ext ?_ (by simp [])
-  rw [prod_mul_fst, infIdem_fst]
-  funext w
-  rw [inf_mul_apply]
-  rcases eq_or_ne w v with rfl | h
-  · rw [Pi.single_eq_same, one_mul]
-  · rw [Pi.single_eq_of_ne h, mul_zero]
 
 theorem infIdem_ne_zero (v : InfinitePlace ℚ) : infIdem v ≠ 0 := by
   intro h
   have h2 : (infIdem v).1 v = (0 : AB).1 v := by rw [h]
   rw [infIdem_fst, Pi.single_eq_same] at h2
   exact one_ne_zero h2
-
-/-- Orthogonality of the finite-place idempotents. -/
-theorem finIdem_mul_of_ne {v w : HeightOneSpectrum ℤ} (h : v ≠ w) :
-    finIdem v * finIdem w = 0 := by
-  refine Prod.ext (by simp []) ?_
-  rw [prod_mul_snd, finIdem_snd, finIdem_snd, mul_fsingle, fsingle_of_ne (Ne.symm h), zero_mul]
-  exact fsingle_eq_zero_iff.mpr rfl
 
 /-- **Every nonzero adele can be multiplied into a coordinate idempotent.** -/
 theorem exists_mul_eq_coordIdem {x : AB} (hx : x ≠ 0) :
