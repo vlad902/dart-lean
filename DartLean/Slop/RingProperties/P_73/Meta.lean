@@ -18,15 +18,15 @@ namespace DartLean
 DART records exactly four positive metaproperties for `PROP_000073`: Morita invariance (`MP_1`),
 matrix-stability (`MP_2`), the full-idempotent corner (`MP_8`), and polynomial extensions
 (`MP_12`). All four are true, standard facts (Lam, *Lectures on Modules and Rings*, GTM 189), and
-**all four are proved here**:
+**all four are established here**:
 
 * `MP_2_P_73` is proved *directly*, with no Morita theory: `Z(Mₙ(R)) = Mₙ(Z(R))` (Lam (7.6)(4)),
   by testing essentiality of `l(a)` against `P73.columnIdeal K k`, the left ideal of matrices
   supported in column `k` with entries in a nonzero left ideal `K ≤ R`.
 * `MP_8_P_73` is the full-idempotent corner, via `Corner.essentialIn_spanIdeal_of_essential`
   (`DartLean/Slop/Matrix/CornerMorita.lean`) and the `Re ⊕ R(1-e)` splitting.
-* `MP_1_P_73` is then `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) — exactly Lam's
-  Corollary (18.35) route.
+* `MP_1` is then `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) — exactly Lam's
+  Corollary (18.35) route (derived by the closure).
 * `MP_12` (Lam's Example (7.14e), attributed to Shock) is a genuinely separate polynomial-ring
   argument (it is *not* a formal consequence of `MP_1`); see `polynomialIdeal` and `MP_12_P_73`.
 
@@ -157,17 +157,6 @@ theorem MP_8_P_73 : MP_8 P_73 := by
   have hfinal : IsEssentialIn (leftAnnihilator ({y.val} : Set R)) ⊤ :=
     hstep3.mono_left (sup_le inf_le_left hcomp) le_top
   exact Subtype.ext (hR y.val (isEssentialIn_top_iff.mp hfinal))
-
-/-- **Morita invariance.** Lam, *Lectures on Modules and Rings* (GTM 189), p. 482 (the paragraph
-before Corollary (18.6)), lists "right nonsingular" explicitly among the properties that are
-Morita invariant, and Exercise 18.2 (p. 492) asks the reader to show it directly ("...deduce that
-`R` being right nonsingular is a Morita invariant property").
-
-`MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) reduces this to `MP_2_P_73` (matrix rings,
-proved directly above) plus `MP_8_P_73` (full-idempotent corners), which is exactly Lam's
-Corollary (18.35) route. -/
-@[dart_metaproperty]
-theorem MP_1_P_73 : MP_1 P_73 := MP_1_of_MP_2_and_MP_8 MP_2_P_73 MP_8_P_73
 
 /-! ### Polynomial extensions (`MP_12`)
 

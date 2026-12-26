@@ -80,10 +80,4 @@ theorem MP_8_P_178 : MP_8 P_178 := by
     have hle := f.symm.monotone (hmin _ hJ')
     rwa [f.symm_apply_apply] at hle
 
-/-- **`MP_1` (Morita invariance) for `PROP_000178`** — a free consequence of DART's own recorded
-`MP_2` together with the new `MP_8_P_178`, via `MP_1 ↔ MP_2 ∧ MP_8`.  DART records nothing for
-`METAPROP_000001`/`PROP_000178`. -/
-@[dart_metaproperty]
-theorem MP_1_P_178 : MP_1 P_178 := MP_1_of_MP_2_and_MP_8 MP_2_P_178 MP_8_P_178
-
 end DartLean

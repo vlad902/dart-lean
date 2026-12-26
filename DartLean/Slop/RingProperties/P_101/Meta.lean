@@ -165,9 +165,4 @@ theorem MP_2_P_101 : MP_2.{u} P_101 := by
   rw [Corner.spanIdeal_socle he hfull] at h1
   exact MatrixSocle.isEssential_socle_of_isEssentialIn (⟨0, hn⟩ : Fin n) h1
 
-/-- **`MP_1` for `PROP_000101` (essential socle)** — DART-unrecorded.
-Free from `MP_2_P_101` and `MP_8_P_101`. -/
-@[dart_metaproperty]
-theorem MP_1_P_101 : MP_1.{u} P_101 := MP_1_of_MP_2_and_MP_8 MP_2_P_101 MP_8_P_101
-
 end DartLean

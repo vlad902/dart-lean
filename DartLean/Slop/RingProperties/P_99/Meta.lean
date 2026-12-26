@@ -193,11 +193,6 @@ theorem MP_2_P_99 : MP_2.{u} P_99 := by
   rw [Corner.spanIdeal_socle he hfull] at h1
   exact MatrixSocle.fg_socle_of_fg_inf (⟨0, hn⟩ : Fin n) h1
 
-/-- **`MP_1` for `PROP_000099` (finitely generated socle)** — DART-unrecorded.
-Free from `MP_2_P_99` and `MP_8_P_99`. -/
-@[dart_metaproperty]
-theorem MP_1_P_99 : MP_1.{u} P_99 := MP_1_of_MP_2_and_MP_8 MP_2_P_99 MP_8_P_99
-
 /-! ## Products (`MP_5` / `MP_6`): the classic finite/infinite split
 
 DART-unrecorded (`METAPROP_000005`/`METAPROP_000006` have no record for `PROP_000099`).

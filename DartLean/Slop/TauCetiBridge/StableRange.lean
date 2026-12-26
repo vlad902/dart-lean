@@ -9,8 +9,8 @@ public import DartLean.RingMetaProperty
 
 * `P_27_iff_hasStableRangeLE_one`: `P_27` is TauCeti's `HasStableRangeLE · 1`.
 * `isStableRange1_iff_tc`: the same for the standalone `IsStableRange1` predicate.
-* `MP_6_P_27`, `MP_5_P_27`: stable range 1 passes to arbitrary/finite products, one-liners from
-  `TauCeti.hasStableRangeLE_pi_iff`.
+* `MP_6_P_27`: stable range 1 passes to arbitrary products, a one-liner from
+  `TauCeti.hasStableRangeLE_pi_iff` (and `MP_5` then follows in the closure).
 -/
 
 universe u
@@ -47,9 +47,5 @@ theorem MP_6_P_27 : MP_6.{u} P_27 := by
   refine (P_27_iff_hasStableRangeLE_one (∀ i, R i)).mpr ?_
   rw [TauCeti.hasStableRangeLE_pi_iff]
   exact fun i ↦ (P_27_iff_hasStableRangeLE_one (R i)).mp (h i)
-
-/-- **`MP_5` is TRUE for `P_27`**, a free specialization of `MP_6_P_27`. -/
-@[dart_metaproperty]
-theorem MP_5_P_27 : MP_5.{u} P_27 := MP_5_of_MP_6 MP_6_P_27
 
 end DartLean

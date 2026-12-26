@@ -28,8 +28,8 @@ All three are true, standard consequences of "finite uniform dimension is Morita
 (T. Y. Lam, *Lectures on Modules and Rings*, GTM 189, Exercise 18.6), and **all three are proved
 here**: `MP_8_P_85` via `Corner.disjoint_spanIdeal_of_disjoint`, `MP_2_P_85` by
 running the same corner equivalence backwards at the full idempotent `E_{i₀i₀}` of `Mₙ(R)`, and
-`MP_1_P_85` from the two of them through `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) —
-Lam's Corollary (18.35) route.
+`MP_1` from the two of them through `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) —
+Lam's Corollary (18.35) route (derived by the closure).
 
 **`MP_7 P_85` (arbitrary, non-full idempotent corner) is REFUTED.** Finite
 uniform dimension does not pass to `eRe` for a general idempotent: `R = [[E, E],[0, k⟨x,y⟩]]`
@@ -110,16 +110,6 @@ theorem MP_8_P_85 : MP_8 P_85 := by
       (⨆ j, ⨆ (_ : j ≠ n), f j) hd
     refine hd2.mono_right (iSup_le fun j => iSup_le fun hj => ?_)
     exact Corner.spanIdeal_mono idem (le_iSup₂ (f := fun j (_ : j ≠ n) => f j) j hj)
-
-/-- **Morita invariance.** Lam, *Lectures on Modules and Rings*, §18 Exercise 6 (numbered 18.6):
-*"Show that `u.dim R_R < ∞` is a Morita invariant property."* (DART's own citation for
-`METAPROP_000001`/`PROP_000085`, `CITE_000586`, points to the worked solution in Lam's companion
-*Exercises in Modules and Rings*, Exercise 18.6, p. 360.)
-
-`MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) reduces this to `MP_2_P_85` (matrix rings)
-plus `MP_8_P_85` (full-idempotent corners) — Lam's Corollary (18.35) route. -/
-@[dart_metaproperty]
-theorem MP_1_P_85 : MP_1 P_85 := MP_1_of_MP_2_and_MP_8 MP_2_P_85 MP_8_P_85
 
 /-! ### Products (`MP_5` true, `MP_6` false)
 

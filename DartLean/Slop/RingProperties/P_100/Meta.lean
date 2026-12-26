@@ -126,9 +126,4 @@ theorem MP_2_P_100 : MP_2.{u} P_100 := by
   intro hc
   exact h1 (by rw [hc, bot_inf_eq])
 
-/-- **`MP_1` for `PROP_000100` (nonzero socle)** — DART-unrecorded.
-Free from `MP_2_P_100` and `MP_8_P_100`. -/
-@[dart_metaproperty]
-theorem MP_1_P_100 : MP_1.{u} P_100 := MP_1_of_MP_2_and_MP_8 MP_2_P_100 MP_8_P_100
-
 end DartLean

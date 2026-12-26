@@ -347,10 +347,4 @@ theorem MP_2_P_78 : MP_2 P_78 := by
   intro R _ n hn hR
   exact ⟨MP_2_P_80 n hn hR.1, P78.finitelyCogenerated_matrix hn hR.2⟩
 
-/-- **`MP_1` is TRUE for `P_78`**: pseudo-Frobenius rings are Morita invariant.  Formal
-consequence of `MP_2_P_78` and `MP_8_P_78` via `MP_1_of_MP_2_and_MP_8`
-(`DartLean/Slop/Matrix/Morita.lean`).  Nicholson–Yousif, CUP Tracts **158**, §1.5. -/
-@[dart_metaproperty]
-theorem MP_1_P_78 : MP_1 P_78 := MP_1_of_MP_2_and_MP_8 MP_2_P_78 MP_8_P_78
-
 end DartLean

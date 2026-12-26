@@ -89,10 +89,4 @@ theorem MP_9_P_87 : MP_9 P_87 := by
   have : TauCeti.IsCoherentRing R := (P_87_iff R).mpr h
   exact (P_87_iff _).mp (TauCeti.IsCoherentRing.localization S)
 
-/-- **Morita invariance.**  `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`) reduces this to
-`MP_2_P_87` (matrix rings) plus `MP_8_P_87` (full-idempotent corners) — Lam's Corollary (18.35)
-route, the same one used for `P_70`/`P_71`/`P_80`. -/
-@[dart_metaproperty]
-theorem MP_1_P_87 : MP_1 P_87 := MP_1_of_MP_2_and_MP_8 MP_2_P_87 MP_8_P_87
-
 end DartLean

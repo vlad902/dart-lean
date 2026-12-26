@@ -132,15 +132,6 @@ theorem MP_8_P_3 : MP_8 P_3 := by
       subst this
       exact J.zero_mem
 
-/-- **Morita invariance.** Free from `MP_2_P_3`/`MP_8_P_3` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`).
-
-This is the fact `Mathlib.RingTheory.Morita.Basic` lists in its `## TODO` section as "If `R ≈ S`,
-then `R` is simple iff `S` is simple". -/
-@[dart_metaproperty]
-theorem MP_1_P_3 : MP_1 P_3 := MP_1_of_MP_2_and_MP_8 MP_2_P_3 MP_8_P_3
-
 /-- **The center.**  DART-unrecorded (`METAPROP_000010` has no record for `PROP_000003`).
 
 The center of a simple ring is a field (`IsSimpleRing.isField_center`, the classical fact behind

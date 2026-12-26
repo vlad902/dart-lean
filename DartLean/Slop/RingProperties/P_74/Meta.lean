@@ -261,12 +261,6 @@ theorem MP_8_P_74 : MP_8 P_74 := by
   have hIsSimpleModule : IsSimpleModule idem.Corner (P74Corner.eRange (M := M) idem) := ⟨⟩
   exact ⟨P74Corner.eRange (M := M) idem, inferInstance, inferInstance, hIsSimpleModule, hFaithful⟩
 
-/-- **Morita invariance.** Free from `MP_2_P_74`/`MP_8_P_74` via `DartLean.Morita`'s generic
-`MP_1_of_MP_2_and_MP_8` bridge (Lam's Theorem 18.33: every ring Morita equivalent to `R` is a
-full-idempotent corner of a matrix ring over `R`). -/
-@[dart_metaproperty]
-theorem MP_1_P_74 : MP_1 P_74 := MP_1_of_MP_2_and_MP_8 MP_2_P_74 MP_8_P_74
-
 theorem P_74_qWitness : P_74.left QWitness.{u} := by
   dsimp [P_74]
   exact ⟨QWitness.{u}, inferInstance, inferInstance, inferInstance, inferInstance⟩

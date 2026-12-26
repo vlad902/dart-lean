@@ -96,16 +96,6 @@ theorem MP_2_P_4 : MP_2 P_4 := by
   have := hart
   exact ⟨inferInstance, inferInstance⟩
 
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000004`).
-
-Free from `MP_2_P_4` and `MP_8_P_4` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`.  This recovers the classical Wedderburn–Artin statement that the simple Artinian
-rings form a Morita-invariant class. -/
-@[dart_metaproperty]
-theorem MP_1_P_4 : MP_1 P_4 := MP_1_of_MP_2_and_MP_8 MP_2_P_4 MP_8_P_4
-
 /-! ### Quotient rings (`MP_4`) -/
 
 /-- **Quotients.**  DART-unrecorded (`METAPROP_000004` has no record for `PROP_000004`).

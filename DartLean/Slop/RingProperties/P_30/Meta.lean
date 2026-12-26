@@ -83,15 +83,6 @@ theorem MP_2_P_30 : MP_2 P_30 := by
   exact RingEquiv.isArtinianRing (R := Matrix (Fin n) (Fin n) (R ⧸ Ring.jacobson R))
     (matrixQuotJacobsonEquiv (R := R) (n := Fin n)).symm
 
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000030`).
-
-Free from `MP_2_P_30` and `MP_8_P_30` via the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`): a ring Morita equivalent to `R` is isomorphic to a *full* corner of
-some `Mₙ(R)`. -/
-@[dart_metaproperty]
-theorem MP_1_P_30 : MP_1 P_30 := MP_1_of_MP_2_and_MP_8 MP_2_P_30 MP_8_P_30
-
 /-- **Quotient rings** (`MP_4`) — **TRUE**.  DART-unrecorded (`METAPROP_000004` has no record for
 `PROP_000030`).
 

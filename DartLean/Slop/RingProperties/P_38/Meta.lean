@@ -121,15 +121,6 @@ theorem MP_2_P_38 : MP_2 P_38 := by
   · exact Or.inl (by rw [h0, map_zero])
   · exact Or.inr (by rw [h1, map_one])
 
-/-- **Morita invariance** (`MP_1`).  DART-unrecorded (`METAPROP_000001` has no record for
-`PROP_000038`).
-
-Free from `MP_2_P_38` and `MP_8_P_38` through the generic `MP_1_of_MP_2_and_MP_8` bridge
-(`DartLean/Slop/Matrix/Morita.lean`).  Both halves are really the single classical fact that Morita
-equivalent rings have isomorphic centres. -/
-@[dart_metaproperty]
-theorem MP_1_P_38 : MP_1 P_38 := MP_1_of_MP_2_and_MP_8 MP_2_P_38 MP_8_P_38
-
 /-! ### Polynomial and power series rings (`MP_12`/`MP_14`) — **both true**
 
 DART-unrecorded (`METAPROP_000012`/`METAPROP_000014` have no record for `PROP_000038`).

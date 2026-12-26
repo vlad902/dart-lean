@@ -158,7 +158,7 @@ universe u
 /-! ### `RING_000172` is left and right primitive (`PROP_000074`)
 
 `R_172` is Morita equivalent to `R_171` (`RR_24`), left primitivity is Morita invariant
-(`MP_1_P_74`), and `R_171` is left and right primitive (`P_74_left_R_171`, `P_74_right_R_171`). -/
+(`MP_1`), and `R_171` is left and right primitive (`P_74_left_R_171`, `P_74_right_R_171`). -/
 
 end
 

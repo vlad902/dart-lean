@@ -74,9 +74,4 @@ theorem MP_2_P_103 : MP_2.{u} P_103 := by
   intro R _ n hn hR
   exact P78.finitelyCogenerated_matrix hn hR
 
-/-- **`MP_1` is TRUE for `P_103`**: finite cogeneration is Morita invariant.  Formal consequence
-of `MP_2_P_103` and `MP_8_P_103` via `MP_1_of_MP_2_and_MP_8` (`DartLean/Slop/Matrix/Morita.lean`). -/
-@[dart_metaproperty]
-theorem MP_1_P_103 : MP_1 P_103 := MP_1_of_MP_2_and_MP_8 MP_2_P_103 MP_8_P_103
-
 end DartLean
