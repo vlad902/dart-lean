@@ -6,6 +6,8 @@ public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingProperties.P_89.Meta
 public import DartLean.Slop.RingTheorems.T_7
 public import DartLean.Slop.RingTheorems.T_116
+public import DartLean.Slop.Localization.NonOreDomain
+public import DartLean.Slop.Rings.R_165.Properties
 public import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
@@ -23,7 +25,7 @@ For a division ring `E` and a subring `ι : B ↪ E`, the triangular ring
 
 The corner `E₂₂ T E₂₂ ≅ B` (`Triangular.cornerOf_B`) can be anything embeddable in a division
 ring, e.g. the free algebra `ℚ⟨x, y⟩` (`RING_000165`), which is not left Goldie.  This is the
-witness for `¬ MP_7 P_86`.
+witness for `¬ MP_7 P_86`; `R_100003 prm` is this ring over such an `E`.
 -/
 
 @[expose] public section
@@ -94,5 +96,30 @@ theorem P_86_left (hι : Function.Injective ι) : P_86.left (Triangular E B E) :
     rw [hsmul]; exact mul_ne_zero hx ((map_ne_zero_iff ι hι).mpr hb)⟩
 
 end R_100003
+
+/-- The parameters of `R_100003`: a division ring `E` containing `ℚ⟨x, y⟩`. -/
+structure R_100003.Param where
+  E : Type
+  [divisionRing : DivisionRing E]
+  ι : R_165 →+* E
+  injective : Function.Injective ι
+
+attribute [instance] R_100003.Param.divisionRing
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100003.Param.nonempty : Nonempty R_100003.Param := by
+  obtain ⟨K, _, hK⟩ := NonOreDomain.exists_divisionRing_subringOf_freeAlgebra ℚ (Fin 2)
+  obtain ⟨ι, hι⟩ := (show SubringOf R_165 K from hK)
+  exact ⟨⟨K, ι, hι⟩⟩
+
+/-- `ℚ⟨x, y⟩` acts on the right of `E` through `ι`. -/
+instance (prm : R_100003.Param) : Module R_165ᵐᵒᵖ prm.E :=
+  Module.compHom prm.E (RingHom.op prm.ι)
+
+instance (prm : R_100003.Param) : SMulCommClass prm.E R_165ᵐᵒᵖ prm.E :=
+  ⟨fun a b x => (mul_assoc a x (prm.ι b.unop)).symm⟩
+
+/-- **R_100003**: the triangular ring `[[E, E], [0, ℚ⟨x, y⟩]]`. -/
+abbrev R_100003 (prm : R_100003.Param) : Type := Triangular prm.E R_165 prm.E
 
 end DartLean

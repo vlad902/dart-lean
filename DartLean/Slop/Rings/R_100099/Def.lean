@@ -13,8 +13,8 @@ public import Mathlib.RingTheory.IntegralClosure.IntegrallyClosed
 
 This file formalizes the counterexample refuting `MP_14` for `P_137` (Nagata's N-1): the valuation
 domain `V = R_100099.V` of `DartLean/Slop/Rings/R_100099/ColexHahnValuationRing.lean` is integrally closed (hence
-trivially N-1), but the integral closure of `A := V⟦X⟧` in `Frac A` is **not** a finite
-`A`-module.
+trivially N-1), but the integral closure of `R_100099 = V⟦X⟧` in its fraction field
+is **not** a finite module.
 
 ## The escaping elements
 
@@ -28,18 +28,18 @@ satisfies `wₘ² = bₘ² + X`.  Its `dₘ`-multiple
 
 has **all** coefficients in `V`, because `ε_{m+1} + k·εₘ > 0` for every `k : ℤ` in the
 colexicographic order (`R_100099.eps_succ_add_zsmul_pos`).  So `w̃ₘ` is an honest element of
-`A = V⟦X⟧` and
+`R_100099 = V⟦X⟧` and
 
   `w̃ₘ² = C(dₘ²)·(C(bₘ²) + X)`      (`R_100099.wt_sq`)
 
 which is Chu–Vandermonde `Σ_{i+j=n} (1/2 choose i)(1/2 choose j) = (1 choose n)`
 (`Ring.add_choose_eq`) written out coefficientwise.  Consequently
-`wₘ := w̃ₘ / C(dₘ) ∈ Frac A` is a square root of `C(bₘ²) + X`, hence integral over `A`.
+`wₘ := w̃ₘ / C(dₘ) ∈ Frac A` is a square root of `C(bₘ²) + X`, hence integral over `R_100099`.
 
 ## The refutation
 
 If the integral closure `T` were a finite `A`-module, a common denominator `c ≠ 0` would satisfy
-`c·wₘ ∈ A` for every `m`, i.e. `c·w̃ₘ = C(dₘ)·a` in `A`.  Taking `j₀ := ord c` and
+`c·wₘ ∈ R_100099` for every `m`, i.e. `c·w̃ₘ = C(dₘ)·a` in `R_100099`.  Taking `j₀ := ord c` and
 `g := v(c_{j₀})`, the `X^{j₀+1}`-coefficient of that equation reads
 
   `c_{j₀}·(1/2)t^{ε_{m+1}-εₘ} + c_{j₀+1}·t^{ε_{m+1}+εₘ} = a_{j₀+1}·t^{ε_{m+1}}`
@@ -195,17 +195,26 @@ theorem wt_sq (m : ℕ) :
     rw [h1, T_zero]
     norm_num
 
+end R_100099
+
+/-- **R_100099**: the power series ring `V⟦X⟧` over the rank-`ω` valuation domain `V`. -/
+abbrev R_100099.{u} : Type u := PowerSeries R_100099.V.{u}
+
+namespace R_100099
+
+open PowerSeries
+
+universe u
+
 /-! ## The refutation -/
 
 section Refute
 
-/-- `A = V⟦X⟧`, the ring whose integral closure is not finite. -/
-abbrev A : Type u := PowerSeries V.{u}
-
 /-- `L = Frac(V⟦X⟧)`. -/
-abbrev L : Type u := FractionRing A.{u}
+abbrev L : Type u := FractionRing R_100099.{u}
 
-theorem C_dd_mem (m : ℕ) : (PowerSeries.C (dd.{u} m) : A.{u}) ∈ nonZeroDivisors A.{u} := by
+theorem C_dd_mem (m : ℕ) :
+    (PowerSeries.C (dd.{u} m) : R_100099.{u}) ∈ nonZeroDivisors R_100099.{u} := by
   refine mem_nonZeroDivisors_of_ne_zero ?_
   intro h
   exact dd_ne_zero m (by simpa using congrArg (PowerSeries.coeff 0) h)
@@ -215,19 +224,19 @@ def w (m : ℕ) : L.{u} :=
   IsLocalization.mk' L.{u} (wt.{u} m) ⟨PowerSeries.C (dd.{u} m), C_dd_mem m⟩
 
 theorem w_spec (m : ℕ) :
-    w.{u} m * algebraMap A.{u} L.{u} (PowerSeries.C (dd.{u} m)) =
-      algebraMap A.{u} L.{u} (wt.{u} m) :=
+    w.{u} m * algebraMap R_100099.{u} L.{u} (PowerSeries.C (dd.{u} m)) =
+      algebraMap R_100099.{u} L.{u} (wt.{u} m) :=
   IsLocalization.mk'_spec _ _ _
 
 /-- `wₘ² = bₘ² + X` in `Frac(V⟦X⟧)`. -/
 theorem w_sq (m : ℕ) :
-    w.{u} m ^ 2 = algebraMap A.{u} L.{u} (PowerSeries.C (bb.{u} m ^ 2) + X) := by
-  have hne : algebraMap A.{u} L.{u} (PowerSeries.C (dd.{u} m)) ≠ 0 := by
-    simp only [ne_eq, map_eq_zero_iff _ (IsFractionRing.injective A.{u} L.{u})]
+    w.{u} m ^ 2 = algebraMap R_100099.{u} L.{u} (PowerSeries.C (bb.{u} m ^ 2) + X) := by
+  have hne : algebraMap R_100099.{u} L.{u} (PowerSeries.C (dd.{u} m)) ≠ 0 := by
+    simp only [ne_eq, map_eq_zero_iff _ (IsFractionRing.injective R_100099.{u} L.{u})]
     exact nonZeroDivisors.coe_ne_zero ⟨_, C_dd_mem.{u} m⟩
-  have key : w.{u} m ^ 2 * algebraMap A.{u} L.{u} (PowerSeries.C (dd.{u} m)) ^ 2
-      = algebraMap A.{u} L.{u} (PowerSeries.C (bb.{u} m ^ 2) + X) *
-        algebraMap A.{u} L.{u} (PowerSeries.C (dd.{u} m)) ^ 2 := by
+  have key : w.{u} m ^ 2 * algebraMap R_100099.{u} L.{u} (PowerSeries.C (dd.{u} m)) ^ 2
+      = algebraMap R_100099.{u} L.{u} (PowerSeries.C (bb.{u} m ^ 2) + X) *
+        algebraMap R_100099.{u} L.{u} (PowerSeries.C (dd.{u} m)) ^ 2 := by
     rw [← mul_pow, w_spec, ← map_pow, ← map_pow, ← map_mul]
     congr 1
     rw [pow_two (wt.{u} m), wt_sq]
@@ -235,13 +244,13 @@ theorem w_sq (m : ℕ) :
     ring
   exact mul_right_cancel₀ (pow_ne_zero 2 hne) key
 
-theorem w_isIntegral (m : ℕ) : IsIntegral A.{u} (w.{u} m) := by
+theorem w_isIntegral (m : ℕ) : IsIntegral R_100099.{u} (w.{u} m) := by
   refine ⟨Polynomial.X ^ 2 - Polynomial.C (PowerSeries.C (bb.{u} m ^ 2) + X), ?_, ?_⟩
   · exact Polynomial.monic_X_pow_sub_C _ two_ne_zero
   · simp [w_sq m]
 
 /-- The `X^{j+1}`-coefficient of `c·w̃ₘ`, expanded: only the two top terms survive. -/
-theorem coeff_succ_mul_wt {c : A.{u}} {j : ℕ} (hlt : ∀ i < j, PowerSeries.coeff i c = 0)
+theorem coeff_succ_mul_wt {c : R_100099.{u}} {j : ℕ} (hlt : ∀ i < j, PowerSeries.coeff i c = 0)
     (m : ℕ) :
     PowerSeries.coeff (j + 1) (c * wt.{u} m)
       = PowerSeries.coeff j c * wc.{u} m 1 + PowerSeries.coeff (j + 1) c * wc.{u} m 0 := by
@@ -254,20 +263,22 @@ theorem coeff_succ_mul_wt {c : A.{u}} {j : ℕ} (hlt : ∀ i < j, PowerSeries.co
 
 /-- Finiteness of the integral closure would give a **single** `c ≠ 0` clearing the denominator of
 every `wₘ` at once; in `V⟦X⟧` this reads `c·w̃ₘ = C(dₘ)·a`. -/
-theorem exists_denominator_eq (hfin : Module.Finite A.{u} (integralClosure A.{u} L.{u})) :
-    ∃ c : A.{u}, c ≠ 0 ∧
-      ∀ m : ℕ, ∃ a : A.{u}, c * wt.{u} m = PowerSeries.C (dd.{u} m) * a := by
-  obtain ⟨c, hc, hall⟩ := exists_common_denominator L.{u} (integralClosure A.{u} L.{u})
+theorem exists_denominator_eq
+    (hfin : Module.Finite R_100099.{u} (integralClosure R_100099.{u} L.{u})) :
+    ∃ c : R_100099.{u}, c ≠ 0 ∧
+      ∀ m : ℕ, ∃ a : R_100099.{u}, c * wt.{u} m = PowerSeries.C (dd.{u} m) * a := by
+  obtain ⟨c, hc, hall⟩ := exists_common_denominator L.{u} (integralClosure R_100099.{u} L.{u})
   refine ⟨c, hc, fun m => ?_⟩
   obtain ⟨a, ha⟩ := hall (w.{u} m) (w_isIntegral m)
-  refine ⟨a, IsFractionRing.injective A.{u} L.{u} ?_⟩
+  refine ⟨a, IsFractionRing.injective R_100099.{u} L.{u} ?_⟩
   rw [map_mul, map_mul, ← w_spec m, ← mul_assoc, ha]
   exact mul_comm _ _
 
-/-- **The refutation.**  The integral closure of `A = V⟦X⟧` in `Frac A` is not a finite
-`A`-module: no single `c` can clear the denominators of the whole family `wₘ`. -/
+/-- **The refutation.**  The integral closure of `R_100099 = V⟦X⟧` in its
+fraction field is not a finite module: no single `c` can clear the denominators of the whole
+family `wₘ`. -/
 theorem not_module_finite_integralClosure :
-    ¬ Module.Finite A.{u} (integralClosure A.{u} L.{u}) := by
+    ¬ Module.Finite R_100099.{u} (integralClosure R_100099.{u} L.{u}) := by
   classical
   intro hfin
   obtain ⟨c, hc, hall⟩ := exists_denominator_eq.{u} hfin
@@ -336,12 +347,12 @@ theorem not_module_finite_integralClosure :
 /-- **Corollary (Ohm 0.1, explicitly).**  `V⟦X⟧` is not even integrally closed: `wₘ` is integral
 over it and not in it.  (Formally: an integrally closed domain has integral closure `⊥`, which is
 a finite module.) -/
-theorem not_isIntegrallyClosed : ¬ IsIntegrallyClosed A.{u} := by
+theorem not_isIntegrallyClosed : ¬ IsIntegrallyClosed R_100099.{u} := by
   intro h
   refine not_module_finite_integralClosure.{u} ?_
-  rw [IsIntegrallyClosed.integralClosure_eq_bot A.{u} L.{u}]
+  rw [IsIntegrallyClosed.integralClosure_eq_bot R_100099.{u} L.{u}]
   exact Module.Finite.equiv
-    (Algebra.botEquivOfInjective (IsFractionRing.injective A.{u} L.{u})).symm.toLinearEquiv
+    (Algebra.botEquivOfInjective (IsFractionRing.injective R_100099.{u} L.{u})).symm.toLinearEquiv
 
 end Refute
 

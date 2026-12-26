@@ -18,7 +18,7 @@ line with a countable discrete family of points glued at the origin (`P_87/MetaR
   `R ⧸ (1 - eₙ) ≅ ℚ`; otherwise `V ⊆ 𝔭` (`1 - 1_{[N,∞)} = e₀ + ⋯ + e_{N-1}`), `V` dies in `R_𝔭`, and
   `R ⧸ V ≅ ℚ[x]`.  Either way `R_𝔭` is a localization of a Noetherian ring
   (`isNoetherianRing_localization_of_killed`).
-* **`R` is not coherent** (`not_P_87_R`): the annihilator of `x̃ = (x, 0)` is `V`, which is not
+* **`R` is not coherent** (`not_P_87_left_R_100076`): the annihilator of `x̃ = (x, 0)` is `V`, which is not
   finitely generated, so the principal ideal `(x̃) ≅ R ⧸ V` is not finitely presented.
 
 This refutes `MP_11` ("is local") for `P_87` (coherent). -/
@@ -173,9 +173,12 @@ theorem not_fg_V : ¬ (V.{u}).FG := by
   have := hN _ heN (ULift.up N) le_rfl
   simp [e] at this
 
+end R_100076
+
+open R_100076 Polynomial in
 /-- `R` is not coherent: `(x̃)` is finitely generated, but its presentation `R → (x̃)` has
 kernel `V`. -/
-theorem not_P_87_R : ¬ P_87.left R_100076.{u} := by
+theorem not_P_87_left_R_100076 : ¬ P_87.left R_100076.{u} := by
   intro h
   have hfp := h (Ideal.span {xt}) ⟨{xt}, by simp⟩
   let I : Ideal R_100076.{u} := Ideal.span {xt}
@@ -202,6 +205,10 @@ theorem not_P_87_R : ¬ P_87.left R_100076.{u} := by
       simpa [xt] using this
     obtain ⟨N, hN⟩ := r.property
     exact ⟨h1, N, fun n hn => by rw [hN n hn, h1, eval_zero]⟩
+
+namespace R_100076
+
+open Polynomial
 
 theorem e_idem (n : ℕ) : e.{u} n * e n = e n :=
   ext' (by simp [e]) (fun m => by by_cases h : m.down = n <;> simp [e, h])

@@ -58,7 +58,7 @@ Math. Soc. 122 (1966), Thm. 0.1), so not GCD (`T_307`, `T_319`); see
 general; the rank-`ω` witness has `⋂ₙ bⁿV ≠ 0`, which is what Ohm's criterion needs.) -/
 @[dart_metaproperty]
 theorem not_MP_14_P_123.{u} : ¬ MP_14.{u} P_123 := fun h =>
-  ValuationPowerSeriesNotNormal.not_P_127_powerSeries_colexHahnV.{u}
+  not_P_127_R_100099.{u}
     (T_319 (T_307 (h ValuationPowerSeriesNotNormal.P_123_colexHahnV.{u})))
 
 /-- `P_123` (GCD domain) forces the ring to be a domain. -/

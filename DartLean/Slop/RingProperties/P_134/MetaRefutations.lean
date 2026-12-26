@@ -37,13 +37,13 @@ example of a **non**-Morita-invariant property). -/
 end
 
 /-- **`MP_11` ("is local") is FALSE for `P_134` (J-2).**  DART-unrecorded.  Witness
-`A = 𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]` (`DualSeq.R`, `DartLean/Slop/Rings/R_100204/Def.lean`): every stalk is a
+`A = 𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]` (`R_100204`, `DartLean/Slop/Rings/R_100204/Def.lean`): every stalk is a
 finite `𝔽₂`-algebra (`𝔽₂[ε]` or `𝔽₂`), hence J-2 (`DualSeq.isJ2_stalk`), while `A` is not J-1
 (`DualSeq.not_isOpen_regularLocus`), hence not J-2 (J-2 applied to `A` over itself). -/
 @[dart_metaproperty]
 theorem not_MP_11_P_134.{v} : ¬ MP_11.{v} P_134 := fun h =>
   DualSeq.not_isOpen_regularLocus.{v}
-    (isClosed_compl_iff.mp ((h (R := DualSeq.R.{v}) fun p _ =>
+    (isClosed_compl_iff.mp ((h (R := R_100204.{v}) fun p _ =>
       ⟨inferInstance, DualSeq.isJ2_stalk p⟩).2 _ inferInstance))
 
 /-- **`MP_6` (arbitrary products) is FALSE for `P_134` (J-2).**  DART-unrecorded.  `ℤ` is J-2
@@ -67,7 +67,7 @@ point but infinitely many non-normal height-one points accumulating at it. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_134.{u} : ¬ MP_14.{u} P_134 :=
   PowerSeriesOf.not_MP_14.{0, u}
-    (⟨RingEquiv.refl _⟩ : PowerSeriesOf (PowerSeries R_100247.NagataDVR.V) R_100247.NagataDVR.V)
+    (⟨RingEquiv.refl _⟩ : PowerSeriesOf R_100247 R_100247.NagataDVR.V)
     (P_134.ulift_iff.mpr ⟨inferInstance, R_100247.NagataDVR.isJ2⟩)
     (fun h => (fun ⟨_, h⟩ => R_100247.NagataDVR.not_isJ2_powerSeries h) (P_134.ulift_iff.mp h))
 

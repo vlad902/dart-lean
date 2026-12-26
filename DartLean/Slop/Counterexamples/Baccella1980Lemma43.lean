@@ -77,28 +77,28 @@ theorem fullyRightIdempotent_of_P_75_right {R : Type u} [Ring R] (hV : P_75.righ
 
 open R_101576
 
-variable (p : R_101576.Param) (k : Type) [Field k]
+variable (prm : R_101576.Param)
 
 /-- `R_101576ᵒᵖ` is fully right idempotent. -/
-theorem fullyRightIdempotent_R_101576_op : FullyRightIdempotent (R_101576 p k)ᵐᵒᵖ :=
-  fullyRightIdempotent_of_P_75_right (P_75_right_R_101576_op p k)
+theorem fullyRightIdempotent_R_101576_op : FullyRightIdempotent (R_101576 prm)ᵐᵒᵖ :=
+  fullyRightIdempotent_of_P_75_right (P_75_right_R_101576_op prm)
 
 /-- `R_101576ᵒᵖ` is fully idempotent (`P_16`, two-sided): it is fully prime. -/
-theorem P_16_R_101576_op : P_16 (R_101576 p k)ᵐᵒᵖ :=
-  T_145 ((SymmetricRingProperty.symmetric_iff' _ P_17).mp (P_17_R_101576 p k))
+theorem P_16_R_101576_op : P_16 (R_101576 prm)ᵐᵒᵖ :=
+  T_145 ((SymmetricRingProperty.symmetric_iff' _ P_17).mp (P_17_R_101576 prm))
 
 /-- **Baccella 1980, Lemma 4.3 (fully right idempotent reading) is false**: a prime fully right
 idempotent ring need not be right nonsingular. Witness: `R_101576ᵒᵖ`. -/
 theorem not_baccella1980_lemma43 :
     ¬ ∀ (R : Type) [Ring R], P_9 R → FullyRightIdempotent R → P_73.right R := fun h =>
-  let p : R_101576.Param := Classical.arbitrary _
-  not_P_73_right_R_101576_op p ℚ (h _ (P_9_R_101576_op p ℚ) (fullyRightIdempotent_R_101576_op p ℚ))
+  let prm : R_101576.Param := ⟨Classical.arbitrary _, ℚ⟩
+  not_P_73_right_R_101576_op prm (h _ (P_9_R_101576_op prm) (fullyRightIdempotent_R_101576_op prm))
 
 /-- **Baccella 1980, Lemma 4.3 (two-sided "fully idempotent" reading, right conclusion) is false**.
 Witness: `R_101576ᵒᵖ` (Bergman's ring is the earlier witness for this reading). -/
 theorem not_baccella1980_lemma43_P_16 :
     ¬ ∀ (R : Type) [Ring R], P_9 R → P_16 R → P_73.right R := fun h =>
-  let p : R_101576.Param := Classical.arbitrary _
-  not_P_73_right_R_101576_op p ℚ (h _ (P_9_R_101576_op p ℚ) (P_16_R_101576_op p ℚ))
+  let prm : R_101576.Param := ⟨Classical.arbitrary _, ℚ⟩
+  not_P_73_right_R_101576_op prm (h _ (P_9_R_101576_op prm) (P_16_R_101576_op prm))
 
 end DartLean

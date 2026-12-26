@@ -111,15 +111,15 @@ theorem not_isFinProdSimple_of_P_9 {R : Type} [Ring R] [Nontrivial R] (h9 : P_9 
   rw [hx, hx, hxy]
 
 /-- The augmentation `R_101578ᵒᵖ → F_∞` is not injective (its kernel is `Uᵒᵖ ≠ 0`). -/
-theorem R_101578.augOp_not_injective (k : Type) [Field k] :
-    ¬ Function.Injective (R_101578.augOp k) := by
+theorem R_101578.augOp_not_injective (prm : R_101578.Param) :
+    ¬ Function.Injective (R_101578.augOp prm) := by
   intro hinj
-  apply R_101578_op_rightSingularIdeal_ne_bot k
+  apply R_101578_op_rightSingularIdeal_ne_bot prm
   ext z
   rw [TwoSidedIdeal.mem_bot]
   constructor
   · intro hz
-    have hz' : z ∈ ((singularIdeal (R_101578 k)ᵐᵒᵖᵐᵒᵖ).unop).asIdeal :=
+    have hz' : z ∈ ((singularIdeal (R_101578 prm)ᵐᵒᵖᵐᵒᵖ).unop).asIdeal :=
       TwoSidedIdeal.mem_asIdeal.mpr hz
     rw [R_101578.op_rightSingularIdeal_asIdeal_eq_ker, RingHom.mem_ker] at hz'
     exact hinj (by rw [hz', map_zero])
@@ -127,18 +127,18 @@ theorem R_101578.augOp_not_injective (k : Type) [Field k] :
     exact TwoSidedIdeal.zero_mem _
 
 /-- `R_101578ᵒᵖ` is not a finite direct product of simple rings. -/
-theorem R_101578_op_not_isFinProdSimple (k : Type) [Field k] (P : (S : Type) → [Ring S] → Prop) :
-    ¬ IsFinProdSimple (R_101578 k)ᵐᵒᵖ P :=
-  not_isFinProdSimple_of_P_9 (P_9_R_101578_op k) (R_101578.augOp k) (R_101578.augOp_not_injective k) P
+theorem R_101578_op_not_isFinProdSimple (prm : R_101578.Param) (P : (S : Type) → [Ring S] → Prop) :
+    ¬ IsFinProdSimple (R_101578 prm)ᵐᵒᵖ P :=
+  not_isFinProdSimple_of_P_9 (P_9_R_101578_op prm) (R_101578.augOp prm) (R_101578.augOp_not_injective prm) P
 
 /-- `R_101578ᵒᵖ` is fully right idempotent. -/
-theorem fullyRightIdempotent_R_101578_op (k : Type) [Field k] :
-    FullyRightIdempotent (R_101578 k)ᵐᵒᵖ :=
-  fullyRightIdempotent_of_P_75_right (P_75_right_R_101578_op k)
+theorem fullyRightIdempotent_R_101578_op (prm : R_101578.Param) :
+    FullyRightIdempotent (R_101578 prm)ᵐᵒᵖ :=
+  fullyRightIdempotent_of_P_75_right (P_75_right_R_101578_op prm)
 
 /-- `R_101578ᵒᵖ` is a right GV-ring. -/
-theorem rightGVRing_R_101578_op (k : Type) [Field k] : RightGVRing (R_101578 k)ᵐᵒᵖ :=
-  rightGVRing_of_P_75_right (P_75_right_R_101578_op k)
+theorem rightGVRing_R_101578_op (prm : R_101578.Param) : RightGVRing (R_101578 prm)ᵐᵒᵖ :=
+  rightGVRing_of_P_75_right (P_75_right_R_101578_op prm)
 
 /-- **Baccella 1980, Thm 4.5 (a) ⟹ (b), right version, is false**: a fully right idempotent ring
 of finite right dimension need not be (fully right idempotent and) right Goldie. Witness:
@@ -146,8 +146,8 @@ of finite right dimension need not be (fully right idempotent and) right Goldie.
 theorem not_baccella1980_thm45_a_imp_b :
     ¬ ∀ (R : Type) [Ring R], FullyRightIdempotent R → P_85.right R →
       FullyRightIdempotent R ∧ P_86.right R := fun h =>
-  not_P_86_right_R_101578_op ℚ
-    (h _ (fullyRightIdempotent_R_101578_op ℚ) (P_85_right_R_101578_op ℚ)).2
+  not_P_86_right_R_101578_op ⟨ℚ⟩
+    (h _ (fullyRightIdempotent_R_101578_op ⟨ℚ⟩) (P_85_right_R_101578_op ⟨ℚ⟩)).2
 
 /-- **Baccella 1980, Thm 4.5 (a) ⟹ (c), right version, is false**: a fully right idempotent ring
 of finite right dimension need not be a finite direct product of simple right Goldie rings.
@@ -155,30 +155,30 @@ Witness: `R_101578ᵒᵖ`. -/
 theorem not_baccella1980_thm45_a_imp_c :
     ¬ ∀ (R : Type) [Ring R], FullyRightIdempotent R → P_85.right R →
       IsFinProdSimple R (fun S _ => P_86.right S) := fun h =>
-  R_101578_op_not_isFinProdSimple ℚ _
-    (h _ (fullyRightIdempotent_R_101578_op ℚ) (P_85_right_R_101578_op ℚ))
+  R_101578_op_not_isFinProdSimple ⟨ℚ⟩ _
+    (h _ (fullyRightIdempotent_R_101578_op ⟨ℚ⟩) (P_85_right_R_101578_op ⟨ℚ⟩))
 
 /-- **Baccella 1984, Thm 2.5 (1) ⟹ (2), right version, is false**: a semiprime right GV-ring with
 finite right Goldie dimension need not be right Goldie. Witness: `R_101578ᵒᵖ`. -/
 theorem not_baccella1984_thm25_1_imp_2 :
     ¬ ∀ (R : Type) [Ring R], P_11 R → RightGVRing R → P_85.right R →
       P_11 R ∧ RightGVRing R ∧ P_86.right R := fun h =>
-  not_P_86_right_R_101578_op ℚ
-    (h _ (P_11_R_101578_op ℚ) (rightGVRing_R_101578_op ℚ) (P_85_right_R_101578_op ℚ)).2.2
+  not_P_86_right_R_101578_op ⟨ℚ⟩
+    (h _ (P_11_R_101578_op ⟨ℚ⟩) (rightGVRing_R_101578_op ⟨ℚ⟩) (P_85_right_R_101578_op ⟨ℚ⟩)).2.2
 
 /-- **Baccella 1984, Thm 2.5 (1) ⟹ (3), right version, is false**: such a ring need not be a
 finite direct product of simple right V right Goldie rings. Witness: `R_101578ᵒᵖ`. -/
 theorem not_baccella1984_thm25_1_imp_3 :
     ¬ ∀ (R : Type) [Ring R], P_11 R → RightGVRing R → P_85.right R →
       IsFinProdSimple R (fun S _ => P_75.right S ∧ P_86.right S) := fun h =>
-  R_101578_op_not_isFinProdSimple ℚ _
-    (h _ (P_11_R_101578_op ℚ) (rightGVRing_R_101578_op ℚ) (P_85_right_R_101578_op ℚ))
+  R_101578_op_not_isFinProdSimple ⟨ℚ⟩ _
+    (h _ (P_11_R_101578_op ⟨ℚ⟩) (rightGVRing_R_101578_op ⟨ℚ⟩) (P_85_right_R_101578_op ⟨ℚ⟩))
 
 /-- **Tuganbaev 2003, 3.2 (2), right half, is false**: a semiprime right GV-ring that is right
 finite-dimensional need not be right Goldie. Witness: `R_101578ᵒᵖ`. -/
 theorem not_tuganbaev2003_3_2_2 :
     ¬ ∀ (R : Type) [Ring R], P_11 R → RightGVRing R → P_85.right R → P_86.right R := fun h =>
-  not_P_86_right_R_101578_op ℚ
-    (h _ (P_11_R_101578_op ℚ) (rightGVRing_R_101578_op ℚ) (P_85_right_R_101578_op ℚ))
+  not_P_86_right_R_101578_op ⟨ℚ⟩
+    (h _ (P_11_R_101578_op ⟨ℚ⟩) (rightGVRing_R_101578_op ⟨ℚ⟩) (P_85_right_R_101578_op ⟨ℚ⟩))
 
 end DartLean

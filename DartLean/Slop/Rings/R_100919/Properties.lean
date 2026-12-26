@@ -28,7 +28,7 @@ open R_100919
 
 universe u
 
-variable (prm : R_118.Param.{u})
+variable (prm : R_100919.Param.{u})
 
 /-- **R_100919 is reduced** (`P_10`). -/
 theorem P_10_R_100919 : P_10 (R_100919 prm) :=

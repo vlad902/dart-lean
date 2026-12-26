@@ -25,6 +25,9 @@ right PCI ⟺ right hereditary ∧ right V-ring". Boyle's own statement (A. K. B
 QI-rings*, Trans. AMS 192 (1974), Cor. 10) carries the extra hypothesis "right Ore **domain**";
 that corrected form is `T_100198`. -/
 
+/-- **R_100266**: `M₂(R_109)`. -/
+abbrev R_100266 : Type u := Matrix (Fin 2) (Fin 2) R_109.{u}
+
 namespace R_100266
 
 open MulOpposite
@@ -33,8 +36,23 @@ private theorem right_of_mopMatrix (P : RingProperty.{u}) {S : Type u} [Ring S]
     (h : P.left (Matrix (Fin 2) (Fin 2) Sᵐᵒᵖ)) : P.right (Matrix (Fin 2) (Fin 2) S) :=
   P.well_defined RingEquiv.mopMatrix h
 
-/-- `M₂(R_109)` is not right PCI. -/
-theorem not_P_147_right_matrix_R_109 : ¬ P_147.right (Matrix (Fin 2) (Fin 2) R_109.{u}) := by
+end R_100266
+
+open R_100266 MulOpposite
+
+theorem P_64_left_R_100266 : P_64.left R_100266.{u} :=
+  MP_2_P_64 2 (by norm_num) (T_382 (R := R_109.{u}) P_147_left_R_109).1
+
+theorem P_70_left_R_100266 : P_70.left R_100266.{u} :=
+  MP_2_P_70 2 (by norm_num) (T_382 (R := R_109.{u}) P_147_left_R_109).2.2
+
+theorem P_70_right_R_100266 : P_70.right R_100266.{u} :=
+  right_of_mopMatrix _ (MP_2_P_70 2 (by norm_num) (T_382 (R := R_109.{u}ᵐᵒᵖ) P_147_right_R_109).2.2)
+
+theorem P_75_right_R_100266 : P_75.right R_100266.{u} :=
+  right_of_mopMatrix _ (MP_2_P_75 2 (by norm_num) (T_382 (R := R_109.{u}ᵐᵒᵖ) P_147_right_R_109).2.1)
+
+theorem not_P_147_right_R_100266 : ¬ P_147.right R_100266.{u} := by
   intro h
   have h' : IsLeftPCIRing (Matrix (Fin 2) (Fin 2) R_109.{u}ᵐᵒᵖ) :=
     P_147.well_defined RingEquiv.mopMatrix.symm h
@@ -50,18 +68,15 @@ theorem not_P_147_right_matrix_R_109 : ¬ P_147.right (Matrix (Fin 2) (Fin 2) R_
     · exact one_ne_zero (α := R_109.{u}ᵐᵒᵖ) (by simpa using congrFun (congrFun h0 0) 0)
     · exact one_ne_zero (α := R_109.{u}ᵐᵒᵖ) (by simpa using congrFun (congrFun h0 1) 1)
 
+namespace R_100266
+
 /-- Faith, *Algebra I*, Ch. 7 Exercise 3A is false: there is a left Noetherian, left hereditary ring
-(`M₂(R_109)`) that is right hereditary and a right V-ring but not right PCI. -/
+(`R_100266 = M₂(R_109)`) that is right hereditary and a right V-ring but not right PCI. -/
 theorem not_faith_algebraI_ex_7_3A : ¬ ∀ (R : Type u) [Ring R], P_64.left R ∧ P_70.left R →
     (P_64.right R ∧ P_147.right R ↔ P_70.right R ∧ P_75.right R) := by
   intro H
-  have hL := T_382 (R := R_109.{u}) P_147_left_R_109
-  have hR := T_382 (R := R_109.{u}ᵐᵒᵖ) P_147_right_R_109
-  have key := H (Matrix (Fin 2) (Fin 2) R_109.{u})
-    ⟨MP_2_P_64 2 (by norm_num) hL.1, MP_2_P_70 2 (by norm_num) hL.2.2⟩
-  exact not_P_147_right_matrix_R_109 (key.2
-    ⟨right_of_mopMatrix _ (MP_2_P_70 2 (by norm_num) hR.2.2),
-      right_of_mopMatrix _ (MP_2_P_75 2 (by norm_num) hR.2.1)⟩).2
+  have key := H R_100266.{u} ⟨P_64_left_R_100266, P_70_left_R_100266⟩
+  exact not_P_147_right_R_100266 (key.2 ⟨P_70_right_R_100266, P_75_right_R_100266⟩).2
 
 end R_100266
 

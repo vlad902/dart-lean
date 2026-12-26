@@ -4,6 +4,7 @@ public import DartLean.Slop.Endomorphism.EndFreeInfinite
 public import DartLean.Slop.RingProperties.P_67.Meta
 public import Mathlib.Logic.Equiv.PartialEquiv
 public import Mathlib.Tactic.Continuity
+public import DartLean.Slop.Rings.R_64.Def
 
 @[expose] public section
 
@@ -65,5 +66,8 @@ theorem not_MP_10_P_67_of (hC : ¬ P_67.left C) : ¬ MP_10.{u} P_67 := fun h =>
   hC (P_67.well_defined (centerEquiv C).symm (h (R := Module.End C (ℕ → C)) (isBezout_end C)))
 
 end R_100161
+
+/-- **R_100161**: the endomorphism ring `End_C(C^ℕ)` for `C = ℚ⟦x², x³⟧` (`R_64`). -/
+abbrev R_100161 : Type := Module.End R_64 (ℕ → R_64)
 
 end DartLean

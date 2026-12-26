@@ -113,12 +113,12 @@ theorem not_MP_13_P_88.{u} : ¬ MP_13.{u} P_88 := fun h => by
 
 /-- **`MP_10` (centre) — REFUTED.**  DART-unrecorded.  Witness `T = [[ℚ[X], ℚ], [0, ℤ]]`, `ℚ[X]`
 acting on `ℚ` by evaluation at `0` (`DartLean/Slop/Rings/R_100240/Def.lean`): `T` has ACC on
-principal left ideals (`R_100240.P_88_T`), while its centre `≅ ℤ + Xℚ[X] = R_36` has the
+principal left ideals (`P_88_left_R_100240`), while its centre `≅ ℤ + Xℚ[X] = R_36` has the
 strictly ascending chain `(X) ⊊ (X/2) ⊊ (X/4) ⊊ ⋯` (`R_100240.not_P_88_center`). -/
 @[dart_metaproperty]
 theorem not_MP_10_P_88.{u} : ¬ MP_10.{u} P_88 := fun h =>
   R_100240.not_P_88_center
     (P_88.transfer (Subring.centerCongr ULift.ringEquiv)
-      (h (P_88.ulift_iff.mpr R_100240.P_88_T)))
+      (h (P_88.ulift_iff.mpr P_88_left_R_100240)))
 
 end DartLean

@@ -69,44 +69,6 @@ theorem isUnit_of_fst_eq_one {x : R_100102.{u}} (hx : x.fst = 1) : IsUnit x := b
   · ext <;> simp [hx]
   · ext <;> simp [hx]
 
-/-- **`R_100102` is left Kasch.**  For a proper left ideal `L`, the `𝔽₂`-subspace `N` of first components
-of `L` is proper, so a nonzero functional `g` kills it, and `(0, g)` is a nonzero right annihilator
-of `L`. -/
-theorem kasch : P_81.left R_100102.{u} := by
-  classical
-  refine p81_left_of_forall_isMaximal_ann fun L hL => ?_
-  set N : Submodule Kw.{u} Sw.{u} :=
-    { carrier := {a : Sw.{u} | ∃ x : R_100102.{u}, x ∈ L ∧ x.fst = a}
-      add_mem' := by
-        rintro a b ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
-        exact ⟨x + y, L.add_mem hx hy, rfl⟩
-      zero_mem' := ⟨0, L.zero_mem, rfl⟩
-      smul_mem' := by
-        rintro c a ⟨x, hx, rfl⟩
-        exact ⟨TrivSqZeroExt.inl (algebraMap Kw.{u} Sw.{u} c) * x, L.mul_mem_left _ hx, by
-          simp [Algebra.smul_def]⟩ } with hN
-  have hmemN : ∀ {a : Sw.{u}}, a ∈ N ↔ ∃ x : R_100102.{u}, x ∈ L ∧ x.fst = a := Iff.rfl
-  have hone : (1 : Sw.{u}) ∉ N := by
-    rintro ⟨x, hxL, hx1⟩
-    exact hL.ne_top (L.eq_top_of_isUnit_mem hxL (isUnit_of_fst_eq_one hx1))
-  have hNlt : N < ⊤ := lt_top_iff_ne_top.mpr fun h => hone (h ▸ Submodule.mem_top)
-  obtain ⟨g, hg0, hgN⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hNlt inferInstance
-  have hgzero : ∀ a ∈ N, g a = 0 := by
-    intro a ha
-    have : g a ∈ Submodule.map g N := Submodule.mem_map_of_mem ha
-    rw [hgN] at this
-    simpa using this
-  refine ⟨TrivSqZeroExt.inr (BiDual.of g), ?_, ?_⟩
-  · intro hcon
-    exact hg0 (congrArg TrivSqZeroExt.snd hcon)
-  · intro x hx
-    have hxN : ∀ s : Sw.{u}, g (s * x.fst) = 0 := fun s =>
-      hgzero _ (hmemN.mpr ⟨TrivSqZeroExt.inl s * x, L.mul_mem_left _ hx, by simp⟩)
-    refine TrivSqZeroExt.ext (by simp) ?_
-    have hfst : x.fst • (BiDual.of g) = (0 : Mw.{u}) :=
-      BiDual.ext fun y => by simpa using hxN y
-    simp [hfst]
-
 /-- Scalars are central in `R_100102`. -/
 theorem inl_algebraMap_mem_center (c : Cw.{u}) :
     TrivSqZeroExt.inl (algebraMap Cw.{u} Sw.{u} c) ∈ Subring.center R_100102.{u} := by
@@ -168,5 +130,44 @@ theorem not_center_kasch : ¬ P_81.left (Subring.center R_100102.{u}) := fun h =
   not_P_81_piBooleanWitness.{u} (P_81.well_defined centerEquiv.{u}.symm h)
 
 end R_100102
+
+open R_100102 TrivSqZeroExt in
+/-- **`R_100102` is left Kasch.**  For a proper left ideal `L`, the `𝔽₂`-subspace `N` of first components
+of `L` is proper, so a nonzero functional `g` kills it, and `(0, g)` is a nonzero right annihilator
+of `L`. -/
+theorem P_81_left_R_100102 : P_81.left R_100102.{u} := by
+  classical
+  refine p81_left_of_forall_isMaximal_ann fun L hL => ?_
+  set N : Submodule Kw.{u} Sw.{u} :=
+    { carrier := {a : Sw.{u} | ∃ x : R_100102.{u}, x ∈ L ∧ x.fst = a}
+      add_mem' := by
+        rintro a b ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+        exact ⟨x + y, L.add_mem hx hy, rfl⟩
+      zero_mem' := ⟨0, L.zero_mem, rfl⟩
+      smul_mem' := by
+        rintro c a ⟨x, hx, rfl⟩
+        exact ⟨TrivSqZeroExt.inl (algebraMap Kw.{u} Sw.{u} c) * x, L.mul_mem_left _ hx, by
+          simp [Algebra.smul_def]⟩ } with hN
+  have hmemN : ∀ {a : Sw.{u}}, a ∈ N ↔ ∃ x : R_100102.{u}, x ∈ L ∧ x.fst = a := Iff.rfl
+  have hone : (1 : Sw.{u}) ∉ N := by
+    rintro ⟨x, hxL, hx1⟩
+    exact hL.ne_top (L.eq_top_of_isUnit_mem hxL (isUnit_of_fst_eq_one hx1))
+  have hNlt : N < ⊤ := lt_top_iff_ne_top.mpr fun h => hone (h ▸ Submodule.mem_top)
+  obtain ⟨g, hg0, hgN⟩ := Submodule.exists_dual_map_eq_bot_of_lt_top hNlt inferInstance
+  have hgzero : ∀ a ∈ N, g a = 0 := by
+    intro a ha
+    have : g a ∈ Submodule.map g N := Submodule.mem_map_of_mem ha
+    rw [hgN] at this
+    simpa using this
+  refine ⟨TrivSqZeroExt.inr (BiDual.of g), ?_, ?_⟩
+  · intro hcon
+    exact hg0 (congrArg TrivSqZeroExt.snd hcon)
+  · intro x hx
+    have hxN : ∀ s : Sw.{u}, g (s * x.fst) = 0 := fun s =>
+      hgzero _ (hmemN.mpr ⟨TrivSqZeroExt.inl s * x, L.mul_mem_left _ hx, by simp⟩)
+    refine TrivSqZeroExt.ext (by simp) ?_
+    have hfst : x.fst • (BiDual.of g) = (0 : Mw.{u}) :=
+      BiDual.ext fun y => by simpa using hxN y
+    simp [hfst]
 
 end DartLean

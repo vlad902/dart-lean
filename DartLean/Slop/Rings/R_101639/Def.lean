@@ -16,7 +16,7 @@ whose step `C ↦ C∨` glues one piece `A_M ⊕ M` for every indecomposable fin
 * `B 0 = K`, `B (n+1) = B n ⋉ Hom_K(B n, K)` (`DartLean/Slop/Rings/R_101639/Tower.lean`): each step
   glues one slot, the injective cogenerator `Hom_K(B n, K)` of the finite-dimensional right
   `B n`-modules, with left action through the augmentation;
-* `A∞ = lim B n` (compatible sequences, `Ainf`), and `R_101639 K = A∞ᵐᵒᵖ`.
+* `A∞ = lim B n` (compatible sequences, `Ainf`), and `R_101639 prm = A∞ᵐᵒᵖ`, `K = prm.K`.
 
 Every finite-dimensional right `B n`-module embeds in a power of `Hom_K(B n, K)`, so this one slot
 per step does the job of Iovanov's family of slots in the proof of left self-injectivity. -/
@@ -97,8 +97,18 @@ end R_101639
 
 open R_101639
 
+/-- The parameters of `R_101639`: the base field `K`. -/
+structure R_101639.Param where
+  K : Type
+  [field : Field K]
+
+attribute [instance] R_101639.Param.field
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_101639.Param.nonempty : Nonempty R_101639.Param := ⟨⟨ℚ⟩⟩
+
 /-- **R_101639** (simplified variant, see the module docstring): `A∞ᵐᵒᵖ`, where
 `A∞ = lim B n`, `B 0 = K`, `B (n+1) = B n ⋉ Hom_K(B n, K)`. -/
-abbrev R_101639 (K : Type) [Field K] : Type := (Ainf K)ᵐᵒᵖ
+abbrev R_101639 (prm : R_101639.Param) : Type := (Ainf prm.K)ᵐᵒᵖ
 
 end DartLean

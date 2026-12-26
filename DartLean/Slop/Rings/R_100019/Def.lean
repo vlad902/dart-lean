@@ -14,7 +14,7 @@ public import DartLean.Slop.Framework.RingRelation
 
 `(a, b, n) · (a', b', n') = (a a', b b', a n' + n b')`.
 
-* `soc(_R R) = 0` for `R = R_100019` (`socle_eq_bot`), so `R` has finitely generated left
+* `soc(_R R) = 0` for `R = R_100019` (`R_100019_socle_eq`), so `R` has finitely generated left
   socle.  If `s ≠ 0` lies in a minimal left ideal `I`, then `I` also contains a nonzero `t`
   with zero `A`-diagonal entry
   (`t = s` or `t = [[0,1],[0,0]]·s = (0, 0, s.b)`, using that `A` acts faithfully on itself);
@@ -27,12 +27,15 @@ This refutes `MP_7 P_99`; see `not_MP_7_P_99` in
 
 namespace DartLean
 
-/-- `R_100019 = [[ℤ, ∏_ℕ ℚ], [0, ∏_ℕ ℚ]]`: `[[a, n], [0, b]]` with `a : ℤ`, `b n : ∏_ℕ ℚ`. -/
+/-- The matrices `[[a, n], [0, b]]` with `a : ℤ`, `b n : ∏_ℕ ℚ`. -/
 @[ext]
-structure R_100019 where
+structure R_100019.Mat where
   a : ℤ
   b : ℕ → ℚ
   n : ℕ → ℚ
+
+/-- `R_100019 = [[ℤ, ∏_ℕ ℚ], [0, ∏_ℕ ℚ]]`. -/
+abbrev R_100019 : Type := R_100019.Mat
 
 namespace R_100019
 
@@ -81,6 +84,8 @@ instance : Ring R_100019 where
   nsmul := nsmulRec
   zsmul := zsmulRec
 
+instance : Nontrivial R_100019 := ⟨0, 1, fun h => zero_ne_one (congrArg Mat.a h)⟩
+
 
 /-! ### `soc(R_100019) = 0` -/
 
@@ -95,8 +100,8 @@ theorem not_mem_atom_of_b_eq_zero {I : Ideal R_100019} (hI : IsAtom I) {t : R_10
     rw [hct]
     intro h
     apply ht0
-    have ha := congrArg R_100019.a h
-    have hn := congrArg R_100019.n h
+    have ha := congrArg Mat.a h
+    have hn := congrArg Mat.n h
     simp only [zero_a, zero_n] at ha hn
     ext i
     · simp only [zero_a]; omega
@@ -117,7 +122,7 @@ theorem not_mem_atom_of_b_eq_zero {I : Ideal R_100019} (hI : IsAtom I) {t : R_10
       push_cast; exact mul_right_cancel₀ hi (by push_cast at h2; linarith)
     have := Int.cast_injective h3
     omega
-  · have h := congrArg R_100019.a hr
+  · have h := congrArg Mat.a hr
     simp only [mul_a] at h
     have : r.a * 2 * t.a = 1 * t.a := by linarith
     have := mul_right_cancel₀ ha this
@@ -135,15 +140,19 @@ theorem not_isAtom (I : Ideal R_100019) : ¬ IsAtom I := by
     have := congrArg (fun p : R_100019 => p.n i) h
     simpa using this
 
-theorem socle_eq_bot : Ring.socle R_100019 = ⊥ := by
+end R_100019
+
+theorem R_100019_socle_eq : Ring.socle R_100019 = ⊥ := by
   rw [socle_eq_sSup_atoms]
-  exact sSup_eq_bot.mpr fun I hI => absurd hI (not_isAtom I)
+  exact sSup_eq_bot.mpr fun I hI => absurd hI (R_100019.not_isAtom I)
 
 /-- **`R_100019` has finitely generated (indeed zero) left socle.** -/
-theorem P_99_left : P_99.left R_100019 := by
+theorem P_99_left_R_100019 : P_99.left R_100019 := by
   change (Ring.socle R_100019).FG
-  rw [socle_eq_bot]
+  rw [R_100019_socle_eq]
   exact Submodule.fg_bot
+
+namespace R_100019
 
 /-! ### The corner `E₂₂ R_100019 E₂₂ ≅ ∏_ℕ ℚ` -/
 

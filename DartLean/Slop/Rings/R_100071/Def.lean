@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Valuation.HahnMaximal
 public import DartLean.Slop.RingProperties.P_171.Def
+public import Mathlib.Algebra.Field.ULift
 public import Mathlib.RingTheory.PowerSeries.Basic
 
 @[expose] public section
@@ -10,7 +11,7 @@ public import Mathlib.RingTheory.PowerSeries.Basic
 
 Witness for `¬ MP_14 P_170` and `¬ MP_14 P_171`.
 
-* `O`, the canonical valuation ring of `HahnSeries ℚ k`, is a maximal valuation ring
+* `O = R_100071 ⟨k⟩`, the canonical valuation ring of `HahnSeries ℚ k`, is a maximal valuation ring
   (`HahnMaximal.isMaximalCongruence`), hence linearly compact (`P_170.left`), and commutative
   (`P_171.left`).  Zelinsky, *Amer. J. Math.* 75 (1953) 79–90; Krull 1932.
 * **General obstruction** (`not_P_170_left_powerSeries`): if `c : ℕ → O` has
@@ -183,16 +184,37 @@ theorem hahnC_chain (N : ℕ) : hahnC k (N + 1) ∉ Ideal.span (hahnC k '' Set.I
     linarith
   linarith
 
-theorem P_170_left_hahnO : P_170.left (hahnO k) :=
-  (HahnMaximal.isMaximalCongruence (mem_hahnO k)).isLinearlyCompact
+end R_100071
 
-theorem not_P_170_left_powerSeries_hahnO : ¬ P_170.left (PowerSeries (hahnO k)) :=
+/-- The parameters of `R_100071`: the coefficient field `k`. -/
+structure R_100071.Param where
+  k : Type u
+  [field : Field k]
+
+attribute [instance] R_100071.Param.field
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100071.Param.nonempty : Nonempty R_100071.Param.{u} := ⟨⟨ULift.{u} ℚ⟩⟩
+
+/-- **R_100071**: the Hahn series valuation ring `k[[t^ℚ≥0]]`. -/
+abbrev R_100071 (prm : R_100071.Param.{u}) : Type u := R_100071.hahnO prm.k
+
+theorem P_170_left_R_100071 (prm : R_100071.Param.{u}) : P_170.left (R_100071 prm) :=
+  (HahnMaximal.isMaximalCongruence (R_100071.mem_hahnO prm.k)).isLinearlyCompact
+
+theorem P_171_R_100071 (prm : R_100071.Param.{u}) : P_171 (R_100071 prm) :=
+  ⟨inferInstance, P_170_left_R_100071 prm⟩
+
+namespace R_100071
+
+open _root_.PowerSeries
+
+variable (k : Type u) [Field k]
+
+theorem not_P_170_left_powerSeries_hahnO : ¬ P_170.left (PowerSeries (R_100071 ⟨k⟩)) :=
   not_P_170_left_powerSeries (hahnC k) (hahnC_chain k)
 
-theorem P_171_left_hahnO : P_171.left (hahnO k) :=
-  ⟨inferInstance, P_170_left_hahnO k⟩
-
-theorem not_P_171_left_powerSeries_hahnO : ¬ P_171.left (PowerSeries (hahnO k)) :=
+theorem not_P_171_left_powerSeries_hahnO : ¬ P_171.left (PowerSeries (R_100071 ⟨k⟩)) :=
   fun ⟨_, h⟩ => not_P_170_left_powerSeries_hahnO k h
 
 end R_100071

@@ -67,7 +67,7 @@ theorem not_MP_13_P_176.{u} : ¬ MP_13.{u} P_176 :=
     Ideal.Quotient.mk_surjective
     (fun x hx => R_100202.exists_mul_eq (by rwa [Ideal.mk_ker] at hx) |>.imp
       fun e he => ⟨by rw [Ideal.mk_ker]; exact he.1, he.2⟩)
-    (P_176.ulift_iff.mpr R_100202.P_176_B)
+    (P_176.ulift_iff.mpr P_176_left_R_100202)
     (fun h => R_100202.not_P_176_A (P_176.ulift_iff.mp h))
 
 end DartLean

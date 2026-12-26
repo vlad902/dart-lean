@@ -37,7 +37,7 @@ theorem not_MP_11_P_146.{u} : ¬ MP_11.{u} P_146 := fun h =>
 @[dart_metaproperty]
 theorem not_MP_2_P_146.{u} : ¬ MP_2.{u} P_146 :=
   MatrixRingOf.not_MP_2 (MatrixPatterns.matrixRingOf (B := R_100078) two_pos)
-    (P_146.ulift_iff.mpr R_100078.P_146_W)
+    (P_146.ulift_iff.mpr P_146_R_100078)
     (fun h => R_100078.not_liftRad_M2W (P_146.ulift_iff.mp h).2)
 
 end DartLean

@@ -41,10 +41,10 @@ which is left PCI (Proposition 2.2), not right PCI (Proposition 2.3) and not a r
 (Lemma 2.4); `K̃, σ̃, δ̃` come from Theorem 2.5. This is the *Proof of the Main Theorem* in §5. -/
 theorem exists_P_147_left_not_right :
     ∃ (R : Type) (_ : Ring R), IsDomain R ∧ P_147.left R ∧ ¬ P_147.right R ∧ ¬ P_75.right R := by
-  obtain ⟨K, _, σ, δ, hK, hσ, hcf⟩ := exists_isCFClosed_not_surjective
-  exact ⟨OrePoly δ, inferInstance, isDomain_of_injective δ σ.injective,
-    P_147_left_of_isCFClosed δ hcf, not_P_147_right_of_not_surjective δ hσ,
-    not_P_75_right_of_not_surjective δ hσ⟩
+  exact ⟨R_100115, inferInstance, isDomain_of_injective _ Tower.σt.injective,
+    P_147_left_of_isCFClosed _ Tower.isCFClosed,
+    not_P_147_right_of_not_surjective _ Tower.not_surjective,
+    not_P_75_right_of_not_surjective _ Tower.not_surjective⟩
 
 /-- **Corollary 5.3 (1)** (the last sentence of the Main Theorem): a right PCI ring need not be
 left PCI — take `R̃ᵐᵒᵖ` (Cozzens–Faith §7, Damiano p. 13; DaRT `PROP_000147`). -/

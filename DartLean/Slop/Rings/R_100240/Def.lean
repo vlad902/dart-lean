@@ -11,13 +11,13 @@ namespace DartLean
 
 /-! # A left ACCP ring whose centre is not ACCP
 
-`T = [[ℚ[X], ℚ], [0, ℤ]]`, with `ℚ[X]` acting on `ℚ` through evaluation at `0` and `ℤ` acting by
-multiplication.
+`R_100240 = [[ℚ[X], ℚ], [0, ℤ]]`, with `ℚ[X]` acting on `ℚ` through evaluation at `0` and `ℤ`
+acting by multiplication.
 
-* `T` has **ACC on principal left ideals** (`P_88_T`).  The diagonal parts of an ascending chain
-  `T x₁ ⊆ T x₂ ⊆ ⋯` stabilise in the Noetherian ring `ℚ[X] × ℤ`; once they have, and once the
-  chain is nonzero, it is constant (`mem_span_of_le`): if `x ∈ T y`, `x ≠ 0` and
-  `y.diag ∈ (ℚ[X] × ℤ) · x.diag`, then `y ∈ T x`.
+* `R_100240` has **ACC on principal left ideals** (`P_88_left_R_100240`).  The diagonal parts of
+  an ascending chain `R_100240 x₁ ⊆ R_100240 x₂ ⊆ ⋯` stabilise in the Noetherian ring `ℚ[X] × ℤ`;
+  once they have, and once the chain is nonzero, it is constant (`mem_span_of_le`): if
+  `x ∈ R_100240 y`, `x ≠ 0` and `y.diag ∈ (ℚ[X] × ℤ) · x.diag`, then `y ∈ R_100240 x`.
 * The centre is `{[[f, 0], [0, n]] : f(0) = n} ≅ ℤ + Xℚ[X]` (`R_36`), and it is **not** ACCP
   (`not_P_88_center`): the central elements `zₙ = [[X/2ⁿ, 0], [0, 0]]` satisfy `zₙ = zₙ₊₁ · 2`,
   while `zₙ₊₁ = zₙ · w` with `w` central would force `w`'s `ℚ[X]`-corner to have constant term
@@ -44,8 +44,15 @@ instance : SMulCommClass ℚ[X] ℤᵐᵒᵖ N where
     rw [zsmul_eq_mul, zsmul_eq_mul]
     ring
 
-/-- The ring `[[ℚ[X], ℚ], [0, ℤ]]`. -/
-abbrev T : Type := Triangular ℚ[X] ℤ N
+end R_100240
+
+open Polynomial in
+/-- **R_100240**: the ring `[[ℚ[X], ℚ], [0, ℤ]]`. -/
+abbrev R_100240 : Type := Triangular ℚ[X] ℤ R_100240.N
+
+namespace R_100240
+
+open Polynomial
 
 /-- Read an off-diagonal entry as a rational. -/
 def toQ (n : N) : ℚ := n
@@ -80,9 +87,9 @@ theorem mk_eq_mul_iff {a a' u₁ : ℚ[X]} {b b' u₃ : ℤ} {m m' u₂ : N} :
 
 /-! ### ACC on principal left ideals -/
 
-/-- **The stabilisation step.**  If `x ∈ T y`, `x ≠ 0`, and the diagonal of `y` is a multiple of
-the diagonal of `x`, then `y ∈ T x`. -/
-theorem mem_span_of_le (x y : T) (hxy : x ∈ Ideal.span {y})
+/-- **The stabilisation step.**  If `x ∈ R_100240 y`, `x ≠ 0`, and the diagonal
+of `y` is a multiple of the diagonal of `x`, then `y ∈ R_100240 x`. -/
+theorem mem_span_of_le (x y : R_100240) (hxy : x ∈ Ideal.span {y})
     (hyx : ∃ c : ℚ[X] × ℤ, c * x.fst = y.fst) (hx : x ≠ 0) : y ∈ Ideal.span {x} := by
   obtain ⟨a, b, m, rfl⟩ : ∃ a b m, x = Triangular.mk a b m := ⟨_, _, _, (x.mk_fst_snd).symm⟩
   obtain ⟨a', b', m', rfl⟩ : ∃ a b m, y = Triangular.mk a b m := ⟨_, _, _, (y.mk_fst_snd).symm⟩
@@ -123,12 +130,15 @@ theorem mem_span_of_le (x y : T) (hxy : x ∈ Ideal.span {y})
     field_simp
     ring
 
+end R_100240
+
+open Polynomial in
 /-- **`[[ℚ[X], ℚ], [0, ℤ]]` has ACC on principal left ideals.** -/
-theorem P_88_T : P_88.left T := by
-  change WellFoundedGT {I : Ideal T // I.IsPrincipal}
+theorem P_88_left_R_100240 : P_88.left R_100240 := by
+  change WellFoundedGT {I : Ideal R_100240 // I.IsPrincipal}
   rw [wellFoundedGT_iff_monotone_chain_condition]
   intro c
-  have hgen : ∀ n, ∃ g : T, (c n).val = Ideal.span {g} := fun n =>
+  have hgen : ∀ n, ∃ g : R_100240, (c n).val = Ideal.span {g} := fun n =>
     @Submodule.IsPrincipal.principal _ _ _ _ _ (c n).val (c n).property
   choose g hg using hgen
   have hmono : Monotone fun n => Ideal.span {(g n).fst} := by
@@ -146,7 +156,7 @@ theorem P_88_T : P_88.left T := by
     change (c m).val ≤ (c k).val
     have hgk : g k ∈ (c k).val := by rw [hg k]; exact Ideal.subset_span rfl
     rw [hg m, hg k, Ideal.span_le, Set.singleton_subset_iff]
-    refine mem_span_of_le (g k) (g m) ?_ ?_ ?_
+    refine R_100240.mem_span_of_le (g k) (g m) ?_ ?_ ?_
     · rw [← hg m]
       exact c.monotone hm hgk
     · have hd : Ideal.span {(g m).fst} = Ideal.span {(g k).fst} :=
@@ -159,11 +169,15 @@ theorem P_88_T : P_88.left T := by
   · push Not at h
     exact ⟨M, fun m hm => Subtype.ext ((h M le_rfl).trans (h m hm).symm)⟩
 
+namespace R_100240
+
+open Polynomial
+
 /-! ### The centre -/
 
 /-- `[[f, 0], [0, 0]]` is central when `f(0) = 0`. -/
 theorem mk_mem_center {f : ℚ[X]} (hf : f.eval 0 = 0) :
-    Triangular.mk f (0 : ℤ) (0 : N) ∈ Subring.center T := by
+    Triangular.mk f (0 : ℤ) (0 : N) ∈ Subring.center R_100240 := by
   refine Subring.mem_center_iff.mpr fun q => ?_
   obtain ⟨a', b', m', rfl⟩ : ∃ a b m, q = Triangular.mk a b m := ⟨_, _, _, (q.mk_fst_snd).symm⟩
   rw [Triangular.mk_mul_mk, Triangular.mk_mul_mk, Triangular.mk_eq_mk_iff]
@@ -171,18 +185,18 @@ theorem mk_mem_center {f : ℚ[X]} (hf : f.eval 0 = 0) :
   simp [hf]
 
 /-- The chain element `zₙ = [[X/2ⁿ, 0], [0, 0]]` of the centre. -/
-noncomputable def z (n : ℕ) : Subring.center T :=
+noncomputable def z (n : ℕ) : Subring.center R_100240 :=
   ⟨Triangular.mk (C ((2 : ℚ) ^ n)⁻¹ * X) 0 0, mk_mem_center (by simp)⟩
 
-theorem two_eq : (2 : T) = Triangular.mk 2 2 0 := by
-  rw [show (2 : T) = 1 + 1 from one_add_one_eq_two.symm, ← Triangular.mk_one_one_zero,
+theorem two_eq : (2 : R_100240) = Triangular.mk 2 2 0 := by
+  rw [show (2 : R_100240) = 1 + 1 from one_add_one_eq_two.symm, ← Triangular.mk_one_one_zero,
     Triangular.mk_add_mk, one_add_one_eq_two, one_add_one_eq_two, add_zero]
 
 /-- `zₙ = zₙ₊₁ · 2`. -/
 theorem z_dvd (n : ℕ) : z (n + 1) ∣ z n := by
   refine ⟨2, Subtype.ext ?_⟩
   change Triangular.mk (C ((2 : ℚ) ^ n)⁻¹ * X) 0 0 =
-    Triangular.mk (C ((2 : ℚ) ^ (n + 1))⁻¹ * X) 0 0 * (2 : T)
+    Triangular.mk (C ((2 : ℚ) ^ (n + 1))⁻¹ * X) 0 0 * (2 : R_100240)
   rw [two_eq, Triangular.mk_mul_mk, Triangular.mk_eq_mk_iff]
   refine ⟨?_, by rw [zero_mul], ?_⟩
   · rw [(map_ofNat C 2).symm, mul_right_comm, ← C_mul]
@@ -192,11 +206,11 @@ theorem z_dvd (n : ℕ) : z (n + 1) ∣ z n := by
   · apply toQ_injective
     simp
 
-/-- `zₙ₊₁ ∉ Z(T) · zₙ`. -/
+/-- `zₙ₊₁ ∉ Z(R_100240) · zₙ`. -/
 theorem z_not_dvd (n : ℕ) : ¬ z n ∣ z (n + 1) := by
   rintro ⟨w, hw⟩
-  obtain ⟨f, k, m, hwm⟩ : ∃ f k m, (w : T) = Triangular.mk f k m :=
-    ⟨_, _, _, ((w : T).mk_fst_snd).symm⟩
+  obtain ⟨f, k, m, hwm⟩ : ∃ f k m, (w : R_100240) = Triangular.mk f k m :=
+    ⟨_, _, _, ((w : R_100240).mk_fst_snd).symm⟩
   -- centrality of `w` against `[[0, 1], [0, 0]]`: `f(0) = k`
   have hcen : f.eval 0 = (k : ℚ) := by
     have hc := (Subring.mem_center_iff.mp w.property) (Triangular.mk 0 0 (ofQ 1))
@@ -206,7 +220,7 @@ theorem z_not_dvd (n : ℕ) : ¬ z n ∣ z (n + 1) := by
     linarith
   -- the `ℚ[X]`-corner: `X/2ⁿ⁺¹ = (X/2ⁿ) f`
   have h1 : C ((2 : ℚ) ^ (n + 1))⁻¹ * X = C ((2 : ℚ) ^ n)⁻¹ * X * f := by
-    have := congrArg (fun v : Subring.center T => (v : T).fst.1) hw
+    have := congrArg (fun v : Subring.center R_100240 => (v : R_100240).fst.1) hw
     simp only [Subring.coe_mul, Triangular.fst_mul, Prod.fst_mul, hwm, Triangular.fst_mk] at this
     change (Triangular.mk (C ((2 : ℚ) ^ (n + 1))⁻¹ * X) (0 : ℤ) (0 : N)).fst.1 =
       (Triangular.mk (C ((2 : ℚ) ^ n)⁻¹ * X) (0 : ℤ) (0 : N)).fst.1 * f at this
@@ -221,8 +235,8 @@ theorem z_not_dvd (n : ℕ) : ¬ z n ∣ z (n + 1) := by
   have h4 : (1 : ℤ) = 2 * k := by exact_mod_cast h3
   omega
 
-/-- **The centre of `T` is not ACCP.** -/
-theorem not_P_88_center : ¬ P_88.left (Subring.center T) :=
+/-- **The centre of `R_100240` is not ACCP.** -/
+theorem not_P_88_center : ¬ P_88.left (Subring.center R_100240) :=
   not_wellFoundedGT_isPrincipal_of_dvd_chain z z_dvd z_not_dvd
 
 end R_100240

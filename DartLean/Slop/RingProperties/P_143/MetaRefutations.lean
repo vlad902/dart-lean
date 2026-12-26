@@ -27,18 +27,18 @@ theorem not_MP_9_P_143.{u} : ¬ MP_9.{u} P_143 :=
   fun h => not_isLocalRing_nlWitness (T_367 (h (Submonoid.powers nlS) (P_143_base NLBase)))
 
 /-- DaRT-unrecorded: `PROP_000143` (complete local, **no Noetherian hypothesis**, as DaRT states
-it) does not satisfy `METAPROP_000004` (quotients).  `R = (𝔽₂ ⋉ 𝔽₂^ℕ)⟦X⟧` is complete local
-(`R_100171.P_143_R`), but its quotient by the non-closed ideal
+it) does not satisfy `METAPROP_000004` (quotients).  `R_100171 = (k ⋉ k^ℕ)⟦X⟧` is complete local
+(`P_143_R_100171`), but its quotient by the non-closed ideal
 `I = (eᵢ - X eᵢ₊₁)` is not `𝔪`-adically Hausdorff (`e₀ ∈ ⋂ₙ (𝔪ⁿ + I) ∖ I`,
 `R_100171.not_P_143_quotient`).  Engine:
 `DartLean/Slop/Rings/R_100171/Def.lean`.  The Noetherian-restricted positive statement
 is `P_143_quotient_of_isNoetherianRing`. -/
 @[dart_metaproperty]
-theorem not_MP_4_P_143.{u} : ¬ MP_4.{u} P_143 :=
-  ImageOf.not_MP_4.{u, u}
-    (A := R_100171.Q F2Witness.{u}) (B := R_100171.R F2Witness.{u})
+theorem not_MP_4_P_143.{u} : ¬ MP_4.{u} P_143 := by
+  obtain ⟨prm⟩ := R_100171.Param.nonempty.{u}
+  exact ImageOf.not_MP_4.{u, u} (A := R_100171.Q prm) (B := R_100171 prm)
     ⟨Ideal.Quotient.mk _, Ideal.Quotient.mk_surjective⟩
-    (P_143.ulift_iff.mpr R_100171.P_143_R)
+    (P_143.ulift_iff.mpr (P_143_R_100171 prm))
     (fun h => R_100171.not_P_143_quotient (P_143.ulift_iff.mp h))
 
 section
@@ -101,12 +101,12 @@ theorem not_MP_11_P_143.{u} : ¬ MP_11.{u} P_143 :=
       exact PiLocalObstruction.P_143_of_field K)
     (fun h => not_isLocalRing_booleanWitness (T_367 h))
 
-/-- **`MP_13` (adic completion) is FALSE for `P_143`**.  `B = k + X·(k^ℕ)⟦X⟧` is
-complete local; along `I = (X eᵢ : i)` its completion contains `κ ≠ 0` with `κ ∈ Xⁿ·B̂` for all
-`n`, so `B̂_I` is not `𝔪`-adically Hausdorff.  See `DartLean/Slop/Rings/R_100212/Def.lean`. -/
+/-- **`MP_13` (adic completion) is FALSE for `P_143`**.  `R_100212 = k + X·(k^ℕ)⟦X⟧` is
+complete local; along `I = (X eᵢ : i)` its completion contains `κ ≠ 0` divisible by every `Xⁿ`,
+so the completion is not `𝔪`-adically Hausdorff.  See `DartLean/Slop/Rings/R_100212/Def.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_13_P_143 : ¬ MP_13.{u} P_143 := fun h =>
   R_100212.not_P_143_completion (ULift.{u} ℚ)
-    (h (R_100212.I _) (R_100212.I_ne_top _) (R_100212.P_143_B _))
+    (h (R_100212.I _) (R_100212.I_ne_top _) (P_143_R_100212 ⟨_⟩))
 
 end DartLean

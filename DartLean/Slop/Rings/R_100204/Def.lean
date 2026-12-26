@@ -10,7 +10,8 @@ public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 
 /-! # A zero-dimensional ring with J-1 stalks that is not J-1
 
-`A := {f ∈ ∏_ℕ 𝔽₂[ε] : f is eventually a constant scalar c ∈ 𝔽₂}`, i.e. `𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]`
+`R_100204 = A := {f ∈ ∏_ℕ 𝔽₂[ε] : f is eventually a constant scalar c ∈ 𝔽₂}`,
+i.e. `𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]`
 (the ring `k ⋉ ⨁_ℕ k[t]/(t²)` of `P_141/MetaRefutations.lean`, with `k = 𝔽₂`).
 
 * **Every prime is maximal** (`isMaximal_of_isPrime`): `f²` is idempotent for every `f ∈ A`
@@ -58,8 +59,14 @@ def A : Subring (ι.{u} → D) where
     rintro f ⟨N, c, hf⟩
     exact ⟨N, -c, fun n hn => by simp only [Pi.neg_apply, hf n hn, inl_neg]⟩
 
-/-- The ring `A`, as a type. -/
-abbrev R : Type u := A.{u}
+end DualSeq
+
+/-- **R_100204**: the sequences in `∏_ℕ 𝔽₂[ε]` that are eventually a constant scalar. -/
+abbrev R_100204 : Type u := DualSeq.A.{u}
+
+namespace DualSeq
+
+open TrivSqZeroExt
 
 theorem D_sq_idem (x : D) : (x * x) * (x * x) = x * x := by
   ext
@@ -71,11 +78,11 @@ theorem D_sq_idem (x : D) : (x * x) * (x * x) = x * x := by
     generalize x.snd = b
     revert a b; decide
 
-theorem R_sq_idem (x : R.{u}) : (x * x) * (x * x) = x * x :=
+theorem R_sq_idem (x : R_100204.{u}) : (x * x) * (x * x) = x * x :=
   Subtype.ext (funext fun n => D_sq_idem (x.val n))
 
 /-- **Every prime of `A` is maximal.** -/
-theorem isMaximal_of_isPrime (p : Ideal R.{u}) [p.IsPrime] : p.IsMaximal := by
+theorem isMaximal_of_isPrime (p : Ideal R_100204.{u}) [p.IsPrime] : p.IsMaximal := by
   refine Ideal.Quotient.maximal_of_isField p ⟨?_, fun a b => mul_comm a b, ?_⟩
   · exact (Ideal.Quotient.nontrivial_iff.mpr (Ideal.IsPrime.ne_top ‹_›)).exists_pair_ne
   · intro y hy
@@ -88,11 +95,11 @@ theorem isMaximal_of_isPrime (p : Ideal R.{u}) [p.IsPrime] : p.IsMaximal := by
     have : z * z * (z * z - 1) = 0 := by rw [mul_sub, h, mul_one, sub_self]
     exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left hz)
 
-instance : Ring.KrullDimLE 0 R.{u} := .mk₀ fun p _ => isMaximal_of_isPrime p
+instance : Ring.KrullDimLE 0 R_100204.{u} := .mk₀ fun p _ => isMaximal_of_isPrime p
 
 /-- Every stalk of `A` has a one-point spectrum, so it is J-1. -/
-theorem P_141_stalk (p : Ideal R.{u}) [p.IsPrime] : P_141.left (Localization.AtPrime p) := by
-  have hmin : p ∈ minimalPrimes R.{u} := by
+theorem P_141_stalk (p : Ideal R_100204.{u}) [p.IsPrime] : P_141.left (Localization.AtPrime p) := by
+  have hmin : p ∈ minimalPrimes R_100204.{u} := by
     rw [Ring.KrullDimLE.minimalPrimes_eq_setOfPred_isPrime]; exact ‹_›
   have : Ring.KrullDimLE 0 (Localization.AtPrime p) :=
     Ring.KrullDimLE.of_isLocalization p hmin _
@@ -102,21 +109,21 @@ theorem P_141_stalk (p : Ideal R.{u}) [p.IsPrime] : P_141.left (Localization.AtP
   exact isOpen_discrete _
 
 /-- The coordinate-`n` scalar part `A → 𝔽₂`. -/
-def ev (n : ℕ) : R.{u} →+* ZMod 2 :=
+def ev (n : ℕ) : R_100204.{u} →+* ZMod 2 :=
   ((fstHom (ZMod 2) (ZMod 2) (ZMod 2)).toRingHom.comp (Pi.evalRingHom (fun _ : ι.{u} => D)
     (ULift.up n))).comp A.subtype
 
-theorem ev_apply (n : ℕ) (f : R.{u}) : ev n f = (f.val (ULift.up n)).fst := rfl
+theorem ev_apply (n : ℕ) (f : R_100204.{u}) : ev n f = (f.val (ULift.up n)).fst := rfl
 
 /-- The coordinate prime `𝔮ₙ`. -/
-def q (n : ℕ) : Ideal R.{u} := RingHom.ker (ev n)
+def q (n : ℕ) : Ideal R_100204.{u} := RingHom.ker (ev n)
 
 instance (n : ℕ) : (q.{u} n).IsPrime := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
   exact RingHom.ker_isPrime _
 
 /-- `εₙ`, the square-zero element supported at coordinate `n`. -/
-def eps (n : ℕ) : R.{u} :=
+def eps (n : ℕ) : R_100204.{u} :=
   ⟨(Pi.single (ULift.up n) (inr 1 : D) : ι.{u} → D), ⟨n + 1, 0, fun m hm => by
     have : m ≠ ULift.up n := fun h => by subst h; simp at hm
     simp [this]⟩⟩
@@ -138,7 +145,7 @@ theorem notMem_regularLocus_of_mul_self_eq_zero {S : Type u} [CommRing S] (p : P
 
 /-- **The coordinate primes are not regular points**: `εₙ` survives in `A_{𝔮ₙ}`. -/
 theorem q_notMem_regularLocus (n : ℕ) :
-    (⟨q.{u} n, inferInstance⟩ : PrimeSpectrum R.{u}) ∉ regularLocus R.{u} := by
+    (⟨q.{u} n, inferInstance⟩ : PrimeSpectrum R_100204.{u}) ∉ regularLocus R_100204.{u} := by
   refine notMem_regularLocus_of_mul_self_eq_zero _ (eps n) ?_ ?_
   · apply Subtype.ext; funext m
     change (Pi.single (ULift.up n) (inr (1 : ZMod 2) : D) : ι.{u} → D) m *
@@ -147,14 +154,14 @@ theorem q_notMem_regularLocus (n : ℕ) :
     · subst hm; simp
     · simp [hm]
   · intro s hs1 hs
-    have := congrArg (fun f : R.{u} => (f.val (ULift.up n)).snd) hs
+    have := congrArg (fun f : R_100204.{u} => (f.val (ULift.up n)).snd) hs
     simp only [eps, Subring.coe_mul, Pi.mul_apply, Pi.single_eq_same, snd_mul, fst_inr, snd_inr,
       smul_eq_mul, mul_one, ZeroMemClass.coe_zero, Pi.zero_apply, snd_zero,
       MulOpposite.op_zero, zero_smul, add_zero] at this
     exact hs1 (by change ev n s = 0; rw [ev_apply]; exact this)
 
 /-- The eventually-zero sequences. -/
-def F : Ideal R.{u} where
+def F : Ideal R_100204.{u} where
   carrier := {f | ∃ N : ℕ, ∀ n : ι.{u}, N ≤ n.down → f.val n = 0}
   add_mem' := by
     rintro f g ⟨N, hf⟩ ⟨M, hg⟩
@@ -165,7 +172,7 @@ def F : Ideal R.{u} where
     rintro c f ⟨N, hf⟩
     exact ⟨N, fun n hn => by simp [hf n hn]⟩
 
-theorem one_notMem_F : (1 : R.{u}) ∉ F := by
+theorem one_notMem_F : (1 : R_100204.{u}) ∉ F := by
   rintro ⟨N, hN⟩
   have := congrArg fst (hN (ULift.up N) le_rfl)
   simp at this
@@ -174,7 +181,7 @@ theorem zmod2_cases (c : ZMod 2) : c = 0 ∨ c = 1 := by revert c; decide
 
 /-- An element outside a maximal ideal containing `F` is eventually `1`; an element inside it
 lies in `F`. -/
-theorem mem_F_of_mem (m : Ideal R.{u}) (hm : m.IsMaximal) (hFm : F ≤ m) {x : R.{u}}
+theorem mem_F_of_mem (m : Ideal R_100204.{u}) (hm : m.IsMaximal) (hFm : F ≤ m) {x : R_100204.{u}}
     (hx : x ∈ m) : x ∈ F := by
   obtain ⟨N, c, hN⟩ := x.property
   rcases zmod2_cases c with rfl | rfl
@@ -187,7 +194,7 @@ theorem mem_F_of_mem (m : Ideal R.{u}) (hm : m.IsMaximal) (hFm : F ≤ m) {x : R
       simpa using m.add_mem (hFm h1) hx))
 
 /-- The tail indicator `1_{[N, ∞)}`. -/
-def tail (N : ℕ) : R.{u} :=
+def tail (N : ℕ) : R_100204.{u} :=
   ⟨fun n => if N ≤ n.down then 1 else 0, ⟨N, 1, fun n hn => by simp [hn]⟩⟩
 
 theorem one_sub_tail_mem_F (N : ℕ) : 1 - tail.{u} N ∈ F :=
@@ -196,8 +203,8 @@ theorem one_sub_tail_mem_F (N : ℕ) : 1 - tail.{u} N ∈ F :=
     simp [hn]⟩
 
 /-- **The regular point at infinity**: `A_𝔫` is a field. -/
-theorem mem_regularLocus (m : Ideal R.{u}) [hm : m.IsMaximal] (hFm : F ≤ m) :
-    (⟨m, hm.isPrime⟩ : PrimeSpectrum R.{u}) ∈ regularLocus R.{u} := by
+theorem mem_regularLocus (m : Ideal R_100204.{u}) [hm : m.IsMaximal] (hFm : F ≤ m) :
+    (⟨m, hm.isPrime⟩ : PrimeSpectrum R_100204.{u}) ∈ regularLocus R_100204.{u} := by
   change IsRegularLocalRing (Localization.AtPrime m)
   have hbot : IsLocalRing.maximalIdeal (Localization.AtPrime m) = ⊥ := by
     rw [← Localization.AtPrime.map_eq_maximalIdeal, eq_bot_iff, Ideal.map_le_iff_le_comap]
@@ -217,19 +224,19 @@ theorem mem_regularLocus (m : Ideal R.{u}) [hm : m.IsMaximal] (hFm : F ≤ m) :
   infer_instance
 
 /-- **`A` is not J-1.** -/
-theorem not_isOpen_regularLocus : ¬ IsOpen (regularLocus R.{u}) := by
+theorem not_isOpen_regularLocus : ¬ IsOpen (regularLocus R_100204.{u}) := by
   intro hopen
   obtain ⟨m, hm, hFm⟩ := Ideal.exists_le_maximal F (fun h => one_notMem_F (h ▸ Submodule.mem_top))
   have hmem := mem_regularLocus m hFm
   obtain ⟨V, ⟨g, rfl⟩, hmV, hVU⟩ :=
     PrimeSpectrum.isTopologicalBasis_basic_opens.exists_subset_of_mem_open hmem hopen
-  have hg : (g : R.{u}) ∉ m := hmV
-  obtain ⟨N, c, hN⟩ := (g : R.{u}).property
+  have hg : (g : R_100204.{u}) ∉ m := hmV
+  obtain ⟨N, c, hN⟩ := (g : R_100204.{u}).property
   rcases zmod2_cases c with rfl | rfl
   · exact hg (hFm ⟨N, fun n hn => by simpa using hN n hn⟩)
   · refine q_notMem_regularLocus N (hVU ?_)
-    change (g : R.{u}) ∉ q N
-    change ev N (g : R.{u}) ≠ 0
+    change (g : R_100204.{u}) ∉ q N
+    change ev N (g : R_100204.{u}) ≠ 0
     rw [ev_apply, hN (ULift.up N) le_rfl]
     simp
 

@@ -27,7 +27,7 @@ open R_100919
 
 universe u
 
-variable (prm : R_118.Param.{u})
+variable (prm : R_101665.Param.{u})
 
 /-- **R_101665 is right nonsingular** (`P_73`, right). -/
 theorem P_73_right_R_101665 : P_73.right (R_101665 prm) :=

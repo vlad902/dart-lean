@@ -15,7 +15,7 @@ This ring has no DaRT `RING` id.
 * `F_∞ = UniversalField M k(X)`: the union of an `ω₁`-chain of `M`-fields over the seed field
   `k(X)` (`M` acting by substitution of variables). The base field `k` is a free parameter (the
   informal record takes `k` countable; nothing below uses that).
-* `R_101578 k = F_∞ ∗ M = ⊕_{m ∈ M} F_∞ m` with `m a = (m • a) m`.
+* `R_101578 prm = F_∞ ∗ M = ⊕_{m ∈ M} F_∞ m` with `m a = (m • a) m`.
 -/
 
 namespace DartLean
@@ -32,18 +32,28 @@ end R_101578
 
 open SkewMonoidField R_101578 R_101578
 
+/-- The parameters of `R_101578`: the base field `k`. -/
+structure R_101578.Param where
+  k : Type
+  [field : Field k]
+
+attribute [instance] R_101578.Param.field
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_101578.Param.nonempty : Nonempty R_101578.Param := ⟨⟨ℚ⟩⟩
+
 /-- **R_101578**: the skew monoid ring `F_∞ ∗ M_ord⁺`, for a base
 field `k`. -/
 @[implicit_reducible]
-def R_101578 (k : Type) [Field k] : Type :=
-  SkewMonoidAlgebra (Finf k) Mord
+def R_101578 (prm : R_101578.Param) : Type :=
+  SkewMonoidAlgebra (Finf prm.k) Mord
 
-variable (k : Type) [Field k]
+variable (prm : R_101578.Param)
 
-noncomputable instance : Ring (R_101578 k) :=
-  inferInstanceAs (Ring (SkewMonoidAlgebra (Finf k) Mord))
+noncomputable instance : Ring (R_101578 prm) :=
+  inferInstanceAs (Ring (SkewMonoidAlgebra (Finf prm.k) Mord))
 
-instance : Nontrivial (R_101578 k) :=
-  inferInstanceAs (Nontrivial (SkewMonoidAlgebra (Finf k) Mord))
+instance : Nontrivial (R_101578 prm) :=
+  inferInstanceAs (Nontrivial (SkewMonoidAlgebra (Finf prm.k) Mord))
 
 end DartLean

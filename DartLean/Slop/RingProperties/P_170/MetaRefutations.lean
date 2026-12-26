@@ -31,7 +31,7 @@ Engine: `DartLean/Slop/Rings/R_100071/Def.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_170.{u} : ¬ MP_14.{u} P_170 := fun h =>
   R_100071.not_P_170_left_powerSeries_hahnO (ULift.{u} ℚ)
-    (h (R_100071.P_170_left_hahnO (ULift.{u} ℚ)))
+    (h (P_170_left_R_100071 ⟨ULift.{u} ℚ⟩))
 
 /-- `PROP_000170` (linearly compact) is **not** inherited by centres (`METAPROP_000010`):
 Jensen–Jøndrup-type witness `R = {[[a, b, c], [0, s a, 0], [0, 0, a]]} ⊆ M₃(ℚ(t₀, t₁, …))`

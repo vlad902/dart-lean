@@ -57,7 +57,7 @@ Math. Soc. 122 (1966), Thm. 0.1, constructively as `R_100099.not_isIntegrallyClo
 `DartLean/Slop/Valuation/ValuationPowerSeriesNotNormal.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_127.{u} : ¬ MP_14.{u} P_127 := fun h =>
-  ValuationPowerSeriesNotNormal.not_P_127_powerSeries_colexHahnV.{u}
+  not_P_127_R_100099.{u}
     (h (T_319 (T_307 ValuationPowerSeriesNotNormal.P_123_colexHahnV.{u})))
 
 /-- `P_127` (normal domain) forces the ring to be a domain. -/

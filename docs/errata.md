@@ -1359,7 +1359,7 @@ Lemma 2(b) gets the required type I_f / II_f structure of `Q` from two steps. Ne
 - **Repair:** Boyle's Corollary 10, quoted above. Its printed proof of (1) ⟹ (2) reads "follows from Theorem 7
   and Corollary 10", a self-reference that presumably means Corollary 9.
 - **Lean:** formalized sorry-free in `dart-lean`: `DartLean.R_100266.not_faith_algebraI_ex_7_3A` (the equivalence
-  (1) ⟺ (3) fails under the exercise's hypotheses) and `DartLean.R_100266.not_P_147_right_matrix_R_109`, in
+  (1) ⟺ (3) fails under the exercise's hypotheses) and `DartLean.not_P_147_right_R_100266`, in
   `DartLean/Slop/Rings/R_100266/Def.lean`. A related corrected statement, for Noetherian domains (right PCI ⟺ right hereditary and right V), is `T_100198`.
 - **Published errata / prior reports:** none known.
 

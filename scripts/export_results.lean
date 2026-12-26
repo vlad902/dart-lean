@@ -15,7 +15,8 @@ modules. Only
 declarations reachable from the imported modules show up, since tagging happens as a side effect of
 compiling them.
 
-With `--closure` (which always imports all of `DartLean`): the verified ring-property closure.
+With `--closure` (which always imports all of `DartLean`, plus any given modules, e.g. a downstream
+project's): the verified ring-property closure.
 Loads `DartLean`, adds the closure's input and the theorem `DartClosure.sound` (see
 `scripts/compute_closure/Elab.lean`), with every proof checked by the kernel, then evaluates
 `DartLean.Closure.closure DartClosure.input ComputeClosure.fuel`, the term `DartClosure.sound` is
@@ -422,9 +423,10 @@ unsafe def exportBase (modules : List String) : IO UInt32 := do
   IO.println (Json.mkObj (ExportAttributes.exportFields env root)).pretty
   return 0
 
-/-- The `@[dart_*]`-tagged declarations of `DartLean` and the verified closure. -/
-unsafe def exportClosure : IO UInt32 := do
-  let env ← importModules #[{ module := `DartLean }] {} (trustLevel := 1024) (loadExts := true)
+/-- The `@[dart_*]`-tagged declarations of `DartLean` and `modules`, and the verified closure. -/
+unsafe def exportClosure (modules : List String) : IO UInt32 := do
+  let modules := #[`DartLean] ++ (modules.map parseModuleName).toArray
+  let env ← importModules (modules.map ({ module := · })) {} (trustLevel := 1024) (loadExts := true)
   let opts : Options := ((({} : Options).set `Elab.async false).set `maxHeartbeats (0 : Nat)).set
     `maxRecDepth (1000000 : Nat)
   let ctx : Core.Context := { fileName := "<export_results>", fileMap := default, options := opts,
@@ -537,9 +539,6 @@ unsafe def main (args : List String) : IO UInt32 := do
   if let some f := flags.find? (· != "--closure") then
     IO.eprintln s!"unknown option {f}"; return 2
   if flags.contains "--closure" then
-    unless modules.isEmpty do
-      IO.eprintln "--closure always imports all of DartLean; it takes no MODULE arguments"
-      return 2
-    exportClosure
+    exportClosure modules
   else
     exportBase modules

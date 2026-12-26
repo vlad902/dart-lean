@@ -58,7 +58,7 @@ Trans. Amer. Math. Soc. 122 (1966), Thm. 0.1), so not Schreier (`T_319`); see
 `DartLean/Slop/Valuation/ValuationPowerSeriesNotNormal.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_126.{u} : ¬ MP_14.{u} P_126 := fun h =>
-  ValuationPowerSeriesNotNormal.not_P_127_powerSeries_colexHahnV.{u}
+  not_P_127_R_100099.{u}
     (T_319 (h (T_307 ValuationPowerSeriesNotNormal.P_123_colexHahnV.{u})))
 
 /-- `P_126` (Schreier domain) forces the ring to be a domain. -/

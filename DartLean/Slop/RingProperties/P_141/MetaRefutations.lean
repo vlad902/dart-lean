@@ -123,7 +123,7 @@ Independent cross-check against the literature: commutativity is the standard ex
 whose defining condition includes it can be Morita invariant or matrix-stable. -/
 
 /-- **`MP_11` ("is local") is FALSE for `P_141` (J-1).**  DART-unrecorded.  Witness
-`A = 𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]` (`DualSeq.R`, `DartLean/Slop/Rings/R_100204/Def.lean`), the `k = 𝔽₂` case
+`A = 𝔽₂·1 ⊕ ⨁_ℕ 𝔽₂[ε]` (`R_100204`, `DartLean/Slop/Rings/R_100204/Def.lean`), the `k = 𝔽₂` case
 of the ring `k ⋉ ⨁_ℕ k[t]/(t²)`.  Every prime of `A` is maximal
 (`f²` is idempotent), so every stalk has a one-point spectrum and is trivially J-1; but the regular
 locus of `A` contains the point at infinity (whose stalk is a field) and none of the coordinate
@@ -131,7 +131,7 @@ primes (whose stalks contain `εₙ ≠ 0` with `εₙ² = 0`), while every basi
 infinity contains cofinitely many coordinate primes. -/
 @[dart_metaproperty]
 theorem not_MP_11_P_141.{u} : ¬ MP_11.{u} P_141 := fun h =>
-  DualSeq.not_isOpen_regularLocus.{u} (h (R := DualSeq.R.{u}) fun p _ => DualSeq.P_141_stalk p).2
+  DualSeq.not_isOpen_regularLocus.{u} (h (R := R_100204.{u}) fun p _ => DualSeq.P_141_stalk p).2
 
 /-- **Power series rings — REFUTED.**  DART-unrecorded.  `∏_ℕ ℚ` is von Neumann regular, so every
 stalk is a field and it is J-1; but `(∏_ℕ ℚ)⟦X⟧ ≅ ∏_ℕ ℚ⟦X⟧` (`PiPowerSeries.lean`) is not J-1:

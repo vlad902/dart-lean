@@ -56,8 +56,8 @@ FI-injective, hence simple-injective (`T_159`); but `f (a, b) = (0, b)` on
 `T = {x : x.2 ∈ {0, 2}}` has simple image `{0, (0, 2)}` and does not extend. -/
 @[dart_metaproperty]
 theorem not_MP_11_P_107.{u} : ¬ MP_11.{u} P_107 := fun h =>
-  R_100219.not_P_107_left <| P_107.ulift_iff.{0, u}.mp <|
-    h (R := ULift.{u} R_100219.E) fun 𝔭 _ =>
+  not_P_107_left_R_100219 <| P_107.ulift_iff.{0, u}.mp <|
+    h (R := ULift.{u} R_100219) fun 𝔭 _ =>
       P_107_transfer (locULiftEquiv 𝔭).symm (T_159 (R_100219.P_108_left_localization _))
 
 end DartLean

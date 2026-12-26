@@ -1,5 +1,6 @@
 module
 
+public import DartLean.Slop.Rings.R_118.ParamNonempty
 public import DartLean.Slop.Rings.R_118.LeftDivision
 public import DartLean.Slop.Rings.R_100919.AlmostAllProduct.Basic
 public import DartLean.Slop.Regular.OreIBN
@@ -101,13 +102,19 @@ end R_100919
 
 open R_100919
 
+/-- `R_100919` is indexed by `R_118`'s parameters. -/
+abbrev R_100919.Param.{v} := R_118.Param.{v}
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100919.Param.nonempty : Nonempty R_100919.Param.{u} := R_118.Param.nonempty
+
 /-- **R_100919**: the sequences in `∏_ℕ D` that lie in `T = K[t; α, δ]` (Cohn's simple left PID,
 `R_118.Gen prm`) at almost all coordinates, `D` the left classical quotient division ring of
 `T`. -/
 @[implicit_reducible]
-def R_100919 (prm : R_118.Param.{u}) : Type u := R_100919.ring (Tsub prm)
+def R_100919 (prm : R_100919.Param.{u}) : Type u := R_100919.ring (Tsub prm)
 
-variable (prm : R_118.Param.{u})
+variable (prm : R_100919.Param.{u})
 
 noncomputable instance : Ring (R_100919 prm) :=
   inferInstanceAs (Ring (R_100919.ring (Tsub prm)))

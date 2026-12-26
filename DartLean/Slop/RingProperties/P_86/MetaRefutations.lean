@@ -27,20 +27,18 @@ theorem not_MP_10_P_86.{u} : ¬ MP_10.{u} P_86 :=
     JensenJondrupCenter.not_P_86_Z
 
 /-- **Arbitrary corners — REFUTED** (`METAPROP_000007`, DaRT-unrecorded).  Let `E` be the universal
-field of fractions of `RING_000165 = ℚ⟨x, y⟩` and `T = [[E, E], [0, ℚ⟨x, y⟩]]`.  `T` is left
-Goldie (`R_100003.P_86_left`: uniform dimension `2`, and ACC on left annihilators as a
-subring of `M₂(E)`), but its corner `E₂₂ T E₂₂ ≅ ℚ⟨x, y⟩` is not (`not_P_86_left_R_165`). -/
+field of fractions of `RING_000165 = ℚ⟨x, y⟩` and `R_100003 = [[E, E], [0, ℚ⟨x, y⟩]]`.
+`R_100003` is left Goldie (`R_100003.P_86_left`: uniform dimension `2`, and ACC on left
+annihilators as a subring of `M₂(E)`), but its corner `E₂₂ R_100003 E₂₂ ≅ ℚ⟨x, y⟩` is not
+(`not_P_86_left_R_165`). -/
 @[dart_metaproperty]
 theorem not_MP_7_P_86.{u} : ¬ MP_7.{u} P_86 := by
-  obtain ⟨K, _, hK⟩ := NonOreDomain.exists_divisionRing_subringOf_freeAlgebra ℚ (Fin 2)
-  obtain ⟨ι, hι⟩ := (show SubringOf R_165 K from hK)
-  let _ : Module R_165ᵐᵒᵖ K := Module.compHom K (RingHom.op ι)
-  have : SMulCommClass K R_165ᵐᵒᵖ K :=
-    ⟨fun a b x => (mul_assoc a x (ι b.unop)).symm⟩
-  have hs : ∀ (b : R_165) (x : K), (MulOpposite.op b : R_165ᵐᵒᵖ) • x = x * ι b :=
+  obtain ⟨prm⟩ := R_100003.Param.nonempty
+  have hs : ∀ (b : R_165) (x : prm.E), (MulOpposite.op b : R_165ᵐᵒᵖ) • x = x * prm.ι b :=
     fun _ _ => rfl
-  exact (Triangular.cornerOf_B (A := K) (B := R_165) (N := K)).not_MP_7
-    (P_86.ulift_iff.mpr (R_100003.P_86_left ι hs hι))
+  exact (Triangular.cornerOf_B (A := prm.E) (B := R_165) (N := prm.E)).not_MP_7
+    (P_86.ulift_iff.mpr (show P_86.left (R_100003 prm) from
+      R_100003.P_86_left prm.ι hs prm.injective))
     (fun h => not_P_86_left_R_165 (P_86.ulift_iff.mp h))
 
 section

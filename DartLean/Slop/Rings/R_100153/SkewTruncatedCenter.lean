@@ -22,7 +22,7 @@ public import Mathlib.Tactic.Positivity.Finset
 
 * `W` is **left uniserial** (`P_76_W`): the principal left ideals are totally ordered by
   divisibility (`total_dvd`), so the left ideals form a chain `0 ⊊ Wπ² ⊊ Wπ ⊊ W`.
-* The **centre is not uniserial** (`not_P_76_center`): `π²` and `iπ²` are central, and since every
+* The **centre is not uniserial** (`not_P_76_left_R_100154`): `π²` and `iπ²` are central, and since every
   central element has a *real* constant term (commute with `π`), neither of `Z π²`, `Z iπ²` contains
   the other.  (In fact `Z(W) = ℝ ⊕ ℂπ²`; only the two incomparable lines are needed here.)
 
@@ -96,7 +96,14 @@ instance : Nontrivial W := ⟨⟨0, 1, fun h => zero_ne_one (congrArg W.a h)⟩�
 
 end W
 
-open W
+end R_100153
+
+/-- **R_100154**: the centre `ℝ ⊕ ℂπ²` of `ℂ[π; conj]/(π³)`. -/
+abbrev R_100154 : Type := Subring.center R_100153.W
+
+namespace R_100153
+
+open ComplexConjugate W
 
 /-! ### `W` is left uniserial -/
 
@@ -152,16 +159,16 @@ theorem mem_center_top (c : ℂ) : (⟨0, 0, c⟩ : W) ∈ Subring.center W :=
   Subring.mem_center_iff.mpr fun g => by ext <;> simp [mul_comm]
 
 /-- `π²` in the centre. -/
-def z₁ : Subring.center W := ⟨⟨0, 0, 1⟩, mem_center_top 1⟩
+def z₁ : R_100154 := ⟨⟨0, 0, 1⟩, mem_center_top 1⟩
 
 /-- `i π²` in the centre. -/
-def z₂ : Subring.center W := ⟨⟨0, 0, Complex.I⟩, mem_center_top Complex.I⟩
+def z₂ : R_100154 := ⟨⟨0, 0, Complex.I⟩, mem_center_top Complex.I⟩
 
 theorem z₂_not_mem : z₂ ∉ Ideal.span {z₁} := by
   rw [Ideal.mem_span_singleton']
   rintro ⟨r, hr⟩
   have hc : (r : W).a = Complex.I := by
-    simpa [z₁, z₂] using congrArg (fun w : Subring.center W => (w : W).c) hr
+    simpa [z₁, z₂] using congrArg (fun w : R_100154 => (w : W).c) hr
   have hreal := conj_a_of_mem_center r.property
   rw [hc, Complex.conj_I] at hreal
   exact Complex.I_ne_zero (by linear_combination -hreal / 2)
@@ -170,34 +177,41 @@ theorem z₁_not_mem : z₁ ∉ Ideal.span {z₂} := by
   rw [Ideal.mem_span_singleton']
   rintro ⟨r, hr⟩
   have hc : (r : W).a * Complex.I = 1 := by
-    simpa [z₁, z₂] using congrArg (fun w : Subring.center W => (w : W).c) hr
+    simpa [z₁, z₂] using congrArg (fun w : R_100154 => (w : W).c) hr
   have hreal := conj_a_of_mem_center r.property
   have hc' := congrArg conj hc
   simp only [map_mul, Complex.conj_I, map_one, hreal] at hc'
   have : (2 : ℂ) = 0 := by linear_combination -(hc + hc')
   norm_num at this
 
+end R_100153
+
+open R_100153 in
 /-- **The centre of `W` is not uniserial.** -/
-theorem not_P_76_center : ¬ P_76.left (Subring.center W) := fun h => by
+theorem not_P_76_left_R_100154 : ¬ P_76.left R_100154 := fun h => by
   rcases h (Ideal.span {z₁}) (Ideal.span {z₂}) with hle | hle
   · exact z₁_not_mem (hle (Ideal.subset_span rfl))
   · exact z₂_not_mem (hle (Ideal.subset_span rfl))
 
+namespace R_100153
+
+open ComplexConjugate W
+
 /-! ### Packaging for `MP_10` -/
 
 /-- `Z(ULift W) ≅ ULift Z(W)`. -/
-noncomputable def centerULiftEquiv : Subring.center (ULift.{u} W) ≃+* ULift.{u} (Subring.center W) :=
-  (Subring.centerCongr (ULift.ringEquiv (R := W))).trans (ULift.ringEquiv (R := Subring.center W)).symm
+noncomputable def centerULiftEquiv : Subring.center (ULift.{u} W) ≃+* ULift.{u} R_100154 :=
+  (Subring.centerCongr (ULift.ringEquiv (R := W))).trans (ULift.ringEquiv (R := R_100154)).symm
 
 theorem P_76_ulift_W : P_76.left (ULift.{u} W) := P_76.ulift_iff.mpr P_76_W
 
 theorem not_P_76_center_ulift : ¬ P_76.left (Subring.center (ULift.{u} W)) := fun h =>
-  not_P_76_center (P_76.ulift_iff.mp (P_76.transfer centerULiftEquiv h))
+  not_P_76_left_R_100154 (P_76.ulift_iff.mp (P_76.transfer centerULiftEquiv h))
 
 /-- **Generic refutation of `MP_10`** from `W`: any property that `W` has but its centre lacks is
 not inherited by centres. -/
 theorem not_MP_10_of_W {P : RingProperty.{u}} (h1 : P.left (ULift.{u} W))
-    (h2 : ¬ P.left (ULift.{u} (Subring.center W))) : ¬ MP_10.{u} P := fun h =>
+    (h2 : ¬ P.left (ULift.{u} R_100154)) : ¬ MP_10.{u} P := fun h =>
   h2 (P.well_defined centerULiftEquiv (h h1))
 
 end R_100153

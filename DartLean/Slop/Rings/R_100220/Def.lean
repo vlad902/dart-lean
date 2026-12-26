@@ -15,7 +15,7 @@ This file refutes `MP_14` for `P_138` (N-2 / Japanese).  The rank-`ω` Hahn valu
 (`R_100099.not_module_finite_integralClosure`), but proving `V` itself N-2 would need the
 defectlessness of Hahn fields.  Instead we pass to
 
-  `W :=` a valuation subring of `L = AlgebraicClosure (Frac V)` dominating `V`
+  `R_100220 = W :=` a valuation subring of `L = AlgebraicClosure (Frac V)` dominating `V`
 
 (`IsLocalRing.exists_factor_valuationRing`).  Then:
 
@@ -34,7 +34,7 @@ defectlessness of Hahn fields.  Instead we pass to
   the integral closure of `D⟦X⟧` in its fraction field to be non-finite.
 * `R_100220.P_138_of_isAlgClosed_fractionRing` — integrally closed + algebraically closed
   fraction field `⟹` N-2.
-* `R_100220.P_138_W` — `W` is N-2.
+* `P_138_R_100220` — `W` is N-2.
 * `R_100220.not_module_finite_integralClosure_W` — `W⟦X⟧` is not N-1.
 -/
 
@@ -157,6 +157,17 @@ theorem exists_W : ∃ (W : ValuationSubring L.{u}) (h : ∀ x, ι x ∈ W.toSub
 
 /-- **The witness.**  A valuation subring of `L` dominating `V`. -/
 def W : ValuationSubring L.{u} := exists_W.{u}.choose
+
+end R_100220
+
+/-- **R_100220**: a valuation ring of `(Frac V)^alg` dominating the rank-`ω` valuation ring `V`. -/
+abbrev R_100220.{u} : Type u := R_100220.W.{u}
+
+namespace R_100220
+
+open PowerSeries R_100099
+
+universe u
 
 theorem ι_mem (x : V.{u}) : ι x ∈ W.{u}.toSubring := exists_W.{u}.choose_spec.choose x
 
@@ -288,9 +299,6 @@ theorem exists_not_dvd (c : W.{u}) (hc : c ≠ 0) : ∃ m, ¬ bW.{u} m ∣ c := 
 instance : IsAlgClosed (FractionRing W.{u}) :=
   IsAlgClosed.of_ringEquiv L.{u} _ (FractionRing.algEquiv W.{u} L.{u}).symm.toRingEquiv
 
-/-- **`W` is N-2**: integrally closed with algebraically closed fraction field. -/
-theorem P_138_W : P_138.left W.{u} := P_138_of_isAlgClosed_fractionRing W.{u}
-
 /-! ## `W⟦X⟧` is not N-1 -/
 
 /-- The unit `2 ∈ V`. -/
@@ -316,7 +324,8 @@ theorem wc_one_eq (m : ℕ) :
 /-- **`W⟦X⟧` is not N-1**: the image in `W⟦X⟧` of the escaping family `w̃ₘ` has no common
 denominator, because `⋂ₘ bₘ·W = 0` (`exists_not_dvd`). -/
 theorem not_module_finite_integralClosure_W :
-    ¬ Module.Finite W.{u}⟦X⟧ (integralClosure W.{u}⟦X⟧ (FractionRing W.{u}⟦X⟧)) := by
+    ¬ Module.Finite R_100220.{u}⟦X⟧
+      (integralClosure R_100220.{u}⟦X⟧ (FractionRing R_100220.{u}⟦X⟧)) := by
   refine not_finite_of_escaping (fun m => PowerSeries.map ιW (R_100099.wt m))
     (fun m => ιW (R_100099.dd m)) (fun m => bW m) (ιW two) (fun m => ?_) (fun m => ?_)
     (fun m => ?_) (fun m => ?_) exists_not_dvd
@@ -328,4 +337,9 @@ theorem not_module_finite_integralClosure_W :
   · rw [coeff_map, R_100099.coeff_wt, bW, ← map_mul, ← map_mul, wc_one_eq]
 
 end R_100220
+
+/-- **`W` is N-2**: integrally closed with algebraically closed fraction field. -/
+theorem P_138_R_100220.{u} : P_138 R_100220.{u} :=
+  R_100220.P_138_of_isAlgClosed_fractionRing R_100220.{u}
+
 end DartLean

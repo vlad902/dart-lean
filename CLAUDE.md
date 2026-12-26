@@ -79,16 +79,6 @@ which reading a given `P_<n>` happens to use as its `toPred`. This holds because
 Rule symmetry (symmetric / sym). symmetric: false means the rule engine applies both the written rule and its opposite-ring mirror,
 swapping side codes 2 and 3 in every hypothesis and conclusion. symmetric: true tells the engine to use only the written orientation.
 
-## Orchestrating parallel subagents
-
-When running multiple subagents in parallel (e.g. formalizing several
-`T_<n>`/`P_<n>`/`R_<n>` in one batch), do not busy-poll for their completion
-(no `sleep`-then-check loops). Just wait until all agents
-in the batch have finished; each completion arrives as a task notification.
-Only do consolidated work (wiring imports, running the authoritative
-`lake build`, launching the next batch) once every agent in the current
-batch has reported back.
-
 ## Closure
 
 `lake exe export_results --closure` takes all exported properties/meta-properties and computes
@@ -98,7 +88,7 @@ are not stated in Lean are still inferred.
 ## API
 
 A significant amount of API has been developed for this project that does not
-exist in mathlib. Search it with `rg` over `DartLean/ and TauCeti (`.lake/packages/TauCeti/`).
+exist in mathlib. Search it with `rg` over `DartLean/` and TauCeti (`.lake/packages/TauCeti/`).
 Prefer Mathlib > `MathlibPRs` > TauCeti. Our `P_n`/`R_n` definitions should only use Mathlib,
 we prove equivalences to the TauCeti definitions in `DartLean/Slop/TauCetiBridge/` or just next
 to our definition.

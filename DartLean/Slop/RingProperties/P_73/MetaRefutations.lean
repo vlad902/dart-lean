@@ -37,7 +37,7 @@ nonsingular (`Triangular.isLeftNonsingular_of_faithful`), but its corner `e₂�
 @[dart_metaproperty]
 theorem not_MP_7_P_73.{v} : ¬ MP_7.{v} P_73 :=
   (Triangular.cornerOf_B (A := ℝ) (B := R_49) (N := R_49)).not_MP_7
-    (P_73.ulift_iff.mpr R_100001.isLeftNonsingular_T)
+    (P_73.ulift_iff.mpr P_73_left_R_100001)
     (fun h => not_P_73_left_R_49 (P_73.ulift_iff.mp h))
 
 end DartLean

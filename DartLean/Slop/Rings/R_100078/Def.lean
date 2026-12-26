@@ -19,7 +19,7 @@ equal to (the image of) an element of `S`.
 
 * `J(W)` is exactly the set of sequences with every coordinate in `𝔪_D` (`mem_jacobson_W_iff`),
   because `ψ⁻¹(𝔪_D) = J(S)` and elements of `1 + J(S)` are units of `S`.
-* `W` is `I₀` (`P_48_W`): an element outside `J(W)` has a unit coordinate `xᵢ`, and then
+* `W` is `I₀` (`P_48_R_100078`): an element outside `J(W)` has a unit coordinate `xᵢ`, and then
   `εᵢ = (εᵢ xᵢ⁻¹) x` is a nonzero idempotent of the ideal.
 * `W` is lift/rad (`liftRad_W`): if `x² - x ∈ J(W)` then each `xᵢ` is `≡ 0` or `≡ 1` modulo
   `𝔪_D`, and the `0/1` pattern `e` lies in `W` (it is eventually constant with value `0` or `1`).
@@ -125,8 +125,11 @@ theorem mem_jacobson_W_iff (y : R_100078) :
       change (u : ℕ → D) i * ((hcoord i).unit⁻¹ : Dˣ) = 1
       exact (hcoord i).mul_val_inv
 
+end R_100078
+
+open R_100078 in
 /-- **`R_100078` is `I₀`.** -/
-theorem P_48_W : P_48 R_100078 := by
+theorem P_48_R_100078 : P_48 R_100078 := by
   intro I hI
   obtain ⟨x, hxI, hxJ⟩ := Set.not_subset.mp hI
   rw [SetLike.mem_coe, mem_jacobson_W_iff] at hxJ
@@ -152,6 +155,8 @@ theorem P_48_W : P_48 R_100078 := by
   · intro h
     have := congrArg (fun w : R_100078 => (w : ℕ → D) i) h
     simp [sing_apply] at this
+
+namespace R_100078
 
 /-- **`R_100078` is lift/rad.** -/
 theorem liftRad_W : P146.LiftRad R_100078 := by
@@ -187,8 +192,12 @@ theorem liftRad_W : P146.LiftRad R_100078 := by
     · have := (hdich i).resolve_left h
       rw [← neg_sub]; exact (IsLocalRing.maximalIdeal D).neg_mem this
 
+end R_100078
+
 /-- **`R_100078` is potent.** -/
-theorem P_146_W : (P_146 : RingProperty).left R_100078 := ⟨P_48_W, liftRad_W⟩
+theorem P_146_R_100078 : P_146 R_100078 := ⟨P_48_R_100078, R_100078.liftRad_W⟩
+
+namespace R_100078
 
 /-! ### `M₂(R_100078)` is not lift/rad -/
 

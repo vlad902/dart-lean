@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_49.Def
 public import DartLean.Slop.Annihilators.Singular
+public import DartLean.Slop.RingProperties.P_73.Def
 public import DartLean.Slop.Triangular.TriangularSocle
 public import Mathlib.CategoryTheory.Category.Init
 
@@ -77,15 +78,11 @@ end Triangular
 
 /-! ### The witness `[[ℝ, R_49], [0, R_49]]` -/
 
-namespace R_100001
-
 /-- `[[ℝ, ℝ[x]/(x²)], [0, ℝ[x]/(x²)]]`. -/
-abbrev T := Triangular ℝ R_49 R_49
+abbrev R_100001 : Type := Triangular ℝ R_49 R_49
 
-theorem isLeftNonsingular_T : IsLeftNonsingular T :=
+theorem P_73_left_R_100001 : P_73.left R_100001 :=
   Triangular.isLeftNonsingular_of_faithful (1 : R_49) fun b hb => by
     simpa using hb
-
-end R_100001
 
 end DartLean

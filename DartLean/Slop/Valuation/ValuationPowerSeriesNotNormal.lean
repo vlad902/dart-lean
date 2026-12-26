@@ -29,10 +29,13 @@ open PowerSeries
 theorem P_123_colexHahnV : P_123.left (R_100099.V.{u}) :=
   T_295 ⟨Or.inl ⟨inferInstance, inferInstance⟩, ⟨⟨mul_comm⟩⟩⟩
 
+end ValuationPowerSeriesNotNormal
+
+universe u
+
 /-- `V⟦X⟧` is not an integrally closed domain. -/
-theorem not_P_127_powerSeries_colexHahnV : ¬ P_127.left (PowerSeries R_100099.V.{u}) := by
+theorem not_P_127_R_100099 : ¬ P_127 (R_100099.{u}) := by
   rintro ⟨_, _, hic⟩
   exact R_100099.not_isIntegrallyClosed.{u} hic
 
-end ValuationPowerSeriesNotNormal
 end DartLean

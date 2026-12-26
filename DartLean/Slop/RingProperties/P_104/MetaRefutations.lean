@@ -34,7 +34,7 @@ Its left ideals form the chain `0 ⊊ Wπ² ⊊ Wπ ⊊ W`, so it is distributiv
 (`DartLean.T_74`).  Its centre is `ℝ ⊕ ℂπ²` (central elements have real constant term
 since they commute with `π`), a local ring whose maximal ideal `ℂπ²` is a square-zero
 two-dimensional `ℝ`-space; the lines `(π²)`, `(iπ²)`, `((1 - i)π²)` violate distributivity
-(`R_100153.not_P_104_center`, `DartLean/Slop/Rings/R_100153/SkewTruncatedCenterP104.lean`).
+(`not_P_104_left_R_100154`, `DartLean/Slop/Rings/R_100153/SkewTruncatedCenterP104.lean`).
 
 (One might propose Bergman–Cohn's quasicommutative PID with centre `k[X, Y]` —
 G. M. Bergman and P. M. Cohn, *The centres of 2-firs and hereditary rings*, Proc. LMS (3) 23
@@ -42,7 +42,7 @@ G. M. Bergman and P. M. Cohn, *The centres of 2-firs and hereditary rings*, Proc
 @[dart_metaproperty]
 theorem not_MP_10_P_104 : ¬ MP_10.{u} P_104 :=
   R_100153.not_MP_10_of_W R_100153.P_104_ulift_W
-    R_100153.not_P_104_center_ulift
+    R_100154.not_P_104_left_ulift
 
 /-- **Power series rings — REFUTED.**  DART-unrecorded (`METAPROP_000014` has
 no record for `PROP_000104`).

@@ -147,12 +147,16 @@ theorem ε_139_ann : ∀ s : R_139, ε_139 * s = 0 → ∃ r, s = ε_139 * r := 
 
 theorem ε_139_not_unit : ∀ a : R_139, a * ε_139 ≠ 1 := by decide
 
-theorem not_P_79_polynomial_R_139 : ¬ P_79.left (Polynomial R_139) :=
-  not_P_79_polynomial ε_139 ε_139_mul_self ε_139_ann ε_139_not_unit
-
 theorem not_P_79_powerSeries_R_139 : ¬ P_79.left (PowerSeries R_139) :=
   not_P_79_powerSeries ε_139 ε_139_mul_self ε_139_ann ε_139_not_unit
 
 end R_100188
+
+/-- **R_100188**: the polynomial ring `R_139[X]`. -/
+abbrev R_100188 : Type := Polynomial R_139
+
+theorem not_P_79_left_R_100188 : ¬ P_79.left R_100188 :=
+  R_100188.not_P_79_polynomial ε_139 R_100188.ε_139_mul_self R_100188.ε_139_ann
+    R_100188.ε_139_not_unit
 
 end DartLean

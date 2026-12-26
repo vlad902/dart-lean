@@ -24,9 +24,9 @@ namespace R_100153
 open ComplexConjugate W
 
 /-- The central element `w π²`. -/
-def top (w : ℂ) : Subring.center W := ⟨⟨0, 0, w⟩, mem_center_top w⟩
+def top (w : ℂ) : R_100154 := ⟨⟨0, 0, w⟩, mem_center_top w⟩
 
-theorem mem_span_top {w : ℂ} {x : Subring.center W} (hx : x ∈ Ideal.span {top w}) :
+theorem mem_span_top {w : ℂ} {x : R_100154} (hx : x ∈ Ideal.span {top w}) :
     ∃ t : ℂ, conj t = t ∧ (x : W) = ⟨0, 0, t * w⟩ := by
   obtain ⟨r, rfl⟩ := Ideal.mem_span_singleton'.mp hx
   exact ⟨(r : W).a, conj_a_of_mem_center r.property, by ext <;> simp [top]⟩
@@ -54,8 +54,11 @@ theorem inf_span_top_eq_bot {w w' : ℂ} (h : conj w * w' ≠ w * conj w') :
   rw [hxt, ht0]
   ext <;> simp
 
+end R_100153
+
+open R_100153 ComplexConjugate in
 /-- **The centre of `W` is not distributive.** -/
-theorem not_P_104_center : ¬ P_104.left (Subring.center W) := fun h => by
+theorem not_P_104_left_R_100154 : ¬ P_104.left R_100154 := fun h => by
   have h := h (Ideal.span {top 1}) (Ideal.span {top Complex.I})
     (Ideal.span {top (1 - Complex.I)})
   have hI : conj (1 : ℂ) * Complex.I ≠ 1 * conj Complex.I := by
@@ -75,11 +78,15 @@ theorem not_P_104_center : ¬ P_104.left (Subring.center W) := fun h => by
     ⟨Ideal.subset_span rfl, hsum ▸ Submodule.add_mem_sup (Ideal.subset_span rfl)
       (Ideal.subset_span rfl)⟩
   rw [h, Ideal.mem_bot] at hmem
-  simpa [top] using congrArg (fun z : Subring.center W => (z : W).c) hmem
+  simpa [top] using congrArg (fun z : R_100154 => (z : W).c) hmem
 
 /-- `Z(W)` is not distributive, at every universe level. -/
-theorem not_P_104_center_ulift : ¬ P_104.left (ULift.{u} (Subring.center W)) := fun h =>
-  not_P_104_center (P_104.ulift_iff.mp h)
+theorem R_100154.not_P_104_left_ulift : ¬ P_104.left (ULift.{u} R_100154) := fun h =>
+  not_P_104_left_R_100154 (P_104.ulift_iff.mp h)
+
+namespace R_100153
+
+open ComplexConjugate W
 
 /-- **`W` is distributive** (it is uniserial). -/
 theorem P_104_ulift_W : P_104.left (ULift.{u} W) := DartLean.T_74 P_76_ulift_W

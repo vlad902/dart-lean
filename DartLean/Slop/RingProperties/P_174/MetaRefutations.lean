@@ -110,9 +110,11 @@ nonzero kernel, which is not linearly compact.  See `DartLean/Slop/Rings/R_10025
 @[dart_metaproperty]
 theorem not_MP_13_P_174.{u} : ¬ MP_13.{u} P_174 := by
   intro hmp
-  obtain ⟨h, hind⟩ := exists_genRed_algebraicIndependent (k := ULift.{u} (ZMod 2))
-  exact not_P_174_left_completion h (P_174.well_defined
+  obtain ⟨prm⟩ := R_100250.Param.nonempty.{u}
+  have : P_174.left (R_100251 ⟨prm⟩) := P_174.well_defined
     (NCAdicCompletion.equivAdicCompletion _)
-    (hmp _ (span_xR_ne_top (ringR h) (X_mem h)) (P_174_left_ringR h hind)))
+    (hmp (R := R_100250 prm) _ (span_xR_ne_top (ringR prm.h) (X_mem prm.h))
+      (P_174_left_ringR prm.h prm.independent))
+  exact not_P_174_left_completion prm.h this
 
 end DartLean

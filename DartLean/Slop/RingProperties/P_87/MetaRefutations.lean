@@ -180,11 +180,11 @@ theorem not_MP_7_P_87.{u} : ¬ MP_7.{u} P_87 :=
 `R = ℚ[x] ×_ℚ S` (`R_100076`, `DartLean/Slop/Rings/R_100076/Def.lean`), the affine line
 with a countable discrete family of points glued at the origin:
 every stalk is Noetherian (`R_100076.isNoetherianRing_stalk`), hence coherent (`T_11`), but `R` is
-not coherent (`R_100076.not_P_87_R`: `Ann (x, 0)` is the non-finitely-generated ideal of
+not coherent (`not_P_87_left_R_100076`: `Ann (x, 0)` is the non-finitely-generated ideal of
 eventually-zero `(0, s)`). -/
 @[dart_metaproperty]
 theorem not_MP_11_P_87.{u} : ¬ MP_11.{u} P_87 := fun h =>
-  R_100076.not_P_87_R.{u} (h (R := R_100076.{u}) fun p _ =>
+  not_P_87_left_R_100076.{u} (h (R := R_100076.{u}) fun p _ =>
     T_11 (R_100076.isNoetherianRing_stalk p))
 
 /-- **`MP_13` (`I`-adic completion) is FALSE for `P_87` (coherent).**  DART-unrecorded; a

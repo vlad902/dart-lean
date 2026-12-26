@@ -52,14 +52,14 @@ theorem not_MP_13_P_157.{u} : ¬ MP_13.{u} P_157 :=
 
 /-- **`MP_10` (centre) — REFUTED.**  DART-unrecorded.  Witness
 `T = [[ℤ/25, ℤ/5], [0, ℤ]]` (`DartLean/Slop/Rings/R_100238/Def.lean`): `T` is left UGP
-(`R_100238.P_157_T`), while its centre `≅ ℤ/25 ×_{𝔽₅} ℤ` is not: `[[5, 0], [0, 0]]` and
+(`P_157_left_R_100238`), while its centre `R_100239 ≅ ℤ/25 ×_{𝔽₅} ℤ` is not: `[[5, 0], [0, 0]]` and
 `[[10, 0], [0, 0]]` generate the same ideal, but a central unit has `ℤ`-corner `±1 ≢ 2 mod 5`
-(`R_100238.not_P_157_center`). -/
+(`not_P_157_left_R_100239`). -/
 @[dart_metaproperty]
 theorem not_MP_10_P_157.{u} : ¬ MP_10.{u} P_157 := fun h =>
-  R_100238.not_P_157_center
+  not_P_157_left_R_100239
     (P157.of_ringEquiv (Subring.centerCongr ULift.ringEquiv)
-      (h (P_157.ulift_iff.mpr R_100238.P_157_T)))
+      (h (P_157.ulift_iff.mpr P_157_left_R_100238)))
 
 /-- `PROP_000157` does not satisfy `METAPROP_000014` (power series rings).  DART-unrecorded.  A
 negative answer to D. D. Anderson, M. Axtell, S. J. Forman & J. Stickles, *When are associates unit

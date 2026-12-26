@@ -15,7 +15,7 @@ public import DartLean.Slop.SkewMonoidField.TheoremS
   which is all the `ColourFamilies` axiom uses), colourings `c : 𝒫(E) → Fin (#E + 1)`, and
   `b_c w = G (c (typ w)) w` with `G k (i, j) = (0, ⟨k, ⟨i, j⟩⟩)` (`Nat.pair`): the maps `G k` are
   injections into disjoint pieces of `X₁`.
-* `Param`: a countable seed `Σ ⊆ S₀^big` (R_101576 is a family in `Σ`; the base field is the field
+* `SeedParam`: a countable seed `Σ ⊆ S₀^big` (R_101576 is a family in `Σ`; the base field is the field
   construction's parameter). `S p` is the demand closure of the seed, `Mfree p = S p ∪ {1}`.
 * Instances on `Mfree p`: `Admissible`, `ColourFamilies` (via `ColourFamilies.of_indexed`),
   `Countable`, and the action on `X` (`MulAction`, `FaithfulSMul`, `IsLeftCancelSMul`) used by the
@@ -241,16 +241,16 @@ theorem demands_subset_big (F : Finset (Function.End X)) (hF : ∀ a ∈ F, a �
 /-! ### The parameter and the monoid -/
 
 /-- The parameter of the family R_101576: a countable seed `Σ ⊆ S₀^big`. -/
-structure Param where
+structure SeedParam where
   /-- The seed `Σ`. -/
   seed : Set (Function.End X)
   countable : seed.Countable
   subset_big : seed ⊆ Big
 
 /-- `S₀`: the countable closure of the seed under the demands. -/
-noncomputable def S (p : Param) : Set (Function.End X) := CountableClosure.closure p.seed demands
+noncomputable def S (p : SeedParam) : Set (Function.End X) := CountableClosure.closure p.seed demands
 
-theorem S_subset_big (p : Param) : S p ⊆ Big := by
+theorem S_subset_big (p : SeedParam) : S p ⊆ Big := by
   refine Set.iUnion_subset fun k => ?_
   induction k with
   | zero => exact p.subset_big
@@ -258,16 +258,16 @@ theorem S_subset_big (p : Param) : S p ⊆ Big := by
     refine Set.union_subset ih (Set.iUnion₂_subset fun F hF => demands_subset_big F fun a ha =>
       ih (hF ha))
 
-theorem S_countable (p : Param) : (S p).Countable :=
+theorem S_countable (p : SeedParam) : (S p).Countable :=
   CountableClosure.countable_closure p.countable demands_countable
 
-theorem seed_subset_S (p : Param) : p.seed ⊆ S p := CountableClosure.subset_closure
+theorem seed_subset_S (p : SeedParam) : p.seed ⊆ S p := CountableClosure.subset_closure
 
-theorem demands_subset_S (p : Param) {F : Finset (Function.End X)} (hF : ∀ a ∈ F, a ∈ S p) :
+theorem demands_subset_S (p : SeedParam) {F : Finset (Function.End X)} (hF : ∀ a ∈ F, a ∈ S p) :
     demands F ⊆ S p :=
   CountableClosure.witness_subset_closure F hF
 
-theorem mul_mem_S (p : Param) {a b : Function.End X} (ha : a ∈ S p) (hb : b ∈ S p) :
+theorem mul_mem_S (p : SeedParam) {a b : Function.End X} (ha : a ∈ S p) (hb : b ∈ S p) :
     a * b ∈ S p := by
   classical
   have hab : a ∈ ({a, b} : Finset _) := by simp
@@ -277,7 +277,7 @@ theorem mul_mem_S (p : Param) {a b : Function.End X} (ha : a ∈ S p) (hb : b �
   exact Or.inl (Or.inl (Or.inl (Set.mem_iUnion₂.mpr ⟨⟨a, hab⟩, ⟨b, hba⟩, rfl⟩)))
 
 /-- **`M_free = S₀ ∪ {1}`** as a submonoid of `Function.End X`. -/
-noncomputable def Mfree (p : Param) : Submonoid (Function.End X) where
+noncomputable def Mfree (p : SeedParam) : Submonoid (Function.End X) where
   carrier := insert 1 (S p)
   mul_mem' {a b} ha hb := by
     rcases ha with rfl | ha
@@ -287,11 +287,11 @@ noncomputable def Mfree (p : Param) : Submonoid (Function.End X) where
     exact Or.inr (mul_mem_S p ha hb)
   one_mem' := Set.mem_insert _ _
 
-variable {p : Param}
+variable {p : SeedParam}
 
 theorem mem_Mfree {f : Function.End X} : f ∈ Mfree p ↔ f = 1 ∨ f ∈ S p := Iff.rfl
 
-theorem seed_subset_Mfree (p : Param) : p.seed ⊆ Mfree p := fun _ h =>
+theorem seed_subset_Mfree (p : SeedParam) : p.seed ⊆ Mfree p := fun _ h =>
   Or.inr (seed_subset_S p h)
 
 theorem val_mem_S {a : Mfree p} (ha : a ≠ 1) : (a : Function.End X) ∈ S p := by
@@ -309,21 +309,21 @@ theorem val_injective (a : Mfree p) : Function.Injective (a : Function.End X) :=
 
 /-! ### Instances -/
 
-instance (p : Param) : Countable (Mfree p) := by
+instance (p : SeedParam) : Countable (Mfree p) := by
   have : ((Mfree p : Set (Function.End X))).Countable := (S_countable p).insert 1
   exact this.to_subtype
 
-instance (p : Param) : IsLeftCancelSMul (Mfree p) X :=
+instance (p : SeedParam) : IsLeftCancelSMul (Mfree p) X :=
   ⟨fun a _ _ h => val_injective a h⟩
 
-instance (p : Param) : S0Ideal (Mfree p) where
+instance (p : SeedParam) : S0Ideal (Mfree p) where
   eq_one_of_mul_eq_one_left {a b} h := by
     by_contra ha
     have h' : (a : Function.End X) * b = 1 := congrArg Subtype.val h
     exact not_surjective_of_big (val_mem_big ha)
       (Function.Surjective.of_comp (g := (b : Function.End X)) fun y => ⟨y, congrFun h' y⟩)
 
-instance (p : Param) : LeftSimpleS0 (Mfree p) where
+instance (p : SeedParam) : LeftSimpleS0 (Mfree p) where
   exists_mul_eq {m m'} hm hm' := by
     classical
     obtain ⟨n, hn, hn1, hn2⟩ := exists_mem_pick (exists_mul_eq_of_big (val_mem_big hm)
@@ -336,7 +336,7 @@ instance (p : Param) : LeftSimpleS0 (Mfree p) where
       exact Or.inl (Or.inl (Or.inr (Set.mem_iUnion₂.mpr ⟨⟨_, h1⟩, ⟨_, h2⟩, hn⟩))))
     exact ⟨⟨n, Or.inr this⟩, Subtype.ext hn2⟩
 
-instance (p : Param) : CommonLeftIdentity (Mfree p) where
+instance (p : SeedParam) : CommonLeftIdentity (Mfree p) where
   exists_common E hE := by
     set F := E.map (Function.Embedding.subtype _) with hF
     have hlS : ∀ a ∈ F, a ∈ S p := by
@@ -351,11 +351,11 @@ instance (p : Param) : CommonLeftIdentity (Mfree p) where
     refine ⟨⟨e, Or.inr heS⟩, fun h => ne_one_of_big he1 (congrArg Subtype.val h), fun m hm => ?_⟩
     exact Subtype.ext (he2 m.val (Finset.mem_toList.mpr (Finset.mem_map_of_mem _ hm)))
 
-instance (p : Param) : IsLeftCancelMul (Mfree p) :=
+instance (p : SeedParam) : IsLeftCancelMul (Mfree p) :=
   ⟨fun a _ _ h => Subtype.ext (funext fun x => val_injective a (congrFun (congrArg Subtype.val h)
     x))⟩
 
-instance (p : Param) : Admissible (Mfree p) where
+instance (p : SeedParam) : Admissible (Mfree p) where
 
 /-! ### Colour families -/
 
@@ -412,7 +412,7 @@ theorem met_mul_ssubset {m n : Function.End X} {E : Finset (Function.End X)} (hn
 
 section Colour
 
-variable (p : Param) (m : Function.End X) (E : Finset (Function.End X))
+variable (p : SeedParam) (m : Function.End X) (E : Finset (Function.End X))
   (h : colourFamily m E ⊆ S p)
 
 /-- The colour map `b_c` as an element of `Mfree p` (it lies in `S₀` by (M4)). -/
@@ -455,7 +455,7 @@ end Colour
 
 /-- **(M4) colour families** (`ColourFamilies`) for `Mfree p`: `b_c` for
 `c : 𝒫(E) → Fin (#E + 1)`, `n₀ ∈ E` maximising `#(types met by n₀ m(X))`. -/
-instance (p : Param) : ColourFamilies (Mfree p) := by
+instance (p : SeedParam) : ColourFamilies (Mfree p) := by
   refine ColourFamilies.of_indexed fun m hm E hE hE1 => ?_
   classical
   set E' : Finset (Function.End X) := E.map (Function.Embedding.subtype _) with hE'

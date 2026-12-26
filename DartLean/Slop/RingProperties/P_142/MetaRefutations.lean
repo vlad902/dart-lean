@@ -61,13 +61,13 @@ theorem not_MP_11_P_142.{u} : ¬ MP_11.{u} P_142 := by
 /-- **`MP_14` (power series) is FALSE for `P_142` (J-0).**  DART-unrecorded.  Witness
 `R = ℚ⟦t⟧ ⋉ ⨁ᵢ ℚ⟦t⟧ ⧸ (tⁱ)` (`R_100217`, in
 `DartLean/Slop/Rings/R_100217/Def.lean`).  `R` is J-0: on `D((t, 0))` the
-torsion module dies, every stalk is a field (`R_100217.P_142_R`).  But
+torsion module dies, every stalk is a field (`P_142_R_100217`).  But
 `g = Σᵢ (0, eᵢ) Xⁱ ∈ R⟦X⟧` squares to zero and anything killing it is itself square-zero, so `g`
 survives in every stalk and `R⟦X⟧` has empty regular locus
 (`R_100217.regularLocus_RX_eq_empty`). -/
 @[dart_metaproperty]
 theorem not_MP_14_P_142.{u} : ¬ MP_14.{u} P_142 :=
-  R_100217.powerSeriesOf.not_MP_14 (P_142.ulift_iff.mpr R_100217.P_142_R)
+  R_100217.powerSeriesOf.not_MP_14 (P_142.ulift_iff.mpr P_142_R_100217)
     (fun h => R_100217.not_P_142_RX (P_142.ulift_iff.mp h))
 
 end DartLean

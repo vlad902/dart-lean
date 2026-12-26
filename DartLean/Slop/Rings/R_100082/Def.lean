@@ -44,6 +44,10 @@ abbrev R_100082 : Type u := ∀ i : R_100082.Ix.{u}, R_100082.Rg.{u} i
 
 namespace R_100082
 
+instance : Nontrivial R_100082.{u} :=
+  have (i : Ix.{u}) : Nonempty (Fin (dm i)) := ⟨⟨0, dm_pos i⟩⟩
+  inferInstance
+
 /-- The product module `∏ᵢ 𝔽₂^{i+1}`. -/
 abbrev Wv : Type u := ∀ i : Ix.{u}, Vec.{u} i
 

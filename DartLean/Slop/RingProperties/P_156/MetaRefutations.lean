@@ -29,13 +29,13 @@ theorem not_MP_14_P_156.{u} : ¬ MP_14.{u} P_156 :=
 /-- DaRT-unrecorded: `PROP_000156` (McCoy) does not satisfy `METAPROP_000007` (corners).
 Witness (right-handed): `W = [[R_113, 𝔽₂], [0, 𝔽₂[t]/(t²)]]` (`R_100156`), with `R_113`
 acting on `𝔽₂` through its augmentation and `t` acting as `0`, is right McCoy
-(`R_100156.P_156_right_W`), while its corner `E₁₁ W E₁₁ ≅ R_113` is not right McCoy
+(`P_156_right_R_100156`), while its corner `E₁₁ W E₁₁ ≅ R_113` is not right McCoy
 (`not_P_156_right_R_113`, Nielsen, *Semi-commutativity and the McCoy condition*, J. Algebra 298
 (2006) 134–141). -/
 @[dart_metaproperty]
 theorem not_MP_7_P_156.{u} : ¬ MP_7.{u} P_156 :=
   (Triangular.cornerOf_A (A := R_113) (B := R_100156.DB) (N := R_100156.AugN)).not_MP_7_right
-    (P156.of_ringEquiv (RingEquiv.op ULift.ringEquiv.symm) R_100156.P_156_right_W)
+    (P156.of_ringEquiv (RingEquiv.op ULift.ringEquiv.symm) P_156_right_R_100156)
     (fun h => not_P_156_right_R_113 (P156.of_ringEquiv (RingEquiv.op ULift.ringEquiv) h))
 
 end DartLean

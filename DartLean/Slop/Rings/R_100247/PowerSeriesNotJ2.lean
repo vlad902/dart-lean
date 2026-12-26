@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.PowerSeries.Expand
 /-! # The power series ring over Nagata's DVR is not J-2
 
 Let `V ⊆ K⟦t⟧` be Nagata's non-excellent DVR of characteristic `2` (`NagataDVR.lean`),
-which is J-2 (`R_100247.NagataDVR.isJ2`). This file proves that `S = V⟦X⟧` is **not** J-2
+which is J-2 (`R_100247.NagataDVR.isJ2`). This file proves that `S = R_100247 = V⟦X⟧` is **not** J-2
 (`R_100247.NagataDVR.not_isJ2_powerSeries`). Hence J-2 is not inherited by power series rings, even over a
 Noetherian (indeed discrete valuation) base.
 
@@ -42,6 +42,9 @@ an embedding-dimension count.
 namespace DartLean
 
 open PowerSeries
+
+/-- **R_100247**: the power series ring `V⟦X⟧` over Nagata's DVR `V`. -/
+abbrev R_100247 : Type := PowerSeries R_100247.NagataDVR.V
 
 /-! ### Evaluating `X ↦ a` on `k⟦t⟧⟦X⟧` -/
 
@@ -178,9 +181,9 @@ open R_100247
 abbrev Shat : Type := PowerSeries (PowerSeries K)
 
 /-- The inclusion `S = V⟦X⟧ → Ŝ`. -/
-noncomputable def ι : PowerSeries V →+* Shat := PowerSeries.map V.subtype
+noncomputable def ι : R_100247 →+* Shat := PowerSeries.map V.subtype
 
-theorem coeff_ι (f : PowerSeries V) (n : ℕ) : coeff n (ι f) = ((coeff n f : V) : PowerSeries K) := by
+theorem coeff_ι (f : R_100247) (n : ℕ) : coeff n (ι f) = ((coeff n f : V) : PowerSeries K) := by
   simp [ι]
 
 theorem ι_injective : Function.Injective ι := fun f g h => PowerSeries.ext fun n =>
@@ -311,7 +314,7 @@ theorem constantCoeff_G_notMem : coeff 0 G ∉ V := by
   exact x_notMem_E (by omega) this
 
 /-- **`1, G` are linearly independent over `S`.** -/
-theorem eq_zero_of_add_mul_G {α β : PowerSeries V} (h : ι α + ι β * G = 0) : β = 0 := by
+theorem eq_zero_of_add_mul_G {α β : R_100247} (h : ι α + ι β * G = 0) : β = 0 := by
   by_contra hβ
   set m := β.order.toNat
   have hc := congrArg (coeff m) h
@@ -370,21 +373,21 @@ theorem exists_ev_ne_zero {f : Shat} (hf : f ≠ 0) : ∃ n, ev n f ≠ 0 := by
 
 /-- `Ŝ` as an `S`-algebra. -/
 @[instance_reducible]
-noncomputable def algS : Algebra (PowerSeries V) Shat := ι.toAlgebra
+noncomputable def algS : Algebra (R_100247) Shat := ι.toAlgebra
 
 attribute [local instance] algS
 
-theorem algebraMap_eq : algebraMap (PowerSeries V) Shat = ι := rfl
+theorem algebraMap_eq : algebraMap (R_100247) Shat = ι := rfl
 
 /-- `B = S[G] ⊆ Ŝ`. -/
-noncomputable def B : Subalgebra (PowerSeries V) Shat := Algebra.adjoin (PowerSeries V) {G}
+noncomputable def B : Subalgebra (R_100247) Shat := Algebra.adjoin (R_100247) {G}
 
-theorem G_sq : ∃ F : PowerSeries V, G ^ 2 = ι F := by
+theorem G_sq : ∃ F : R_100247, G ^ 2 = ι F := by
   obtain ⟨F, hF⟩ := sq_mem_range G
   exact ⟨F, hF.symm⟩
 
 theorem exists_decomp_of_mem_B {y : Shat} (hy : y ∈ B) :
-    ∃ y₀ y₁ : PowerSeries V, y = ι y₀ + ι y₁ * G := by
+    ∃ y₀ y₁ : R_100247, y = ι y₀ + ι y₁ * G := by
   obtain ⟨F, hF⟩ := G_sq
   induction hy using Algebra.adjoin_induction with
   | mem x hx =>
@@ -402,7 +405,7 @@ theorem exists_decomp_of_mem_B {y : Shat} (hy : y ∈ B) :
     simp only [map_add, map_mul]
     linear_combination ι x₁ * ι y₁ * hF
 
-instance : Algebra.FiniteType (PowerSeries V) B :=
+instance : Algebra.FiniteType (R_100247) B :=
   Algebra.FiniteType.adjoin_of_finite (Set.finite_singleton G)
 
 /-- `evₙ` restricted to `B`. -/
@@ -438,13 +441,13 @@ theorem not_mem_regularLocus (n : ℕ) : Q n ∉ regularLocus B := by
   obtain ⟨c, hcV, H, hG⟩ := exists_G_decomp n
   obtain ⟨F, hF⟩ := G_sq
   obtain ⟨h', hh'⟩ := sq_mem_range H
-  set c' : PowerSeries V := C ⟨c, hcV⟩
-  set π' : PowerSeries V := X - C ⟨a n, a_mem n⟩
+  set c' : R_100247 := C ⟨c, hcV⟩
+  set π' : R_100247 := X - C ⟨a n, a_mem n⟩
   have hc' : ι c' = C c := ι_C _
   have hπ' : ι π' = X - C (a n) := by rw [RingHom.map_sub, ι_X, ι_C]
   have hGB : G ∈ B := Algebra.subset_adjoin rfl
   let zB : B := ⟨G - C c, B.sub_mem hGB (by rw [← hc']; exact B.algebraMap_mem c')⟩
-  have hrel : zB ^ 2 = (algebraMap (PowerSeries V) B π') ^ 2 * algebraMap (PowerSeries V) B h' := by
+  have hrel : zB ^ 2 = (algebraMap (R_100247) B π') ^ 2 * algebraMap (R_100247) B h' := by
     apply Subtype.ext
     change (G - C c) ^ 2 = (ι π') ^ 2 * ι h'
     rw [hπ', hh', hG]
@@ -477,7 +480,7 @@ theorem bot_mem_regularLocus : (⟨⊥, Ideal.isPrime_bot⟩ : PrimeSpectrum B) 
   infer_instance
 
 /-- **`V⟦X⟧` is not J-2**, where `V` is Nagata's DVR. -/
-theorem not_isJ2_powerSeries : ¬ IsJ2 (PowerSeries V) := by
+theorem not_isJ2_powerSeries : ¬ IsJ2 (R_100247) := by
   intro h
   have hopen : IsOpen (regularLocus B) :=
     isClosed_compl_iff.mp (h B inferInstance)

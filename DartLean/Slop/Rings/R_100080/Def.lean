@@ -46,11 +46,11 @@ theorem not_P_131_powerSeries_ulift :
     ¬ P_131.left (PowerSeries (ULift.{u} ℕ → F.{u})) := fun h =>
   not_P_131_powerSeries (P_131.well_defined powerSeriesReindex.symm h)
 
-/-- **`R_100080` is not catenary.** -/
-theorem not_P_131_left : ¬ P_131.left R_100080.{u} := fun h =>
-  not_P_131_powerSeries_ulift
-    (P_131.well_defined (piPowerSeriesRingEquiv (fun _ : ULift.{u} ℕ => F.{u})).symm h)
-
 end R_100080
+
+/-- **`R_100080` is not catenary.** -/
+theorem not_P_131_R_100080 : ¬ P_131 R_100080.{u} := fun h =>
+  R_100080.not_P_131_powerSeries_ulift
+    (P_131.well_defined (piPowerSeriesRingEquiv (fun _ : ULift.{u} ℕ => F.{u})).symm h)
 
 end DartLean

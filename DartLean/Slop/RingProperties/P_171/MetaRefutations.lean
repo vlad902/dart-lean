@@ -34,7 +34,7 @@ witness as `not_MP_14_P_170` (the Hahn valuation ring `O` is commutative and lin
 @[dart_metaproperty]
 theorem not_MP_14_P_171.{u} : ¬ MP_14.{u} P_171 := fun h =>
   R_100071.not_P_171_left_powerSeries_hahnO (ULift.{u} ℚ)
-    (h (R_100071.P_171_left_hahnO (ULift.{u} ℚ)))
+    (h (P_171_R_100071 ⟨ULift.{u} ℚ⟩))
 
 section
 

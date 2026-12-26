@@ -1,35 +1,35 @@
 module
 
 public import DartLean.Slop.RingProperties.P_176.SemiNoetherian
+public import DartLean.Slop.RingProperties.P_6.Def
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.RingTheory.Jacobson.Ideal
 
 @[expose] public section
 
-/-! # Convergent real sequences modulo eventually-zero ones
+/-! # `R_100202`: convergent real sequences
 
-`B` is the ring of convergent real sequences and `K ⊆ B` the ideal of eventually-zero sequences.
+`R_100202` is the ring of convergent real sequences and `K ⊆ R_100202` the ideal of
+eventually-zero sequences.
 
-* `B` is semiprimitive (`jacobson_eq_bot`): evaluation at each index is a ring hom to `ℝ`, and a
-  constant sequence detects any nonzero coordinate.  Hence `B` is semi-Noetherian
-  (`P_176_of_jacobson_eq_bot`).
+* `R_100202` is semiprimitive (`R_100202_jacobson_eq`): evaluation at each index is a ring hom to
+  `ℝ`, and a constant sequence detects any nonzero coordinate.  Hence `R_100202` is
+  semi-Noetherian (`P_176_left_R_100202`).
 * `K` has local units (`exists_mul_eq`): an eventually-zero `x` is fixed by the indicator of an
-  initial segment, which is itself eventually zero.  So the `K`-adic completion of `B` is `B ⧸ K`
-  (`not_MP_13_of_surjective_ker_localUnits`).
-* `A = B ⧸ K` (sequences "at infinity") is **not** semi-Noetherian (`not_P_176_A`): the image `N`
-  of the null sequences is nonzero, lies in `J(A)` (a sequence tending to `1` is invertible modulo
-  `K`), and satisfies `N = N²` (`x = √|x| · (x / √|x|)`), so it has no maximal subideal
-  (`not_P_176_of_le_jacobson_of_le_mul`).
+  initial segment, which is itself eventually zero.  So the `K`-adic completion of `R_100202` is
+  `R_100202 ⧸ K` (`not_MP_13_of_surjective_ker_localUnits`).
+* `A = R_100202 ⧸ K` (sequences "at infinity") is **not** semi-Noetherian (`not_P_176_A`): the
+  image `N` of the null sequences is nonzero, lies in `J(A)` (a sequence tending to `1` is
+  invertible modulo `K`), and satisfies `N = N²` (`x = √|x| · (x / √|x|)`), so it has no maximal
+  subideal (`not_P_176_of_le_jacobson_of_le_mul`).
 -/
 
 namespace DartLean
 
-namespace R_100202
-
 open Filter Topology
 
 /-- The ring of convergent real sequences. -/
-def B : Subring (ℕ → ℝ) where
+def R_100202 : Subring (ℕ → ℝ) where
   carrier := {x | ∃ L, Tendsto x atTop (𝓝 L)}
   one_mem' := ⟨1, tendsto_const_nhds⟩
   mul_mem' := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨a * b, ha.mul hb⟩
@@ -37,8 +37,10 @@ def B : Subring (ℕ → ℝ) where
   add_mem' := fun ⟨a, ha⟩ ⟨b, hb⟩ => ⟨a + b, ha.add hb⟩
   neg_mem' := fun ⟨a, ha⟩ => ⟨-a, ha.neg⟩
 
+namespace R_100202
+
 /-- The ideal of eventually-zero sequences. -/
-def K : Ideal B where
+def K : Ideal R_100202 where
   carrier := {x | ∀ᶠ n in atTop, (x : ℕ → ℝ) n = 0}
   add_mem' := fun ha hb => by
     filter_upwards [ha, hb] with n h1 h2
@@ -50,7 +52,7 @@ def K : Ideal B where
     rw [h, mul_zero]
 
 /-- The ideal of null sequences. -/
-def c0 : Ideal B where
+def c0 : Ideal R_100202 where
   carrier := {x | Tendsto (x : ℕ → ℝ) atTop (𝓝 0)}
   add_mem' := fun {a b} ha hb => by
     rw [← add_zero (0 : ℝ)]
@@ -62,9 +64,11 @@ def c0 : Ideal B where
     simpa using hL.mul hx
 
 /-- Evaluation at an index, as a ring hom. -/
-def evalAt (n : ℕ) : B →+* ℝ := (Pi.evalRingHom (fun _ : ℕ => ℝ) n).comp B.subtype
+def evalAt (n : ℕ) : R_100202 →+* ℝ := (Pi.evalRingHom (fun _ : ℕ => ℝ) n).comp R_100202.subtype
 
-theorem jacobson_eq_bot : Ring.jacobson B = ⊥ := by
+end R_100202
+
+theorem R_100202_jacobson_eq : Ring.jacobson R_100202 = ⊥ := by
   rw [eq_bot_iff]
   intro x hx
   rw [Ring.mem_jacobson_iff] at hx
@@ -72,9 +76,9 @@ theorem jacobson_eq_bot : Ring.jacobson B = ⊥ := by
   refine Subtype.ext (funext fun n => ?_)
   by_contra hn
   let c : ℝ := -((x : ℕ → ℝ) n)⁻¹
-  let y : B := ⟨fun _ => c, c, tendsto_const_nhds⟩
-  have hu := (hx y).map (evalAt n)
-  have : evalAt n (x * y + 1) = 0 := by
+  let y : R_100202 := ⟨fun _ => c, c, tendsto_const_nhds⟩
+  have hu := (hx y).map (R_100202.evalAt n)
+  have : R_100202.evalAt n (x * y + 1) = 0 := by
     have hn' : (x : ℕ → ℝ) n ≠ 0 := hn
     change (x : ℕ → ℝ) n * c + 1 = 0
     simp only [c, mul_neg, mul_inv_cancel₀ hn']
@@ -82,26 +86,31 @@ theorem jacobson_eq_bot : Ring.jacobson B = ⊥ := by
   rw [this] at hu
   exact not_isUnit_zero hu
 
-theorem P_176_B : P_176.left B := P_176_of_jacobson_eq_bot jacobson_eq_bot
+theorem P_6_R_100202 : P_6 R_100202 := R_100202_jacobson_eq
 
-theorem exists_mul_eq {x : B} (hx : x ∈ K) : ∃ e ∈ K, x * e = x := by
+theorem P_176_left_R_100202 : P_176.left R_100202 :=
+  P_176_of_jacobson_eq_bot R_100202_jacobson_eq
+
+namespace R_100202
+
+theorem exists_mul_eq {x : R_100202} (hx : x ∈ K) : ∃ e ∈ K, x * e = x := by
   obtain ⟨N₀, hN₀⟩ := eventually_atTop.mp hx
   let e' : ℕ → ℝ := fun n => if n < N₀ then 1 else 0
   have he'0 : ∀ᶠ n in atTop, e' n = 0 :=
     eventually_atTop.mpr ⟨N₀, fun n hn => by simp [e', not_lt.mpr hn]⟩
-  let e : B := ⟨e', 0, tendsto_const_nhds.congr' (he'0.mono fun _ h => h.symm)⟩
+  let e : R_100202 := ⟨e', 0, tendsto_const_nhds.congr' (he'0.mono fun _ h => h.symm)⟩
   refine ⟨e, he'0, Subtype.ext (funext fun n => ?_)⟩
   change (x : ℕ → ℝ) n * e' n = (x : ℕ → ℝ) n
   by_cases h : n < N₀
   · simp [e', h]
   · rw [hN₀ n (not_lt.mp h), zero_mul]
 
-theorem one_notMem_K : (1 : B) ∉ K := fun h => by
+theorem one_notMem_K : (1 : R_100202) ∉ K := fun h => by
   obtain ⟨n, hn⟩ := h.exists
   exact one_ne_zero hn
 
-/-- `A = B ⧸ K`, convergent sequences "at infinity". -/
-abbrev A : Type := B ⧸ K
+/-- `A = R_100202 ⧸ K`, convergent sequences "at infinity". -/
+abbrev A : Type := R_100202 ⧸ K
 
 instance : Nontrivial A := Ideal.Quotient.nontrivial_iff.mpr fun h => one_notMem_K (h ▸ trivial)
 
@@ -155,8 +164,8 @@ theorem c0_le_mul : c0 ≤ c0 * c0 := by
     · simp [h]
     · have hpos : 0 < √|(x : ℕ → ℝ) n| := Real.sqrt_pos.mpr (abs_pos.mpr h)
       rw [div_le_iff₀ hpos, Real.mul_self_sqrt (abs_nonneg _)]
-  let sB : B := ⟨s, 0, hs⟩
-  let tB : B := ⟨t, 0, ht⟩
+  let sB : R_100202 := ⟨s, 0, hs⟩
+  let tB : R_100202 := ⟨t, 0, ht⟩
   have hst : x = sB * tB := by
     refine Subtype.ext (funext fun n => ?_)
     change (x : ℕ → ℝ) n = s n * t n
@@ -172,7 +181,7 @@ theorem not_P_176_A : ¬ P_176.left A := by
   let N : Ideal A := c0.map (Ideal.Quotient.mk K)
   refine not_P_176_of_le_jacobson_of_le_mul (N := N) ?_ ?_ ?_
   · intro h
-    let x : B := ⟨fun n => 1 / ((n : ℝ) + 1), 0, tendsto_one_div_add_atTop_nhds_zero_nat⟩
+    let x : R_100202 := ⟨fun n => 1 / ((n : ℝ) + 1), 0, tendsto_one_div_add_atTop_nhds_zero_nat⟩
     have hx : x ∈ c0 := tendsto_one_div_add_atTop_nhds_zero_nat
     have hmem := Ideal.mem_map_of_mem (Ideal.Quotient.mk K) hx
     rw [show Ideal.map (Ideal.Quotient.mk K) c0 = ⊥ from h, Ideal.mem_bot,
@@ -187,11 +196,11 @@ theorem not_P_176_A : ¬ P_176.left A := by
     intro y'
     obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y'
     obtain ⟨L, hL⟩ := y.property
-    let w : B := x * y + 1
+    let w : R_100202 := x * y + 1
     have hw : Tendsto (w : ℕ → ℝ) atTop (𝓝 1) := by
       change Tendsto (fun n => (x : ℕ → ℝ) n * (y : ℕ → ℝ) n + 1) atTop (𝓝 1)
       simpa using ((show Tendsto (x : ℕ → ℝ) atTop (𝓝 0) from hx).mul hL).add_const 1
-    let v : B := ⟨fun n => ((w : ℕ → ℝ) n)⁻¹, 1, by simpa using hw.inv₀ one_ne_zero⟩
+    let v : R_100202 := ⟨fun n => ((w : ℕ → ℝ) n)⁻¹, 1, by simpa using hw.inv₀ one_ne_zero⟩
     have hK : w * v - 1 ∈ K := by
       change ∀ᶠ n in atTop, (w : ℕ → ℝ) n * ((w : ℕ → ℝ) n)⁻¹ - 1 = 0
       filter_upwards [hw.eventually_ne one_ne_zero] with n hn
@@ -203,7 +212,8 @@ theorem not_P_176_A : ¬ P_176.left A := by
     rw [← map_mul, ← sub_eq_zero, ← map_one (Ideal.Quotient.mk K), ← map_sub,
       Ideal.Quotient.eq_zero_iff_mem]
     exact hK
-  · change c0.map (Ideal.Quotient.mk K) ≤ c0.map (Ideal.Quotient.mk K) * c0.map (Ideal.Quotient.mk K)
+  · change c0.map (Ideal.Quotient.mk K)
+    ≤ c0.map (Ideal.Quotient.mk K) * c0.map (Ideal.Quotient.mk K)
     rw [← Ideal.map_mul]
     exact Ideal.map_mono c0_le_mul
 

@@ -26,7 +26,7 @@ namespace DartLean
 `⊕_ℕ ℚ`, which is not finitely generated (`DartLean/Slop/Rings/R_100019/Def.lean`). -/
 @[dart_metaproperty]
 theorem not_MP_7_P_99.{u} : ¬ MP_7.{u} P_99 :=
-  R_100019.cornerOf.not_MP_7 (P_99.ulift_iff.mpr R_100019.P_99_left)
+  R_100019.cornerOf.not_MP_7 (P_99.ulift_iff.mpr P_99_left_R_100019)
     (fun h => R_100019.not_P_99_pi (P_99.ulift_iff.mp h))
 
 /-- `PROP_000099` (finitely generated socle) is **not** inherited by centres (`METAPROP_000010`):
@@ -102,14 +102,14 @@ end
 
 open R_100207 in
 /-- `PROP_000099` (finitely generated socle) does not pass to adic completions (`METAPROP_000013`).
-Witness (`DartLean/Slop/Rings/R_100207/Def.lean`): `B = ∏_ℕ A`, `A` the atomless Boolean ring of
-`2`-power-periodic `𝔽₂`-sequences, has socle `0`; evaluating each factor at `0` is a surjection
-`B ↠ 𝔽₂^ℕ` with idempotent kernel, so the completion along it is `𝔽₂^ℕ`, whose socle `⊕_ℕ 𝔽₂` is
-not finitely generated. -/
+Witness (`DartLean/Slop/Rings/R_100207/Def.lean`): `R_100208 = ∏_ℕ R_100207`, `R_100207` the
+atomless Boolean ring of `2`-power-periodic `𝔽₂`-sequences, has socle `0`; evaluating each factor
+at `0` is a surjection `R_100208 ↠ 𝔽₂^ℕ` with idempotent kernel, so the completion along it is
+`𝔽₂^ℕ`, whose socle `⊕_ℕ 𝔽₂` is not finitely generated. -/
 @[dart_metaproperty]
 theorem not_MP_13_P_99.{u} : ¬ MP_13.{u} P_99 :=
   not_MP_13_of_surjective_ker_localUnits.{0, u} evalZero evalZero_surjective
     (fun x hx => ⟨x, hx, funext fun i => mul_self (x i)⟩)
-    (P_99.ulift_iff.mpr P_99_left_B) (fun h => not_P_99_left_pi (P_99.ulift_iff.mp h))
+    (P_99.ulift_iff.mpr P_99_left_R_100208) (fun h => not_P_99_left_pi (P_99.ulift_iff.mp h))
 
 end DartLean

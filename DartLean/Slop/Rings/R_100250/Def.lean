@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.Rings.R_100071.Def
+public import Mathlib.Algebra.Field.ULift
+public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Slop.RingProperties.P_174.Meta
 public import Mathlib.RingTheory.PowerSeries.Inverse
 public import Mathlib.RingTheory.AdicCompletion.Algebra
@@ -164,7 +166,7 @@ instance : Nontrivial (W k) :=
   Ideal.Quotient.nontrivial_iff.mpr fun h => one_notMem_valIdeal k one_pos (h ▸ Submodule.mem_top)
 
 theorem isLinearlyCompact_W : IsLinearlyCompact (W k) (W k) :=
-  IsLinearlyCompact.quotient (P_170_left_hahnO k) _
+  IsLinearlyCompact.quotient (P_170_left_R_100071 ⟨k⟩) _
 
 /-! ### `W⟦x⟧` has a nonzero ideal with non-linearly-compact quotient -/
 
@@ -711,5 +713,36 @@ theorem exists_genRed_algebraicIndependent [Countable k] :
 end Cardinality
 
 end R_100250
+
+/-- The parameters of `R_100250`: power series `h_w` with `x, h_w` algebraically independent. -/
+structure R_100250.Param where
+  h : R_100250.W (ULift.{u} (ZMod 2)) → PowerSeries (ULift.{u} (ZMod 2))
+  independent : AlgebraicIndependent (ULift.{u} (ZMod 2)) (R_100250.genRed h)
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100250.Param.nonempty : Nonempty R_100250.Param.{u} :=
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  let ⟨h, hind⟩ := R_100250.exists_genRed_algebraicIndependent (k := ULift.{u} (ZMod 2))
+  ⟨⟨h, hind⟩⟩
+
+/-- **R_100250**: the almost maximal ring `R ⊆ W⟦x⟧` over `𝔽₂`. -/
+abbrev R_100250 (prm : R_100250.Param.{u}) : Type u := R_100250.ringR prm.h
+
+/-- The parameters of `R_100251`: those of `R_100250`. -/
+structure R_100251.Param.{u} extends R_100250.Param.{u}
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100251.Param.nonempty : Nonempty R_100251.Param.{u} :=
+  R_100250.Param.nonempty.map R_100251.Param.mk
+
+/-- **R_100251**: the `(x)`-adic completion of `R_100250`. -/
+abbrev R_100251 (prm : R_100251.Param.{u}) : Type u :=
+  AdicCompletion (Ideal.span {R_100250.xR (R_100250.ringR prm.h) (R_100250.X_mem prm.h)})
+    (R_100250 prm.toParam)
+
+instance (prm : R_100251.Param.{u}) : Nontrivial (R_100251 prm) :=
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  (R_100250.toSeries (R_100250.ringR prm.h) (R_100250.X_mem prm.h)
+    (R_100250.mem_of_X_mul_mem prm.h)).domain_nontrivial
 
 end DartLean

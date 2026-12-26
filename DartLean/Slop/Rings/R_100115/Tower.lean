@@ -527,3 +527,10 @@ theorem exists_isCFClosed_not_surjective :
     Tower.isCFClosed⟩
 
 end DartLean.R_100115
+
+namespace DartLean
+
+/-- **R_100115**: the Ore extension `K̃[t; σ̃, δ̃]` over the countable division ring `Tower.U`. -/
+abbrev R_100115 : Type := OrePoly R_100115.Tower.δt
+
+end DartLean

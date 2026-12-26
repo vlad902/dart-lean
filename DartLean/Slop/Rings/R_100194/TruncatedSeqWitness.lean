@@ -405,4 +405,7 @@ theorem not_P_46_completion : ¬ P_46 (AdicCompletion (I (K := K)) (A K)) := by
 
 end R_100194
 
+/-- **R_100194**: sequences in `∏ᵢ ℚ[t]/(t^{(i+1)²})` eventually equal to a constant in `ℚ`. -/
+abbrev R_100194 : Type := R_100194.A ℚ
+
 end DartLean

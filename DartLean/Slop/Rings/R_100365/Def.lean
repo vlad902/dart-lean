@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_100365.Model
+public import Mathlib.Algebra.Field.ULift
 
 @[expose] public section
 
@@ -22,7 +23,7 @@ valuation ring of the coarsening of the `N`-valuation by `H` and `J₀` its maxi
 `T = S₀ ⊕ t·(F/J₀)` with `(s + t m)(s' + t m') = s s' + t (τ(s) m' + m s')`, `τ(s) = t⁻¹ s t`:
 the trivial extension of `S₀` by `F/J₀` with the left action twisted by `τ`. We define `T` as this
 trivial extension, so no noncommutative series ring is needed. Concretely
-`R_100365 K = (R_100365.Data.A (R_100365.data K))ᵐᵒᵖ`, where `Data.A = S₀ ⋉ (F/J₀)` carries the natural
+`R_100365 prm = (R_100365.Data.A (R_100365.data prm.K))ᵐᵒᵖ`, where `Data.A = S₀ ⋉ (F/J₀)` carries the natural
 left action and the `τ`-twisted right action (`DartLean/Slop/Rings/R_100365/DubrovinChain/Basic.lean`); the
 opposite is taken because the repo's module theory is left-handed, and Dubrovin's right
 `T`-modules are left `Data.A`-modules.
@@ -34,17 +35,27 @@ namespace DartLean
 
 universe u
 
+/-- The parameters of `R_100365`: the base field `K`. -/
+structure R_100365.Param where
+  K : Type u
+  [field : Field K]
+
+attribute [instance] R_100365.Param.field
+
+/-- Vacuity guard: the family is nonempty. -/
+instance R_100365.Param.nonempty : Nonempty R_100365.Param.{u} := ⟨⟨ULift.{u} ℚ⟩⟩
+
 /-- **R_100365**: Dubrovin's chain ring `T = S/tJ(S)` over a field `K`, realised as
 `(S₀ ⋉ (K((N))/J₀))ᵐᵒᵖ`. -/
 @[implicit_reducible]
-def R_100365 (K : Type u) [Field K] : Type u := (R_100365.Data.A (R_100365.data K))ᵐᵒᵖ
+def R_100365 (prm : R_100365.Param.{u}) : Type u := (R_100365.Data.A (R_100365.data prm.K))ᵐᵒᵖ
 
-variable (K : Type u) [Field K]
+variable (prm : R_100365.Param.{u})
 
-noncomputable instance : Ring (R_100365 K) :=
-  inferInstanceAs (Ring (R_100365.Data.A (R_100365.data K))ᵐᵒᵖ)
+noncomputable instance : Ring (R_100365 prm) :=
+  inferInstanceAs (Ring (R_100365.Data.A (R_100365.data prm.K))ᵐᵒᵖ)
 
-instance : Nontrivial (R_100365 K) :=
-  inferInstanceAs (Nontrivial (R_100365.Data.A (R_100365.data K))ᵐᵒᵖ)
+instance : Nontrivial (R_100365 prm) :=
+  inferInstanceAs (Nontrivial (R_100365.Data.A (R_100365.data prm.K))ᵐᵒᵖ)
 
 end DartLean

@@ -241,8 +241,10 @@ theorem W_right_mccoy (f g : R_100156[X]) (_hf : f ≠ 0) (hg : g ≠ 0) (hfg : 
     exact toCoord_bijective.1 (by rw [← κ_apply, hκ, map_zero])
   · exact TrivSqZeroExt.ext (hgb1 j) (hgb2 j)
 
-theorem P_156_right_W : P_156.right R_100156 := P_156_right_of W_right_mccoy
-
 end R_100156
+
+open McCoyCorner in
+theorem P_156_right_R_100156 : P_156.right R_100156 :=
+  P_156_right_of R_100156.W_right_mccoy
 
 end DartLean

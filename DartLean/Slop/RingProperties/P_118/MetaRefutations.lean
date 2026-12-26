@@ -26,8 +26,8 @@ closed (Ohm, Trans. Amer. Math. Soc. 122 (1966), Thm. 0.1), so not normal (`T_32
 `DartLean/Slop/Valuation/ValuationPowerSeriesNotNormal.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_14_P_118.{u} : ¬ MP_14.{u} P_118 := fun h =>
-  ValuationPowerSeriesNotNormal.not_P_127_powerSeries_colexHahnV.{u}
-    (T_326.mpr ⟨show IsDomain (PowerSeries R_100099.V.{u}) from inferInstance,
+  not_P_127_R_100099.{u}
+    (T_326.mpr ⟨show IsDomain (R_100099.{u}) from inferInstance,
       h (T_326.mp (T_319 (T_307 ValuationPowerSeriesNotNormal.P_123_colexHahnV.{u}))).2⟩)
 
 end DartLean

@@ -63,7 +63,7 @@ centre is `C`, which is not Kasch.  This is `R_100102`; see
 `DartLean/Slop/Rings/R_100102/Properties.lean`. -/
 @[dart_metaproperty]
 theorem not_MP_10_P_81 : ¬ MP_10.{u} P_81 := fun h =>
-  R_100102.not_center_kasch.{u} (h R_100102.kasch.{u})
+  R_100102.not_center_kasch.{u} (h P_81_left_R_100102.{u})
 
 /-! ## Power series rings (`MP_14`) — **REFUTED**
 
