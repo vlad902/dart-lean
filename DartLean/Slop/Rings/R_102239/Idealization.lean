@@ -28,6 +28,11 @@ abbrev M := Q ⧸ leftSubmodule V
 instance : Module Vᵐᵒᵖ (M V) :=
   inferInstanceAs (Module Vᵐᵒᵖ (Q ⧸ rightSubmodule V))
 
+/-- Shortcut: otherwise the generic quotient action is tried first, and its search for
+`SMul Vᵐᵒᵖ V` fails only after an expensive exploration of `Q`. -/
+instance : SMul Vᵐᵒᵖ (M V) :=
+  (inferInstance : Module Vᵐᵒᵖ (M V)).toSMul
+
 def cls (q : Q) : M V := mk q
 
 @[simp] theorem cls_zero : cls V 0 = 0 := rfl

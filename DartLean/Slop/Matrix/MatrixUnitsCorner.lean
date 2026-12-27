@@ -5,6 +5,7 @@ public import Mathlib.RingTheory.Idempotents
 public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import Mathlib.Tactic.NoncommRing
 public import Mathlib.RingTheory.FiniteType
+public import TauCeti.Data.Matrix.Lift
 
 @[expose] public section
 
@@ -68,16 +69,27 @@ theorem lin_one (u : n → n → S) : lin u (1 : Matrix n n k) = ∑ i, u i i :=
   rw [Finset.sum_eq_single i (fun j _ hj => by simp [Ne.symm hj]) (by simp)]
   simp
 
-/-- The algebra map `Mₙ(k) → S` of a system of matrix units. -/
+/-- A matrix-unit relation system summing to `1` is a TauCeti complete system of matrix units. -/
+theorem IsSys.toIsMatrixUnits {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
+    TauCeti.IsMatrixUnits u :=
+  ⟨hu, h1⟩
+
+/-- The algebra map `Mₙ(k) → S` of a system of matrix units, as TauCeti's matrix-algebra lift. -/
 noncomputable def algHom {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
     Matrix n n k →ₐ[k] S :=
-  AlgHom.ofLinearMap (lin u) (by rw [lin_one, h1]) (lin_mul hu)
+  (hu.toIsMatrixUnits h1).liftAlgHom k
+
+theorem algHom_eq_tc {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
+    algHom (k := k) hu h1 =
+      (⟨hu, h1⟩ : TauCeti.IsMatrixUnits u).liftAlgHom k := rfl
 
 theorem algHom_apply {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) (M : Matrix n n k) :
-    algHom hu h1 M = ∑ i, ∑ j, M i j • u i j := lin_apply u M
+    algHom hu h1 M = ∑ i, ∑ j, M i j • u i j := by
+  rw [algHom, TauCeti.IsMatrixUnits.liftAlgHom_apply]
 
 theorem algHom_single {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) (i j : n) :
-    algHom (k := k) hu h1 (Matrix.single i j 1) = u i j := lin_single u i j
+    algHom (k := k) hu h1 (Matrix.single i j 1) = u i j := by
+  rw [algHom, TauCeti.IsMatrixUnits.liftAlgHom_single, one_smul]
 
 /-- Two algebra maps out of `Mₙ(k)` agreeing on the matrix units agree. -/
 theorem algHom_ext {f g : Matrix n n k →ₐ[k] S}

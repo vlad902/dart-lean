@@ -5,6 +5,7 @@ public import DartLean.RingProperties.P_71.Def
 public import DartLean.Slop.RingProperties.P_15.Def
 public import DartLean.Slop.Modules.LocalProjectiveFree
 public import DartLean.Slop.Regular.Vaserstein
+public import TauCeti.LinearAlgebra.InvariantBasisNumber
 
 @[expose] public section
 
@@ -25,16 +26,13 @@ a local ring are free, Kaplansky).
 
 Proof (left-handed): a f.g. left ideal `I` is f.g. projective, hence free over the local ring `R`
 (`exists_linearEquiv_pi_of_projective`, by Nakayama on a minimal generating family).  A local ring
-has stable range one (`isStableRange1_of_isLocalRing`), hence is stably finite (Vaserstein), and a
-nontrivial stably finite ring has the rank condition, hence IBN. -/
+has the rank condition (`IsLocalRing.rankCondition`), hence IBN. -/
 
 variable {R : Type u} [Ring R]
 
 /-- A (noncommutative) local ring has invariant basis number. -/
-theorem invariantBasisNumber_of_isLocalRing [IsLocalRing R] : InvariantBasisNumber R := by
-  have : IsStablyFiniteRing R :=
-    Vaserstein.isStablyFiniteRing_of_isStableRange1 isStableRange1_of_isLocalRing
-  infer_instance
+theorem invariantBasisNumber_of_isLocalRing [IsLocalRing R] : InvariantBasisNumber R :=
+  inferInstance
 
 /-- **Left-handed core of `T_100446`**: a local left semihereditary ring is a semifir. -/
 theorem P_15_of_local_of_semihereditary_left (h23 : P_23 R) (h71 : P_71.left R) : P_15 R := by

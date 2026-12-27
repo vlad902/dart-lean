@@ -2,7 +2,7 @@ module
 
 public import DartLean.RingProperties.P_114.Def
 public import DartLean.RingProperties.P_115.Def
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 
 @[expose] public section
 
@@ -20,8 +20,8 @@ extra hypothesis (Matsumura, *Commutative Ring Theory*, Thm. 20.3; Stacks 0AFT).
   the hypothesis's own;
 * `IsDomain R` comes from `MathlibPRs.PR28683`'s `instance [IsRegularLocalRing R] : IsDomain R`
   (mathlib4#28683, "regular local ring is a domain");
-* `UniqueFactorizationMonoid R` is `DartLean.uniqueFactorizationMonoid_of_isRegularLocalRing`,
-  proved in `DartLean/Slop/CommutativeAlgebra/RegularLocalUFD.lean`. -/
+* `UniqueFactorizationMonoid R` is `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`
+  (`TauCeti.RingTheory.RegularLocalRing.UniqueFactorization`). -/
 @[dart_ring_theorem]
 theorem T_316 : P_115 R → P_114 R := by
   dsimp [P_115, P_114]
@@ -29,6 +29,6 @@ theorem T_316 : P_115 R → P_114 R := by
   refine ⟨hcomm, ?_⟩
   let : CommRing R := IsMulCommutative.instCommRing
   have : IsRegularLocalRing R := hreg
-  exact ⟨inferInstance, uniqueFactorizationMonoid_of_isRegularLocalRing R⟩
+  exact ⟨inferInstance, inferInstance⟩
 
 end DartLean

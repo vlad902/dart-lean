@@ -64,18 +64,21 @@ by at most `N(n)` elements with `N(n)` independent of the family.  The two halve
 * uniform coherence passes to arbitrary products by padding coordinate generating families with
   zeros.
 
-The global dimension bound avoids the known Mathlib gap `ringKrullDim R⟦X⟧ = ringKrullDim R + 1`
-(only `≤` is available): only the `≤` direction is needed here, and it is exactly what
-`ringKrullDim_mvPowerSeries_le` supplies, since `ℚ[[X, Y]]` is regular local
-(`MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing`) and for a regular local ring the global
-dimension *equals* the Krull dimension (`IsRegularLocalRing.globalDimension_eq_ringKrullDim`). -/
+The global dimension bound uses the exact Krull dimension `ringKrullDim (MvPowerSeries (Fin 2) ℚ) = 2`
+from `TauCeti.MvPowerSeries.ringKrullDim_of_isNoetherianRing_of_finite`, together with the fact
+that for the regular local ring `ℚ[[X, Y]]`
+(`MvPowerSeries.isRegularLocalRing_of_isRegularLocalRing`) the global dimension *equals* the
+Krull dimension (`IsRegularLocalRing.globalDimension_eq_ringKrullDim`). -/
 
 /-- `ℚ[[X, Y]]` has Krull dimension at most `2`. -/
 theorem ringKrullDim_mvPowerSeries_fin_two_rat_le :
     ringKrullDim (MvPowerSeries (Fin 2) ℚ) ≤ 2 := by
-  have h := ringKrullDim_mvPowerSeries_le ℚ 2
-  rw [ringKrullDim_eq_zero_of_field ℚ] at h
-  simpa using h
+  have h : ringKrullDim (MvPowerSeries (Fin 2) ℚ) = 2 := by
+    have := TauCeti.MvPowerSeries.ringKrullDim_of_isNoetherianRing_of_finite
+      (R := ℚ) (σ := Fin 2)
+    rw [ringKrullDim_eq_zero_of_field ℚ, Nat.card_fin] at this
+    simpa using this
+  exact h.le
 
 /-- **`ℚ[[X, Y]]` has global dimension at most `2`.**  It is regular local, and for a regular
 local ring the global dimension is the Krull dimension. -/

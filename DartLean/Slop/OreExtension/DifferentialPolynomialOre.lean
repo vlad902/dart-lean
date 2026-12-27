@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.OreExtension.DifferentialPolynomial
 public import DartLean.Slop.OreExtension.OrePolyDegree
+public import DartLean.Slop.TauCetiBridge.OreExtension
 public import DartLean.Slop.Divisibility.PrincipalIdealOfLeftDiv
 
 @[expose] public section
@@ -69,6 +70,33 @@ namespace OrePoly
 
 variable {K : Type u} [DivisionRing K] {σ : K →+* K} (δ : OreDerivation K σ)
 
+/-- **Right division with remainder in `K[t; σ, δ]`** for `σ` onto: for `g ≠ 0` and any `f`
+there are `q, r` with `f = g * q + r` and `r = 0` or `deg r < deg g`. -/
+theorem exists_rightDiv (hσ : Function.Surjective σ) {g : OrePoly δ} (hg : g ≠ 0)
+    (f : OrePoly δ) :
+    ∃ q r : OrePoly δ, f = g * q + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) := by
+  let e := equivOreExtension δ
+  have hσ' : Function.Bijective
+      (((σ : K →+* K).toIntAlgHom) : K → K) := by
+    refine ⟨fun a b h => σ.injective (by simpa using h), fun b => ?_⟩
+    obtain ⟨a, ha⟩ := hσ b
+    exact ⟨a, by simpa using ha⟩
+  have hg' : IsUnit (e g).leadingCoeff := by
+    rw [leadingCoeff_equivOreExtension]
+    exact isUnit_iff_ne_zero.mpr (leadingCoeff_ne_zero δ hg)
+  obtain ⟨⟨q, r⟩, hqr, -⟩ :=
+    TauCeti.OreExtension.existsUnique_eq_mul_right_add_of_isUnit_leadingCoeff
+      (σ := σ.toIntAlgHom) (δ := δ.toSigmaDerivation) hσ' hg' (e f)
+  refine ⟨e.symm q, e.symm r, ?_, ?_⟩
+  · apply e.injective
+    rw [map_add, map_mul, e.apply_symm_apply, e.apply_symm_apply, hqr.1]
+  · rcases hqr.2 with hr | hr
+    · exact Or.inl (by simpa using congrArg e.symm hr)
+    · refine Or.inr ?_
+      rw [← natDegree_equivOreExtension δ (e.symm r),
+        ← natDegree_equivOreExtension δ g, e.apply_symm_apply]
+      exact hr
+
 /-- **One step of the right division algorithm**: if `σ` is onto and `deg g ≤ deg f`, there is a
 monomial `q` with `deg (f - g q) < deg f` (or `f = g q`).  Here `lc (g · c tᵐ) =
 lc g · σ^{deg g}(c)`, so `c` is chosen with `σ^{deg g}(c) = (lc g)⁻¹ · lc f` — this is where
@@ -76,45 +104,14 @@ surjectivity of `σ` is used. -/
 theorem exists_rightDiv_step (hσ : Function.Surjective σ) {f g : OrePoly δ} (hf : f ≠ 0)
     (hg : g ≠ 0) (hle : natDegree δ g ≤ natDegree δ f) :
     ∃ q : OrePoly δ, f - g * q = 0 ∨ natDegree δ (f - g * q) < natDegree δ f := by
-  have hinj : Function.Injective σ := σ.injective
-  obtain ⟨c, hc⟩ := (hσ.iterate (natDegree δ g)) ((leadingCoeff δ g)⁻¹ * leadingCoeff δ f)
-  have hc0 : c ≠ 0 := by
-    rintro rfl
-    rw [iterate_map_zero] at hc
-    exact mul_ne_zero (inv_ne_zero (leadingCoeff_ne_zero δ hg)) (leadingCoeff_ne_zero δ hf) hc.symm
-  have hm0 : monomial δ (natDegree δ f - natDegree δ g) c ≠ 0 := monomial_ne_zero δ hc0
-  refine ⟨monomial δ (natDegree δ f - natDegree δ g) c, ?_⟩
-  have hdeg : natDegree δ (g * monomial δ (natDegree δ f - natDegree δ g) c) = natDegree δ f := by
-    rw [natDegree_mul δ hinj hg hm0, natDegree_monomial δ hc0]; omega
-  have hlc : leadingCoeff δ (g * monomial δ (natDegree δ f - natDegree δ g) c) =
-      leadingCoeff δ f := by
-    rw [leadingCoeff_mul δ hinj hg hm0, leadingCoeff_monomial δ hc0, hc, ← mul_assoc,
-      mul_inv_cancel₀ (leadingCoeff_ne_zero δ hg), one_mul]
-  by_cases hz : f - g * monomial δ (natDegree δ f - natDegree δ g) c = 0
-  · exact Or.inl hz
-  · exact Or.inr (natDegree_sub_lt_of_leadingCoeff_eq δ hdeg hlc hz)
-
-/-- **Right division with remainder in `K[t; σ, δ]`** for `σ` onto: for `g ≠ 0` and any `f`
-there are `q, r` with `f = g * q + r` and `r = 0` or `deg r < deg g`. -/
-theorem exists_rightDiv (hσ : Function.Surjective σ) {g : OrePoly δ} (hg : g ≠ 0)
-    (f : OrePoly δ) :
-    ∃ q r : OrePoly δ, f = g * q + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) := by
-  suffices H : ∀ n : ℕ, ∀ f : OrePoly δ, natDegree δ f = n →
-      ∃ q r : OrePoly δ, f = g * q + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) from
-    H _ f rfl
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro f hfn
-    by_cases hlt : natDegree δ f < natDegree δ g
-    · exact ⟨0, f, by rw [mul_zero, zero_add], Or.inr hlt⟩
-    by_cases hf0 : f = 0
-    · exact ⟨0, 0, by rw [hf0, mul_zero, zero_add], Or.inl rfl⟩
-    obtain ⟨q₀, hq₀⟩ := exists_rightDiv_step δ hσ hf0 hg (not_lt.mp hlt)
-    rcases hq₀ with hq₀ | hq₀
-    · exact ⟨q₀, 0, by rw [add_zero, ← sub_eq_zero]; exact hq₀, Or.inl rfl⟩
-    · obtain ⟨q, r, hqr, hr⟩ := ih (natDegree δ (f - g * q₀)) (hfn ▸ hq₀) _ rfl
-      exact ⟨q₀ + q, r, by rw [mul_add, add_assoc, ← hqr]; abel, hr⟩
+  have _ := hf
+  obtain ⟨q, r, hqr, hr⟩ := exists_rightDiv δ hσ hg f
+  refine ⟨q, ?_⟩
+  by_cases hr0 : r = 0
+  · exact Or.inl (by rw [hqr, hr0, add_zero, sub_self])
+  · refine Or.inr ?_
+    rw [show f - g * q = r by rw [hqr]; abel]
+    exact lt_of_lt_of_le (hr.resolve_left hr0) hle
 
 /-- **`K[t; σ, δ]` is a right principal ideal ring when `σ` is onto** (Rowen, *Ring Theory I*,
 Prop. 1.6.22): every right ideal, i.e. every left ideal of the opposite ring, is principal. -/

@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Excellence.JacobianExcellent
+public import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 public import Mathlib.LinearAlgebra.Matrix.Rank
 
 @[expose] public section
@@ -146,7 +147,9 @@ theorem derivation_eq_zero_of_mem_minimalPrimes_of_finite
         exact (Ideal.map_mono hN).trans (htspan ▸ hQle)
       exact hQ.le_of_pow_le hpow
   have hart := IsLocalRing.quotient_artinian_of_mem_minimalPrimes_of_isLocalRing _ hsop'
-  obtain ⟨F, hFC, hFX⟩ := exists_mvPowerSeries_eval c t htm
+  obtain ⟨F, hFC0, hFX⟩ := MvPowerSeries.exists_ringHom_of_isAdicComplete
+    (I := maximalIdeal Ah) c htm
+  have hFC : ∀ x, F (MvPowerSeries.C x) = c x := fun x => RingHom.congr_fun hFC0 x
   have hfin : F.Finite := finite_of_mvPowerSeries_eval_of_finite c hres' t htm hart F hFC hFX
   -- the extended derivation
   set Dh : Derivation ℤ Ah Ah := derivAdicCompletion D (maximalIdeal A)
@@ -162,9 +165,9 @@ theorem derivation_eq_zero_of_mem_minimalPrimes_of_finite
       intro b
       have hb : b - MvPowerSeries.C (MvPowerSeries.constantCoeff b) ∈
           maximalIdeal (MvPowerSeries (Fin d) k) := by
-        rw [mem_maximalIdeal_mvPowerSeries]
+        rw [MvPowerSeries.mem_maximalIdeal_iff]
         simp
-      rw [maximalIdeal_mvPowerSeries_of_field, Ideal.mem_span_range_iff_exists_fun] at hb
+      rw [MvPowerSeries.maximalIdeal_eq_span_range_X, Ideal.mem_span_range_iff_exists_fun] at hb
       obtain ⟨e, he⟩ := hb
       have hbe : b = MvPowerSeries.C (MvPowerSeries.constantCoeff b) +
           ∑ i, e i * MvPowerSeries.X i := by rw [he]; ring

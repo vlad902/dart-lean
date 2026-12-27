@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.OreExtension.OrePolynomial
 public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist
+public import DartLean.Slop.TauCetiBridge.OreExtension
 public import DartLean.Slop.OreExtension.SkewPolynomialNotRightPrincipal
 
 @[expose] public section
@@ -10,127 +11,14 @@ universe u v
 
 namespace DartLean
 
-/-! # The universal property of `k[t; σ, δ]`, and the inner case `k[t; σ, δ] ≅ k[s; σ]`
+/-! # The inner case `k[t; σ, δ] ≅ k[s; σ]`
 
-Two things are supplied here.
-
-* `OrePoly.lift`: a ring `S`, a ring hom `f : k →+* S` and an element `s : S` obeying the defining
-  relation `s · f a = f (σ a) · s + f (δ a)` determine a ring hom `k[t; σ, δ] →+* S` sending `t`
-  to `s`; together with `OrePoly.ringHom_ext` (two ring homs out of `k[t; σ, δ]` agreeing on the
-  constants and on `t` are equal) this is the universal property of the Ore extension.
-
-* `OrePoly.equivSkewOfInner`: when `δ` is the **inner** `σ`-derivation `δ(a) = σ(a)c - ca`
-  attached to some `c ∈ k`, the change of variable `s = t + c` — which obeys `s·a = σ(a)·s` on the
-  nose — is a ring isomorphism `k[t; σ, δ] ≅ k[s; σ]` onto Mathlib's `SkewPolynomial k`.  So an
-  Ore extension by an inner derivation carries no more information than the derivation-free one,
-  and all of the `SkewPolynomial` theory (degree, domain, left division) transports to it. -/
-
-namespace OrePoly
-
-variable {k : Type u} [Ring k] {σ : k →+* k} (δ : OreDerivation k σ)
-
-/-! ### Monomial calculus -/
-
-/-- `k[t; σ, δ]` is the free left `k`-module on the powers of `t`, so an additive statement may be
-checked on the monomials. -/
-theorem induction_linear {motive : OrePoly δ → Prop} (p : OrePoly δ) (zero : motive 0)
-    (add : ∀ p q : OrePoly δ, motive p → motive q → motive (p + q))
-    (mono : ∀ (n : ℕ) (a : k), motive (monomial δ n a)) : motive p :=
-  Finsupp.induction_linear p zero add mono
-
-theorem C_mul_monomial (a : k) (n : ℕ) (b : k) :
-    C δ a * monomial δ n b = monomial δ n (a * b) := by
-  rw [monomial_eq, monomial_eq, ← mul_assoc, ← map_mul]
-
-theorem X_mul_monomial (n : ℕ) (b : k) :
-    X δ * monomial δ n b = monomial δ (n + 1) (σ b) + monomial δ n (δ b) := by
-  rw [monomial_eq, ← mul_assoc, X_mul_C, add_mul, mul_assoc, ← pow_succ', monomial_eq,
-    monomial_eq]
-
-/-! ### The universal property -/
-
-variable {S : Type v} [Ring S] (f : k →+* S) (s : S)
-
-/-- The additive map underlying `OrePoly.lift`: `Σ aₙ tⁿ ↦ Σ f(aₙ) sⁿ`. -/
-noncomputable def liftAux : OrePoly δ →+ S :=
-  Finsupp.liftAddHom fun n => (AddMonoidHom.mulRight (s ^ n)).comp (f : k →+ S)
-
-@[simp] theorem liftAux_monomial (n : ℕ) (a : k) :
-    liftAux δ f s (monomial δ n a) = f a * s ^ n := by
-  change Finsupp.liftAddHom (fun n => (AddMonoidHom.mulRight (s ^ n)).comp (f : k →+ S))
-      (Finsupp.single n a) = _
-  rw [Finsupp.liftAddHom_apply, Finsupp.sum_single_index]
-  · rfl
-  · simp
-
-theorem liftAux_C (a : k) : liftAux δ f s (C δ a) = f a := by
-  rw [C_apply, liftAux_monomial, pow_zero, mul_one]
-
-variable (hs : ∀ a, s * f a = f (σ a) * s + f (δ a))
-include hs
-
-omit hs in
-theorem liftAux_C_mul (a : k) (q : OrePoly δ) :
-    liftAux δ f s (C δ a * q) = f a * liftAux δ f s q := by
-  induction q using induction_linear with
-  | zero => rw [mul_zero, map_zero, mul_zero]
-  | add q₁ q₂ h₁ h₂ => rw [mul_add, map_add, map_add, h₁, h₂, mul_add]
-  | mono n b => rw [C_mul_monomial, liftAux_monomial, liftAux_monomial, map_mul, mul_assoc]
-
-theorem liftAux_X_mul (q : OrePoly δ) :
-    liftAux δ f s (X δ * q) = s * liftAux δ f s q := by
-  induction q using induction_linear with
-  | zero => rw [mul_zero, map_zero, mul_zero]
-  | add q₁ q₂ h₁ h₂ => rw [mul_add, map_add, map_add, h₁, h₂, mul_add]
-  | mono n b =>
-      rw [X_mul_monomial, map_add, liftAux_monomial, liftAux_monomial, liftAux_monomial,
-        ← mul_assoc, hs b, add_mul, pow_succ', ← mul_assoc]
-
-theorem liftAux_X_pow_mul (n : ℕ) (q : OrePoly δ) :
-    liftAux δ f s (X δ ^ n * q) = s ^ n * liftAux δ f s q := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [pow_succ', mul_assoc, liftAux_X_mul δ f s hs, ih, pow_succ', mul_assoc]
-
-theorem liftAux_mul (p q : OrePoly δ) :
-    liftAux δ f s (p * q) = liftAux δ f s p * liftAux δ f s q := by
-  induction p using induction_linear with
-  | zero => rw [zero_mul, map_zero, zero_mul]
-  | add p₁ p₂ h₁ h₂ => rw [add_mul, map_add, map_add, h₁, h₂, add_mul]
-  | mono n a =>
-      rw [monomial_eq, mul_assoc, liftAux_C_mul δ f s, liftAux_X_pow_mul δ f s hs,
-        ← monomial_eq, liftAux_monomial, ← mul_assoc]
-
-/-- **The universal property of `k[t; σ, δ]`**: a ring hom `f : k →+* S` together with an `s : S`
-obeying `s · f a = f (σ a) · s + f (δ a)` extends (uniquely, `OrePoly.ringHom_ext`) to a ring hom
-`k[t; σ, δ] →+* S` sending `t` to `s`. -/
-noncomputable def lift : OrePoly δ →+* S where
-  __ := liftAux δ f s
-  map_one' := by
-    change liftAux δ f s (monomial δ 0 1) = 1
-    rw [liftAux_monomial, map_one, pow_zero, mul_one]
-  map_mul' := liftAux_mul δ f s hs
-
-@[simp] theorem lift_monomial (n : ℕ) (a : k) : lift δ f s hs (monomial δ n a) = f a * s ^ n :=
-  liftAux_monomial δ f s n a
-
-@[simp] theorem lift_C (a : k) : lift δ f s hs (C δ a) = f a := liftAux_C δ f s a
-
-@[simp] theorem lift_X : lift δ f s hs (X δ) = s := by
-  change liftAux δ f s (monomial δ 1 1) = s
-  rw [liftAux_monomial, map_one, pow_one, one_mul]
-
-omit hs in
-/-- Two ring homs out of `k[t; σ, δ]` agreeing on the constants and on `t` are equal. -/
-theorem ringHom_ext {F G : OrePoly δ →+* S} (hC : ∀ a, F (C δ a) = G (C δ a))
-    (hX : F (X δ) = G (X δ)) : F = G := by
-  refine RingHom.ext fun p => ?_
-  induction p using induction_linear with
-  | zero => rw [map_zero, map_zero]
-  | add p₁ p₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂]
-  | mono n a => rw [monomial_eq, map_mul, map_pow, map_mul, map_pow, hC, hX]
-
-end OrePoly
+When `δ` is the **inner** `σ`-derivation `δ(a) = σ(a)c - ca` attached to some `c ∈ k`, the change
+of variable `s = t + c` — which obeys `s·a = σ(a)·s` on the nose — is a ring isomorphism
+`k[t; σ, δ] ≅ k[s; σ]` onto Mathlib's `SkewPolynomial k`.  So an Ore extension by an inner
+derivation carries no more information than the derivation-free one, and all of the
+`SkewPolynomial` theory (degree, domain, left division) transports to it.  The universal property
+used below lives in `DartLean/Slop/OreExtension/OrePolynomial.lean`. -/
 
 /-! ### Two ring homs out of `SkewPolynomial` -/
 
@@ -256,23 +144,17 @@ variable {k : Type u} [DivisionRing k] {σ : k →+* k} {δ : OreDerivation k σ
   (hδ : ∀ a, δ a = σ a * c - c * a)
 include hδ
 
-/-- `k[t; σ, δ]` is a **domain** when `δ` is inner and `k` is a division ring. -/
+/-- `k[t; σ, δ]` is a **domain** when `k` is a division ring (in particular when `δ` is inner). -/
 theorem isDomain_of_inner : IsDomain (OrePoly δ) := by
-  let _inst := σ.powersMulSemiringAction
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
-  have : IsDomain (SkewPolynomial k) :=
-    SkewPolynomial.isDomain_of_injective (by rw [hφ]; exact σ.injective)
-  exact (equivSkewOfInner hφ hδ).toMulEquiv.isDomain_iff.mpr inferInstance
+  have _ := hδ
+  exact (equivOreExtension δ).toMulEquiv.isDomain_iff.mpr inferInstance
 
-/-- `k[t; σ, δ]` is a **left principal ideal ring** when `δ` is inner and `k` is a division
-ring. -/
+/-- `k[t; σ, δ]` is a **left principal ideal ring** when `k` is a division ring (in particular
+when `δ` is inner). -/
 theorem isPrincipalIdealRing_of_inner : IsPrincipalIdealRing (OrePoly δ) := by
-  let _inst := σ.powersMulSemiringAction
-  have hφ : (SkewPolynomial.φ : k →+* k) = σ := phi_powersMulSemiringAction σ
-  have : IsPrincipalIdealRing (SkewPolynomial k) :=
-    SkewPolynomial.isPrincipalIdealRing_of_injective (by rw [hφ]; exact σ.injective)
-  exact IsPrincipalIdealRing.of_surjective (equivSkewOfInner hφ hδ).symm
-    (equivSkewOfInner hφ hδ).symm.surjective
+  have _ := hδ
+  exact IsPrincipalIdealRing.of_surjective (equivOreExtension δ).symm
+    (equivOreExtension δ).symm.surjective
 
 /-- **`s = t + c` is a nonzero non-unit of `k[t; σ, δ]`** when `δ` is inner and `k` is a division
 ring: it corresponds to `SkewPolynomial.X` under `equivSkewOfInner`, which is a nonzero non-unit

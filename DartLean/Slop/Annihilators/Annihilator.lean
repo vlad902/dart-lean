@@ -1,6 +1,7 @@
 module
 
 public import Mathlib.RingTheory.Ideal.Maps
+public import TauCeti.Algebra.GroupWithZero.Annihilator
 
 @[expose] public section
 
@@ -15,6 +16,10 @@ ideal (see `leftAnnihilator_eq_annihilator`). It does not cover the left annihil
 annihilator, so this file supplies the missing pieces once and for all — together with the
 annihilator `ann(m)` of an element of an arbitrary module (`elemAnnihilator`), which Mathlib also
 lacks in a directly usable form.
+
+The unbundled set-level left annihilator on a type with multiplication and zero is
+`Set.leftAnnihilator` in TauCeti; `coe_leftAnnihilator_eq_tc` and `rightAnnihilator_iff_tc`
+bridge our bundled ideals to it.
 
 Everything here is stated so that the membership lemmas are `Iff.rfl`, which is what lets the
 downstream files hand a bare `fun x hx => …` to a membership goal. -/
@@ -154,6 +159,20 @@ two is really a separate definition. -/
 theorem op_mem_leftAnnihilator_op_image {X : Set R} {y : R} :
     MulOpposite.op y ∈ leftAnnihilator (MulOpposite.op '' X) ↔ y ∈ rightAnnihilator X := by
   simp [MulOpposite.op_eq_zero_iff, ← MulOpposite.op_mul]
+
+/-- Our bundled left annihilator has the same underlying set as TauCeti's
+`Set.leftAnnihilator`. -/
+theorem coe_leftAnnihilator_eq_tc (X : Set R) :
+    (leftAnnihilator X : Set R) = Set.leftAnnihilator X := by
+  ext r
+  simp [coe_leftAnnihilator, Set.mem_leftAnnihilator]
+
+/-- Our bundled right annihilator is TauCeti's `Set.leftAnnihilator` of the opposite image. -/
+theorem rightAnnihilator_iff_tc (X : Set R) {y : R} :
+    y ∈ rightAnnihilator X ↔
+      MulOpposite.op y ∈ Set.leftAnnihilator (MulOpposite.op '' X) := by
+  rw [← coe_leftAnnihilator_eq_tc (R := Rᵐᵒᵖ) (X := MulOpposite.op '' X)]
+  exact (op_mem_leftAnnihilator_op_image (R := R) (X := X) (y := y)).symm
 
 theorem subset_leftAnnihilator_rightAnnihilator (X : Set R) :
     X ⊆ (leftAnnihilator (rightAnnihilator X : Set R) : Set R) :=

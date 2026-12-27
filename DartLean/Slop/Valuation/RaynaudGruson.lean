@@ -47,11 +47,8 @@ variable {D : Type u} [CommRing D] [IsDomain D] {σ ι : Type*}
 /-- Over a Prüfer domain, a finitely generated torsion-free module is projective. -/
 theorem projective_of_isTorsionFree_of_isPrufer (hpr : IsPrufer D) (N : Type*) [AddCommGroup N]
     [Module D N] [Module.Finite D N] [Module.IsTorsionFree D N] : Module.Projective D N := by
-  obtain ⟨m, f, hf⟩ := Module.Finite.exists_injective_linearMap_pi_of_isTorsionFree D N
-  have hfg : (LinearMap.range f).FG := by
-    rw [LinearMap.range_eq_map]; exact (Module.Finite.fg_top).map f
-  have := fgProjective_pi hpr m (LinearMap.range f) hfg
-  exact Module.Projective.of_equiv (LinearEquiv.ofInjective f hf).symm
+  have : TauCeti.IsPruferDomain D := (IsPrufer_iff).mp hpr
+  infer_instance
 
 /-- For a `D`-saturated submodule `K ⊆ D[σ]^ι` over a Prüfer domain, each degree
 piece `K ∩ (D[σ]_{≤ e})^ι` is a finitely generated `D`-module. -/
@@ -290,11 +287,8 @@ variable {D : Type u} [CommRing D] [IsDomain D]
 /-- Over a Prüfer domain, a torsion-free module is flat. -/
 theorem flat_of_isTorsionFree_of_isPrufer (hpr : IsPrufer D) (M : Type*) [AddCommGroup M]
     [Module D M] [Module.IsTorsionFree D M] : Module.Flat D M := by
-  rw [Module.Flat.flat_iff_torsion_eq_bot_of_valuationRing_localization_isMaximal
-    fun P _ => valuationRing_localization_atPrime hpr P]
-  refine eq_bot_iff.mpr fun x hx => ?_
-  obtain ⟨⟨a, ha⟩, hax⟩ := (Submodule.mem_torsion_iff x).mp hx
-  exact (Submodule.mem_bot D).mpr ((smul_eq_zero.mp hax).resolve_left (nonZeroDivisors.ne_zero ha))
+  have : TauCeti.IsPruferDomain D := (IsPrufer_iff).mp hpr
+  infer_instance
 
 /-- **Stacks 053G, Prüfer base, torsion-free form.**  A finite `D[x₁,…,xₙ]`-module on which no
 nonzero constant `C d` has a nonzero kernel is finitely presented. -/

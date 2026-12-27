@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.QuasiFrobenius.FrobeniusAlgebra
 public import DartLean.Slop.RingProperties.P_18.Def
+public import TauCeti.Algebra.Algebra.Frobenius.Basic
 
 @[expose] public section
 
@@ -55,6 +56,21 @@ nondegenerate on the right — exactly the hypothesis of `FrobeniusAlgebra.injec
 def IsNondegenerate {k : Type v} {A : Type u} [Field k] [Ring A] [Algebra k A]
     (lam : A →ₗ[k] k) : Prop :=
   ∀ c : A, (∀ b : A, lam (b * c) = 0) → c = 0
+
+/-- In finite dimension, our one-sided nondegeneracy of `λ` is TauCeti's two-sided
+`LinearMap.IsFrobeniusFunctional`. -/
+theorem isNondegenerate_iff_isFrobeniusFunctional {k : Type v} {A : Type u} [Field k] [Ring A]
+    [Algebra k A] [Module.Finite k A] {lam : A →ₗ[k] k} :
+    IsNondegenerate lam ↔ lam.IsFrobeniusFunctional :=
+  ⟨fun h => LinearMap.IsFrobeniusFunctional.of_right fun _ hb => h _ hb,
+   fun h c hc => h.eq_zero_of_forall_right (b := c) hc⟩
+
+/-- A symmetric nondegenerate functional is a TauCeti symmetric Frobenius functional. -/
+theorem isSymmetricFrobeniusFunctional_of_isNondegenerate_symm {k : Type v} {A : Type u}
+    [Field k] [Ring A] [Algebra k A] [Module.Finite k A] {lam : A →ₗ[k] k}
+    (hnd : IsNondegenerate lam) (hsym : ∀ a b, lam (a * b) = lam (b * a)) :
+    lam.IsSymmetricFrobeniusFunctional :=
+  ⟨isNondegenerate_iff_isFrobeniusFunctional.mp hnd, hsym⟩
 
 /-! ### Semisimple finite-dimensional algebras are Frobenius -/
 

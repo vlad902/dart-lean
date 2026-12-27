@@ -1,6 +1,6 @@
 module
 
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 public import Mathlib.RingTheory.PicardGroup
 public import MathlibPRs.PR46236.RingTheory.CompleteIntersection.Basic
 
@@ -33,7 +33,7 @@ theorem exists_eq_span_singleton {S : Type u} [CommRing S] [IsRegularLocalRing S
     ∃ g : S, I = Ideal.span {g} := by
   classical
   have : IsDomain S := isDomain_of_isRegularLocalRing S
-  have : UniqueFactorizationMonoid S := uniqueFactorizationMonoid_of_isRegularLocalRing S
+  have : UniqueFactorizationMonoid S := inferInstance
   let _ : StrongNormalizationMonoid S := UniqueFactorizationMonoid.strongNormalizationMonoid
   let _ : NormalizedGCDMonoid S := UniqueFactorizationMonoid.toNormalizedGCDMonoid S
   obtain ⟨G, hG⟩ := I.fg_of_isNoetherianRing

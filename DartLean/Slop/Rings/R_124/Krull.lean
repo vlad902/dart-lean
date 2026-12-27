@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Rings.R_124.Monomial
-public import DartLean.Slop.Dimension.KrullDimLeTrdeg
+public import TauCeti.RingTheory.KrullDimension.FiniteType
 public import DartLean.Slop.Rings.R_124.P_123
 
 @[expose] public section
@@ -12,7 +12,7 @@ public import DartLean.Slop.Rings.R_124.P_123
 
 * `≤ 2`: every monomial `x = X^γ` is algebraic over `D = F₂[s, t]`, `s = X^{(1,1)}`,
   `t = X^{(1,2)}`: if `Nγ = (p, q) ∈ ℕ²` then `s^q t^p x^N = s^{2p} t^q`.  So `trdeg F₂[Γ] ≤ 2`, and
-  `dim ≤ trdeg` (`ringKrullDim_le_of_trdeg_le`).
+  `dim ≤ trdeg` (`TauCeti.ringKrullDim_le_toENat_trdeg`).
 * `≥ 2`: `0 ⊊ ker φ ⊊ ker ε`, where `φ : F₂[Γ] → F₂[ℚ]`, `X^{(a,b)} ↦ T^a` (prime since `F₂[ℚ]` is
   a domain; `X^{(1,1)} - X^{(1,2)} ∈ ker φ`) and `ε : F₂[Γ] → F₂` is the "constant term"
   homomorphism (`X^γ ↦ 0` for `γ ≠ 0`; a ring hom since `γ + δ = 0` in `Γ` forces `γ = δ = 0`).
@@ -209,7 +209,10 @@ theorem two_le_ringKrullDim : (2 : WithBot ℕ∞) ≤ ringKrullDim A := by
 
 /-- **`dim F₂[Γ] = 2`.** -/
 theorem ringKrullDim_eq_two : ringKrullDim A = 2 :=
-  le_antisymm (ringKrullDim_le_of_trdeg_le (by exact_mod_cast trdeg_le_two)) two_le_ringKrullDim
+  have htrdeg : (Algebra.trdeg (ZMod 2) A).toENat ≤ (2 : ℕ∞) := by
+    simpa using Cardinal.toENat.monotone trdeg_le_two
+  le_antisymm ((TauCeti.ringKrullDim_le_toENat_trdeg (ZMod 2) A).trans
+    (WithBot.coe_le_coe.mpr htrdeg)) two_le_ringKrullDim
 
 end R_124.Core
 

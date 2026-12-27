@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_33.Def
 public import DartLean.RingProperties.P_125.Def
-public import DartLean.Slop.Radicals.DimensionOneJacobson
+public import TauCeti.RingTheory.Jacobson.DimensionLEOne
 public import DartLean.Slop.Rings.R_33.FractionField
 public import DartLean.Slop.RingProperties.P_138.Def
 public import DartLean.Slop.Rings.R_33.Subsets
@@ -249,7 +249,7 @@ section
 *"krull dimension 1 + semiprimitive + domain implies Jacobson (Hilbert)"*: `R_33` is a domain of
 Krull dimension `≤ 1` (`Ring.DimensionLEOne`, from `Ring.DimensionLEOne.integralClosure`) whose
 Jacobson radical is zero (`P_6_R_33`), and
-`isJacobsonRing_of_dimensionLEOne_of_jacobson_eq_bot` turns that into the Jacobson-ring
+`TauCeti.isJacobsonRing_of_dimensionLEOne` turns that into the Jacobson-ring
 condition.
 
 Note the finite-type route used for `R_34`/`R_76`/`R_77` (`isJacobsonRing_of_finiteType` over
@@ -257,7 +257,7 @@ Note the finite-type route used for `R_34`/`R_76`/`R_77` (`isJacobsonRing_of_fin
 @[dart_ring_property]
 theorem P_125_R_33 : P_125 R_33 := by
   dsimp [P_125]
-  exact ⟨⟨⟨mul_comm⟩⟩, isJacobsonRing_of_dimensionLEOne_of_jacobson_eq_bot P_6_R_33⟩
+  exact ⟨⟨⟨mul_comm⟩⟩, TauCeti.isJacobsonRing_of_dimensionLEOne P_6_R_33⟩
 
 end
 

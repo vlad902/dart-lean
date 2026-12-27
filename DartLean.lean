@@ -320,7 +320,6 @@ public import DartLean.Slop.CommutativeAlgebra.PolynomialPrimeOverBot
 public import DartLean.Slop.CommutativeAlgebra.PrimeLocusIdempotentSplit
 public import DartLean.Slop.CommutativeAlgebra.PrimeQuotientCover
 public import DartLean.Slop.CommutativeAlgebra.QuadraticOrder
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
 public import DartLean.Slop.CommutativeAlgebra.RegularPairLocalization
 public import DartLean.Slop.CommutativeAlgebra.RegularQuotient
 public import DartLean.Slop.CommutativeAlgebra.RegularityDerivations
@@ -396,7 +395,6 @@ public import DartLean.Slop.Completion.MaximalRingJ1
 public import DartLean.Slop.Completion.MaximalRingLemmaX
 public import DartLean.Slop.Completion.MaximalRingPunctured
 public import DartLean.Slop.Completion.MaximalRingReduction
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
 public import DartLean.Slop.Completion.PIRGradedPrime
 public import DartLean.Slop.Completion.PolynomialCompletionBase
 public import DartLean.Slop.Completion.PrincipalMaximalCompletion
@@ -469,7 +467,6 @@ public import DartLean.Slop.Dimension.JacobsonUCHelpers
 public import DartLean.Slop.Dimension.KrullDeviation
 public import DartLean.Slop.Dimension.KrullDeviationGenerators
 public import DartLean.Slop.Dimension.KrullDimFamilies
-public import DartLean.Slop.Dimension.KrullDimLeTrdeg
 public import DartLean.Slop.Dimension.KrullDimNilKernel
 public import DartLean.Slop.Dimension.KrullDimTopOfOrderValuation
 public import DartLean.Slop.Dimension.KrullDimZero
@@ -1460,7 +1457,6 @@ public import DartLean.Slop.PowerSeries.NoetherianPowerSeries
 public import DartLean.Slop.PowerSeries.OhmIntegral
 public import DartLean.Slop.PowerSeries.PowerSeriesCohenMacaulay
 public import DartLean.Slop.PowerSeries.PowerSeriesCoprimeSplit
-public import DartLean.Slop.PowerSeries.PowerSeriesDerivation
 public import DartLean.Slop.PowerSeries.PowerSeriesDualNumber
 public import DartLean.Slop.PowerSeries.PowerSeriesGorenstein
 public import DartLean.Slop.PowerSeries.PowerSeriesInjective
@@ -1574,7 +1570,6 @@ public import DartLean.Slop.Radicals.Amitsur
 public import DartLean.Slop.Radicals.ArmendarizPrimeRadical
 public import DartLean.Slop.Radicals.CampsDicksWF
 public import DartLean.Slop.Radicals.CornerPrimitive
-public import DartLean.Slop.Radicals.DimensionOneJacobson
 public import DartLean.Slop.Radicals.FibredChainCore
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Radicals.FisherNilSubring
@@ -6780,10 +6775,17 @@ public import DartLean.Slop.Socle.VRingRightNonsingularHelpers
 public import DartLean.Slop.Socle.VRingSimpleInjective
 public import DartLean.Slop.TauCetiBridge.Catenary
 public import DartLean.Slop.TauCetiBridge.Excellence
+public import DartLean.Slop.TauCetiBridge.Flat
 public import DartLean.Slop.TauCetiBridge.GeometricallyNormal
 public import DartLean.Slop.TauCetiBridge.GringExcellent
+public import DartLean.Slop.TauCetiBridge.Hereditary
 public import DartLean.Slop.TauCetiBridge.Homological
+public import DartLean.Slop.TauCetiBridge.JapaneseExcellenceCatenary
 public import DartLean.Slop.TauCetiBridge.Nagata
+public import DartLean.Slop.TauCetiBridge.OreExtension
+public import DartLean.Slop.TauCetiBridge.P117
+public import DartLean.Slop.TauCetiBridge.PeriodicSequences
+public import DartLean.Slop.TauCetiBridge.Prufer
 public import DartLean.Slop.TauCetiBridge.RegularLocal
 public import DartLean.Slop.TauCetiBridge.Semiperfect
 public import DartLean.Slop.TauCetiBridge.SkewPolynomialTwist

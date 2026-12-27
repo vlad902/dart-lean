@@ -9,6 +9,7 @@ public import DartLean.Slop.Polynomial.CoeffVanishTwisted
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.Slop.RingProperties.P_98.Def
 public import DartLean.Slop.Rings.R_149.Subsets
+public import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 
 @[expose] public section
 
@@ -124,12 +125,12 @@ section
 universe u
 
 /-- **`RING_000149 = k[[x, y]]/(x², xy)` is complete local** (`PROP_000143`): a quotient of the
-Noetherian complete local ring `k[[x, y]]` (`isAdicComplete_maximalIdeal_mvPowerSeries`) is
+Noetherian complete local ring `k[[x, y]]` (`MvPowerSeries.isAdicComplete_maximalIdeal`) is
 complete (`isAdicComplete_quotient`, Matsumura Thm 8.7). -/
 @[dart_ring_property]
 theorem P_143_R_149 (prm : R_149.Param.{u}) : P_143 (R_149 prm) := by
   have : IsAdicComplete (IsLocalRing.maximalIdeal (R_149Series prm)) (R_149Series prm) :=
-    isAdicComplete_maximalIdeal_mvPowerSeries 2 prm.k
+    inferInstance
   have : IsLocalRing (R_149Series prm ⧸ I_149 prm) := inferInstanceAs (IsLocalRing (R_149 prm))
   have : IsAdicComplete (IsLocalRing.maximalIdeal (R_149 prm)) (R_149 prm) :=
     isAdicComplete_quotient (I_149 prm)

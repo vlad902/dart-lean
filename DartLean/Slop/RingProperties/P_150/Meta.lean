@@ -4,7 +4,9 @@ public import DartLean.RingMetaProperty
 public import DartLean.Slop.RingProperties.P_150.Def
 public import DartLean.Slop.Framework.CenterMetaProperty
 public import DartLean.Slop.Matrix.CornerMetaProperty
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import Mathlib.Algebra.Polynomial.Identities
+public import Mathlib.RingTheory.MvPowerSeries.Inverse
+public import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 public import Mathlib.RingTheory.AdicCompletion.Completeness
 public import TauCeti.RingTheory.Henselian.Quotient
 public import DartLean.Slop.Completion.AdicCompletionEngines
@@ -107,7 +109,7 @@ theorem henselianLocalRing_powerSeries (R : Type*) [CommRing R] [HenselianLocalR
     -- Hensel downstairs.
     have h1 : gbar.eval (φ b₀) ∈ IsLocalRing.maximalIdeal R := by
       rw [hevb]
-      exact mem_maximalIdeal_powerSeries.mp hmem
+      simpa [TauCeti.PowerSeries.maximalIdeal_eq_comap_constantCoeff] using hmem
     have h2 : IsUnit (gbar.derivative.eval (φ b₀)) := by
       rw [hderb]; exact hunit.map φ
     obtain ⟨a, haroot, haclose⟩ :=
@@ -116,7 +118,7 @@ theorem henselianLocalRing_powerSeries (R : Type*) [CommRing R] [HenselianLocalR
     set c : R⟦X⟧ := C a with hc
     have hφc : φ c = a := by simp [hc, hφ]
     have hcb : c - b₀ ∈ IsLocalRing.maximalIdeal R⟦X⟧ := by
-      rw [mem_maximalIdeal_powerSeries, map_sub, hφc]
+      rw [TauCeti.PowerSeries.maximalIdeal_eq_comap_constantCoeff, Ideal.mem_comap, map_sub, hφc]
       exact haclose
     have hroot : g.eval c ∈ Ideal.span {(X : R⟦X⟧)} := by
       have : φ (g.eval c) = 0 := by

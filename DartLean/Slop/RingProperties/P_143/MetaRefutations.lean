@@ -19,7 +19,7 @@ namespace DartLean
 open LocNonLocal
 
 /-- DaRT-unrecorded: `PROP_000143` does not satisfy `METAPROP_000009` (localization).
-`R = k⟦x⟧⟦y⟧` is a complete local ring (`isAdicComplete_maximalIdeal_powerSeries`); `T =
+`R = k⟦x⟧⟦y⟧` is a complete local ring (`PowerSeries.isAdicComplete_maximalIdeal`); `T =
 k⟦x⟧⟦y⟧[1/(x+y)]` (`LocNonLocal.NLWitness`) is not local.
 Engine: `DartLean/Slop/Localization/LocalizationNonLocalEngine.lean`. -/
 @[dart_metaproperty]

@@ -1,9 +1,16 @@
 module
 
+public import Mathlib.RingTheory.AdicCompletion.Basic
+public import Mathlib.RingTheory.AdicCompletion.Completeness
+public import Mathlib.RingTheory.Artinian.Module
 public import MathlibPRs.PR28683.RingTheory.RegularLocalRing.Basic
 public import MathlibPRs.PR35561.RingTheory.RegularLocalRing.PowerSeries
 public import MathlibPRs.PR44551.RingTheory.CohenStructureTheorem
+public import TauCeti.RingTheory.AdicCompletion.Finite
+public import TauCeti.RingTheory.Artinian.Finite
 public import TauCeti.RingTheory.KrullDimension.Integral
+public import TauCeti.RingTheory.KrullDimension.PowerSeries
+public import TauCeti.RingTheory.MvPowerSeries.Evaluation.Basic
 
 @[expose] public section
 
@@ -12,226 +19,6 @@ universe u v
 namespace DartLean
 
 open IsLocalRing
-
-/-! ## Complete Nakayama: finiteness from finiteness modulo an ideal -/
-
-section Precomplete
-
-variable {B : Type*} [CommRing B] (I : Ideal B)
-
-lemma pi_eq_sum_single {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → B) :
-    x = ∑ i : ι, x i • (Pi.single i 1 : ι → B) := by
-  rw [← Finset.univ_sum_single x]
-  exact Finset.sum_congr rfl fun i _ ↦ by
-    ext j; by_cases h : j = i <;> simp [h, Pi.single_apply]
-
-lemma ideal_smul_top_eq : (I • ⊤ : Submodule B B) = I := by simp
-
-lemma smul_top_pi_eq (ι : Type*) [Finite ι] :
-    (I • ⊤ : Submodule B (ι → B)) = Submodule.pi Set.univ (fun _ ↦ (I : Submodule B B)) := by
-  classical
-  have := Fintype.ofFinite ι
-  refine le_antisymm (Submodule.smul_le.2 fun a ha x _ ↦ ?_) fun x hx ↦ ?_
-  · intro i _
-    exact I.mul_mem_right _ ha
-  · simp only [Submodule.mem_pi, Set.mem_univ, forall_const] at hx
-    rw [pi_eq_sum_single x]
-    exact Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem_smul (hx i) trivial
-
-instance isPrecomplete_pi [IsPrecomplete I B] (ι : Type*) [Finite ι] :
-    IsPrecomplete I (ι → B) := by
-  refine ⟨fun f hf ↦ ?_⟩
-  have key : ∀ i : ι, ∃ L : B, ∀ n, (f n) i ≡ L [SMOD (I ^ n • ⊤ : Submodule B B)] := by
-    intro i
-    refine IsPrecomplete.prec ‹_› (f := fun n ↦ (f n) i) ?_
-    intro m n hmn
-    have h2 := hf hmn
-    rw [SModEq.sub_mem, smul_top_pi_eq] at h2
-    rw [SModEq.sub_mem, ideal_smul_top_eq]
-    simpa using h2 i (Set.mem_univ i)
-  choose L hL using key
-  refine ⟨L, fun n ↦ ?_⟩
-  rw [SModEq.sub_mem, smul_top_pi_eq]
-  intro i _
-  have h3 := hL i n
-  rw [SModEq.sub_mem, ideal_smul_top_eq] at h3
-  simpa using h3
-
-end Precomplete
-
-/-- **Complete Nakayama / Stacks [031D](https://stacks.math.columbia.edu/tag/031D)**: if `B` is
-`I`-adically precomplete, `M` is `I`-adically Hausdorff, and `M / I M` is a finite `B`-module,
-then `M` is a finite `B`-module. -/
-@[stacks 031D]
-theorem finite_of_isPrecomplete_of_isHausdorff {B : Type u} [CommRing B] (I : Ideal B)
-    [IsPrecomplete I B] {M : Type u} [AddCommGroup M] [Module B M] [IsHausdorff I M]
-    (h : Module.Finite B (M ⧸ (I • ⊤ : Submodule B M))) : Module.Finite B M := by
-  classical
-  obtain ⟨r, g, hg⟩ := Module.Finite.exists_fin' B (M ⧸ (I • ⊤ : Submodule B M))
-  choose m hm using fun i : Fin r ↦ Submodule.Quotient.mk_surjective _ (g (Pi.single i 1))
-  set f := Fintype.linearCombination B m with hf
-  have hcomp : ∀ x, (Submodule.mkQ (I • ⊤ : Submodule B M)) (f x) = g x := by
-    intro x
-    rw [hf, Fintype.linearCombination_apply, map_sum]
-    conv_rhs => rw [pi_eq_sum_single x]
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ by rw [map_smul, map_smul, Submodule.mkQ_apply, hm i]
-  refine Module.Finite.of_surjective f
-    (surjective_of_mkQ_comp_surjective (I := I) (f := f) fun y ↦ ?_)
-  obtain ⟨x, hx⟩ := hg y
-  exact ⟨x, by simpa [hcomp x] using hx⟩
-
-/-! ## Artinian quotients are finite over the coefficient ring -/
-
-/-- If `R` is a local `Λ`-algebra whose residue field is a finite `Λ`-module and `J ≤ 𝔪_R` is an
-ideal with `R ⧸ J` Artinian, then `R ⧸ J` is a finite `Λ`-module.
-
-This is the Hopkins–Levitzki step: an Artinian ring is semiprimary, and its semisimple quotient
-`(R⧸J) / J((R⧸J))` is the residue field of `R`, which is finite over `Λ`. -/
-theorem finite_quotient_of_isArtinianRing_of_finite {Λ R : Type u} [CommRing Λ] [CommRing R]
-    [IsLocalRing R] [Algebra Λ R] (hres : Module.Finite Λ (ResidueField R))
-    (J : Ideal R) (hJ : J ≤ maximalIdeal R) (hart : IsArtinianRing (R ⧸ J)) :
-    Module.Finite Λ (R ⧸ J) := by
-  have hJne : J ≠ ⊤ := fun h ↦ (maximalIdeal.isMaximal R).ne_top (top_le_iff.1 (h ▸ hJ))
-  have : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJne
-  have hloc : IsLocalRing (R ⧸ J) :=
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
-  have hart' := hart
-  set N := (R ⧸ J) ⧸ Ring.jacobson (R ⧸ J) with hN
-  set π : R →+* N := (Ideal.Quotient.mk (Ring.jacobson (R ⧸ J))).comp (Ideal.Quotient.mk J) with hπ
-  have hπsurj : Function.Surjective π :=
-    Ideal.Quotient.mk_surjective.comp Ideal.Quotient.mk_surjective
-  have hker : ∀ x ∈ maximalIdeal R, π x = 0 := by
-    intro x hx
-    have hnu : (Ideal.Quotient.mk J) x ∈ maximalIdeal (R ⧸ J) := by
-      rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-      rintro ⟨u, hu⟩
-      obtain ⟨y, hy⟩ := Ideal.Quotient.mk_surjective (↑u⁻¹ : R ⧸ J)
-      have hxy1 : (Ideal.Quotient.mk J) (x * y) = 1 := by
-        rw [map_mul, hy, ← hu]; simp
-      have hxy : x * y - 1 ∈ J := by
-        refine Ideal.Quotient.eq_zero_iff_mem.mp ?_
-        rw [map_sub, hxy1, map_one, sub_self]
-      have h1 : (1 : R) ∈ maximalIdeal R := by
-        have := Ideal.sub_mem _ (Ideal.mul_mem_right y _ hx) (hJ hxy)
-        simp at this
-      exact (maximalIdeal.isMaximal R).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
-    rw [hπ]
-    simp only [RingHom.coe_comp, Function.comp_apply]
-    rw [Ideal.Quotient.eq_zero_iff_mem, IsLocalRing.ringJacobson_eq_maximalIdeal]
-    exact hnu
-  set πₐ : R →ₐ[Λ] N :=
-    (Ideal.Quotient.mkₐ Λ (Ring.jacobson (R ⧸ J))).comp (Ideal.Quotient.mkₐ Λ J) with hπₐ
-  have hπₐ' : ∀ x, πₐ x = π x := fun _ ↦ rfl
-  set φ : (R ⧸ maximalIdeal R) →ₐ[Λ] N :=
-    Ideal.Quotient.liftₐ (maximalIdeal R) πₐ fun x hx ↦ by rw [hπₐ']; exact hker x hx
-  have hφ : Function.Surjective φ := by
-    intro y
-    obtain ⟨r, rfl⟩ := hπsurj y
-    exact ⟨Ideal.Quotient.mk _ r, rfl⟩
-  have : Module.Finite Λ (R ⧸ maximalIdeal R) := hres
-  have hfin : Module.Finite Λ N := Module.Finite.of_surjective φ.toLinearMap hφ
-  exact IsSemiprimaryRing.finite_of_isArtinian Λ (R ⧸ J) (R ⧸ J)
-
-/-- If `Λ → R` is a local homomorphism of local rings which is surjective on residue fields and
-`J ≤ 𝔪_R` is an ideal with `R ⧸ J` Artinian, then `R ⧸ J` is a finite `Λ`-module. -/
-theorem finite_quotient_of_isArtinianRing {Λ R : Type u} [CommRing Λ] [CommRing R]
-    [IsLocalRing Λ] [IsLocalRing R] [Algebra Λ R] [IsLocalHom (algebraMap Λ R)]
-    (hres : Function.Surjective (ResidueField.map (algebraMap Λ R)))
-    (J : Ideal R) (hJ : J ≤ maximalIdeal R) (hart : IsArtinianRing (R ⧸ J)) :
-    Module.Finite Λ (R ⧸ J) := by
-  refine finite_quotient_of_isArtinianRing_of_finite ?_ J hJ hart
-  refine Module.Finite.of_surjective (Algebra.linearMap Λ (ResidueField R)) fun z ↦ ?_
-  obtain ⟨y, rfl⟩ := hres z
-  obtain ⟨l, rfl⟩ := IsLocalRing.residue_surjective y
-  exact ⟨l, by rw [IsLocalRing.ResidueField.map_residue]; rfl⟩
-
-/-! ## The evaluation map from a power series ring into a complete local ring -/
-
-open MvPowerSeries in
-/-- For `R` a complete local ring, `c : Λ →+* R` a local homomorphism and `t : Fin e → 𝔪_R`,
-there is a ring homomorphism `Λ⟦X₁,…,X_e⟧ →+* R` extending `c` and sending `Xᵢ ↦ tᵢ`. -/
-theorem exists_mvPowerSeries_eval {Λ R : Type u} [CommRing Λ] [CommRing R] [IsLocalRing Λ]
-    [IsLocalRing R] [IsAdicComplete (maximalIdeal R) R] (c : Λ →+* R) [IsLocalHom c]
-    {e : ℕ} (t : Fin e → R) (ht : ∀ i, t i ∈ maximalIdeal R) :
-    ∃ F : MvPowerSeries (Fin e) Λ →+* R,
-      (∀ x, F (MvPowerSeries.C x) = c x) ∧ ∀ i, F (MvPowerSeries.X i) = t i := by
-  let _ : WithIdeal R := { i := maximalIdeal R }
-  let _ : WithIdeal Λ := { i := maximalIdeal Λ }
-  have c_cont : Continuous c := (WithIdeal.uniformContinuous_of_map_le
-    (((IsLocalRing.local_hom_tfae c).out 1 3).mp ‹_›)).continuous
-  have : CompleteSpace R := (IsAdic.isPrecomplete_iff (by rfl)).mp inferInstance
-  have : T2Space R := (IsAdic.isHausdorff_iff (by rfl)).mp inferInstance
-  have hasEval : HasEval t :=
-    ⟨fun j ↦ WithIdeal.isTopologicallyNilpotent_of_mem (ht j), by simp [Filter.cofinite_eq_bot]⟩
-  refine ⟨eval₂Hom c_cont hasEval, fun x ↦ ?_, fun i ↦ ?_⟩
-  · simp only [coe_eval₂Hom, eval₂_C]
-  · simp only [coe_eval₂Hom, eval₂_X]
-
-/-! ## Generation modulo an ideal, and the finiteness criterion in span form -/
-
-/-- Version of `finite_of_isPrecomplete_of_isHausdorff` phrased with an explicit finite family
-generating `M` modulo `I • M`. -/
-theorem finite_of_span_sup_smul_eq_top {B : Type u} [CommRing B] (I : Ideal B)
-    [IsPrecomplete I B] {M : Type u} [AddCommGroup M] [Module B M] [IsHausdorff I M]
-    {r : ℕ} (m : Fin r → M)
-    (h : Submodule.span B (Set.range m) ⊔ (I • ⊤ : Submodule B M) = ⊤) : Module.Finite B M := by
-  classical
-  set f := Fintype.linearCombination B m with hf
-  refine Module.Finite.of_surjective f (surjective_of_mkQ_comp_surjective (I := I) (f := f) ?_)
-  intro y
-  obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective (I • ⊤ : Submodule B M) y
-  have hx : x ∈ Submodule.span B (Set.range m) ⊔ (I • ⊤ : Submodule B M) := by rw [h]; trivial
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hx
-  obtain ⟨cs, hcs⟩ := (Submodule.mem_span_range_iff_exists_fun B).mp ha
-  refine ⟨cs, ?_⟩
-  have hfa : f cs = a := by rw [hf, Fintype.linearCombination_apply, hcs]
-  simp only [LinearMap.comp_apply, hfa, Submodule.mkQ_apply]
-  exact (Submodule.Quotient.eq _).mpr (by simpa using Submodule.neg_mem _ hb)
-
-/-- If `M ↠ Q` with `Q` a finite `B`-module and the kernel lands in `N`, then `M` is generated
-by a finite family together with `N`. -/
-theorem exists_span_sup_eq_top {B M Q : Type u} [CommRing B] [AddCommGroup M] [Module B M]
-    [AddCommGroup Q] [Module B Q] [Module.Finite B Q] (φ : M →ₗ[B] Q)
-    (hφ : Function.Surjective φ) (N : Submodule B M) (hker : ∀ x, φ x = 0 → x ∈ N) :
-    ∃ (r : ℕ) (m : Fin r → M), Submodule.span B (Set.range m) ⊔ N = ⊤ := by
-  classical
-  obtain ⟨r, g, hg⟩ := Module.Finite.exists_fin' B Q
-  choose m hm using fun i : Fin r ↦ hφ (g (Pi.single i 1))
-  refine ⟨r, m, eq_top_iff.2 fun x _ ↦ ?_⟩
-  obtain ⟨cs, hc⟩ := hg (φ x)
-  have hgc : g cs = ∑ i, cs i • g (Pi.single i 1) := by
-    conv_lhs => rw [pi_eq_sum_single cs]
-    rw [map_sum]
-    exact Finset.sum_congr rfl fun i _ ↦ map_smul _ _ _
-  have hmem : φ (x - ∑ i, cs i • m i) = 0 := by
-    simp only [map_sub, map_sum, map_smul, hm, ← hgc, hc, sub_self]
-  have h1 : (∑ i, cs i • m i) ∈ Submodule.span B (Set.range m) :=
-    Submodule.sum_mem _ fun i _ ↦ Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
-  have := Submodule.add_mem_sup h1 (hker _ hmem)
-  simpa using this
-
-/-- Hausdorff-ness transfers down a ring map: if `I` maps into `J` and `M` is `J`-adically
-Hausdorff over `R`, then it is `I`-adically Hausdorff over `Λ`. -/
-theorem isHausdorff_of_map_le {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebra Λ R]
-    {M : Type u} [AddCommGroup M] [Module Λ M] [Module R M] [IsScalarTower Λ R M]
-    (I : Ideal Λ) (J : Ideal R) (h : I.map (algebraMap Λ R) ≤ J) [IsHausdorff J M] :
-    IsHausdorff I M := by
-  have key : ∀ n : ℕ, (I ^ n • ⊤ : Submodule Λ M) ≤
-      Submodule.restrictScalars Λ (J ^ n • ⊤ : Submodule R M) := by
-    intro n
-    refine Submodule.smul_le.2 fun a ha x _ ↦ ?_
-    have hmap : Ideal.map (algebraMap Λ R) (I ^ n) ≤ J ^ n := by
-      rw [Ideal.map_pow]
-      exact pow_le_pow_left h n
-    have hmem : algebraMap Λ R a ∈ J ^ n := hmap (Ideal.mem_map_of_mem _ ha)
-    have hsm : a • x = (algebraMap Λ R a) • x := (algebraMap_smul R a x).symm
-    rw [Submodule.restrictScalars_mem, hsm]
-    exact Submodule.smul_mem_smul hmem trivial
-  refine ⟨fun x hx ↦ IsHausdorff.haus' (I := J) x fun n ↦ ?_⟩
-  have := hx n
-  rw [SModEq.zero] at this ⊢
-  exact key n this
 
 /-! ## `R` is finite over the power series subring -/
 
@@ -261,34 +48,50 @@ theorem finite_of_mvPowerSeries_eval_of_finite {Λ R : Type u} [CommRing Λ] [Co
   set Jt : Ideal R := Ideal.span (Set.range t) with hJt
   have hJtle : Jt ≤ maximalIdeal R := by
     rw [hJt, Ideal.span_le]; rintro _ ⟨i, rfl⟩; exact ht i
-  have hK : Jt ⊔ (maximalIdeal Λ).map c ≤ maximalIdeal R := sup_le hJtle hmle
+  have : Module.Finite Λ (ResidueField R) := RingHom.finite_algebraMap.mp hres
   have hfinK : Module.Finite Λ (R ⧸ (Jt ⊔ (maximalIdeal Λ).map c)) :=
-    finite_quotient_of_isArtinianRing_of_finite (RingHom.finite_algebraMap.mp hres) _ hK hart
+    Module.Finite.of_isArtinianRing_of_surjective
+      (Ideal.Quotient.mkₐ Λ (Jt ⊔ (maximalIdeal Λ).map c))
+      Ideal.Quotient.mk_surjective
   -- Step 1: `R ⧸ (t)` is a finite `Λ`-module.
   have hfinJt : Module.Finite Λ (R ⧸ Jt) := by
     have hle : Jt ≤ Jt ⊔ (maximalIdeal Λ).map c := le_sup_left
-    set φ : (R ⧸ Jt) →ₗ[Λ] (R ⧸ (Jt ⊔ (maximalIdeal Λ).map c)) :=
-      (Ideal.Quotient.factorₐ Λ hle).toLinearMap with hφdef
+    set M := R ⧸ Jt
+    set N : Submodule Λ M := (maximalIdeal Λ) • ⊤
+    set Q := R ⧸ (Jt ⊔ (maximalIdeal Λ).map c)
+    set φ : M →ₗ[Λ] Q := (Ideal.Quotient.factorₐ Λ hle).toLinearMap with hφdef
     have hφ : Function.Surjective φ := by
       intro y
       obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective y
       exact ⟨Ideal.Quotient.mk Jt x, rfl⟩
-    have hker : ∀ z, φ z = 0 → z ∈ ((maximalIdeal Λ) • ⊤ : Submodule Λ (R ⧸ Jt)) := by
+    have hker : ∀ z, φ z = 0 → z ∈ N := by
       intro z hz
       obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
       have hy : y ∈ Jt ⊔ (maximalIdeal Λ).map c := Ideal.Quotient.eq_zero_iff_mem.mp hz
       obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.mp hy
       have hab : (Ideal.Quotient.mk Jt) (a + b) = (Ideal.Quotient.mk Jt) b := by
         rw [map_add, Ideal.Quotient.eq_zero_iff_mem.mpr ha, zero_add]
-      rw [hab, Ideal.smul_top_eq_map, Submodule.restrictScalars_mem]
+      rw [hab]
+      change (Ideal.Quotient.mk Jt) b ∈
+        ((maximalIdeal Λ) • ⊤ : Submodule Λ (R ⧸ Jt))
+      rw [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem]
       have h1 : (Ideal.Quotient.mk Jt) b ∈
           Ideal.map (Ideal.Quotient.mk Jt) ((maximalIdeal Λ).map c) :=
         Ideal.mem_map_of_mem _ hb
       rwa [Ideal.map_map] at h1
-    obtain ⟨r, m, hm⟩ := exists_span_sup_eq_top φ hφ _ hker
-    have : IsHausdorff (maximalIdeal Λ) (R ⧸ Jt) :=
-      isHausdorff_of_map_le (maximalIdeal Λ) (maximalIdeal R) hmle
-    exact finite_of_span_sup_smul_eq_top _ m hm
+    have hker_le : (LinearMap.ker φ : Submodule Λ M) ≤ N := fun z hz => hker z hz
+    have : IsHausdorff (maximalIdeal Λ) M :=
+      IsHausdorff.of_map (I := maximalIdeal Λ) (J := maximalIdeal R) hmle
+    have hfinQ : Module.Finite Λ Q := hfinK
+    have hfinquot : Module.Finite Λ (M ⧸ N) := by
+      let eQ : Q ≃ₗ[Λ] M ⧸ LinearMap.ker φ := (φ.quotKerEquivOfSurjective hφ).symm
+      let ψ : M ⧸ LinearMap.ker φ →ₗ[Λ] M ⧸ N :=
+        Submodule.mapQ (LinearMap.ker φ) N LinearMap.id hker_le
+      have hψ : Function.Surjective ψ := fun y => by
+        obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective N y
+        exact ⟨Submodule.Quotient.mk x, rfl⟩
+      exact Module.Finite.of_surjective (ψ.comp eQ.toLinearMap) (hψ.comp eQ.surjective)
+    exact Module.Finite.of_finite_quotient_smul_top (maximalIdeal Λ) M
   -- Step 2: `R` is finite over the power series ring.
   have := hfinJt
   have htower2 : IsScalarTower Λ (MvPowerSeries (Fin e) Λ) (R ⧸ Jt) :=
@@ -308,18 +111,19 @@ theorem finite_of_mvPowerSeries_eval_of_finite {Λ R : Type u} [CommRing Λ] [Co
     · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, (hX i).symm⟩
     · rintro ⟨i, rfl⟩; exact ⟨MvPowerSeries.X i, ⟨i, rfl⟩, hX i⟩
   have : IsHausdorff I R :=
-    isHausdorff_of_map_le I (maximalIdeal R) (le_of_eq_of_le hmapI hJtle)
-  set ψ : R →ₗ[MvPowerSeries (Fin e) Λ] (R ⧸ Jt) :=
-    (Ideal.Quotient.mkₐ (MvPowerSeries (Fin e) Λ) Jt).toLinearMap with hψdef
-  have hψ : Function.Surjective ψ := Ideal.Quotient.mk_surjective
-  have hkerψ : ∀ x, ψ x = 0 → x ∈ (I • ⊤ : Submodule (MvPowerSeries (Fin e) Λ) R) := by
-    intro x hx
-    rw [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem]
-    have hmem : x ∈ Ideal.map F I := by
-      rw [hmapI]; exact Ideal.Quotient.eq_zero_iff_mem.mp hx
-    exact hmem
-  obtain ⟨r, m, hm⟩ := exists_span_sup_eq_top ψ hψ _ hkerψ
-  exact finite_of_span_sup_smul_eq_top I m hm
+    IsHausdorff.of_map (I := I) (J := maximalIdeal R) (le_of_eq_of_le hmapI hJtle)
+  have heq : (I • ⊤ : Submodule (MvPowerSeries (Fin e) Λ) R) =
+      Jt.restrictScalars (MvPowerSeries (Fin e) Λ) := by
+    have halg : (algebraMap (MvPowerSeries (Fin e) Λ) R :
+        MvPowerSeries (Fin e) Λ →+* R) = F := by
+      ext x; rfl
+    rw [Ideal.smul_top_eq_map, halg, hmapI]
+  have hfinBquot : Module.Finite (MvPowerSeries (Fin e) Λ)
+      (R ⧸ (I • ⊤ : Submodule (MvPowerSeries (Fin e) Λ) R)) := by
+    rw [heq]
+    exact Module.Finite.equiv
+      (Submodule.Quotient.restrictScalarsEquiv (MvPowerSeries (Fin e) Λ) Jt).symm
+  exact Module.Finite.of_finite_quotient_smul_top I R
 
 open MvPowerSeries in
 /-- `finite_of_mvPowerSeries_eval_of_finite` when `c` is surjective on residue fields. -/
@@ -337,118 +141,7 @@ theorem finite_of_mvPowerSeries_eval {Λ R : Type u} [CommRing Λ] [CommRing R] 
   rw [← IsLocalRing.ResidueField.map_comp_residue]
   exact hres.comp IsLocalRing.residue_surjective
 
-/-! ## Krull dimension of a power series ring over a regular local ring -/
-
-open PowerSeries in
-lemma ringKrullDim_powerSeries_le (A : Type u) [CommRing A] [IsRegularLocalRing A] :
-    ringKrullDim (PowerSeries A) ≤ ringKrullDim A + 1 := by
-  have key : (maximalIdeal (PowerSeries A)).spanFinrank ≤ (maximalIdeal A).spanFinrank + 1 := by
-    have maxeq : maximalIdeal A⟦X⟧ =
-        Ideal.span ((C '' (maximalIdeal A).generators) ∪ {X}) := by
-      rw [Ideal.span_union, ← Ideal.map_span, ← Ideal.submodule_span_eq,
-        (maximalIdeal A).span_generators, PowerSeries.maximalIdeal_eq_sup]
-    rw [maxeq]
-    have fin' := Submodule.FG.finite_generators (maximalIdeal A).fg_of_isNoetherianRing
-    have fin : ((C : A → A⟦X⟧) '' (maximalIdeal A).generators).Finite := fin'.image _
-    refine (Submodule.spanFinrank_span_le_ncard_of_finite
-      (fin.union (Set.finite_singleton X))).trans ((Set.ncard_union_le _ _).trans ?_)
-    simp only [Set.ncard_singleton, add_le_add_iff_right]
-    exact le_of_le_of_eq (Set.ncard_image_le fin')
-      (Submodule.FG.generators_ncard (maximalIdeal A).fg_of_isNoetherianRing)
-  have h1 : ringKrullDim (PowerSeries A) =
-      ((maximalIdeal (PowerSeries A)).spanFinrank : WithBot ℕ∞) :=
-    ((isRegularLocalRing_iff _).mp inferInstance).symm
-  have h2 : ((maximalIdeal A).spanFinrank : WithBot ℕ∞) = ringKrullDim A :=
-    (isRegularLocalRing_iff A).mp inferInstance
-  rw [h1, ← h2]
-  exact_mod_cast key
-
-lemma ringKrullDim_mvPowerSeries_le (Λ : Type u) [CommRing Λ] [IsRegularLocalRing Λ] (e : ℕ) :
-    ringKrullDim (MvPowerSeries (Fin e) Λ) ≤ ringKrullDim Λ + e := by
-  induction e with
-  | zero =>
-    have := ringKrullDim_eq_of_ringEquiv
-      (MvPowerSeries.isEmptyEquiv (σ := Fin 0) (R := Λ)).toRingEquiv
-    simpa using this.le
-  | succ n ih =>
-    have e1 : MvPowerSeries (Fin (n + 1)) Λ ≃+* PowerSeries (MvPowerSeries (Fin n) Λ) :=
-      ((MvPowerSeries.renameEquiv Λ (finSuccEquiv n)).trans
-        (MvPowerSeries.optionEquivLeft (Fin n) Λ)).toRingEquiv
-    have hstep := ringKrullDim_powerSeries_le (MvPowerSeries (Fin n) Λ)
-    calc ringKrullDim (MvPowerSeries (Fin (n + 1)) Λ)
-        = ringKrullDim (PowerSeries (MvPowerSeries (Fin n) Λ)) :=
-          ringKrullDim_eq_of_ringEquiv e1
-      _ ≤ ringKrullDim (MvPowerSeries (Fin n) Λ) + 1 := hstep
-      _ ≤ (ringKrullDim Λ + n) + 1 := add_le_add ih (le_refl 1)
-      _ = ringKrullDim Λ + (n + 1 : ℕ) := by push_cast; rw [add_assoc]
-
-/-! ## Injectivity -/
-
-/-- If `F : B →+* R` is a finite local homomorphism from a Noetherian local **domain** `B` to a
-Noetherian local ring `R` and `dim B ≤ dim R`, then `F` is injective. -/
-theorem injective_of_finite_of_ringKrullDim_le {B R : Type u} [CommRing B] [CommRing R]
-    [IsNoetherianRing B] [IsDomain B] [IsLocalRing B] [IsNoetherianRing R] [IsLocalRing R]
-    (F : B →+* R) [IsLocalHom F] (hfin : F.Finite)
-    (hdim : ringKrullDim B ≤ ringKrullDim R) : Function.Injective F := by
-  classical
-  rw [RingHom.injective_iff_ker_eq_bot]
-  by_contra hK
-  obtain ⟨x, hxK, hx0⟩ := (Submodule.ne_bot_iff _).mp hK
-  have hKle : RingHom.ker F ≤ maximalIdeal B := by
-    intro b hb
-    rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-    intro hu
-    exact (hu.map F).ne_zero (RingHom.mem_ker.mp hb)
-  have hxm : x ∈ maximalIdeal B := hKle hxK
-  have hspanle : Ideal.span {x} ≤ RingHom.ker F := by
-    rw [Ideal.span_le, Set.singleton_subset_iff]; exact hxK
-  have hspanm : Ideal.span {x} ≤ maximalIdeal B := hspanle.trans hKle
-  have hspanne : Ideal.span {x} ≠ ⊤ := fun h ↦
-    (maximalIdeal.isMaximal B).ne_top (top_le_iff.1 (h ▸ hspanm))
-  have hKne : RingHom.ker F ≠ ⊤ := fun h ↦
-    (maximalIdeal.isMaximal B).ne_top (top_le_iff.1 (h ▸ hKle))
-  have : Nontrivial (B ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr hspanne
-  have : Nontrivial (B ⧸ RingHom.ker F) := Ideal.Quotient.nontrivial_iff.mpr hKne
-  have : IsLocalRing (B ⧸ Ideal.span {x}) :=
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  have : IsLocalRing (B ⧸ RingHom.ker F) :=
-    IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-  let : Algebra B R := F.toAlgebra
-  have : Module.Finite B R := hfin
-  let : Algebra (B ⧸ RingHom.ker F) R :=
-    (Ideal.Quotient.lift (RingHom.ker F) F fun _ ha ↦ ha).toAlgebra
-  have : IsScalarTower B (B ⧸ RingHom.ker F) R := IsScalarTower.of_algebraMap_eq fun _ ↦ rfl
-  have : Module.Finite (B ⧸ RingHom.ker F) R :=
-    Module.Finite.of_restrictScalars_finite B (B ⧸ RingHom.ker F) R
-  have : IsLocalHom (algebraMap (B ⧸ RingHom.ker F) R) := by
-    constructor
-    intro y hy
-    obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
-    have : IsUnit (F b) := hy
-    exact (IsUnit.map (Ideal.Quotient.mk (RingHom.ker F)) (isUnit_of_map_unit F b this))
-  have h1 : ringKrullDim R ≤ ringKrullDim (B ⧸ RingHom.ker F) :=
-    TauCeti.ringKrullDim_le_of_isIntegral
-  have h2 : ringKrullDim (B ⧸ RingHom.ker F) ≤ ringKrullDim (B ⧸ Ideal.span {x}) :=
-    ringKrullDim_le_of_surjective (Ideal.Quotient.factor hspanle) fun y ↦ by
-      obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
-      exact ⟨Ideal.Quotient.mk _ b, rfl⟩
-  have h3 : ringKrullDim (B ⧸ Ideal.span {x}) + 1 ≤ ringKrullDim B :=
-    ringKrullDim_quotient_succ_le_of_nonZeroDivisor (mem_nonZeroDivisors_of_ne_zero hx0)
-  obtain ⟨n, hn⟩ := FiniteRingKrullDim.ringKrullDim_eq_nat (R := B ⧸ Ideal.span {x})
-  have hcontra : ringKrullDim (B ⧸ Ideal.span {x}) + 1 ≤ ringKrullDim (B ⧸ Ideal.span {x}) :=
-    h3.trans (hdim.trans (h1.trans h2))
-  rw [hn] at hcontra
-  have hnat : n + 1 ≤ n := by exact_mod_cast hcontra
-  omega
-
-/-! ## Auxiliary transfers -/
-
-lemma isArtinianRing_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B)
-    [IsArtinianRing A] : IsArtinianRing B := by
-  have : IsNoetherianRing B := isNoetherianRing_of_ringEquiv A e
-  rw [isArtinianRing_iff_krullDimLE_zero, Ring.krullDimLE_iff, ← ringKrullDim_eq_of_ringEquiv e,
-    ← Ring.krullDimLE_iff, ← isArtinianRing_iff_krullDimLE_zero]
-  infer_instance
+/-! ## Local homomorphisms -/
 
 /-- A finite ring map out of a local ring into a nontrivial ring is a local homomorphism
 (Nakayama). -/
@@ -526,19 +219,23 @@ theorem exists_finite_injective_of_coefficientRing {Λ R : Type u} [CommRing Λ]
         (Ideal.span (Set.range t))) := by
       rw [hmapJt]
       exact IsLocalRing.quotient_artinian_of_mem_minimalPrimes_of_isLocalRing _ hs
-    have := isArtinianRing_of_ringEquiv
+    have := RingEquiv.isArtinianRing
       (DoubleQuot.quotQuotEquivQuotSup J0 (Ideal.span (Set.range t)))
     rwa [sup_comm] at this
   have hdimR : ringKrullDim (R ⧸ J0) = ((e : ℕ) : WithBot ℕ∞) := by
     rw [← IsLocalRing.maximalIdeal_height_eq_ringKrullDim, ← hscard]
     norm_cast
-  obtain ⟨F, hC, hX⟩ := exists_mvPowerSeries_eval c t htm
+  obtain ⟨F, hFC, hX⟩ := MvPowerSeries.exists_ringHom_of_isAdicComplete
+    (I := maximalIdeal R) c htm
+  have hC : ∀ x, F (MvPowerSeries.C x) = c x := fun x => RingHom.congr_fun hFC x
   have hfin : F.Finite := finite_of_mvPowerSeries_eval c hres t htm hart F hC hX
   have : IsLocalHom F := isLocalHom_of_finite F hfin
   refine ⟨e, F, ?_, hfin⟩
-  refine injective_of_finite_of_ringKrullDim_le F hfin ?_
-  calc ringKrullDim (MvPowerSeries (Fin e) Λ) ≤ ringKrullDim Λ + (e : ℕ) :=
-        ringKrullDim_mvPowerSeries_le Λ e
+  refine RingHom.injective_of_isIntegral_of_ringKrullDim_le F hfin.to_isIntegral ?_
+  calc ringKrullDim (MvPowerSeries (Fin e) Λ)
+      = ringKrullDim Λ + Nat.card (Fin e) :=
+        TauCeti.MvPowerSeries.ringKrullDim_of_isNoetherianRing_of_finite
+    _ = ringKrullDim Λ + (e : ℕ) := by simp
     _ = ringKrullDim Λ + ringKrullDim (R ⧸ J0) := by rw [hdimR]
     _ ≤ ringKrullDim R := hdim
 

@@ -3,7 +3,7 @@ module
 public import DartLean.Slop.Dimension.Catenary
 public import DartLean.Slop.RingProperties.P_133.Def
 public import DartLean.Slop.Excellence.CompleteLocalJ2
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 public import MathlibPRs.PR44577.RingTheory.CohenStructureTheorem
 
 @[expose] public section
@@ -141,8 +141,8 @@ along a finite-type ring map, and every complete Noetherian local ring is a quot
 series ring over its residue field or over a Cohen ring) is therefore no longer needed; the two
 base cases are now *corollaries*, obtained from the general theorem and the fact that a power
 series ring in finitely many variables over a Noetherian complete local ring is again one
-(`DartLean.isAdicComplete_maximalIdeal_mvPowerSeries`,
-`DartLean/Slop/Completion/MvPowerSeriesComplete.lean`). -/
+(`MvPowerSeries.isAdicComplete_maximalIdeal`,
+`TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder`). -/
 
 /-- **Equal characteristic zero base case.**  A power series ring in finitely many variables over
 a field is J-2.  A special case of Stacks [07PJ](https://stacks.math.columbia.edu/tag/07PJ)(2),
@@ -152,7 +152,7 @@ theorem isJ2_mvPowerSeries_of_field (n : ℕ) (k : Type u) [Field k] :
   have : IsAdicComplete (maximalIdeal k) k := by
     rw [IsLocalRing.maximalIdeal_eq_bot]; infer_instance
   have : IsAdicComplete (maximalIdeal (MvPowerSeries (Fin n) k)) (MvPowerSeries (Fin n) k) :=
-    isAdicComplete_maximalIdeal_mvPowerSeries n k
+    inferInstance
   DartLean.IsJ2.of_isAdicComplete _
 
 /-- **Residue characteristic `p > 0` base case.**  A power series ring in finitely many variables
@@ -162,7 +162,7 @@ local. -/
 theorem isJ2_mvPowerSeries_of_isCohenRing (n : ℕ) (V : Type u) [CommRing V] [IsDomain V]
     [IsCohenRing V] : IsJ2 (MvPowerSeries (Fin n) V) :=
   have : IsAdicComplete (maximalIdeal (MvPowerSeries (Fin n) V)) (MvPowerSeries (Fin n) V) :=
-    isAdicComplete_maximalIdeal_mvPowerSeries n V
+    inferInstance
   DartLean.IsJ2.of_isAdicComplete _
 
 end DartLean

@@ -2,7 +2,8 @@ module
 
 public import Mathlib.Algebra.Field.ULift
 public import DartLean.Slop.CommutativeAlgebra.CompleteLocalDVR
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
+public import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 public import DartLean.Slop.Idealization.TrivSqZeroExtLocal
 public import TauCeti.RingTheory.AdicCompletion.Nilpotent
 
@@ -15,7 +16,7 @@ is **not** inherited by quotient rings.
 
 **Witness.**  `B := k ⋉ k^ℕ` (trivial square-zero extension of a field by an infinite-dimensional
 vector space) is local with `𝔪_B² = 0`, hence complete; so `R := B⟦X⟧` is complete local
-(`isAdicComplete_maximalIdeal_powerSeries`, no Noetherian hypothesis needed).  Let `eᵢ ∈ R` be the
+(`PowerSeries.isAdicComplete_maximalIdeal`, no Noetherian hypothesis needed).  Let `eᵢ ∈ R` be the
 constant series at the `i`-th basis vector of `k^ℕ` and `I := (eᵢ - X eᵢ₊₁ : i ∈ ℕ)`.  Then
 `e₀ = Xⁿ eₙ + (element of I)` for every `n`, so `e₀ ∈ ⋂ₙ (𝔪ⁿ + I)`; but `e₀ ∉ I`.  Hence `R ⧸ I`
 is local but not `𝔪`-adically Hausdorff.
@@ -81,7 +82,7 @@ end R_100171
 /-- `(k ⋉ k^ℕ)⟦X⟧` is complete local. -/
 theorem P_143_R_100171 (prm : R_100171.Param.{u}) : P_143 (R_100171 prm) := by
   have : IsAdicComplete (IsLocalRing.maximalIdeal (R_100171 prm)) (R_100171 prm) :=
-    isAdicComplete_maximalIdeal_powerSeries _
+    inferInstance
   exact P_143_of_isAdicComplete _
 
 namespace R_100171

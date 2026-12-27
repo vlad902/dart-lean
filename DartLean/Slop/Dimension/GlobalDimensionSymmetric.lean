@@ -1,13 +1,19 @@
 module
 
 public import DartLean.Slop.Dimension.GlobalDimension
+public import DartLean.Slop.TauCetiBridge.Flat
 public import TauCeti.RingTheory.GlobalDimension.MulOpposite
+public import TauCeti.RingTheory.GlobalDimension.Noetherian
+public import TauCeti.RingTheory.Flat.Balanced.Lambek
+public import TauCeti.RingTheory.Flat.Balanced.Dual
 
 @[expose] public section
 
 universe u
 
 open CategoryTheory
+
+open scoped CharacterModule
 
 namespace DartLean
 
@@ -171,62 +177,13 @@ open RightDual
 
 /-! ## The dual of a finite free module is injective -/
 
-/-- **`(Rᵇ)⁺` satisfies Baer's criterion as a right module.**  A right-linear `g : I → (Rᵇ)⁺` on a
-right ideal `I` is an additive map `H : Iᵇ → ℚ/ℤ`, `H y = ∑ᵢ g (yᵢ) (eᵢ)`; extend it to `Rᵇ` by
-injectivity of `ℚ/ℤ` and set `G z v = H' (z vᵢ)ᵢ`. -/
-theorem baer_rightDual_pi (b : ℕ) : Module.Baer Rᵐᵒᵖ (RightDual R (Fin b → R)) := by
-  classical
-  intro I g
-  -- `H : (Fin b → I) →+ ℚ/ℤ`
-  let H : (Fin b → I) →+ AddCircle (1 : ℚ) :=
-    { toFun := fun y ↦ ∑ i, g (y i) (Pi.single i 1)
-      map_zero' := by simp
-      map_add' := fun y y' ↦ by simp [Finset.sum_add_distrib] }
-  let ι : (Fin b → I) →+ (Fin b → Rᵐᵒᵖ) :=
-    { toFun := fun y i ↦ (y i : Rᵐᵒᵖ)
-      map_zero' := rfl
-      map_add' := fun _ _ ↦ rfl }
-  have hι : Function.Injective ι := fun y y' h ↦ funext fun i ↦
-    Subtype.ext (congrFun h i)
-  obtain ⟨H', hH'⟩ := (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
-    ι hι H
-  -- `z ↦ (v ↦ H' (op (vᵢ) * z)ᵢ)`
-  let inner : Rᵐᵒᵖ → (Fin b → R) →+ (Fin b → Rᵐᵒᵖ) := fun z ↦
-    { toFun := fun v i ↦ MulOpposite.op (v i) * z
-      map_zero' := by ext; simp
-      map_add' := fun v w ↦ by ext; simp [add_mul] }
-  let G : Rᵐᵒᵖ →ₗ[Rᵐᵒᵖ] RightDual R (Fin b → R) :=
-    { toFun := fun z ↦ ofHom (H'.comp (inner z))
-      map_add' := fun z z' ↦ by
-        ext v
-        have hv : inner (z + z') v = inner z v + inner z' v := by
-          funext i; simp [inner, mul_add]
-        simp only [ofHom_apply, AddMonoidHom.coe_comp, Function.comp_apply, RightDual.add_apply,
-          hv, map_add]
-      map_smul' := fun s z ↦ by
-        ext v
-        have hv : inner (s • z) v = inner z (s.unop • v) := by
-          funext i; simp [inner, mul_assoc]
-        simp only [ofHom_apply, AddMonoidHom.coe_comp, Function.comp_apply, RightDual.smul_apply,
-          RingHom.id_apply, hv] }
-  refine ⟨G, fun x hx ↦ ?_⟩
-  ext v
-  have hy : inner x v = ι (fun i ↦ ⟨MulOpposite.op (v i) * x, I.mul_mem_left _ hx⟩) := rfl
-  simp only [G, LinearMap.coe_mk, AddHom.coe_mk, ofHom_apply, AddMonoidHom.coe_comp,
-    Function.comp_apply]
-  rw [hy, ← AddMonoidHom.comp_apply, hH']
-  simp only [H, AddMonoidHom.coe_mk, ZeroHom.coe_mk]
-  have hsm : ∀ i, (⟨MulOpposite.op (v i) * x, I.mul_mem_left _ hx⟩ : I) =
-      MulOpposite.op (v i) • (⟨x, hx⟩ : I) := fun i ↦ rfl
-  simp_rw [hsm, map_smul, RightDual.smul_apply, MulOpposite.unop_op]
-  rw [← map_sum]
-  congr 1
-  ext j
-  simp [Pi.single_apply]
-
 /-- `(Rᵇ)⁺` is an injective right module. -/
 theorem injective_rightDual_pi (b : ℕ) : Module.Injective Rᵐᵒᵖ (RightDual R (Fin b → R)) :=
-  (baer_rightDual_pi R b).injective
+  CharacterModule.injective_of_projective
+
+/-- `(Rᵇ)⁺` satisfies Baer's criterion as a right module. -/
+theorem baer_rightDual_pi (b : ℕ) : Module.Baer Rᵐᵒᵖ (RightDual R (Fin b → R)) :=
+  Module.Baer.of_injective (injective_rightDual_pi R b)
 
 end RightDual
 
@@ -239,164 +196,18 @@ section KeyLemma
 variable {R : Type u} [Ring R]
 
 /-- **A finitely presented left module `K` whose character module `K⁺` is an injective right
-module (in Baer's form) is projective.**  Here `K = Rᵇ / α(Rᵃ)` via `π`.
-
-This is Lambek's "`K⁺` injective ⇒ `K` flat" composed with "f.p. flat ⇒ projective", done in one
-step: the generator tuple `g = (π eᵢ)ᵢ ∈ Kᵇ` lies in the subgroup spanned by the tuples
-`(φ(gᵢ) • y)ᵢ` (`φ ∈ Hom_R(K, R)`, `y ∈ K`), and such a membership is a finite dual basis. -/
+module is projective.** -/
 theorem projective_of_baer_rightDual {K : Type u} [AddCommGroup K] [Module R K] {a b : ℕ}
     (π : (Fin b → R) →ₗ[R] K) (hπ : Function.Surjective π)
     (α : (Fin a → R) →ₗ[R] (Fin b → R)) (hex : LinearMap.range α = LinearMap.ker π)
     (hK : Module.Baer Rᵐᵒᵖ (RightDual R K)) : Module.Projective R K := by
-  classical
-  set g : Fin b → K := fun i ↦ π (Pi.single i 1) with hg
-  have hsum : ∀ u : Fin b → R, π u = ∑ i, u i • g i := by
-    intro u
-    conv_lhs => rw [show u = ∑ i, u i • (Pi.single i (1 : R) : Fin b → R) by
-      ext j; simp [Pi.single_apply]]
-    simp [map_sum, g]
-  -- the subgroup `S` of `Kᵇ` spanned by the tuples `(φ (g i) • y)ᵢ`
-  let P := (K →ₗ[R] R) × K
-  let tup : P → (Fin b → K) := fun q i ↦ q.1 (g i) • q.2
-  let Ψ : (P →₀ ℤ) →+ (Fin b → K) := Finsupp.liftAddHom fun q ↦ zmultiplesHom _ (tup q)
-  have hmem : g ∈ Ψ.range := by
-    by_contra hx
-    -- a character separating `g` from `S`
-    have hne : (QuotientAddGroup.mk g : (Fin b → K) ⧸ Ψ.range) ≠ 0 := by
-      rwa [Ne, QuotientAddGroup.eq_zero_iff]
-    obtain ⟨c, hc⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero hne
-    let χ : (Fin b → K) →+ AddCircle (1 : ℚ) :=
-      { toFun := fun x ↦ c (QuotientAddGroup.mk x : (Fin b → K) ⧸ Ψ.range)
-        map_zero' := by simp
-        map_add' := fun x y ↦ by simp }
-    have hχS : ∀ q : P, χ (tup q) = 0 := by
-      intro q
-      have : tup q ∈ Ψ.range := ⟨Finsupp.single q 1, by simp [Ψ]⟩
-      change c (QuotientAddGroup.mk (tup q) : (Fin b → K) ⧸ Ψ.range) = 0
-      rw [(QuotientAddGroup.eq_zero_iff _).mpr this, map_zero]
-    have hχg : χ g ≠ 0 := hc
-    let χi : Fin b → RightDual R K := fun i ↦ ofHom (χ.comp (AddMonoidHom.single (fun _ : Fin b ↦ K) i))
-    have hχsplit : ∀ x : Fin b → K, χ x = ∑ i, χi i (x i) := by
-      intro x
-      conv_lhs => rw [← Finset.univ_sum_single x]
-      simp [χi, map_sum]
-    -- the relation matrix and the right-linear map `β : (Rᵇ)_R → (Rᵃ)_R`, `w ↦ A w`
-    let A : Fin a → Fin b → R := fun k i ↦ α (Pi.single k 1) i
-    let β : (Fin b → Rᵐᵒᵖ) →ₗ[Rᵐᵒᵖ] (Fin a → Rᵐᵒᵖ) :=
-      { toFun := fun w k ↦ ∑ i, w i * MulOpposite.op (A k i)
-        map_add' := fun w w' ↦ by ext k; simp [add_mul, Finset.sum_add_distrib]
-        map_smul' := fun s w ↦ by ext k; simp [Finset.mul_sum, mul_assoc] }
-    let gt : (Fin b → Rᵐᵒᵖ) →ₗ[Rᵐᵒᵖ] RightDual R K :=
-      { toFun := fun w ↦ ∑ i, w i • χi i
-        map_add' := fun w w' ↦ by simp [add_smul, Finset.sum_add_distrib]
-        map_smul' := fun s w ↦ by simp [Finset.smul_sum, mul_smul] }
-    have hker : LinearMap.ker β ≤ LinearMap.ker gt := by
-      intro w hw
-      rw [LinearMap.mem_ker] at hw ⊢
-      set v : Fin b → R := fun i ↦ (w i).unop
-      have hv : ∀ k, ∑ i, A k i * v i = 0 := by
-        intro k
-        have := congrArg (fun f ↦ (f k).unop) hw
-        simpa [β, v, Finset.unop_sum] using this
-      -- the functional `u ↦ ∑ uᵢ vᵢ` kills the relations, so descends to `φ : K →ₗ R`
-      let φ₀ : (Fin b → R) →ₗ[R] R :=
-        { toFun := fun u ↦ ∑ i, u i * v i
-          map_add' := fun u u' ↦ by simp [add_mul, Finset.sum_add_distrib]
-          map_smul' := fun r u ↦ by simp [Finset.mul_sum, mul_assoc] }
-      have hφα : ∀ x, φ₀ (α x) = 0 := by
-        intro x
-        conv_lhs => rw [show x = ∑ k, x k • (Pi.single k (1 : R) : Fin a → R) by
-          ext j; simp [Pi.single_apply]]
-        simp only [map_sum, map_smul, smul_eq_mul]
-        refine Finset.sum_eq_zero fun k _ ↦ ?_
-        have : φ₀ (α (Pi.single k 1)) = ∑ i, A k i * v i := rfl
-        rw [this, hv k, mul_zero]
-      have hkerφ : LinearMap.ker π ≤ LinearMap.ker φ₀ := by
-        intro u hu
-        rw [← hex] at hu
-        obtain ⟨x, rfl⟩ := hu
-        exact hφα x
-      let φ : K →ₗ[R] R :=
-        ((LinearMap.ker π).liftQ φ₀ hkerφ).comp (π.quotKerEquivOfSurjective hπ).symm.toLinearMap
-      have hφ : ∀ u, φ (π u) = φ₀ u := by
-        intro u
-        simp only [φ, LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, Function.comp_apply]
-        rw [show (π.quotKerEquivOfSurjective hπ).symm (π u) = (LinearMap.ker π).mkQ u from
-          (π.quotKerEquivOfSurjective hπ).symm_apply_eq.mpr rfl]
-        simp
-      have hφg : ∀ i, φ (g i) = v i := by
-        intro i
-        rw [hφ]
-        simp [φ₀, Pi.single_apply]
-      ext y
-      have h0 := hχS (φ, y)
-      rw [hχsplit] at h0
-      simp only [tup, hφg] at h0
-      simp only [gt, LinearMap.coe_mk, AddHom.coe_mk, RightDual.sum_apply, RightDual.smul_apply,
-        RightDual.zero_apply]
-      simpa [v] using h0
-    -- `g₀ : range β → K⁺` and its extension `G : (Rᵃ)_R → K⁺`
-    let g₀ : LinearMap.range β →ₗ[Rᵐᵒᵖ] RightDual R K :=
-      ((LinearMap.ker β).liftQ gt hker).comp β.quotKerEquivRange.symm.toLinearMap
-    have hg₀ : ∀ w, g₀ ⟨β w, LinearMap.mem_range_self β w⟩ = gt w := by
-      intro w
-      simp [g₀, LinearMap.quotKerEquivRange_symm_apply_image]
-    obtain ⟨G, hG⟩ := hK.extension_property (LinearMap.range β).subtype
-      (Submodule.injective_subtype _) g₀
-    let ξ : Fin a → RightDual R K := fun k ↦ G (Pi.single k 1)
-    have hχi : ∀ i, χi i = ∑ k, MulOpposite.op (A k i) • ξ k := by
-      intro i
-      have h1 : gt (Pi.single i 1) = χi i := by
-        simp [gt, Pi.single_apply]
-      rw [← h1, ← hg₀, ← hG]
-      simp only [LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype]
-      conv_lhs => rw [show β (Pi.single i 1) = ∑ k, MulOpposite.op (A k i) •
-          (Pi.single k (1 : Rᵐᵒᵖ) : Fin a → Rᵐᵒᵖ) by
-        ext k
-        simp [β, Pi.single_apply, Finset.sum_apply]]
-      simp [map_sum, ξ]
-    apply hχg
-    rw [hχsplit]
-    simp only [hχi, RightDual.sum_apply, RightDual.smul_apply, MulOpposite.unop_op]
-    rw [Finset.sum_comm]
-    refine Finset.sum_eq_zero fun k _ ↦ ?_
-    rw [← map_sum]
-    have hrel : ∑ i, A k i • g i = 0 := by
-      rw [← hsum]
-      have : α (Pi.single k 1) ∈ LinearMap.ker π := hex ▸ LinearMap.mem_range_self α _
-      simpa [A] using this
-    rw [hrel, map_zero]
-  -- from the membership, a finite dual basis
-  obtain ⟨c, hc⟩ := hmem
-  have hgc : ∀ i, g i = c.sum fun q n ↦ n • (q.1 (g i) • q.2) := by
-    intro i
-    calc g i = Ψ c i := (congrFun hc i).symm
-      _ = _ := by simp [Ψ, Finsupp.liftAddHom_apply, Finsupp.sum, Finset.sum_apply, tup]
-  have hdual : ∀ k : K, k = c.sum fun q n ↦ n • (q.1 k • q.2) := by
-    intro k
-    obtain ⟨u, rfl⟩ := hπ k
-    rw [hsum u]
-    simp only [map_sum, map_smul, Finsupp.sum]
-    conv_lhs => arg 2; ext i; rw [hgc i, Finsupp.sum, Finset.smul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun q _ ↦ ?_
-    rw [Finset.sum_smul, Finset.smul_sum]
-    refine Finset.sum_congr rfl fun x _ ↦ ?_
-    rw [smul_eq_mul, mul_smul, smul_comm (u x) (c q)]
-  let s : K →ₗ[R] (K →₀ R) :=
-    { toFun := fun k ↦ c.sum fun q n ↦ Finsupp.single q.2 (n • q.1 k)
-      map_add' := fun k k' ↦ by
-        simp only [map_add, smul_add, Finsupp.single_add, Finsupp.sum, Finset.sum_add_distrib]
-      map_smul' := fun r k ↦ by
-        simp only [map_smul, Finsupp.sum, Finset.smul_sum, Finsupp.smul_single, RingHom.id_apply,
-          smul_eq_mul]
-        exact Finset.sum_congr rfl fun x _ ↦ by rw [mul_smul_comm] }
-  refine Module.projective_def'.mpr ⟨s, LinearMap.ext fun k ↦ ?_⟩
-  simp only [s, LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk, Function.comp_apply,
-    Finsupp.sum, map_sum, Finsupp.linearCombination_single, LinearMap.id_apply]
-  conv_rhs => rw [hdual k, Finsupp.sum]
-  refine Finset.sum_congr rfl fun q _ ↦ ?_
-  simp [zsmul_eq_mul, ← smul_assoc]
+  have hker : (LinearMap.ker π).FG := by
+    rw [← hex, LinearMap.range_eq_map]
+    exact (Module.Finite.fg_top).map α
+  have : Module.FinitePresentation R K :=
+    Module.finitePresentation_of_surjective π hπ hker
+  have hinj : Module.Injective Rᵐᵒᵖ (RightDual R K) := hK.injective
+  exact (CharacterModule.injective_iff_projective (A := R) (M := K)).mp hinj
 
 end KeyLemma
 
@@ -466,12 +277,8 @@ variable [IsNoetherianRing R]
 /-- **Over a left Noetherian ring, a f.g. left module with injective dual is projective.** -/
 theorem projective_of_injective_rightDual (X : Type u) [AddCommGroup X] [Module R X]
     [Module.Finite R X] (hX : Module.Injective Rᵐᵒᵖ (RightDual R X)) : Module.Projective R X := by
-  obtain ⟨b, π, hπ⟩ := Module.Finite.exists_fin' R X
-  obtain ⟨a, f, hf⟩ := Module.Finite.exists_fin' R (LinearMap.ker π)
-  refine projective_of_baer_rightDual π hπ ((LinearMap.ker π).subtype ∘ₗ f) ?_
-    (Module.Baer.of_injective hX)
-  rw [LinearMap.range_comp, LinearMap.range_eq_top.mpr hf, Submodule.map_top,
-    Submodule.range_subtype]
+  have : Module.FinitePresentation R X := Module.finitePresentation_of_finite R X
+  exact (CharacterModule.injective_iff_projective (A := R) (M := X)).mp hX
 
 /-- **Dimension shifting**: over a left Noetherian ring, a f.g. left module `X` with
 `id X⁺ < k + 1` has `pd X < k + 1`. -/
@@ -479,27 +286,17 @@ theorem hasProjectiveDimensionLT_of_rightDual (k : ℕ) :
     ∀ (X : Type u) [AddCommGroup X] [Module R X] [Module.Finite R X],
       HasInjectiveDimensionLT (ModuleCat.of Rᵐᵒᵖ (RightDual R X)) (k + 1) →
       HasProjectiveDimensionLT (ModuleCat.of R X) (k + 1) := by
-  induction k with
-  | zero =>
-    intro X _ _ _ hX
-    have hinj : Injective (ModuleCat.of Rᵐᵒᵖ (RightDual R X)) :=
-      injective_iff_hasInjectiveDimensionLT_one.mpr hX
-    have : Module.Injective Rᵐᵒᵖ (RightDual R X) :=
-      Module.injective_module_of_injective_object _ _
-    have := projective_of_injective_rightDual X this
-    exact projective_iff_hasProjectiveDimensionLT_one.mp
-      ((IsProjective.iff_projective (R := R) X).mp this)
-  | succ k ih =>
-    intro X _ _ _ hX
-    obtain ⟨b, π, hπ⟩ := Module.Finite.exists_fin' R X
-    have hS := dualShortComplex_shortExact (LinearMap.ker π).subtype π
-      (fun x ↦ LinearMap.mem_ker.mp x.property) (Submodule.injective_subtype _)
-      (LinearMap.exact_subtype_ker_map π) hπ
-    have hK : HasInjectiveDimensionLT (ModuleCat.of Rᵐᵒᵖ (RightDual R (LinearMap.ker π))) (k + 1) :=
-      hS.hasInjectiveDimensionLT_X₃ (k + 1) (hasInjectiveDimensionLT_rightDual_pi b k) hX
-    have hKp := ih (LinearMap.ker π) hK
-    exact (kerShortComplex_shortExact π hπ).hasProjectiveDimensionLT_X₃ (k + 1) hKp
-      (hasProjectiveDimensionLT_pi b (k + 1))
+  intro X _ _ _ hX
+  let M : ModuleCat.{u} R := ModuleCat.of R X
+  have hlt : CategoryTheory.injectiveDimension (ModuleCat.of Rᵐᵒᵖ (RightDual R X)) <
+      ((k + 1 : ℕ) : WithBot ℕ∞) := injectiveDimension_lt_iff.mpr hX
+  have hflatlt : TauCeti.flatDimension M < ((k + 1 : ℕ) : WithBot ℕ∞) := by
+    rw [TauCeti.flatDimension_eq_injectiveDimension_characterModule (A := R) (M := M)]
+    exact hlt
+  have hpd : TauCeti.flatDimension M = CategoryTheory.projectiveDimension M :=
+    TauCeti.flatDimension_eq_projectiveDimension_of_finite M
+  rw [hpd] at hflatlt
+  exact projectiveDimension_lt_iff.mp hflatlt
 
 end Shift
 
@@ -553,134 +350,53 @@ open CategoryTheory.Limits
 
 variable {R : Type u} [Ring R]
 
-/-- **Lambek: the dual of a flat module is injective** (Baer form, flatness by the equational
-criterion).  A right-linear `g : I → F⁺` is the additive map `Σ iₖ ⊗ fₖ ↦ Σ g(iₖ)(fₖ)` on
-`I F ⊆ F`, well defined because every relation `Σ iₖ fₖ = 0` is trivial; extend it to `F` by
-injectivity of `ℚ/ℤ`. -/
+/-- **Lambek: the dual of a flat module is injective** (Baer form). -/
 theorem baer_rightDual_of_isFlat {F : Type u} [AddCommGroup F] [Module R F] (hF : IsFlat R F) :
     Module.Baer Rᵐᵒᵖ (RightDual R F) := by
-  classical
-  intro I g
-  let P := I × F
-  let μ : (P →₀ ℤ) →+ F :=
-    Finsupp.liftAddHom fun q ↦ zmultiplesHom F ((q.1 : Rᵐᵒᵖ).unop • q.2)
-  let Φ : (P →₀ ℤ) →+ AddCircle (1 : ℚ) :=
-    Finsupp.liftAddHom fun q ↦ zmultiplesHom _ (g q.1 q.2)
-  have hμ : ∀ c, μ c = ∑ q ∈ c.support, c q • ((q.1 : Rᵐᵒᵖ).unop • q.2) := fun c ↦ by
-    simp [μ, Finsupp.liftAddHom_apply, Finsupp.sum]
-  have hΦ : ∀ c, Φ c = ∑ q ∈ c.support, c q • g q.1 q.2 := fun c ↦ by
-    simp [Φ, Finsupp.liftAddHom_apply, Finsupp.sum]
-  have hker : μ.ker ≤ Φ.ker := by
-    intro c hc
-    rw [AddMonoidHom.mem_ker] at hc ⊢
-    set s := c.support
-    let e : Fin s.card ≃ s := s.equivFin.symm
-    let fi : Fin s.card → R := fun i ↦ ((e i : P).1 : Rᵐᵒᵖ).unop
-    let xi : Fin s.card → F := fun i ↦ c (e i) • (e i : P).2
-    have hrel : ∑ i, fi i • xi i = 0 := by
-      rw [hμ] at hc
-      rw [← hc, ← Finset.sum_coe_sort s, ← e.sum_comp]
-      refine Finset.sum_congr rfl fun i _ ↦ ?_
-      simp only [fi, xi, smul_comm (((e i : P).1 : Rᵐᵒᵖ).unop) (c (e i))]
-    obtain ⟨k, a, y, hxa, ha⟩ := hF hrel
-    rw [hΦ, ← Finset.sum_coe_sort s, ← e.sum_comp]
-    have h1 : ∀ i, c (e i) • g (e i : P).1 (e i : P).2 =
-        ∑ j, (MulOpposite.op (a i j) • g (e i : P).1) (y j) := by
-      intro i
-      rw [← map_zsmul, show c (e i) • (e i : P).2 = xi i from rfl, hxa i, map_sum]
-      exact Finset.sum_congr rfl fun j _ ↦ rfl
-    have hz : ∀ j, ∑ i, MulOpposite.op (a i j) • (e i : P).1 = 0 := by
-      intro j
-      apply Subtype.ext
-      apply MulOpposite.unop_injective
-      have := ha j
-      simpa [Finset.unop_sum, fi] using this
-    simp_rw [h1]
-    rw [Finset.sum_comm]
-    refine Finset.sum_eq_zero fun j _ ↦ ?_
-    rw [← RightDual.sum_apply]
-    simp_rw [← map_smul]
-    rw [← map_sum, hz j, map_zero, RightDual.zero_apply]
-  -- `φ : μ(ℤ[P]) → ℚ/ℤ`, extended to `ψ : F → ℚ/ℤ`
-  let φ : μ.range →+ AddCircle (1 : ℚ) :=
-    (QuotientAddGroup.lift μ.ker Φ hker).comp
-      (QuotientAddGroup.quotientKerEquivRange μ).symm.toAddMonoidHom
-  have hφ : ∀ c, φ ⟨μ c, c, rfl⟩ = Φ c := fun c ↦ by
-    simp only [φ, AddMonoidHom.coe_comp, Function.comp_apply, AddEquiv.coe_toAddMonoidHom]
-    rw [show (QuotientAddGroup.quotientKerEquivRange μ).symm ⟨μ c, c, rfl⟩ =
-      (c : P →₀ ℤ) from (AddEquiv.symm_apply_eq _).mpr rfl]
-    rfl
-  obtain ⟨ψ, hψ⟩ := (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
-    μ.range.subtype Subtype.val_injective φ
-  let G : Rᵐᵒᵖ →ₗ[Rᵐᵒᵖ] RightDual R F :=
-    { toFun := fun z ↦ ofHom (ψ.comp (DistribSMul.toAddMonoidHom F z.unop))
-      map_add' := fun z z' ↦ by ext v; simp [add_smul]
-      map_smul' := fun s z ↦ by ext v; simp [mul_smul] }
-  refine ⟨G, fun x hx ↦ ?_⟩
-  ext v
-  have hv : (MulOpposite.unop x • v) = μ (Finsupp.single (⟨x, hx⟩, v) 1) := by simp [μ]
-  change ψ (MulOpposite.unop x • v) = g ⟨x, hx⟩ v
-  rw [hv, show ψ (μ (Finsupp.single (⟨x, hx⟩, v) 1)) =
-      (ψ.comp μ.range.subtype) ⟨_, _, rfl⟩ from rfl, hψ, hφ]
-  simp [Φ]
+  have hBF : TauCeti.Module.BalancedFlat R F := (isFlat_iff_balancedFlat R).mp hF
+  exact Module.Baer.of_injective
+    ((TauCeti.Module.balancedFlat_iff_injective_characterModule (A := R) (M := F)).mp hBF)
 
 /-- **Flat dimension `< k` makes the dual have injective dimension `< k`.** -/
 theorem hasInjectiveDimensionLT_rightDual_of_hasFlatDimensionLT (k : ℕ) :
     ∀ M : ModuleCat.{u} R, HasFlatDimensionLT k M →
       HasInjectiveDimensionLT (ModuleCat.of Rᵐᵒᵖ (RightDual R M)) k := by
-  induction k with
+  intro M hM
+  cases k with
   | zero =>
-    intro M hM
     have : Subsingleton M := ModuleCat.isZero_iff_subsingleton.mp hM
     have : Subsingleton (RightDual R M) :=
-      ⟨fun χ ψ ↦ RightDual.ext fun m ↦ by rw [Subsingleton.elim m 0, map_zero, map_zero]⟩
+      ⟨fun χ ψ ↦ RightDual.ext fun m ↦ by
+        rw [Subsingleton.elim m 0, map_zero, map_zero]⟩
     exact (ModuleCat.isZero_of_subsingleton _).hasInjectiveDimensionLT_zero
-  | succ k ih =>
-    intro M ⟨F, f, hF, hepi, hk⟩
-    have hSE := ShortComplex.exact_kernel f
-    have hex : Function.Exact (kernel.ι f).hom f.hom :=
-      (ShortComplex.ShortExact.moduleCat_exact_iff_function_exact _).mp hSE
-    have hinj : Function.Injective (kernel.ι f).hom :=
-      (ModuleCat.mono_iff_injective _).mp inferInstance
-    have hsurj : Function.Surjective f.hom := (ModuleCat.epi_iff_surjective _).mp hepi
-    have hS := dualShortComplex_shortExact (kernel.ι f).hom f.hom
-      (fun x ↦ hex.apply_apply_eq_zero x) hinj hex hsurj
-    have hFinj : HasInjectiveDimensionLT (ModuleCat.of Rᵐᵒᵖ (RightDual R F)) (k + 1) := by
-      have : Module.Injective Rᵐᵒᵖ (RightDual R F) := (baer_rightDual_of_isFlat hF).injective
-      have := Module.injective_object_of_injective_module Rᵐᵒᵖ (RightDual R F)
-      have := injective_iff_hasInjectiveDimensionLT_one.mp this
-      exact hasInjectiveDimensionLT_of_ge _ 1 (k + 1) (by omega)
-    exact hS.hasInjectiveDimensionLT_X₁ k (ih _ hk) hFinj
+  | succ k =>
+    have hlt : TauCeti.flatDimension M < ((k + 1 : ℕ) : WithBot ℕ∞) :=
+      (TauCeti.flatDimension_lt_iff).mpr ((hasFlatDimensionLT_iff_tc R M (k + 1)).mp hM)
+    have heq : TauCeti.flatDimension M =
+        CategoryTheory.injectiveDimension (ModuleCat.of Rᵐᵒᵖ (CharacterModule M)) :=
+      TauCeti.flatDimension_eq_injectiveDimension_characterModule (A := R) (M := M)
+    rw [heq] at hlt
+    exact injectiveDimension_lt_iff.mp hlt
 
 /-- **For a left Noetherian ring the global dimension is at most the weak global dimension.** -/
 theorem globalDimension_le_weakGlobalDim (R : Type u) [Ring R] [IsNoetherianRing R] :
     globalDimension.{u} R ≤ weakGlobalDim R := by
-  refine le_of_forall_natCast_le_withBot (fun h ↦ ?_) (fun n hn ↦ ?_)
-  · have h0 : flatDimension (ModuleCat.of R R) = ⊥ :=
-      le_bot_iff.mp (h ▸ le_iSup (fun M : ModuleCat.{u} R ↦ flatDimension M) _)
-    have : Subsingleton R :=
-      ModuleCat.isZero_iff_subsingleton.mp ((flatDimension_eq_bot_iff _).mp h0)
-    exact (globalDimension_eq_bot_iff R).mpr this
-  · have hall := (weakGlobalDim_le_natCast_iff R n).mp hn
-    refine globalDimension_le_natCast_of_quotients R n fun I ↦ ?_
-    have h1 : HasProjectiveDimensionLT (ModuleCat.of R (R ⧸ I)) (n + 1) :=
-      hasProjectiveDimensionLT_of_rightDual n (R ⧸ I)
-        (hasInjectiveDimensionLT_rightDual_of_hasFlatDimensionLT (n + 1) _
-          (hall (ModuleCat.of R (R ⧸ I))))
-    exact hasProjectiveDimensionLT_of_iso (Shrink.linearEquiv R (R ⧸ I)).symm.toModuleIso (n + 1)
+  rw [← tauCeti_globalDimension_eq R, weakGlobalDim_eq_tauCeti R]
+  exact (TauCeti.globalDimension_eq_weakGlobalDimension R).le
 
 /-- **For a left Noetherian ring, global dimension = weak global dimension** (all values,
 including `∞`). -/
 theorem globalDimension_eq_weakGlobalDim (R : Type u) [Ring R] [IsNoetherianRing R] :
-    globalDimension.{u} R = weakGlobalDim R :=
-  le_antisymm (globalDimension_le_weakGlobalDim R) (weakGlobalDim_le_globalDimension R)
+    globalDimension.{u} R = weakGlobalDim R := by
+  rw [← tauCeti_globalDimension_eq R, weakGlobalDim_eq_tauCeti R]
+  exact TauCeti.globalDimension_eq_weakGlobalDimension R
 
 /-- **Left and right weak global dimensions agree for a left and right Noetherian ring** (and
 both equal the left = right global dimension). -/
 theorem weakGlobalDim_eq_weakGlobalDim_op (R : Type u) [Ring R] [IsNoetherianRing R]
     [IsNoetherianRing Rᵐᵒᵖ] : weakGlobalDim R = weakGlobalDim Rᵐᵒᵖ := by
-  rw [← globalDimension_eq_weakGlobalDim, ← globalDimension_eq_weakGlobalDim,
-    globalDimension_eq_globalDimension_op]
+  rw [weakGlobalDim_eq_tauCeti R, weakGlobalDim_eq_tauCeti Rᵐᵒᵖ]
+  exact (TauCeti.weakGlobalDimension_mulOpposite R).symm
 
 end Weak
 

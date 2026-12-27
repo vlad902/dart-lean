@@ -4,7 +4,9 @@ public import DartLean.RingProperties.P_8.Def
 public import DartLean.RingProperties.P_24.Def
 public import DartLean.RingProperties.P_114.Def
 public import DartLean.RingProperties.P_116.Def
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
+public import Mathlib.RingTheory.Ideal.UFD
+public import Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky
 public import DartLean.Slop.Radicals.SemilocalRefutations
 public import DartLean.Slop.RingProperties.P_38.Def
 public import DartLean.Slop.RingTheorems.T_635
@@ -25,7 +27,7 @@ Corollary (28.8), p. 100: a regular semilocal domain is a UFD.
 **Proof** (Kaplansky's criterion).  Let `Q ≠ 0` be prime, `0 ≠ a ∈ Q`, and `P ⊆ Q` a minimal prime
 over `aR`; `P` has height `1` (Krull's PIT).  At every maximal `𝔪`, `P R_𝔪` is principal: if
 `P ⊆ 𝔪` it is a height-one prime of the UFD `R_𝔪` (Auslander–Buchsbaum,
-`uniqueFactorizationMonoid_of_isRegularLocalRing`), otherwise it is the unit ideal.  Clearing
+`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), otherwise it is the unit ideal.  Clearing
 denominators over a finite generating set of `P` gives, for each `𝔪`, some `g ∈ P` and `t ∉ 𝔪` with
 `g ∣ t i` for all `i ∈ P` (`exists_locally_dvd`).  This makes `P` an invertible fractional ideal
 (`isUnit_coeIdeal_of_locally_dvd`), and an invertible ideal of a ring with finitely many maximal
@@ -127,7 +129,7 @@ theorem exists_locally_dvd [IsDomain R] [IsRegularRing R] {P : Ideal R} [hP : P.
   · set A := Localization.AtPrime m
     have : IsRegularLocalRing A := IsRegularRing.isRegularLocalRing_localization m
     have : IsDomain A := isDomain_of_isRegularLocalRing A
-    have : UniqueFactorizationMonoid A := uniqueFactorizationMonoid_of_isRegularLocalRing A
+    have : UniqueFactorizationMonoid A := inferInstance
     have hdisj : Disjoint (m.primeCompl : Set R) (P : Set R) :=
       Set.disjoint_compl_left_iff_subset.mpr hPm
     have hmapprime : (P.map (algebraMap R A)).IsPrime :=

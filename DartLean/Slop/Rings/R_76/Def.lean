@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.CommutativeAlgebra.IntJacobson
+public import DartLean.Attributes
+public import DartLean.Ring
 public import Mathlib.NumberTheory.Zsqrtd.GaussianInt
 public import Mathlib.RingTheory.Jacobson.Ring
 

@@ -17,7 +17,7 @@ Theorem 19.4, p. 157: "A regular ring is normal."  (Matsumura proves it via the 
 criterion of Theorem 11.5; the Lean proof below goes through Auslander–Buchsbaum instead.)
 
 Proof: for every prime `p`, `R_p` is a regular local ring, hence a domain and a UFD
-(`uniqueFactorizationMonoid_of_isRegularLocalRing`, `DartLean/Slop/CommutativeAlgebra/RegularLocalUFD.lean`), hence
+(`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), hence
 integrally closed.  This is `IsRegularRing.isNormalRing` (`DartLean/Slop/CommutativeAlgebra/NormalAscent.lean`); the
 theorem below only unfolds `P_116`/`P_118`. -/
 

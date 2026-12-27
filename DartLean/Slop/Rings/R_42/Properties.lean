@@ -6,6 +6,7 @@ public import DartLean.Slop.RingProperties.P_155.Def
 public import DartLean.Slop.Polynomial.CoeffVanishTwisted
 public import DartLean.Slop.RingProperties.P_170.Def
 public import DartLean.Slop.Completion.LinearCompactComplete
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
 public import DartLean.Slop.RingProperties.P_178.MetaRefutations
 public import DartLean.RingProperties.P_32.Def
 public import DartLean.Slop.PI.PICommutatorSquare
@@ -361,7 +362,7 @@ theorem P_170_left_R_42 (prm : R_42.Param.{u}) : P_170.left (R_42 prm) := by
   have : IsAdicComplete (IsLocalRing.maximalIdeal prm.k) prm.k := by
     rw [IsLocalRing.maximalIdeal_eq_bot]; infer_instance
   have : IsAdicComplete (IsLocalRing.maximalIdeal (PowerSeries prm.k)) (PowerSeries prm.k) :=
-    isAdicComplete_maximalIdeal_powerSeries prm.k
+    inferInstance
   have hA : IsLinearlyCompact (PowerSeries prm.k) (PowerSeries prm.k) :=
     isLinearlyCompact_of_isAdicComplete _
   have hM : IsLinearlyCompact (PowerSeries prm.k) (R_42.Tail prm.k) := hA

@@ -5,7 +5,7 @@ public import DartLean.RingProperties.P_24.Def
 public import DartLean.RingProperties.P_64.Def
 public import DartLean.RingProperties.P_125.Def
 public import DartLean.Slop.Dimension.ClassicalKrullDimension
-public import DartLean.Slop.Radicals.DimensionOneJacobson
+public import TauCeti.RingTheory.Jacobson.DimensionLEOne
 public import DartLean.Slop.Valuation.FGCSemilocal
 
 @[expose] public section
@@ -24,7 +24,7 @@ semilocal.
 
 **Proof.**  For a commutative ring, not semilocal means infinitely many maximal ideals
 (`P_24_of_finite_maximal`).  In a domain of dimension `≤ 1` every nonzero prime is maximal, so
-by `isJacobsonRing_of_dimensionLEOne_of_jacobson_eq_bot` it suffices that `J(R) = 0`.  If
+by `TauCeti.isJacobsonRing_of_dimensionLEOne` it suffices that `J(R) = 0`.  If
 `0 ≠ x ∈ J(R)`, every maximal ideal contains `x` and is then minimal over `(x)` (a prime between
 `(x)` and `m` is nonzero, hence maximal); but a Noetherian ring has only finitely many minimal
 primes over `(x)`. -/
@@ -40,21 +40,8 @@ theorem isJacobsonRing_of_krullDimLE_one_of_infinite_maximal [Ring.KrullDimLE 1 
   have hmax : ∀ I : Ideal A, I ≠ ⊥ → I.IsPrime → I.IsMaximal :=
     Ring.krullDimLE_one_iff_of_noZeroDivisors.mp inferInstance
   have : Ring.DimensionLEOne A := ⟨fun h0 hp => hmax _ h0 hp⟩
-  refine isJacobsonRing_of_dimensionLEOne_of_jacobson_eq_bot ?_
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Ideal.mem_bot]
-  by_contra hx0
-  rw [← Ideal.jacobson_bot, Ideal.jacobson, Submodule.mem_sInf] at hx
-  apply hinf
-  refine (Ideal.finite_minimalPrimes_of_isNoetherianRing A (Ideal.span {x})).subset ?_
-  intro m (hm : m.IsMaximal)
-  have hxm : Ideal.span {x} ≤ m := (Ideal.span_singleton_le_iff_mem m).mpr (hx m ⟨bot_le, hm⟩)
-  refine ⟨⟨hm.isPrime, hxm⟩, fun q ⟨hq, hxq⟩ hqm => ?_⟩
-  have hq0 : q ≠ ⊥ := fun h => hx0 (by
-    have := (Ideal.span_singleton_le_iff_mem q).mp hxq
-    rwa [h, Ideal.mem_bot] at this)
-  exact ((hmax q hq0 hq).eq_of_le hm.ne_top hqm).ge
+  refine TauCeti.isJacobsonRing_of_dimensionLEOne ?_
+  exact TauCeti.Ring.jacobson_eq_bot_of_infinite_setOf_isMaximal hinf
 
 end Lemma
 

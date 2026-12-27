@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.CommutativeAlgebra.KrullValuationFamily
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 public import DartLean.Slop.RingTheorems.T_394
 public import MathlibPRs.PR35561.RingTheory.RegularLocalRing.PowerSeries
 
@@ -18,7 +18,7 @@ Fossum, *The Divisor Class Group of a Krull Domain*, §1):
   other than `(X)`, the `π`-adic multiplicity of the image of `f` in `A_P⟦X⟧`.
 
 `A_P` is a DVR, hence a regular local ring, so `A_P⟦X⟧` is regular local
-(`MathlibPRs.PR35561`), hence a UFD (`uniqueFactorizationMonoid_of_isRegularLocalRing`).
+(`MathlibPRs.PR35561`), hence a UFD (`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`).
 
 * finite character: write `f = X^k g` with `g(0) = a ≠ 0`; for `a ∉ P` the image of `g` is a unit
   of `A_P⟦X⟧`, so only `(X)` can contain `f`; `a` lies in finitely many `P`, and a nonzero element
@@ -163,7 +163,7 @@ theorem isDVR_loc (P : HtOne A) : IsDiscreteValuationRing (Loc P) := hA.1 P.val 
 /-- `A_P⟦X⟧` is a UFD: `A_P` is a DVR, hence regular local, so `A_P⟦X⟧` is regular local. -/
 theorem ufd (P : HtOne A) : UniqueFactorizationMonoid (Loc P)⟦X⟧ := by
   have := isDVR_loc hA P
-  exact uniqueFactorizationMonoid_of_isRegularLocalRing _
+  exact inferInstance
 
 theorem emult_gen_ne_top {P : HtOne A} (Q : PIdeal P) {y : (Loc P)⟦X⟧} (hy : y ≠ 0) :
     emultiplicity (gen Q) y ≠ ⊤ := by

@@ -7,7 +7,7 @@ public import DartLean.Slop.Matrix.CornerMetaProperty
 public import DartLean.Slop.Excellence.GeomRegularFibre
 public import DartLean.Slop.Framework.QuotientCorrespondence
 public import DartLean.Slop.RingProperties.P_34.Def
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
 
 @[expose] public section
 
@@ -76,11 +76,10 @@ theorem P_143_quotient_of_isNoetherianRing {R : Type u} [Ring R] [IsNoetherianRi
 
 `R⟦X⟧` is complete local whenever `R` is.  Locality is Mathlib's
 `MvPowerSeries.instIsLocalRing` (a power series is a unit iff its constant coefficient is), and
-completeness is `isAdicComplete_maximalIdeal_powerSeries`
-(`DartLean/Slop/Completion/MvPowerSeriesComplete.lean`), which was built for the `MP_13` column: the powers
-of `maximalIdeal R⟦X⟧` are exactly the coefficient filtration
-`f ∈ 𝔐 ^ k ↔ ∀ j, coeff j f ∈ 𝔪 ^ (k - j)`, so Hausdorffness and precompleteness are both read off
-coefficientwise from those of `R`.
+completeness is `PowerSeries.isAdicComplete_maximalIdeal`
+(`TauCeti.RingTheory.PowerSeries.Adic.Complete`): the powers of `maximalIdeal R⟦X⟧` are described
+coefficientwise by `PowerSeries.mem_comap_constantCoeff_pow_iff`, so Hausdorffness and
+precompleteness are both read off from those of `R`.
 
 **No Noetherian hypothesis is needed** — matching `P_143`'s own predicate, which (following DART)
 has none.  Classically this is the statement that `R⟦X₁,…,X_n⟧` is a complete local ring over a
@@ -96,6 +95,6 @@ theorem MP_14_P_143 : MP_14 P_143 := by
   let _ : CommRing R := IsMulCommutative.instCommRing
   have _ : IsLocalRing R := hloc
   have _ : IsAdicComplete (IsLocalRing.maximalIdeal R) R := hcomplete
-  exact ⟨inferInstance, inferInstance, isAdicComplete_maximalIdeal_powerSeries R⟩
+  exact ⟨inferInstance, inferInstance, inferInstance⟩
 
 end DartLean

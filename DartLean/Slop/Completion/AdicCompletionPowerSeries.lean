@@ -3,6 +3,8 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Algebra
 public import Mathlib.CategoryTheory.Category.Init
 public import Mathlib.RingTheory.PowerSeries.Inverse
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
+public import TauCeti.RingTheory.RegularLocalRing.PowerSeries
 public import Mathlib.Tactic.Continuity.Init
 public import Mathlib.Tactic.Positivity.Finset
 
@@ -26,14 +28,13 @@ Noetherian / finitely-generated hypothesis on `𝔪`**.
 
 The naive proof *does* need `𝔪` finitely generated: it wants
 `𝔪 · R⟦X⟧ = 𝔪⟦X⟧` (coefficientwise), which fails badly for non-f.g. `𝔪`.  The proof below avoids
-that step entirely.  The key computation (`mem_nId_pow_iff`) is the **exact** description
+that step entirely.  The key computation (`mem_nId_pow_iff`) is the **exact** coefficientwise
+description, proved in TauCeti (`PowerSeries.mem_comap_constantCoeff_pow_iff` in
+`TauCeti.RingTheory.PowerSeries.Adic.Complete`) with no finiteness or Noetherian input:
 
-`𝔫 ^ n = {f | ∀ k < n, coeff k f ∈ 𝔪 ^ (n - k)}`
+`𝔫 ^ n = {f | ∀ k, coeff k f ∈ 𝔪 ^ (n - k)}`
 
-— no condition at all on the coefficients in degrees `≥ n`.  The `⊆` half is
-`𝔫 ^ n = Σ_{i+j=n} 𝔪 ^ i X ^ j R⟦X⟧` together with the (always true, non-f.g.-free) containment
-`𝔪 ^ i R⟦X⟧ ⊆ 𝔪 ^ i⟦X⟧`; the `⊇` half splits `f = Σ_{k<n} (coeff k f) X ^ k + X ^ n g`, where the
-first summand is a *finite* sum and so lands in `Σ 𝔪 ^ (n-k) X ^ k R⟦X⟧` without any f.g. input.
+— no condition at all on the coefficients in degrees `≥ n` (where `𝔪 ^ 0 = ⊤`).
 
 From that description, `R⟦X⟧ ⧸ 𝔫 ^ n` is presented by "the coefficients below `n`, the `k`-th one
 taken mod `𝔪 ^ (n-k)`", and the inverse limit over `n` reassembles into `(AdicCompletion 𝔪 R)⟦X⟧`.
@@ -77,87 +78,42 @@ noncomputable def nId : Ideal R⟦X⟧ := Ideal.comap (constantCoeff (R := R)) (
 
 theorem mem_nId {f : R⟦X⟧} : f ∈ nId R ↔ constantCoeff f ∈ maximalIdeal R := Iff.rfl
 
-theorem nId_eq_maximalIdeal [IsLocalRing R⟦X⟧] : nId R = maximalIdeal R⟦X⟧ := by
-  ext f
-  rw [mem_nId, IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    mem_nonunits_iff, isUnit_iff_constantCoeff]
+theorem nId_eq_maximalIdeal : nId R = maximalIdeal R⟦X⟧ := by
+  rw [nId, TauCeti.PowerSeries.maximalIdeal_eq_comap_constantCoeff]
 
 theorem X_mem_nId : (X : R⟦X⟧) ∈ nId R := by
   rw [mem_nId, constantCoeff_X]; exact Submodule.zero_mem _
 
+/-- **The exact description of the powers of the maximal ideal of `R⟦X⟧`.** -/
+theorem mem_nId_pow_iff {n : ℕ} {f : R⟦X⟧} :
+    f ∈ nId R ^ n ↔ ∀ k, coeff k f ∈ maximalIdeal R ^ (n - k) :=
+  PowerSeries.mem_comap_constantCoeff_pow_iff (maximalIdeal R)
+
 /-- `C` maps `𝔪 ^ j` into `𝔫 ^ j`. -/
 theorem C_mem_nId_pow {a : R} {j : ℕ} (ha : a ∈ maximalIdeal R ^ j) :
     (C a : R⟦X⟧) ∈ nId R ^ j := by
-  have hmap : (maximalIdeal R).map (C (R := R)) ≤ nId R := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro x hx
-    simpa [mem_nId] using hx
-  have h1 : (C a : R⟦X⟧) ∈ ((maximalIdeal R) ^ j).map (C (R := R)) := Ideal.mem_map_of_mem _ ha
-  rw [Ideal.map_pow] at h1
-  exact Ideal.pow_right_mono hmap j h1
+  rw [mem_nId_pow_iff]
+  intro k
+  rcases k with _ | k
+  · simpa using ha
+  · simp
 
 /-- **Half of the exact description of `𝔫 ^ n`.**  If `f ∈ 𝔫 ^ n` then `coeff k f ∈ 𝔪 ^ (n - k)`
 for every `k` (vacuous for `k ≥ n`, where `𝔪 ^ 0 = ⊤`). -/
-theorem coeff_mem_of_mem_nId_pow :
-    ∀ (n : ℕ) {f : R⟦X⟧}, f ∈ nId R ^ n → ∀ k, coeff k f ∈ maximalIdeal R ^ (n - k) := by
-  intro n
-  induction n with
-  | zero => intro f _ k; simp
-  | succ n ih =>
-    intro f hf k
-    rw [pow_succ] at hf
-    refine Submodule.mul_induction_on hf ?_ ?_
-    · intro a ha b hb
-      rw [coeff_mul]
-      refine Ideal.sum_mem _ fun p hp => ?_
-      have hp' : p.1 + p.2 = k := Finset.mem_antidiagonal.mp hp
-      rcases Nat.eq_zero_or_pos p.2 with h0 | hpos
-      · have hi : p.1 = k := by omega
-        have hb0 : coeff 0 b ∈ maximalIdeal R := by
-          rw [coeff_zero_eq_constantCoeff_apply]; exact hb
-        have hmul : coeff p.1 a * coeff p.2 b ∈ maximalIdeal R ^ (n - k + 1) := by
-          rw [pow_succ, hi, h0]
-          exact Ideal.mul_mem_mul (ih ha k) hb0
-        exact Ideal.pow_le_pow_right (by omega) hmul
-      · have hle : n + 1 - k ≤ n - p.1 := by omega
-        exact Ideal.mul_mem_right _ _ (Ideal.pow_le_pow_right hle (ih ha p.1))
-    · intro x y hx hy
-      rw [map_add]
-      exact Ideal.add_mem _ hx hy
+theorem coeff_mem_of_mem_nId_pow (n : ℕ) {f : R⟦X⟧} (hf : f ∈ nId R ^ n) (k : ℕ) :
+    coeff k f ∈ maximalIdeal R ^ (n - k) :=
+  mem_nId_pow_iff.mp hf k
 
 /-- **The other half.**  If `coeff k f ∈ 𝔪 ^ (n - k)` for every `k < n` then `f ∈ 𝔫 ^ n`.  Note
 there is no condition on the coefficients of degree `≥ n`. -/
 theorem mem_nId_pow_of_coeff_mem {n : ℕ} {f : R⟦X⟧}
     (h : ∀ k < n, coeff k f ∈ maximalIdeal R ^ (n - k)) : f ∈ nId R ^ n := by
-  classical
-  set p : R⟦X⟧ := ∑ k ∈ Finset.range n, C (coeff k f) * X ^ k with hp
-  have hcoeff : ∀ m < n, coeff m p = coeff m f := by
-    intro m hm
-    rw [hp, map_sum]
-    simp only [coeff_C_mul, coeff_X_pow, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq (Finset.range n) m (fun k => coeff k f)]
-    simp [Finset.mem_range.mpr hm]
-  have hpmem : p ∈ nId R ^ n := by
-    refine Ideal.sum_mem _ fun k hk => ?_
-    have hk' : k < n := Finset.mem_range.mp hk
-    have h1 : (C (coeff k f) : R⟦X⟧) ∈ nId R ^ (n - k) := C_mem_nId_pow (h k hk')
-    have h2 : (X : R⟦X⟧) ^ k ∈ nId R ^ k := Ideal.pow_mem_pow X_mem_nId k
-    have h3 := Ideal.mul_mem_mul h1 h2
-    rwa [← pow_add, Nat.sub_add_cancel hk'.le] at h3
-  have hdvd : (X : R⟦X⟧) ^ n ∣ f - p := by
-    rw [X_pow_dvd_iff]
-    intro m hm
-    rw [map_sub, hcoeff m hm, sub_self]
-  obtain ⟨g, hg⟩ := hdvd
-  have hfp : f = p + X ^ n * g := by rw [← hg]; ring
-  rw [hfp]
-  exact Ideal.add_mem _ hpmem
-    (Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow X_mem_nId n))
-
-/-- **The exact description of the powers of the maximal ideal of `R⟦X⟧`.** -/
-theorem mem_nId_pow_iff {n : ℕ} {f : R⟦X⟧} :
-    f ∈ nId R ^ n ↔ ∀ k < n, coeff k f ∈ maximalIdeal R ^ (n - k) :=
-  ⟨fun h k _ => coeff_mem_of_mem_nId_pow n h k, mem_nId_pow_of_coeff_mem⟩
+  rw [mem_nId_pow_iff]
+  intro k
+  by_cases hk : k < n
+  · exact h k hk
+  · rw [Nat.sub_eq_zero_of_le (Nat.le_of_not_gt hk), pow_zero, Ideal.one_eq_top]
+    exact Submodule.mem_top
 
 /-! ### The level-`n` maps -/
 

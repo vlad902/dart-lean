@@ -3,6 +3,7 @@ module
 public import DartLean.Slop.Annihilators.ACCAnnihilator
 public import DartLean.Slop.RingProperties.P_86.Def
 public import DartLean.Slop.RingTheorems.T_100075
+public import TauCeti.RingTheory.Nilpotent.Annihilator
 
 @[expose] public section
 
@@ -76,6 +77,11 @@ def HasChain (N : Set R) (w : R) : Prop :=
 theorem HasChain.ne_zero {N : Set R} {w : R} (h : HasChain N w) : w ≠ 0 := by
   obtain ⟨x, -, hx⟩ := h
   simpa using hx 0
+
+/-- `HasChain N 1` is the negation of Tau Ceti's left T-nilpotence of the subset `N`. -/
+theorem hasChain_one_iff_not_isLeftTNilpotent {N : Set R} :
+    HasChain N 1 ↔ ¬ TauCeti.IsLeftTNilpotent N := by
+  simp [HasChain, pp, TauCeti.isLeftTNilpotent_iff, not_forall]
 
 theorem HasChain.exists_mul {N : Set R} {w : R} (h : HasChain N w) :
     ∃ z ∈ N, HasChain N (w * z) := by
@@ -277,23 +283,54 @@ end Consequences
 
 /-! ### Lemma 1.33 and the two theorems -/
 
+open scoped Pointwise in
 /-- **C–H Lemma 1.33 (contrapositive), for ideals**: ACC on left annihilators and a left
-T-nilpotent two-sided ideal `I` ⟹ `I` nilpotent.  This is the proof of `T_100075` with `J(R)`
-replaced by an arbitrary two-sided ideal. -/
+T-nilpotent two-sided ideal `I` ⟹ `I` nilpotent.  This is Fisher's Proposition 1.5
+(`TauCeti.IsLeftTNilpotent.exists_prod_eq_zero`) converted from pointwise products to `I ^ n`.
+-/
 theorem isNilpotent_of_isLeftTNilpotent (hacc : P_89.left R) (I : Ideal R) [I.IsTwoSided]
     (hT : IsLeftTNilpotent I) : IsNilpotent I := by
-  obtain ⟨N, hN⟩ := hacc (fun n => {a : R | ∀ y ∈ (I ^ (n + 1) : Ideal R), a * y = 0})
-    (fun n => ⟨(I ^ (n + 1) : Ideal R), rfl⟩)
-    (fun n a ha y hy => ha y (Ideal.pow_le_pow_right (by omega) hy))
-  have hall := T_100075Aux.leftAnn_pow_stable (J := I) (N := N) (fun x hx => hN hx)
-  refine ⟨N + 1, ?_⟩
-  have hbot : (I ^ (N + 1) : Ideal R) = ⊥ := by
-    refine T_100004Aux.eq_bot_of_leftAnn_mul_self hT (A := I ^ (N + 1))
-      (Ideal.pow_le_self (Nat.succ_ne_zero N)) fun x hx => ?_
-    refine hall (N + 1) x fun y hy => hx y ?_
-    rwa [← Ideal.IsTwoSided.pow_add]
-  rw [Submodule.zero_eq_bot]
-  exact hbot
+  have : WellFoundedGT (Set.range (Set.leftAnnihilator (S := R))) := by
+    refine wellFoundedGT_of_forall_exists_succ_le fun a => ?_
+    let X : ℕ → Set R := fun n => Classical.choose (a n).property
+    have hX : ∀ n, (a n : Set R) = Set.leftAnnihilator (X n) := fun n =>
+      (Classical.choose_spec (a n).property).symm
+    obtain ⟨n, hn⟩ := hacc (fun n => (a n : Set R))
+      (fun n => by
+        refine ⟨X n, ?_⟩
+        ext r
+        rw [hX n]
+        simp [Set.mem_leftAnnihilator])
+      (fun n => a.monotone (Nat.le_succ n))
+    exact ⟨n, hn⟩
+  obtain ⟨n, hn⟩ :=
+    TauCeti.IsLeftTNilpotent.exists_prod_eq_zero (S := R) (I := (I : Set R)) hT
+  have hn1 : ∀ g : Fin (n + 1) → R, (∀ i, g i ∈ I) → (List.ofFn g).prod = 0 := by
+    intro g hg
+    rw [List.ofFn_succ', List.prod_concat]
+    have hprefix : (List.ofFn fun i : Fin n => g i.castSucc).prod = 0 :=
+      hn (fun i => g i.castSucc) (fun i => hg _)
+    rw [hprefix, zero_mul]
+  have hpow : ∀ k : ℕ, I ^ (k + 1) = Ideal.span (((I : Set R) ^ (k + 1))) := by
+    intro k
+    induction k with
+    | zero =>
+      rw [zero_add, Submodule.pow_one, pow_one]
+      exact (Ideal.span_eq I).symm
+    | succ k ih =>
+      have : (Ideal.span (I : Set R)).IsTwoSided := by
+        rw [Ideal.span_eq]; infer_instance
+      rw [Ideal.IsTwoSided.pow_succ, ih]
+      conv_lhs => arg 1; rw [← Ideal.span_eq I]
+      rw [Ideal.span_mul_span]
+      congr 1
+      exact (pow_succ' (I : Set R) (k + 1)).symm
+  refine ⟨n + 1, ?_⟩
+  rw [hpow n, Submodule.zero_eq_bot, Submodule.span_eq_bot]
+  intro x hx
+  rw [Set.mem_pow] at hx
+  obtain ⟨f, rfl⟩ := hx
+  exact hn1 _ (fun i => (f i).property)
 
 /-- A nil left ideal that is not left T-nilpotent has an infinite chain starting at `1`. -/
 theorem hasChain_one_of_not (I : Ideal R) (hT : ¬ IsLeftTNilpotent I) :

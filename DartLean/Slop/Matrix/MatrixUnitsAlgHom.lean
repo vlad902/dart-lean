@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.Matrix.StdBasis
 public import Mathlib.LinearAlgebra.Basis.Bilinear
 public import Mathlib.Algebra.Algebra.Bilinear
+public import TauCeti.Data.Matrix.Lift
 
 @[expose] public section
 
@@ -61,13 +62,24 @@ theorem lin_one (u : n → n → S) : lin u (1 : Matrix n n k) = ∑ i, u i i :=
   rw [← Matrix.sum_single_one (m := n) (α := k), map_sum]
   simp [lin_single]
 
-/-- The algebra map `Mₙ(k) → S` of a unital system of matrix units. -/
+/-- A matrix-unit relation system summing to `1` is a TauCeti complete system of matrix units. -/
+theorem IsSys.toIsMatrixUnits {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
+    TauCeti.IsMatrixUnits u :=
+  ⟨hu, h1⟩
+
+/-- The algebra map `Mₙ(k) → S` of a unital system of matrix units, as TauCeti's matrix-algebra
+lift. -/
 noncomputable def algHom {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
     Matrix n n k →ₐ[k] S :=
-  AlgHom.ofLinearMap (lin u) (by rw [lin_one, h1]) (lin_mul hu)
+  (hu.toIsMatrixUnits h1).liftAlgHom k
+
+theorem algHom_eq_tc {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) :
+    algHom (k := k) hu h1 =
+      (⟨hu, h1⟩ : TauCeti.IsMatrixUnits u).liftAlgHom k := rfl
 
 theorem algHom_single {u : n → n → S} (hu : IsSys u) (h1 : ∑ i, u i i = 1) (i j : n) :
-    algHom hu h1 (Matrix.single i j (1 : k)) = u i j := lin_single u i j
+    algHom hu h1 (Matrix.single i j (1 : k)) = u i j := by
+  rw [algHom, TauCeti.IsMatrixUnits.liftAlgHom_single, one_smul]
 
 /-- The algebra map `Mₙ(k) × Mₘ(k) → S` of two orthogonal systems summing to `1`. -/
 noncomputable def algHomProd {u : n → n → S} {v : m → m → S} (hu : IsSys u) (hv : IsSys v)

@@ -387,7 +387,7 @@ theorem finite_integralClosure_of_exists_pow (hx0 : x ≠ 0)
   -- (3) the `y'`-adic expansion and (4) the complete Nakayama lemma (Stacks 031D)
   have hfinq : Module.Finite R (↥S ⧸ (Ideal.span {x} • ⊤ : Submodule R ↥S)) :=
     finite_quotient_of_span_sup_eq_top x y' Q hxy G hG
-  exact finite_of_isPrecomplete_of_isHausdorff (Ideal.span {x}) hfinq
+  exact Module.Finite.of_finite_quotient_smul_top (Ideal.span {x}) ↥S
 
 /-! ### Enlarging `L` so that `x` acquires a `Q`-th root -/
 

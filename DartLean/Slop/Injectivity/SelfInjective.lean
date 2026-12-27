@@ -205,21 +205,8 @@ ring the left and right annihilators of a finite generating family `v` coincide 
 `ann I`, so membership in `ann (ann I)` is exactly the hypothesis of that lemma. -/
 theorem annihilator_annihilator_of_fg (h : Module.Baer R R) {I : Ideal R} (hI : I.FG) :
     I.annihilator.annihilator = I := by
-  refine le_antisymm ?_ (le_annihilator_annihilator I)
-  obtain ⟨n, v, hv⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hI
-  intro x hx
-  rw [Submodule.mem_annihilator] at hx
-  have hle : ∀ y : R, (∀ i, y * v i = 0) → y * x = 0 := by
-    intro y hy
-    have hyann : y ∈ I.annihilator := by
-      rw [← hv, Submodule.mem_annihilator_span]
-      rintro ⟨_, i, rfl⟩
-      simpa [smul_eq_mul] using hy i
-    simpa [smul_eq_mul, mul_comm] using hx y hyann
-  obtain ⟨c, hc⟩ := exists_sum_of_leftAnn_le h.injective hle
-  rw [hc]
-  refine Submodule.sum_mem _ fun i _ => ?_
-  exact I.mul_mem_right _ (hv ▸ Submodule.subset_span (Set.mem_range_self i))
+  have : Module.Injective R R := Module.Baer.injective h
+  exact Ideal.annihilator_annihilator_of_fg I hI
 
 /-- Principal case of `annihilator_annihilator_of_fg`. -/
 theorem annihilator_annihilator_span_singleton (h : Module.Baer R R) (a : R) :

@@ -1,7 +1,7 @@
 module
 
 public import DartLean.Slop.Valuation.CoeffFiniteSubringDVR
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
 public import DartLean.Slop.CommutativeAlgebra.CompleteLocalDVR
 public import DartLean.Slop.RingTheorems.T_396
 
@@ -88,7 +88,7 @@ theorem exists_field (S : Finset ↥(coeffFiniteSubring (K := K) F)) :
 theorem henselian_powerSeries (E : Type v) [Field E] : HenselianLocalRing E⟦X⟧ := by
   have : IsAdicComplete (maximalIdeal E) E := by
     rw [maximalIdeal_eq_bot]; infer_instance
-  have : IsAdicComplete (maximalIdeal E⟦X⟧) E⟦X⟧ := isAdicComplete_maximalIdeal_powerSeries E
+  have : IsAdicComplete (maximalIdeal E⟦X⟧) E⟦X⟧ := inferInstance
   obtain ⟨_, h⟩ := T_396 (P_143_of_isAdicComplete E⟦X⟧)
   exact h
 

@@ -2,6 +2,7 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.InvariantBasisNumber
 public import DartLean.Slop.FreeAlgebra.FreeAlgebraWords
+public import TauCeti.LinearAlgebra.InvariantBasisNumber
 
 @[expose] public section
 
@@ -34,11 +35,8 @@ namespace DartLean
 /-- **The rank condition transfers backwards along an arbitrary ring homomorphism** (map the
 matrices of `rankCondition_iff_matrix` entrywise). -/
 theorem rankCondition_of_ringHom {R S : Type*} [Ring R] [Ring S] [RankCondition S]
-    (f : R →+* S) : RankCondition R := by
-  rw [rankCondition_iff_matrix]
-  intro n m A B hBA
-  refine (rankCondition_iff_matrix (R := S)).mp ‹_› n m (A.map f) (B.map f) ?_
-  rw [← Matrix.map_mul, hBA, Matrix.map_one f (map_zero f) (map_one f)]
+    (f : R →+* S) : RankCondition R :=
+  RankCondition.of_ringHom f
 
 /-- The free algebra over a field satisfies the rank condition (augmentation to `K`). -/
 theorem FA.rankCondition_fa {K σ : Type*} [Field K] : RankCondition (FA K σ) :=

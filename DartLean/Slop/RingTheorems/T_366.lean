@@ -36,8 +36,8 @@ formal fibres of `R` geometrically regular, hence regular, hence *normal*; `R �
 All of that is packaged as `DartLean.isNormalRing_localCompletion` in
 `DartLean/Slop/CommutativeAlgebra/NormalAscent.lean`, and the whole chain is closed: `IsNoetherianRing R̂` comes from
 mathlib PR #38331, flatness from `AdicCompletion.flat_of_isNoetherian`, "regular ⟹ normal" from
-`IsRegularLocalRing.isIntegrallyClosed` (itself unlocked by this repo's Auslander–Buchsbaum
-theorem `T_316`, `DartLean/Slop/CommutativeAlgebra/RegularLocalUFD.lean`), and the fibre criterion from
+`IsRegularLocalRing.isIntegrallyClosed` (unlocked by `T_316` / TauCeti's Auslander–Buchsbaum
+theorem `TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`), and the fibre criterion from
 `DartLean/Slop/Excellence/NormalFiberCriterion.lean`, which proves Stacks 0C22 in full generality without
 Serre's criterion, `(Rk)`/`(Sk)` or depth theory.
 

@@ -21,7 +21,7 @@ japonais*, Bull. Soc. Math. France **103** (1975) 103–111, **Proposition 2.1**
   - `C ⧸ 𝔟C` is finite by the previous lemma;
   - `𝔟C ≤ Jac(C)`, since maximal ideals of `C` contract to maximal ideals of `B`, so `C` is
     `𝔟`-adically Hausdorff by Krull's intersection theorem;
-  - complete Nakayama (`finite_of_isPrecomplete_of_isHausdorff`, Stacks
+  - complete Nakayama (`Module.Finite.of_finite_quotient_smul_top`, Stacks
     [031D](https://stacks.math.columbia.edu/tag/031D)) finishes.
 
 Marot applies this with `C = A'` the integral closure of a complete Noetherian domain `A` in a
@@ -174,12 +174,13 @@ theorem finite_of_isPrecomplete_of_forall_isPrime [IsNoetherianRing C] [Algebra.
   have hhausC : IsHausdorff (𝔟.map (algebraMap B C)) C :=
     IsHausdorff.of_le_jacobson _ C ((map_le_jacobson_of_isIntegral 𝔟 hjac).trans Ideal.jacobson_bot.le)
   have : IsHausdorff 𝔟 C := IsHausdorff.map_algebraMap_iff.mp hhausC
-  refine finite_of_isPrecomplete_of_isHausdorff 𝔟 ?_
   have heq : (𝔟 • ⊤ : Submodule B C) = (𝔟.map (algebraMap B C)).restrictScalars B :=
     Ideal.smul_top_eq_map 𝔟
-  rw [heq]
-  exact Module.Finite.equiv
-    (Submodule.Quotient.restrictScalarsEquiv B (𝔟.map (algebraMap B C))).symm
+  have hfinquot : Module.Finite B (C ⧸ (𝔟 • ⊤ : Submodule B C)) := by
+    rw [heq]
+    exact Module.Finite.equiv
+      (Submodule.Quotient.restrictScalarsEquiv B (𝔟.map (algebraMap B C))).symm
+  exact Module.Finite.of_finite_quotient_smul_top 𝔟 C
 
 end Complete
 

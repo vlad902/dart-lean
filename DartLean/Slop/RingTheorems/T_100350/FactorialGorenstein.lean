@@ -1,7 +1,8 @@
 module
 
 public import DartLean.Slop.Completion.CohenFiniteSubring
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
+public import MathlibPRs.PR29533.RingTheory.CohenMacaulay.Maximal
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 public import MathlibPRs.PR33380.RingTheory.Gorenstein.CohenMacaulay
 
@@ -16,7 +17,7 @@ no canonical-module theory, working directly with `ω = Hom_A(R, A)`.
 
 Proof route:
 * Cohen's structure theorem (`exists_isRegularLocalRing_injective_finite`) makes `R` finite over
-  a regular local ring `A`, which is a UFD (`uniqueFactorizationMonoid_of_isRegularLocalRing`).
+  a regular local ring `A`, which is a UFD (`TauCeti.IsRegularLocalRing.uniqueFactorizationMonoid`).
 * `R` is maximal Cohen–Macaulay over `A`, hence free
   (`free_of_isMaximalCohenMacaulay_of_isRegularLocalRing`); a regular system of parameters of
   `A` is `R`-regular.
@@ -507,7 +508,7 @@ theorem isGorensteinLocalRing_of_ufd (R : Type u) [CommRing R] [IsCohenMacaulayL
   have : IsLocalHom (algebraMap A R) := isLocalHom_of_finite F hfin
   have : Algebra.IsIntegral A R := inferInstance
   have : FaithfulSMul A R := (faithfulSMul_iff_algebraMap_injective A R).mpr hinj
-  have : UniqueFactorizationMonoid A := uniqueFactorizationMonoid_of_isRegularLocalRing A
+  have : UniqueFactorizationMonoid A := inferInstance
   have : IsIntegrallyClosed A := UniqueFactorizationMonoid.instIsIntegrallyClosed
   -- `dim R = dim A`
   have hdimle : ringKrullDim R ≤ ringKrullDim A := TauCeti.ringKrullDim_le_of_isIntegral

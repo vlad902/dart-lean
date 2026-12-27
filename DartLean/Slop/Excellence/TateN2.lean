@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Excellence.N2Japanese
 public import DartLean.Slop.CommutativeAlgebra.TateCore
-public import DartLean.Slop.CommutativeAlgebra.RegularLocalUFD
+public import TauCeti.RingTheory.RegularLocalRing.UniqueFactorization
 
 @[expose] public section
 
@@ -100,8 +100,7 @@ theorem isN2_powerSeries {A : Type u} [CommRing A] [IsRegularLocalRing A] (h : I
   have hdomA : IsDomain A := isDomain_of_isRegularLocalRing A
   have hreg : IsRegularLocalRing (PowerSeries A) := inferInstance
   have hdom : IsDomain (PowerSeries A) := isDomain_of_isRegularLocalRing _
-  have huf : UniqueFactorizationMonoid (PowerSeries A) :=
-    uniqueFactorizationMonoid_of_isRegularLocalRing (PowerSeries A)
+  have huf : UniqueFactorizationMonoid (PowerSeries A) := inferInstance
   have hic : IsIntegrallyClosed (PowerSeries A) := inferInstance
   have hq : IsDomain (PowerSeries A ⧸ Ideal.span {(X : PowerSeries A)}) :=
     (quotientSpanXEquiv A).toMulEquiv.isDomain A

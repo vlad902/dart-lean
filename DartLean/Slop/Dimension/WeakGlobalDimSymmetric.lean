@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Dimension.WeakGlobalDimFGIdeals
+public import DartLean.Slop.TauCetiBridge.Flat
 
 @[expose] public section
 
@@ -251,46 +252,20 @@ theorem ext_rightDual_eq_zero_of_hasFlatDimensionLT (k : ℕ) :
       (ext_rightDual_eq_zero_of_isFlat (k + 1) hF M _) (show 1 + (k + 1) = k + 1 + 1 by omega)
     rw [← hx₁, ih _ hK M x₁, Abelian.Ext.comp_zero]
 
-/-- **`wgd Sᵐᵒᵖ ≤ n` implies `wgd S ≤ n`.** -/
-theorem weakGlobalDim_le_of_op_le (n : ℕ) (h : weakGlobalDim Sᵐᵒᵖ ≤ n) :
-    weakGlobalDim S ≤ n := by
-  rw [weakGlobalDim_le_natCast_iff] at h ⊢
-  exact fun M ↦ WeakGlobalDimFG.hasFlatDimensionLT_of_ext n M fun _ _ e ↦
-    ext_rightDual_eq_zero_of_hasFlatDimensionLT n _ (h _) M e
-
-theorem weakGlobalDim_eq_bot_of_subsingleton [Subsingleton S] : weakGlobalDim S = ⊥ :=
-  iSup_eq_bot.mpr fun M ↦ by
-    have : Subsingleton M := Module.subsingleton S M
-    exact (flatDimension_eq_bot_iff M).mpr (ModuleCat.isZero_of_subsingleton _)
-
-theorem subsingleton_of_weakGlobalDim_eq_bot (h : weakGlobalDim S = ⊥) : Subsingleton S := by
-  have h0 : flatDimension (ModuleCat.of S S) = ⊥ :=
-    le_bot_iff.mp (h ▸ le_iSup (fun M : ModuleCat.{u} S ↦ flatDimension M) _)
-  exact ModuleCat.isZero_iff_subsingleton.mp ((flatDimension_eq_bot_iff _).mp h0)
-
-theorem weakGlobalDim_le_weakGlobalDim_op : weakGlobalDim S ≤ weakGlobalDim Sᵐᵒᵖ := by
-  refine le_of_forall_natCast_le_withBot (fun h ↦ ?_) (fun n hn ↦ weakGlobalDim_le_of_op_le n hn)
-  have : Subsingleton Sᵐᵒᵖ := subsingleton_of_weakGlobalDim_eq_bot h
-  have : Subsingleton S := MulOpposite.opEquiv.subsingleton
-  exact weakGlobalDim_eq_bot_of_subsingleton
-
 end Symm
 
 end WeakGlobalDimSymm
 
-open WeakGlobalDimSymm in
-/-- **Weak global dimension is left–right symmetric** for an arbitrary ring (Lam, *Lectures on
-Modules and Rings*, (5.59) ff.): `w.gl.dim Rᵐᵒᵖ = w.gl.dim R`. -/
+/-- **Weak global dimension is left–right symmetric** for an arbitrary ring. -/
 theorem weakGlobalDim_op_eq_weakGlobalDim (R : Type u) [Ring R] :
-    weakGlobalDim Rᵐᵒᵖ = weakGlobalDim R :=
-  le_antisymm ((weakGlobalDim_le_weakGlobalDim_op (S := Rᵐᵒᵖ)).trans
-    (weakGlobalDim_eq_of_ringEquiv (RingEquiv.opOp R).symm).le)
-    weakGlobalDim_le_weakGlobalDim_op
+    weakGlobalDim Rᵐᵒᵖ = weakGlobalDim R := by
+  rw [weakGlobalDim_eq_tauCeti Rᵐᵒᵖ, weakGlobalDim_eq_tauCeti R]
+  exact TauCeti.weakGlobalDimension_mulOpposite R
 
-/-- **The weak global dimension is at most the right global dimension** (Lam, *Lectures on Modules
-and Rings*, (5.59)): `w.gl.dim R ≤ r.gl.dim R`. -/
+/-- **The weak global dimension is at most the right global dimension**. -/
 theorem weakGlobalDim_le_globalDimension_op (R : Type u) [Ring R] :
-    weakGlobalDim R ≤ globalDimension.{u} Rᵐᵒᵖ :=
-  (weakGlobalDim_op_eq_weakGlobalDim R).symm.le.trans (weakGlobalDim_le_globalDimension Rᵐᵒᵖ)
+    weakGlobalDim R ≤ globalDimension.{u} Rᵐᵒᵖ := by
+  rw [weakGlobalDim_eq_tauCeti R, ← tauCeti_globalDimension_eq Rᵐᵒᵖ]
+  exact TauCeti.weakGlobalDimension_le_globalDimension_mulOpposite R
 
 end DartLean

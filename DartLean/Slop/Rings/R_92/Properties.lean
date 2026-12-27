@@ -4,7 +4,7 @@ public import DartLean.Slop.Rings.R_91.P_114
 public import DartLean.Slop.Rings.R_92.PowerSeries
 public import DartLean.RingProperties.P_116.Def
 public import DartLean.Slop.Rings.R_91.P_111
-public import DartLean.Slop.PowerSeries.PowerSeriesDerivation
+public import TauCeti.RingTheory.PowerSeries.Derivation.MapCoeffs
 public import DartLean.Slop.RingProperties.P_136.Meta
 public import DartLean.Slop.Framework.RingRelationMeta
 public import DartLean.Slop.CommutativeAlgebra.WeakJacobianGlobal
@@ -126,7 +126,7 @@ excellent by **Matsumura, *Commutative Algebra*, Theorem 102** and the Remark on
 * every residue field `S ⧸ M` is finite over `ℝ`: `T ∈ M` (`X_mem_of_isMaximal`), so `S ⧸ M` is a
   quotient of `ℝ[x, y]`, and Zariski's lemma applies;
 * `dim S = dim ℝ[x, y] + 1 = 3` (`PowerSeries.ringKrullDim_of_isNoetherianRing`);
-* the derivations `∂/∂x`, `∂/∂y` (coefficientwise, `PowerSeries.mapDerivation`) and `d/dT` kill `ℝ`
+* the derivations `∂/∂x`, `∂/∂y` (coefficientwise, `Derivation.mapCoeffsPowerSeries`) and `d/dT` kill `ℝ`
   and are dual to `x, y, T`.
 
 Excellence passes to quotients (`MP_4_P_136`). This cell was open in DART's `RING_000092` row. -/
@@ -165,8 +165,8 @@ private theorem toIntDerivation_apply {R : Type*} [CommSemiring R] [Algebra R S9
 /-- **Matsumura, Remark on p. 287**: `ℝ[x, y]⟦T⟧` is excellent. -/
 theorem P_136_powerSeries_mvPolynomial_fin_two_real : P_136 S92 := by
   let δ : Fin 3 → Derivation ℤ S92 S92 := ![
-    toIntDerivation (PowerSeries.mapDerivation (MvPolynomial.pderiv 0)),
-    toIntDerivation (PowerSeries.mapDerivation (MvPolynomial.pderiv 1)),
+    toIntDerivation (Derivation.mapCoeffsPowerSeries (MvPolynomial.pderiv 0)),
+    toIntDerivation (Derivation.mapCoeffsPowerSeries (MvPolynomial.pderiv 1)),
     toIntDerivation (PowerSeries.derivative (R := MvPolynomial (Fin 2) ℝ))]
   let x : Fin 3 → S92 := ![PowerSeries.C (MvPolynomial.X 0), PowerSeries.C (MvPolynomial.X 1),
     PowerSeries.X]

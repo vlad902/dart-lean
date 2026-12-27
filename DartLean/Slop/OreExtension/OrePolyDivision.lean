@@ -1,6 +1,8 @@
 module
 
 public import DartLean.Slop.OreExtension.OrePolyDegree
+public import DartLean.Slop.TauCetiBridge.OreExtension
+public import Mathlib.RingTheory.PrincipalIdealDomain
 public import Mathlib.RingTheory.SimpleRing.Basic
 public import DartLean.Slop.Divisibility.PrincipalIdealOfLeftDiv
 
@@ -12,11 +14,36 @@ namespace DartLean
 
 General Ore-extension theory.  Every declaration here is stated for an arbitrary Ore extension
 `OrePoly δ`; the `RING_000118` corollaries are in `DartLean/Slop/Rings/R_118/LeftDivision.lean`.
--/
+Division and principality are proved via the TauCeti Ore-extension API through
+`OrePoly.equivOreExtension`. -/
 
 namespace OrePoly
 
 variable {K : Type u} [DivisionRing K] {σ : K →+* K} (δ : OreDerivation K σ)
+
+/-- **Left division with remainder in `K[t; σ, δ]`** (Rowen, *Ring Theory I*, Prop. 1.6.21).
+
+For `g ≠ 0` and any `f` there are `q, r` with `f = q * g + r` and either `r = 0` or
+`deg r < deg g`.  Note the quotient stands on the **left**, which is the side that works: the
+mirror statement `f = g * q + r` requires `σ` to be surjective. -/
+theorem exists_leftDiv {g : OrePoly δ} (hg : g ≠ 0) (f : OrePoly δ) :
+    ∃ q r : OrePoly δ, f = q * g + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) := by
+  let e := equivOreExtension δ
+  have hg' : IsUnit (e g).leadingCoeff := by
+    rw [leadingCoeff_equivOreExtension]
+    exact isUnit_iff_ne_zero.mpr (leadingCoeff_ne_zero δ hg)
+  obtain ⟨⟨q, r⟩, hqr, -⟩ :=
+    TauCeti.OreExtension.existsUnique_eq_mul_left_add_of_isUnit_leadingCoeff
+      (σ := σ.toIntAlgHom) (δ := δ.toSigmaDerivation) hg' (e f)
+  refine ⟨e.symm q, e.symm r, ?_, ?_⟩
+  · apply e.injective
+    rw [map_add, map_mul, e.apply_symm_apply, e.apply_symm_apply, hqr.1]
+  · rcases hqr.2 with hr | hr
+    · exact Or.inl (by simpa using congrArg e.symm hr)
+    · refine Or.inr ?_
+      rw [← natDegree_equivOreExtension δ (e.symm r),
+        ← natDegree_equivOreExtension δ g, e.apply_symm_apply]
+      exact hr
 
 /-- **One step of the left division algorithm** (Proposition 3).
 
@@ -31,60 +58,24 @@ leading coefficient of a product (`OrePoly.leadingCoeff_mul`). -/
 theorem exists_leftDiv_step {f g : OrePoly δ} (hf : f ≠ 0) (hg : g ≠ 0)
     (hle : natDegree δ g ≤ natDegree δ f) :
     ∃ q : OrePoly δ, f - q * g = 0 ∨ natDegree δ (f - q * g) < natDegree δ f := by
-  have hinj : Function.Injective σ := σ.injective
-  have hb : (⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g) ≠ 0 :=
-    iterate_ne_zero hinj _ (leadingCoeff_ne_zero δ hg)
-  have hc : leadingCoeff δ f *
-      ((⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g))⁻¹ ≠ 0 :=
-    mul_ne_zero (leadingCoeff_ne_zero δ hf) (inv_ne_zero hb)
-  refine ⟨monomial δ (natDegree δ f - natDegree δ g) (leadingCoeff δ f *
-    ((⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g))⁻¹), ?_⟩
-  have hdeg : natDegree δ (monomial δ (natDegree δ f - natDegree δ g) (leadingCoeff δ f *
-      ((⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g))⁻¹) * g) = natDegree δ f := by
-    rw [natDegree_monomial_mul δ hinj _ hc hg]; omega
-  have hlc : leadingCoeff δ (monomial δ (natDegree δ f - natDegree δ g) (leadingCoeff δ f *
-      ((⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g))⁻¹) * g) = leadingCoeff δ f := by
-    rw [leadingCoeff_monomial_mul δ hinj _ hc hg, inv_mul_cancel_right₀ hb]
-  by_cases hz : f - monomial δ (natDegree δ f - natDegree δ g) (leadingCoeff δ f *
-      ((⇑σ)^[natDegree δ f - natDegree δ g] (leadingCoeff δ g))⁻¹) * g = 0
-  · exact Or.inl hz
-  · exact Or.inr (natDegree_sub_lt_of_leadingCoeff_eq δ hdeg hlc hz)
-
-/-- **Left division with remainder in `K[t; σ, δ]`** (Rowen, *Ring Theory I*, Prop. 1.6.21).
-
-For `g ≠ 0` and any `f` there are `q, r` with `f = q * g + r` and either `r = 0` or
-`deg r < deg g`.  Note the quotient stands on the **left**, which is the side that works: the
-mirror statement `f = g * q + r` requires `σ` to be surjective.
-
-Proved by strong induction on `deg f`, each step being `exists_leftDiv_step`. -/
-theorem exists_leftDiv {g : OrePoly δ} (hg : g ≠ 0) (f : OrePoly δ) :
-    ∃ q r : OrePoly δ, f = q * g + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) := by
-  suffices H : ∀ n : ℕ, ∀ f : OrePoly δ, natDegree δ f = n →
-      ∃ q r : OrePoly δ, f = q * g + r ∧ (r = 0 ∨ natDegree δ r < natDegree δ g) from
-    H _ f rfl
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    intro f hfn
-    by_cases hlt : natDegree δ f < natDegree δ g
-    · exact ⟨0, f, by rw [zero_mul, zero_add], Or.inr hlt⟩
-    by_cases hf0 : f = 0
-    · exact ⟨0, 0, by rw [hf0, zero_mul, zero_add], Or.inl rfl⟩
-    obtain ⟨q₀, hq₀⟩ := exists_leftDiv_step δ hf0 hg (not_lt.mp hlt)
-    rcases hq₀ with hq₀ | hq₀
-    · exact ⟨q₀, 0, by rw [add_zero, ← sub_eq_zero]; exact hq₀, Or.inl rfl⟩
-    · obtain ⟨q, r, hqr, hr⟩ := ih (natDegree δ (f - q₀ * g)) (hfn ▸ hq₀) _ rfl
-      exact ⟨q₀ + q, r, by rw [add_mul, add_assoc, ← hqr]; abel, hr⟩
+  have _ := hf
+  obtain ⟨q, r, hqr, hr⟩ := exists_leftDiv δ hg f
+  refine ⟨q, ?_⟩
+  by_cases hr0 : r = 0
+  · exact Or.inl (by rw [hqr, hr0, add_zero, sub_self])
+  · refine Or.inr ?_
+    rw [show f - q * g = r by rw [hqr]; abel]
+    exact lt_of_lt_of_le (hr.resolve_left hr0) hle
 
 /-- **`K[t; σ, δ]` is a left principal ideal ring** for any division ring `K`, any endomorphism
 `σ` and any `σ`-derivation `δ`.
 
 Mathlib's `Ideal R` is `Submodule R R`, i.e. the lattice of *left* ideals, so
-`IsPrincipalIdealRing` is the left-handed statement; a nonzero left ideal is generated by any of
-its elements of least degree, by `exists_leftDiv`.  Combined with `isDomain_of_injective` this is
-Rowen's Prop. 1.6.21: `K[t; σ, δ]` is a principal left ideal domain. -/
+`IsPrincipalIdealRing` is the left-handed statement.  It follows from TauCeti's instance for
+`OreExtension` along `OrePoly.equivOreExtension`. -/
 theorem isPrincipalIdealRing : IsPrincipalIdealRing (OrePoly δ) :=
-  isPrincipalIdealRing_of_leftDiv (natDegree δ) fun _ hg f => exists_leftDiv δ hg f
+  IsPrincipalIdealRing.of_surjective (equivOreExtension δ).symm
+    (equivOreExtension δ).symm.surjective
 
 end OrePoly
 

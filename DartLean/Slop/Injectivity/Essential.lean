@@ -179,11 +179,8 @@ isomorphism of submodule lattices, in particular along the one induced by a ring
 (`RingEquiv.idealComapOrderIso`) or a linear equivalence (`Submodule.orderIsoMapComap`). -/
 theorem IsEssential.orderIso {R' : Type*} [Ring R'] {M' : Type*} [AddCommGroup M'] [Module R' M']
     {N : Submodule R M} (h : IsEssential N) (e : Submodule R M ≃o Submodule R' M') :
-    IsEssential (e N) := by
-  intro K hK hc
-  refine h (e.symm K) (fun hcon => hK ?_) (e.injective ?_)
-  · simpa using congrArg e hcon
-  · rw [e.map_inf, e.apply_symm_apply, hc, map_bot]
+    IsEssential (e N) :=
+  ((OrderIso.isEssential_iff e N).mpr h.to_tc).to_dartLean
 
 /-- A finite (binary) intersection of essential submodules is essential. -/
 theorem essential_inf {N₁ N₂ : Submodule R M}

@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Rings.R_149.P_23
 public import DartLean.Slop.Framework.UnitsConstructions
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.MvPowerSeries.Ideal.LocalOrder
 public import DartLean.Slop.Rings.R_149.KillX
 public import DartLean.Slop.Radicals.FiniteRingData
 public import DartLean.Slop.Annihilators.UnitsZeroDivisorsLemmas
@@ -28,12 +28,12 @@ theorem R_149_socle_eq (prm : R_149.Param.{u}) : Ring.socle (R_149 prm) = Ideal.
 
 /-- **DART's `SUBSET_000010` for `RING_000149`**: the unique maximal ideal of
 `k[[x, y]]/(x², xy)` is `(x, y)` — the image of the maximal ideal `(X₀, X₁)` of `k[[x, y]]`
-(`maximalIdeal_mvPowerSeries_of_field`). -/
+(`MvPowerSeries.maximalIdeal_eq_span_range_X`). -/
 @[dart_ring_fact]
 theorem R_149_maximalIdeal_eq (prm : R_149.Param.{u}) :
     IsLocalRing.maximalIdeal (R_149 prm) = Ideal.span {x_149 prm, y_149 prm} := by
   rw [← IsLocalRing.map_maximalIdeal_of_surjective (π_149 prm) (π_149_surjective prm),
-    maximalIdeal_mvPowerSeries_of_field, Ideal.map_span]
+    MvPowerSeries.maximalIdeal_eq_span_range_X, Ideal.map_span]
   congr 1
   ext z
   simp only [Set.mem_image, Set.mem_range, Set.mem_insert_iff, Set.mem_singleton_iff]

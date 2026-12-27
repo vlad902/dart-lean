@@ -2,7 +2,7 @@ module
 
 public import DartLean.Slop.Radicals.TopSimpleRefutations
 public import DartLean.Slop.Products.PiDomainFamilyProducts
-public import DartLean.Slop.Completion.MvPowerSeriesComplete
+public import TauCeti.RingTheory.PowerSeries.Adic.Complete
 public import DartLean.Slop.CommutativeAlgebra.CompleteLocalDVR
 public import DartLean.Slop.CommutativeAlgebra.NormalAscent
 public import DartLean.Slop.Framework.LocalFamilyProducts
@@ -192,7 +192,7 @@ theorem P_53_base : P_53.left B := T_133 (P_52_base B)
 end Base
 
 instance : IsAdicComplete (IsLocalRing.maximalIdeal NLBase.{u}) NLBase.{u} :=
-  isAdicComplete_maximalIdeal_powerSeries _
+  inferInstance
 
 
 theorem not_P_171_nlWitness : ¬ P_171.left NLWitness.{u} :=
@@ -220,7 +220,7 @@ instance : IsDomain NLWitness3.{u} :=
   IsLocalization.isDomain_localization (powers_le_nonZeroDivisors_of_noZeroDivisors nlS3_ne_zero)
 
 instance : IsAdicComplete (IsLocalRing.maximalIdeal NLBase3.{u}) NLBase3.{u} :=
-  isAdicComplete_maximalIdeal_powerSeries _
+  inferInstance
 
 theorem powers_nlS3_le : Submonoid.powers nlS3.{u} ≤
     (Submonoid.powers nlS.{u}).comap (constantCoeff : NLBase3.{u} →+* NLBase.{u}) := by

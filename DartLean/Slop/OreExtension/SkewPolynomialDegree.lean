@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.OreExtension.SkewPolynomialDomain
+public import DartLean.Slop.TauCetiBridge.OreExtension
 public import Mathlib.LinearAlgebra.Dimension.Constructions
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.OreLocalization.OreSet
@@ -230,6 +231,41 @@ theorem not_isUnit_X [Nontrivial R] (hφ : Function.Injective (φ : R →+* R)) 
 
 end NoZeroDivisors
 
+/-! ### Comparison with TauCeti's Ore extension -/
+
+/-- The bridge to TauCeti's Ore extension preserves the degree. -/
+@[simp] theorem natDegree_equivOreExtension (p : SkewPolynomial R) :
+    TauCeti.OreExtension.natDegree (equivOreExtension R p) = natDegree p := by
+  refine le_antisymm ?_ ?_
+  · rw [TauCeti.OreExtension.natDegree_le_iff]
+    intro i hi
+    rw [coeff_equivOreExtension]
+    exact coeff_eq_zero_of_natDegree_lt hi
+  · rw [natDegree_le_iff]
+    intro i hi
+    rw [← coeff_equivOreExtension]
+    exact TauCeti.OreExtension.coeff_eq_zero_of_natDegree_lt hi
+
+@[simp] theorem natDegree_equivOreExtension_symm
+    (p : TauCeti.OreExtension ((SkewPolynomial.φ : R →+* R).toIntAlgHom)
+      (0 : TauCeti.SigmaDerivation ((SkewPolynomial.φ : R →+* R).toIntAlgHom))) :
+    natDegree ((equivOreExtension R).symm p) = TauCeti.OreExtension.natDegree p := by
+  rw [← natDegree_equivOreExtension ((equivOreExtension R).symm p),
+    RingEquiv.apply_symm_apply]
+
+/-- The bridge to TauCeti's Ore extension preserves the leading coefficient. -/
+@[simp] theorem leadingCoeff_equivOreExtension (p : SkewPolynomial R) :
+    TauCeti.OreExtension.leadingCoeff (equivOreExtension R p) = leadingCoeff p := by
+  rw [TauCeti.OreExtension.leadingCoeff_def, leadingCoeff, natDegree_equivOreExtension,
+    coeff_equivOreExtension]
+
+@[simp] theorem leadingCoeff_equivOreExtension_symm
+    (p : TauCeti.OreExtension ((SkewPolynomial.φ : R →+* R).toIntAlgHom)
+      (0 : TauCeti.SigmaDerivation ((SkewPolynomial.φ : R →+* R).toIntAlgHom))) :
+    leadingCoeff ((equivOreExtension R).symm p) = TauCeti.OreExtension.leadingCoeff p := by
+  rw [← leadingCoeff_equivOreExtension ((equivOreExtension R).symm p),
+    RingEquiv.apply_symm_apply]
+
 end SkewPolynomial
 
 /-! ### The left division algorithm over a division ring -/
@@ -248,67 +284,41 @@ injectivity of `φ` is used (through `φ^k (leadingCoeff g) ≠ 0`). -/
 theorem exists_leftDiv (hφ : Function.Injective (φ : D →+* D)) {g : SkewPolynomial D} (hg : g ≠ 0)
     (p : SkewPolynomial D) :
     ∃ q r : SkewPolynomial D, p = q * g + r ∧ (r = 0 ∨ natDegree r < natDegree g) := by
-  classical
-  suffices H : ∀ (n : ℕ) (p : SkewPolynomial D), (p = 0 ∨ natDegree p < n) →
-      ∃ q r : SkewPolynomial D, p = q * g + r ∧ (r = 0 ∨ natDegree r < natDegree g) by
-    exact H (natDegree p + 1) p (Or.inr (Nat.lt_succ_self _))
-  intro n
-  induction n with
-  | zero =>
-    intro p hp
-    have hp0 : p = 0 := hp.resolve_right (by omega)
-    exact ⟨0, 0, by simp [hp0], Or.inl rfl⟩
-  | succ n ih =>
-    intro p hp
-    rcases eq_or_ne p 0 with rfl | hp0
-    · exact ⟨0, 0, by simp, Or.inl rfl⟩
-    by_cases hlt : natDegree p < natDegree g
-    · exact ⟨0, p, by simp, Or.inr hlt⟩
-    rw [not_lt] at hlt
-    set k : ℕ := natDegree p - natDegree g with hk
-    have hφg : (⇑(φ : D →+* D))^[k] (leadingCoeff g) ≠ 0 := fun h =>
-      leadingCoeff_ne_zero hg (hφ.iterate k (by simpa using h))
-    set c : D := leadingCoeff p * ((⇑(φ : D →+* D))^[k] (leadingCoeff g))⁻¹ with hc
-    set z : SkewPolynomial D := monomial k c with hz
-    have hzg_top : coeff (z * g) (natDegree p) = leadingCoeff p := by
-      rw [hz, show natDegree p = k + natDegree g by omega, coeff_monomial_mul_add, hc]
-      exact inv_mul_cancel_right₀ hφg _
-    have hzg_hi : ∀ m, natDegree p < m → coeff (z * g) m = 0 := fun m hm =>
-      coeff_eq_zero_of_natDegree_lt
-        (lt_of_le_of_lt (natDegree_monomial_mul_le k c g) (by omega))
-    set r₀ : SkewPolynomial D := p - z * g with hr₀
-    have hr₀coeff : ∀ m, natDegree p ≤ m → coeff r₀ m = 0 := by
-      intro m hm
-      rcases eq_or_lt_of_le hm with rfl | hm'
-      · rw [hr₀, coeff_sub, hzg_top]
-        exact sub_self _
-      · rw [hr₀, coeff_sub, hzg_hi m hm', coeff_eq_zero_of_natDegree_lt hm', sub_zero]
-    have hr₀deg : r₀ = 0 ∨ natDegree r₀ < n := by
-      rcases eq_or_ne r₀ 0 with h | h
-      · exact Or.inl h
-      · refine Or.inr (lt_of_lt_of_le (natDegree_lt_of_forall_coeff_eq_zero h hr₀coeff) ?_)
-        have := hp.resolve_left hp0
-        omega
-    obtain ⟨q, r, hqr, hr⟩ := ih r₀ hr₀deg
-    exact ⟨z + q, r, by rw [add_mul, add_assoc, ← hqr, hr₀]; abel, hr⟩
+  have _ := hφ
+  let e := equivOreExtension D
+  have hg' : IsUnit (e g).leadingCoeff := by
+    rw [leadingCoeff_equivOreExtension]
+    exact isUnit_iff_ne_zero.mpr (leadingCoeff_ne_zero hg)
+  obtain ⟨⟨q, r⟩, hqr, -⟩ :=
+    TauCeti.OreExtension.existsUnique_eq_mul_left_add_of_isUnit_leadingCoeff
+      (σ := (SkewPolynomial.φ : D →+* D).toIntAlgHom)
+      (δ := (0 : TauCeti.SigmaDerivation ((SkewPolynomial.φ : D →+* D).toIntAlgHom)))
+      hg' (e p)
+  refine ⟨e.symm q, e.symm r, ?_, ?_⟩
+  · apply e.injective
+    rw [map_add, map_mul, e.apply_symm_apply, e.apply_symm_apply, hqr.1]
+  · rcases hqr.2 with hr | hr
+    · exact Or.inl (by simpa using congrArg e.symm hr)
+    · refine Or.inr ?_
+      rw [← natDegree_equivOreExtension (e.symm r),
+        ← natDegree_equivOreExtension g, e.apply_symm_apply]
+      exact hr
 
-/-- `D[Y; φ]` is a left principal ideal ring for a division ring `D` and an injective twist `φ`.
-(Injectivity is automatic when `φ` is an automorphism, but Bergman's `α : r(X) ↦ r(X²)` is only
-an endomorphism.) -/
+/-- `D[Y; φ]` is a left principal ideal ring for a division ring `D`. The injectivity hypothesis
+is retained for compatibility; TauCeti's `IsPrincipalIdealRing` instance needs none. -/
 theorem isPrincipalIdealRing_of_injective (hφ : Function.Injective (φ : D →+* D)) :
-    IsPrincipalIdealRing (SkewPolynomial D) :=
-  isPrincipalIdealRing_of_leftDiv natDegree fun _g hg p => exists_leftDiv hφ hg p
+    IsPrincipalIdealRing (SkewPolynomial D) := by
+  have _ := hφ
+  infer_instance
 
 end SkewPolynomial
 
 /-! ### Bounded-degree submodules, and the left Ore condition over a field
 
 `𝔨[Y; σ]` satisfies the left Ore condition for `𝔨` a *field* and `σ` an *injective* (not
-necessarily surjective) endomorphism.  This is the classical degree/dimension-count argument: `degreeLE n` is the left
-`𝔨`-submodule of elements of `Y`-degree `≤ n`, of dimension `n+1`; for `r ≠ 0` of degree `a` and
-`s` a nonzero divisor of degree `b`, right multiplication by `r` (resp. `s`) embeds `degreeLE b`
-(resp. `degreeLE a`) into `degreeLE (a+b)`, and `(b+1)+(a+1) > (a+b)+1` forces the two images to
-meet nontrivially. -/
+necessarily surjective) endomorphism; the Ore condition is transferred from TauCeti's Ore-extension
+theory.  The bounded-degree submodule `degreeLE n` (the left `𝔨`-submodule of elements of
+`Y`-degree `≤ n`) remains available for dimension-counting arguments. -/
 
 namespace SkewPolynomial
 
@@ -461,76 +471,30 @@ theorem finrank_degreeLE (n : ℕ) : Module.finrank K (degreeLE (R := K) n) = n 
 noncomputable instance instModuleFiniteDegreeLE (n : ℕ) :
     Module.Finite K (degreeLE (R := K) n) := Module.Finite.equiv (degreeLEEquiv n)
 
-/-- **The left Ore condition for `K[Y; φ]`, `K` a field and `φ` an injective endomorphism.**
-
-For `r ≠ 0` of degree `a` and `s` a nonzero divisor of degree `b`, right multiplication by `r`
-(resp. `s`) linearly embeds the `(b+1)`- (resp. `(a+1)`-)dimensional `degreeLE b` (resp.
-`degreeLE a`) into the `(a+b+1)`-dimensional `degreeLE (a+b)`. Since `(b+1)+(a+1) > (a+b)+1`, the
-combined map out of the `(a+b+2)`-dimensional sum can't be injective, giving `f ∈ degreeLE b`,
-`g ∈ degreeLE a`, `f ≠ 0`, with `f*r = g*s`. -/
+/-- **The left Ore condition for `K[Y; φ]`, `K` a field and `φ` an injective endomorphism**,
+via TauCeti's left Ore condition for Ore extensions of left Ore domains. -/
 theorem exists_ore_of_injective (hφ : Function.Injective (φ : K →+* K))
     (r : SkewPolynomial K) (s : (SkewPolynomial K)⁰) :
     ∃ (r' : SkewPolynomial K) (s' : (SkewPolynomial K)⁰),
       (s' : SkewPolynomial K) * r = r' * (s : SkewPolynomial K) := by
-  have := isDomain_of_injective hφ
-  rcases eq_or_ne r 0 with rfl | hr0
-  · exact ⟨0, 1, by simp⟩
-  have hs0 : (s : SkewPolynomial K) ≠ 0 := nonZeroDivisors.ne_zero s.property
-  set a := natDegree r with ha
-  set b := natDegree (s : SkewPolynomial K) with hb
-  set L : (Fin (b + 1) ⊕ Fin (a + 1) → K) →ₗ[K] SkewPolynomial K :=
-    (rmul r).comp (toPoly b) ∘ₗ LinearMap.funLeft K K Sum.inl -
-      (rmul (s : SkewPolynomial K)).comp (toPoly a) ∘ₗ LinearMap.funLeft K K Sum.inr
-    with hLdef
-  have hLw : ∀ w : Fin (b + 1) ⊕ Fin (a + 1) → K, L w =
-      toPoly b (LinearMap.funLeft K K Sum.inl w) * r -
-        toPoly a (LinearMap.funLeft K K Sum.inr w) * (s : SkewPolynomial K) := by
-    intro w; simp [hLdef]
-  have hLmem : ∀ w, L w ∈ degreeLE (R := K) (a + b) := by
-    intro w
-    rw [hLw, mem_degreeLE]
-    have h1 : natDegree (toPoly b (LinearMap.funLeft K K Sum.inl w) * r) ≤ a + b := by
-      have := mem_degreeLE.mp (toPoly_mem_degreeLE b (LinearMap.funLeft K K Sum.inl w))
-      exact (natDegree_mul_le _ r).trans (by omega)
-    have h2 : natDegree (toPoly a (LinearMap.funLeft K K Sum.inr w) * (s : SkewPolynomial K))
-        ≤ a + b := by
-      have := mem_degreeLE.mp (toPoly_mem_degreeLE a (LinearMap.funLeft K K Sum.inr w))
-      exact (natDegree_mul_le _ (s : SkewPolynomial K)).trans (by omega)
-    exact (natDegree_sub_le _ _).trans (max_le h1 h2)
-  have hrange_le : LinearMap.range L ≤ degreeLE (R := K) (a + b) := by
-    rintro x ⟨w, rfl⟩; exact hLmem w
-  have hLninj : ¬ Function.Injective L := by
-    intro hinj
-    have h1 : Module.finrank K (LinearMap.range L) =
-        Module.finrank K (Fin (b + 1) ⊕ Fin (a + 1) → K) := LinearMap.finrank_range_of_inj hinj
-    have h2 : Module.finrank K (LinearMap.range L) ≤ Module.finrank K (degreeLE (R := K) (a + b)) :=
-      Submodule.finrank_mono hrange_le
-    rw [h1, finrank_degreeLE, Module.finrank_fintype_fun_eq_card K, Fintype.card_sum,
-      Fintype.card_fin, Fintype.card_fin] at h2
-    omega
-  rw [Function.not_injective_iff] at hLninj
-  obtain ⟨w1, w2, hw12, hne⟩ := hLninj
-  set w := w1 - w2 with hw
-  have hw0 : w ≠ 0 := sub_ne_zero.mpr hne
-  have hLw0 : L w = 0 := by rw [hw, map_sub, hw12, sub_self]
-  have heq : toPoly b (LinearMap.funLeft K K Sum.inl w) * r =
-      toPoly a (LinearMap.funLeft K K Sum.inr w) * (s : SkewPolynomial K) :=
-    sub_eq_zero.mp (hLw w ▸ hLw0)
-  set f := toPoly b (LinearMap.funLeft K K Sum.inl w) with hf
-  set g := toPoly a (LinearMap.funLeft K K Sum.inr w) with hg
-  have hf0 : f ≠ 0 := by
-    intro hf0
-    have hg0 : g = 0 := by
-      have : g * (s : SkewPolynomial K) = 0 := by rw [← heq, hf0, zero_mul]
-      exact (mul_eq_zero.mp this).resolve_right hs0
-    have hwl0 : LinearMap.funLeft K K Sum.inl w = 0 := toPoly_injective b (by rw [← hf, hf0, map_zero])
-    have hwr0 : LinearMap.funLeft K K Sum.inr w = 0 := toPoly_injective a (by rw [← hg, hg0, map_zero])
-    apply hw0
-    funext x
-    cases x with
-    | inl i => simpa [LinearMap.funLeft_apply] using congrFun hwl0 i
-    | inr i => simpa [LinearMap.funLeft_apply] using congrFun hwr0 i
-  exact ⟨g, ⟨f, mem_nonZeroDivisors_of_ne_zero hf0⟩, heq⟩
+  let e := equivOreExtension K
+  have hσ : Function.Injective
+      (((SkewPolynomial.φ : K →+* K).toIntAlgHom) : K → K) := by
+    intro a b h
+    exact hφ (by simpa using h)
+  have hs : e (s : SkewPolynomial K) ≠ 0 := by
+    intro h0
+    exact nonZeroDivisors.ne_zero s.property (e.injective (by simp [h0]))
+  obtain ⟨u, v, hu, huv⟩ :=
+    TauCeti.OreExtension.exists_mul_eq_mul
+      (σ := (SkewPolynomial.φ : K →+* K).toIntAlgHom)
+      (δ := (0 : TauCeti.SigmaDerivation ((SkewPolynomial.φ : K →+* K).toIntAlgHom)))
+      hσ (e r) hs
+  refine ⟨e.symm v, ⟨e.symm u, mem_nonZeroDivisors_of_ne_zero ?_⟩, ?_⟩
+  · intro h0
+    exact hu (by simpa using congrArg e h0)
+  · apply e.injective
+    simpa using huv
 
 /-- **`K[Y; φ]` satisfies the left Ore condition** for `K` a field and `φ` an injective
 endomorphism. -/
