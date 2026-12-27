@@ -795,7 +795,22 @@ theorem exists_transverseDomain [IsLocalRing A] (hJ : IsJ2 A)
           Ideal.Quotient.mk D (algebraMap A T a)
         rw [IsScalarTower.algebraMap_apply A B T]
       exact hmaps ▸ hh
-    rwa [hH] at hh'
+    let e : (T ⧸ Q.map (algebraMap B T)) ≃+* (T ⧸ H) :=
+      (Ideal.quotientEquivAlgOfEq T hH).toRingEquiv
+    have he : ∀ a : T, e (Ideal.Quotient.mk (Q.map (algebraMap B T)) a) =
+        Ideal.Quotient.mk H a := fun a => by
+      change Ideal.quotientEquivAlgOfEq T hH
+        (Ideal.Quotient.mk (Q.map (algebraMap B T)) a) = _
+      simp
+    have hrel : List.Forall₂
+        (fun (r : T ⧸ Q.map (algebraMap B T)) (s : T ⧸ H) =>
+          ∀ x : T ⧸ Q.map (algebraMap B T), e (r • x) = s • e x)
+        ((xs.map (algebraMap A T)).map (Ideal.Quotient.mk (Q.map (algebraMap B T))))
+        ((xs.map (algebraMap A T)).map (Ideal.Quotient.mk H)) := by
+      rw [List.forall₂_map_left_iff, List.forall₂_map_right_iff, List.forall₂_same]
+      intro a _ x
+      rw [smul_eq_mul, smul_eq_mul, map_mul, he a]
+    exact (e.toAddEquiv.isWeaklyRegular_congr hrel).mp hh'
   let zs := xs.map (algebraMap A T)
   have hzsm : ∀ z ∈ zs, z ∈ maximalIdeal T := by
     intro z hz

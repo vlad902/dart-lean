@@ -101,7 +101,7 @@ variable (k : Type v) (G : Type u) [Field k] [Group G]
 
 /-- The Frobenius form of a group algebra: the coefficient of the identity element. -/
 noncomputable def frobeniusForm : MonoidAlgebra k G →ₗ[k] k :=
-  (Finsupp.lapply (1 : G)).comp (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
+  (FunLike.evalLinearMap k (G →₀ k) (1 : G)).comp (MonoidAlgebra.coeffLinearEquiv k).toLinearMap
 
 @[simp] theorem frobeniusForm_apply (x : MonoidAlgebra k G) :
     frobeniusForm k G x = x.coeff 1 := rfl

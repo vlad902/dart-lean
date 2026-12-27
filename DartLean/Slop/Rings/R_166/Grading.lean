@@ -120,7 +120,7 @@ theorem coeff_sum_mul_x (F : Finset ℕ) (h : ℕ → FreeAlgebra ℤ ℕ) {m : 
     (w : FreeMonoid ℕ) :
     (e (∑ n ∈ F, h n * x n)).coeff (w * FreeMonoid.of m) = (e (h m)).coeff w := by
   classical
-  rw [map_sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single m]
+  rw [map_sum, MonoidAlgebra.coeff_sum, sum_apply, Finset.sum_eq_single m]
   · rw [show e (h m * x m) = e (h m) * e (x m) from map_mul e _ _, e_x,
       MonoidAlgebra.coeff_mul_single_mul, mul_one]
   · intro n _ hnm

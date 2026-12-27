@@ -80,7 +80,7 @@ theorem liftV_mem_sub (prm : R_80.Param.{u}) (v : Module.End (F_80 prm) (Y_80 pr
 
 /-- The `(n, n)` elementary matrix unit of `End_F(Y)`. -/
 noncomputable def eY (prm : R_80.Param.{u}) (n : ℕ) : Module.End (F_80 prm) (Y_80 prm) :=
-  (Finsupp.lsingle n).comp (Finsupp.lapply n)
+  (Finsupp.lsingle n).comp (FunLike.evalLinearMap (F_80 prm) (Y_80 prm) n)
 
 theorem eY_apply (prm : R_80.Param.{u}) (n : ℕ) (y : Y_80 prm) :
     eY prm n y = Finsupp.single n (y n) := rfl
@@ -92,7 +92,7 @@ theorem eY_mul (prm : R_80.Param.{u}) (i j : ℕ) :
   simp only [mul_apply_eq_comp, eY_apply, Finsupp.single_apply]
   by_cases h : i = j
   · simp [h, eY_apply]
-  · simp [h, Ne.symm h]
+  · simp [h]
 
 theorem eY_ne_zero (prm : R_80.Param.{u}) (n : ℕ) : eY prm n ≠ 0 := by
   intro h
@@ -100,7 +100,7 @@ theorem eY_ne_zero (prm : R_80.Param.{u}) (n : ℕ) : eY prm n ≠ 0 := by
   rw [eY_apply, Finsupp.single_eq_same] at h0
   have h1 : ((Finsupp.single n (1 : F_80 prm) : Y_80 prm)) n
       = (0 : Y_80 prm) n := congrArg (· n) h0
-  simp only [Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply] at h1
+  simp only [Finsupp.single_eq_same, FunLike.coe_zero, Pi.zero_apply] at h1
   exact one_ne_zero h1
 
 /-- The diagonal family, lifted into `R_80 prm`. -/

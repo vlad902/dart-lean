@@ -28,9 +28,9 @@ noncomputable def indW (W : Finset ℤ) : ℤ →₀ ℕ := ∑ u ∈ W, Finsupp
 
 theorem indW_apply (W : Finset ℤ) (z : ℤ) : indW W z = if z ∈ W then 1 else 0 := by
   classical
-  rw [indW, Finsupp.finsetSum_apply]
+  rw [indW, sum_apply]
   simp only [Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
 
 theorem progFree_indW {W : Finset ℤ} (hW : ProgressionFree (W : Set ℤ)) : ProgFree (indW W) :=
   progFree_of_support (W : Set ℤ) (fun i hi => by

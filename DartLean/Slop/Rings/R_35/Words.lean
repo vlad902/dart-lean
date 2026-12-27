@@ -92,9 +92,9 @@ theorem support_mul_wd_mul {M : List (Fin 8)} (hM0 : M ≠ []) (hM : Red M)
     rw [smul_mul_assoc, smul_mul_assoc, wd_append, mul_assoc]
   rw [hq, map_sum] at hZ
   have hZ' := Finsupp.mem_support_iff.1 hZ
-  rw [Finsupp.finsetSum_apply] at hZ'
+  rw [sum_apply] at hZ'
   obtain ⟨P, hP, hZP⟩ := Finset.exists_ne_zero_of_sum_ne_zero hZ'
-  rw [map_smul, Finsupp.smul_apply] at hZP
+  rw [map_smul, smul_apply] at hZP
   have hZP' : Z ∈ (psi (wd (P ++ M) * r)).support :=
     Finsupp.mem_support_iff.2 fun h0 => hZP (by rw [h0, smul_zero])
   have hPM : Red (P ++ M) :=

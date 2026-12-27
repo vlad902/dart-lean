@@ -24,7 +24,7 @@ theorem shiftR_pow_single (n : ℕ) :
 theorem aeval_shiftR_single (p : ℚ[X]) (m : ℕ) :
     (aeval shiftR p) (Finsupp.single 0 (1 : ℚ)) m = p.coeff m := by
   induction p using Polynomial.induction_on' with
-  | add p q hp hq => rw [map_add, LinearMap.add_apply, Finsupp.add_apply, hp, hq, coeff_add]
+  | add p q hp hq => rw [map_add, LinearMap.add_apply, add_apply, hp, hq, coeff_add]
   | monomial n c =>
     rw [aeval_monomial, mul_apply_eq_comp, shiftR_pow_single, coeff_monomial]
     simp [Module.algebraMap_end_apply, Finsupp.single_apply]

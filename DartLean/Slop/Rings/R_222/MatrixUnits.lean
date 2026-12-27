@@ -22,10 +22,10 @@ noncomputable def ekEnd (k : ℕ) (c : ℚ) : Module.End ℚ (ℕ →₀ ℚ) :=
 
 theorem ekEnd_apply (k : ℕ) (c : ℚ) (v : ℕ →₀ ℚ) (i : ℕ) :
     ekEnd k c v i = if i = k then v k * c else 0 := by
-  rw [ekEnd, rankOne_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+  rw [ekEnd, rankOne_apply, smul_apply, Finsupp.single_apply, smul_eq_mul]
   by_cases h : i = k
   · subst h; simp
-  · rw [ite_eq_right (Ne.symm h), ite_eq_right h, mul_zero]
+  · simp [h]
 
 theorem ekEnd_mem (k : ℕ) (c : ℚ) : ekEnd k c ∈ R_222Sub := by
   refine ⟨rankOne_mem_R_176Sub fun m hm => Finsupp.single_eq_of_ne' hm.ne, 0, k + 1,
@@ -48,14 +48,14 @@ theorem toEnd_algebraMap (q : ℚ) (v : ℕ →₀ ℚ) (i : ℕ) :
     R_222.toEnd (algebraMap ℚ R_222 q) v i = q * v i := by
   change (algebraMap ℚ (Module.End ℚ (ℕ →₀ ℚ)) q) v i = q * v i
   rw [Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-    Finsupp.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
 
 /-- **Row decomposition**: if all rows `≥ n` of `z` vanish then `z = ∑_{i<n} E_{ii} z`. -/
 theorem eq_sum_ek_mul (z : R_222) (n : ℕ) (hz : ∀ i, n ≤ i → ∀ v, R_222.toEnd z v i = 0) :
     z = ∑ i ∈ Finset.range n, ek i 1 * z := by
   classical
   refine R_222.toEnd_injective (LinearMap.ext fun v => Finsupp.ext fun j => ?_)
-  rw [map_sum, LinearMap.sum_apply, Finset.sum_apply']
+  rw [map_sum, LinearMap.sum_apply, sum_apply]
   simp_rw [map_mul, mul_apply_eq_comp, toEnd_ek, ekEnd_apply, mul_one]
   rw [Finset.sum_ite_eq]
   split_ifs with h

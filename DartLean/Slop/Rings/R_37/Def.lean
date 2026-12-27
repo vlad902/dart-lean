@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Analysis.Analytic.IsolatedZeros
 public import Mathlib.Analysis.Complex.CauchyIntegral
 public import DartLean.Attributes
 
@@ -78,8 +79,8 @@ instance : NoZeroDivisors R_37 := by
     intro z _
     have := congrArg (fun h : R_37 => (h : ℂ → ℂ) z) hfg
     simpa using this
-  rcases (R_37.analyticOnNhd f).eq_zero_or_eq_zero_of_mul_eq_zero (R_37.analyticOnNhd g) hz
-      isPreconnected_univ with h | h
+  rcases AnalyticOnNhd.eq_zero_or_eq_zero_of_mul_eq_zero
+      (R_37.analyticOnNhd f) (R_37.analyticOnNhd g) hz isPreconnected_univ with h | h
   · exact Or.inl (R_37.eq_zero_iff.mpr fun z => h z (Set.mem_univ z))
   · exact Or.inr (R_37.eq_zero_iff.mpr fun z => h z (Set.mem_univ z))
 

@@ -121,7 +121,7 @@ lemma cf_ι (m : ℕ) (s : S m) (n : ℤ) :
   classical
   induction s using SkewMonoidAlgebra.induction_on with
   | zero => simp
-  | add f g hf hg => rw [map_add, SkewLaurent.cf_add, hf, hg, coeff_add, Finsupp.add_apply,
+  | add f g hf hg => rw [map_add, SkewLaurent.cf_add, hf, hg, coeff_add, add_apply,
       map_add]
   | single g x =>
     rw [ι_single]
@@ -276,7 +276,7 @@ theorem w_notMem (m : ℕ) (hm : 0 < m) : w m ∉ Kr (2 * m) := by
   rw [TwoSidedIdeal.mem_ker, psi_w]
   intro h
   have h2 := congrArg (fun f : S (2 * m) => f.coeff (ofAdd (m : ℤ))) h
-  simp only [coeff_single, Finsupp.single_eq_same, coeff_zero, Finsupp.coe_zero,
+  simp only [coeff_single, Finsupp.single_eq_same, coeff_zero, FunLike.coe_zero,
     Pi.zero_apply, sub_eq_zero] at h2
   have := MvPolynomial.X_injective (σ := ZMod (2 * m)) (R := ℚ) h2
   rw [ZMod.natCast_eq_zero_iff] at this

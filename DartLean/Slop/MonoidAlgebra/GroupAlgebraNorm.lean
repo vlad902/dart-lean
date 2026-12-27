@@ -80,11 +80,11 @@ theorem coeff_normElt (h : G) : (normElt k G).coeff h = 1 := by
   classical
   have : (normElt k G).coeff h = ∑ g : G, (MonoidAlgebra.single g (1 : k)).coeff h := by
     rw [normElt, MonoidAlgebra.coeff_sum]
-    exact Finsupp.finsetSum_apply _ _ _
+    exact sum_apply (s := Finset.univ) (f := fun g => (MonoidAlgebra.single g (1 : k)).coeff) h
   rw [this, Finset.sum_eq_single h]
   · simp [MonoidAlgebra.coeff_single]
   · intro b _ hb
-    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right hb]
+    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hb)]
   · intro hc; simp at hc
 
 theorem normElt_ne_zero [Nontrivial k] : normElt k G ≠ 0 := by

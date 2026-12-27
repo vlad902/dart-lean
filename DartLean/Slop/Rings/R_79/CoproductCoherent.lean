@@ -187,7 +187,7 @@ theorem coefL_bas (w : List X) (i : ι) (v : α.Mono) :
     simp
   · rw [Module.Basis.coord_apply, Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right]
     intro hv
-    exact h' (by rw [hv])
+    exact h' (by rw [← hv])
   · exact absurd (h' ▸ v.property : α.Valid (w, i).1 (w, i).2) h
   · rfl
 
@@ -544,7 +544,7 @@ theorem inf_le_span [Finite X] [Finite J] {Ia Ib : Type*} [Finite Ia] [Finite Ib
     intro j u hu
     have hu' := Finsupp.mem_support_iff.1 hu
     simp only [top, Pi.sub_apply, map_sub, map_smul, Module.Basis.repr_self,
-      Finsupp.coe_sub, Pi.sub_apply, Finsupp.smul_apply, smul_eq_mul] at hu'
+      FunLike.coe_sub, Pi.sub_apply, smul_apply, smul_eq_mul] at hu'
     by_cases huw : u = w
     · subst huw; simp at hu'
     · rw [Finsupp.single_eq_of_ne huw] at hu'
@@ -877,8 +877,8 @@ theorem supp_sum_subset (F : Finset α.Mono) (c : α.Mono → k) :
   intro v hv
   by_contra hvF
   apply Finsupp.mem_support_iff.1 hv
-  simp only [map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
-    Finset.sum_apply, Finsupp.smul_apply, smul_eq_mul]
+  simp only [map_sum, map_smul, Module.Basis.repr_self, FunLike.coe_sum,
+    Finset.sum_apply, smul_apply, smul_eq_mul]
   exact Finset.sum_eq_zero fun u hu => by
     rw [Finsupp.single_eq_of_ne (fun h : v = u => hvF (by rw [h]; exact hu)), mul_zero]
 
@@ -951,7 +951,7 @@ theorem ν_sub {t : T} {u : α.Mono} (hu : u ∈ S.supp t) :
   have hs : S.supp (t - S.bas.repr t u • S.bas u) = (S.supp t).erase u := by
     ext v
     simp only [supp, Finsupp.mem_support_iff, map_sub, map_smul, Module.Basis.repr_self,
-      Finsupp.coe_sub, Pi.sub_apply, Finsupp.smul_apply, smul_eq_mul, Finset.mem_erase]
+      FunLike.coe_sub, Pi.sub_apply, smul_apply, smul_eq_mul, Finset.mem_erase]
     by_cases hvu : v = u
     · subst hvu; simp
     · rw [Finsupp.single_eq_of_ne hvu]; simp [hvu]

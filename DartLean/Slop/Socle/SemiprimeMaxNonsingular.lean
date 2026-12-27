@@ -274,10 +274,10 @@ theorem linearIndependent_wvec (b : ℕ → R) : LinearIndependent R (wvec b) :=
   have hsum : (Finsupp.linearCombination R (wvec b) g) n
       = ∑ i ∈ g.support, (g i • wvec b i) n := by
     simp only [Finsupp.linearCombination_apply, Finsupp.sum]
-    exact Finsupp.finsetSum_apply g.support (fun x => g x • wvec b x) n
+    exact sum_apply g.support (fun x => g x • wvec b x) n
   have hterm (i : ℕ) (hi : i ∈ g.support) (hne : i ≠ n) : (g i • wvec b i) n = 0 := by
     have hni : n < i := lt_of_le_of_ne (hmin i hi) (Ne.symm hne)
-    simp only [wvec, Finsupp.sub_apply, Finsupp.smul_apply, smul_eq_mul,
+    simp only [wvec, sub_apply, smul_apply, smul_eq_mul,
       Finsupp.single_eq_of_ne (by omega : (n : ℕ) ≠ i),
       Finsupp.single_eq_of_ne (by omega : (n : ℕ) ≠ i + 1), mul_zero, sub_zero]
   have hcoord : (Finsupp.linearCombination R (wvec b) g) n = g n := by

@@ -254,18 +254,18 @@ theorem projective_of_rowsFrom : Module.Projective R_222 K := by
     { toFun := fun y => Finsupp.onFinset (S y) (coef y) (hcoef y)
       map_add' := fun y z => by
         ext b
-        simp only [Finsupp.onFinset_apply, Finsupp.add_apply, coef, Submodule.coe_add, map_add,
-          Finsupp.add_apply, add_smul, Finset.sum_add_distrib]
+        simp only [Finsupp.onFinset_apply, add_apply, coef, Submodule.coe_add, map_add,
+          add_apply, add_smul, Finset.sum_add_distrib]
       map_smul' := fun r y => by
         ext b
-        simp only [Finsupp.onFinset_apply, Finsupp.smul_apply, RingHom.id_apply, smul_eq_mul,
+        simp only [Finsupp.onFinset_apply, smul_apply, RingHom.id_apply, smul_eq_mul,
           coef, Submodule.coe_smul]
         rw [Finset.mul_sum]
         have hrow : ∀ i, B.repr (rowL i (r * y)) b =
             ∑ m ∈ Finset.range n, e r i m * B.repr (rowL m y) b := by
           intro i
-          rw [rowL_mul (hK y y.property) r i, map_sum, Finsupp.finsetSum_apply]
-          simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+          rw [rowL_mul (hK y y.property) r i, map_sum, sum_apply]
+          simp only [map_smul, smul_apply, smul_eq_mul]
         simp only [hrow, Finset.sum_smul]
         rw [Finset.sum_comm]
         refine Finset.sum_congr rfl fun m hm => ?_

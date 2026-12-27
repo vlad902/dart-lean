@@ -168,7 +168,7 @@ theorem coe_toNormQuot (P : Ideal Â) [P.IsPrime] (hP : P ∈ minimalPrimes Â)
 theorem exists_eq_comap_toNormQuot (M : Ideal (integralClosure A K)) [hM : M.IsMaximal] :
     ∃ (P : Ideal Â) (_ : P.IsPrime) (hP : P ∈ minimalPrimes Â)
       (n : Ideal (integralClosure (Â ⧸ P) (FractionRing (Â ⧸ P)))), n.IsMaximal ∧
-      M = n.comap (toNormQuot P hP) := by
+      M = n.comap (toNormQuot P hP).toRingHom := by
   classical
   by_contra hcon
   push Not at hcon
@@ -180,7 +180,8 @@ theorem exists_eq_comap_toNormQuot (M : Ideal (integralClosure A K)) [hM : M.IsM
     finite_maximalSpectrum (Â ⧸ (P : Ideal Â)) (N P)
   have : Finite ι := inferInstance
   have := Fintype.ofFinite ι
-  let f : ι → Ideal (integralClosure A K) := fun i => i.2.asIdeal.comap (toNormQuot i.1.val i.1.property)
+  let f : ι → Ideal (integralClosure A K) :=
+    fun i => i.2.asIdeal.comap (toNormQuot i.1.val i.1.property).toRingHom
   have hfprime : ∀ i, (f i).IsPrime := fun i => Ideal.comap_isPrime _ _
   have hnot : ∀ i, ¬ M ≤ f i := fun i hle =>
     hcon i.1.val inferInstance i.1.property i.2.asIdeal i.2.isMaximal

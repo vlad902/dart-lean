@@ -40,7 +40,7 @@ theorem isAdicComplete_of_cofinal {I J : Ideal R} [IsAdicComplete I R] (hIJ : I 
     {k : ℕ} (hk : 1 ≤ k) (hJI : J ^ k ≤ I) : IsAdicComplete J R := by
   have hpow (n : ℕ) : J ^ (k * n) ≤ I ^ n := by
     rw [pow_mul]
-    exact pow_le_pow_left' hJI n
+    exact pow_le_pow_left hJI n
   refine { toIsHausdorff := ⟨?_⟩, toIsPrecomplete := ⟨?_⟩ }
   · intro x hx
     apply IsHausdorff.haus' (I := I) x
@@ -60,7 +60,7 @@ theorem isAdicComplete_of_cofinal {I J : Ideal R} [IsAdicComplete I R] (hIJ : I 
     have h₂ := hL n
     simp only [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] at h₁ h₂ ⊢
     rw [show f n - L = (f n - f (k * n)) + (f (k * n) - L) by abel]
-    exact Ideal.add_mem _ h₁ (pow_le_pow_left' hIJ n h₂)
+    exact Ideal.add_mem _ h₁ (pow_le_pow_left hIJ n h₂)
 
 section Birational
 

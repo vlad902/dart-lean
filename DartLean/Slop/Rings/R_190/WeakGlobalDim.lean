@@ -203,7 +203,7 @@ theorem Pi_apply (w : W190 prm) (ω : Idx190 prm) : Pi prm w ω = if (Sel prm) �
   induction w using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-    rw [map_add, Finsupp.add_apply, hf, hg, Finsupp.add_apply]
+    rw [map_add, add_apply, hf, hg, add_apply]
     split_ifs <;> simp
   | single i c =>
     rw [Pi_single]
@@ -215,7 +215,7 @@ theorem Pi_apply (w : W190 prm) (ω : Idx190 prm) : Pi prm w ω = if (Sel prm) �
         rw [Finsupp.single_apply]
         simp only [ite_eq_right_iff]
         rintro rfl; exact absurd hi hω
-    · simp only [hi, ↓reduceIte, Finsupp.coe_zero, Pi.zero_apply]
+    · simp only [hi, ↓reduceIte, FunLike.coe_zero, Pi.zero_apply]
       by_cases hω : Sel prm ω
       · simp only [hω, ↓reduceIte]
         rw [Finsupp.single_apply]

@@ -31,7 +31,7 @@ theorem shiftL_single (n : ℕ) (c : ℚ) :
 theorem shiftR_apply (v : ℕ →₀ ℚ) (k : ℕ) : shiftR v k = if k = 0 then 0 else v (k - 1) := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add v w hv hw => rw [map_add, Finsupp.add_apply, hv, hw, Finsupp.add_apply]; split_ifs <;> simp
+  | add v w hv hw => rw [map_add, add_apply, hv, hw, add_apply]; split_ifs <;> simp
   | single n c =>
     rw [DartLean.R_119.NF.shiftR_single]
     rcases k with _ | k <;> simp [Finsupp.single_apply]
@@ -39,7 +39,7 @@ theorem shiftR_apply (v : ℕ →₀ ℚ) (k : ℕ) : shiftR v k = if k = 0 then
 theorem shiftL_apply (v : ℕ →₀ ℚ) (k : ℕ) : shiftL v k = v (k + 1) := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add v w hv hw => rw [map_add, Finsupp.add_apply, hv, hw, Finsupp.add_apply]
+  | add v w hv hw => rw [map_add, add_apply, hv, hw, add_apply]
   | single n c =>
     rw [shiftL_single]
     rcases n with _ | n <;> simp [Finsupp.single_apply]
@@ -51,7 +51,7 @@ theorem one_add_shiftR_injective {v : ℕ →₀ ℚ} (h : v + shiftR v = 0) : v
   set m := v.support.min' hs
   have hm : v m ≠ 0 := Finsupp.mem_support_iff.mp (v.support.min'_mem hs)
   have h0 := congrArg (fun w => w m) h
-  simp only [Finsupp.add_apply, shiftR_apply, Finsupp.coe_zero, Pi.zero_apply] at h0
+  simp only [add_apply, shiftR_apply, FunLike.coe_zero, Pi.zero_apply] at h0
   split_ifs at h0 with hm0
   · simp [hm] at h0
   · have : v (m - 1) = 0 := by
@@ -68,7 +68,7 @@ theorem one_add_shiftL_injective {v : ℕ →₀ ℚ} (h : v + shiftL v = 0) : v
   set m := v.support.max' hs
   have hm : v m ≠ 0 := Finsupp.mem_support_iff.mp (v.support.max'_mem hs)
   have h0 := congrArg (fun w => w m) h
-  simp only [Finsupp.add_apply, shiftL_apply, Finsupp.coe_zero, Pi.zero_apply] at h0
+  simp only [add_apply, shiftL_apply, FunLike.coe_zero, Pi.zero_apply] at h0
   have : v (m + 1) = 0 := by
     by_contra hne
     have := v.support.le_max' _ (Finsupp.mem_support_iff.mpr hne)

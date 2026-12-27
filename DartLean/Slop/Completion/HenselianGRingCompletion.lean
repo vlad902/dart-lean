@@ -78,7 +78,8 @@ theorem isLocalRing_tensor [IsNoetherianRing D] [Nontrivial (localCompletion D �
       IsLocalRing.eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal
         (algebraMap Â B) (fun x => Algebra.IsIntegral.isIntegral x) M)
     refine ⟨Ideal.map_le_iff_le_comap.mpr h1.ge, Ideal.map_le_iff_le_comap.mpr ?_⟩
-    have hP : (M.comap (ι : E →+* B)).IsPrime := Ideal.comap_isPrime _ M
+    have hP : (M.comap (ι : E →+* B)).IsPrime :=
+      Ideal.comap_isPrime M (ι : E →+* B)
     have hD : (M.comap (ι : E →+* B)).comap (algebraMap D E) = maximalIdeal D := by
       rw [Ideal.comap_comap]
       have : (ι : E →+* B).comp (algebraMap D E) = (algebraMap Â B).comp (algebraMap D Â) := by

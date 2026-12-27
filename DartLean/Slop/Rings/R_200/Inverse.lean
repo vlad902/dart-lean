@@ -83,7 +83,7 @@ def mkFam2 {α : Type*} (m : ℕ) (f : ℕ × α → F⟦Γ⟧) (P : Set Γ) (hP
       have hle : exps p 0 ≤ exps (hP.isWF.min hPn) 0 := exps_zero_anti (hP.isWF.min_le hPn hp)
       change i ≤ _
       refine Nat.cast_le.1 (le_trans ?_ (Nat.le_ceil _))
-      rw [exps_add, Finsupp.add_apply, htd]
+      rw [exps_add, _root_.add_apply, htd]
       linarith
     · refine Set.finite_empty.subset fun ik hik => ?_
       obtain ⟨pb, hpb, -⟩ := h ik g hik
@@ -298,9 +298,9 @@ theorem twN_single_order {m : ℕ} {a : F⟦Γ⟧} (ha0 : a ≠ 0) :
       obtain ⟨p, hp, q, hq, rfl⟩ := Set.mem_add.1 hpq
       have h1 := hdec p hp q hq
       have h2 := Mset_nonneg ht
-      have ht0 : t = 0 := ((add_eq_zero_iff_of_nonneg h1 h2).1 he.symm).2
+      have ht0 : t = 0 := ((add_eq_zero_iff_of_nonneg_left h1 h2).1 he.symm).2
       rw [ht0] at htd
-      simp only [exps_zero, Finsupp.coe_zero, Pi.zero_apply, zero_add] at htd
+      simp only [exps_zero, FunLike.coe_zero, Pi.zero_apply, zero_add] at htd
       have : (i : ℚ) = 0 := by linarith
       exact hi (by exact_mod_cast this)
 

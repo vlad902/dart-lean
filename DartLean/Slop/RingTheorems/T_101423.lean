@@ -108,10 +108,10 @@ theorem eq_bot_of_rightSingular_smul_ideal (hR : IsLeftHereditaryRing R)
     have hx : x ∈ J • (⊤ : Submodule R L) := by rw [hL]; trivial
     refine Submodule.smul_induction_on hx (fun a ha y _ => ?_) (fun y z hy hz => ?_)
     · change (s (a • y)) i ∈ J
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [map_smul, smul_apply, smul_eq_mul]
       exact Ideal.mul_mem_right _ _ ha
     · change (s (y + z)) i ∈ J
-      rw [map_add, Finsupp.add_apply]
+      rw [map_add, add_apply]
       exact J.add_mem hy hz
   refine eq_bot_iff.mpr fun x hx => ?_
   let p : L := ⟨x, hx⟩
@@ -123,13 +123,13 @@ theorem eq_bot_of_rightSingular_smul_ideal (hR : IsLeftHereditaryRing R)
   have hX : X * (1 - A) = 0 := by
     rw [mul_sub, mul_one, sub_eq_zero]
     ext i j
-    let g : L →ₗ[R] R := (Finsupp.lapply j.val).comp s
+    let g : L →ₗ[R] R := (FunLike.evalLinearMap R (L →₀ R) j.val).comp s
     have hh := congrArg g hpc
     change (s p) j.val = ∑ q : ι, (s p) q.val * (s q.val) j.val
     rw [show (∑ q : ι, (s p) q.val * (s q.val) j.val) =
       ∑ q ∈ (s p).support, (s p) q * (s q) j.val from
         Finset.sum_coe_sort _ (fun q : L => (s p) q * (s q) j.val)]
-    simpa only [map_sum, map_smul, g, LinearMap.comp_apply, Finsupp.lapply_apply, smul_eq_mul]
+    simpa only [map_sum, map_smul, g, LinearMap.comp_apply, FunLike.evalLinearMap_apply, smul_eq_mul]
       using hh.symm
   have hX0 : X = 0 := eq_zero_of_mul_sub_one_singular (fun I _ => hR I) A X
     (fun i j => TwoSidedIdeal.mem_unop_iff.mp (TwoSidedIdeal.mem_asIdeal.mp (hcoord i.val j.val))) hX

@@ -78,7 +78,7 @@ theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul_of_cone [IsDomain D] [IsLocalRing 
   refine hcone 𝔮 hJ' hI'0 ha' hb' fun Q' hQ' hQ'0 => ?_
   rw [Ideal.map_le_iff_le_comap]
   by_contra hIQ
-  have hQp : (Q'.comap π).IsPrime := Ideal.comap_isPrime π Q'
+  have hQp : (Q'.comap π).IsPrime := Ideal.comap_isPrime Q' π
   have h𝔮Q : 𝔮 ≤ Q'.comap π := fun x hx => by
     rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact Q'.zero_mem
   have heq := hmax _ ⟨hQp, hIQ⟩ h𝔮Q
@@ -94,7 +94,7 @@ theorem eq_bot_of_isJ2_of_le_maximalIdeal_mul [IsDomain D] [IsLocalRing D] (hJ :
   refine eq_bot_of_isJ2_of_le_maximalIdeal_mul_of_cone hJ I ha hb fun Q _ _ hJ' hJ0 ha' hb' hcone => ?_
   refine J2LocalDomain.false_of_cone hJ' _ hJ0 ha' hb' (fun P hP hIP => ?_) hcone
   have hle : I ≤ P.comap (Ideal.Quotient.mk Q) := Ideal.map_le_iff_le_comap.mp hIP
-  have : (P.comap (Ideal.Quotient.mk Q)).IsPrime := Ideal.comap_isPrime _ P
+  have : (P.comap (Ideal.Quotient.mk Q)).IsPrime := Ideal.comap_isPrime P (Ideal.Quotient.mk Q)
   exact P_139.well_defined (quotientQuotientComapEquiv Q P).symm
     (J2LocalDomain.P_139_quotient I hb hc _ hle)
 

@@ -528,7 +528,7 @@ theorem infinite_basic_nStar {A₀ : Set ℕ} (hA₀ : A₀.Infinite) :
   rw [← Set.not_finite]
   intro hfin
   have := continuum_le_mk_basic hA₀
-  rw [← Cardinal.lt_aleph0_iff_set_finite] at hfin
+  rw [← Cardinal.mk_set_lt_aleph0_iff] at hfin
   exact absurd (lt_of_le_of_lt this hfin) (not_lt.2 (le_of_lt Cardinal.aleph0_lt_continuum))
 
 end DartLean.Hindman

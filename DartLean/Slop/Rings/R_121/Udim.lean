@@ -165,14 +165,14 @@ theorem two_le_udim : 2 ≤ udim (SA prm) (SA prm) := by
   have hε : eps prm ≠ 0 := by
     intro h
     have := congrArg (fun t : SA prm => t.coeff 1) h
-    simp only [coeff_one_add, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [coeff_one_add, coeff_zero, FunLike.coe_zero, Pi.zero_apply] at this
     exact one_ne_zero this
   have hεy : eps prm * yR prm ≠ 0 := by
     intro h
     have hx := eps_yR prm 1
     rw [h] at hx
     have := congrArg (fun t : SA prm => t.coeff 1) hx
-    simp only [coeff_one_add, one_mul, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [coeff_one_add, one_mul, coeff_zero, FunLike.coe_zero, Pi.zero_apply] at this
     have h0 : R_121.Sy prm ≠ 0 := by
       intro h0
       have := Sy_sub_ne_zero prm

@@ -123,7 +123,7 @@ theorem prime (a b : R_171 prm) (ha : a ≠ 0) (hb : b ≠ 0) : ∃ c, a * c * b
   rw [h0, (coefVec_eq_zero prm).mpr rfl] at hacb
   have hc := congrArg (fun V : NV prm => V ⟨w₀.val ++ (cw ++ v₀.val), normalB_sandwich w₀.property v₀.property⟩)
     hacb
-  simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
+  simp only [FunLike.coe_zero, Pi.zero_apply, sum_apply, smul_apply,
     smul_eq_mul, sgl_apply] at hc
   rw [Finset.sum_eq_single v₀, Finset.sum_eq_single w₀] at hc
   · simp only [↓reduceIte, mul_one] at hc
@@ -345,9 +345,9 @@ theorem Φ_injective : Function.Injective (Φ prm) := by
   by_contra hne
   obtain ⟨u₀, hu₀⟩ := Finsupp.support_nonempty_iff.mpr hne
   have hc := congrArg (fun V : NV prm => V ⟨encW u₀.toList, normalB_encW _⟩) hΨ
-  simp only [Ψ, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply,
-    Finsupp.smul_apply, sgl_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finsupp.coe_zero, Pi.zero_apply] at hc
+  simp only [Ψ, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply,
+    smul_apply, sgl_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+    FunLike.coe_zero, Pi.zero_apply] at hc
   rw [Finset.sum_eq_single u₀] at hc
   · simp only [↓reduceIte] at hc
     exact (Finsupp.mem_support_iff.mp hu₀) hc

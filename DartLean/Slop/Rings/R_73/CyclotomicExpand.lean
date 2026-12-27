@@ -114,7 +114,7 @@ theorem not_cyclotomic_dvd_cyclotomic_mul_two {n : ℕ} (hn : Odd n) (hpos : 0 <
   have h1 : expand ℚ 2 (cyclotomic n ℚ) = cyclotomic (n * 2) ℚ * cyclotomic n ℚ :=
     cyclotomic_expand_eq_cyclotomic_mul Nat.prime_two (not_two_dvd_of_odd hn) ℚ
   have h2 : expand ℚ 2 (cyclotomic (n * 2) ℚ) = cyclotomic (n * 2 * 2) ℚ :=
-    cyclotomic_expand_eq_cyclotomic Nat.prime_two ⟨n, by ring⟩ ℚ
+    expand_cyclotomic_of_dvd (m := 2) (n := n * 2) ⟨n, by ring⟩ ℚ
   have hsq : cyclotomic (n * 2 * 2) ℚ = cyclotomic n ℚ * cyclotomic n ℚ := by
     rw [← h2, ← heq, h1, ← heq]
   rcases (cyclotomic.irreducible_rat (n := n * 2 * 2) (by omega)).isUnit_or_isUnit hsq with h | h <;>

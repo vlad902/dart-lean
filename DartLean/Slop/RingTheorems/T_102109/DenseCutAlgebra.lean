@@ -36,7 +36,7 @@ omit [IsLocalRing B] in
 theorem krullDimLE_quotient (I : Ideal B) : Ring.KrullDimLE 0 (B ⧸ I) := by
   refine Ring.krullDimLE_zero_iff.mpr fun Q hQ => ?_
   let q := Ideal.Quotient.mk I
-  have hp := Ideal.comap_isPrime q Q
+  have hp := Ideal.comap_isPrime Q q
   have hm := Ring.krullDimLE_zero_iff.mp (inferInstance : Ring.KrullDimLE 0 B) _ hp
   have h := Ideal.map_eq_top_or_isMaximal_of_surjective q Ideal.Quotient.mk_surjective hm
   rw [Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective] at h

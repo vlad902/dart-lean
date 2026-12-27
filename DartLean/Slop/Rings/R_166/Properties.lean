@@ -217,7 +217,7 @@ open R_166
 
 theorem coeff_e_algebraMap_mul (κ : ℤ) (y : FreeAlgebra ℤ ℕ) (w : FreeMonoid ℕ) :
     (e (algebraMap ℤ (FreeAlgebra ℤ ℕ) κ * y)).coeff w = κ * (e y).coeff w := by
-  rw [← Algebra.smul_def, map_smul, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [← Algebra.smul_def, map_smul, MonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul]
 
 end R_166
 

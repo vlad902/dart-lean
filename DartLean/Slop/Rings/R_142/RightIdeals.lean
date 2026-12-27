@@ -93,7 +93,7 @@ theorem rankOneElt_mul_rankOneElt (φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) (v : �
   congr 1
   exact LinearMap.ext fun x => by simp [mul_comm]
 
-theorem coordElt_eq (i : ℕ) : coordElt i = rankOneElt (Finsupp.lapply i) (Finsupp.single i 1) := rfl
+theorem coordElt_eq (i : ℕ) : coordElt i = rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i 1) := rfl
 
 theorem coordElt_mul_rankOneElt_single (j : ℕ) (ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) :
     coordElt j * rankOneElt ψ (Finsupp.single j 1) = rankOneElt ψ (Finsupp.single j 1) := by
@@ -106,7 +106,7 @@ theorem coordElt_mul_coordElt_self (i : ℕ) : coordElt i * coordElt i = coordEl
 theorem coordElt_mul_coordElt_of_ne {i j : ℕ} (h : i ≠ j) : coordElt i * coordElt j = 0 := by
   rw [coordElt_eq j, coordElt_mul_rankOneElt]
   have hz : (Finsupp.single j (1 : ℚ)) i = 0 := by
-    rw [Finsupp.single_apply, ite_eq_right (fun hh : j = i => h hh.symm)]
+    rw [Finsupp.single_apply, ite_eq_right (fun hh : i = j => h hh)]
   rw [hz, zero_smul, rankOneElt_zero_left]
 
 /-- A rank-one map is the finite sum of its coordinate pieces. -/
@@ -419,7 +419,7 @@ theorem Theta_tmul (i j : ℕ) (φ ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) :
 
 theorem coordElt_mul_eq (i : ℕ) (b : R_93) :
     R_93.coordElt i * b
-      = R_93.rankOneElt ((Finsupp.lapply i) ∘ₗ R_93.toEnd b) (Finsupp.single i 1) := by
+      = R_93.rankOneElt ((FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) ∘ₗ R_93.toEnd b) (Finsupp.single i 1) := by
   rw [R_93.coordElt_eq, R_93.rankOneElt_mul]
 
 theorem exists_theta_eq {i j : ℕ} {x : R_142} (hx : x ∈ rIdeal (Pelt i j)) :
@@ -428,8 +428,8 @@ theorem exists_theta_eq {i j : ℕ} {x : R_142} (hx : x ∈ rIdeal (Pelt i j)) :
     intro a
     induction a using TensorProduct.inductionOn with
     | tmul b b' =>
-        refine ⟨((Finsupp.lapply i) ∘ₗ R_93.toEnd b) ⊗ₜ[ℚ]
-          ((Finsupp.lapply j) ∘ₗ R_93.toEnd b'), ?_⟩
+        refine ⟨((FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) ∘ₗ R_93.toEnd b) ⊗ₜ[ℚ]
+          ((FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) ∘ₗ R_93.toEnd b'), ?_⟩
         rw [Theta_tmul, Pelt, Algebra.TensorProduct.tmul_mul_tmul, coordElt_mul_eq,
           coordElt_mul_eq]
     | add x y hx hy =>
@@ -442,11 +442,11 @@ theorem exists_theta_eq {i j : ℕ} {x : R_142} (hx : x ∈ rIdeal (Pelt i j)) :
 
 /-- The pure rank-one pair `(lapply i ⊗ w) ⊗ (lapply j ⊗ w')` of `A`. -/
 noncomputable def rankOnePair (i j : ℕ) (w w' : ℕ →₀ ℚ) : R_142 :=
-  R_93.rankOneElt (Finsupp.lapply i) w ⊗ₜ[ℚ] R_93.rankOneElt (Finsupp.lapply j) w'
+  R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w ⊗ₜ[ℚ] R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w'
 
 theorem rankOnePair_def (i j : ℕ) (w w' : ℕ →₀ ℚ) :
     rankOnePair i j w w'
-      = R_93.rankOneElt (Finsupp.lapply i) w ⊗ₜ[ℚ] R_93.rankOneElt (Finsupp.lapply j) w' := rfl
+      = R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w ⊗ₜ[ℚ] R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w' := rfl
 
 /-- The key computation: `Θ ξ` multiplied by a pure rank-one pair returns a scalar multiple of the
 idempotent `eᵢ ⊗ eⱼ`, the scalar being the value of `ξ` on `w ⊗ w'`. -/
@@ -458,11 +458,11 @@ theorem Theta_mul_rankOne (i j : ℕ) (w w' : ℕ →₀ ℚ)
   | tmul φ ψ =>
       rw [Theta_tmul, rankOnePair_def, Algebra.TensorProduct.tmul_mul_tmul, R_93.rankOneElt_mul_rankOneElt,
         R_93.rankOneElt_mul_rankOneElt, TensorProduct.dualDistrib_apply]
-      have e1 : R_93.rankOneElt (φ w • Finsupp.lapply i) (Finsupp.single i 1)
+      have e1 : R_93.rankOneElt (φ w • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i 1)
           = (φ w) • R_93.coordElt i := by
         rw [R_93.coordElt_eq, ← R_93.rankOneB_apply, ← R_93.rankOneB_apply, map_smul]
         rfl
-      have e2 : R_93.rankOneElt (ψ w' • Finsupp.lapply j) (Finsupp.single j 1)
+      have e2 : R_93.rankOneElt (ψ w' • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) (Finsupp.single j 1)
           = (ψ w') • R_93.coordElt j := by
         rw [R_93.coordElt_eq, ← R_93.rankOneB_apply, ← R_93.rankOneB_apply, map_smul]
         rfl
@@ -656,7 +656,7 @@ theorem isSimpleModule_map_rIdeal_Qelt (j : ℕ) :
       obtain ⟨x, hx, hxe⟩ := hX
       exact ⟨x, hx, hxe⟩
     obtain ⟨a, rfl⟩ := mem_rIdeal.mp hx
-    set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (Finsupp.lapply j) ∘ₗ R_93.toEnd (counit' a) with hψdef
+    set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) ∘ₗ R_93.toEnd (counit' a) with hψdef
     set y : R_142 := tp 1 (R_93.rankOneElt ψ (Finsupp.single j 1)) with hydef
     have hxy : DartLean.R_142.gElt j * a - y ∈ Jr := by
       have h := Qelt_mul_sub_mem_Jr j a
@@ -669,7 +669,7 @@ theorem isSimpleModule_map_rIdeal_Qelt (j : ℕ) :
       rw [hy0, sub_zero] at hxy
       exact (Submodule.Quotient.mk_eq_zero Jr).mpr hxy
     obtain ⟨w, hw⟩ := exists_apply_eq_one hψ0
-    set u : R_142 := tp 1 (R_93.rankOneElt (Finsupp.lapply j) w) with hudef
+    set u : R_142 := tp 1 (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w) with hudef
     have hyu : y * u = DartLean.R_142.gElt j := by
       rw [hydef, hudef, tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul,
         ← R_93.coordElt_eq, Qelt_eq_tp]
@@ -710,7 +710,7 @@ theorem isSimpleModule_map_rIdeal_Q'elt (i : ℕ) :
       obtain ⟨x, hx, hxe⟩ := hX
       exact ⟨x, hx, hxe⟩
     obtain ⟨a, rfl⟩ := mem_rIdeal.mp hx
-    set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (Finsupp.lapply i) ∘ₗ R_93.toEnd (R_142.counit a) with hψdef
+    set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) ∘ₗ R_93.toEnd (R_142.counit a) with hψdef
     set y : R_142 := tp (R_93.rankOneElt ψ (Finsupp.single i 1)) 1 with hydef
     have hxy : Q'elt i * a - y ∈ Kr := by
       have h := Q'elt_mul_sub_mem_Kr i a
@@ -723,7 +723,7 @@ theorem isSimpleModule_map_rIdeal_Q'elt (i : ℕ) :
       rw [hy0, sub_zero] at hxy
       exact (Submodule.Quotient.mk_eq_zero Kr).mpr hxy
     obtain ⟨w, hw⟩ := exists_apply_eq_one hψ0
-    set u : R_142 := tp (R_93.rankOneElt (Finsupp.lapply i) w) 1 with hudef
+    set u : R_142 := tp (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w) 1 with hudef
     have hyu : y * u = Q'elt i := by
       rw [hydef, hudef, tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul,
         ← R_93.coordElt_eq, Q'elt_eq_tp]

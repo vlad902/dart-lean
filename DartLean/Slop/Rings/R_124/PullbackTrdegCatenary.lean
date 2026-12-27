@@ -153,8 +153,8 @@ structure Data (k R T B : Type u) [Field k] [CommRing R] [CommRing T] [CommRing 
   ε : R →ₐ[k] B
   ε_j : ∀ b, ε (j b) = b
   ε_u : ε u = 0
-  ker_le : ∀ P : Ideal R, P.IsPrime → u ∈ P → RingHom.ker ε ≤ P
-  ker_mul : ∀ r ∈ RingHom.ker ε, ∀ t : T, ∃ r' ∈ RingHom.ker ε,
+  ker_le : ∀ P : Ideal R, P.IsPrime → u ∈ P → ε.ker ≤ P
+  ker_mul : ∀ r ∈ ε.ker, ∀ t : T, ∃ r' ∈ ε.ker,
     algebraMap R T r' = algebraMap R T r * t
   x : T
   y : T
@@ -272,7 +272,7 @@ theorem trdeg_qIdeal (P : Ideal R) [P.IsPrime] (hu : D.u ∉ P) :
   simp only [Cardinal.lift_id] at h
   rw [← h, AlgEquiv.trdeg_eq (Ideal.quotientEquivAlgOfEq k hQP)]
 
-theorem sub_j_ε_mem_ker (r : R) : r - D.j (D.ε r) ∈ RingHom.ker D.ε := by
+theorem sub_j_ε_mem_ker (r : R) : r - D.j (D.ε r) ∈ D.ε.ker := by
   rw [RingHom.mem_ker, map_sub]
   change D.ε r - D.ε (D.j (D.ε r)) = 0
   rw [D.ε_j, sub_self]
@@ -280,8 +280,8 @@ theorem sub_j_ε_mem_ker (r : R) : r - D.j (D.ε r) ∈ RingHom.ker D.ε := by
 theorem ε_surjective : Function.Surjective D.ε := fun b => ⟨D.j b, D.ε_j b⟩
 
 /-- Above `ker ε`, membership is decided by the `B`-part. -/
-theorem mem_iff_of_ker_le {P : Ideal R} (hP : RingHom.ker D.ε ≤ P) (r : R) :
-    r ∈ P ↔ D.ε r ∈ P.comap D.j := by
+theorem mem_iff_of_ker_le {P : Ideal R} (hP : D.ε.ker ≤ P) (r : R) :
+    r ∈ P ↔ D.ε r ∈ P.comap D.j.toRingHom := by
   rw [Ideal.mem_comap]
   have h := hP (D.sub_j_ε_mem_ker r)
   constructor
@@ -292,36 +292,44 @@ theorem mem_iff_of_ker_le {P : Ideal R} (hP : RingHom.ker D.ε ≤ P) (r : R) :
     have := P.add_mem h hr
     simpa using this
 
-theorem comap_ε_comap_j {P : Ideal R} (hP : RingHom.ker D.ε ≤ P) :
-    (P.comap D.j).comap D.ε = P := by
+theorem comap_ε_comap_j {P : Ideal R} (hP : D.ε.ker ≤ P) :
+    (P.comap D.j.toRingHom).comap D.ε.toRingHom = P := by
   ext r
-  rw [Ideal.mem_comap, ← D.mem_iff_of_ker_le hP]
+  rw [Ideal.mem_comap]
+  change D.ε r ∈ P.comap D.j.toRingHom ↔ r ∈ P
+  rw [← D.mem_iff_of_ker_le hP]
 
-theorem comap_j_comap_ε (p : Ideal B) : (p.comap D.ε).comap D.j = p := by
+theorem comap_j_comap_ε (p : Ideal B) : (p.comap D.ε.toRingHom).comap D.j.toRingHom = p := by
   ext b
   simp only [Ideal.mem_comap]
+  change D.ε (D.j b) ∈ p ↔ b ∈ p
   rw [D.ε_j]
 
-theorem ker_le_comap_ε (p : Ideal B) : RingHom.ker D.ε ≤ p.comap D.ε := by
+theorem ker_le_comap_ε (p : Ideal B) : D.ε.ker ≤ p.comap D.ε.toRingHom := by
   intro r hr
-  rw [Ideal.mem_comap, RingHom.mem_ker.1 hr]
+  have hr0 : D.ε r = 0 := RingHom.mem_ker.mp hr
+  rw [Ideal.mem_comap]
+  change D.ε r ∈ p
+  rw [hr0]
   exact p.zero_mem
 
 /-- Above `ker ε`, `R ⧸ P ≅ B ⧸ (P ∩ B)`. -/
-noncomputable def quotientEquivB {P : Ideal R} (hP : RingHom.ker D.ε ≤ P) :
-    (R ⧸ P) ≃ₐ[k] B ⧸ P.comap D.j :=
-  let f : R →ₐ[k] B ⧸ P.comap D.j := (Ideal.Quotient.mkₐ k (P.comap D.j)).comp D.ε
+noncomputable def quotientEquivB {P : Ideal R} (hP : D.ε.ker ≤ P) :
+    (R ⧸ P) ≃ₐ[k] B ⧸ P.comap D.j.toRingHom :=
+  let f : R →ₐ[k] B ⧸ P.comap D.j.toRingHom := (Ideal.Quotient.mkₐ k (P.comap D.j.toRingHom)).comp D.ε
   have hf : Function.Surjective f :=
     Ideal.Quotient.mk_surjective.comp D.ε_surjective
-  have hker : RingHom.ker f = P := by
+  have hker : f.ker = P := by
     ext r
     rw [RingHom.mem_ker]
     change Ideal.Quotient.mk _ (D.ε r) = 0 ↔ _
     rw [Ideal.Quotient.eq_zero_iff_mem, ← D.mem_iff_of_ker_le hP]
-  (Ideal.quotientEquivAlgOfEq k hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hf)
+  let e1 := Ideal.quotientEquivAlgOfEq k hker.symm
+  let e2 := Ideal.quotientKerAlgEquivOfSurjective hf
+  e1.trans e2
 
-theorem trdeg_eq_B {P : Ideal R} (hP : RingHom.ker D.ε ≤ P) :
-    trdeg k (R ⧸ P) = trdeg k (B ⧸ P.comap D.j) :=
+theorem trdeg_eq_B {P : Ideal R} (hP : D.ε.ker ≤ P) :
+    trdeg k (R ⧸ P) = trdeg k (B ⧸ P.comap D.j.toRingHom) :=
   (D.quotientEquivB hP).trdeg_eq
 
 include D in
@@ -376,15 +384,15 @@ theorem not_gap_of_u_mem {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime] (hcov : I
   have hP := D.ker_le P ‹_› hu
   have hP₂ := hP.trans hcov.1.le
   obtain ⟨r, hrP₂, hrP⟩ := exists_mem_notMem_of_lt hcov.1
-  set p := P.comap D.j
-  set p₂ := P₂.comap D.j
+  set p := P.comap D.j.toRingHom
+  set p₂ := P₂.comap D.j.toRingHom
   have hb : D.ε r ∉ p := fun h => hrP ((D.mem_iff_of_ker_le hP r).2 h)
   have hb₂ : D.ε r ∈ p₂ := (D.mem_iff_of_ker_le hP₂ r).1 hrP₂
   have hpp₂ : p ≤ p₂ := Ideal.comap_mono hcov.1.le
   obtain ⟨M, hM, hMp₂⟩ := Ideal.exists_minimalPrimes_le
     (sup_le hpp₂ ((Ideal.span_singleton_le_iff_mem _).2 hb₂) : p ⊔ Ideal.span {D.ε r} ≤ p₂)
   have : M.IsPrime := hM.1.1
-  set L := M.comap D.ε
+  set L := M.comap D.ε.toRingHom
   have hPL : P ≤ L := fun s hs => by
     rw [Ideal.mem_comap]
     exact hM.1.2 (Ideal.mem_sup_left ((D.mem_iff_of_ker_le hP s).1 hs))
@@ -394,7 +402,7 @@ theorem not_gap_of_u_mem {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime] (hcov : I
   · exact hrP (h ▸ hrL)
   · have hMeq : M = p₂ := by
       rw [← D.comap_j_comap_ε M]
-      change L.comap D.j = p₂
+      change L.comap D.j.toRingHom = p₂
       rw [h]
     have h3 := AffineTrdegStep.trdeg_quotient_add_one_eq_of_mem_minimalPrimes (k := k) hb hM
     rw [hMeq, ← D.trdeg_eq_B hP₂, ← D.trdeg_eq_B hP] at h3
@@ -443,31 +451,35 @@ abbrev jT : B →+* T := (algebraMap R T).comp D.j.toRingHom
 
 /-- The `B`-part `(P + ker ε) ∩ B` of a prime `P`. -/
 theorem mem_comap_j_sup {P : Ideal R} (b : B) :
-    b ∈ (P ⊔ RingHom.ker D.ε).comap D.j ↔ ∃ r ∈ P, D.ε r = b := by
+    b ∈ (P ⊔ D.ε.ker).comap D.j.toRingHom ↔ ∃ r ∈ P, D.ε r = b := by
   rw [Ideal.mem_comap, Submodule.mem_sup]
   constructor
   · rintro ⟨r, hr, s, hs, hrs⟩
     refine ⟨r, hr, ?_⟩
+    have hs0 : D.ε s = 0 := RingHom.mem_ker.mp hs
     have := congrArg D.ε hrs
-    rw [map_add, RingHom.mem_ker.1 hs, add_zero] at this
+    rw [map_add, hs0, add_zero] at this
     rw [this]
     exact D.ε_j b
   · rintro ⟨r, hr, rfl⟩
-    refine ⟨r, hr, -(r - D.j (D.ε r)), (RingHom.ker D.ε).neg_mem (D.sub_j_ε_mem_ker r), ?_⟩
+    refine ⟨r, hr, -(r - D.j (D.ε r)), (D.ε.ker).neg_mem (D.sub_j_ε_mem_ker r), ?_⟩
+    change r + -(r - D.j (D.ε r)) = D.j (D.ε r)
     ring
 
 /-- Step 1 of the boundary case: `P₂ ∩ B` is minimal over `(P + ker ε) ∩ B`. -/
 theorem mem_minimalPrimes_of_isCov {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime]
     (hcov : IsCov P P₂) (hu : D.u ∉ P) (hu₂ : D.u ∈ P₂) :
-    P₂.comap D.j ∈ ((P ⊔ RingHom.ker D.ε).comap D.j).minimalPrimes := by
+    P₂.comap D.j.toRingHom ∈ ((P ⊔ D.ε.ker).comap D.j.toRingHom).minimalPrimes := by
   have hP₂ := D.ker_le P₂ ‹_› hu₂
   refine ⟨⟨Ideal.IsPrime.comap _, Ideal.comap_mono (sup_le hcov.1.le hP₂)⟩, ?_⟩
   rintro p' ⟨hp', hle⟩ hp'₂
-  set L := p'.comap D.ε
+  set L := p'.comap D.ε.toRingHom
   have hPL : P ≤ L := fun s hs => hle ((D.mem_comap_j_sup (D.ε s)).2 ⟨s, hs, rfl⟩)
   have hLP₂ : L ≤ P₂ := fun s hs => (D.mem_iff_of_ker_le hP₂ s).2 (hp'₂ hs)
   have huL : D.u ∈ L := by
-    rw [Ideal.mem_comap, D.ε_u]
+    rw [Ideal.mem_comap]
+    change D.ε D.u ∈ p'
+    rw [D.ε_u]
     exact p'.zero_mem
   rcases hcov.2 L inferInstance hPL hLP₂ with h | h
   · exact absurd (h ▸ huL) hu
@@ -475,17 +487,17 @@ theorem mem_minimalPrimes_of_isCov {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime]
 
 /-- Step 2: `(Q_P + I T) ∩ B = (P + I) ∩ B`. -/
 theorem comap_qIdeal_sup {P : Ideal R} [P.IsPrime] (hu : D.u ∉ P) :
-    (D.qIdeal P hu ⊔ (RingHom.ker D.ε).map ι).comap D.jT =
-      (P ⊔ RingHom.ker D.ε).comap D.j := by
+    (D.qIdeal P hu ⊔ (D.ε.ker).map ι).comap D.jT =
+      (P ⊔ D.ε.ker).comap D.j.toRingHom := by
   -- `I T = ι I`
-  have hmap : ∀ t ∈ (RingHom.ker D.ε).map ι, ∃ s ∈ RingHom.ker D.ε, ι s = t := by
+  have hmap : ∀ t ∈ (D.ε.ker).map ι, ∃ s ∈ D.ε.ker, ι s = t := by
     intro t ht
-    refine Submodule.span_induction (p := fun t _ => ∃ s ∈ RingHom.ker D.ε, ι s = t) ?_ ?_ ?_ ?_ ht
+    refine Submodule.span_induction (p := fun t _ => ∃ s ∈ D.ε.ker, ι s = t) ?_ ?_ ?_ ?_ ht
     · rintro _ ⟨s, hs, rfl⟩
       exact ⟨s, hs, rfl⟩
-    · exact ⟨0, (RingHom.ker D.ε).zero_mem, map_zero _⟩
+    · exact ⟨0, (D.ε.ker).zero_mem, map_zero _⟩
     · rintro a b - - ⟨s, hs, rfl⟩ ⟨s', hs', rfl⟩
-      exact ⟨s + s', (RingHom.ker D.ε).add_mem hs hs', map_add _ _ _⟩
+      exact ⟨s + s', (D.ε.ker).add_mem hs hs', map_add _ _ _⟩
     · rintro c a - ⟨s, hs, rfl⟩
       obtain ⟨s', hs', he⟩ := D.ker_mul s hs c
       exact ⟨s', hs', by rw [he, smul_eq_mul, mul_comm]⟩
@@ -502,18 +514,19 @@ theorem comap_qIdeal_sup {P : Ideal R} [P.IsPrime] (hu : D.u ∉ P) :
     rw [hq', D.mem_qIdeal, ρ_algebraMap] at hq
     have hjs : D.j b - s ∈ P := (Ideal.IsPrime.mem_or_mem ‹_› hq).resolve_left hu
     refine ⟨D.j b - s, hjs, ?_⟩
-    rw [map_sub, D.ε_j, RingHom.mem_ker.1 hs, sub_zero]
+    have hs0 : D.ε s = 0 := RingHom.mem_ker.mp hs
+    rw [map_sub, D.ε_j, hs0, sub_zero]
   · rintro ⟨r, hr, rfl⟩
     refine ⟨ι r, ?_, ι (D.j (D.ε r) - r), Ideal.mem_map_of_mem _ ?_, ?_⟩
     · rw [D.mem_qIdeal, ρ_algebraMap]
       exact P.mul_mem_left _ hr
-    · have := (RingHom.ker D.ε).neg_mem (D.sub_j_ε_mem_ker r)
+    · have := (D.ε.ker).neg_mem (D.sub_j_ε_mem_ker r)
       simpa using this
     · simp
 
 /-- Step 3 of the boundary case: above a prime `Q₂ ⊇ I T`, there is a prime `Q̂ ⊇ Q₂` with the
 same trace on `B` and `trdeg (T ⧸ Q̂) ≤ trdeg (B ⧸ Q₂ ∩ B)`. -/
-theorem exists_qhat (Q₂ : Ideal T) [Q₂.IsPrime] (hI : (RingHom.ker D.ε).map ι ≤ Q₂) :
+theorem exists_qhat (Q₂ : Ideal T) [Q₂.IsPrime] (hI : (D.ε.ker).map ι ≤ Q₂) :
     ∃ Qh : Ideal T, Qh.IsPrime ∧ Q₂ ≤ Qh ∧ Qh.comap D.jT = Q₂.comap D.jT ∧
       trdeg k (T ⧸ Qh) ≤ trdeg k (B ⧸ Q₂.comap D.jT) := by
   classical
@@ -586,7 +599,7 @@ theorem exists_qhat (Q₂ : Ideal T) [Q₂.IsPrime] (hI : (RingHom.ker D.ε).map
       rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.2 hz]
       exact Qb.zero_mem
     rw [← AlgEquiv.trdeg_eq (DoubleQuot.quotQuotEquivQuotOfLEₐ k hle)]
-    have hmap : (Qb.comap (Ideal.Quotient.mk Q₂)).map (Ideal.Quotient.mkₐ k Q₂) = Qb :=
+    have hmap : (Qb.comap (Ideal.Quotient.mk Q₂)).map (Ideal.Quotient.mk Q₂) = Qb :=
       Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective Qb
     rw [hmap]
     exact hQbtr
@@ -601,7 +614,7 @@ theorem not_gap_boundary {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime] (hcov : I
   have hmin := D.mem_minimalPrimes_of_isCov hcov hu hu₂
   rw [← D.comap_qIdeal_sup hu] at hmin
   obtain ⟨Q₂, hQ₂, haQ₂, hQ₂c⟩ := Ideal.exists_comap_eq_of_mem_minimalPrimes D.jT _ hmin
-  have hI : (RingHom.ker D.ε).map ι ≤ Q₂ := le_sup_right.trans haQ₂
+  have hI : (D.ε.ker).map ι ≤ Q₂ := le_sup_right.trans haQ₂
   obtain ⟨Qh, hQh, hQ₂Qh, hQhc, hQhtr⟩ := D.exists_qhat Q₂ hI
   rw [hQ₂c, ← D.trdeg_eq_B hP₂] at hQhtr
   rw [hQ₂c] at hQhc
@@ -626,7 +639,7 @@ theorem not_gap_boundary {P P₂ : Ideal R} [P.IsPrime] [P₂.IsPrime] (hcov : I
       have := Qh.sub_mem hr' h1
       rw [← map_sub, sub_sub_cancel] at this
       exact this
-    have h3 : D.ε r ∈ P₂.comap D.j := by
+    have h3 : D.ε r ∈ P₂.comap D.j.toRingHom := by
       rw [← hQhc]
       exact h2
     exact (D.mem_iff_of_ker_le hP₂ r).2 h3

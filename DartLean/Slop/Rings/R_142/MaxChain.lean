@@ -34,10 +34,11 @@ open R_93 CornerChain
 theorem exists_sum_mul_coordElt_mul {s : R_93} (hs : R_93.toQ s = 0) :
     ∃ (n : ℕ) (u v : Fin n → R_93), s = ∑ i, u i * coordElt 0 * v i := by
   obtain ⟨n, ψ, w, rfl⟩ := exists_sum_rankOneElt (toQ_eq_zero_iff.mp hs)
-  refine ⟨n, fun i => rankOneElt (Finsupp.lapply 0) (w i),
+  refine ⟨n, fun i => rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (w i),
     fun i => rankOneElt (ψ i) (Finsupp.single 0 1), Finset.sum_congr rfl fun i _ => ?_⟩
-  rw [coordElt_eq, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
-  simp
+  rw [show coordElt 0 = rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (Finsupp.single 0 1)
+      from rfl, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
+  simp [FunLike.evalLinearMap_apply]
 
 /-- The finite-rank part `a - toQ(a)`. -/
 noncomputable def fr (a : R_93) : R_93 := a - algebraMap ℚ R_93 (R_93.toQ a)

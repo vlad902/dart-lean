@@ -103,8 +103,9 @@ noncomputable def flip (hτ : ∀ (g : G) (t : T), τ (g • t) = g⁻¹ • τ 
   SkewMonoidAlgebra.liftNCRingHom (constHom.comp (τ : T →+* T)) invHom
     (by
       intro t g
-      simp only [RingHom.comp_apply, constHom_apply, invHom_apply, RingEquiv.coe_toRingHom,
-        SkewMonoidAlgebra.single_mul_single, one_mul, mul_one, smul_one, hτ g t])
+      simp only [RingHom.comp_apply, constHom_apply, invHom_apply,
+        SkewMonoidAlgebra.single_mul_single, one_mul, mul_one, smul_one]
+      exact congrArg (SkewMonoidAlgebra.single g⁻¹) (hτ g t))
 
 variable {τ}
 

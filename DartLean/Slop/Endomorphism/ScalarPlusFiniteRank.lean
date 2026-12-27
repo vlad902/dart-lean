@@ -155,7 +155,7 @@ theorem p144 (hinj : Function.Injective φ)
     rw [hCx₀, smul_smul] at h1
     have h2 : (x k * c - (C x) k) • x₀ = 0 := by rw [sub_smul, h1, sub_self]
     rcases smul_eq_zero.mp h2 with h3 | h3
-    · rw [Finsupp.smul_apply, smul_eq_mul]
+    · rw [smul_apply, smul_eq_mul]
       linear_combination -h3
     · exact absurd h3 hv
   refine ⟨algebraMap K A c, Set.algebraMap_mem_center c, hinj ?_⟩
@@ -386,11 +386,11 @@ theorem p177_left (hinj : Function.Injective φ)
         refine (Finset.sum_eq_zero fun j hj => ?_).symm
         have hj' : φ s (Finsupp.single j 1) ≠ 0 := (Set.Finite.mem_toFinset hs).mp hj
         have hjk : j ≠ k := fun h => hj' (h ▸ hk)
-        rw [Finsupp.smul_apply, Finsupp.single_eq_of_ne' hjk.symm, smul_zero, zero_smul]
+        rw [smul_apply, Finsupp.single_eq_of_ne' hjk.symm, smul_zero, zero_smul]
       · rw [Finset.sum_eq_single k]
-        · rw [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+        · rw [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
         · intro j _ hjk
-          rw [Finsupp.smul_apply, Finsupp.single_eq_of_ne' hjk.symm, smul_zero, zero_smul]
+          rw [smul_apply, Finsupp.single_eq_of_ne' hjk.symm, smul_zero, zero_smul]
         · intro hk'
           exact absurd ((Set.Finite.mem_toFinset hs).mpr hk) hk'
     rw [heq]

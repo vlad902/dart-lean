@@ -73,7 +73,7 @@ theorem not_projective_Kτ : ¬ Module.Projective 𝓡 (Kτ prm) := by
     have hop : ∀ d : prm.D, op (s x i).fst • d = op (0 : S prm) • d := by
       intro d
       have h1 := congrArg (fun f ↦ f i) (show s ((inr d : 𝓡) • x) = 0 by rw [hJ d, map_zero])
-      simp only [map_smul, Finsupp.smul_apply, smul_eq_mul, Finsupp.coe_zero,
+      simp only [map_smul, smul_apply, smul_eq_mul, FunLike.coe_zero,
         Pi.zero_apply] at h1
       have h2 := congrArg snd h1
       rw [snd_mul, fst_inr, zero_smul, zero_add, snd_inr, snd_zero] at h2

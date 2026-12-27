@@ -157,9 +157,9 @@ theorem coord_mem_range_of_mem_Wsp {w : V F'} (hw : w ∈ Wsp F F') (n : ℕ) :
       · exact ⟨1, map_one _⟩
       · exact ⟨0, map_zero _⟩
   | zero => exact ⟨0, map_zero _⟩
-  | add a b _ _ ha hb => rw [Finsupp.add_apply]; exact add_mem ha hb
+  | add a b _ _ ha hb => rw [add_apply]; exact add_mem ha hb
   | smul c z _ hz =>
-      rw [Finsupp.smul_apply, Algebra.smul_def]
+      rw [smul_apply, Algebra.smul_def]
       exact mul_mem ⟨c, rfl⟩ hz
 
 omit [FiniteDimensional F F'] in
@@ -169,8 +169,8 @@ theorem zero_coord_of_mem_Wsp {w : V F'} (hw : w ∈ Wsp F F') : w 0 = 0 := by
       obtain ⟨k, rfl⟩ := hz
       exact Finsupp.single_eq_of_ne (by omega)
   | zero => rfl
-  | add a b _ _ ha hb => rw [Finsupp.add_apply, ha, hb, add_zero]
-  | smul c z _ hz => rw [Finsupp.smul_apply, hz, smul_zero]
+  | add a b _ _ ha hb => rw [add_apply, ha, hb, add_zero]
+  | smul c z _ hz => rw [smul_apply, hz, smul_zero]
 
 /-- A vector of `f₁V` killed by the column-`0` entries of a generating set of `l.ann(x)` lies in
 `W`. -/
@@ -265,7 +265,7 @@ theorem not_P_87_left (hθ : ∃ θ : F', θ ∉ (algebraMap F F').range) :
   have h2 : ∀ a, ifr a (θm v) = 0 := fun a => hvk (Sum.inr a)
   have hvc0 : v 0 = 0 := zero_coord_of_mem_Wsp hvW
   have hu1 : DartLean.Ster2014.CornerRingClean.fS (F := F) (F' := F') (θm v) = θm v :=
-    DartLean.Ster2014.FreeShift.f1S_of_zero _ (by rw [hθm, Finsupp.smul_apply, hvc0, smul_zero])
+    DartLean.Ster2014.FreeShift.f1S_of_zero _ (by rw [hθm, smul_apply, hvc0, smul_zero])
   have hukill : ∀ t ∈ T, ∀ i, cEnd (entry t.val i 0) (θm v) = 0 := by
     intro t ht i
     by_cases hi : i ∈ (t.val (SterS.e 0)).support
@@ -291,7 +291,7 @@ theorem not_P_87_left (hθ : ∃ θ : F', θ ∉ (algebraMap F F').range) :
     exact hv0 (Finsupp.ext fun n => not_not.mp fun h' => hc ⟨n, h'⟩)
   obtain ⟨μ, hμ⟩ := coord_mem_range_of_mem_Wsp hvW n
   obtain ⟨μ', hμ'⟩ := coord_mem_range_of_mem_Wsp huW n
-  rw [hθm, Finsupp.smul_apply, smul_eq_mul] at hμ'
+  rw [hθm, smul_apply, smul_eq_mul] at hμ'
   apply hθ
   refine ⟨μ' / μ, ?_⟩
   rw [map_div₀, hμ, hμ', mul_div_assoc, div_self hn, mul_one]

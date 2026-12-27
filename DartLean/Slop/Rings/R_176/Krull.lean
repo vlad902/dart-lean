@@ -43,12 +43,12 @@ noncomputable def UTSub : Subalgebra K (Module.End K (ℕ →₀ K)) where
     exact hf i k (lt_of_le_of_lt (not_lt.mp hkj) hji)
   add_mem' := by
     intro f g hf hg i j hji
-    rw [entry_def, LinearMap.add_apply, Finsupp.add_apply, ← entry_def, ← entry_def,
+    rw [entry_def, LinearMap.add_apply, add_apply, ← entry_def, ← entry_def,
       hf i j hji, hg i j hji, add_zero]
   algebraMap_mem' := by
     intro q i j hji
     rw [entry_def, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-      Finsupp.smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero]
+      smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero]
 
 /-- `T(K)`. -/
 @[implicit_reducible]
@@ -88,7 +88,6 @@ theorem E_neg (a : UT K) (i j : ℕ) : E (-a) i j = - E a i j := by simp [E, ent
 theorem E_one (i j : ℕ) : E (1 : UT K) i j = if i = j then 1 else 0 := by
   change entry (1 : Module.End K (ℕ →₀ K)) i j = _
   rw [entry_def, one_apply_eq_self, Finsupp.single_apply]
-  exact if_congr eq_comm rfl rfl
 
 /-- The product, entrywise. -/
 theorem E_mul (a b : UT K) (i j : ℕ) :

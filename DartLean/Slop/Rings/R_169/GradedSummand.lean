@@ -176,9 +176,17 @@ theorem monomial_mem_range (n : ℕ) :
   set d₁ := d - Finsupp.single A 1 - Finsupp.single B 1 with hd₁
   have hd : d = d₁ + Finsupp.single A 1 + Finsupp.single B 1 := by
     ext v
-    simp only [hd₁, Finsupp.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
+    simp only [hd₁, FunLike.coe_add, Finsupp.coe_tsub, Pi.add_apply, Pi.sub_apply,
       Finsupp.single_apply]
-    by_cases hvA : A = v <;> by_cases hvB : B = v <;> simp_all <;> omega
+    by_cases hvA : v = A
+    · subst v
+      have hApos : 1 ≤ d A := Nat.one_le_iff_ne_zero.mpr hA
+      simp [hAB, hApos]
+    · by_cases hvB : v = B
+      · subst v
+        have hBpos : 1 ≤ d B := Nat.one_le_iff_ne_zero.mpr hB
+        simp [hvA, hBpos]
+      · simp [hvA, hvB]
   have hwA : Finsupp.weight wE (Finsupp.single A 1) = 1 := by
     rw [Finsupp.weight_single]; cases A <;> simp [wE, wPos, wNeg] at hAw ⊢
   have hwB : Finsupp.weight wE (Finsupp.single B 1) = -1 := by

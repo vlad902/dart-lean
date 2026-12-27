@@ -247,11 +247,11 @@ private theorem rank_eq_card_of_large
       have : Nonempty ι := b.index_nonempty
       rw [he, mk_finsupp_of_infinite'] at hB
       exact False.elim <| ((lt_max_iff.mp hB).resolve_right (lt_irrefl _)).not_ge
-        ((lt_aleph0_of_finite ι).le.trans (aleph0_le_mk B))
+        ((mk_lt_aleph0 ι).le.trans (aleph0_le_mk B))
     · have : Finite B := not_infinite_iff_finite.mp h'
       have : Fintype ι := Fintype.ofFinite ι
       have : Finite (ι →₀ B) := Finite.of_injective _ DFunLike.coe_injective
-      exact False.elim ((lt_aleph0_of_finite (ι →₀ B)).not_ge (he ▸ hinf))
+      exact False.elim ((mk_lt_aleph0 (ι →₀ B)).not_ge (he ▸ hinf))
 
 private theorem card_functionals :
     #(M →ₗ[D] D) = #D ^ Module.rank D M := by

@@ -235,7 +235,7 @@ noncomputable def ry (prm : R_171.Param.{u}) (i : Fin 2) : Module.End (K prm) (V
 
 /-- The image of `e`: the idempotent `f ↦ single 0 (f 0)`. -/
 noncomputable def re (prm : R_171.Param.{u}) : Module.End (K prm) (V prm) :=
-  Finsupp.lsingle 0 ∘ₗ Finsupp.lapply 0
+  Finsupp.lsingle 0 ∘ₗ FunLike.evalLinearMap (K prm) (V prm) 0
 
 theorem re_mul_re (prm : R_171.Param.{u}) : re prm * re prm = re prm := by
   ext v; simp [re]

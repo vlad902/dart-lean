@@ -268,8 +268,9 @@ theorem transfer_eq_of_evalIdeal_eq (hflat : IsLeftFlatOn A N) {u v : ↥X →�
   have h0 : evalIdeal X (u - v) = 0 := by rw [map_sub, h, sub_self]
   have hz : transfer s (u - v) = 0 := by
     refine Finsupp.ext fun x' => ?_
-    rw [transfer_apply, Finsupp.coe_zero, Pi.zero_apply]
-    exact hflat X ((Finsupp.lapply x').comp s) (u - v) (by rw [← evalIdeal_apply]; exact h0)
+    rw [transfer_apply, FunLike.coe_zero, Pi.zero_apply]
+    exact hflat X ((FunLike.evalLinearMap Aᵐᵒᵖ (↥X →₀ Aᵐᵒᵖ) x').comp s)
+      (u - v) (by rw [← evalIdeal_apply]; exact h0)
   rw [map_sub, sub_eq_zero] at hz
   exact hz
 
@@ -296,7 +297,7 @@ theorem transfer_smul (b : Bᵐᵒᵖ) (u : ↥X →₀ N) : transfer s (b • u
   | single x n =>
       rw [Finsupp.smul_single, transfer_single, transfer_single]
       refine Finsupp.ext fun x' => ?_
-      rw [Finsupp.smul_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply]
+      rw [smul_apply, Finsupp.mapRange_apply, Finsupp.mapRange_apply]
       exact smul_comm _ _ _
 
 end TransferSMul
@@ -593,28 +594,28 @@ theorem projective_ideal_op (hA : ∀ I : Ideal Aᵐᵒᵖ, Module.Projective A�
   have hΦ₁add : ∀ k k' : ↥K, Φ₁ (k + k') = Φ₁ k + Φ₁ k' := by
     intro k k'
     refine Finsupp.ext fun x' => ?_
-    rw [Finsupp.add_apply, hΦ₁apply, hΦ₁apply, hΦ₁apply, hxAdd, map_add, hTAdd,
-      Finsupp.add_apply, Finsupp.add_apply, MulOpposite.unop_add, om_add_om, add_zero]
+    rw [add_apply, hΦ₁apply, hΦ₁apply, hΦ₁apply, hxAdd, map_add, hTAdd,
+      add_apply, add_apply, MulOpposite.unop_add, om_add_om, add_zero]
   have hΦ₂add : ∀ k k' : ↥K, Φ₂ (k + k') = Φ₂ k + Φ₂ k' := by
     intro k k'
     refine Finsupp.ext fun c => ?_
     have hc : (⟨cOf (k + k'), hcmem (k + k')⟩ : ↥(offSpace K ⊓ C₀))
         = ⟨cOf k, hcmem k⟩ + ⟨cOf k', hcmem k'⟩ := Subtype.ext (hcAdd k k')
-    rw [Finsupp.add_apply, hΦ₂apply, hΦ₂apply, hΦ₂apply, hc, map_add, Finsupp.add_apply,
+    rw [add_apply, hΦ₂apply, hΦ₂apply, hΦ₂apply, hc, map_add, add_apply,
       MulOpposite.unop_add, om_add_om, add_zero, add_zero]
   have hΦ₁smul : ∀ (r : (Triangular A B N)ᵐᵒᵖ) (k : ↥K), Φ₁ (r • k) = r • Φ₁ k := by
     intro r k
     refine Finsupp.ext fun x' => ?_
-    rw [Finsupp.smul_apply, hΦ₁apply, hΦ₁apply, smul_eq_mul, hmulA, hxSmul, map_smul,
-      hTSmul, Finsupp.add_apply, Finsupp.smul_apply, Finsupp.smul_apply, transfer_single,
+    rw [smul_apply, hΦ₁apply, hΦ₁apply, smul_eq_mul, hmulA, hxSmul, map_smul,
+      hTSmul, add_apply, smul_apply, smul_apply, transfer_single,
       Finsupp.mapRange_apply, smul_eq_mul]
   have hΦ₂smul : ∀ (r : (Triangular A B N)ᵐᵒᵖ) (k : ↥K), Φ₂ (r • k) = r • Φ₂ k := by
     intro r k
     refine Finsupp.ext fun c => ?_
     have hc : (⟨cOf (r • k), hcmem (r • k)⟩ : ↥(offSpace K ⊓ C₀))
         = (MulOpposite.op (coB r) : Bᵐᵒᵖ) • ⟨cOf k, hcmem k⟩ := Subtype.ext (hcSmul r k)
-    rw [Finsupp.smul_apply, hΦ₂apply, hΦ₂apply, smul_eq_mul, hmulB, hc, map_smul,
-      Finsupp.smul_apply, smul_eq_mul]
+    rw [smul_apply, hΦ₂apply, hΦ₂apply, smul_eq_mul, hmulB, hc, map_smul,
+      smul_apply, smul_eq_mul]
   -- ### `K` is a retract of the free module on `X ⊕ C`
   obtain ⟨φ, hφ⟩ : ∃ φ : ↥K →ₗ[(Triangular A B N)ᵐᵒᵖ]
       ((↥(diagIdeal K) ⊕ ↥(offSpace K ⊓ C₀)) →₀ (Triangular A B N)ᵐᵒᵖ),

@@ -248,7 +248,7 @@ theorem eq_zero_of_smul_eq_zero_of_projective [IsDomain A] {V : Type*} [AddCommG
     have h2 : α • s v = 0 := by rw [← map_smul, hv, map_zero]
     ext i
     have := congrArg (fun f => f i) h2
-    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [smul_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply] at this
     exact (mul_eq_zero.mp this).resolve_left hα
   have := LinearMap.congr_fun hs v
   simp only [LinearMap.coe_comp, Function.comp_apply, h1, map_zero, LinearMap.id_coe, id_eq]

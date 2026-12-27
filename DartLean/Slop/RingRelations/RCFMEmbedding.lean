@@ -313,6 +313,9 @@ theorem exists_basis (hv : Submodule.span K (Set.range v) = ⊤)
   have hb : ∀ i, b i = bv v g i := fun i => Module.Basis.mk_apply _ _ i
   have hcoord : ∀ i, b.coord i = bw v g i := fun i => b.ext fun j => by
     rw [Module.Basis.coord_apply, Module.Basis.repr_self, hb, bw_bv, Finsupp.single_apply]
+    by_cases h : i = j
+    · simp [h]
+    · simp [h, Ne.symm h]
   refine ⟨Idx v g, b, Subtype.countable, fun i => ?_, fun φ hφ => ?_⟩
   · rw [hcoord]; exact P_mem v g _ _ (Option.eq_some_of_isSome i.property)
   · have hle : Submodule.span K (Set.range g) ≤ Submodule.span K (Set.range (bw v g)) := by
@@ -368,7 +371,7 @@ theorem subringOf_R_174_of_countable [Countable A] [Nontrivial A] : SubringOf A 
   obtain ⟨e, he⟩ : ∃ e : ℕ → ℕ × Module.Basis.ofVectorSpaceIndex ℚ A × A,
       Function.Surjective e := exists_surjective_nat _
   let g : ℕ → Module.Dual ℚ (ℕ →₀ A) := fun n =>
-    c.coord (e n).2.1 ∘ₗ Finsupp.lapply (e n).1 ∘ₗ ρ (e n).2.2
+    c.coord (e n).2.1 ∘ₗ FunLike.evalLinearMap ℚ (ℕ →₀ A) (e n).1 ∘ₗ ρ (e n).2.2
   obtain ⟨v, hv⟩ := exists_surjective_nat (ℕ →₀ A)
   have hvspan : Submodule.span ℚ (Set.range v) = ⊤ := by
     rw [hv.range_eq]; exact Submodule.span_univ
@@ -388,7 +391,12 @@ theorem subringOf_R_174_of_countable [Countable A] [Nontrivial A] : SubringOf A 
       rintro _ ⟨n, rfl⟩
       obtain ⟨m, hm⟩ := he ((e n).1, (e n).2.1, (e n).2.2 * a)
       refine Submodule.subset_span ⟨m, ?_⟩
-      simp only [g, hm, map_mul, Module.End.mul_eq_comp, LinearMap.dualMap_apply']
+      have hm1 : (e m).1 = (e n).1 := by rw [hm]
+      have hm2 : (e m).2.1 = (e n).2.1 := by rw [hm]
+      have hm3 : (e m).2.2 = (e n).2.2 * a := by rw [hm]
+      simp only [g, hm2, hm3, map_mul, Module.End.mul_eq_comp,
+        LinearMap.dualMap_apply']
+      rw [hm1]
       rfl
     exact hle hφ
   obtain ⟨ι, b, hι, hcoord, hfin⟩ := Mackey.exists_basis hvspan hsep

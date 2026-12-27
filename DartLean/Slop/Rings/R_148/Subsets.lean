@@ -63,7 +63,6 @@ theorem R_148_jacobson_eq :
 theorem R_148_coeff_C (t : R_158) (q : ℕ) :
     SkewPolynomial.coeff (SkewPolynomial.C t : SkewPolynomial R_158) q = if q = 0 then t else 0 := by
   rw [← SkewPolynomial.monomial_zero_left, SkewPolynomial.coeff_monomial]
-  split_ifs <;> simp_all [eq_comm]
 
 /-- **Units** of `R_148 = T[Y; σ]`: the skew polynomials whose constant term is a nonzero rational
 `c` and whose higher coefficients all lie in the augmentation ideal of `T`; i.e. a nonzero rational
@@ -105,7 +104,7 @@ theorem R_148_mem_units_iff (a : R_148) :
         ← SkewPolynomial.monomial_zero_left, SkewPolynomial.coeff_monomial]
       by_cases hq : q = 0
       · simp [hq]
-      · simp [hq, Ne.symm hq]
+      · simp [hq]
     have hc0 : ∀ t : R_158, DartLean.SkewPolynomial.constantCoeffHom
         (SkewPolynomial.CRingHom t : SkewPolynomial R_158) = t := fun t => by
       rw [DartLean.SkewPolynomial.constantCoeffHom_apply, SkewPolynomial.CRingHom_eq_C,

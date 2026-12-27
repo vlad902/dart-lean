@@ -145,26 +145,26 @@ noncomputable def eps : A →+* ZMod 2 :=
 theorem eps_eq_coeff (f : A) : eps f = f.coeff 0 := by
   induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
-  | add x y hx hy => rw [map_add, hx, hy, coeff_add, Finsupp.add_apply]
+  | add x y hx hy => rw [map_add, hx, hy, coeff_add, add_apply]
   | single m r =>
     simp only [eps, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, lift_single, chi,
       MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd, coeff_single, Finsupp.single_apply]
     by_cases hm : m = 0
     · subst hm; simp
-    · simp [hm]
+    · rw [ite_eq_right hm, ite_eq_right (fun h => hm h.symm), smul_zero]
 
 theorem coeff_phi0_zero (f : A) : (phi0 f).coeff 0 = f.coeff 0 := by
   induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
-  | add x y hx hy => rw [map_add, coeff_add, Finsupp.add_apply, hx, hy, coeff_add,
-      Finsupp.add_apply]
+  | add x y hx hy => rw [map_add, coeff_add, add_apply, hx, hy, coeff_add,
+      add_apply]
   | single m r =>
     rw [show phi0 (single m r) = single (wt 0 m) r from AddMonoidAlgebra.mapDomain_single]
     simp only [coeff_single, Finsupp.single_apply, wt_apply, zero_mul, add_zero]
     by_cases hm : m = 0
     · subst hm; simp
     · have h1 := (pos_of_ne_zero hm).1
-      simp [h1.ne', hm]
+      simp [Ne.symm h1.ne', Ne.symm hm]
 
 theorem two_le_ringKrullDim : (2 : WithBot ℕ∞) ≤ ringKrullDim A := by
   let P0 : PrimeSpectrum A := ⟨⊥, Ideal.isPrime_bot⟩
@@ -182,7 +182,7 @@ theorem two_le_ringKrullDim : (2 : WithBot ℕ∞) ≤ ringKrullDim A := by
       have := congrArg (fun s : CohnMonoid => (s : ℚ × ℚ).1) h
       simp at this
     rw [RingHom.mem_ker, eps_eq_coeff, sGen, coeff_single, Finsupp.single_apply]
-    simp [hne]
+    simp [Ne.symm hne]
   have h01 : P0 < P1 := by
     refine lt_of_le_of_ne (fun x hx => by simp [P0] at hx; simp [hx]) fun h => ?_
     have hmem : sGen - tGen ∈ RingHom.ker phi0 := by

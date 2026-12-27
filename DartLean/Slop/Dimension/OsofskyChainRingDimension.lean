@@ -233,7 +233,7 @@ omit [PreValuationRing T] [Nontrivial T] in
 theorem coef_eq {x y : ι →₀ T} {i : ι} (hxi : IsUnit (x i)) {t : T} (ht : y i = x i * t)
     {u₀ r s : T} (hrs : r • u₀ • y = s • x) : s = u₀ * t * r := by
   have h := congrArg (· i) hrs
-  simp only [Finsupp.smul_apply, smul_eq_mul, ht] at h
+  simp only [smul_apply, smul_eq_mul, ht] at h
   refine hxi.mul_right_cancel ?_
   linear_combination -h
 
@@ -300,7 +300,7 @@ theorem inf_ne_span {w x : ι →₀ T} {k : ι} (hk : x k = 1) {A : Ideal T}
     rw [hc] at this
     obtain ⟨d, hd⟩ := Submodule.mem_span_singleton.mp this
     have := congrArg (· k) hd
-    simp only [Finsupp.smul_apply, smul_eq_mul, hk, mul_one] at this
+    simp only [smul_apply, smul_eq_mul, hk, mul_one] at this
     exact Ideal.mem_span_singleton'.mpr ⟨d, this⟩
   · intro ha
     obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.mp ha
@@ -356,7 +356,7 @@ theorem StateB.step (hB : ∀ r : T, r ≠ 0 → ¬ IsUnit r → ∀ c, ann r �
     set e := Y i' * ↑hi'.unit⁻¹
     have hce : c = r₀ * e := by
       have := congrArg (· i') hc
-      simp only [Finsupp.smul_apply, smul_eq_mul] at this
+      simp only [smul_apply, smul_eq_mul] at this
       rw [← mul_assoc, this, mul_assoc, IsUnit.mul_val_inv, mul_one]
     have hD : r₀ • (e • x'' - Y) = 0 := by
       rw [smul_sub, smul_smul, ← hce, ← hc, sub_self]
@@ -464,7 +464,7 @@ theorem stateB_base (hB : ∀ r : T, r ≠ 0 → ¬ IsUnit r → ∀ c, ann r �
     have hbu : ¬ IsUnit b := fun h ↦ hx₀ (h.mul_right_eq_zero.mp (mem_ann.mp hb))
     have hcn := congrArg (· none) hc
     have hcs := congrArg (· (some PUnit.unit)) hc
-    simp only [Finsupp.smul_apply, smul_eq_mul, hφn, hφs] at hcn hcs
+    simp only [smul_apply, smul_eq_mul, hφn, hφs] at hcn hcs
     simp only [z₁, Finsupp.single_apply, reduceCtorEq, ite_false, mul_zero, ite_true, mul_one]
       at hcn hcs
     rcases i' with _ | ⟨⟨⟩⟩

@@ -120,7 +120,7 @@ theorem ColonTriple.polynomial [IsDomain R] {a b v : R} (h : ColonTriple a b v) 
     refine ⟨∑ n ∈ q.support, monomial n (c n), ∑ n ∈ q.support, monomial n (d n), ?_⟩
     ext n
     simp only [coeff_add, coeff_mul_C, finsetSum_coeff, coeff_monomial, Finsupp.single_apply,
-      Finset.sum_ite_eq', mem_support_iff]
+      Finset.sum_ite_eq, mem_support_iff]
     split_ifs with hn
     · exact hcd n
     · push Not at hn
@@ -339,7 +339,7 @@ theorem step_colon_xElt (hS : ∀ s : S, (s : R) ≠ 0) (s₀ : S) {z : R} (hz0 
     refine Finset.dvd_sum fun k hk ↦ ?_
     rw [coeff_monomial]
     split_ifs with hkj
-    · subst hkj
+    · subst j
       exact (hM k (not_lt.mp (Finset.mem_filter.mp hk).2)).1
     · exact dvd_zero _
   · rw [Finset.mul_sum, Finset.mul_sum]

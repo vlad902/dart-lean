@@ -235,7 +235,7 @@ theorem mem_map_I_of_forall (G : R_212Poly prm)
       exact Nat.find_min hA (show k' < k from hj) hc))
   · refine ⟨_, ⟨k, n, hj, rfl⟩, ?_⟩
     intro c
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
     rcases c with c | c
     · simp only [reduceCtorEq, ite_false, add_zero]
       split_ifs with hc

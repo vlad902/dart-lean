@@ -66,7 +66,7 @@ theorem hasOrd_iff (N : ℕ) (a : A k) : HasOrd N a ↔ (N : ℕ∞) ≤ ord a :
       (d := Finsupp.single none j + Finsupp.single (some ()) i)
       (lt_of_lt_of_le (by
         rw [degree_eq]
-        simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same, ne_eq, reduceCtorEq,
+        simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same, ne_eq, reduceCtorEq,
           not_false_eq_true, Finsupp.single_eq_of_ne, add_zero, zero_add]
         exact_mod_cast (by omega : j + i < N)) h)
     rw [coeff_E_symm] at hc

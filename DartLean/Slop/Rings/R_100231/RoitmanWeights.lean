@@ -34,7 +34,7 @@ def Bge (d : ℤ) : Submodule K (MvPolynomial σ K) where
   carrier := {f | ∀ μ, f.coeff μ ≠ 0 → d ≤ (μ.degree : ℤ)}
   zero_mem' := fun μ h => (h (by simp)).elim
   add_mem' := fun {f g} hf hg μ h => by
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at h
+    simp only [AddMonoidAlgebra.coeff_add, add_apply] at h
     by_cases hfμ : f.coeff μ = 0
     · exact hg μ (by simpa [hfμ] using h)
     · exact hf μ hfμ
@@ -74,7 +74,7 @@ def Hd (d : ℤ) : Submodule K (MvPolynomial σ K) where
   carrier := {f | ∀ μ, f.coeff μ ≠ 0 → (μ.degree : ℤ) = d}
   zero_mem' := fun μ h => (h (by simp)).elim
   add_mem' := fun {f g} hf hg μ h => by
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply] at h
+    simp only [AddMonoidAlgebra.coeff_add, add_apply] at h
     by_cases hfμ : f.coeff μ = 0
     · exact hg μ (by simpa [hfμ] using h)
     · exact hf μ hfμ
@@ -108,7 +108,7 @@ theorem coeff_hcZ (d : ℤ) (f : MvPolynomial σ K) (μ : σ →₀ ℕ) :
   · rfl
 
 theorem hcZ_add (d : ℤ) (f g : MvPolynomial σ K) : hcZ d (f + g) = hcZ d f + hcZ d g := by
-  ext μ; simp only [coeff_hcZ, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; split_ifs <;> simp
+  ext μ; simp only [coeff_hcZ, AddMonoidAlgebra.coeff_add, add_apply]; split_ifs <;> simp
 
 theorem hcZ_mem_Hd (d : ℤ) (f : MvPolynomial σ K) : hcZ d f ∈ Hd d := by
   refine mem_Hd.mpr fun μ hμ => ?_
@@ -239,7 +239,7 @@ theorem comp_of_mem_H {j : ℤ} {x : E σ K} (hx : x ∈ H j) : comp j x = x := 
 theorem comp_of_mem_W_succ {j : ℤ} {x : E σ K} (hx : x ∈ W (j + 1)) : comp j x = 0 := by
   refine LaurentPolynomial.ext fun m => ?_
   rw [coeff_comp]
-  simp only [AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
   ext μ
   rw [coeff_hcZ]
   split_ifs with h
@@ -250,8 +250,8 @@ theorem comp_of_mem_W_succ {j : ℤ} {x : E σ K} (hx : x ∈ W (j + 1)) : comp 
 
 theorem sub_comp_mem_W {j : ℤ} {x : E σ K} (hx : x ∈ W j) : x - comp j x ∈ W (j + 1) := by
   refine mem_W.mpr fun m => mem_Bge.mpr fun μ hμ => ?_
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_comp, AddMonoidAlgebra.coeff_sub,
-    Finsupp.sub_apply, coeff_hcZ] at hμ
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_comp, AddMonoidAlgebra.coeff_sub,
+    sub_apply, coeff_hcZ] at hμ
   split_ifs at hμ with h
   · simp at hμ
   · have := mem_Bge.mp (hx m) μ (by simpa using hμ); omega

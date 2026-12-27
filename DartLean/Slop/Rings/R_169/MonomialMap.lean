@@ -84,7 +84,9 @@ theorem f_169_eq_sum (q : T169sub) :
 theorem coeff_f_169 (q : T169sub) (e : VarD169 →₀ ℕ) :
     (f_169 q).coeff e = ∑ d ∈ q.support, if μ_169 d = e then q.coeff d else 0 := by
   rw [f_169_eq_sum, MvPolynomial.coeff_sum]
-  exact Finset.sum_congr rfl fun d _ => coeff_monomial _ _ _
+  exact Finset.sum_congr rfl fun d _ => by
+    rw [coeff_monomial]
+    exact if_congr eq_comm rfl rfl
 
 /-! ### `mv` and `uv`: the two coordinates of `ν` -/
 
@@ -130,7 +132,7 @@ theorem ν_add_eq {v w v' w' : VarT169} (h : ν_169 v + ν_169 w = ν_169 v' + �
           (uv_169 w' • Finsupp.single (VarD169.u) 1 + Finsupp.single (mv_169 w') 1) := h
       _ = _ := by abel
   refine R_169.nsmul_single_add_eq ?_ ?_ h' <;>
-    simp [Finsupp.add_apply, single_mv_apply_u]
+    simp [single_mv_apply_u]
 
 theorem ν_169_eq_iff {v v' : VarT169} (h : ν_169 v = ν_169 v') : v = v' := by
   rw [ν_169_eq v, ν_169_eq v'] at h

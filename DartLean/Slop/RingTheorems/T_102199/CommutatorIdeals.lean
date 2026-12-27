@@ -635,7 +635,7 @@ private theorem exists_detecting_multiplier {ι : Type u} [Nonempty ι]
   have heval (j : ι) (f : ι →₀ R) : b j * φ f = b j * (f j * e j) := by
     induction f using Finsupp.induction_linear with
     | zero => simp
-    | add f g hf hg => rw [map_add, mul_add, hf, hg, Finsupp.add_apply, add_mul, mul_add]
+    | add f g hf hg => rw [map_add, mul_add, hf, hg, add_apply, add_mul, mul_add]
     | single i a =>
       simp only [φ, Finsupp.linearCombination_single, smul_eq_mul]
       by_cases h : j = i

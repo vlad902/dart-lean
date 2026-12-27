@@ -92,7 +92,7 @@ theorem x_one_sub_x_two_ne_zero :
     exact hx
   refine notMem_I_214_of_degree_one prm (F := (X 1 - X 2 : R_214Poly prm))
     (d := Finsupp.single 1 1) ?_ (by simp) hmem
-  have h12 : (Finsupp.single (2 : ℕ+) 1) ≠ (Finsupp.single (1 : ℕ+) 1) := by
+  have h12 : (Finsupp.single (1 : ℕ+) 1) ≠ (Finsupp.single (2 : ℕ+) 1) := by
     intro hcon
     have := congrArg (fun f => f (1 : ℕ+)) hcon
     simp at this

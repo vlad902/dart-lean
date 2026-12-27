@@ -206,13 +206,13 @@ theorem sum_single_ne_zero {ι : Type*} (S : Finset ι) (c : ι → ℚ) (idx : 
   classical
   intro h
   have h0 := congrArg (fun v : ℕ →₀ ℚ => v (idx w₀)) h
-  simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.finsetSum_apply, Finsupp.smul_apply,
+  simp only [FunLike.coe_zero, Pi.zero_apply, _root_.sum_apply, _root_.smul_apply,
     Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero] at h0
   rw [Finset.sum_eq_single w₀] at h0
   · simp only [↓reduceIte] at h0
     exact hc h0
   · intro b hb hb0
-    rw [ite_eq_right fun h => hb0 (hinj b hb w₀ hw₀ h)]
+    rw [ite_eq_right fun h => hb0 (hinj b hb w₀ hw₀ h.symm)]
   · intro h; exact absurd hw₀ h
 
 theorem rep_injective : Function.Injective rep := by
@@ -276,7 +276,7 @@ theorem exists_rep_eq_single_zero {v : V ℚ} (hv : v ≠ 0) :
     rw [fOp_pow_apply, Finsupp.single_apply]
     rcases j with _ | j
     · simp
-    · simp only [show ¬ (0 = j + 1) by omega, ↓reduceIte]
+    · simp only [show ¬ (j + 1 = 0) by omega, ↓reduceIte]
       by_contra hne
       have := v.support.le_max' _ (Finsupp.mem_support_iff.mpr hne)
       omega

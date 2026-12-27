@@ -246,9 +246,9 @@ theorem pair_eq_zero_of_tail_head {k : ℕ} {v w : VV} (hv : v ∈ tail k) (hw :
 theorem apply_eq_pair_row (f : Module.End ℚ VV) (hf : RowFinite f) (v : VV) (i : ℕ) :
     f v i = pair v (row f hf i) := by
   classical
-  rw [apply_eq_sum f v, Finsupp.sum, Finsupp.finsetSum_apply, pair]
+  rw [apply_eq_sum f v, Finsupp.sum, sum_apply, pair]
   refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Finsupp.smul_apply, smul_eq_mul, row_apply, entry_def]
+  rw [smul_apply, smul_eq_mul, row_apply, entry_def]
 
 /-- The row space of a row-finite matrix. -/
 noncomputable def rowSpace (f : Module.End ℚ VV) (hf : RowFinite f) : Submodule ℚ VV :=
@@ -269,7 +269,7 @@ theorem ker_eq_perp_rowSpace (f : Module.End ℚ VV) (hf : RowFinite f) :
     simp [hv]
   · intro hv
     refine Finsupp.ext fun i => ?_
-    rw [apply_eq_pair_row f hf v i, Finsupp.zero_apply, pair_comm]
+    rw [apply_eq_pair_row f hf v i, zero_apply, pair_comm]
     exact hv _ ⟨i, rfl⟩
 
 theorem isClosedSub_ker (f : Module.End ℚ VV) (hf : RowFinite f) :

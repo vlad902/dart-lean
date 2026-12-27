@@ -131,11 +131,12 @@ theorem isStronglyPrimeT_R_101715_op : IsStronglyPrimeT R_101715ᵐᵒᵖ :=
 theorem exists_right_ideal_mul_self_ne_R_101715_op :
     ∃ I : Ideal R_101715ᵐᵒᵖᵐᵒᵖ, I * I ≠ I := by
   let e := RingEquiv.opOp R_101715
-  refine ⟨(Ideal.span {R_101715.g}).map e, fun h => R_101715.g_notMem_span_mul_span ?_⟩
-  have hg : e R_101715.g ∈ (Ideal.span {R_101715.g}).map e :=
+  let e' : R_101715 →+* R_101715ᵐᵒᵖᵐᵒᵖ := e
+  refine ⟨(Ideal.span {R_101715.g}).map e', fun h => R_101715.g_notMem_span_mul_span ?_⟩
+  have hg : e R_101715.g ∈ (Ideal.span {R_101715.g}).map e' :=
     Ideal.mem_map_of_mem _ (Ideal.mem_span_singleton_self _)
-  have hle : (Ideal.span {R_101715.g}).map e * (Ideal.span {R_101715.g}).map e ≤
-      (Ideal.span {R_101715.g} * Ideal.span {R_101715.g}).map e := by
+  have hle : (Ideal.span {R_101715.g}).map e' * (Ideal.span {R_101715.g}).map e' ≤
+      (Ideal.span {R_101715.g} * Ideal.span {R_101715.g}).map e' := by
     rw [Ideal.mul_le]
     intro r hr s hs
     obtain ⟨a, ha, rfl⟩ := (Ideal.mem_map_of_equiv e r).1 hr

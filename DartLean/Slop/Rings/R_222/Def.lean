@@ -35,13 +35,13 @@ noncomputable def R_222Sub : Subalgebra ℚ (Module.End ℚ (ℕ →₀ ℚ)) wh
   add_mem' := by
     rintro f g ⟨hf, c, n, hn⟩ ⟨hg, c', n', hn'⟩
     refine ⟨R_176Sub.add_mem hf hg, c + c', max n n', fun i hi v => ?_⟩
-    rw [LinearMap.add_apply, Finsupp.add_apply, hn i (le_of_max_le_left hi),
+    rw [LinearMap.add_apply, add_apply, hn i (le_of_max_le_left hi),
       hn' i (le_of_max_le_right hi), add_mul]
   algebraMap_mem' := by
     intro q
     refine ⟨R_176Sub.algebraMap_mem q, q, 0, fun i _ v => ?_⟩
     rw [Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-      Finsupp.smul_apply, smul_eq_mul]
+      smul_apply, smul_eq_mul]
 
 theorem mem_R_222Sub {f : Module.End ℚ (ℕ →₀ ℚ)} :
     f ∈ R_222Sub ↔ f ∈ R_176Sub ∧ ∃ c : ℚ, ∃ n : ℕ, ∀ i, n ≤ i → ∀ v, f v i = c * v i :=

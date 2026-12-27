@@ -51,13 +51,13 @@ noncomputable def sgn2 : Multiplicative (ZMod 2) →* ℚ where
 /-- The character `χ_V` of `A`: `a_{iμ} ↦ -1` for `i = 0`, `μ ∈ V`, and `↦ 1` otherwise. -/
 noncomputable def chi (V : Finset (Lam prm)) : Multiplicative (A prm) →* ℚ :=
   (sgn2).comp (AddMonoidHom.toMultiplicative
-    (∑ μ ∈ V, Finsupp.applyAddHom ((0 : ℕ), μ) : A prm →+ ZMod 2))
+    (∑ μ ∈ V, FunLike.evalAddMonoidHom (A prm) ((0 : ℕ), μ) : A prm →+ ZMod 2))
 
 open Classical in
 theorem chi_a (V : Finset (Lam prm)) (l : Lam prm) :
     chi prm V (a prm 0 l) = if l ∈ V then -1 else 1 := by
-  simp [chi, sgn2, a, Finsupp.single_apply]
-  split_ifs <;> simp [ZMod.val_one]
+  simp [chi, sgn2, a, FunLike.evalAddMonoidHom_apply, Finsupp.single_apply]
+  by_cases h : l ∈ V <;> simp [h, ZMod.val_one]
 
 /-- `χ_V` extended to `ℚ[A] → ℚ`. -/
 noncomputable def psi (V : Finset (Lam prm)) : DartLean.R_188.P74.KA prm →+* ℚ :=

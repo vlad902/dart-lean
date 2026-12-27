@@ -332,7 +332,7 @@ theorem psiM_apply (x : ℕ →₀ R_154) (n : ℕ) : psiM x n = x (n + 1) - x n
 theorem psiM_single_succ (n : ℕ) (r : R_154) :
     psiM (Finsupp.single (n + 1) r) = Finsupp.single n r - Finsupp.single (n + 1) (r * dBar) := by
   ext m
-  rw [psiM_apply, Finsupp.sub_apply]
+  rw [psiM_apply, sub_apply]
   rcases eq_or_ne m n with rfl | hm
   · simp
   rcases eq_or_ne m (n + 1) with rfl | hm'
@@ -342,7 +342,7 @@ theorem psiM_single_succ (n : ℕ) (r : R_154) :
 theorem psiM_single_zero (r : R_154) :
     psiM (Finsupp.single 0 r) = -Finsupp.single 0 (r * dBar) := by
   ext m
-  rw [psiM_apply, Finsupp.neg_apply]
+  rw [psiM_apply, neg_apply]
   rcases eq_or_ne m 0 with rfl | hm
   · simp
   · simp [Ne.symm hm]

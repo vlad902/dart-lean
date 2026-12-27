@@ -118,17 +118,17 @@ theorem finite_of_bilateral (hL : P_107.left R) (hR : P_107.right R)
   choose a ha using hxa
   -- Coordinate projection `gm` from `L` onto the `m`-th copy.
   have hgm : ∀ m : ℕ, ∃ ε : R, (∀ z (hz : z ∈ L),
-      z * ε = φ 1 ((Finsupp.lapply (ν m) : (ι →₀ W) →ₗ[R] W) (e ⟨z, hz⟩))) := by
+      z * ε = φ 1 ((FunLike.evalLinearMap R (ι →₀ W) (ν m) : (ι →₀ W) →ₗ[R] W)
+        (e ⟨z, hz⟩))) := by
     intro m
-    let πm : (ι →₀ W) →ₗ[R] W := Finsupp.lapply (ν m)
+    let πm : (ι →₀ W) →ₗ[R] W := FunLike.evalLinearMap R (ι →₀ W) (ν m)
     let gm : L →ₗ[R] R := (φ 1).comp (πm.comp e.toLinearMap)
     have hsurj : Function.Surjective (πm.comp e.toLinearMap) := by
       intro u
       obtain ⟨l, hl⟩ := e.surjective (Finsupp.single (ν m) u)
       refine ⟨l, ?_⟩
-      change (Finsupp.lapply (ν m) : (ι →₀ W) →ₗ[R] W) (e l) = u
-      rw [hl]
-      simp
+      change (FunLike.evalLinearMap R (ι →₀ W) (ν m) : (ι →₀ W) →ₗ[R] W) (e l) = u
+      rw [hl, FunLike.evalLinearMap_apply, Finsupp.single_eq_same]
     have hgmrange : LinearMap.range gm = LinearMap.range (φ 1) := by
       change LinearMap.range ((φ 1) ∘ₗ (πm.comp e.toLinearMap)) = _
       rw [LinearMap.range_comp, LinearMap.range_eq_top.mpr hsurj, Submodule.map_top]
@@ -143,11 +143,11 @@ theorem finite_of_bilateral (hL : P_107.left R) (hR : P_107.right R)
   have hεx : ∀ m n, x n * ε m = if n = m then x 1 else 0 := by
     intro m n
     rw [hε m (x n) (hxL n), hxe n]
-    rw [Finsupp.lapply_apply, Finsupp.single_apply]
+    rw [FunLike.evalLinearMap_apply, Finsupp.single_apply]
     by_cases hnm : n = m
     · subst hnm
       simp [hφw 1]
-    · have hne : ν n ≠ ν m := fun h => hnm (hν h)
+    · have hne : ν m ≠ ν n := fun h => hnm (hν h).symm
       simp [hnm, hne]
   -- The right ideal of elements making all but finitely many `x n * r` vanish.
   let supp : R → Set ℕ := fun r => Function.support (fun n => x n * r)

@@ -258,7 +258,7 @@ theorem rep_eq_zero {z : R_119} (h : R_119.rep z = 0) : z = 0 := by
     c.support.exists_min_image Prod.snd (Finsupp.support_nonempty_iff.mpr hcne)
   obtain ⟨i₀, n⟩ := p₀
   have key : R_119.rep (Phi c) (Finsupp.single n (1 : ℚ)) i₀ = c (i₀, n) := by
-    rw [rep_Phi_apply, Finsupp.finsetSum_apply]
+    rw [rep_Phi_apply, sum_apply]
     refine Finset.sum_eq_single_of_mem (i₀, n) hp₀ ?_ |>.trans ?_
     · intro p hp hpne
       have hle : n ≤ p.2 := hmin p hp
@@ -266,14 +266,14 @@ theorem rep_eq_zero {z : R_119} (h : R_119.rep z = 0) : z = 0 := by
       rcases eq_or_lt_of_le hle with heq | hlt
       · rw [ite_eq_left (le_of_eq heq.symm)]
         have h1 : n - p.2 + p.1 = p.1 := by omega
-        rw [h1, Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
+        rw [h1, smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
         intro hh
-        exact hpne (Prod.ext hh (by omega))
-      · rw [ite_eq_right (by omega), Finsupp.smul_apply, Finsupp.coe_zero, Pi.zero_apply, smul_zero]
+        exact hpne (Prod.ext hh.symm (by omega))
+      · rw [ite_eq_right (by omega), smul_apply, FunLike.coe_zero, Pi.zero_apply, smul_zero]
     · rw [rep_mon_single]
       simp
   rw [Phi_ev, h] at key
-  simp only [LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply] at key
+  simp only [LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply] at key
   exact (Finsupp.mem_support_iff.mp hp₀) key.symm
 
 theorem rep_injective : Function.Injective (R_119.rep : R_119 → Module.End ℚ (ℕ →₀ ℚ)) := by

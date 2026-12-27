@@ -168,7 +168,7 @@ theorem rep_E_diag_apply (i : ℕ) (w : ℕ →₀ ℚ) :
     R_119.rep (E i i) w = Finsupp.single i (w i) := by
   induction w using Finsupp.induction_linear with
   | zero => simp
-  | add p q hp hq => rw [map_add, hp, hq, Finsupp.add_apply, Finsupp.single_add]
+  | add p q hp hq => rw [map_add, hp, hq, add_apply, Finsupp.single_add]
   | single n c =>
       rw [rep_E_single]
       by_cases h : n = i

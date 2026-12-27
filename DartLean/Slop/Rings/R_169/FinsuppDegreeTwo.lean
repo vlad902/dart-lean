@@ -71,7 +71,7 @@ theorem single_add_single_eq_iff (v w v' w' : σ) :
       by_contra hc
       push Not at hc
       have hv := congrArg (fun (t : σ →₀ ℕ) => t v) h
-      simp only [Finsupp.add_apply, Finsupp.single_eq_same,
+      simp only [add_apply, Finsupp.single_eq_same,
         Finsupp.single_eq_of_ne hc.1, Finsupp.single_eq_of_ne hc.2] at hv
       omega
     rcases hvv with rfl | rfl
@@ -89,7 +89,7 @@ theorem nsmul_single_add_eq {z : σ} {n n' : ℕ} {s s' : σ →₀ ℕ}
     (hs : s z = 0) (hs' : s' z = 0)
     (h : n • Finsupp.single z 1 + s = n' • Finsupp.single z 1 + s') : n = n' ∧ s = s' := by
   have hz := congrArg (fun (t : σ →₀ ℕ) => t z) h
-  simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul,
+  simp only [add_apply, smul_apply, Finsupp.single_eq_same, smul_eq_mul,
     mul_one, hs, hs', add_zero] at hz
   refine ⟨hz, ?_⟩
   rw [hz] at h

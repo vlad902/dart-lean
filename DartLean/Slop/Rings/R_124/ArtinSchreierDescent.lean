@@ -71,7 +71,7 @@ theorem HasOrd_add_left {a : ℤ} (hf : HasOrd f a) (hg : LB g (a + 1)) : HasOrd
     by_contra h
     have := hg a (Finsupp.mem_support_iff.mpr h)
     omega
-  rw [Finsupp.mem_support_iff, coeff_add, Finsupp.add_apply, hga, add_zero]
+  rw [Finsupp.mem_support_iff, coeff_add, add_apply, hga, add_zero]
   exact Finsupp.mem_support_iff.mp hf.1
 
 theorem exists_hasOrd (hf : f ≠ 0) : ∃ a, HasOrd f a := by

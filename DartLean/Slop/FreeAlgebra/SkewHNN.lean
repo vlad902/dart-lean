@@ -120,7 +120,7 @@ theorem unop_repr_lmul (k : K) (x : RMod i) (γ : Idx i) :
   conv_lhs => rw [← (basis i).linearCombination_repr x, Finsupp.linearCombination_apply]
   rw [map_finsuppSum, map_finsuppSum, Finsupp.sum_apply, Finsupp.sum, Finset.unop_sum]
   refine Finset.sum_congr rfl fun d _ => ?_
-  rw [map_smul, map_smul, Finsupp.smul_apply, smul_eq_mul, unop_mul]
+  rw [map_smul, map_smul, smul_apply, smul_eq_mul, unop_mul]
 
 variable (j : P →+* K)
 

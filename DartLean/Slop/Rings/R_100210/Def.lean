@@ -252,7 +252,7 @@ theorem P_70_R : P_70.left R := by
         ext o : 1
         rcases o with _ | n
         · simp [co, Finsupp.ofSupportFinite_coe, mul_add]
-        · simp only [Finsupp.ofSupportFinite_coe, Finsupp.coe_add, Pi.add_apply, co,
+        · simp only [Finsupp.ofSupportFinite_coe, FunLike.coe_add, Pi.add_apply, co,
             Option.elim_some]
           exact ext' fun m => by
             simp only [φ_apply, add_apply]; split_ifs <;> simp; ring
@@ -260,7 +260,7 @@ theorem P_70_R : P_70.left R := by
         ext o : 1
         rcases o with _ | n
         · simp [co, Finsupp.ofSupportFinite_coe]; ring
-        · simp only [Finsupp.ofSupportFinite_coe, Finsupp.coe_smul, Pi.smul_apply, co,
+        · simp only [Finsupp.ofSupportFinite_coe, FunLike.coe_smul, Pi.smul_apply, co,
             Option.elim_some, RingHom.id_apply, smul_eq_mul]
           exact ext' fun m => by
             simp only [φ_apply, mul_apply, SetLike.val_smul, smul_eq_mul]
@@ -276,9 +276,9 @@ theorem P_70_R : P_70.left R := by
     rcases o with _ | k
     · simp [i, co, Finsupp.ofSupportFinite_coe]
     · simp only [i, LinearMap.coe_mk, AddHom.coe_mk, Finsupp.ofSupportFinite_coe, co,
-        Option.elim_some, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, reduceCtorEq,
-        ite_false, zero_add, Finsupp.finsetSum_apply, Option.some.injEq]
-      rw [Finset.sum_ite_eq']
+        Option.elim_some, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, reduceCtorEq,
+        ite_false, zero_add, _root_.sum_apply, Option.some.injEq]
+      rw [Finset.sum_ite_eq]
       split_ifs with hk
       · rfl
       · exact φ_tail x M hM k (by simpa using hk)

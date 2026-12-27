@@ -51,10 +51,10 @@ theorem suppLe_zero (n : ℕ) : SuppLe (0 : ℕ →₀ k) n := fun _ _ => rfl
 
 theorem suppLe_add {p q : ℕ →₀ k} {n : ℕ} (hp : SuppLe p n) (hq : SuppLe q n) :
     SuppLe (p + q) n := fun j hj => by
-  rw [Finsupp.add_apply, hp j hj, hq j hj, add_zero]
+  rw [add_apply, hp j hj, hq j hj, add_zero]
 
 theorem suppLe_neg {p : ℕ →₀ k} {n : ℕ} (hp : SuppLe p n) : SuppLe (-p) n := fun j hj => by
-  rw [Finsupp.neg_apply, hp j hj, neg_zero]
+  rw [neg_apply, hp j hj, neg_zero]
 
 theorem suppLe_sub {p q : ℕ →₀ k} {n : ℕ} (hp : SuppLe p n) (hq : SuppLe q n) :
     SuppLe (p - q) n := by
@@ -97,7 +97,7 @@ theorem coeffDeriv_apply (p : ℕ →₀ k) (j : ℕ) : (coeffDeriv d) p j = d (
 
 theorem Xop_apply (p : ℕ →₀ k) (j : ℕ) :
     Xop d p j = (shift : AddMonoid.End (ℕ →₀ k)) p j + d (p j) := by
-  rw [Xop, end_add_apply, Finsupp.add_apply, coeffDeriv_apply]
+  rw [Xop, end_add_apply, add_apply, coeffDeriv_apply]
 
 theorem suppLe_Xop {p : ℕ →₀ k} {n : ℕ} (h : SuppLe p n) : SuppLe (Xop d p) (n + 1) := by
   intro j hj
@@ -152,10 +152,10 @@ theorem suppLe_act_and_top {f g : ℕ →₀ k} {M m : ℕ} (hf : SuppLe f M) (h
       set f' := f - Finsupp.single (M + 1) a with hf'
       have hf'supp : SuppLe f' M := by
         intro j hj
-        rw [hf', Finsupp.sub_apply, Finsupp.single_apply]
+        rw [hf', sub_apply, Finsupp.single_apply]
         rcases eq_or_ne (M + 1) j with rfl | hne
         · rw [ite_eq_left rfl, ha, sub_self]
-        · rw [ite_eq_right hne, hf j (by omega), sub_zero]
+        · rw [ite_eq_right (Ne.symm hne), hf j (by omega), sub_zero]
       have hsplit : f = f' + Finsupp.single (M + 1) a := by
         rw [hf']; abel
       obtain ⟨ih1, ih2⟩ := ih hf'supp
@@ -165,9 +165,9 @@ theorem suppLe_act_and_top {f g : ℕ →₀ k} {M m : ℕ} (hf : SuppLe f M) (h
             = act d f' + act d (Finsupp.single (M + 1) a) from map_add _ _ _,
           end_add_apply, act_single, end_mul_apply]
       refine ⟨fun j hj => ?_, ?_⟩
-      · rw [hdecomp, Finsupp.add_apply, lmul_apply',
+      · rw [hdecomp, add_apply, lmul_apply',
           ih1 j (by omega), suppLe_Xop_pow hg (M + 1) j (by omega), mul_zero, add_zero]
-      · rw [hdecomp, Finsupp.add_apply, lmul_apply',
+      · rw [hdecomp, add_apply, lmul_apply',
           ih1 (M + 1 + m) (by omega), zero_add,
           show M + 1 + m = m + (M + 1) by omega, Xop_pow_apply_top hg (M + 1)]
 
@@ -204,8 +204,9 @@ theorem exists_degLe_coeff_ne_zero {f : DiffPoly d} (hf : f ≠ 0) :
 
 theorem degLe_C (a : k) : DegLe d (C d a) 0 := suppLe_single a
 
-@[simp] theorem coeff_C (a : k) (j : ℕ) : coeff d (C d a) j = if 0 = j then a else 0 :=
-  Finsupp.single_apply
+@[simp] theorem coeff_C (a : k) (j : ℕ) : coeff d (C d a) j = if 0 = j then a else 0 := by
+  rw [C_apply, coeff, monomial, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem degLe_X_pow (n : ℕ) : DegLe d (X d ^ n) n := by
   rw [X_pow]

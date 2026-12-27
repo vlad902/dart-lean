@@ -48,8 +48,8 @@ blending substitutions `xⱼ ↦ 0` a special case of the same machinery.
 /-- Coefficient extraction at a fixed word, packaged as an additive homomorphism so that
 `map_sum` / `map_finsuppSum` / `map_zsmul` apply. -/
 noncomputable def coeffHom (u : FreeMonoid (Fin m)) : FreeIntAlgebra m →+ ℤ :=
-  (Finsupp.applyAddHom u).comp (MonoidAlgebra.coeffAddEquiv (R := ℤ)
-    (M := FreeMonoid (Fin m))).toAddMonoidHom
+  (FunLike.evalAddMonoidHom (FreeMonoid (Fin m) →₀ ℤ) u).comp
+    (MonoidAlgebra.coeffAddEquiv (R := ℤ) (M := FreeMonoid (Fin m))).toAddMonoidHom
 
 @[simp] theorem coeffHom_apply (u : FreeMonoid (Fin m)) (P : FreeIntAlgebra m) :
     coeffHom u P = P.coeff u := rfl
@@ -100,7 +100,7 @@ theorem coeff_lift_substOf (ψ : Fin m → Option (Fin n)) :
     · have hu : u ≠ 1 := by
         rintro rfl
         exact h (by simp)
-      simp [h, Ne.symm hu]
+      simp [h, hu]
   | of_mul a w ih =>
     intro u
     rw [map_mul, FreeMonoid.lift_eval_of]

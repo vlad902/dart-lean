@@ -35,13 +35,13 @@ theorem intCast_mem_mult (k : ℤ) : (k : R_79) ∈ mult k := mem_mult.2 ⟨1, (
 theorem dvd_coeff {k : ℤ} {x : R_79} (h : x ∈ mult k) (l : List (CohnGen 2 3)) :
     k ∣ (cohnPres_79.ev x : CohnNF.Mod 2 3) l := by
   obtain ⟨r, rfl⟩ := mem_mult.1 h
-  rw [← zsmul_eq_mul, cohnPres_79.ev_zsmul, Submodule.coe_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [← zsmul_eq_mul, cohnPres_79.ev_zsmul, Submodule.coe_smul, smul_apply, smul_eq_mul]
   exact dvd_mul_right _ _
 
 /-- The normal form of an integer `c` is `c · []`. -/
 theorem ev_intCast_nil (c : ℤ) : (cohnPres_79.ev (c : R_79) : CohnNF.Mod 2 3) [] = c := by
   rw [← mul_one (c : R_79), ← zsmul_eq_mul, cohnPres_79.ev_zsmul, Submodule.coe_smul,
-    Finsupp.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   have : (cohnPres_79.ev (1 : R_79) : CohnNF.Mod 2 3) = Finsupp.single [] 1 := by
     simp [CohnPres.ev]
   rw [this, Finsupp.single_eq_same, mul_one]

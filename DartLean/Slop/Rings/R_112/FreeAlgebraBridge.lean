@@ -182,7 +182,7 @@ theorem ev_piR (T : FAQ) :
 theorem ev_piR_apply (T : FAQ) {u : Word} (hu : Reduced u) :
     ev (piR T) u = T.coeff (FreeMonoid.ofList u) := by
   classical
-  rw [ev_piR, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [ev_piR, Finsupp.sum, sum_apply]
   have hterm : ∀ w ∈ T.coeff.support,
       ((if Reduced (FreeMonoid.toList w) then Finsupp.single (FreeMonoid.toList w)
           (T.coeff w) else 0) : V) u
@@ -191,8 +191,8 @@ theorem ev_piR_apply (T : FAQ) {u : Word} (hu : Reduced u) :
     by_cases hw : Reduced (FreeMonoid.toList w)
     · rw [ite_eq_left hw, Finsupp.single_apply]
       by_cases hwu : FreeMonoid.toList w = u
-      · rw [ite_eq_left hwu, ite_eq_left (by rw [← hwu])]
-      · rw [ite_eq_right hwu, ite_eq_right (fun hc => hwu (by rw [hc]))]
+      · rw [ite_eq_left hwu.symm, ite_eq_left (by rw [← hwu])]
+      · rw [ite_eq_right (fun hc => hwu hc.symm), ite_eq_right (fun hc => hwu (by rw [hc]))]
     · rw [ite_eq_right hw]
       have : w ≠ FreeMonoid.ofList u := by
         intro hc
@@ -306,13 +306,13 @@ noncomputable def notStartA (X : FAQ) : FAQ :=
 theorem notEndA_add_endA (Z : FAQ) : notEndA Z + endA Z = Z := by
   refine MonoidAlgebra.coeff_injective (Finsupp.ext fun u => ?_)
   rw [MonoidAlgebra.coeff_add, coeff_notEndA, coeff_endA]
-  simp only [Finsupp.add_apply, Finsupp.filter_apply]
+  simp only [add_apply, Finsupp.filter_apply]
   by_cases h : FA.EndsIn 0 u <;> simp [h]
 
 theorem startA_add_notStartA (X : FAQ) : startA X + notStartA X = X := by
   refine MonoidAlgebra.coeff_injective (Finsupp.ext fun u => ?_)
   rw [MonoidAlgebra.coeff_add, coeff_startA, coeff_notStartA]
-  simp only [Finsupp.add_apply, Finsupp.filter_apply]
+  simp only [add_apply, Finsupp.filter_apply]
   by_cases h : FA.BeginsIn 0 u <;> simp [h]
 
 theorem mem_support_endA {Z : FAQ} {u : FreeMonoid (Fin 2)} (hu : u ∈ (endA Z).coeff.support) :
@@ -460,7 +460,7 @@ theorem mul_a_and_a_mul_eq_zero {y x : R_112} (h : y * x = 0) (hy : y ≠ 0) (hx
     have hval : (notEndA (toFA y)).coeff (FreeMonoid.ofList l) = ev y l := by
       rw [coeff_notEndA, Finsupp.filter_apply, ite_eq_left hne, coeff_toFA]
     rw [h1] at hval
-    simp only [MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hval
+    simp only [MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hval
     exact (Finsupp.mem_support_iff.mp hl) hval.symm
   · refine a_mul_eq_zero_of_head fun l hl => ?_
     by_contra hc
@@ -469,7 +469,7 @@ theorem mul_a_and_a_mul_eq_zero {y x : R_112} (h : y * x = 0) (hy : y ≠ 0) (hx
     have hval : (notStartA (toFA x)).coeff (FreeMonoid.ofList l) = ev x l := by
       rw [coeff_notStartA, Finsupp.filter_apply, ite_eq_left hne, coeff_toFA]
     rw [h2] at hval
-    simp only [MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hval
+    simp only [MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hval
     exact (Finsupp.mem_support_iff.mp hl) hval.symm
 
 end R_112

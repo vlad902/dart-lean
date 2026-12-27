@@ -64,7 +64,7 @@ theorem eq_zero_of_sum_pow_mul_X {s : Finset σ} {q : σ → MvPolynomial σ R}
       split_ifs with hmem
       · refine coeff_pow_expChar_of_not_dvd p _ (i := j) ?_
         have hval : (p • m + Finsupp.single i 1 : σ →₀ ℕ) j = p * m j := by
-          simp [hji.symm, mul_comm]
+          simp [hji.symm]
         have hsub : (p • m + Finsupp.single i 1 - Finsupp.single j 1 : σ →₀ ℕ) j
             = p * m j - 1 := by
           rw [Finsupp.tsub_apply, hval, Finsupp.single_eq_same]

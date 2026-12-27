@@ -45,7 +45,7 @@ theorem regMatrix_mulVec [Fintype G] (y : MonoidAlgebra k G) (v : G → k) :
   classical
   ext g
   rw [Finsupp.equivFunOnFinite_symm_eq_sum, ofCoeff_sum, Finset.mul_sum, coeff_sum,
-    Finsupp.finsetSum_apply]
+    sum_apply]
   simp [Matrix.mulVec, dotProduct, regMatrix_apply, ofCoeff_single, mul_comm]
 
 theorem regMatrix_mulVec_coeff [Fintype G] (y z : MonoidAlgebra k G) :
@@ -63,7 +63,7 @@ theorem regMatrix_mul [Fintype G] (y z : MonoidAlgebra k G) :
 theorem regMatrix_one [DecidableEq G] : regMatrix (1 : MonoidAlgebra k G) = 1 := by
   ext g h
   rw [regMatrix_apply, one_def, coeff_single, Finsupp.single_apply, Matrix.one_apply]
-  simp [eq_comm, mul_inv_eq_one]
+  simp [mul_inv_eq_one]
 
 theorem regMatrix_injective : Function.Injective (regMatrix (k := k) (G := G)) := by
   intro y z e

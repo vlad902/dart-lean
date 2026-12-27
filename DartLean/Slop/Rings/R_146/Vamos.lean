@@ -58,7 +58,7 @@ instance : CharP K 2 := charP_of_injective_algebraMap (algebraMap k₂ K).inject
 theorem card_k₂ : #k₂ = ℵ₀ := by
   refine le_antisymm ?_ (Cardinal.infinite_iff.mp inferInstance)
   refine (Algebra.IsAlgebraic.cardinalMk_le_max (ZMod 2) k₂).trans ?_
-  exact max_le (le_of_lt (Cardinal.lt_aleph0_of_finite _)) le_rfl
+  exact max_le (le_of_lt (Cardinal.mk_lt_aleph0 _)) le_rfl
 
 /-- `#𝔽₂ᵃˡᵍ((ℚ)) = 𝔠`: a Hahn series is determined by its coefficient function `ℚ → 𝔽₂ᵃˡᵍ`, of
 cardinality `ℵ₀ ^ ℵ₀ = 𝔠`; conversely power series over `𝔽₂` already embed `ℕ → 𝔽₂`. -/

@@ -64,7 +64,7 @@ theorem mem_support_sum_single {ι : Type*} {S : Finset ι} {f : ι → List (Co
     {Z : List (CohnGen 2 3)} (h : Z ∈ (∑ i ∈ S, Finsupp.single (f i) (1 : ℤ)).support) :
     ∃ i ∈ S, f i = Z := by
   have h' := Finsupp.mem_support_iff.1 h
-  rw [Finsupp.finsetSum_apply] at h'
+  rw [sum_apply] at h'
   obtain ⟨i, hi, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h'
   exact ⟨i, hi, (Finsupp.single_apply_ne_zero.1 hne).1.symm⟩
 

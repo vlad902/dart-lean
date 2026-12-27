@@ -368,8 +368,8 @@ theorem eq_zero_of_sum_sgl {V : NV prm} {φ : List Gen → List Gen}
   by_contra hne
   obtain ⟨w₀, hw₀⟩ := Finsupp.support_nonempty_iff.mpr hne
   have hc := congrArg (fun v : NV prm => v ⟨φ w₀.val, hφ w₀ hw₀⟩) h
-  simp only [Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul, sgl_apply,
-    Finsupp.coe_zero, Pi.zero_apply] at hc
+  simp only [sum_apply, smul_apply, smul_eq_mul, sgl_apply,
+    FunLike.coe_zero, Pi.zero_apply] at hc
   rw [Finset.sum_eq_single w₀] at hc
   · simp only [↓reduceIte, mul_one] at hc
     exact (Finsupp.mem_support_iff.mp hw₀) hc

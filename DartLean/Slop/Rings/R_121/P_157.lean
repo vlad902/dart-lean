@@ -189,6 +189,9 @@ lemma coeff_Yc (b n : ℤ) (c : prm.k) :
     (Yc prm b c).coeff (ofAdd n) = if b = n then c else 0 := by
   classical
   simp only [Yc, MonoidAlgebra.coeff_single, Finsupp.single_apply, ofAdd.injective.eq_iff]
+  by_cases h : b = n
+  · rw [h]
+  · simp [h, Ne.symm h]
 
 lemma Yc_nat (b : ℕ) (c : prm.k) :
     Yc prm b c = algebraMap prm.k (R_121.T prm) c * Yc prm 1 1 ^ b := by
@@ -489,6 +492,9 @@ lemma coeff_single_ofAdd (m n : ℤ) (t : R_121.T prm) :
     (single (ofAdd m) t : R_121.S prm).coeff (ofAdd n) = if m = n then t else 0 := by
   classical
   simp only [coeff_single, Finsupp.single_apply, ofAdd.injective.eq_iff]
+  by_cases h : m = n
+  · rw [h]
+  · simp [h, Ne.symm h]
 
 /-- A width-`≤ 1` element is a two-term sum. -/
 lemma eq_two_terms (s : R_121.S prm)
@@ -500,7 +506,7 @@ lemma eq_two_terms (s : R_121.S prm)
   set d := SkewLaurent.ord (ι prm s)
   apply SkewMonoidAlgebra.ext
   intro g
-  rw [← ofAdd_toAdd g, coeff_add, Finsupp.add_apply, coeff_single_ofAdd, coeff_single_ofAdd]
+  rw [← ofAdd_toAdd g, coeff_add, add_apply, coeff_single_ofAdd, coeff_single_ofAdd]
   by_cases h0 : d = toAdd g
   · rw [ite_eq_left h0, ite_eq_right (by omega), add_zero, h0]
   · by_cases h1 : d + 1 = toAdd g
@@ -544,11 +550,11 @@ lemma F2_ne_zero : F2 prm ≠ 0 := by
 
 lemma g1_coeff (n : ℤ) : (g1 prm).coeff (ofAdd n) =
     (if 0 = n then Q prm else 0) + (if 1 = n then lP prm else 0) := by
-  rw [g1, coeff_add, Finsupp.add_apply, ← ofAdd_zero, coeff_single_ofAdd, coeff_single_ofAdd]
+  rw [g1, coeff_add, add_apply, ← ofAdd_zero, coeff_single_ofAdd, coeff_single_ofAdd]
 
 lemma r2_coeff (n : ℤ) : (r2 prm).coeff (ofAdd n) =
     (if 0 = n then F0 prm else 0) + (if 2 = n then F2 prm else 0) := by
-  rw [r2, coeff_add, Finsupp.add_apply, ← ofAdd_zero, coeff_single_ofAdd, coeff_single_ofAdd]
+  rw [r2, coeff_add, add_apply, ← ofAdd_zero, coeff_single_ofAdd, coeff_single_ofAdd]
 
 lemma ord_deg_g1 : SkewLaurent.ord (ι prm (g1 prm)) = 0 ∧ SkewLaurent.deg (ι prm (g1 prm)) = 1 := by
   apply ord_deg_eq
@@ -668,7 +674,7 @@ lemma r2_not_mem : ¬ ∃ s, r2 prm = s * g1 prm := by
   have h2 := congrArg (fun z : R_121.S prm => z.coeff (ofAdd 2)) hs
   rw [hdec, g1, ← ofAdd_zero, add_mul, mul_add, mul_add, single_mul_single_ofAdd,
     single_mul_single_ofAdd, single_mul_single_ofAdd, single_mul_single_ofAdd, r2_coeff,
-    coeff_add, coeff_add, coeff_add, Finsupp.add_apply, Finsupp.add_apply, Finsupp.add_apply,
+    coeff_add, coeff_add, coeff_add, add_apply, add_apply, add_apply,
     coeff_single_ofAdd, coeff_single_ofAdd, coeff_single_ofAdd, coeff_single_ofAdd] at h2
   norm_num at h2
   exact no_root_div prm _ h2
@@ -739,8 +745,8 @@ lemma single_one_mul_E (a w : R_121.S prm) :
 
 lemma E_eq_zero {w : R_121.S prm} (h : E prm w = 0) : w = 0 := by
   have := congrArg (fun z : RR prm => z.coeff 1) h
-  simp only [E, coeff_add, coeff_single, Finsupp.add_apply, Finsupp.single_apply,
-    one_ne_hTwo.symm, ite_true, ite_false, add_zero, coeff_zero, Finsupp.coe_zero,
+  simp only [E, coeff_add, coeff_single, add_apply, Finsupp.single_apply,
+    one_ne_hTwo, ite_true, ite_false, add_zero, coeff_zero, FunLike.coe_zero,
     Pi.zero_apply] at this
   exact this
 
@@ -755,8 +761,8 @@ lemma coeff_single_one_mul (s : R_121.S prm) (X : RR prm) :
     ((single 1 s : RR prm) * X).coeff 1 = s * X.coeff 1 := by
   conv_lhs => rw [decompTwo X]
   rw [mul_add, single_mul_single, single_mul_single, one_mul, one_mul, one_smul, one_smul,
-    coeff_add, Finsupp.add_apply, coeff_single, coeff_single, Finsupp.single_apply,
-    Finsupp.single_apply, ite_eq_left rfl, ite_eq_right one_ne_hTwo.symm, add_zero]
+    coeff_add, add_apply, coeff_single, coeff_single, Finsupp.single_apply,
+    Finsupp.single_apply, ite_eq_left rfl, ite_eq_right one_ne_hTwo, add_zero]
 
 lemma decomp_coeff (z : RR prm) : z = single 1 (z.coeff 1) + single hTwo (z.coeff hTwo) :=
   decompTwo z
@@ -810,8 +816,8 @@ theorem not_P_157_left_RR : ¬ P_157.left (RR prm) := by
     have hzz : z = single 1 c * E prm 1 * w := by
       rw [← hzU, mul_assoc, hUw, mul_one]
     have hr : r = z.coeff 1 := by
-      rw [hzdef, coeff_add, Finsupp.add_apply, coeff_single, coeff_single, Finsupp.single_apply,
-        Finsupp.single_apply, ite_eq_left rfl, ite_eq_right one_ne_hTwo.symm, add_zero]
+      rw [hzdef, coeff_add, add_apply, coeff_single, coeff_single, Finsupp.single_apply,
+        Finsupp.single_apply, ite_eq_left rfl, ite_eq_right one_ne_hTwo, add_zero]
     rw [hr, hzz, mul_assoc, coeff_single_one_mul]
   · rintro ⟨s, rfl⟩
     obtain ⟨z, hzdef⟩ : ∃ z : RR prm, z = single 1 s * E prm 1 * w := ⟨_, rfl⟩

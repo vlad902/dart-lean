@@ -135,7 +135,7 @@ always be made nonzero by choosing `f`, which is what lets us keep one chosen mo
 
 /-- The coordinate functional of DART's basis `S` at `t`. -/
 noncomputable def muS_190 (t : SIdx190 prm) : RatFunc ℚ →ₗ[ℚ] ℚ :=
-  (Finsupp.lapply t).comp (basis_190 prm).repr.toLinearMap
+  (FunLike.evalLinearMap ℚ (SIdx190 prm →₀ ℚ) t).comp (basis_190 prm).repr.toLinearMap
 
 theorem muS_190_apply (t : SIdx190 prm) (c : RatFunc ℚ) : muS_190 t c = (basis_190 prm).repr c t := rfl
 
@@ -248,8 +248,8 @@ theorem rhoR_apply_eq_sum_190 (x : (R_190 prm)) (w : W190 prm) :
 theorem rhoR_coeff_190 (x : (R_190 prm)) (w : W190 prm) (ω : Idx190 prm) :
     (rhoR_190 prm x w) ω
       = ∑ j ∈ (evL_190 prm x).support, (evL_190 prm x j) * ((rhoR_190 prm (wordOf190 prm j) w) ω) := by
-  rw [rhoR_apply_eq_sum_190, Finsupp.coe_finsetSum, Finset.sum_apply]
-  exact Finset.sum_congr rfl fun j _ => by rw [Finsupp.smul_apply, smul_eq_mul]
+  rw [rhoR_apply_eq_sum_190, FunLike.coe_sum, Finset.sum_apply]
+  exact Finset.sum_congr rfl fun j _ => by rw [smul_apply, smul_eq_mul]
 
 
 
@@ -541,7 +541,7 @@ theorem augQ_sigma190 (y : W190 prm) : augQ_190 prm (sigma190 prm y) = y none :=
 theorem proj190_none_190 (y : W190 prm) : proj190 prm y none = y none := by
   induction y using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => rw [map_add, Finsupp.add_apply, Finsupp.add_apply, hf, hg]
+  | add f g hf hg => rw [map_add, add_apply, add_apply, hf, hg]
   | single i e =>
       rw [proj190_single]
       match i with
@@ -560,7 +560,7 @@ theorem proj190_nil_false_190 (y : W190 prm) {l : GL190} (hl : l.val = []) (s : 
   subst hlm
   induction y using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => rw [map_add, Finsupp.add_apply, hf, hg, add_zero]
+  | add f g hf hg => rw [map_add, add_apply, hf, hg, add_zero]
   | single i e =>
       rw [proj190_single]
       match i with
@@ -657,20 +657,20 @@ theorem lsumOf190_coeff_190 {g : SIdx190 prm → W190 prm} (e : RatFunc ℚ) (ω
     (h : ∀ t', t' ≠ t₁ → (g t') ω = 0) :
     (lsumOf190 g e) ω = algebraMap ℚ (RatFunc ℚ) (muS_190 t₁ e) * ((g t₁) ω) := by
   classical
-  rw [lsumOf190_apply, Finsupp.sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+  rw [lsumOf190_apply, Finsupp.sum, FunLike.coe_sum, Finset.sum_apply]
   by_cases ht : t₁ ∈ ((basis_190 prm).repr e).support
   · rw [Finset.sum_eq_single_of_mem t₁ ht ?_]
-    · rw [Finsupp.smul_apply, Algebra.smul_def]
+    · rw [smul_apply, Algebra.smul_def]
       rfl
     · intro b _ hne
-      rw [Finsupp.smul_apply, h b hne, smul_zero]
+      rw [smul_apply, h b hne, smul_zero]
   · have h0 : muS_190 t₁ e = 0 := by
       rw [muS_190_apply]
       simpa using ht
     rw [h0, map_zero, zero_mul]
     refine Finset.sum_eq_zero fun b hb => ?_
     have hbne : b ≠ t₁ := fun hh => ht (hh ▸ hb)
-    rw [Finsupp.smul_apply, h b hbne, smul_zero]
+    rw [smul_apply, h b hbne, smul_zero]
 
 theorem consW190_coeff_eq_190 (prm : R_190.Param) {N : ℕ} {m : GL190} {d : Bool} {t : SIdx190 prm}
     (hgN : (∀ j ∈ N :: m.val, 0 < j) ∧ ¬ BadL190 (N :: m.val)) :
@@ -841,7 +841,7 @@ theorem prime_step_coord_190 {x y : (R_190 prm)} (hx : augQ_190 prm x = 0) (hy :
             (muS_190 (one_S190 prm) ((sIdxOf190 prm j : RatFunc ℚ) * f)) * eCoef j := by
     rw [mul_assoc, evL_mul_190, rhoR_coeff_190]
     refine Finset.sum_congr rfl fun j hj => ?_
-    rw [hw, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+    rw [hw, map_sum, FunLike.coe_sum, Finset.sum_apply]
     match j, hj with
     | none, hj =>
         exact absurd (by rw [evL_190_none, hx]) (Finsupp.mem_support_iff.mp hj)
@@ -973,7 +973,7 @@ theorem prime_reduce_left_190 {y : (R_190 prm)} (hy : augQ_190 prm y = 0) (hy0 :
             rw [show m' = m from (Subtype.ext hl.2).symm]
       refine ⟨b_R190 prm * ιR_190 prm g, by rw [map_mul, map_mul, augQ_190_b, zero_mul, zero_mul],
         ⟨(K + 1) :: m.val, hgN⟩, d, t, ?_⟩
-      rw [hw, Finsupp.coe_finsetSum, Finset.sum_apply,
+      rw [hw, FunLike.coe_sum, Finset.sum_apply,
         Finset.sum_eq_single_of_mem (some (true, m, d, t)) hi₀mem hother,
         betaOp_coeff_190 prm hNpos _ hgN, hgv, muS_190_basis_self, map_one, one_mul,
         consW190_coeff_eq_190]

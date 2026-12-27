@@ -93,8 +93,8 @@ theorem entry_mul_muAt (f : E A) (a : A) (i j p q : ℕ) :
   by_cases hq : q = j
   · subst hq
     rw [ite_eq_left rfl, ite_eq_left rfl, mul_one, apply_single]
-  · rw [ite_eq_right hq, ite_eq_right hq, mul_zero, Finsupp.single_zero, map_zero,
-      Finsupp.zero_apply]
+  · rw [ite_eq_right hq, ite_eq_right (Ne.symm hq), mul_zero, Finsupp.single_zero, map_zero,
+      zero_apply]
 
 theorem muAt_mem_sub (F : Type*) [Field F] [Algebra F A] (a : A) (i j : ℕ) :
     muAt a i j ∈ sub A F := by
@@ -127,7 +127,7 @@ theorem apply_zero_of_single (x : S F F') (h : ∀ m (c : F'), x (Finsupp.single
     (v : V F') : x v 0 = 0 := by
   induction v using Finsupp.induction_linear with
   | zero => rw [LinearMap.map_zero]; rfl
-  | add v w hv hw => rw [map_add, Finsupp.add_apply, hv, hw, add_zero]
+  | add v w hv hw => rw [map_add, add_apply, hv, hw, add_zero]
   | single m c => exact h m c
 
 variable (F) in
@@ -172,7 +172,8 @@ theorem cEnd_pow_mul (a c : C F F') (m : ℕ) : cEnd (a ^ m * c) = cEnd a ^ m * 
 
 variable (F' : Type u) [Field F'] in
 /-- The projection of `V` onto coordinate `m + 1`. -/
-noncomputable def proj' (m : ℕ) : S' F' := (Finsupp.lsingle (m + 1)).comp (Finsupp.lapply (m + 1))
+noncomputable def proj' (m : ℕ) : S' F' :=
+  (Finsupp.lsingle (m + 1)).comp (FunLike.evalLinearMap F' (V F') (m + 1))
 
 theorem proj'_apply (m : ℕ) (v : V F') : proj' F' m v = Finsupp.single (m + 1) (v (m + 1)) := rfl
 
@@ -190,7 +191,7 @@ theorem πC_mul_πC (m m' : ℕ) : πC F F' m * πC F F' m' = if m = m' then πC
   rw [cEnd_mul_apply, cEnd_πC_apply, cEnd_πC_apply, Finsupp.single_apply]
   by_cases h : m = m'
   · subst h; rw [ite_eq_left rfl, ite_eq_left rfl, cEnd_πC_apply]
-  · rw [ite_eq_right (show ¬ (m' + 1 = m + 1) by omega), ite_eq_right h, Finsupp.single_zero,
+  · rw [ite_eq_right (show ¬ (m + 1 = m' + 1) by omega), ite_eq_right h, Finsupp.single_zero,
       map_zero]; rfl
 
 theorem πC_idem (m : ℕ) : πC F F' m * πC F F' m = πC F F' m := by
@@ -208,7 +209,8 @@ theorem πC_ne_zero (m : ℕ) : πC F F' m ≠ 0 := by
 /-! ### Rank-one maps `coordinate 1 → coordinate m + 1` -/
 
 variable (F' : Type u) [Field F'] in
-noncomputable def alpha' (m : ℕ) : S' F' := (Finsupp.lsingle (m + 1)).comp (Finsupp.lapply 1)
+noncomputable def alpha' (m : ℕ) : S' F' :=
+  (Finsupp.lsingle (m + 1)).comp (FunLike.evalLinearMap F' (V F') 1)
 
 theorem alpha'_apply (m : ℕ) (v : V F') : alpha' F' m v = Finsupp.single (m + 1) (v 1) := rfl
 
@@ -226,11 +228,11 @@ theorem πC_mul_αC (m m' : ℕ) : πC F F' m * αC F F' m' = if m' = m then αC
   rw [cEnd_mul_apply, cEnd_αC_apply, cEnd_πC_apply, Finsupp.single_apply]
   by_cases h : m' = m
   · subst h; rw [ite_eq_left rfl, ite_eq_left rfl, cEnd_αC_apply]
-  · rw [ite_eq_right (show ¬ (m' + 1 = m + 1) by omega), ite_eq_right h, Finsupp.single_zero,
+  · rw [ite_eq_right (show ¬ (m + 1 = m' + 1) by omega), ite_eq_right h, Finsupp.single_zero,
       map_zero]; rfl
 
 variable (F' : Type u) [Field F'] in
-noncomputable def t' : S' F' := (Finsupp.lsingle 1).comp (Finsupp.lapply 2)
+noncomputable def t' : S' F' := (Finsupp.lsingle 1).comp (FunLike.evalLinearMap F' (V F') 2)
 
 variable (F F') in
 /-- `tC : v ↦ v₂ e₁`, an element of `C`. -/
@@ -257,7 +259,7 @@ theorem αC_mul_tC_ne (m : ℕ) (lam : F) :
   rw [cEnd_algebraMap_apply lam hw, cEnd_αC_apply, cEnd_αC_apply] at this
   change Finsupp.single (m + 1) ((Finsupp.single 1 ((Finsupp.single 2 (1 : F')) 2)) 1)
     = Finsupp.single (m + 1) ((lam • Finsupp.single 2 (1 : F')) 1) at this
-  rw [Finsupp.single_eq_same, Finsupp.single_eq_same, Finsupp.smul_apply,
+  rw [Finsupp.single_eq_same, Finsupp.single_eq_same, smul_apply,
     Finsupp.single_eq_of_ne (by omega), smul_zero, Finsupp.single_zero] at this
   exact one_ne_zero (Finsupp.single_eq_zero.mp this)
 
@@ -284,7 +286,7 @@ theorem sh'_single_pair (i j : ℕ) (c : F') :
 
 theorem sh'_single_apply_zero (t : ℕ) (c : F') : sh' F' (Finsupp.single t c) 0 = 0 := by
   rcases t with _ | s
-  · rw [sh'_single_zero, Finsupp.zero_apply]
+  · rw [sh'_single_zero, zero_apply]
   · obtain ⟨i, j, rfl⟩ : ∃ i j, s = Nat.pair i j := ⟨_, _, (Nat.pair_unpair s).symm⟩
     rw [sh'_single_pair, Finsupp.single_eq_of_ne (by omega)]
 
@@ -338,7 +340,7 @@ theorem cEnd_πC_mul_shC_pow_mul_πC_apply (k m k' : ℕ) (v : V F') :
   · subst h; rw [ite_eq_left rfl, ite_eq_left rfl]
   · rw [ite_eq_right, ite_eq_right h, Finsupp.single_zero]
     intro h'
-    exact h (Nat.pair_eq_pair.mp (Nat.succ_injective h')).1
+    exact h (Nat.pair_eq_pair.mp (Nat.succ_injective h')).1.symm
 
 theorem πC_mul_shC_pow_mul_πC_of_ne {k m k' : ℕ} (h : k' ≠ k) :
     πC F F' (Nat.pair k m) * (shC F F' ^ m * πC F F' (Nat.pair k' 0)) = 0 :=
@@ -358,7 +360,7 @@ theorem πC_mul_shC_pow_mul_πC_ne_zero (k m : ℕ) :
 variable (F) in
 /-- `mσ σ m : v ↦ σ(v_{m+1}) e_{m+1}` for an `F`-linear `σ : F' → F'`. -/
 noncomputable def mσ (σ : F' →ₗ[F] F') (m : ℕ) : S F F' :=
-  (Finsupp.lsingle (m + 1)).comp (σ.comp (Finsupp.lapply (m + 1)))
+  (Finsupp.lsingle (m + 1)).comp (σ.comp (FunLike.evalLinearMap F (V F') (m + 1)))
 
 omit [FiniteDimensional F F'] in
 theorem mσ_apply (σ : F' →ₗ[F] F') (m : ℕ) (v : V F') :

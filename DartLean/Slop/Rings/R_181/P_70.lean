@@ -345,8 +345,8 @@ theorem not_P_70_left_R_181 : ¬ P_70.left R_181 := by
     intro p _
     change Xe ((v p : R_181) * (p : R_181)) = 0
     rw [Xe_mul, show Xc (p : R_181) = 0 from p.property, mul_zero, add_zero]
-    have := Xr_apply_u ((Finsupp.lapply p).comp s)
-    rw [LinearMap.comp_apply, Finsupp.lapply_apply] at this
+    have := Xr_apply_u ((FunLike.evalLinearMap R_181 (I₁ →₀ R_181) p).comp s)
+    rw [LinearMap.comp_apply, FunLike.evalLinearMap_apply] at this
     rw [this, zero_mul]
   rw [Finset.sum_eq_zero h3] at h2
   have h4 : XeHom u = 1 := Xe_u

@@ -92,7 +92,7 @@ theorem R_51_isUnit_or_isNilpotent (x : R_51) : IsUnit x ∨ IsNilpotent x := by
       simp [AddMonoidAlgebra.one_def]
     have h1 : (g - 1).coeff 0 = 0 := by
       change (g.coeff - (1 : AddMonoidAlgebra (ZMod 2) ℝ≥0).coeff) 0 = 0
-      rw [Finsupp.sub_apply, hg1, hone, sub_self]
+      rw [sub_apply, hg1, hone, sub_self]
     have hn := R_51_isNilpotent_of_coeff_zero (g - 1) h1
     have hsplit : Ideal.Quotient.mk I_51 g = 1 + Ideal.Quotient.mk I_51 (g - 1) := by
       rw [map_sub, map_one]; ring

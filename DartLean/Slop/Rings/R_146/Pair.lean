@@ -72,7 +72,7 @@ theorem exists_lt_one_one_lt (hV : V ≠ ⊤) (hW : W ≠ ⊤) (h : SumTop V W) 
   rw [← V.valuation_le_one_iff, hw']
   refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
   · rw [map_mul]
-    exact mul_le_one' ((V.valuation_le_one_iff a).2 ha) (hcon m hm)
+    exact mul_le_one ((V.valuation_le_one_iff a).2 ha) (hcon m hm)
   · apply hcon
     rw [map_mul]
     calc W.valuation b * W.valuation m ≤ 1 * W.valuation m :=
@@ -165,7 +165,7 @@ theorem exists_approx (hV : V ≠ ⊤) (hW : W ≠ ⊤) (h : SumTop V W) {a δ :
   · have : δ' * β = a - δ' * α := by rw [← hac]; ring
     rw [this]
     refine (Valuation.map_sub _ _ _).trans (max_le ha ?_)
-    rw [map_mul, hδ'V]; exact mul_le_one' hδ hαv
+    rw [map_mul, hδ'V]; exact mul_le_one hδ hαv
   · rw [map_mul]
     calc W.valuation δ' * W.valuation β ≤ W.valuation δ' * 1 := mul_le_mul_right hβw _
       _ < 1 := by rwa [mul_one]
@@ -480,11 +480,11 @@ theorem not_le_mV_and_le_mW {P : Ideal (Inter V W)} (hP : P.IsPrime) (hP0 : P �
     rw [he]
     refine ⟨(V.valuation_le_one_iff _).1 ?_, (W.valuation_le_one_iff _).1 ?_⟩
     · refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
-      · rw [map_mul, map_mul, hs₁V, one_mul]; exact mul_le_one' hs₂V hαv
+      · rw [map_mul, map_mul, hs₁V, one_mul]; exact mul_le_one hs₂V hαv
       · rw [map_mul, map_mul, hs₁V, one_mul]; exact hs₂β
     · refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
       · rw [map_mul, hs₂W, one_mul]; exact hs₁α
-      · rw [map_mul, map_mul, hs₂W, one_mul]; exact mul_le_one' hs₁W hβw
+      · rw [map_mul, map_mul, hs₂W, one_mul]; exact mul_le_one hs₁W hβw
   have hmem : (⟨s₁, hs₁S⟩ : Inter V W) * ⟨s₂, hs₂S⟩ ∈ P := by
     have : (⟨s₁, hs₁S⟩ : Inter V W) * ⟨s₂, hs₂S⟩ = x * ⟨_, heS⟩ := by
       apply Subtype.ext; push_cast; field_simp

@@ -61,18 +61,18 @@ theorem ev_X1 : ev (X 1) = 0 := by simp [ev]
 theorem ev_X2 : ev (X 2) = 0 := by simp [ev]
 
 /-- `p1 = ker ρ1` (contains `a`). -/
-noncomputable def p1 : Ideal Base := RingHom.ker ρ1
+noncomputable def p1 : Ideal Base := RingHom.ker (ρ1 : Base →+* Base)
 
 /-- `p2 = ker ρ2` (contains `a, b`). -/
-noncomputable def p2 : Ideal Base := RingHom.ker ρ2
+noncomputable def p2 : Ideal Base := RingHom.ker (ρ2 : Base →+* Base)
 
 /-- `p3 = ker ev` (contains `a, b, c`), the top of the chain. -/
 noncomputable def p3 : Ideal Base := RingHom.ker ev
 
 /-- Each kernel is prime: its target is the domain `Base` itself. -/
-instance p1_isPrime : p1.IsPrime := RingHom.ker_isPrime ρ1
+instance p1_isPrime : p1.IsPrime := RingHom.ker_isPrime (ρ1 : Base →+* Base)
 
-instance p2_isPrime : p2.IsPrime := RingHom.ker_isPrime ρ2
+instance p2_isPrime : p2.IsPrime := RingHom.ker_isPrime (ρ2 : Base →+* Base)
 
 instance p3_isPrime : p3.IsPrime := RingHom.ker_isPrime ev
 

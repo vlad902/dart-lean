@@ -98,11 +98,11 @@ theorem T_eq (f : PowerSeries ℚ) (J : ℕ) :
 theorem T_single_zero (f : PowerSeries ℚ) (j : ℕ) :
     T f (Finsupp.single j 1) 0 = PowerSeries.coeff j f := by
   rw [T_single, aeval_eq_sum_range' (PowerSeries.natDegree_trunc_lt f j), LinearMap.sum_apply,
-    Finsupp.finsetSum_apply, Finset.sum_eq_single j]
+    sum_apply, Finset.sum_eq_single j]
   · simp [PowerSeries.coeff_trunc, N_pow_single]
   · intro k hk hkj
     rw [LinearMap.smul_apply, N_pow_single, Finset.mem_range] at *
-    rw [ite_eq_left (by omega), Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right (by omega), smul_zero]
+    rw [ite_eq_left (by omega), smul_apply, Finsupp.single_apply, ite_eq_right (by omega), smul_zero]
   · intro h; exact absurd (Finset.self_mem_range_succ j) h
 
 /-- **The Toeplitz representation** `ℚ⟦X⟧ →+* End ℚ (ℕ →₀ ℚ)`. -/

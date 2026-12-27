@@ -60,7 +60,7 @@ noncomputable def εq : Rq →+* ℚ :=
     have := Iq_coeff_one hab
     change eps a = eps b
     rw [eps_apply, eps_apply]
-    rw [MonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero] at this
+    rw [MonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero] at this
     exact this
 
 theorem εq_πq (a : Aq) : εq (πq a) = eps a := rfl

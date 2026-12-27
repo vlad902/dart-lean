@@ -57,7 +57,7 @@ theorem isNilpotent_zmod_iff {n : ℕ} [NeZero n] (x : ZMod n) :
       · have h1 : 1 ≤ x.val.factorization p :=
           (hp.factorization_pos_of_dvd hpos.ne' (h p hp hpn))
         rw [Nat.factorization_pow]
-        simp only [Finsupp.smul_apply, smul_eq_mul]
+        simp only [smul_apply, smul_eq_mul]
         calc n.factorization p ≤ n := (Nat.factorization_lt p (NeZero.ne n)).le
           _ = n * 1 := (mul_one n).symm
           _ ≤ n * x.val.factorization p := Nat.mul_le_mul_left _ h1

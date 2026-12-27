@@ -164,16 +164,16 @@ theorem exists_generator_avoiding_next_pow (I : Ideal R) (hfg : I.FG)
           exact (Ideal.span_singleton_le_iff_mem _).mpr hk
         have hbound : (Ideal.span {x}) ^ i ≤ I ^ (i + 1) := by
           rw [show i = k + (i - k) by omega, pow_add]
-          exact (Ideal.mul_mono hk' (pow_le_pow_left' hsingle _)).trans (by
+          exact (Ideal.mul_mono hk' (pow_le_pow_left hsingle _)).trans (by
             rw [← pow_add]; exact le_of_eq (congrArg (fun m : ℕ => I ^ m) (by omega)))
-        exact (Ideal.mul_mono hbound (pow_le_pow_left' hspan _)).trans (by
+        exact (Ideal.mul_mono hbound (pow_le_pow_left hspan _)).trans (by
           rw [← pow_add]; exact le_of_eq (congrArg (fun m : ℕ => I ^ m) (by omega)))
       · have hin : n ≤ k + n - i := by omega
         have hbound : (Ideal.span (s : Set R)) ^ (k + n - i) ≤ I ^ (k + n - i + 1) := by
           rw [show k + n - i = n + (k + n - i - n) by omega, pow_add]
-          exact (Ideal.mul_mono hn (pow_le_pow_left' hspan _)).trans (by
+          exact (Ideal.mul_mono hn (pow_le_pow_left hspan _)).trans (by
             rw [← pow_add]; exact le_of_eq (congrArg (fun m : ℕ => I ^ m) (by omega)))
-        exact (Ideal.mul_mono (pow_le_pow_left' hsingle _) hbound).trans (by
+        exact (Ideal.mul_mono (pow_le_pow_left hsingle _) hbound).trans (by
           rw [← pow_add]; exact le_of_eq (congrArg (fun m : ℕ => I ^ m) (by omega)))
   obtain ⟨n, hn⟩ := hb G (hG ▸ Ideal.subset_span)
   exact hstrict n (hG ▸ hn)

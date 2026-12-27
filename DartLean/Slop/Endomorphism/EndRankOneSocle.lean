@@ -41,8 +41,8 @@ theorem exists_linearMap_apply_eq_one {u : ι →₀ K} (hu : u ≠ 0) :
     by_contra hc
     push Not at hc
     exact hu (Finsupp.ext fun j => by simp [hc j])
-  refine ⟨(u j)⁻¹ • Finsupp.lapply j, ?_⟩
-  simp [Finsupp.lapply_apply, inv_mul_cancel₀ hj]
+  refine ⟨(u j)⁻¹ • FunLike.evalLinearMap K (ι →₀ K) j, ?_⟩
+  simp [FunLike.evalLinearMap_apply, inv_mul_cancel₀ hj]
 
 /-- `End_K(ι →₀ K)` acts transitively on the nonzero vectors. -/
 theorem exists_end_apply_eq {x : ι →₀ K} (hx : x ≠ 0) (y : ι →₀ K) :

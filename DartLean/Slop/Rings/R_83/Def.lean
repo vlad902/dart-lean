@@ -233,7 +233,7 @@ theorem mem_T_of_isFinRank {x : S F F'} (hx : IsFinRank x) : x ∈ T F F' :=
 variable (F F')
 
 /-- `e = E₁₁ ∈ S'`, the projection of `V` onto its first coordinate. -/
-noncomputable def e' : S' F' := (Finsupp.lsingle 0).comp (Finsupp.lapply 0)
+noncomputable def e' : S' F' := (Finsupp.lsingle 0).comp (FunLike.evalLinearMap F' (V F') 0)
 
 /-- `e` as an element of `S` (equivalently of `T`). -/
 noncomputable def eS : S F F' := incl (e' F')
@@ -287,8 +287,10 @@ theorem proj_apply (i : Fin (Module.finrank F F')) (x : F') :
 
 theorem proj_basis (i j : Fin (Module.finrank F F')) (c : F) :
     proj F F' i (c • basisF F F' j) = if j = i then c • basisF F F' i else 0 := by
-  rw [proj_apply, map_smul, (basisF F F').repr_self, Finsupp.smul_apply, Finsupp.single_apply]
-  by_cases h : j = i <;> simp [h]
+  rw [proj_apply, map_smul, (basisF F F').repr_self, smul_apply, Finsupp.single_apply]
+  by_cases h : j = i
+  · subst h; simp
+  · simp [h, Ne.symm h]
 
 theorem sum_proj (x : F') : ∑ i, proj F F' i x = x := by
   simp only [proj_apply]
@@ -298,7 +300,7 @@ variable (F F')
 
 /-- The `i`-th piece of `e`: `v ↦ single 0 (proj i (v 0))`. -/
 noncomputable def eePart (i : Fin (Module.finrank F F')) : S F F' :=
-  (Finsupp.lsingle 0).comp ((proj F F' i).comp (Finsupp.lapply 0))
+  (Finsupp.lsingle 0).comp ((proj F F' i).comp (FunLike.evalLinearMap F (V F') 0))
 
 variable {F F'}
 

@@ -32,10 +32,16 @@ Two small additions to `DartLean/Slop/EventuallyToeplitz/SterS.lean`:
 theorem entry_shiftUp (i j : ℕ) :
     entry (shiftUp : E A) i j = if j + 1 = i then 1 else 0 := by
   rw [entry_def, e, shiftUp_single, Finsupp.single_apply]
+  by_cases h : j + 1 = i
+  · rw [ite_eq_left h.symm, ite_eq_left h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 theorem entry_shiftDown (i j : ℕ) :
     entry (shiftDown : E A) i j = if j.pred = i then 1 else 0 := by
   rw [entry_def, e, shiftDown_single, Finsupp.single_apply]
+  by_cases h : j.pred = i
+  · rw [ite_eq_left h.symm, ite_eq_left h]
+  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 /-- `shiftUp` is Toeplitz from row `0` on: its `(i,j)` entry is `[j + 1 = i]`. -/
 theorem isToeplitzTail_shiftUp : IsToeplitzTail (shiftUp : E A) := by
@@ -122,7 +128,7 @@ end NotDedekindFinite
 
 /-- The matrix with `c` in position `(0,0)` and `0` everywhere else. -/
 noncomputable def mu00 (c : A) : E A :=
-  (Finsupp.lsingle 0 : A →ₗ[Aᵐᵒᵖ] W A) ∘ₗ diagLM c ∘ₗ (Finsupp.lapply 0 : W A →ₗ[Aᵐᵒᵖ] A)
+  (Finsupp.lsingle 0 : A →ₗ[Aᵐᵒᵖ] W A) ∘ₗ diagLM c ∘ₗ (FunLike.evalLinearMap Aᵐᵒᵖ (W A) 0 : W A →ₗ[Aᵐᵒᵖ] A)
 
 theorem mu00_apply (c : A) (v : W A) : mu00 c v = Finsupp.single 0 (c * v 0) := rfl
 
@@ -151,9 +157,10 @@ theorem finEntries_mu00 (c : A) : FinEntries (mu00 c) := by
   classical
   refine ⟨{0}, fun j hj => ?_, fun j i hi => ?_⟩
   · rw [mu00_apply, e, Finsupp.single_apply,
-      ite_eq_right (fun h : j = 0 => hj (Finset.mem_singleton.2 h)), mul_zero, Finsupp.single_zero]
+      ite_eq_right (fun h : 0 = j => hj (Finset.mem_singleton.2 h.symm)), mul_zero,
+      Finsupp.single_zero]
   · rw [mu00_apply, Finsupp.single_apply,
-      ite_eq_right (fun h : (0 : ℕ) = i => hi (Finset.mem_singleton.2 h.symm))]
+      ite_eq_right (fun h : i = 0 => hi (Finset.mem_singleton.2 h))]
 
 end SterS
 

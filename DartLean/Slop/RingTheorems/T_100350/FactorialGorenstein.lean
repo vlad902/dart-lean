@@ -82,7 +82,7 @@ theorem exists_det_of_injective {ι : Type*} [Fintype ι] (bM : Module.Basis ι 
       simp only [Matrix.mulVec, dotProduct] at this
       simp only [Matrix.mul_apply, V, Matrix.of_apply]
       rw [this]
-      simp [Matrix.one_apply, Finsupp.single_apply, eq_comm]
+      simp [Matrix.one_apply, Finsupp.single_apply]
     have hdet := congrArg Matrix.det hMV
     rw [Matrix.det_mul, Matrix.det_smul, Matrix.det_one, mul_one] at hdet
     exact ⟨V.det, hdet.symm⟩

@@ -79,7 +79,9 @@ lemma cf_single (m : ℤ) (a : k) (n : ℤ) :
   simp only [cf, coeff_single, Finsupp.single_apply]
   by_cases h : n = m
   · subst h; simp
-  · rw [ite_eq_right h, ite_eq_right (by simpa [Multiplicative.ofAdd.injective.eq_iff] using fun hh => h hh.symm)]
+  · rw [ite_eq_right (by
+      intro hh
+      exact h (Multiplicative.ofAdd.injective hh)), ite_eq_right h]
 
 lemma ext_cf {f g : SkewLaurent k} (h : ∀ n : ℤ, cf f n = cf g n) : f = g := by
   refine SkewMonoidAlgebra.ext fun a => ?_

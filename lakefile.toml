@@ -15,7 +15,7 @@ weak.linter.longDeclaration = false
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti.git"
-rev = "main-2026-12-04"
+rev = "main-2026-12-25"
 
 [[lean_lib]]
 name = "DartLean"
@@ -25,6 +25,10 @@ name = "MathlibPRs"
 
 [[lean_lib]]
 name = "Tests"
+
+# Not a default target: checks the axioms of every `dart_*`-tagged declaration.
+[[lean_lib]]
+name = "AxiomCheck"
 
 [[lean_lib]]
 name = "ComputeClosure"

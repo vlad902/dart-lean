@@ -325,7 +325,7 @@ private theorem inverseLaurent_scaled_mem (p : A[X]) :
   have ht : (T (-2) : LaurentPolynomial A) ∈ supported A (Set.Iic (-2)) := by
     rw [mem_supported]
     intro k hk
-    rw [T_apply, ite_eq_right (fun (h : (-2 : ℤ) = k) => hk (h ▸ Set.mem_Iic.mpr (le_refl (_ : ℤ))))]
+    rw [T_apply, ite_eq_right (fun (h : k = (-2 : ℤ)) => hk (le_of_eq h))]
   simpa only [add_zero, neg_zero, zero_sub] using
     mul_mem_supported_Iic ht (toInverseLaurent_mem_nonpositive p)
 
@@ -372,7 +372,7 @@ The two compatibility equations express the rescaling z' = x⁻² z. -/
     have ht : (T 2 : LaurentPolynomial A) ∈ supported A (Set.Iic 2) := by
       rw [mem_supported]
       intro k hk
-      rw [T_apply, ite_eq_right (fun (h : (2 : ℤ) = k) => hk (h ▸ Set.mem_Iic.mpr (le_refl (_ : ℤ))))]
+      rw [T_apply, ite_eq_right (fun (h : k = (2 : ℤ)) => hk (le_of_eq h))]
     have hs : T 2 * x.val.im ∈ supported A (Set.Iic 0) :=
       mul_mem_supported_Iic ht hx.2
     obtain ⟨b, hb⟩ := exists_polynomial_of_mem_nonpositive hs

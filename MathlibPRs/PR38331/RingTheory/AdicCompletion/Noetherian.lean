@@ -51,9 +51,10 @@ lemma exists_monomial_span_of_fg (J : Ideal R) (fg : (J.toAssociatedGraded I).FG
   obtain ⟨s, hs⟩ := fg
   have smem : ∀ x ∈ s, x ∈ J.toAssociatedGraded I := fun x hx ↦ by
     simpa [← hs] using Ideal.subset_span hx
-  have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) = _ :=
+  have h :=
     (Ideal.comap_map_of_surjective' (reesAlgebraToAssociatedGraded I) Ideal.Quotient.mk_surjective
       ((J.map Polynomial.C).comap (reesAlgebra I).val)).trans (sup_comm _ _)
+  have : (J.toAssociatedGraded I).comap (reesAlgebraToAssociatedGraded I) = _ := h
   let g : s → reesAlgebra I := fun x ↦ Classical.choose
     (Ideal.exists_of_comap_eq_ker_sup _ Ideal.Quotient.mk_surjective this (smem x.val x.property))
   have g_spec (x : s) : g x ∈ _ ∧ reesAlgebraToAssociatedGraded I (g x) = x := Classical.choose_spec
@@ -71,14 +72,14 @@ lemma exists_monomial_span_of_fg (J : Ideal R) (fg : (J.toAssociatedGraded I).FG
       intro n
       by_cases eq : n = deg ⟨i, j⟩
       · have := (g_spec i).1
-        simp only [Ideal.mem_comap, Subalgebra.coe_val, Ideal.mem_map_C_iff] at this
+        simp only [Ideal.mem_comap, Ideal.mem_map_C_iff] at this
         simpa [eq, coeff] using this j
       · simp [Ne.symm eq]
   let f : ι → reesAlgebra I := fun i ↦ ⟨monomial (deg i) (coeff i), monomial_mem i⟩
   use ι, f, deg, coeff
   refine ⟨inferInstance, fun i ↦ rfl, fun ⟨i, j⟩ ↦ ?_, le_antisymm ?_ ?_⟩
   · have := (g_spec i).1
-    simp only [Ideal.mem_comap, Subalgebra.coe_val, Ideal.mem_map_C_iff] at this
+    simp only [Ideal.mem_comap, Ideal.mem_map_C_iff] at this
     exact this j
   · simp only [Ideal.map_span, Ideal.span_le, Set.image_subset_iff]
     rintro x ⟨y, hy⟩
@@ -109,7 +110,7 @@ lemma exists_coeffs_sub_mem (n : ℕ) (J : Ideal R) (ι : Type u) [Fintype ι] (
   have : (reesAlgebraToAssociatedGraded I) ⟨monomial n r, reesAlgebra.monomial_mem.mpr rmem_pow⟩ ∈
     J.toAssociatedGraded I := by
     apply Ideal.mem_map_of_mem
-    simp only [Ideal.mem_comap, Subalgebra.coe_val, Ideal.mem_map_C_iff]
+    simp only [Ideal.mem_comap, Ideal.mem_map_C_iff]
     intro m
     by_cases eq : m = n
     · simpa [eq]

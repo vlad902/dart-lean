@@ -210,7 +210,7 @@ theorem exists_vec {f : Module.End ℚ VV} (hf : f ∈ R_174Sub) (hFM : f ∉ R_
     by_contra hlt
     exact hc (mem_tail.mp hvM c (not_le.mp hlt))
   refine hcon ⟨(f v c)⁻¹ • v, Submodule.smul_mem _ _ hv, c, hcM, ?_, ?_⟩
-  · rw [map_smul, Finsupp.smul_apply, smul_eq_mul, inv_mul_cancel₀ hc]
+  · rw [map_smul, smul_apply, smul_eq_mul, inv_mul_cancel₀ hc]
   · rw [map_smul]
     exact Submodule.smul_mem _ _ hvM
 
@@ -271,6 +271,10 @@ theorem exists_mul_mul_eq_one {x : R_174} (hx : x ∉ R_174FMIdeal) :
   change pE (x.val (qE (Finsupp.single m 1))) n = (Finsupp.single m (1 : ℚ)) n
   simp only [qE, pE, Finsupp.linearCombination_single, one_smul, Finsupp.lcomapDomain_apply,
     Finsupp.comapDomain_apply, hdelta, Finsupp.single_apply]
+  by_cases hmn : m = n
+  · subst hmn; simp
+  · have hnm : n ≠ m := fun hc => hmn hc.symm
+    simp [hmn, hnm]
 
 end R_174
 
@@ -654,10 +658,10 @@ theorem sE_injective {w : ℕ →₀ ℚ} (h : sE w = 0) : w = 0 := by
   have hw : ∀ i, w i = 0 := by
     intro i
     induction i with
-    | zero => rw [← sE_apply_zero, h, Finsupp.zero_apply]
+    | zero => rw [← sE_apply_zero, h, zero_apply]
     | succ i ih =>
       have := sE_apply_succ w i
-      rw [h, Finsupp.zero_apply, ih, add_zero] at this
+      rw [h, zero_apply, ih, add_zero] at this
       exact this.symm
   exact Finsupp.ext hw
 
@@ -704,7 +708,7 @@ theorem s_mem_nonZeroDivisors : s ∈ nonZeroDivisors R_174 := by
         exact hne (Finsupp.ext hcon)
       refine Set.infinite_univ (Set.Finite.subset (x.property i) fun j _ => ?_)
       change x.val (Finsupp.single j 1) i ≠ 0
-      rw [hpow, Finsupp.smul_apply, smul_eq_mul]
+      rw [hpow, smul_apply, smul_eq_mul]
       exact mul_ne_zero (pow_ne_zero _ (by norm_num)) hi
     refine Subtype.ext (ext_of_single fun j => ?_)
     rw [hpow, h0, smul_zero]
@@ -788,7 +792,7 @@ theorem isAtom_span_matrixUnit00_op :
     rfl
   set v₁ : ℕ →₀ ℚ := ((b.val v₀) 0)⁻¹ • v₀ with hv₁
   have hμ1 : (b.val v₁) 0 = 1 := by
-    rw [hv₁, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [hv₁, map_smul, smul_apply, smul_eq_mul]
     exact inv_mul_cancel₀ hv₀
   refine Submodule.mem_span_singleton.2
     ⟨MulOpposite.op (⟨rankOne 0 v₁, rankOne_mem_R_174Sub 0 v₁⟩ : R_174), ?_⟩
@@ -864,13 +868,15 @@ theorem embed_mem {β : ℕ → ℕ} (hβ : Function.Injective β) : embed β �
   intro i
   refine ((Set.finite_singleton i).preimage hβ.injOn).subset fun j hj => ?_
   by_contra hne
-  exact hj (by simpa [entry_embed, Finsupp.single_apply] using hne)
+  simp only [Set.mem_preimage, Set.mem_singleton_iff] at hne
+  exact hj (by simpa [entry_embed, Finsupp.single_apply] using fun h => hne h.symm)
 
 theorem restrict_mem {β : ℕ → ℕ} (hβ : Function.Injective β) : restrict β hβ ∈ R_174Sub := by
   intro i
   refine (Set.finite_singleton (β i)).subset fun j hj => ?_
   by_contra hne
-  exact hj (by simpa [entry_restrict, Finsupp.single_apply] using hne)
+  simp only [Set.mem_singleton_iff] at hne
+  exact hj (by simpa [entry_restrict, Finsupp.single_apply] using fun h => hne h.symm)
 
 /-- `Q = R_174 / FM`. -/
 @[implicit_reducible]

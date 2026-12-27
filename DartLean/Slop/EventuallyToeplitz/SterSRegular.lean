@@ -33,7 +33,7 @@ variable {F : Type u} [Field F]
 /-- Over a commutative base the right action is the left action. -/
 theorem op_smul_eq_smul (r : Fᵐᵒᵖ) (v : W F) : r • v = r.unop • v :=
   Finsupp.ext fun j => by
-    simp [Finsupp.smul_apply, mul_comm]
+    simp [smul_apply, mul_comm]
 
 /-- An `F`-linear endomorphism of `F^{(ℕ)}`, read as an `Fᵐᵒᵖ`-linear one. -/
 def ofEnd (f : E_70 F) : E F where

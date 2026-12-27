@@ -31,12 +31,12 @@ private def cut (n k : ℕ) : Ideal R where
   add_mem' {x y} hx hy i := by
     rw [map_add]
     refine ((V i).valuation.map_add' (algebraMap R K x) (algebraMap R K y)).elim (fun h => ?_) (fun h => ?_)
-    · exact (pow_le_pow_left' h _).trans (hx i)
-    · exact (pow_le_pow_left' h _).trans (hy i)
+    · exact (pow_le_pow_left h _).trans (hx i)
+    · exact (pow_le_pow_left h _).trans (hy i)
   smul_mem' a x hx i := by
     have hv := ((V i).valuation_le_one_iff _).mpr (hV i a)
     rw [smul_eq_mul, map_mul, map_mul, mul_pow]
-    exact (mul_le_of_le_one_left' (pow_le_one' hv _)).trans (hx i)
+    exact (mul_le_of_le_one_left' (pow_le_one hv _)).trans (hx i)
 
 private theorem cut_mul_le (n k l : ℕ) :
     cut V hV c n k * cut V hV c n l ≤ cut V hV c n (k + l) := by
@@ -83,13 +83,13 @@ theorem exists_pow_le_cut [IsLocalRing R] [Nonempty ι] (hJ : IsJ2 R) (hc : ∀ 
   have hmono : Monotone J := by
     intro n m hnm x hx i
     have hv := ((V i).valuation_le_one_iff _).mpr (hV i x)
-    exact (pow_le_pow_right_of_le_one' hv (Nat.succ_le_succ hnm)).trans (hx i)
+    exact (pow_le_pow_right_of_le_one hv (Nat.succ_le_succ hnm)).trans (hx i)
   have hcover : ∀ x ∈ maximalIdeal R, ∃ n, x ∈ J n := by
     intro x hx
     obtain ⟨n, hn⟩ := hcov x hx
     exact ⟨n, fun i => by
       rw [pow_one]
-      exact (pow_le_pow_right_of_le_one' (((V i).valuation_le_one_iff _).mpr (hV i x))
+      exact (pow_le_pow_right_of_le_one (((V i).valuation_le_one_iff _).mpr (hV i x))
         (Nat.le_succ n)).trans (hn i)⟩
   let : Field (R ⧸ maximalIdeal R) := Ideal.Quotient.field _
   obtain ⟨n, hn⟩ : ∃ n, J n = maximalIdeal R := by
@@ -157,7 +157,7 @@ theorem maximalIdeal_ne_sq (hJ : IsJ2 R) (h𝔪 : maximalIdeal R ≠ ⊥) :
       obtain ⟨k, hk⟩ := h𝔪F hx
       refine ⟨k * 2, fun _ => ?_⟩
       rw [pow_mul]
-      exact pow_le_pow_left' (by simpa only [map_pow] using hFc _ hk) 2
+      exact pow_le_pow_left (by simpa only [map_pow] using hFc _ hk) 2
   intro hsq
   have hall (k : ℕ) (hk : 0 < k) : maximalIdeal R = maximalIdeal R ^ k := by
     induction k with

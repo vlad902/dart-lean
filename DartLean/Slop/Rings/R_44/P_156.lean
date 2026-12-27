@@ -39,8 +39,8 @@ theorem eq_smul_ev_zero {v : V_44} (hv : v ∈ Vlt 1) : v = v 0 • ev44 0 := by
   ext k
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp [ev44]
-  · rw [coord_eq_zero hv hk, Finsupp.smul_apply, ev44, Finsupp.single_apply,
-      ite_eq_right (Nat.ne_of_lt hk), smul_zero]
+  · rw [coord_eq_zero hv hk, smul_apply, ev44, Finsupp.single_apply,
+      ite_eq_right (by omega : ¬ k = 0), smul_zero]
 
 theorem apply_ev_zero (r : R_44) : (r : End ℚ V_44) (ev44 0) = sc r • ev44 0 :=
   eq_smul_ev_zero (map_Vlt_le_of_mem r 1 ⟨_, ev_mem_Vlt (by omega), rfl⟩)

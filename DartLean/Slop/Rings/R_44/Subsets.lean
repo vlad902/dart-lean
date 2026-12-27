@@ -271,7 +271,7 @@ theorem R_44_socle_eq : (Ring.socle R_44 : Set R_44) = R_44.topRow := by
         omega
       rw [hxr] at hx1
       simp only [LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
-        Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, hs1, add_zero] at hx1
+        add_apply, smul_apply, smul_eq_mul, hs1, add_zero] at hx1
       simpa [ev44] using hx1
     subst hc
     refine ⟨?_, hrow⟩
@@ -387,7 +387,7 @@ theorem mem_topRow_of_rows {x : R_44} (hrow : ∀ k, (x : Module.End ℚ V_44) (
       omega
     rw [hxr] at hx1
     simp only [LinearMap.add_apply, LinearMap.smul_apply, one_apply_eq_self,
-      Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul, hs1, add_zero] at hx1
+      add_apply, smul_apply, smul_eq_mul, hs1, add_zero] at hx1
     simpa [ev44] using hx1
   subst hc
   refine ⟨?_, hrow⟩

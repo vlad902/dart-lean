@@ -185,7 +185,7 @@ rank-one element `(φ v₀)⁻¹ρ ⊗ v₀`. -/
 instance isSimpleModule_dualV : IsSimpleModule R_93ᵐᵒᵖ ((ℕ →₀ ℚ) →ₗ[ℚ] ℚ) := by
   have hnt : Nontrivial (Submodule R_93ᵐᵒᵖ ((ℕ →₀ ℚ) →ₗ[ℚ] ℚ)) := by
     refine ⟨⊥, ⊤, fun h => ?_⟩
-    have h1 : (Finsupp.lapply 0 : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) ∈
+    have h1 : (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0 : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) ∈
         (⊥ : Submodule R_93ᵐᵒᵖ ((ℕ →₀ ℚ) →ₗ[ℚ] ℚ)) := by rw [h]; trivial
     rw [Submodule.mem_bot] at h1
     have := congrArg (fun t : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ => t (Finsupp.single 0 (1 : ℚ))) h1

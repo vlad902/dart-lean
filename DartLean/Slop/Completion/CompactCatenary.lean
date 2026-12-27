@@ -418,7 +418,7 @@ theorem isArtinianRing_quotient_of_nonzero [Ring.DimensionLEOne A] {J : Ideal A}
     (hJ : J ≠ ⊥) (hN : IsNoetherianRing (A ⧸ J)) : IsArtinianRing (A ⧸ J) := by
   let q := Ideal.Quotient.mk J
   have : Ring.KrullDimLE 0 (A ⧸ J) := (Ring.krullDimLE_zero_iff).mpr fun Q hQ => by
-    have hQC := Ideal.comap_isPrime q Q
+    have hQC := Ideal.comap_isPrime Q q
     have hle : J ≤ Q.comap q := by
       intro x hx
       change Ideal.Quotient.mk J x ∈ Q
@@ -760,7 +760,7 @@ theorem relTrdeg_le_of_algebraicValuationResidues [Algebra.FiniteType R A]
     rfl
   have hH0 : H = 0 := (injective_iff_map_eq_zero _).mp hindS H hH
   have hcoef : H.coeff i₀ = 1 := by
-    simp only [H, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq', hi₀,
+    simp only [H, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq, hi₀,
       ↓reduceIte, hc₀]
     exact Subtype.ext (by simp [ρV])
   have : Nontrivial C := Ideal.Quotient.nontrivial_iff.mpr (maximalIdeal.isMaximal W).ne_top
@@ -901,7 +901,7 @@ private theorem comap_eq_maximalIdeal_of_nonzero_prime (f : R →+* V)
     exact Q.mul_mem_right _ hv
   have hcomap : Q.comap f ≠ ⊥ := fun h => hne (Ideal.mem_bot.mp (h ▸ hmem))
   exact IsLocalRing.eq_maximalIdeal
-    (Ring.DimensionLEOne.maximalOfPrime hcomap (Ideal.comap_isPrime f Q))
+    (Ring.DimensionLEOne.maximalOfPrime hcomap (Ideal.comap_isPrime Q f))
 
 private theorem exists_coarsening_with_two_primes (f : R →+* V)
     (hcompat : V.toSubring.subtype.comp f = algebraMap R (FractionRing R))
@@ -1389,7 +1389,7 @@ theorem uc_of_separationChart {A : Type u} [CommRing A] [IsDomain A] [IsLocalRin
   have hrad (p : Ideal R) (hp : p.IsPrime) (hle : J ≤ p) : I ≤ p := by
     rw [Ideal.map_le_iff_le_comap] at hle ⊢
     rw [← hC₀]
-    exact (Ideal.comap_isPrime _ p).radical_le_iff.mpr hle
+    exact (Ideal.comap_isPrime p _).radical_le_iff.mpr hle
   have hcatL : IsCatenaryOrder (PrimeSpectrum S) := ha S inferInstance
   have hcatU : IsCatenaryOrder (PrimeSpectrum (R ⧸ I)) :=
     .of_orderIso

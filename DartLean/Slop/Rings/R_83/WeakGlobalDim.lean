@@ -161,11 +161,7 @@ variable {A : Type*} [Ring A]
 theorem entry_muAt_mul (c : A) (k i : ℕ) (y : E A) (p q : ℕ) :
     entry (muAt c k i * y) p q = if p = k then c * entry y i q else 0 := by
   rw [entry_def, mul_apply_eq_comp, muAt_apply, Finsupp.single_apply]
-  split_ifs with h1 h2 h2
-  · rfl
-  · exact absurd h1.symm h2
-  · exact absurd h2.symm h1
-  · rfl
+  rfl
 
 theorem entry_mul_of_rowsVanish {H : ℕ} (a x : E A) (hx : RowsVanish H x) (m q : ℕ) :
     entry (a * x) m q = ∑ i : Fin H, entry a m i * entry x i q := by

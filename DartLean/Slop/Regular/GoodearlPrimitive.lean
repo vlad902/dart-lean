@@ -154,7 +154,7 @@ theorem isEssential_finsupp {ι : Type*} {N : Submodule R M} (h : IsEssential N)
       · have := congrArg (fun w => w a) hc
         simpa [mul_smul, hva] using this
       · rw [mul_smul, smul_add, Finsupp.smul_single, smul_add, Finsupp.smul_single,
-          Finsupp.add_apply]
+          add_apply]
         refine N.add_mem ?_ ?_
         · by_cases hi : i = a
           · subst hi; simpa using hsN

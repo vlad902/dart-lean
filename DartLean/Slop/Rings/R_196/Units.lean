@@ -116,11 +116,11 @@ theorem coeff_ΘA_symm (n : ℤ) (m : MonoidAlgebra ℚ FM) :
         coeff_single, Finsupp.single_eq_of_ne (Ne.symm h)]
       simp
   | add x y hx hy =>
-    rw [map_add, coeff_add, Finsupp.add_apply, hx, hy, ← map_add]
+    rw [map_add, coeff_add, add_apply, hx, hy, ← map_add]
     congr 1
     simp [proj, Finsupp.filter_add]
   | smul r x hx =>
-    rw [map_smul, coeff_smul, Finsupp.smul_apply, hx, ← map_smul]
+    rw [map_smul, coeff_smul, smul_apply, hx, ← map_smul]
     congr 1
     simp [proj, Finsupp.filter_smul]
 
@@ -141,7 +141,7 @@ theorem homog_of_coeff_eq_zero {f : A8} {N : ℤ} (h : ∀ n, n ≠ N → (ΘA f
     by_contra hne
     have := congrArg (fun x => x.coeff w) (hproj _ hne)
     simp only [proj, Nat.cast_inj, Finsupp.filter_apply_pos, MonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at this
+      FunLike.coe_zero, Pi.zero_apply] at this
     exact hw this
   have hPN : proj N m = m := by
     rw [proj, (Finsupp.filter_eq_self_iff _ _).2 hsupp]

@@ -221,7 +221,7 @@ theorem coeffPoly_coeff {a : S prm} (ha : a ∈ T prm) (f : (R_31 prm)[X]) (i : 
     (coeffPoly a f).coeff i = Tcoeff a (f.coeff i) := by
   classical
   simp only [coeffPoly, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hi
   · rfl
   · rw [Polynomial.notMem_support_iff.1 hi, Tcoeff_zero ha]

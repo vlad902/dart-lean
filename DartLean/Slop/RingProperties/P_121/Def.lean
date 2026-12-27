@@ -40,8 +40,8 @@ universes. -/
 theorem isGorensteinRing_of_ringEquiv' {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
     (e : R ≃+* R') [IsGorensteinRing R] : IsGorensteinRing R' := by
   apply (isGorensteinRing_def R').mpr (fun p' hp' ↦ ?_)
-  let p := p'.comap e
-  have := (isGorensteinRing_def R).mp ‹_› p (Ideal.comap_isPrime e p')
+  let p := Ideal.comap (e : R →+* R') p'
+  have := (isGorensteinRing_def R).mp ‹_› p (Ideal.comap_isPrime p' (e : R →+* R'))
   have hmap : p.primeCompl.map e.toMonoidHom = p'.primeCompl := by
     ext x
     have : (∃ y, e y ∉ p' ∧ e y = x) ↔ x ∉ p' := ⟨fun ⟨y, hy, eq⟩ ↦ eq ▸ hy,

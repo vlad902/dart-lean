@@ -273,9 +273,9 @@ theorem e_inter (S T : Set ℕ) : e (S ∩ T) = e S * e T := by
       exact ⟨1, by simp only [Submonoid.coe_mul]; ring⟩,
     Localization.sub_mk]
   refine mem_span_of_plateau _ (fun t ht ↦ ?_) (fun t _ ⟨n, hn⟩ ↦ ?_) _
-  · simp only [Submonoid.coe_mul, ContinuousMap.sub_apply, ContinuousMap.mul_apply, tt_apply, ht,
+  · simp only [Submonoid.coe_mul, sub_apply, mul_apply, tt_apply, ht,
       zero_mul, mul_zero, sub_zero]
-  · simp only [Submonoid.coe_mul, ContinuousMap.sub_apply, ContinuousMap.mul_apply, tt_apply,
+  · simp only [Submonoid.coe_mul, sub_apply, mul_apply, tt_apply,
       N_apply, φ_on_plateau _ hn, InL_inter]
     by_cases hS : InL S n <;> by_cases hT : InL T n <;> simp [hS, hT]
 
@@ -313,7 +313,7 @@ theorem e_singleton_ne_zero (i : ℕ) : e {i} ≠ 0 := by
     rw [N_apply, φ_on_plateau _ (n := m) (by rw [hinv, sub_self, abs_zero]; norm_num),
       ite_eq_left_of_eq_true _ _ (eq_true ⟨m, by simp [m], rfl⟩), mul_one]
   have := congrArg (fun F : A ↦ F t₀) hw
-  simp only [ContinuousMap.mul_apply, tt_apply, hfz, hN, mul_one, mul_zero] at this
+  simp only [mul_apply, tt_apply, hfz, hN, mul_one, mul_zero] at this
   exact mul_ne_zero (w.property t₀ ht₀) (mul_ne_zero (u.property t₀ ht₀) ht₀) this.symm
 
 theorem fL_mem : fL ∈ nonZeroDivisors (Localization M) := by
@@ -326,7 +326,7 @@ theorem fL_mem : fL ∈ nonZeroDivisors (Localization M) := by
   obtain ⟨w, hw⟩ := ha
   have hoff : ∀ t : unitInterval, (t : ℝ) ≠ 0 → fz t ≠ 0 → c t = 0 := fun t ht hf ↦ by
     have := congrArg (fun F : A ↦ F t) hw
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply] at this
+    simp only [mul_apply, zero_apply] at this
     exact ((mul_eq_zero.mp ((mul_eq_zero.mp this).resolve_left (w.property t ht))).resolve_right hf)
   let Z : Set ℝ := insert 0 (Set.range fun n : ℕ ↦ (n : ℝ)⁻¹)
   have hZd : Dense Zᶜ := ((Set.countable_range _).insert 0).dense_compl ℝ

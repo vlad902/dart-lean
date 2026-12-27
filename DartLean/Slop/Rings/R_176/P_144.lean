@@ -70,7 +70,7 @@ theorem entry_algebraMap_mul (q : ℚ) (A : R_176) (i j : ℕ) :
   rw [map_mul]
   change ((algebraMap ℚ (Module.End ℚ (ℕ →₀ ℚ)) q * toEnd A) (Finsupp.single j 1)) i = _
   rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, LinearMap.smul_apply,
-    Finsupp.smul_apply, smul_eq_mul]
+    smul_apply, smul_eq_mul]
   rfl
 
 theorem entry_matrixUnit {p q : ℕ} (h : p ≤ q) (i j : ℕ) :
@@ -80,9 +80,6 @@ theorem entry_matrixUnit {p q : ℕ} (h : p ≤ q) (i j : ℕ) :
   by_cases hj : j = q
   · subst hj
     rw [MatrixUnits.mu, entry_rankOne_self, ite_eq_left rfl, Finsupp.single_apply]
-    by_cases hi : i = p
-    · subst hi; simp
-    · rw [ite_eq_right (Ne.symm hi), ite_eq_right hi]
   · rw [MatrixUnits.mu, entry_rankOne_of_ne hj, ite_eq_right hj]
 
 /-- **Diagonal corners have scalar centre.** -/

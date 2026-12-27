@@ -74,9 +74,9 @@ theorem mul_muAt_zero (x : E (C F F')) (c : C F F') :
   classical
   refine LinearMap.ext fun v => Finsupp.ext fun i => ?_
   rw [mul_apply_eq_comp, muAt_apply, SterS.apply_single, LinearMap.sum_apply,
-    Finsupp.finsetSum_apply]
+    sum_apply]
   simp only [muAt_apply, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hi
   · rw [mul_assoc]
   · rw [entry_def, Finsupp.notMem_support_iff.mp hi, zero_mul]
@@ -96,7 +96,7 @@ theorem topRow'_mul_muAt (μ : ℕ → C F F') (c : C F F') (k l : ℕ) :
   by_cases hi : i = 0
   · subst hi
     rw [ite_eq_left rfl, ite_eq_left rfl, mul_assoc]
-  · rw [ite_eq_right hi, ite_eq_right (Ne.symm hi), zero_mul]
+  · rw [ite_eq_right hi, ite_eq_right hi, zero_mul]
 
 /-! ### The functionals `ψ_k` and the row `μ` -/
 

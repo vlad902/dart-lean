@@ -55,7 +55,6 @@ theorem e_sub (x y : R_222) (i j : ℕ) : e (x - y) i j = e x i j - e y i j := b
 
 theorem e_one (i j : ℕ) : e 1 i j = if i = j then 1 else 0 := by
   simp only [e, entry_def, map_one, one_apply_eq_self, Finsupp.single_apply]
-  by_cases h : i = j <;> simp [h, eq_comm]
 
 theorem e_sum {ι : Type*} (s : Finset ι) (f : ι → R_222) (i j : ℕ) :
     e (∑ a ∈ s, f a) i j = ∑ a ∈ s, e (f a) i j := by
@@ -70,7 +69,7 @@ theorem exists_scalar (x : R_222) :
   obtain ⟨c, n, hn⟩ := (R_222.toEnd_mem x).2
   refine ⟨c, n, fun i hi j => ?_⟩
   rw [e, entry_def, hn i hi, Finsupp.single_apply]
-  by_cases h : i = j <;> simp [h, eq_comm]
+  by_cases h : i = j <;> simp [h]
 
 /-! ### Matrix units of `R_222` -/
 

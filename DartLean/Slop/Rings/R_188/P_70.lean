@@ -211,7 +211,7 @@ theorem not_projective : ¬ Module.Projective (MonoidAlgebra ℚ (R_188.G prm)) 
   have key : e prm d * s (E q) x = e prm q * s (E d) x := by
     have hEE : e prm d • E q = e prm q • E d := Subtype.ext (e_comm prm d q)
     have := congrArg (fun F => F x) (congrArg s hEE)
-    simpa only [map_smul, Finsupp.smul_apply, smul_eq_mul] using this
+    simpa only [map_smul, smul_apply, smul_eq_mul] using this
   have hkey := congrArg (ρ prm S2) key
   rw [map_mul, map_mul, ρ_e, ρ_e, ite_eq_left (Set.mem_insert d {q}),
     ite_eq_left (Set.mem_insert_of_mem d (Set.mem_singleton q)), one_mul, one_mul, hc2] at hkey

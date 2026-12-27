@@ -53,7 +53,7 @@ theorem R_189_card_eq : Cardinal.mk R_189 = Cardinal.continuum := by
       · simp only [mk_prod, lift_id, R_189.mk_Vert189]
         rw [mul_eq_self aleph0_le_continuum]
         exact mul_le_of_le aleph0_le_continuum
-          ((lt_aleph0_of_finite (Fin 3)).le.trans aleph0_le_continuum) le_rfl
+          ((mk_lt_aleph0 (Fin 3)).le.trans aleph0_le_continuum) le_rfl
     refine (mk_le_of_surjective (RingQuot.mkAlgHom_surjective ℚ Rel189)).trans ?_
     refine (FreeAlgebra.cardinalMk_le_max_lift _ _).trans ?_
     simp only [Cardinal.mkRat, lift_id]

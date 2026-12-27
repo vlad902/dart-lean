@@ -199,7 +199,7 @@ theorem exists_constFree {u w : N} {d : B →₀ K} (hw : w ≠ 0) (heq : u * w 
     ring
   · simp [d']
   · intro b hb
-    simp only [d', Finsupp.smul_apply, smul_eq_mul, Finsupp.erase_ne hb, map_mul, map_inv₀,
+    simp only [d', smul_apply, smul_eq_mul, Finsupp.erase_ne hb, map_mul, map_inv₀,
       map_add, map_one]
     rw [h1c, inv_one, one_mul]
 
@@ -229,11 +229,11 @@ theorem good_or_bad (d : B →₀ K) (hgC : O.valuation C ^ p < O.valuation (evM
       rw [evM_smul, map_pow]
     rw [hA]
     refine hD.notPow _ (fun b => ?_) ⟨j, ?_, ?_, hjw⟩
-    · rw [Finsupp.smul_apply, smul_eq_mul, map_mul, map_mul, he, map_inv₀, map_inv₀, hjv,
+    · rw [smul_apply, smul_eq_mul, map_mul, map_mul, he, map_inv₀, map_inv₀, hjv,
         inv_mul_le_one₀ (pos_iff_ne_zero.2 (hjv ▸ hvj))]
       exact hD.lv_le d b
     · rw [Finsupp.support_smul_eq (pow_ne_zero _ he0)]; exact hj
-    · rw [Finsupp.smul_apply, smul_eq_mul, he, inv_mul_cancel₀ hdj, map_one, map_one]
+    · rw [smul_apply, smul_eq_mul, he, inv_mul_cancel₀ hdj, map_one, map_one]
 
 omit [CharZero N] [CharP (ResidueField O) p] in
 include hD in
@@ -434,7 +434,7 @@ theorem phase2 {u : N} (h : N → ℕ) (hh : ∀ w ∈ B, w ≠ 1 → h w < h (w
     push Not at hcon
     obtain ⟨h1, h2⟩ := hcon
     apply Finsupp.mem_support_iff.1 hb
-    rw [hd', Finsupp.sub_apply, Finsupp.finsetSum_apply]
+    rw [hd', sub_apply, sum_apply]
     rw [Finset.sum_eq_zero fun c hc => Finsupp.single_eq_of_ne (fun h => h2 (by
       rw [Finset.mem_image]; exact ⟨c, hc, h.symm⟩))]
     rw [sub_zero]
@@ -460,7 +460,7 @@ theorem phase2 {u : N} (h : N → ℕ) (hh : ∀ w ∈ B, w ≠ 1 → h w < h (w
           rw [add_comm, hJdef]; exact Finset.sum_filter_add_sum_filter_not _ _ _
   refine ih _ hlt _ d' rfl (div_ne_zero (mul_ne_zero hw ht0) (by
     intro h0; rw [h0, zero_pow hp.out.ne_zero] at hS0; exact hS0 rfl)) heq' ?_ ?_
-  · rw [hd', Finsupp.sub_apply, Finsupp.finsetSum_apply,
+  · rw [hd', sub_apply, sum_apply,
       Finset.sum_eq_zero fun c hc => Finsupp.single_eq_of_ne (hone c hc).symm]
     by_cases h1 : P ⟨1, hD.one_mem⟩
     · rw [Finsupp.filter_apply_neg (fun b => ¬ P b) d (not_not.2 h1)]; simp
@@ -561,7 +561,7 @@ theorem phase1 {u : N} {g₀ δ μ : O.ValueGroup} (hδ1 : δ < 1) (hδp : O.val
   -- values of `d₁`
   have hlv₁ : ∀ b, O.valuation (algebraMap K N (d₁ b)) ≤ g := by
     intro b
-    rw [hd₁, Finsupp.add_apply, map_add]
+    rw [hd₁, add_apply, map_add]
     refine le_trans (Valuation.map_add _ _ _) (max_le ?_ ?_)
     · by_cases hb : P b
       · rw [Finsupp.filter_apply_neg (fun b => ¬ P b) d (not_not.2 hb), map_zero, map_zero]
@@ -617,10 +617,10 @@ theorem phase1 {u : N} {g₀ δ μ : O.ValueGroup} (hδ1 : δ < 1) (hδp : O.val
       (hD.lv_le dX b).trans (hdXv.trans (mul_le_mul_left hgμ δ))
     have hPb : ¬ P b := by
       intro hPb
-      rw [hd₁, Finsupp.add_apply, Finsupp.filter_apply_neg (fun b => ¬ P b) d (not_not.2 hPb),
+      rw [hd₁, add_apply, Finsupp.filter_apply_neg (fun b => ¬ P b) d (not_not.2 hPb),
         zero_add] at hbv
       exact absurd hXb (not_le.2 hbv)
-    rw [hd₁, Finsupp.add_apply, Finsupp.filter_apply_pos (fun b => ¬ P b) d hPb, map_add] at hbv
+    rw [hd₁, add_apply, Finsupp.filter_apply_pos (fun b => ¬ P b) d hPb, map_add] at hbv
     have hdb : μ * δ < O.valuation (algebraMap K N (d b)) := by
       by_contra hcon; push Not at hcon
       exact absurd (le_trans (Valuation.map_add _ _ _) (max_le hcon hXb)) (not_le.2 hbv)

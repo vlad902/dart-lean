@@ -39,7 +39,7 @@ theorem FM_mem {f : Module.End ℚ (ℕ →₀ ℚ)} (hf : f ∈ R_173FM) : f �
     rw [Finset.sum_eq_single k]
     · simp only [ite_true, ← map_smul, Finsupp.smul_single, smul_eq_mul, mul_one]
     · intro j _ hjk
-      rw [ite_eq_right (Ne.symm hjk), zero_smul]
+      rw [ite_eq_right hjk, zero_smul]
     · intro hk
       have hk' : f (Finsupp.single k 1) = 0 := by
         by_contra h

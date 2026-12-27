@@ -32,9 +32,6 @@ noncomputable def rowMat' (r : ℕ → A) : E A := ofCols fun j => Finsupp.singl
 
 theorem entry_rowMat' (r : ℕ → A) (i j : ℕ) : entry (rowMat' r) i j = if i = 0 then r j else 0 := by
   rw [rowMat', entry_ofCols, Finsupp.single_apply]
-  by_cases h : i = 0
-  · simp [h]
-  · simp [h, Ne.symm h]
 
 theorem rowsVanish_colMat (c : W A) : RowsVanish (c.support.sup id + 1) (colMat c) :=
   rowsVanish_of_entry fun i j hi => by

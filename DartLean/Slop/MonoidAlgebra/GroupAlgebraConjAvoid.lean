@@ -70,7 +70,7 @@ theorem tr_smul_eq (hG : ConjAvoid G) (α β γ δ : MonoidAlgebra k G)
     Finset.mem_image.mpr ⟨(w, b), Finset.mem_product.mpr ⟨hw, hb⟩, rfl⟩
   apply MonoidAlgebra.coeff_injective
   ext w
-  rw [MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, Finsupp.smul_apply,
+  rw [MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_smul, smul_apply, smul_apply,
     smul_eq_mul, smul_eq_mul]
   by_cases hw : w ∈ W
   · have h1 := coeff_mul_single_mul (μ := α) (ν := β) (x := x) (w := w)

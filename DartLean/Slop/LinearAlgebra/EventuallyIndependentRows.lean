@@ -187,7 +187,7 @@ private theorem extract_independent_row {I : Type*} [DecidableEq I] {m : ℕ}
   let L := Finsupp.linearCombination D c
   obtain ⟨G, hG⟩ := L.exists_leftInverse_of_injective
     (LinearMap.ker_eq_bot.mpr hc)
-  let F := (Finsupp.lapply l).comp G
+  let F := (FunLike.evalLinearMap D (I →₀ D) l).comp G
   refine ⟨fun i => F (Pi.single i 1), fun x => ?_⟩
   have h₁ : ∑ i, c x i • (Pi.single i 1 : Fin m → D) = c x := by
     ext j
@@ -199,7 +199,7 @@ private theorem extract_independent_row {I : Type*} [DecidableEq I] {m : ℕ}
   have h₂ : G (c x) = Finsupp.single x 1 := by
     simpa [L] using DFunLike.congr_fun hG (Finsupp.single x 1)
   have he : F (c x) = if x = l then 1 else 0 := by
-    simp [F, h₂, Finsupp.single_apply, eq_comm]
+    simp [F, h₂, FunLike.evalLinearMap_apply, Finsupp.single_apply, eq_comm]
   rw [← h₁, map_sum] at he
   simpa only [map_smul, smul_eq_mul] using he
 

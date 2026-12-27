@@ -64,7 +64,7 @@ theorem Ψ_X_mul_of {m : ℕ} {u v u' v' : F⟦Γ⟧} (i : Fin 4)
 
 theorem single_add_apply (i j : Fin 4) (e : Fin 4 →₀ ℕ) :
     ((Finsupp.single i 1 + e : Fin 4 →₀ ℕ) j) = (if i = j then 1 else 0) + e j := by
-  simp [Finsupp.single_apply]
+  simp [Finsupp.single_apply, eq_comm]
 
 theorem Ψ_X0_mul (m : ℕ) (u v : F⟦Γ⟧) (f : MvPolynomial (Fin 4) F) :
     Ψ m u v (X 0 * f) = Ψ m (Xo F m u) v f :=

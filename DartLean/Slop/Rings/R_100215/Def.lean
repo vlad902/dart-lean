@@ -222,8 +222,8 @@ theorem not_p35_polynomial : ¬ P_35 R[X] := by
   have hgf := congrArg (fun q => q.coeff 1) (h f g hfg)
   simp only [f, g, add_mul, mul_add, monomial_mul_monomial, gen_mul_gen, coeff_add,
     coeff_monomial, coeff_zero, Finsupp.single_apply] at hgf
-  simp only [add_zero, zero_ne_one, ↓reduceIte, Fin.isValue, zero_add, Nat.reduceAdd,
-    OfNat.ofNat_ne_one, mk00_add, mk00_eq_zero] at hgf
+  simp only [add_zero, one_ne_zero, ↓reduceIte, Fin.isValue, zero_add, Nat.reduceAdd,
+    Nat.reduceEqDiff, mk00_add, mk00_eq_zero] at hgf
   revert hgf
   decide
 

@@ -33,12 +33,11 @@ noncomputable def encW : List X → ℕ →₀ Ordinal.{v}
 
 theorem encW_cons_apply (x : X) (w : List X) (m : ℕ) :
     encW f (x :: w) m = if m = w.length + 1 then f x + 1 else encW f w m := by
-  simp only [encW, Finsupp.add_apply, Finsupp.single_apply]
-  split_ifs with h1 h2 h2
-  · subst h2; rw [eq_comm] at h1; simp [encW_eq_zero_of_lt]
-  · exact absurd h1.symm h2
-  · exact absurd h2.symm h1
-  · simp
+  simp only [encW, add_apply, Finsupp.single_apply]
+  by_cases h : m = w.length + 1
+  · subst h
+    simp [encW_eq_zero_of_lt]
+  · simp [h]
 where
   encW_eq_zero_of_lt : ∀ (w : List X) (m : ℕ), w.length < m → encW f w m = 0 := by
     intro w
@@ -46,7 +45,7 @@ where
     | nil => intro m _; rfl
     | cons y w ih =>
         intro m hm
-        simp only [encW, Finsupp.add_apply, Finsupp.single_apply, List.length_cons] at hm ⊢
+        simp only [encW, add_apply, Finsupp.single_apply, List.length_cons] at hm ⊢
         rw [ite_eq_right (by omega), ih m (by omega), add_zero]
 
 theorem encW_apply_of_lt (w : List X) (m : ℕ) (hm : w.length < m) : encW f w m = 0 :=
@@ -83,12 +82,11 @@ noncomputable def encM (u : α.Mono) : ℕ →₀ Ordinal.{v} :=
 theorem encM_apply (u : α.Mono) (m : ℕ) :
     encM α f u m = if m = 0 then ((Fintype.equivFin ι u.val.2 : ℕ) : Ordinal) + 1
       else encW f u.val.1 m := by
-  simp only [encM, Finsupp.add_apply, Finsupp.single_apply]
-  split_ifs with h1 h2 h2
-  · subst h2; simp [encW_zero]
-  · exact absurd h1.symm h2
-  · exact absurd h2.symm h1
-  · simp
+  simp only [encM, add_apply, Finsupp.single_apply]
+  by_cases h : m = 0
+  · subst h
+    simp [encW_zero]
+  · simp [h]
 
 /-- **The code.** -/
 noncomputable def ordCode (u : α.Mono) : ℕ ×ₗ Colex (ℕ →₀ Ordinal.{v}) :=

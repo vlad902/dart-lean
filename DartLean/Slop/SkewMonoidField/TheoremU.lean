@@ -159,7 +159,7 @@ theorem exists_mul_ne_zero_support_subset {a : SkewMonoidAlgebra F M} {B : Finse
       exact hh0 (funext hcon)
     intro hya
     have hc := congrArg (fun z => z.coeff δ₀.val) hya
-    simp only [coeff_zero, Finsupp.coe_zero, Pi.zero_apply, hy, Finset.sum_mul,
+    simp only [coeff_zero, FunLike.coe_zero, Pi.zero_apply, hy, Finset.sum_mul,
       coeff_finset_sum] at hc
     rw [Finset.sum_eq_single δ₀] at hc
     · rw [coeff_single_mul_eq_sum, Finset.sum_eq_single n₀] at hc
@@ -180,7 +180,7 @@ theorem exists_mul_ne_zero_support_subset {a : SkewMonoidAlgebra F M} {B : Finse
     by_contra hpD
     apply mem_support_iff.mp hp
     rw [hexp, coeff_finset_sum]
-    simp only [coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+    simp only [coeff_smul, smul_apply, smul_eq_mul]
     by_cases hpP : p ∈ P
     · have := congrFun hhker ⟨p, hpP⟩
       simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, K] at this
@@ -236,7 +236,7 @@ theorem exists_mul_eq_mul_of_transport {Da Db V Wa Wb : Finset M} {δa δb : M}
     · have := congrFun hhker ⟨p, hpV⟩
       simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, K, Fintype.sum_sum_type,
         Sum.elim_inl, Sum.elim_inr, neg_mul, Finset.sum_neg_distrib] at this
-      simp only [single_mul_eq_smul _ (h _), coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+      simp only [single_mul_eq_smul _ (h _), coeff_smul, smul_apply, smul_eq_mul]
       rw [← sub_eq_zero, ← this]
       simp only [sub_eq_add_neg, mul_comm]
     · rw [Finset.sum_eq_zero fun q _ => coeff_single_mul_eq_zero_of_notMem
@@ -252,13 +252,13 @@ theorem exists_mul_eq_mul_of_transport {Da Db V Wa Wb : Finset M} {δa δb : M}
   · intro h0
     have := congrArg (fun z => z.coeff q₀.val) h0
     simp only [hxa, coeff_sum_single_mul_of_triangular hta.2 ha wa hwa hwaq, coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at this
+      FunLike.coe_zero, Pi.zero_apply] at this
     exact mul_ne_zero hj (smul_ne_zero' _ (mem_support_iff.mp hδa)) this
   · intro h0
     rw [heq] at h0
     have := congrArg (fun z => z.coeff q₀.val) h0
     simp only [hyb, coeff_sum_single_mul_of_triangular htb.2 hb wb hwb hwbq, coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at this
+      FunLike.coe_zero, Pi.zero_apply] at this
     exact mul_ne_zero hj (smul_ne_zero' _ (mem_support_iff.mp hδb)) this
 
 /-! ### Left uniformity -/

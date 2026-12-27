@@ -69,7 +69,7 @@ theorem exists_dualBasis (h70 : P_70.right R) (X : Set R) :
     simp only [hy, hyr, ↓reduceDIte]
     have : (⟨op (y * r), hyr⟩ : Y) = op r • (⟨op y, hy⟩ : Y) := by
       ext; simp [op_mul]
-    rw [this, map_smul, Finsupp.smul_apply, smul_eq_mul, unop_mul, unop_op]
+    rw [this, map_smul, smul_apply, smul_eq_mul, unop_mul, unop_op]
   · intro y hy
     refine ⟨(h ⟨op y, hy⟩).support, ?_⟩
     have h1 := congrArg (fun z : Y => ((z : Rᵐᵒᵖ)).unop) (hfh ⟨op y, hy⟩)

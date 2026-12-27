@@ -406,7 +406,7 @@ theorem absorb_unit {R : Type*} [CommMonoid R] (F : List R) (hF : ∀ b ∈ F, I
 theorem red_single (i : ℕ) : Red prm (Finsupp.single i 1) := fun j => by
   by_cases h : i = j
   · subst h; simpa using (pr_prime prm i).one_lt
-  · rw [Finsupp.single_apply]; simp only [h, ↓reduceIte]; exact pr_pos prm j
+  · rw [Finsupp.single_apply]; simp only [Ne.symm h, ↓reduceIte]; exact pr_pos prm j
 
 theorem ev_single (i : ℕ) : ev prm (Finsupp.single i 1) = gen prm i := by
   simp [ev_apply, Finsupp.sum_single_index]

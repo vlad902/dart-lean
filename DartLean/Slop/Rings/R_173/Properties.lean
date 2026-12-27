@@ -122,8 +122,11 @@ theorem entry_algebraMap (q : ℚ) (i j : ℕ) :
     entry (algebraMap ℚ (Module.End ℚ (ℕ →₀ ℚ)) q) i j = if j = i then q else 0 := by
   classical
   rw [entry_def, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-    Finsupp.smul_apply, Finsupp.single_apply]
-  by_cases h : j = i <;> simp [h]
+    smul_apply, Finsupp.single_apply]
+  by_cases h : i = j
+  · subst h; simp
+  · have h' : ¬ j = i := fun hc => h hc.symm
+    simp [h, h']
 
 theorem entry_sub (f g : Module.End ℚ (ℕ →₀ ℚ)) (i j : ℕ) :
     entry (f - g) i j = entry f i j - entry g i j := rfl

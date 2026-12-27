@@ -52,7 +52,7 @@ theorem P_102_of_divisionRing {K : Type u} [DivisionRing K] : P_102.{u}.left K :
     have := congrArg b.repr.symm h
     simpa using this)
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hrepr
-  exact ⟨(Finsupp.lapply i).comp b.repr.toLinearMap, by simpa using hi⟩
+  exact ⟨b.coord i, by simpa using hi⟩
 
 /-- **`∏_ℕ 𝔽₂` is not a left cogenerator ring**: the nonzero module `B ⧸ (⊕_ℕ 𝔽₂)` admits no
 nonzero functional to `B`, since every coordinate idempotent kills the class of `1`. -/

@@ -103,9 +103,9 @@ theorem linearIndependent_wv : LinearIndependent F (fun k => wv (F' := F') k) :=
   rw [linearIndependent_iff']
   intro s g hg i hi
   have h := congrArg (fun v : V F' => v (i + 1)) hg
-  simp only [wv, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.smul_apply,
-    Finsupp.single_apply, add_left_inj, smul_ite, smul_zero, Finset.sum_ite_eq',
-    Finsupp.coe_zero, Pi.zero_apply] at h
+  simp only [wv, FunLike.coe_sum, Finset.sum_apply, smul_apply,
+    Finsupp.single_apply, add_left_inj, smul_ite, smul_zero, Finset.sum_ite_eq,
+    FunLike.coe_zero, Pi.zero_apply] at h
   rw [ite_eq_left hi] at h
   rcases smul_eq_zero.mp h with h' | h'
   · exact h'

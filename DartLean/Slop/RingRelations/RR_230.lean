@@ -136,7 +136,7 @@ theorem ψ_injective : Function.Injective ψ := by
   have h2 := hc (r 2)
   simp (config := { decide := true }) only [Fin.sum_univ_four, coeff_add, coeff_single,
     Finsupp.single_apply, rep, rep', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_two, Matrix.cons_val_three, Finsupp.coe_add,
+    Matrix.cons_val_two, Matrix.cons_val_three, FunLike.coe_add,
     Pi.add_apply, ite_true, ite_false, add_zero, zero_add] at h1 h2 h3 h4 h5
   have ha : a = 0 := by rw [h2, add_zero] at h1; exact h1
   have hb : b = 0 := by funext i; fin_cases i <;> assumption

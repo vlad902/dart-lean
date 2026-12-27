@@ -237,7 +237,7 @@ theorem isDenseLeftIdeal_of_forall_proj (J : Submodule Aᵐᵒᵖ Aᵐᵒᵖ)
 theorem exists_proj_mul_eq (y : H.Hat) {ε : ℝ} (hε : 0 < ε) :
     ∃ q : A, IsStarProjection q ∧ H.dim.D (1 - q) < ε ∧ ∃ s : A, y * H.toHat q = H.toHat s := by
   have hδ : ∀ n : ℕ, 0 < ε / 16 / 2 ^ n := fun n => by positivity
-  choose a₀ ha using fun n => (Completion.denseRange_coe (α := WithRank H.rank)).exists_dist_lt y
+  choose a₀ ha using fun n => (Completion.denseRange_coe (X := WithRank H.rank)).exists_dist_lt y
     (hδ n)
   set a : ℕ → A := fun n => H.ofW (a₀ n) with ha_def
   have ha' : ∀ n, dist y (H.toHat (a n)) < ε / 16 / 2 ^ n := ha

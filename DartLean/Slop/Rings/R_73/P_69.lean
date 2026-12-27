@@ -89,7 +89,7 @@ theorem coeff_monomial_one_mul {R : Type*} [Ring R] [MulSemiringAction (Multipli
       rintro rfl
       have hj : j = n := by omega
       exact hne (by rw [hj])
-    simp [SkewPolynomial.coeff_monomial, Ne.symm hi]
+    simp [SkewPolynomial.coeff_monomial, hi]
   · intro hmem
     exact absurd ((Finset.mem_antidiagonal (a := (1, n))).mpr (by omega)) hmem
 

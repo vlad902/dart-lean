@@ -481,19 +481,19 @@ theorem mem_pow_of_sum_eq_pow (k F : Type u) [Field k] [PerfectField k] [Field F
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     rw [smul_pow, hbs, hbs]
   have hL : bs.repr (∑ b ∈ s, c b • (b : F)) b = c b := by
-    simp_rw [← hbs, map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
-      Finset.sum_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one,
+    simp_rw [← hbs, map_sum, map_smul, Module.Basis.repr_self, FunLike.coe_sum,
+      Finset.sum_apply, smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one,
       mul_zero]
-    rw [Finset.sum_ite_eq' s b, ite_eq_left hb]
+    rw [Finset.sum_ite_eq s b, ite_eq_left hb]
   have hR : bs.repr (y ^ p) b = 0 := by
     rw [hy']
-    simp_rw [map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply,
-      Finsupp.smul_apply, Finsupp.single_apply]
+    simp_rw [map_sum, map_smul, Module.Basis.repr_self, FunLike.coe_sum, Finset.sum_apply,
+      smul_apply, Finsupp.single_apply]
     refine Finset.sum_eq_zero fun i _ ↦ ?_
     rw [ite_eq_right]
     · simp
     · intro h
-      exact hcon i i.property (by rw [← h])
+      exact hcon i i.property (congrArg Subtype.val h)
   exact hc b hb (by rw [← hL, hy, hR])
 
 end DartLean

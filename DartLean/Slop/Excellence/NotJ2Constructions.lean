@@ -450,7 +450,7 @@ theorem not_isJ2_of_krullDimLE_zero_of_infinite [Ring.KrullDimLE 0 R]
   have : Ring.KrullDimLE 0 (R ⧸ nilradical R) := by
     refine Ring.KrullDimLE.mk₀ fun J hJ => ?_
     have hc : (J.comap (Ideal.Quotient.mk (nilradical R))).IsMaximal :=
-      Ideal.IsPrime.isMaximal' (Ideal.comap_isPrime _ J)
+      Ideal.IsPrime.isMaximal' (Ideal.comap_isPrime J (Ideal.Quotient.mk (nilradical R)))
     have := Ideal.IsMaximal.map_of_surjective_of_ker_le (f := Ideal.Quotient.mk (nilradical R))
       (m := J.comap (Ideal.Quotient.mk (nilradical R))) Ideal.Quotient.mk_surjective (by
         rw [Ideal.mk_ker]
@@ -1181,7 +1181,7 @@ theorem krullDimLE_zero_quotient_span [IsDomain R] [Ring.DimensionLEOne R] {a : 
     Ring.KrullDimLE 0 (R ⧸ Ideal.span {a}) := by
   refine Ring.KrullDimLE.mk₀ fun J hJ => ?_
   set P := J.comap (Ideal.Quotient.mk (Ideal.span {a}))
-  have hPp : P.IsPrime := Ideal.comap_isPrime _ J
+  have hPp : P.IsPrime := Ideal.comap_isPrime J (Ideal.Quotient.mk (Ideal.span {a}))
   have haP : a ∈ P := by
     rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self a)]
     exact J.zero_mem

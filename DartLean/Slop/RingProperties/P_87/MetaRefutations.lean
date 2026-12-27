@@ -69,7 +69,7 @@ noncomputable def T (N : ℕ) : Ideal (MvPolynomial ℕ ℝ) where
   zero_mem' := by simp
   add_mem' {a b} ha hb := by
     refine ⟨by simp [ha.1, hb.1], ?_⟩
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply, ha.2, hb.2, add_zero]
+    rw [AddMonoidAlgebra.coeff_add, FunLike.coe_add, Pi.add_apply, ha.2, hb.2, add_zero]
   smul_mem' c f hf := by
     refine ⟨by simp [hf.1], ?_⟩
     rw [smul_eq_mul, R_208.coeff_single_one_mul N c hf.1, hf.2, mul_zero]

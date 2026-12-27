@@ -89,6 +89,30 @@ abbrev Idx190 (prm : R_190.Param) : Type := Option (Bool × GL190 × Bool × (SI
 /-- The normal-form module: free `ℚ(X)`-module on `Idx190`. -/
 abbrev W190 (prm : R_190.Param) : Type := Idx190 prm →₀ RatFunc ℚ
 
+/-- Rational scalar multiplication of a rational function as multiplication by its image. -/
+theorem ratFunc_smul_eq (c : ℚ) (x : RatFunc ℚ) :
+    c • x = algebraMap ℚ (RatFunc ℚ) c * x := by
+  rw [RatFunc.smul_eq_C_smul, Algebra.smul_def]
+  change (algebraMap (Polynomial ℚ) (RatFunc ℚ)) (algebraMap ℚ (Polynomial ℚ) c) * x =
+    algebraMap ℚ (RatFunc ℚ) c * x
+  rw [IsScalarTower.algebraMap_apply ℚ (Polynomial ℚ) (RatFunc ℚ) c]
+
+/-- Pointwise scalar multiplication of a `RatFunc ℚ`-valued Finsupp by a rational. -/
+theorem smul_apply_ratFunc {ι : Type*} (c : ℚ) (f : ι →₀ RatFunc ℚ) (i : ι) :
+    (c • f) i = c • f i := by
+  change @HSMul.hSMul ℚ (RatFunc ℚ) (RatFunc ℚ)
+        (@instHSMul ℚ (RatFunc ℚ) (DistribMulAction.toDistribSMul.toSMul)) c (f i) =
+      @HSMul.hSMul ℚ (RatFunc ℚ) (RatFunc ℚ)
+        (@instHSMul ℚ (RatFunc ℚ) RatFunc.instSMulOfFractionRingPolynomial) c (f i)
+  conv_lhs => rw [Rat.smul_def]
+  conv_rhs => rw [RatFunc.smul_eq_C_smul]
+  rw [Algebra.smul_def]
+  change (c : RatFunc ℚ) * (f i) =
+    (algebraMap (Polynomial ℚ) (RatFunc ℚ)) (algebraMap ℚ (Polynomial ℚ) c) * (f i)
+  rw [← IsScalarTower.algebraMap_apply ℚ (Polynomial ℚ) (RatFunc ℚ) c]
+  rw [show (c : RatFunc ℚ) = algebraMap ℚ (RatFunc ℚ) c from
+    (map_ratCast (algebraMap ℚ (RatFunc ℚ)) c).symm]
+
 /-! ### Coordinates on `ℚ(X)` relative to DART's basis `S` -/
 
 /-- The basis index of `1 ∈ S`. -/
@@ -108,18 +132,20 @@ theorem repr_190_coe (s : SIdx190 prm) :
 
 /-- The coefficient of the basis vector `1`. -/
 noncomputable def mu1_190 (prm : R_190.Param) : RatFunc ℚ →ₗ[ℚ] ℚ :=
-  (Finsupp.lapply (one_S190 prm)).comp (basis_190 prm).repr.toLinearMap
+  (FunLike.evalLinearMap ℚ (SIdx190 prm →₀ ℚ) (one_S190 prm)).comp
+    (basis_190 prm).repr.toLinearMap
 
 @[simp] theorem mu1_190_one (prm : R_190.Param) : mu1_190 prm 1 = 1 := by
   have : ((one_S190 prm : SIdx190 prm) : RatFunc ℚ) = 1 := rfl
-  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply]
+  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    FunLike.evalLinearMap_apply]
   rw [← this, repr_190_coe]
   simp
 
 theorem mu1_190_basis {s : SIdx190 prm} (hs : (s : RatFunc ℚ) ≠ 1) :
     mu1_190 prm (s : RatFunc ℚ) = 0 := by
-  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply,
-    repr_190_coe]
+  simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
+    FunLike.evalLinearMap_apply, repr_190_coe]
   rw [Finsupp.single_apply_eq_zero]
   intro h
   exact absurd (congrArg Subtype.val h.symm) hs

@@ -420,7 +420,7 @@ theorem scalarEnd_mul_column (A : Module.End K V) (v : V) :
   congr 1
   rw [F.proj_column]
   rw [show basis.repr (A v) i = ∑ j, basis.repr v j * basis.repr (A (basis j)) i from by
-    simpa only [map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul]
+    simpa only [map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul]
       using (congrArg (fun x => basis.repr (A x) i) (basis.sum_repr v)).symm]
   rw [column, Finset.mul_sum, Finset.mul_sum, map_sum]
   apply Finset.sum_congr rfl

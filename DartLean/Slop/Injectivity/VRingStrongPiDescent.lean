@@ -235,8 +235,12 @@ theorem P_45_of_bounded_captured_factors [IsDedekindFiniteMonoid Qmax]
       · rw [← hr, hp₀, mul_zero, mul_zero]
       · intro x
         refine ⟨1, 0, Nat.one_pos, ?_⟩
-        apply Subtype.ext
-        exact (Corner.mul_val hzero _).symm.trans (by simp)
+        have hx0 : x = 0 := Subtype.ext (by
+          have := Corner.mul_val hzero x
+          rw [zero_mul] at this
+          exact this.symm)
+        rw [hx0]
+        simp
     obtain ⟨z, hz, hzcen, hzp, hzspr, hzcap⟩ := hbounded p hp hp₀ hcap
     refine ⟨z, hz, hzcen, ?_, hzspr, hzcap⟩
     rw [← hr, sub_mul, one_mul, ← mul_assoc, hzcen.comm r, mul_assoc, hzp, sub_self]

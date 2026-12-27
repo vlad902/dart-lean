@@ -177,7 +177,7 @@ def mkQ (a0 a1 a2 a3 a4 a5 a6 a7 : ZMod 2) : QuaternionGroup 2 → ZMod 2
 theorem exists_of_coeff (F : QuaternionGroup 2 → ZMod 2) :
     ∃ x : A, ∀ g, x.coeff g = F g := by
   refine ⟨∑ u, F u • (MonoidAlgebra.single u 1 : A), fun g => ?_⟩
-  simp [MonoidAlgebra.coeff_sum, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [MonoidAlgebra.coeff_sum, Finsupp.single_apply]
 
 end R_25.Aux
 

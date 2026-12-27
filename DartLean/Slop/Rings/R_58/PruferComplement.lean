@@ -131,7 +131,7 @@ theorem exists_prufer (t : Module.End k N)
     ext i
     by_cases hi : i < m
     · exact hrev i hi
-    · rw [Finsupp.zero_apply]
+    · rw [zero_apply]
       by_contra hne
       exact hi (Finset.mem_range.mp (hm (Finsupp.mem_support_iff.mpr hne)))
   -- the submodules `Ã` and `L`

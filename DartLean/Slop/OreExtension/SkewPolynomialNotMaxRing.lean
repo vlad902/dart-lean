@@ -164,7 +164,7 @@ theorem not_P_148_right_of_injective (hinj : Function.Injective (φ : D →+* D)
   let Mn : ℕ → Submodule (SkewPolynomial D)ᵐᵒᵖ (Pruf D) := fun n =>
     { carrier := {v | ∀ i, n ≤ i → v.get i = 0}
       add_mem' := fun {a b} ha hb i hi => by
-        rw [hadd, Finsupp.add_apply, ha i hi, hb i hi, add_zero]
+        rw [hadd, add_apply, ha i hi, hb i hi, add_zero]
       zero_mem' := fun _ _ => rfl
       smul_mem' := fun p v hv => by
         induction p using MulOpposite.rec' with | _ p => ?_
@@ -172,7 +172,7 @@ theorem not_P_148_right_of_injective (hinj : Function.Injective (φ : D →+* D)
         | h0 => intro i _; rw [MulOpposite.op_zero, zero_smul]; rfl
         | ha m r q _ _ ih =>
             intro i hi
-            rw [MulOpposite.op_add, add_smul, hadd, Finsupp.add_apply, ih i hi, add_zero, hsmul]
+            rw [MulOpposite.op_add, add_smul, hadd, add_apply, ih i hi, add_zero, hsmul]
             have key : ∀ k (w : ℕ →₀ D), (∀ j, n ≤ j → w j = 0) →
                 ∀ j, n ≤ j → (⇑(shiftDown T))^[k] w j = 0 := by
               intro k
@@ -212,7 +212,7 @@ theorem not_P_148_right_of_injective (hinj : Function.Injective (φ : D →+* D)
         have hv' := N.smul_mem (MulOpposite.op (C (c * u.get (m + 1)))) hv
         have hdiff : u - MulOpposite.op (C (c * u.get (m + 1))) • v ∈ N := by
           refine hlow (memMn.mpr fun i hi => ?_)
-          rw [hsub, Finsupp.sub_apply, hC]
+          rw [hsub, sub_apply, hC]
           rcases (show m + 1 ≤ i from hi).lt_or_eq with h | rfl
           · rw [memMn.mp hu i (by omega), htop i h, zero_mul, sub_zero]
           · rw [hc, ← mul_assoc, mul_inv_cancel₀ hv0, one_mul, sub_self]

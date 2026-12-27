@@ -38,7 +38,7 @@ theorem aleph0_le_topologicalWeight (X : Type u) [TopologicalSpace X] [T1Space X
     [Infinite X] : ℵ₀ ≤ topologicalWeight X := by
   obtain ⟨B, hB, hcard⟩ := exists_basis_mk_eq_topologicalWeight X
   by_contra! h
-  have : Finite B := lt_aleph0_iff_finite.1 (hcard ▸ h)
+  have : Finite B := mk_lt_aleph0_iff.1 (hcard ▸ h)
   let G (x : X) : Set B := {U | x ∈ U.val}
   have hG : Function.Injective G := by
     intro x y he

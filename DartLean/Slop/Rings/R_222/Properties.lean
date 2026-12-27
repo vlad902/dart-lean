@@ -33,7 +33,7 @@ namespace R_222
 theorem rankOne_mem {i : ℕ} {w : ℕ →₀ ℚ} (hw : ∀ k, i < k → w k = 0) :
     rankOne i w ∈ R_222Sub :=
   ⟨rankOne_mem_R_176Sub hw, 0, i + 1, fun k hk v => by
-    rw [rankOne_apply, Finsupp.smul_apply, hw k (by omega), smul_zero, zero_mul]⟩
+    rw [rankOne_apply, smul_apply, hw k (by omega), smul_zero, zero_mul]⟩
 
 /-- The matrix unit `E_{j i}` (`j ≤ i`): column `i` is `e_j`. -/
 noncomputable def unit (j i : ℕ) (h : j ≤ i) : R_222 :=
@@ -57,7 +57,7 @@ theorem toEnd_single_of_comm {z : R_222} (hc : ∀ x : R_222, z * x = x * z) (j 
     rw [h1, entry_def]
   rw [hcol j j le_rfl]
   have h0 := congrArg (fun v : ℕ →₀ ℚ => v 0) (hcol j 0 (Nat.zero_le j))
-  simp only [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h0
+  simp only [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h0
   rw [entry_def (R_222.toEnd z) 0 0, h0]
 
 /-- **The centre of `R_222` is `ℚ`.** -/
@@ -71,11 +71,11 @@ theorem eq_algebraMap_of_comm {z : R_222} (hc : ∀ x : R_222, z * x = x * z) :
 /-- The row-0 maps `rowMap g` lie in `R_222`. -/
 theorem rowMap_mem (g : ℕ → ℚ) : rowMap g ∈ R_222Sub := by
   refine ⟨fun i j hji => ?_, 0, 1, fun i hi v => ?_⟩
-  · rw [entry_def, rowMap_single, Finsupp.smul_apply, Finsupp.single_eq_of_ne' (by omega),
+  · rw [entry_def, rowMap_single, smul_apply, Finsupp.single_eq_of_ne' (by omega),
       smul_zero]
   · rw [zero_mul]
     refine apply_eq_zero_of_forall _ v i fun k _ => ?_
-    rw [entry_def, rowMap_single, Finsupp.smul_apply, Finsupp.single_eq_of_ne' (by omega),
+    rw [entry_def, rowMap_single, smul_apply, Finsupp.single_eq_of_ne' (by omega),
       smul_zero]
 
 /-- `R_222` has the cardinality of the continuum. -/
@@ -98,7 +98,7 @@ theorem not_isAtom (p : Ideal R_222ᵐᵒᵖ) : ¬ IsAtom p := by
     push Not at hcon
     refine hx0 (LinearMap.ext fun v => Finsupp.ext fun i => ?_)
     refine apply_eq_zero_of_forall _ v i fun k _ => ?_
-    rw [entry_def, hcon k, Finsupp.coe_zero, Pi.zero_apply]
+    rw [entry_def, hcon k, FunLike.coe_zero, Pi.zero_apply]
   set E : R_222 := unit j₀ (j₀ + 1) (Nat.le_succ j₀) with hE
   set q : R_222 := x * E with hq
   have hqEnd : R_222.toEnd q = rankOne (j₀ + 1) (R_222.toEnd x (Finsupp.single j₀ (1 : ℚ))) := by

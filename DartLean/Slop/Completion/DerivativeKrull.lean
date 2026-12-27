@@ -77,14 +77,16 @@ theorem sub_aeval_mem_span (s : Set σ) [DecidablePred (· ∈ s)] (f : MvPolyno
 theorem isPrime_span_X_image (s : Set σ) : (Ideal.span (X '' s : Set (MvPolynomial σ K))).IsPrime := by
   classical
   have : Ideal.span (X '' s : Set (MvPolynomial σ K)) =
-      RingHom.ker (aeval (R := K) (fun j => if j ∈ s then (0 : MvPolynomial σ K) else X j)) := by
+      RingHom.ker (aeval (R := K) (fun j => if j ∈ s then (0 : MvPolynomial σ K) else X j)).toRingHom := by
     apply le_antisymm
     · rw [Ideal.span_le]
       rintro _ ⟨j, hj, rfl⟩
       simp [hj]
     · intro f hf
       have := sub_aeval_mem_span s f
-      rw [RingHom.mem_ker.mp hf, sub_zero] at this
+      have hf0 : (aeval (R := K) (fun j => if j ∈ s then (0 : MvPolynomial σ K) else X j)) f = 0 := by
+        simpa using RingHom.mem_ker.mp hf
+      rw [hf0, sub_zero] at this
       exact this
   rw [this]
   exact RingHom.ker_isPrime _

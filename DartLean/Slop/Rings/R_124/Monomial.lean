@@ -108,7 +108,7 @@ theorem sub_const_mem_of (P : Ideal R_124) (hP : ∀ s : CohnMonoid, s ≠ 0 →
     change x + y - (single 0 ((x + y : AddMonoidAlgebra (ZMod 2) CohnMonoid).coeff 0) : R_124) =
       x - (single 0 ((x : AddMonoidAlgebra (ZMod 2) CohnMonoid).coeff 0) : R_124) +
         (y - (single 0 ((y : AddMonoidAlgebra (ZMod 2) CohnMonoid).coeff 0) : R_124))
-    rw [coeff_add, Finsupp.add_apply, single_add]
+    rw [coeff_add, add_apply, single_add]
     abel
   | single m r =>
     by_cases hm : m = 0
@@ -122,7 +122,7 @@ theorem sub_const_mem_of (P : Ideal R_124) (hP : ∀ s : CohnMonoid, s ≠ 0 →
         rw [single_mul_single, zero_add, mul_one]
       have hc : coeff0 (single m r : R_124) = 0 := by
         change (single m r : AddMonoidAlgebra (ZMod 2) CohnMonoid).coeff 0 = 0
-        rw [coeff_single, Finsupp.single_apply, ite_eq_right_iff.mpr (fun h => absurd h hm)]
+        rw [coeff_single, Finsupp.single_apply, ite_eq_right_iff.mpr (fun h => absurd h.symm hm)]
       rw [hc, const124, single_zero, sub_zero, hsm]
       exact P.mul_mem_left _ (hP m hm)
 

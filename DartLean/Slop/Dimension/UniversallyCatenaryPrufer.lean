@@ -101,7 +101,7 @@ theorem exists_lift_basis [Algebra.FiniteType R A] (Q : Ideal A) [Q.IsPrime] :
   have hcard : #s = Algebra.trdeg (R ⧸ Q.comap (algebraMap R A)) (A ⧸ Q) :=
     hs.cardinalMk_eq_trdeg
   have hlt : #s < ℵ₀ := hcard ▸ trdeg_lt_aleph0 Q
-  have : Finite s := Cardinal.lt_aleph0_iff_finite.mp hlt
+  have : Finite s := Cardinal.mk_lt_aleph0_iff.mp hlt
   have hc : Nat.card s = relTrdeg R Q := by
     rw [relTrdeg, ← hcard, Nat.card]
   let e : s ≃ Fin (relTrdeg R Q) := (Finite.equivFin s).trans (finCongr hc)
@@ -294,13 +294,13 @@ theorem exists_scaled {σ : Type*} {p q : Ideal R} [hp : p.IsPrime] [hq' : q.IsP
     ?_, i, ?_⟩
   · refine MvPolynomial.ext _ _ fun n => ?_
     rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq']
+    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq]
     split_ifs with hn
     · rw [← Finset.mul_prod_erase _ _ hn]
       linear_combination -(∏ m' ∈ G.support.erase n, (f m').1) * hf2 n
     · rw [MvPolynomial.notMem_support_iff.mp hn]; ring
   · rw [MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq', hisupp, ↓reduceIte, hf3 i rfl, one_mul]
+    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq, hisupp, ↓reduceIte, hf3 i rfl, one_mul]
     rw [Ideal.IsPrime.prod_mem_iff]
     rintro ⟨m, -, hm⟩
     exact hf1 m hm
@@ -493,7 +493,7 @@ theorem exists_prime_between {P Q : Ideal A} [hP : P.IsPrime] [hQ : Q.IsPrime] (
         zero_mem' := ⟨1, one_notMem _, by simp⟩
         add_mem' := by
           rintro b c ⟨s, hs, hb⟩ ⟨s', hs', hc⟩
-          refine ⟨s * s', (Ideal.comap_isPrime f Q).mul_notMem hs hs', ?_⟩
+          refine ⟨s * s', (Ideal.comap_isPrime Q f).mul_notMem hs hs', ?_⟩
           have : f (s * s') * (b + c) = f s' * (f s * b) + f s * (f s' * c) := by
             rw [map_mul]; ring
           rw [this]

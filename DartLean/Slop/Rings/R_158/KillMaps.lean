@@ -133,20 +133,21 @@ theorem exists_finset_piS_ne_zero {r : R_158} (hr : r ≠ 0) :
     rintro z a ha ⟨h1, h2, h3⟩
     simp only [Finset.mem_coe, Finsupp.mem_support_iff] at h1 h2 h3
     refine hm _ ⟨z, a, ha, rfl⟩ ?_
-    have hA : a ≠ 0 := by omega
-    have hB : a ≠ 2 * a := by omega
     intro i
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
-    rcases eq_or_ne z i with rfl | e1
-    · simp [show z + a ≠ z from by omega, show z + 2 * a ≠ z from by omega]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
+    by_cases h1' : i = z
+    · rw [h1']
+      simp [show z ≠ z + a from by omega, show z ≠ z + 2 * a from by omega]
       omega
-    · rcases eq_or_ne (z + a) i with rfl | e2
-      · simp [show z + 2 * a ≠ z + a from by omega, hA]
+    · by_cases h2' : i = z + a
+      · rw [h2']
+        simp [show z + a ≠ z from by omega, show z + a ≠ z + 2 * a from by omega]
         omega
-      · rcases eq_or_ne (z + 2 * a) i with rfl | e3
-        · simp [hA, hB]
+      · by_cases h3' : i = z + 2 * a
+        · rw [h3']
+          simp [show z + 2 * a ≠ z from by omega, show z + 2 * a ≠ z + a from by omega]
           omega
-        · simp [e1, e2, e3]
+        · simp [h1', h2', h3']
   refine ⟨m.support, hV, fun hzero => ?_⟩
   rw [piS_mk] at hzero
   have hc := coeff_killOutside (m.support : Set ℤ) f m (by simp)

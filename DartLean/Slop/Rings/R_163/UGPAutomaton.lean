@@ -287,7 +287,7 @@ lemma lquot_mul (e : E) (f g : MonoidAlgebra K (FreeMonoid E)) :
   induction f using MonoidAlgebra.induction_linear with
   | zero => simp
   | add f₁ f₂ h₁ h₂ =>
-    simp only [add_mul, map_add, h₁, h₂, MonoidAlgebra.coeff_add, Finsupp.add_apply, add_smul]
+    simp only [add_mul, map_add, h₁, h₂, MonoidAlgebra.coeff_add, add_apply, add_smul]
     abel
   | single u a =>
     induction g using MonoidAlgebra.induction_linear with
@@ -624,7 +624,7 @@ theorem seriesVal_coeff (hC : ∀ i j, C i j ∈ MonoidAlgebra.supported K K (lo
     ext i j
     have hij := congrFun (congrFun h i) j
     simp only [Matrix.map_apply, Function.comp_apply, lquot_coeff, Matrix.add_apply,
-      MonoidAlgebra.coeff_add, Finsupp.add_apply] at hij
+      MonoidAlgebra.coeff_add, add_apply] at hij
     have herr : ((s.1.map (lquot e) * C ^ N * A) i j).coeff (FreeMonoid.ofList w) = 0 := by
       have hm : (s.1.map (lquot e) * C ^ N * A) i j ∈
           MonoidAlgebra.supported K K (longWords E (0 + N + 0)) :=

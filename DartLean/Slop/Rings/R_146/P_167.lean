@@ -123,12 +123,14 @@ theorem isMaximal_eq_QV_or_QW (Q : Ideal (TR prm)) (hQ : Q.IsMaximal) : Q = QV p
     exact mOf_ne_top ((Ideal.eq_top_iff_one _).2 h1')
 
 instance QV_isPrime : (QV prm).IsPrime :=
-  haveI := (mV_isMaximal prm.ne_top₁ prm.ne_top₂ (sumTop prm)).isPrime
-  Ideal.comap_isPrime _ _
+  Ideal.comap_isPrime (R := TR prm) (S := R_146.S prm)
+    (mV prm.V₁ prm.V₂) (piS (R_146.S prm) (R_146.M prm) (R_146.smul_mem prm) (p := 2))
+    (H := (mV_isMaximal prm.ne_top₁ prm.ne_top₂ (sumTop prm)).isPrime)
 
 instance QW_isPrime : (QW prm).IsPrime :=
-  haveI := (mW_isMaximal prm.ne_top₁ prm.ne_top₂ (sumTop prm)).isPrime
-  Ideal.comap_isPrime _ _
+  Ideal.comap_isPrime (R := TR prm) (S := R_146.S prm)
+    (mW prm.V₁ prm.V₂) (piS (R_146.S prm) (R_146.M prm) (R_146.smul_mem prm) (p := 2))
+    (H := (mW_isMaximal prm.ne_top₁ prm.ne_top₂ (sumTop prm)).isPrime)
 
 /-- `R → V₂` (through `S`). -/
 noncomputable def toV₂ : TR prm →+* prm.V₂.toSubring :=

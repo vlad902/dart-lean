@@ -122,7 +122,7 @@ theorem mem_loewySeries_limit {α : Ordinal.{u}} (hα : Order.IsSuccLimit α) {x
   · intro hx
     have : Nonempty (Set.Iio α) := ⟨⟨0, hα.bot_lt⟩⟩
     have hdir : Directed (· ≤ ·) (fun β : Set.Iio α => loewySeries A A β.val) :=
-      (monotone_loewySeries.comp (Subtype.mono_coe _)).directed_le
+      (monotone_loewySeries.comp (Subtype.val_monotone _)).directed_le
     obtain ⟨β, hβ⟩ := (Submodule.mem_iSup_of_directed _ hdir).1 hx
     exact ⟨β.val, β.property, hβ⟩
   · rintro ⟨β, hβ, hx⟩

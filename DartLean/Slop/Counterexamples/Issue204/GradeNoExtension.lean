@@ -117,7 +117,7 @@ theorem a_mul_σA_bp_R_u : a F * σA F (bp F R_u) = stdMono F s16 := by
 /-- The coefficient of `[b₁a][b₁][b₁]` in `uD` is `1`. -/
 theorem repr_D_s4 : (stdBasis F).repr (D F (bp F R_u)) s4 = 1 := by
   have h16 : s16 ≠ s4 := by decide
-  rw [D, a_mul_σA_bp_R_u, map_sub, Finsupp.sub_apply, repr_s4, ← stdBasis_apply,
+  rw [D, a_mul_σA_bp_R_u, map_sub, sub_apply, repr_s4, ← stdBasis_apply,
     Module.Basis.repr_self]
   simp [h16]
 

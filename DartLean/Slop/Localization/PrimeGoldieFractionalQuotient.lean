@@ -51,7 +51,7 @@ theorem exists_leftDualBasis {L : Ideal R} [Module.Projective R L] {c : R}
     have hu : IsUnit (ι (w : R)) := GoldieQuotient.isUnit_ι w
     have hlin : (w : R) • x = v • cL := Subtype.ext hvw
     have hh := DFunLike.congr_fun (s.congr_arg hlin) i
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at hh
+    simp only [map_smul, smul_apply, smul_eq_mul] at hh
     apply hu.mul_left_cancel
     rw [← mul_assoc, ← map_mul, hvw, map_mul, mul_assoc]
     simp only [q, ← mul_assoc (ι c), IsUnit.mul_val_inv, one_mul, ← map_mul, hh]

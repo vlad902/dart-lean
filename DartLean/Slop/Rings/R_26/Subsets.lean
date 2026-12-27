@@ -64,9 +64,9 @@ noncomputable def const : prm.k →+* R_110 prm :=
       rw [Commute, SemiconjBy, ← TrivSqZeroExt.inl_mul, ← TrivSqZeroExt.inl_mul, mul_comm])
 
 theorem coeff0_const (a : prm.k) : coeff0 prm (const prm a) = a := by
-  simp only [coeff0, const, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply, RingHom.fromOpposite_apply,
-    RingHom.toOpposite_apply, MulOpposite.unop_op]
+  change dualFst prm (MulOpposite.unop ((R_110EquivOpDual prm)
+    ((R_110EquivOpDual prm).symm (MulOpposite.op (dualInl prm a))))) = a
+  rw [RingEquiv.apply_symm_apply, MulOpposite.unop_op]
   rfl
 
 theorem coeff0_eq_zero_iff (x : R_110 prm) : coeff0 prm x = 0 ↔ x ∈ Ring.jacobson (R_110 prm) :=

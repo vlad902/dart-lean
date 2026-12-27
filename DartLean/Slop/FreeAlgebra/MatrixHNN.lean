@@ -197,9 +197,9 @@ theorem coord_smul (d : D) (v : Fin n → D) (c : Idx β hβ) :
     rw [map_sum] at h'
     exact h'.symm.trans (Finset.sum_congr rfl fun b _ => rfl)
   conv_lhs => rw [hv, Finset.smul_sum]
-  simp_rw [← smul_vecMul, coord, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+  simp_rw [← smul_vecMul, coord, map_sum, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [← coord, coord_vecMul_ratEval, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [← coord, coord_vecMul_ratEval, smul_apply, smul_eq_mul, mul_comm]
   rfl
 
 end Row
@@ -232,7 +232,7 @@ noncomputable def bimod : RightFreeBimod D (B β hβ) where
   δ_add k k' bj := by
     obtain ⟨b, j⟩ := bj
     ext ⟨c, l⟩
-    rw [Finsupp.add_apply, δ_apply, δ_apply, δ_apply, add_smul, coord_add, Finsupp.add_apply,
+    rw [add_apply, δ_apply, δ_apply, δ_apply, add_smul, coord_add, add_apply,
       map_add, Matrix.add_apply]
   δ_one bj := by
     classical
@@ -243,8 +243,8 @@ noncomputable def bimod : RightFreeBimod D (B β hβ) where
     · subst hcb
       by_cases hjl : j = l
       · subst hjl; simp
-      · simp [hjl, Ne.symm hjl]
-    · simp [hcb]
+      · simp [Ne.symm hjl]
+    · simp [Ne.symm hcb]
   δ_mul k k' bj cl := by
     obtain ⟨b, j⟩ := bj
     obtain ⟨c, l⟩ := cl
@@ -315,10 +315,7 @@ theorem toV_ι₁_single (f : B →₀ K) (γ : B) : toV M (ι₁ M f) [γ] = f 
   classical
   rw [toV_ι₁, Finsupp.sum_apply]
   simp_rw [Finsupp.single_apply, List.singleton_inj]
-  rw [Finsupp.sum_ite_eq']
-  split_ifs with h
-  · rfl
-  · exact (Finsupp.notMem_support_iff.1 h).symm
+  rw [Finsupp.sum_ite_self_eq]
 
 theorem aug_ι₁ (f : B →₀ K) : aug M (ι₁ M f) = 0 := by
   change toV M (ι₁ M f) [] = 0
@@ -376,12 +373,12 @@ theorem nv_apply (u w : Fin n → D) (c : Idx β hβ) (l : Fin n) :
 theorem nv_add_left (u u' w : Fin n → D) :
     nv α β hα hβ (u + u') w = nv α β hα hβ u w + nv α β hα hβ u' w := by
   ext ⟨c, l⟩
-  simp only [Finsupp.add_apply, nv_apply, coord_add, map_add, Matrix.add_mulVec, Pi.add_apply]
+  simp only [add_apply, nv_apply, coord_add, map_add, Matrix.add_mulVec, Pi.add_apply]
 
 theorem nv_add_right (u w w' : Fin n → D) :
     nv α β hα hβ u (w + w') = nv α β hα hβ u w + nv α β hα hβ u w' := by
   ext ⟨c, l⟩
-  simp only [Finsupp.add_apply, nv_apply, Matrix.mulVec_add, Pi.add_apply]
+  simp only [add_apply, nv_apply, Matrix.mulVec_add, Pi.add_apply]
 
 theorem nv_sum_left {ι : Type*} (s : Finset ι) (u : ι → Fin n → D) (w : Fin n → D) :
     nv α β hα hβ (∑ i ∈ s, u i) w = ∑ i ∈ s, nv α β hα hβ (u i) w :=
@@ -419,7 +416,7 @@ theorem nv_vecMul (u w : Fin n → D) :
   ext ⟨c, l⟩
   have h := coord_vecMul_ratEval β hβ u RatFunc.X
   rw [ratEval_X] at h
-  rw [nv_apply, nv_apply, h, Finsupp.smul_apply, smul_eq_mul, mul_comm, map_mul, ratEval_X,
+  rw [nv_apply, nv_apply, h, smul_apply, smul_eq_mul, mul_comm, map_mul, ratEval_X,
     Matrix.mulVec_mulVec]
 
 theorem nv_ne_zero {u w : Fin n → D} (hu : u ≠ 0) (hw : w ≠ 0) : nv α β hα hβ u w ≠ 0 := by
@@ -523,7 +520,7 @@ theorem Γ_isFull : FreeField.IsFull (Γ α β hα hβ) := by
   apply hx
   have h1 := toV_ι₁_single (bimod α β hα hβ) (nv α β hα hβ u w) x
   change toV (bimod α β hα hβ) (τ α β hα hβ u w) [x] = _ at h1
-  rw [← h1, key, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.zero_apply]
+  rw [← h1, key, map_sum, FunLike.coe_sum, Finset.sum_apply, zero_apply]
   refine Finset.sum_eq_zero fun k _ => toV_mul_single_eq_zero (bimod α β hα hβ) ?_ ?_ x
   · rw [map_sum]
     simp only [map_mul, aug_lamT]
@@ -548,7 +545,7 @@ theorem δ_algebraMap {F : Type u} [Field F] {D : Type u} [DivisionRing D] [Alge
     simp [Algebra.commutes]
   ext ⟨c, l⟩
   change δ α β hα hβ _ _ _ = _
-  rw [δ_apply, hsm, coord_vecMul_ratEval, coord_vb, Finsupp.smul_apply, Finsupp.single_apply,
+  rw [δ_apply, hsm, coord_vecMul_ratEval, coord_vb, smul_apply, Finsupp.single_apply,
     Finsupp.single_apply]
   by_cases hbc : b = c
   · subst hbc
@@ -558,8 +555,7 @@ theorem δ_algebraMap {F : Type u} [Field F] {D : Type u} [DivisionRing D] [Alge
         Matrix.algebraMap_matrix_apply]
     · simp only [smul_eq_mul, ite_true, mul_one, ratEval_algebraMap,
         Matrix.algebraMap_matrix_apply, Prod.mk.injEq, true_and]
-      simp [hjl, Ne.symm hjl]
-  · simp [hbc]
+  · simp [Ne.symm hbc]
 
 end MatrixHNN
 

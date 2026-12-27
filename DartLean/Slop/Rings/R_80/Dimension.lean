@@ -77,7 +77,7 @@ theorem eq_of_basis {f g : E_80 prm} (hf : f ∈ sub prm) (hg : g ∈ sub prm)
 /-- The `M`-block element with first column `v` and all other blocks zero. -/
 noncomputable def colM (v : X_80 prm) : E_80 prm :=
   (LinearMap.inl (F_80 prm) (X_80 prm) (Y_80 prm)).comp
-    (((Finsupp.lapply 0 : Y_80 prm →ₗ[F_80 prm] F_80 prm).smulRight v).comp
+    (((FunLike.evalLinearMap (F_80 prm) (Y_80 prm) 0).smulRight v).comp
       (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm)))
 
 theorem colM_mem (v : X_80 prm) : colM prm v ∈ sub prm :=
@@ -87,7 +87,7 @@ theorem colM_mem (v : X_80 prm) : colM prm v ∈ sub prm :=
 theorem colM_injective : Function.Injective (fun v : X_80 prm => (⟨colM prm v, colM_mem prm v⟩ :
     ↥(sub prm))) := fun v w h => by
   have := congrArg (fun f : ↥(sub prm) => ((f : E_80 prm) (0, Finsupp.single 0 1)).1) h
-  simpa [colM] using this
+  simpa [colM, FunLike.evalLinearMap_apply, Finsupp.single_eq_same] using this
 
 end R_80
 

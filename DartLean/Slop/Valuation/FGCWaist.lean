@@ -1050,7 +1050,7 @@ theorem no_two_simples (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPrime)
   have hminL : ∀ Q : Ideal L, Q.IsPrime → P.map f ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap f) (Ideal.comap_isPrime f Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap f) (Ideal.comap_isPrime Q f))
   exact semilocal_core hLfgc hPL hminL hmax₁ hmax₂ hMneL htwoL
     (hannL M₁ u₁ hM₁p (Or.inl le_rfl) hu₁) (hannL M₂ u₂ hM₂p (Or.inr le_rfl) hu₂) hessL
 
@@ -1174,7 +1174,7 @@ theorem eq_zero_of_span_inf_eq_bot (hA : IsFGCRing A) {P : Ideal A} (hP : P.IsPr
   have hminq : ∀ Q : Ideal (A ⧸ Lm), Q.IsPrime → P.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime π Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime Q π))
   have hker0 : Ideal.comap π (⊥ : Ideal (A ⧸ Lm)) = Lm := hker
   have hcomapm : ∀ m : Ideal A, Lm ≤ m → (m.map π).comap π = m := by
     intro m hm
@@ -1342,7 +1342,7 @@ theorem le_total_of_le_jacobson_prime (hA : IsFGCRing A) {P : Ideal A} (hP : P.I
   have hminq : ∀ Q : Ideal (A ⧸ N), Q.IsPrime → p.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    have hcp : (Q.comap π).IsPrime := Ideal.comap_isPrime π Q
+    have hcp : (Q.comap π).IsPrime := Ideal.comap_isPrime Q π
     have hNQ : N ≤ Q.comap π := by
       intro v hv
       exact Ideal.mem_comap.mpr (by rw [Ideal.Quotient.eq_zero_iff_mem.mpr hv]; exact Q.zero_mem)
@@ -1566,7 +1566,7 @@ theorem IsFGCRing.le_total_of_le_minimalPrime (hA : IsFGCRing A) {P : Ideal A}
   have hminq : ∀ Q : Ideal (A ⧸ N), Q.IsPrime → P.map π ≤ Q := by
     intro Q hQ
     have := hQ
-    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime π Q))
+    exact Ideal.map_le_iff_le_comap.mpr (hmin (Q.comap π) (Ideal.comap_isPrime Q π))
   have hπx0 : π x ≠ 0 := fun h =>
     hxJ (Submodule.mem_inf.mp (Ideal.Quotient.eq_zero_iff_mem.mp h)).2
   have hπy0 : π y ≠ 0 := fun h =>

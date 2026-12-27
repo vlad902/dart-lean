@@ -293,11 +293,11 @@ theorem mem_torsion (hD : Hyp D) (v₀ : V) : v₀ ∈ torsion D := by
     rw [mem_ker] at hx
     rw [Submodule.mem_span_singleton]
     refine ⟨b.repr x 0, b.ext_elem fun i => ?_⟩
-    rw [map_smul, b.repr_self, Finsupp.smul_apply, Finsupp.single_apply]
+    rw [map_smul, b.repr_self, smul_apply, Finsupp.single_apply]
     cases i with
     | zero => simp
     | succ i =>
-      rw [ite_eq_right (by omega), smul_zero, ← hcoord, hx, map_zero, Finsupp.zero_apply]
+      rw [ite_eq_right (by omega), smul_zero, ← hcoord, hx, map_zero, zero_apply]
   have hkerfin : FiniteDimensional k (ker c) := Submodule.finiteDimensional_of_le hker
   have hpos : 0 < Module.finrank k (ker c) := by
     rw [Module.finrank_pos_iff_exists_ne_zero]

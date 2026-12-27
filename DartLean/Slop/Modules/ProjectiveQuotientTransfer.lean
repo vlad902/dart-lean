@@ -57,7 +57,7 @@ theorem projective_of_surjective (π : A →+* C) (hπ : Function.Surjective π)
   have hGsmul : ∀ (a : A) (y : L), G (a • y) = π a • G y := by
     intro a y
     ext l
-    simp [G, map_smul, Finsupp.smul_apply, smul_eq_mul, map_mul]
+    simp [G, map_smul, smul_apply, smul_eq_mul, map_mul]
   have hGzero : G 0 = 0 := by simp [G]
   -- `G` kills the kernel
   have hGker : ∀ y : L, π y = 0 → G y = 0 := by

@@ -137,6 +137,9 @@ theorem x_eq_monoT (i : ℤ) : R_158.x i = monoT (Finsupp.single i 1) := rfl
 theorem cT_monoT {α β : ℤ →₀ ℕ} (hβ : ProgFree β) :
     cT β (monoT α) = if α = β then 1 else 0 := by
   rw [monoT, cT_mk hβ, coeff_monomial]
+  by_cases h : α = β
+  · simp [h]
+  · simp [h, Ne.symm h]
 
 theorem cT_mul_monoT {γ : ℤ →₀ ℕ} (hγ : ProgFree γ) (e : ℤ →₀ ℕ) (t : R_158) :
     cT γ (t * monoT e) = if e ≤ γ then cT (γ - e) t else 0 := by
@@ -218,7 +221,7 @@ theorem coeff_mul_monomial_add (f : SkewPolynomial R_158) (k : ℕ) (c : R_158) 
     have hj : j ≠ k := by
       rintro rfl
       exact hne (by rw [show i = n by omega])
-    simp [SkewPolynomial.coeff_monomial, Ne.symm hj]
+    simp [SkewPolynomial.coeff_monomial, hj]
   · intro hmem
     exact absurd (Finset.mem_antidiagonal.mpr (rfl : n + k = n + k)) hmem
 

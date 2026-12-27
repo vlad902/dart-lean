@@ -264,7 +264,7 @@ theorem tElt_mul_sElt (j l : ℕ) (hj : j < 2) (hl : l < 2) :
     · change tY prm j (sY prm l y) = 0
       ext i
       simp only [tY, sY, Finsupp.lcomapDomain_apply, Finsupp.comapDomain_apply,
-        Finsupp.lmapDomain_apply, Finsupp.coe_zero, Pi.zero_apply]
+        Finsupp.lmapDomain_apply, FunLike.coe_zero, Pi.zero_apply]
       refine Finsupp.mapDomain_of_notMem_range _ _ ?_
       rintro ⟨a, ha⟩
       simp only at ha

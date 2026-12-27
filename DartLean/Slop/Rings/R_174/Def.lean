@@ -54,7 +54,7 @@ noncomputable def R_174Sub : Subalgebra ℚ (Module.End ℚ (ℕ →₀ ℚ)) wh
     intro j hj
     by_contra hcon
     refine hj ?_
-    rw [entry_def, LinearMap.add_apply, Finsupp.add_apply,
+    rw [entry_def, LinearMap.add_apply, add_apply,
       show f (Finsupp.single j (1 : ℚ)) i = 0 from not_not.mp fun h => hcon (Or.inl h),
       show g (Finsupp.single j (1 : ℚ)) i = 0 from not_not.mp fun h => hcon (Or.inr h), add_zero]
   algebraMap_mem' := by
@@ -64,7 +64,7 @@ noncomputable def R_174Sub : Subalgebra ℚ (Module.End ℚ (ℕ →₀ ℚ)) wh
     by_contra hne
     refine hj ?_
     rw [entry_def, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-      Finsupp.smul_apply, Finsupp.single_eq_of_ne' hne, smul_zero]
+      smul_apply, Finsupp.single_eq_of_ne' hne, smul_zero]
 
 theorem mem_R_174Sub {f : Module.End ℚ (ℕ →₀ ℚ)} :
     f ∈ R_174Sub ↔ ∀ i : ℕ, {j : ℕ | entry f i j ≠ 0}.Finite := Iff.rfl

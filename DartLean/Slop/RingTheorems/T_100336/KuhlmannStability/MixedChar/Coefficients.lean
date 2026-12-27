@@ -53,7 +53,7 @@ theorem IsDiscr.le_of_lt_one {S : Set N} (h : IsDiscr O p S) {z : N} (hz : z ∈
     rcases k with _ | k
     · simp at hlt
     · calc O.valuation (p : N) ^ (k + 1) ≤ O.valuation (p : N) ^ 1 :=
-            pow_le_pow_right_of_le_one' hp1 (by omega)
+            pow_le_pow_right_of_le_one hp1 (by omega)
         _ = _ := pow_one _
   · exfalso
     rw [zpow_neg, zpow_natCast] at hlt hn

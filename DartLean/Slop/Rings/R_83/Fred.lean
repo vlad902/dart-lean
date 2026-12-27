@@ -203,11 +203,11 @@ theorem block_one_single (N j : ℕ) (c : A) :
   rw [apply_single, entry_block_one]
   by_cases hj : j < N
   · rw [ite_eq_left hj, Finsupp.single_apply]
-    by_cases hij : j = i
+    by_cases hij : i = j
     · subst hij; simp [hj]
-    · rw [ite_eq_right (fun h : i < N ∧ j = i => hij h.2), ite_eq_right hij, zero_mul]
+    · rw [ite_eq_right (fun h : i < N ∧ j = i => hij h.2.symm), ite_eq_right hij, zero_mul]
   · rw [ite_eq_right hj, ite_eq_right (fun h : i < N ∧ j = i => hj (by rw [h.2]; exact h.1)),
-      zero_mul, Finsupp.zero_apply]
+      zero_mul, zero_apply]
 
 theorem shiftUp_pow_single (m j : ℕ) (c : A) :
     ((shiftUp : E A) ^ m) (Finsupp.single j c) = Finsupp.single (j + m) c := by

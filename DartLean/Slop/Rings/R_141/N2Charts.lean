@@ -183,10 +183,12 @@ theorem nuHom_injective {ι : Type*} [DecidableEq ι] (w : ι → Pos_141) (ℓ 
     intro i u
     induction u using Finsupp.induction_linear with
     | zero => simp
-    | add f g hf hg => rw [map_add, map_add, hf, hg, Finsupp.add_apply, Nat.cast_add]
+    | add f g hf hg => rw [map_add, map_add, hf, hg, add_apply, Nat.cast_add]
     | single j k =>
       rw [nuHom_single, map_nsmul, hℓ, Finsupp.single_apply]
-      split_ifs <;> simp
+      by_cases h : i = j
+      · subst h; simp
+      · simp [h, Ne.symm h]
   intro u u' h
   ext i
   have := key i u
@@ -283,7 +285,7 @@ theorem ℓ_spec (N : ℕ) (J : Option ℕ) (a b : ℕ ⊕ Fin (N + 1)) :
     simp only [ℓ, wv, zv, gv, Sum.elim_inl, Sum.elim_inr, reduceCtorEq, Sum.inl.injEq,
       Sum.inr.injEq, Option.some.injEq, Fin.ext_iff, ite_false] <;>
     split_ifs <;>
-    simp only [AddMonoidHom.sub_apply, AddMonoidHom.zero_apply, ev_apply, e141_coe, tl_coe,
+    simp only [sub_apply, zero_apply, ev_apply, e141_coe, tl_coe,
       lim_e141, lim_tl] <;>
     (try split_ifs) <;> omega
 

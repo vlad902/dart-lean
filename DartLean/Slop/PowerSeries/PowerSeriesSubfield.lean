@@ -98,7 +98,7 @@ omit hp in
 theorem exists_nsmul_of_pDvd {d : σ →₀ ℕ} (h : pDvd p d) : ∃ m : σ →₀ ℕ, p • m = d :=
   ⟨d.mapRange (fun a => a / p) (by simp), by
     ext i
-    simp only [Finsupp.smul_apply, smul_eq_mul, Finsupp.mapRange_apply]
+    simp only [smul_apply, smul_eq_mul, Finsupp.mapRange_apply]
     exact Nat.mul_div_cancel' (h i) ⟩
 
 theorem pow_mem_coeffSubring (f : MvPowerSeries σ k) :

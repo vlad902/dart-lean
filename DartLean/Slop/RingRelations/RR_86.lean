@@ -17,8 +17,8 @@ theorem le : R_44Subalg ≤ R_176Sub := by
   rintro _ ⟨c, s, ⟨hs, -⟩, rfl⟩ i j hji
   have h1 : s (Finsupp.single j 1) i = 0 :=
     (Finsupp.mem_supported' ℚ _).mp (hs j) i (by simpa using hji.le)
-  rw [entry_def, LinearMap.add_apply, Finsupp.add_apply, LinearMap.smul_apply,
-    one_apply_eq_self, Finsupp.smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero, zero_add]
+  rw [entry_def, LinearMap.add_apply, add_apply, LinearMap.smul_apply,
+    one_apply_eq_self, smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero, zero_add]
   exact h1
 
 end RR_86

@@ -52,7 +52,7 @@ omit [IsLocalRing A] in
 collected: `f (a + y) = f a + y * (f' a + k y)`. -/
 private lemma eval_add_eq (f : A[X]) (a y : A) :
     ∃ k, f.eval (a + y) = f.eval a + y * (f.derivative.eval a + k * y) := by
-  obtain ⟨k, hk⟩ := f.binomExpansion a y
+  obtain ⟨k, hk⟩ := f.binom_expansion a y
   exact ⟨k, by rw [hk]; ring⟩
 
 /-- The nesting lemma of the Hensel argument: if `f' a` is a unit, `a' ≡ a (mod 𝔪)` and

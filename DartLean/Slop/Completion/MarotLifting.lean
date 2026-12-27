@@ -64,7 +64,7 @@ theorem isN2_of_isAdicComplete_of_forall_quotient {B : Type u} [CommRing B] [IsD
   have := isNoetherianRing_integralClosure_of_forall_isN2 K L hH
   refine finite_of_isPrecomplete_of_forall_isPrime 𝔟 (by rw [Ideal.jacobson_bot]; exact IsAdicComplete.le_jacobson 𝔟)
     fun P hP hle => ?_
-  refine finite_quotient_integralClosure_of_isN2 K L P (h𝔟 _ (Ideal.comap_isPrime _ P) ?_)
+  refine finite_quotient_integralClosure_of_isN2 K L P (h𝔟 _ (Ideal.comap_isPrime P (algebraMap B (integralClosure B L))) ?_)
   exact Ideal.map_le_iff_le_comap.mp hle
 
 /-! ### Proposition 2.3 -/
@@ -90,18 +90,18 @@ theorem isN2_quotient_of_isAdicComplete {A : Type u} [CommRing A] [IsNoetherianR
   -- transport N-2 from `A ⧸ (q ∩ A)` to `(A ⧸ P) ⧸ q`
   have htrans : ∀ q : Ideal (A ⧸ P), q.IsPrime → IsN2 (A ⧸ q.comap (Ideal.Quotient.mk P)) →
       IsN2 ((A ⧸ P) ⧸ q) := fun q hq hN => by
-    have : (q.comap (Ideal.Quotient.mk P)).IsPrime := Ideal.comap_isPrime _ q
+    have : (q.comap (Ideal.Quotient.mk P)).IsPrime := Ideal.comap_isPrime q (Ideal.Quotient.mk P)
     exact IsN2.of_ringEquiv (quotientQuotientComapEquiv P q).symm hN
   refine isN2_of_isAdicComplete_of_forall_quotient (𝔞.map (algebraMap A (A ⧸ P)))
     (fun q hq hle => htrans q hq ?_) (fun q hq hne => htrans q hq ?_)
-  · refine h _ (Ideal.comap_isPrime _ q) ?_
+  · refine h _ (Ideal.comap_isPrime q (Ideal.Quotient.mk P)) ?_
     exact (Ideal.map_le_iff_le_comap.mp hle)
   · have hPQ : P < q.comap (Ideal.Quotient.mk P) := by
       refine lt_of_le_of_ne (fun x hx => ?_) fun heq => hne ?_
       · rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]; exact q.zero_mem
       · rw [← Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective q, ← heq,
           Ideal.map_quotient_self]
-    have : (q.comap (Ideal.Quotient.mk P)).IsPrime := Ideal.comap_isPrime _ q
+    have : (q.comap (Ideal.Quotient.mk P)).IsPrime := Ideal.comap_isPrime q (Ideal.Quotient.mk P)
     exact ih _ hPQ this
 
 /-! ### Proposition 3.3: the ideal-adic completion -/

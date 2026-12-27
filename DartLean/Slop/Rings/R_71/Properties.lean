@@ -66,7 +66,7 @@ theorem P_95_left_R_71 : P_95.left R_71 := by
       · rw [h, one_smul] at hmb; exact absurd hmb R_71_m_ne_zero
     subst hcb
     by_cases hv : ∀ i, v i = 0
-    · have hv0 : v = 0 := Finsupp.ext fun i => by rw [hv i, Finsupp.zero_apply]
+    · have hv0 : v = 0 := Finsupp.ext fun i => by rw [hv i, zero_apply]
       subst hv0
       rcases DartLean.SemiArtinianCompletion.zmod2_cases da with rfl | rfl
       · have ha0 : (0 : ZMod 2) • (1 : R_71) + lin71 0 + (0 : ZMod 2) • m71 = 0 := by simp
@@ -83,7 +83,7 @@ theorem P_95_left_R_71 : P_95.left R_71 := by
           rcases DartLean.SemiArtinianCompletion.zmod2_cases (w j) with h | h
           · exact h
           · rw [h, one_smul] at hxb; exact absurd hxb R_71_m_ne_zero
-        have hwz : w = 0 := Finsupp.ext fun j => by rw [hw0 j, Finsupp.zero_apply]
+        have hwz : w = 0 := Finsupp.ext fun j => by rw [hw0 j, zero_apply]
         subst hwz
         refine ⟨db • 1, ?_⟩
         rw [ham, mul_smul_comm, mul_one]
@@ -114,13 +114,13 @@ theorem P_95_left_R_71 : P_95.left R_71 := by
           · exact zmod2_add_eq_zero h
           · rw [h, one_smul] at hxb; exact absurd hxb R_71_m_ne_zero
       have hweq : w = w i • v :=
-        Finsupp.ext fun j => by rw [Finsupp.smul_apply, smul_eq_mul, hwj j]
+        Finsupp.ext fun j => by rw [smul_apply, smul_eq_mul, hwj j]
       have hax : ((0 : ZMod 2) • (1 : R_71) + lin71 v + da • m71) * x71 i = m71 := by
         rw [nf_mul_x71, zero_smul, zero_add, hvi, one_smul]
       refine ⟨w i • 1 + (db - w i * da) • x71 i, ?_⟩
       rw [mul_add, mul_smul_comm, mul_smul_comm, mul_one, hax, hweq, lin71_smul]
       simp only [smul_add, smul_smul, zero_smul, zero_add, sub_smul]
-      rw [Finsupp.smul_apply, smul_eq_mul, hvi, mul_one]
+      rw [smul_apply, smul_eq_mul, hvi, mul_one]
       abel
   · -- `a` has scalar part `1`: it is a unit
     obtain ⟨r, hr⟩ := (isUnit_of_scalar_one da v).exists_right_inv

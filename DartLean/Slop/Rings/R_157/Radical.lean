@@ -193,7 +193,7 @@ theorem coeff_mul_listSum (x : R_157) (L : List (S4 × List ℕ)) (g : S4) :
   induction L with
   | nil => simp
   | cons s L ih =>
-    rw [List.map_cons, List.sum_cons, mul_add, MonoidAlgebra.coeff_add, Finsupp.add_apply, ih,
+    rw [List.map_cons, List.sum_cons, mul_add, MonoidAlgebra.coeff_add, add_apply, ih,
       dg, MonoidAlgebra.coeff_mul_single_apply, mul_one, List.map_cons, List.sum_cons]
 
 theorem getD_range_map (f : ℕ → ZMod 2) {k : ℕ} (hk : k < 24) :
@@ -206,7 +206,7 @@ theorem coeff_genWord (l : List (Fin 3)) {k : ℕ} (hk : k < 24) :
   | nil =>
     rw [vecN, getD_range_map _ hk]
     have h1 : genWord gen ([] : List (Fin 3)) = dg 1 := rfl
-    have h := (eq_comm.trans (enumN_eq_one k (List.mem_range.mpr hk)) : 1 = enumN k ↔ k = 0)
+    have h := enumN_eq_one k (List.mem_range.mpr hk)
     rw [h1, dg, MonoidAlgebra.coeff_single, Finsupp.single_apply]
     simp only [h]
   | cons b l ih =>

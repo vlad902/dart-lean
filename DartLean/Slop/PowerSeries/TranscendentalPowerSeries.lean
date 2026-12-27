@@ -98,7 +98,7 @@ theorem exists_transcendental_powerSeries :
         {x : k⸨X⸩ | IsAlgebraic (RatFunc k) x} := by
     intro s
     have h := hcon _ (coeff_zero_boolSeries k s)
-    rwa [Transcendental, not_not] at h
+    exact h
   have hcount : Set.Countable {x : k⸨X⸩ | IsAlgebraic (RatFunc k) x} :=
     Algebraic.countable (RatFunc k) k⸨X⸩
   have : Countable {x : k⸨X⸩ | IsAlgebraic (RatFunc k) x} := hcount.to_subtype

@@ -38,7 +38,7 @@ theorem apply_single_zero (f : E A) (c : A) (i : ℕ) :
     f (Finsupp.single 0 c) i = entry f i 0 * c := by
   have hs : (Finsupp.single 0 c : W A) = MulOpposite.op c • e 0 := by
     rw [e, Finsupp.smul_single, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, one_mul]
-  rw [hs, map_smul, Finsupp.smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
+  rw [hs, map_smul, smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
   rfl
 
 /-- `E₀₀ f E₀₀ = (f₀₀) E₀₀`. -/

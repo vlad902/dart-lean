@@ -110,7 +110,7 @@ theorem pow_dvd_ψ_sub_of_dvd (a : R_220) {p : ℕ} (hp : p.Prime) {n m : ℕ+}
     (hnm : (n : ℕ) = p * m) (hm : (p : ℤ) ^ ((m : ℕ).factorization p + 1) ∣ ψ m a) :
     (p : ℤ) ^ ((n : ℕ).factorization p) ∣ ψ n a - (n : ℕ) * coeff a n := by
   have hv : (n : ℕ).factorization p = (m : ℕ).factorization p + 1 := by
-    rw [hnm, Nat.factorization_mul hp.ne_zero m.ne_zero, Finsupp.add_apply,
+    rw [hnm, Nat.factorization_mul hp.ne_zero m.ne_zero, add_apply,
       hp.factorization_self]
     ring
   have h1 := ψ_sub_ψ_dvd_pow a hp hnm (Nat.ordProj_dvd (m : ℕ) p)

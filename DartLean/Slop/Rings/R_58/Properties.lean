@@ -151,11 +151,11 @@ theorem not_P_7_R_58 : ¬ P_7 R_58 := by
     · rfl
     · rw [hv, Finsupp.single_apply]
       split_ifs with h'
-      · exact absurd ⟨n, h'⟩ hi
+      · exact absurd ⟨n, h'.symm⟩ hi
       · rfl
   have h1 : G (y v) (a n) = 1 := by
     have := ht v (a n) hn
-    rw [LinearMap.sub_apply, mul_apply_eq_comp, Finsupp.sub_apply, sub_eq_zero] at this
+    rw [LinearMap.sub_apply, mul_apply_eq_comp, sub_apply, sub_eq_zero] at this
     rw [this, hyv, hv, Finsupp.single_eq_same]
   have h0 := hs n (y v) (a n) (hk n)
   simp only [mul_apply_eq_comp, proj_apply, haA n, ↓reduceIte, h1] at h0

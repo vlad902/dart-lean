@@ -75,7 +75,7 @@ theorem cohnGrade₀_nonneg (x : A F) : 0 ≤ cohnGrade₀ F x :=
 theorem min_le_cohnGrade₀_add (x y : A F) :
     min (cohnGrade₀ F x) (cohnGrade₀ F y) ≤ cohnGrade₀ F (x + y) := by
   refine le_cohnGrade₀_iff.2 fun s hs => ?_
-  rw [map_add, Finsupp.add_apply] at hs
+  rw [map_add, add_apply] at hs
   by_cases hx : (stdBasis F).repr x s = 0
   · rw [hx, zero_add] at hs
     exact (min_le_right _ _).trans (cohnGrade₀_le hs)
@@ -90,7 +90,7 @@ theorem min_le_cohnGrade₀_sub (x y : A F) :
 
 theorem le_cohnGrade₀_smul (c : F) (x : A F) : cohnGrade₀ F x ≤ cohnGrade₀ F (c • x) := by
   refine le_cohnGrade₀_iff.2 fun s hs => cohnGrade₀_le ?_
-  rw [map_smul, Finsupp.smul_apply] at hs
+  rw [map_smul, smul_apply] at hs
   exact right_ne_zero_of_mul hs
 
 theorem cohnGrade₀_smul {K : Type*} [Field K] {c : K} (hc : c ≠ 0) (x : A K) :

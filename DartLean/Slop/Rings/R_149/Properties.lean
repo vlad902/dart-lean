@@ -175,7 +175,7 @@ theorem key {f g : Polynomial (R_149 prm)} (hfg : f * g = 0) (hf : ∀ i, φ₀ 
     intro i
     rw [hF, Polynomial.finsetSum_coeff]
     simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     split_ifs with h
     · rfl
     · exact (hc0 i h).symm

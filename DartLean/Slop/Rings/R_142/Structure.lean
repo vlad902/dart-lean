@@ -50,12 +50,12 @@ theorem exists_map_tensor_ne_zero (f : ι → A →ₗ[K] K) (hf : ∀ a, (∀ i
     induction s using TensorProduct.inductionOn with
     | tmul a b =>
         simp [e, mul_comm]
-    | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
+    | add x y hx hy => simp only [map_add, add_apply, hx, hy]
   have hu : u ≠ 0 := by
     intro h
     have := hrepr t β
     rw [show TensorProduct.lid K B (TensorProduct.map (f i) LinearMap.id t) = u from rfl, h,
-      map_zero, Finsupp.zero_apply] at this
+      map_zero, zero_apply] at this
     exact hi this.symm
   obtain ⟨j, hj⟩ : ∃ j, g j u ≠ 0 := by
     by_contra hno
@@ -77,7 +77,7 @@ namespace R_93
 
 /-- The matrix coefficient `r ↦ (r e_k)_i` on `R_93`. -/
 noncomputable def coef (i k : ℕ) : R_93 →ₗ[ℚ] ℚ :=
-  (Finsupp.lapply i) ∘ₗ (LinearMap.applyₗ (Finsupp.single k (1 : ℚ))) ∘ₗ
+  (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) ∘ₗ (LinearMap.applyₗ (Finsupp.single k (1 : ℚ))) ∘ₗ
     (R_93Sub.val : R_93Sub →ₐ[ℚ] Module.End ℚ (ℕ →₀ ℚ)).toLinearMap
 
 theorem coef_apply (i k : ℕ) (r : R_93) :
@@ -98,13 +98,16 @@ theorem coef_coordElt_mul (i k : ℕ) (r : R_93) : coef i k (coordElt i * r) = c
   simp
 
 /-- The matrix unit `E_{ij} = δ_j^* ⊗ e_i`. -/
-noncomputable def mUnit (i j : ℕ) : R_93 := rankOneElt (Finsupp.lapply j) (Finsupp.single i 1)
+noncomputable def mUnit (i j : ℕ) : R_93 := rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) (Finsupp.single i 1)
 
 theorem mUnit_mul_coordElt_mul_mUnit (i : ℕ) :
     mUnit 0 i * coordElt i * mUnit i 0 = coordElt 0 := by
   rw [mUnit, mUnit, coordElt_eq, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
   congr 1
-  simp
+  change (((FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i 1) •
+      FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i 1)) •
+      FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0 = FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0
+  simp [FunLike.evalLinearMap_apply]
 
 theorem mUnit_mul_mUnit (i j k l : ℕ) :
     mUnit i j * mUnit k l = (Finsupp.single k (1 : ℚ) j) • mUnit i l := by
@@ -116,11 +119,11 @@ theorem coordElt_eq_mUnit (i : ℕ) : coordElt i = mUnit i i := rfl
 
 theorem coef_mUnit_mul (i k l : ℕ) (a : R_93) : coef l k (mUnit l i * a) = coef i k a := by
   rw [coef_apply, coef_apply, map_mul, mul_apply_eq_comp, mUnit, toEnd_rankOneElt]
-  simp
+  simp [FunLike.evalLinearMap_apply]
 
 theorem coef_mul_mUnit (i k l : ℕ) (a : R_93) : coef l k (a * mUnit i k) = coef l i a := by
   rw [coef_apply, coef_apply, map_mul, mul_apply_eq_comp, mUnit, toEnd_rankOneElt]
-  simp
+  simp [FunLike.evalLinearMap_apply]
 
 theorem coordElt_mul_mul_coordElt (i : ℕ) (a : R_93) :
     coordElt i * a * coordElt i = coef i i a • coordElt i := by

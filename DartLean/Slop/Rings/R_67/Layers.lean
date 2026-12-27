@@ -35,9 +35,6 @@ variable {prm : R_67.Param.{u}}
 theorem entry_muAt_mul (c : R_70F prm) (p k : ℕ) (X : E (R_70F prm)) (a b : ℕ) :
     entry (muAt c p k * X) a b = if a = p then c * entry X k b else 0 := by
   rw [entry_def, mul_apply_eq_comp, muAt_apply, Finsupp.single_apply, ← entry_def]
-  by_cases h : p = a
-  · rw [ite_eq_left h, ite_eq_left h.symm]
-  · rw [ite_eq_right h, ite_eq_right (Ne.symm h)]
 
 theorem entry_mul_muAt (X : E (R_70F prm)) (d : R_70F prm) (q j : ℕ) (a b : ℕ) :
     entry (X * muAt d q j) a b = if b = j then entry X a q * d else 0 := by
@@ -46,7 +43,8 @@ theorem entry_mul_muAt (X : E (R_70F prm)) (d : R_70F prm) (q j : ℕ) (a b : �
   · subst h
     simp only [ite_true, mul_one]
     exact apply_single X q d a
-  · simp only [h, ite_false, mul_zero, Finsupp.single_zero, map_zero]
+  · have h' : ¬ j = b := Ne.symm h
+    simp only [h, h', ite_false, mul_zero, Finsupp.single_zero, map_zero]
     rfl
 
 theorem muAt_mul_mul_muAt (c d : R_70F prm) (p k q j : ℕ) (X : E (R_70F prm)) :

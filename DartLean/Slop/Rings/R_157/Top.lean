@@ -74,8 +74,12 @@ noncomputable def cf3 : R_157 →+ ZMod 2 where
   map_add' _ _ := rfl
 
 theorem cf3_single (m : Equiv.Perm (Fin 4)) (r : ZMod 2) :
-    cf3 (MonoidAlgebra.single m r) = if m = σ3 then r else 0 :=
-  Finsupp.single_apply
+    cf3 (MonoidAlgebra.single m r) = if m = σ3 then r else 0 := by
+  change (Finsupp.single m r) σ3 = if m = σ3 then r else 0
+  rw [Finsupp.single_apply]
+  by_cases h : m = σ3
+  · subst h; simp
+  · simp [h, Ne.symm h]
 
 theorem s3_sq_eq : s3 ^ 2 = MonoidAlgebra.single (σ3 * σ3) 1 := by
   rw [s3, pow_two, MonoidAlgebra.single_mul_single, one_mul]

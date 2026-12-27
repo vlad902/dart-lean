@@ -230,12 +230,12 @@ def Psub : Submodule ℚ B where
   carrier := {b | ∀ n, b.coeff n ≠ 0 → ν n = 0}
   zero_mem' n h := absurd rfl h
   add_mem' {x y} hx hy n h := by
-    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply] at h
+    rw [MonoidAlgebra.coeff_add, add_apply] at h
     by_cases hx0 : x.coeff n = 0
     · exact hy n (by rw [hx0, zero_add] at h; exact h)
     · exact hx n hx0
   smul_mem' c x hx n h := by
-    rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply] at h
+    rw [MonoidAlgebra.coeff_smul, smul_apply] at h
     exact hx n fun h0 => h (by rw [h0, smul_zero])
 
 theorem single_mem_Psub {n : Mon} (hn : ν n = 0) (r : ℚ) : MonoidAlgebra.single n r ∈ Psub := by
@@ -262,7 +262,7 @@ theorem eq_zero_of_one_add_gg_mul_mem {v : B} (hv : (1 + sg gg) * v ∈ Psub) : 
     intro h; exact hne (MonoidAlgebra.coeff_injective (by rw [h]; rfl))
   obtain ⟨m₀, hm₀, hmax⟩ := Finset.exists_max_image _ ν hsupp
   have hc : ((1 + sg gg) * v).coeff (gg * m₀) = v.coeff m₀ := by
-    rw [add_mul, one_mul, MonoidAlgebra.coeff_add, Finsupp.add_apply,
+    rw [add_mul, one_mul, MonoidAlgebra.coeff_add, add_apply,
       MonoidAlgebra.coeff_single_mul_eq_mul_coeff m₀
         (fun m' _ => ⟨fun h => gg_mul_injective h, fun h => h ▸ rfl⟩), one_mul]
     have : v.coeff (gg * m₀) = 0 := by

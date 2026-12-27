@@ -25,7 +25,7 @@ theorem outerTwist_cozzens : SkewLaurent.OuterTwist CozzensField.{u} := by
     have : (2 : ℕ) ^ 1 ≤ 2 ^ n := Nat.pow_le_pow_right (by norm_num) hn
     omega
   have hcoeff : P.coeff (2 ^ n) = 1 := by
-    rw [hP, coeff_sub, coeff_X_pow, ite_eq_left rfl, coeff_X, ite_eq_right h2, sub_zero]
+    rw [hP, coeff_sub, coeff_X_pow, ite_eq_left rfl, coeff_X, ite_eq_right (Ne.symm h2), sub_zero]
   have hPne : P ≠ 0 := by
     intro h
     rw [h, coeff_zero] at hcoeff

@@ -23,10 +23,10 @@ def P_116 : SymmetricRingProperty := .ofCommRingProperty
   (fun {R S} _ _ φ hreg ↦ by
     have := isNoetherianRing_of_ringEquiv R φ
     refine ⟨fun q _↦ ?_⟩
-    set p := Ideal.comap φ q with hp
-    have : p.IsPrime := Ideal.comap_isPrime φ q
-    have e : Localization.AtPrime p ≃+* Localization.AtPrime q :=
-      IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) (Localization.AtPrime q) φ
+    have : (Ideal.comap (φ : R →+* S) q).IsPrime := Ideal.comap_isPrime q (φ : R →+* S)
+    let e : Localization.AtPrime (Ideal.comap (φ : R →+* S) q) ≃+* Localization.AtPrime q :=
+      IsLocalization.ringEquivOfRingEquiv
+        (Localization.AtPrime (Ideal.comap (φ : R →+* S) q)) (Localization.AtPrime q) φ
         (RingEquiv.map_primeCompl_comap_eq φ q)
     exact IsRegularLocalRing.of_ringEquiv e)
 
@@ -39,10 +39,10 @@ theorem P_116_transfer {R S : Type*} [CommRing R] [CommRing S] (φ : R ≃+* S)
     (hreg : IsRegularRing R) : IsRegularRing S := by
   have := isNoetherianRing_of_ringEquiv R φ
   refine ⟨fun q _ ↦ ?_⟩
-  set p := Ideal.comap φ q with hp
-  have : p.IsPrime := Ideal.comap_isPrime φ q
-  have e : Localization.AtPrime p ≃+* Localization.AtPrime q :=
-    IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) (Localization.AtPrime q) φ
+  have : (Ideal.comap (φ : R →+* S) q).IsPrime := Ideal.comap_isPrime q (φ : R →+* S)
+  let e : Localization.AtPrime (Ideal.comap (φ : R →+* S) q) ≃+* Localization.AtPrime q :=
+    IsLocalization.ringEquivOfRingEquiv
+      (Localization.AtPrime (Ideal.comap (φ : R →+* S) q)) (Localization.AtPrime q) φ
       (RingEquiv.map_primeCompl_comap_eq φ q)
   exact IsRegularLocalRing.of_ringEquiv e
 

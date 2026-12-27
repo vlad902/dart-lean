@@ -470,7 +470,7 @@ theorem not_isCoatom_V (N : Submodule (B prm) (V prm)) : ¬ IsCoatom N := by
   have hxu : ¬ IsUnit x := by
     intro hu
     have := hu.map (AddMonoidAlgebra.lift prm.K prm.K (Λ prm) 1)
-    rw [hx, map_sub, map_one, AddMonoidAlgebra.lift_single, MonoidHom.one_apply, one_smul,
+    rw [hx, map_sub, map_one, AddMonoidAlgebra.lift_single, _root_.one_apply, one_smul,
       sub_self] at this
     exact not_isUnit_zero this
   refine not_exists_isCoatom_of_divisible x hx0 hxu (fun a ha m => ?_) ⟨N, hN⟩
@@ -522,15 +522,15 @@ theorem single_mem {N : Submodule (R_31 prm)ᵐᵒᵖ (M prm)} (w : O prm) {v : 
 noncomputable def compSub (Q : Submodule (B prm) (V prm)) : Submodule (R_31 prm)ᵐᵒᵖ (M prm) :=
   mkSub prm
     { carrier := {x | ∀ w, x w ∈ Q}
-      add_mem' := fun hx hy w => by rw [Finsupp.add_apply]; exact Q.add_mem (hx w) (hy w)
-      zero_mem' := fun w => by rw [Finsupp.zero_apply]; exact Q.zero_mem
+      add_mem' := fun hx hy w => by rw [add_apply]; exact Q.add_mem (hx w) (hy w)
+      zero_mem' := fun w => by rw [zero_apply]; exact Q.zero_mem
       smul_mem' := fun a x hx w => by
-        rw [Finsupp.smul_apply, ← algebraMap_smul (B prm)]; exact Q.smul_mem _ (hx w) }
+        rw [smul_apply, ← algebraMap_smul (B prm)]; exact Q.smul_mem _ (hx w) }
     (by
       intro s x hx
       change ∀ w, _ ∈ Q
       intro w'
-      rw [← Finsupp.sum_single x, map_finsuppSum, Finsupp.sum, Finsupp.finsetSum_apply]
+      rw [← Finsupp.sum_single x, map_finsuppSum, Finsupp.sum, sum_apply]
       refine Q.sum_mem fun w _ => ?_
       rw [act_single]
       split_ifs with h

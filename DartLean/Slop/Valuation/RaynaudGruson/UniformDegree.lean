@@ -375,7 +375,7 @@ theorem finrank_span_reduceVec_eq [Finite σ] [Finite ι]
       have hx : x = 0 := Subtype.ext hx0
       have hrepr : b.repr x i = a i := by
         simp [x, map_sum, Finsupp.single_apply]
-      rw [hx, map_zero, Finsupp.zero_apply] at hrepr
+      rw [hx, map_zero, zero_apply] at hrepr
       have hai := ha i
       rw [← hrepr, map_zero, Algebra.smul_def] at hai
       have hc0 : algebraMap V F c ≠ 0 :=

@@ -560,7 +560,7 @@ theorem coeff_mul_X_sq (g : SkewPolynomial R) (n : ℕ) :
       have hj : j ≠ 2 := by
         rintro rfl
         exact hne (Prod.ext (by omega) rfl)
-      rw [SkewPolynomial.coeff_monomial, ite_eq_right (Ne.symm hj)]
+      rw [SkewPolynomial.coeff_monomial, ite_eq_right hj]
       simp
     · intro hmem
       exact absurd (Finset.mem_antidiagonal.mpr (by omega)) hmem
@@ -568,7 +568,7 @@ theorem coeff_mul_X_sq (g : SkewPolynomial R) (n : ℕ) :
     refine Finset.sum_eq_zero fun ij hij => ?_
     rw [Finset.mem_antidiagonal] at hij
     have hj : ij.2 ≠ 2 := by omega
-    rw [SkewPolynomial.coeff_monomial, ite_eq_right (Ne.symm hj)]
+    rw [SkewPolynomial.coeff_monomial, ite_eq_right hj]
     simp
 
 /-- **A skew polynomial with vanishing constant and linear coefficients is a multiple of `x²`**:

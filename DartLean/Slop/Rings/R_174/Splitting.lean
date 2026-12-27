@@ -154,7 +154,7 @@ theorem tail_le_band_sup_tail {r m : ℕ} (h : r ≤ m) :
     rw [trunc_apply, ite_eq_left (lt_of_lt_of_le hi h), mem_tail.mp hv i hi]
   have h2 : v - trunc m v ∈ tail m := by
     refine mem_tail.mpr fun i hi => ?_
-    rw [Finsupp.sub_apply, trunc_apply, ite_eq_left hi, sub_self]
+    rw [sub_apply, trunc_apply, ite_eq_left hi, sub_self]
   have hrw : v = trunc m v + (v - trunc m v) := by abel
   rw [hrw]
   exact Submodule.add_mem_sup h1 h2
@@ -167,10 +167,10 @@ noncomputable def band (n k : ℕ) : Submodule ℚ VV where
   zero_mem' := by intro i _ _; simp
   add_mem' := by
     intro a b ha hb i h1 h2
-    simp [Finsupp.add_apply, ha i h1 h2, hb i h1 h2]
+    simp [add_apply, ha i h1 h2, hb i h1 h2]
   smul_mem' := by
     intro c a ha i h1 h2
-    simp [Finsupp.smul_apply, ha i h1 h2]
+    simp [smul_apply, ha i h1 h2]
 
 theorem mem_band {n k : ℕ} {v : VV} : v ∈ band n k ↔ ∀ i, n ≤ i → i < k → v i = 0 := Iff.rfl
 
@@ -239,7 +239,7 @@ theorem exists_keyBound (U : Submodule ℚ VV) (hU : IsClosedSub U) (n : ℕ) :
       refine mem_tail.mpr fun i hi => ?_
       rcases lt_or_ge i n with h | h
       · simp [trunc_apply, h]
-      · simp only [Finsupp.sub_apply, trunc_apply, ite_eq_right (Nat.not_lt.mpr h), sub_zero]
+      · simp only [sub_apply, trunc_apply, ite_eq_right (Nat.not_lt.mpr h), sub_zero]
         exact huband i h hi
     have hwhead : w ∈ head (max k₀ Nw) := head_mono (le_max_right _ _) hNw
     have := pair_eq_zero_of_tail_head htail hwhead
@@ -257,7 +257,7 @@ theorem exists_keyBound (U : Submodule ℚ VV) (hU : IsClosedSub U) (n : ℕ) :
   have huband : u ∈ band n K := by
     intro i h1 h2
     have hx : (f + u) i = 0 := mem_tail.mp hx2 i h2
-    rw [Finsupp.add_apply, mem_head.mp hfhead i h1, zero_add] at hx
+    rw [add_apply, mem_head.mp hfhead i h1, zero_add] at hx
     exact hx
   -- so its head lies in `U`, hence in `A`
   have ha : trunc n u ∈ U := hNU (by
@@ -270,7 +270,7 @@ theorem exists_keyBound (U : Submodule ℚ VV) (hU : IsClosedSub U) (n : ℕ) :
     refine ⟨sub_mem hu haA, mem_tail.mpr fun i hi => ?_⟩
     rcases lt_or_ge i n with h | h
     · simp [trunc_apply, h]
-    · simp only [Finsupp.sub_apply, trunc_apply, ite_eq_right (Nat.not_lt.mpr h), sub_zero]
+    · simp only [sub_apply, trunc_apply, ite_eq_right (Nat.not_lt.mpr h), sub_zero]
       exact huband i h hi
   have hu_eq : u = trunc n u := by
     have := hAdisj.le_bot hdiff

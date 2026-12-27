@@ -290,8 +290,8 @@ info: (#[{ propName := `DartLean.Tests.P_9101,
 /-! ### Axiom checks
 
 A `module` file exports a `public` theorem as an `axiomInfo` placeholder without its proof, but
-`collectAxioms` still sees the real proof, so `sorry` and custom axioms are caught however they
-are reached. -/
+the attribute still sees the real proof of a theorem in the same file. A `sorry` inside an imported
+declaration is left to `lake build AxiomCheck`; `Tests/AxiomCheckTests.lean` tests that. -/
 
 -- A direct `sorry` is rejected.
 /--
@@ -335,15 +335,11 @@ theorem T_9122 : P_9101 R → P_9102 R := fun _ ↦ absurd localSorry (by decide
 @[dart_ring_theorem]
 theorem T_9123 : P_9101 R → P_9102 R := fun _ ↦ absurd privateSorry (by decide)
 
--- A `sorry` in a theorem from another module is rejected.
-/-- error: @[dart_ring_theorem] declaration `DartLean.Tests.T_9124` contains `sorry` -/
-#guard_msgs in
+-- A `sorry` in a theorem from another module is not seen here, only by `AxiomCheck`.
 @[dart_ring_theorem]
 theorem T_9124 : P_9101 R → P_9102 R := fun _ ↦ absurd importedSorry (by decide)
 
--- A `sorry` in a definition from another module is rejected.
-/-- error: @[dart_ring_theorem] declaration `DartLean.Tests.T_9125` contains `sorry` -/
-#guard_msgs in
+-- A `sorry` in a definition from another module is not seen here, only by `AxiomCheck`.
 @[dart_ring_theorem]
 theorem T_9125 : P_9101 R → P_9102 R := fun _ ↦
   (⟨importedSorryNat, trivial⟩ : ∃ _ : Nat, True).elim fun _ h ↦ h
@@ -360,7 +356,7 @@ theorem T_9127 : P_9101 R → P_9102 R := fun _ ↦ (Classical.em True).elim id 
 
 -- Rejected theorems are not recorded; accepted ones are.
 open Lean in
-/-- info: [DartLean.Tests.T_9127] -/
+/-- info: [DartLean.Tests.T_9124, DartLean.Tests.T_9125, DartLean.Tests.T_9127] -/
 #guard_msgs in
 #eval show CoreM Unit from do
   let names := (← DartLean.extractDartRingTheorems).map (·.name)

@@ -33,7 +33,7 @@ theorem dvd_split {f g : MvPolynomial ℕ ℚ} {N i : ℕ} (hf : ∀ m ∈ f.sup
   · have h1 : (monomial (Finsupp.single N 2) (1 : ℚ) * g).coeff m = 0 := by
       rw [coeff_monomial_mul']
       simp [Finsupp.single_le_iff, hf m hm]
-    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, h1, add_zero]
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, add_apply, h1, add_zero]
     exact mem_support_iff.mp hm
   · have h1 : (monomial (Finsupp.single N 2) (1 : ℚ) * g).coeff (m + Finsupp.single N 2) =
         g.coeff m := by
@@ -43,7 +43,7 @@ theorem dvd_split {f g : MvPolynomial ℕ ℚ} {N i : ℕ} (hf : ∀ m ∈ f.sup
       by_contra hne
       have := hf _ (mem_support_iff.mpr hne)
       simp at this
-    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, h1, h0, zero_add]
+    rw [mem_support_iff, AddMonoidAlgebra.coeff_add, add_apply, h1, h0, zero_add]
     exact mem_support_iff.mp hm
 
 /-- Elements of `S` become units in `R_131`. -/
@@ -122,7 +122,7 @@ theorem stableRange1 (a b x : Localization S_131) (hx : x * a + b = 1) :
       omega
     · refine hcomax i ⟨X_dvd_iff_support.mpr h1, X_dvd_iff_support.mpr fun m hm => ?_⟩
       have := h2 m hm
-      rwa [Finsupp.add_apply, Finsupp.single_eq_of_ne hiN, add_zero] at this
+      rwa [add_apply, Finsupp.single_eq_of_ne hiN, add_zero] at this
   refine ⟨IsLocalization.mk' (Localization S_131) (Xsq N * t) s, ?_⟩
   have hs := IsLocalization.map_units (Localization S_131) s
   refine isUnit_of_mul_isUnit_left (y := algebraMap T131sub (Localization S_131) s) ?_

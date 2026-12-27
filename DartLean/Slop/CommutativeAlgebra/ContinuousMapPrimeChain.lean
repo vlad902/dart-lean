@@ -155,7 +155,7 @@ instance : IsReduced C(X, ℝ) := by
   refine ⟨fun f ⟨n, hn⟩ => ?_⟩
   ext x
   have hx := congrArg (fun g : C(X, ℝ) => g x) hn
-  simp only [ContinuousMap.pow_apply, ContinuousMap.zero_apply] at hx
+  simp only [pow_apply, zero_apply] at hx
   exact IsReduced.eq_zero _ ⟨n, hx⟩
 
 /-- `expNegInvGlue` is divisible by every power: `e t = t ^ m * u t` with `u` continuous. -/
@@ -175,7 +175,7 @@ theorem mem_of_mem_minimalPrimes_of_zero_imp {P : Ideal C(X, ℝ)} (hP : P ∈ m
   have hfy : f * y = 0 := by
     ext x
     have hx := congrArg (fun h : C(X, ℝ) => h x) hgy
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply, mul_eq_zero] at hx ⊢
+    simp only [mul_apply, zero_apply, mul_eq_zero] at hx ⊢
     exact hx.imp (hgf x) id
   exact (hP.1.1.mem_or_mem (hfy.symm ▸ P.zero_mem)).resolve_right hyP
 
@@ -200,7 +200,7 @@ theorem exists_isPrime_between {P Q : Ideal C(X, ℝ)} (hP : P ∈ minimalPrimes
     obtain ⟨u, hu⟩ := exists_expNegInvGlue_eq_pow_mul (n + 1)
     refine ⟨f ^ (n + 1) * u.comp (f * f), ?_⟩
     ext x
-    simp only [hg, hu, ContinuousMap.mul_apply, ContinuousMap.pow_apply, ContinuousMap.comp_apply]
+    simp only [hg, hu, mul_apply, pow_apply, ContinuousMap.comp_apply]
     ring
   set S : Submonoid C(X, ℝ) := Q.primeCompl ⊔ Submonoid.powers f
   set I : Ideal C(X, ℝ) := P ⊔ Ideal.span {g}
@@ -237,7 +237,7 @@ theorem le_sq_of_isPrime (Q : Ideal C(X, ℝ)) [hQ : Q.IsPrime] : Q ≤ Q ^ 2 :=
   set b : C(X, ℝ) := ⟨fun x => Real.sqrt |f x|, by fun_prop⟩
   have hab : f = a * b := by
     ext x
-    simp only [a, b, ContinuousMap.mul_apply, ContinuousMap.coe_mk]
+    simp only [a, b, mul_apply, ContinuousMap.coe_mk]
     rcases le_total 0 (f x) with h | h
     · rw [abs_of_nonneg h, Real.sqrt_eq_zero_of_nonpos (show -f x ≤ 0 by linarith), sub_zero,
         Real.mul_self_sqrt h]
@@ -248,7 +248,7 @@ theorem le_sq_of_isPrime (Q : Ideal C(X, ℝ)) [hQ : Q.IsPrime] : Q ≤ Q ^ 2 :=
     refine hQ.mem_of_pow_mem 4 ?_
     have : c ^ 4 = f * f := by
       ext x
-      simp only [ContinuousMap.pow_apply, ContinuousMap.mul_apply]
+      simp only [pow_apply, mul_apply]
       rw [show c x ^ 4 = (c x ^ 2) ^ 2 by ring, hc x, sq_abs, sq]
     rw [this]
     exact Q.mul_mem_left _ hf
@@ -344,7 +344,7 @@ theorem eq_of_isMaximal_of_le {P M₁ M₂ : Ideal C(X, ℝ)} [hP : P.IsPrime] [
       rw [ContinuousMap.isUnit_iff_forall_ne_zero]
       intro x
       have : c x = max 0 (1 / 3 - h x) := by rw [hc]; rfl
-      simp only [ContinuousMap.add_apply, this]
+      simp only [add_apply, this]
       have := le_max_right 0 (1 / 3 - h x)
       have := le_max_left 0 (1 / 3 - h x)
       intro h0
@@ -354,7 +354,7 @@ theorem eq_of_isMaximal_of_le {P M₁ M₂ : Ideal C(X, ℝ)} [hP : P.IsPrime] [
   have hb : b ∉ M₂ := hunit M₂ g b hg rfl
   have hab : a * b = 0 := by
     ext x
-    simp only [a, b, ContinuousMap.mul_apply, ContinuousMap.coe_mk, ContinuousMap.zero_apply]
+    simp only [a, b, mul_apply, ContinuousMap.coe_mk, zero_apply]
     have := hfg' x
     rcases le_total (f x) (1 / 3) with h | h
     · rw [show max 0 (1 / 3 - g x) = 0 from max_eq_left (by linarith), mul_zero]

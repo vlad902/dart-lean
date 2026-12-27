@@ -363,7 +363,7 @@ noncomputable def eps : Ind (res M) →ₗ[S[X]] M :=
 /-- `δ : S[X] ⊗_S M → S[X] ⊗_S M`, `Xⁱ ⊗ m ↦ Xⁱ⁺¹ ⊗ m − Xⁱ ⊗ X m`. -/
 noncomputable def delta : Ind (res M) →ₗ[S[X]] Ind (res M) :=
   lift (S := S) (singleHom 1 - (singleHom 0).comp (Xres M)) fun a m => by
-    simp only [AddMonoidHom.sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
+    simp only [sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
       singleHom_apply, smul_sub, C_smul_single]
     congr 2
     change (X : S[X]) • (C a • (show M from m)) = C a • ((X : S[X]) • (show M from m))
@@ -381,7 +381,7 @@ theorem eps_single (i : ℕ) (m : res M) :
 theorem delta_single (i : ℕ) (m : res M) :
     delta M (single i m) = single (i + 1) m - single i (Xres M m) := by
   rw [delta, lift_single]
-  simp only [AddMonoidHom.sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
+  simp only [sub_apply, AddMonoidHom.coe_comp, Function.comp_apply,
     singleHom_apply, smul_sub, X_pow_smul_single]
   rw [add_comm 1 i, zero_add]
 

@@ -21,11 +21,11 @@ theorem R_159_eq_mul_g0_of_mul_g0_eq_zero {x : R_159} (h : x * g159 0 = 0) :
       (Finset.disjoint_singleton_right.mpr hs)
     have hexp : basis159.repr (x * g159 0) (s ∪ {0}) = basis159.repr x s * c := by
       conv_lhs => rw [← basis159_sum_repr x]
-      rw [g159_eq_E159, Finset.sum_mul, map_sum, Finsupp.finsetSum_apply]
+      rw [g159_eq_E159, Finset.sum_mul, map_sum, sum_apply]
       rw [Finset.sum_eq_single s]
       · rw [smul_mul_assoc, map_smul, hcm, map_smul, repr_E159]; simp [mul_comm]
       · intro t _ hts
-        rw [smul_mul_assoc, map_smul, Finsupp.smul_apply]
+        rw [smul_mul_assoc, map_smul, smul_apply]
         by_cases h0t : 0 ∈ t
         · rw [E159_mul_of_not_disjoint (Finset.not_disjoint_iff.mpr ⟨0, h0t, by simp⟩)]
           simp
@@ -39,8 +39,8 @@ theorem R_159_eq_mul_g0_of_mul_g0_eq_zero {x : R_159} (h : x * g159 0 = 0) :
             exact (by simpa [hi] using this : i ∈ s ↔ i ∈ t).symm
       · intro hs'
         rw [Finsupp.notMem_support_iff.mp hs', zero_smul, zero_mul, map_zero,
-          Finsupp.zero_apply]
-    rw [h, map_zero, Finsupp.zero_apply] at hexp
+          zero_apply]
+    rw [h, map_zero, zero_apply] at hexp
     exact (mul_eq_zero.mp hexp.symm).resolve_right hc
   have hsplit : ∀ s : Finset ℕ, 0 ∈ s → ∃ r : R_159, r * g159 0 = E159 s := by
     intro s hs

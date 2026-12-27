@@ -59,7 +59,7 @@ theorem apply_eq_zero_of_forall (f : Module.End K (ι →₀ K)) (v : ι →₀ 
     simp [Finsupp.mem_supported]
   rw [Finsupp.supported_eq_span_single] at hv
   have hker : Submodule.span K ((fun j => Finsupp.single j (1 : K)) '' (↑v.support : Set ι))
-      ≤ LinearMap.ker (Finsupp.lapply i ∘ₗ f) := by
+      ≤ LinearMap.ker (FunLike.evalLinearMap K (ι →₀ K) i ∘ₗ f) := by
     refine Submodule.span_le.mpr ?_
     rintro _ ⟨j, hj, rfl⟩
     exact LinearMap.mem_ker.mpr (h j hj)
@@ -84,7 +84,7 @@ theorem apply_eq_zero_of_forall_column (f : Module.End K (ι →₀ K)) (v : ι 
 /-- The rank-one endomorphism `v ↦ v i • w`: as a matrix, `w` sitting in column `i`, all other
 columns zero. -/
 noncomputable def rankOne (i : ι) (w : ι →₀ K) : Module.End K (ι →₀ K) :=
-  (Finsupp.lapply i).smulRight w
+  (FunLike.evalLinearMap K (ι →₀ K) i).smulRight w
 
 @[simp] theorem rankOne_apply (i : ι) (w v : ι →₀ K) : rankOne i w v = v i • w := rfl
 
@@ -101,7 +101,7 @@ theorem entry_rankOne_self (i k : ι) (w : ι →₀ K) : entry (rankOne i w) k 
 
 theorem entry_rankOne_of_ne {i j : ι} (h : j ≠ i) (k : ι) (w : ι →₀ K) :
     entry (rankOne i w) k j = 0 := by
-  rw [entry_def, rankOne_single_of_ne h, Finsupp.coe_zero, Pi.zero_apply]
+  rw [entry_def, rankOne_single_of_ne h, FunLike.coe_zero, Pi.zero_apply]
 
 theorem rankOne_eq_zero_iff {i : ι} {w : ι →₀ K} : rankOne i w = 0 ↔ w = 0 := by
   refine ⟨fun h => ?_, fun h => by simp [rankOne, h]⟩

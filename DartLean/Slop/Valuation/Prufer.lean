@@ -80,7 +80,7 @@ theorem Ideal.trace_eq_one_of_projective (I : Ideal R) [Module.Projective R I]
     have := congrArg (fun f => f i) hs
     simpa [Finsupp.linearCombination_apply, Finsupp.sum] using this
   -- the functional picking out the `j`-th dual-basis coefficient
-  set ψ : I → (I →ₗ[R] R) := fun j => (Finsupp.lapply j).comp s with hψ
+  set ψ : I → (I →ₗ[R] R) := fun j => (FunLike.evalLinearMap R (I →₀ R) j).comp s with hψ
   have hψ_apply : ∀ j i : I, ψ j i = (s i) j := fun _ _ => rfl
   -- the finite "diagonal" sum
   set t : Finset I := (s x).support with ht

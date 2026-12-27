@@ -41,15 +41,16 @@ noncomputable def ε : A →+* ℚ :=
 
 theorem ε_single (γ : Γ) (c : ℚ) :
     ε (AddMonoidAlgebra.single γ c) = if γ = 0 then c else 0 := by
-  simp [ε, AddMonoidAlgebra.liftNCRingHom_single, χ]
+  simp [ε, AddMonoidAlgebra.liftNCRingHom_single, χ, eq_comm]
 
 theorem ε_apply (f : A) : ε f = f.coeff 0 := by
   classical
   induction f using AddMonoidAlgebra.induction_linear with
   | zero => simp
-  | add f g hf hg => rw [map_add, hf, hg, AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  | add f g hf hg => rw [map_add, hf, hg, AddMonoidAlgebra.coeff_add, add_apply]
   | single γ c =>
     rw [ε_single, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+    simp [eq_comm]
 
 theorem ε_surjective : Function.Surjective ε := fun c =>
   ⟨AddMonoidAlgebra.single 0 c, by simp [ε_single]⟩
@@ -73,7 +74,7 @@ theorem half_ne_zero {γ : Γ} (h : γ ≠ 0) : half γ ≠ 0 := by
 
 theorem single_mem_𝔪₀ {γ : Γ} (h : γ ≠ 0) (c : ℚ) : AddMonoidAlgebra.single γ c ∈ 𝔪₀ := by
   rw [mem_𝔪₀, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
-  simp [h]
+  simp [h, eq_comm]
 
 /-- **The origin ideal is idempotent**: `x^γ = x^{γ/2} x^{γ/2}`. -/
 theorem 𝔪₀_le_sq : 𝔪₀ ≤ 𝔪₀ ^ 2 := by
@@ -220,7 +221,7 @@ theorem W_mul (a b : ℕ) : W a * W b ≤ W (a + b) := by
   rintro _ ⟨_, ⟨γ, ⟨α, hα, hαγ⟩, rfl⟩, _, ⟨γ', ⟨α', hα', hαγ'⟩, rfl⟩, rfl⟩
   refine Ideal.subset_span ⟨γ + γ', ⟨α + α', ?_, fun k => ?_⟩, ?_⟩
   · rw [map_add]; omega
-  · simp only [Finsupp.add_apply, Nat.cast_add]; exact add_le_add (hαγ k) (hαγ' k)
+  · simp only [add_apply, Nat.cast_add]; exact add_le_add (hαγ k) (hαγ' k)
   · simp [AddMonoidAlgebra.of'_apply, AddMonoidAlgebra.single_mul_single]
 
 theorem W_zero : W 0 = ⊤ := by
@@ -259,10 +260,10 @@ theorem mem_pow_of_ι_mem_W {D : ℕ} (hD : 0 < D) {p : MvPolynomial ℕ ℚ} {m
   have hle : D • α ≤ β := by
     intro k
     have h1 : (α k : ℚ≥0) ≤ β k / D := by
-      rw [← φ_apply, hd, Finsupp.add_apply]; exact (hαγ k).trans le_add_self
+      rw [← φ_apply, hd, add_apply]; exact (hαγ k).trans le_add_self
     have hD' : (0 : ℚ≥0) < D := by exact_mod_cast hD
     rw [le_div_iff₀ hD'] at h1
-    simp only [Finsupp.smul_apply, smul_eq_mul]
+    simp only [smul_apply, smul_eq_mul]
     exact_mod_cast (by rw [mul_comm]; exact_mod_cast h1 : ((D * α k : ℕ) : ℚ≥0) ≤ β k)
   calc D * m ≤ D * α.degree := Nat.mul_le_mul_left D hα
     _ = (D • α).degree := by rw [map_nsmul, smul_eq_mul]
@@ -309,14 +310,14 @@ theorem constantCoeff_proj (n : ℕ) (f : MvPolynomial ℕ ℚ) :
 
 theorem proj_mem_pow (n K : ℕ) {f : MvPolynomial ℕ ℚ} (hf : f ∈ idealOfVars ℕ ℚ ^ K) :
     proj n f ∈ idealOfVars (Fin n) ℚ ^ K := by
-  have hle : (idealOfVars ℕ ℚ).map (proj n) ≤ idealOfVars (Fin n) ℚ := by
+  have hle : (idealOfVars ℕ ℚ).map (proj n).toRingHom ≤ idealOfVars (Fin n) ℚ := by
     rw [idealOfVars, Ideal.map_span, Ideal.span_le]
     rintro _ ⟨_, ⟨k, rfl⟩, rfl⟩
-    simp only [proj, aeval_X]
+    simp only [proj, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
     split_ifs
     · exact Ideal.subset_span ⟨_, rfl⟩
     · exact Ideal.zero_mem _
-  have := Ideal.mem_map_of_mem (proj n) hf
+  have := Ideal.mem_map_of_mem (proj n).toRingHom hf
   rw [Ideal.map_pow] at this
   exact Ideal.pow_right_mono hle K this
 

@@ -3,7 +3,6 @@ module
 public import Mathlib.Tactic.LinearCombination
 public import Mathlib.Algebra.Module.Pi
 public import Mathlib.Algebra.Module.Submodule.Defs
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.Ring.RingNF
 
 @[expose] public section

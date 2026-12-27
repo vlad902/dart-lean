@@ -53,9 +53,9 @@ def A : Subring (E σ K) where
   one_mem' := ⟨by simpa using C_mem_W_zero (σ := σ) (K := K) 1, by
     rw [show (1 : E σ K) = C 1 from rfl, lcoeff_C]; simp⟩
   add_mem' := fun {x y} hx hy => ⟨add_mem hx.1 hy.1, by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]; exact D.I.add_mem hx.2 hy.2⟩
+    rw [AddMonoidAlgebra.coeff_add, add_apply]; exact D.I.add_mem hx.2 hy.2⟩
   neg_mem' := fun {x} hx => ⟨neg_mem hx.1, by
-    rw [AddMonoidAlgebra.coeff_neg, Finsupp.neg_apply]; exact D.I.neg_mem hx.2⟩
+    rw [AddMonoidAlgebra.coeff_neg, neg_apply]; exact D.I.neg_mem hx.2⟩
   mul_mem' := fun {x y} hx hy => ⟨by simpa using mul_mem_W hx.1 hy.1, by
     refine coeff_mul_mem D.I.toAddSubgroup fun j₁ j₂ hj => ?_
     rcases lt_or_ge j₁ 0 with h | h
@@ -173,12 +173,12 @@ noncomputable def low (x : E σ K) : E σ K := C (x.coeff 0) + T 1 * C (x.coeff 
 
 theorem coeff_low (x : E σ K) (m : ℤ) :
     (low x).coeff m = if m = 0 then x.coeff 0 else if m = 1 then x.coeff 1 else 0 := by
-  simp only [low, AddMonoidAlgebra.coeff_add, Finsupp.add_apply, lcoeff_T_mul, lcoeff_C]
+  simp only [low, AddMonoidAlgebra.coeff_add, add_apply, lcoeff_T_mul, lcoeff_C]
   split_ifs <;> first | omega | simp
 
 theorem coeff_sub_low (x : E σ K) (m : ℤ) :
     (x - low x).coeff m = if m = 0 ∨ m = 1 then 0 else x.coeff m := by
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_low]
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_low]
   by_cases h0 : m = 0
   · subst h0; simp
   · by_cases h1 : m = 1
@@ -201,7 +201,7 @@ theorem coeff_low_mul_low (x y : E σ K) :
     simp only [low, map_mul, map_add, show (T 2 : E σ K) = T 1 * T 1 by rw [← T_add]; rfl]
     ring
   rw [e]
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, lcoeff_T_mul, lcoeff_C]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply, lcoeff_T_mul, lcoeff_C]
   norm_num
 
 /-- `(y x).coeff m ≡ (low y · low x).coeff m (mod I)` for `m ∈ {0, 1}` and `x, y ∈ A`. -/
@@ -211,9 +211,9 @@ theorem coeff_mul_sub_low_mem (x y : A D) {m : ℤ} (hm : m = 0 ∨ m = 1) :
   have e : Y * X - low Y * low X =
       low Y * (X - low X) + (Y - low Y) * low X + (Y - low Y) * (X - low X) := by ring
   have hs : (Y * X).coeff m - (low Y * low X).coeff m = (Y * X - low Y * low X).coeff m := by
-    rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
+    rw [AddMonoidAlgebra.coeff_sub, sub_apply]
   rw [hs, e]
-  simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  simp only [AddMonoidAlgebra.coeff_add, add_apply]
   -- the three error terms
   have hneg : ∀ (u : A D) j, j < 0 → ((u : E σ K) - low u).coeff j ∈ D.I := fun u j hj => by
     rw [coeff_sub_low_of_not _ (by omega)]; exact A_coeff_mem u hj

@@ -82,10 +82,10 @@ lemma cat163_e163_apply_append (v : V163) (q w : List Let163) :
     cat163 v (e163 q) (w ++ q) = v w := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add a b ha hb => rw [cat163_add_left, Finsupp.add_apply, ha, hb, Finsupp.add_apply]
+  | add a b ha hb => rw [cat163_add_left, add_apply, ha, hb, add_apply]
   | single p c =>
-      rw [← Finsupp.smul_single_one, cat163_smul_left, cat163_e163, Finsupp.smul_apply,
-        Finsupp.smul_apply]
+      rw [← Finsupp.smul_single_one, cat163_smul_left, cat163_e163, smul_apply,
+        smul_apply]
       classical
       simp only [Finsupp.single_apply, List.append_left_inj]
 
@@ -330,8 +330,8 @@ noncomputable def tgt (r : R_163) : List Let163 := u0 r ++ [Xl r]
 /-- The functional `φ_r z = Φ(z)(u₀ r ++ [X_r])`. -/
 noncomputable def phi (r : R_163) : R_163 →ₗ[ZMod 2] ZMod 2 where
   toFun z := Phi163 z (tgt r)
-  map_add' a b := by rw [Phi163_add, Finsupp.add_apply]
-  map_smul' c a := by rw [Phi163_smul, Finsupp.smul_apply]; rfl
+  map_add' a b := by rw [Phi163_add, add_apply]
+  map_smul' c a := by rw [Phi163_smul, smul_apply]; rfl
 
 lemma phi_apply (r z : R_163) : phi r z = Phi163 z (tgt r) := rfl
 

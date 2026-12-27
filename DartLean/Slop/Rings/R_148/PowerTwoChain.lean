@@ -110,16 +110,16 @@ theorem pe_mul_notMem (n : ℕ) : pe n * X ((3 : ℤ) * 2 ^ n) ∉ R_158Ideal :=
   by_contra hnot
   refine hi ?_
   have h1 : (pexp n) i = 0 := by
-    rw [pexp, Finsupp.finsetSum_apply]
+    rw [pexp, sum_apply]
     refine Finset.sum_eq_zero fun k hk => ?_
     rw [Finsupp.single_apply, ite_eq_right]
     intro he
-    exact absurd (Or.inl ⟨k, Nat.lt_succ_iff.mp (Finset.mem_range.mp hk), he.symm⟩) hnot
+    exact absurd (Or.inl ⟨k, Nat.lt_succ_iff.mp (Finset.mem_range.mp hk), he⟩) hnot
   have h2 : (Finsupp.single ((3 : ℤ) * 2 ^ n) 1 : ℤ →₀ ℕ) i = 0 := by
     rw [Finsupp.single_apply, ite_eq_right]
     intro he
-    exact absurd (Or.inr he.symm) hnot
-  rw [Finsupp.add_apply, h1, h2, add_zero]
+    exact absurd (Or.inr he) hnot
+  rw [add_apply, h1, h2, add_zero]
 
 /-! ### `pₙ` and `aₙ = x_{3·2ⁿ}` in `T` -/
 

@@ -197,7 +197,7 @@ theorem markedAdd {W : Finset ℤ} {d p q : ℕ} {ν : ℤ →₀ ℕ} {μ : ℤ
     have hne : p' ≠ p := by omega
     refine ⟨p', hp'n, hp'd, ?_, ?_⟩ <;> rw [Function.update_of_ne hne]
     · exact hp'W
-    · rw [Finsupp.add_apply]
+    · rw [add_apply]
       omega
   · refine ⟨p, by omega, by omega, ?_, ?_⟩ <;> rw [Function.update_self]
     · exact hW s hs
@@ -206,7 +206,7 @@ theorem markedAdd {W : Finset ℤ} {d p q : ℕ} {ν : ℤ →₀ ℕ} {μ : ℤ
       have hmap : Finsupp.mapDomain (fun i : ℤ => i + (p : ℤ)) μ (s + (p : ℤ)) = μ s :=
         Finsupp.mapDomain_apply_of_injective hinj μ s
       have hμs : μ s ≠ 0 := Finsupp.mem_support_iff.mp hs
-      rw [Finsupp.add_apply, hmap]
+      rw [add_apply, hmap]
       omega
 
 /-- **The van der Waerden step.**  A marking that reaches past the van der Waerden number of the

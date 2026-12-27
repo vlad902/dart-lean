@@ -124,7 +124,7 @@ theorem exists_C_mul_notMem_gaussIdeal [ValuationRing V] {σ : Type*}
     have := H' d0
     rw [MvPolynomial.coeff_sum] at this
     simp only [MvPolynomial.coeff_monomial] at this
-    rw [Finset.sum_eq_single d0 (fun b _ hb => by simp [hb]) (fun h => absurd hd0 h)] at this
+    rw [Finset.sum_eq_single d0 (fun b _ hb => by simp [Ne.symm hb]) (fun h => absurd hd0 h)] at this
     simp only [ite_true] at this
     have h1 : c d0 = 1 := by
       have := hc d0

@@ -918,10 +918,10 @@ lemma encoded_support {x : R_163} (hx : x ∈ retainedSubring T)
   have hp' := Finsupp.mem_support_iff.mp hp
   rw [encodedRow_sum_support] at hp'
   simp only [Finset.sum_apply, MonoidAlgebra.coeff_sum] at hp'
-  change (Finsupp.applyAddHom p) (∑ w ∈ (Phi163 x).support,
+  change (FunLike.evalAddMonoidHom (FreeMonoid (Edges (TowerLabel T)) →₀ ZMod 2) p) (∑ w ∈ (Phi163 x).support,
     (pathRow T (encode T w) (Phi163 x w) s).coeff) ≠ 0 at hp'
   rw [map_sum] at hp'
-  simp only [Finsupp.applyAddHom_apply] at hp'
+  simp only [FunLike.evalAddMonoidHom_apply] at hp'
   by_contra h
   apply hp'
   apply Finset.sum_eq_zero

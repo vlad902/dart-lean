@@ -397,7 +397,7 @@ theorem nstep_spec (g : (Ov Γ k)[X]) (x : Ov Γ k) (γ : Γ) (hγ : 0 < γ)
     rw [hy, AddValuation.map_neg, AddValuation.map_mul, V_invOv hd, add_zero]
   have h1 : ((γ : Γ) : WithTop Γ) ≤ V Γ k (nstep g x - x) := by rw [hVy]; exact hv
   refine ⟨h1, ?_, ?_⟩
-  · obtain ⟨q, hq⟩ := Polynomial.binomExpansion g x (nstep g x - x)
+  · obtain ⟨q, hq⟩ := Polynomial.binom_expansion g x (nstep g x - x)
     rw [show x + (nstep g x - x) = nstep g x from by ring] at hq
     have huy : (derivative g).eval x * (nstep g x - x) = -(g.eval x) := by
       rw [hy]

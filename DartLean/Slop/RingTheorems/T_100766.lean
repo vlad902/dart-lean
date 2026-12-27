@@ -117,7 +117,7 @@ theorem P_18_of_finite_of_isBezout : P_18 R := by
   -- the generating character and its extension
   obtain ⟨ν, hν⟩ := exists_isGen_of_isSemisimpleRing (R ⧸ J)
   let φS : Ring.socle R →+ Q := ν.comp σ.toAddMonoidHom
-  obtain ⟨φ, hφ⟩ := (Module.Baer.of_divisible Q).extension_property_addMonoidHom
+  obtain ⟨φ, hφ⟩ := (Module.Baer.of_isDivisibleBy Q).extension_property_addMonoidHom
     (Ring.socle R).subtype.toAddMonoidHom Subtype.val_injective φS
   have hφS : ∀ t : Ring.socle R, φ t = ν (σ t) := fun t => by
     exact DFunLike.congr_fun hφ t

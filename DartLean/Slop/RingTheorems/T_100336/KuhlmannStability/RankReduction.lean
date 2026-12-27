@@ -528,7 +528,7 @@ theorem coeff_map_liftPoly (g : V → W) (p : MvPolynomial (Fin 1) V) (m : Fin 1
   classical
   rw [MvPolynomial.coeff_map, liftPoly, MvPolynomial.coeff_sum]
   simp only [MvPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs <;> simp
 
 omit [IsLocalRing W] in

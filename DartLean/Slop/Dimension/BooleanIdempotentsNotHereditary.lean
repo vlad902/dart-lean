@@ -71,7 +71,7 @@ theorem not_projective (h1 : ∀ S T, e (S ∩ T) = e S * e T) (h2 : e ∅ = 0)
       change e {i} * (x : R) = e {i}
       exact hx)
     have h := congrArg (fun f => f (J i)) (s.map_smul (e {i}) x)
-    simp only [hex, Finsupp.smul_apply, smul_eq_mul] at h
+    simp only [hex, smul_apply, smul_eq_mul] at h
     intro h0
     rw [h0, mul_zero] at h
     exact hJ i (by rw [h, zero_mul, zero_mul])

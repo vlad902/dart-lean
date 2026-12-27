@@ -63,7 +63,7 @@ lemma weighted_coeff (C : Matrix I I (WordAlgebra E)) (A : Matrix I J (WordAlgeb
         tWeight ^ m * algebraMap (ZMod 2) WeightField (((C ^ m * A) i j).coeff p) := by
   have hpow (m : ℕ) : (C.map scalarExt) ^ m = (C ^ m).map scalarExt :=
     (map_pow (scalarExt (E := E)).toRingHom.mapMatrix C m).symm
-  rw [geomSum, Matrix.sum_mul, Matrix.sum_apply, MonoidAlgebra.coeff_sum, Finset.sum_apply']
+  rw [geomSum, Matrix.sum_mul, Matrix.sum_apply, MonoidAlgebra.coeff_sum, sum_apply]
   refine Finset.sum_congr rfl fun m _ => ?_
   have hm : (C ^ m).map scalarExt * A.map scalarExt = (C ^ m * A).map scalarExt :=
     (Matrix.map_mul (f := (scalarExt (E := E)).toRingHom)).symm
@@ -230,7 +230,7 @@ theorem isNilpotent_iff_window (r : R_163) : IsNilpotent r ↔ eps163 r = 0 ∧
       · rw [h, map_zero, mul_zero]
       · rw [h]
         by_cases hm : M ≤ m + 1
-        · rw [pow_eq_zero_of_le hm hM, Phi163_zero, Finsupp.zero_apply, map_zero, mul_zero]
+        · rw [pow_eq_zero_of_le hm hM, Phi163_zero, zero_apply, map_zero, mul_zero]
         · have hle : seriesLength (r ^ (m + 1)) ≤ p.length :=
             (Finset.le_sup (f := fun m => seriesLength (r ^ (m + 1)))
               (Finset.mem_range.mpr (by omega))).trans hp

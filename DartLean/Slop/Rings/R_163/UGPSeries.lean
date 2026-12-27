@@ -165,7 +165,7 @@ lemma Phi_inverse_eq {r s : R_163} (hs : s * r = 1) (hx : eps163 (r - 1) = 0) {N
           rw [mul_geom_sum, mul_sub, mul_one]
       _ = (s * r) * ∑ m ∈ Finset.range N, x ^ m := by rw [hr, mul_assoc]
       _ = _ := by rw [hs, one_mul]
-  rw [← hG, Phi_sub, Finsupp.sub_apply]
+  rw [← hG, Phi_sub, sub_apply]
   have h0 : Phi163 (s * x ^ N) w = 0 := by
     by_contra h
     have := (Finsupp.mem_supported _ _).mp (Phi_mul_pow_mem hx s N) (Finsupp.mem_support_iff.mpr h)
@@ -282,7 +282,7 @@ theorem Phi_inverse_long_eq_zero {r s : R_163} (hs : s * r = 1) (hx : eps163 (r 
   have hinv (u : List Let163) (hu : u ≠ []) :
       Phi163 s u = Phi163 (∑ m ∈ Finset.range u.length, x ^ (m + 1)) u := by
     rw [Phi_inverse_eq hs hx (N := u.length + 1) (Nat.lt_succ_self _), Finset.sum_range_succ',
-      Phi_add, Finsupp.add_apply, pow_zero, Phi_one]
+      Phi_add, add_apply, pow_zero, Phi_one]
     simp [Ne.symm hu]
     rfl
   have hC1 : ∀ i j, C i j ∈ MonoidAlgebra.supported (ZMod 2) (ZMod 2) (longWords _ 1) := by

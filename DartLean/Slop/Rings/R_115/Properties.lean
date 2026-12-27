@@ -458,7 +458,7 @@ theorem no_solution {v : R_115.Coeffs prm} (hv : v ≠ 0) (hbv : R_115.beta prm 
     abel
   have hzero : l0 - l1 - T = 0 := hinj (by rw [key, map_zero])
   have hev := congrArg (fun l : ℕ →₀ (R_115.Series prm)ᵐᵒᵖ => l (M - 1)) hzero
-  simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.coe_zero, Pi.zero_apply] at hev
+  simp only [FunLike.coe_sub, Pi.sub_apply, FunLike.coe_zero, Pi.zero_apply] at hev
   have hl0M : l0 (M - 1) = 0 := by
     rw [← Finsupp.notMem_support_iff]
     intro hmem
@@ -471,7 +471,7 @@ theorem no_solution {v : R_115.Coeffs prm} (hv : v ≠ 0) (hbv : R_115.beta prm 
     simp only [Set.mem_ofPred_eq] at this
     omega
   have hTM : T (M - 1) = 1 := by
-    rw [hT, Finsupp.finsetSum_apply, Finset.sum_eq_single (M - 1)]
+    rw [hT, sum_apply, Finset.sum_eq_single (M - 1)]
     · simp
     · intro b _ hb; simp [hb]
     · intro h; exact absurd (Finset.mem_range.2 (by omega)) h

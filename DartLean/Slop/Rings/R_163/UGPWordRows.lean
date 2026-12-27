@@ -55,7 +55,7 @@ lemma joinRows_coeff (l : I × E →₀ WordAlgebra E) (i : I)
   rw [show (∑ p ∈ l.support, ((l p • letterRow p.2 p.1) i).coeff)
         (w * FreeMonoid.of a) =
       ∑ p ∈ l.support, ((l p • letterRow p.2 p.1) i).coeff (w * FreeMonoid.of a) from
-    map_sum ((Finsupp.lapply (R := ZMod 2) (M := ZMod 2)) (w * FreeMonoid.of a)) _ _]
+    map_sum (FunLike.evalLinearMap (ZMod 2) (FreeMonoid E →₀ ZMod 2) (w * FreeMonoid.of a)) _ _]
   calc
     _ = ((l (i, a) • letterRow a i) i).coeff (w * FreeMonoid.of a) := by
       apply Finset.sum_eq_single (i, a)
@@ -87,7 +87,7 @@ lemma joinRows_constant_coeff (l : I × E →₀ WordAlgebra E) (i : I) :
     MonoidAlgebra.coeff_sum]
   rw [show (∑ p ∈ l.support, ((l p • letterRow p.2 p.1) i).coeff) 1 =
       ∑ p ∈ l.support, ((l p • letterRow p.2 p.1) i).coeff 1 from
-    map_sum (Finsupp.lapply (R := ZMod 2) (M := ZMod 2) 1) _ _]
+    map_sum (FunLike.evalLinearMap (ZMod 2) (FreeMonoid E →₀ ZMod 2) 1) _ _]
   apply Finset.sum_eq_zero
   rintro ⟨j, a⟩ _
   simp only [letterRow, Pi.smul_apply]
@@ -172,7 +172,7 @@ lemma exists_scalarCoordinates [Finite I] (x : I → WordAlgebra E)
   · subst w
     simp
   · change (Finsupp.single (1 : FreeMonoid E) ((f (i, a)).coeff 1)) w = (f (i, a)).coeff w
-    rw [Finsupp.single_apply, ite_eq_right (Ne.symm hw)]
+    rw [Finsupp.single_apply, ite_eq_right hw]
     symm
     rw [← joinRows_coeff, hf]
     by_contra h
@@ -255,7 +255,7 @@ lemma scalarCoordinates_eq_constantFinsupp (x : I × E →₀ ZMod 2) :
 
 /-- Read the scalar vector of coefficients at a fixed word. -/
 noncomputable def wordSlice (w : FreeMonoid E) : (X →₀ WordAlgebra E) →ₗ[ZMod 2] (X →₀ ZMod 2) :=
-  Finsupp.mapRange.linearMap ((Finsupp.lapply w).comp
+  Finsupp.mapRange.linearMap ((FunLike.evalLinearMap (ZMod 2) (FreeMonoid E →₀ ZMod 2) w).comp
     (MonoidAlgebra.coeffLinearEquiv (ZMod 2)).toLinearMap)
 
 @[simp] lemma wordSlice_apply (w : FreeMonoid E) (v : X →₀ WordAlgebra E) (i : X) :
@@ -309,7 +309,7 @@ lemma wordSlice_eq_zero_of_notMem_rowWords (v : X →₀ WordAlgebra E)
     {w : FreeMonoid E} (hw : w ∉ rowWords v) : wordSlice w v = 0 := by
   classical
   ext i
-  rw [wordSlice_apply, Finsupp.zero_apply]
+  rw [wordSlice_apply, zero_apply]
   by_contra h
   have hvi : v i ≠ 0 := fun h0 => h (by simp [h0])
   exact hw (Finset.mem_biUnion.mpr ⟨i, Finsupp.mem_support_iff.mpr hvi, Finsupp.mem_support_iff.mpr h⟩)
@@ -325,14 +325,14 @@ lemma sum_wordSlice (v : X →₀ WordAlgebra E) :
     rw [MonoidAlgebra.single_mul_single, mul_one, one_mul]
   rw [show (∑ w ∈ rowWords v, MonoidAlgebra.single w (1 : ZMod 2) • constantFinsupp (wordSlice w v)) i =
       ∑ w ∈ rowWords v, MonoidAlgebra.single w (1 : ZMod 2) • constantFinsupp (wordSlice w v) i from
-    map_sum (Finsupp.lapply (R := WordAlgebra E) (M := WordAlgebra E) i) _ _, MonoidAlgebra.coeff_sum]
+    map_sum (FunLike.evalLinearMap (WordAlgebra E) (X →₀ WordAlgebra E) i) _ _, MonoidAlgebra.coeff_sum]
   change (∑ w ∈ rowWords v, ((MonoidAlgebra.single w (1 : ZMod 2) •
     constantFinsupp (wordSlice w v) i).coeff)) p = _
   rw [show (∑ w ∈ rowWords v, (MonoidAlgebra.single w (1 : ZMod 2) •
         constantFinsupp (wordSlice w v) i).coeff) p =
       ∑ w ∈ rowWords v, (MonoidAlgebra.single w (1 : ZMod 2) •
         constantFinsupp (wordSlice w v) i).coeff p from
-    map_sum (Finsupp.lapply (R := ZMod 2) p) _ _]
+    map_sum (FunLike.evalLinearMap (ZMod 2) (FreeMonoid E →₀ ZMod 2) p) _ _]
   simp only [h]
   by_cases hp : p ∈ rowWords v
   · rw [Finset.sum_eq_single_of_mem p hp]

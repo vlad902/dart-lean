@@ -23,12 +23,14 @@ theorem R_15_bijective_of_mem_nonZeroDivisors {f : Module.End ℚ (ℕ →₀ �
     rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']
     intro v hv
     by_contra hv0
-    have h0 : f * (LinearMap.toSpanSingleton ℚ (ℕ →₀ ℚ) v ∘ₗ Finsupp.lapply 0) = 0 := by
+    have h0 : f * (LinearMap.toSpanSingleton ℚ (ℕ →₀ ℚ) v ∘ₗ
+        FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) = 0 := by
       ext x
       simp [Module.End.mul_eq_comp, hv]
     have := hreg'.1 _ h0
     have h1 := LinearMap.congr_fun this (Finsupp.single 0 1)
-    simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lapply_apply, Finsupp.single_eq_same,
+    simp only [LinearMap.coe_comp, Function.comp_apply, FunLike.evalLinearMap_apply,
+      Finsupp.single_eq_same,
       LinearMap.toSpanSingleton_apply, one_smul, LinearMap.zero_apply] at h1
     exact hv0 h1
   have hsurj : Function.Surjective f := by

@@ -3,7 +3,6 @@ module
 public import Mathlib.Data.List.Chain
 public import Mathlib.Algebra.BigOperators.Group.List.Defs
 public import Mathlib.Algebra.Group.Nat.Defs
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Data.Finset.Empty
 
 @[expose] public section

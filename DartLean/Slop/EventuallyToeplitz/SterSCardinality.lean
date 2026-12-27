@@ -78,9 +78,6 @@ theorem entry_topRow (g : ℕ → A) (i j : ℕ) :
   have hsum : (Finsupp.single j (1 : A)).sum (fun k c => g k * c) = g j := by
     simp [Finsupp.sum_single_index]
   rw [hsum, Finsupp.single_apply]
-  by_cases h : i = 0
-  · simp [h]
-  · simp [h, Ne.symm h]
 
 theorem isToeplitzTail_topRow (g : ℕ → A) : IsToeplitzTail (topRow g) := by
   refine ⟨1, fun i j hi => ?_⟩

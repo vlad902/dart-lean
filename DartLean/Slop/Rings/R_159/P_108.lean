@@ -16,7 +16,7 @@ theorem repr_E3_ne_zero {a b c W : Finset ℕ} (h : basis159.repr (E159 a * E159
     W = a ∪ b ∪ c := by
   by_cases hd : Disjoint a b
   · obtain ⟨k, _, hk⟩ := E159_mul_of_disjoint hd
-    rw [hk, smul_mul_assoc, map_smul, Finsupp.smul_apply] at h
+    rw [hk, smul_mul_assoc, map_smul, smul_apply] at h
     by_contra hne
     exact h (by rw [repr_E_mul_E159_eq_zero hne, smul_zero])
   · rw [E159_mul_of_not_disjoint hd, zero_mul, map_zero] at h
@@ -281,7 +281,7 @@ theorem repr_E4_ne_zero {a b c d W : Finset ℕ}
     (h : basis159.repr (E159 a * E159 b * E159 c * E159 d) W ≠ 0) : W = a ∪ b ∪ c ∪ d := by
   by_cases hd : Disjoint a b
   · obtain ⟨k, _, hk⟩ := E159_mul_of_disjoint hd
-    rw [hk, smul_mul_assoc, smul_mul_assoc, map_smul, Finsupp.smul_apply] at h
+    rw [hk, smul_mul_assoc, smul_mul_assoc, map_smul, smul_apply] at h
     have h' : basis159.repr (E159 (a ∪ b) * E159 c * E159 d) W ≠ 0 := fun h0 =>
       h (by rw [h0, smul_zero])
     exact repr_E3_ne_zero h'
@@ -292,7 +292,7 @@ theorem repr_E4_self {a b c d : Finset ℕ} (hab : Disjoint a b) (habc : Disjoin
     (habcd : Disjoint (a ∪ b ∪ c) d) :
     basis159.repr (E159 a * E159 b * E159 c * E159 d) (a ∪ b ∪ c ∪ d) ≠ 0 := by
   obtain ⟨k, hk0, hk⟩ := E159_mul_of_disjoint hab
-  rw [hk, smul_mul_assoc, smul_mul_assoc, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [hk, smul_mul_assoc, smul_mul_assoc, map_smul, smul_apply, smul_eq_mul]
   exact mul_ne_zero hk0 (repr_E3_self habc habcd)
 
 end R_159
@@ -398,13 +398,13 @@ theorem not_P_108_left_R_159 : ¬ P_108.left R_159 := by
   rw [hexp] at hx
   set m : Finset ℕ := {j} ∪ Finset.Icc 3 (2 * (M + 1) + 2) ∪ {1} ∪ {2} with hm
   have hcoef := congrArg (fun x => basis159.repr x m) hx
-  simp only [map_add, map_sum, Finsupp.add_apply, Finsupp.finsetSum_apply, map_zero,
-    Finsupp.zero_apply] at hcoef
+  simp only [map_add, map_sum, add_apply, sum_apply, map_zero,
+    zero_apply] at hcoef
   have hfirst : basis159.repr (g j * g 2 * u') m = 0 := by
     conv_lhs => rw [← basis159_sum_repr u']
-    rw [Finset.mul_sum, map_sum, Finsupp.finsetSum_apply]
+    rw [Finset.mul_sum, map_sum, sum_apply]
     refine Finset.sum_eq_zero fun s hs => ?_
-    rw [mul_smul_comm, map_smul, Finsupp.smul_apply]
+    rw [mul_smul_comm, map_smul, smul_apply]
     by_contra hne
     have hne' : basis159.repr (E159 {j} * E159 {2} * E159 s) m ≠ 0 := by
       intro h0; exact hne (by rw [h0, smul_zero])

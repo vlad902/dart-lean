@@ -197,7 +197,7 @@ theorem lsumOf190_ite_one (w : W190 prm) (e : RatFunc ℚ) :
   split_ifs with h
   · rfl
   · rw [Finsupp.notMem_support_iff] at h
-    simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, Finsupp.lapply_apply, h,
+    simp only [mu1_190, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, FunLike.evalLinearMap_apply, h,
       zero_smul]
 
 theorem appOp190_alpha (l' : GL190) (d : Bool) (s : SIdx190 prm) :
@@ -344,7 +344,7 @@ theorem appW190_apply_ne {ε : Bool} {L : List ℕ} {l' : GL190} {d : Bool} {t :
   split_ifs at h with hg
   · rw [Finsupp.single_apply] at h
     split_ifs at h with he
-    · exact ⟨_, he.symm, rfl⟩
+    · exact ⟨_, he, rfl⟩
     · exact absurd rfl h
   · exact absurd rfl h
 
@@ -384,10 +384,10 @@ theorem appOp190_apply_ne {l' : GL190} {d : Bool} {t : SIdx190 prm} {V : W190 pr
     ∃ ε M M', some (ε, M, false, one_S190 prm) ∈ V.support ∧ ω = some (ε, M', d, t) ∧
       M'.val = M.val ++ l'.val := by
   classical
-  rw [appOp190_expand, Finsupp.finsetSum_apply] at h
+  rw [appOp190_expand, sum_apply] at h
   obtain ⟨p, hp, hne⟩ := Finset.exists_ne_zero_of_sum_ne_zero h
   obtain ⟨ε, M, rfl⟩ := hV p hp
-  rw [Finsupp.smul_apply, smul_eq_mul] at hne
+  rw [smul_apply, smul_eq_mul] at hne
   have hne' := right_ne_zero_of_mul hne
   simp only [appVec190, ite_true] at hne'
   obtain ⟨M', rfl, hM'⟩ := appW190_apply_ne hne'
@@ -398,12 +398,12 @@ theorem appOp190_nil_true_apply {V : W190 prm}
     (s₀ : SIdx190 prm) :
     appOp190 nilGL190 true s₀ V (some (ε, L, true, s₀)) = V (some (ε, L, false, one_S190 prm)) := by
   classical
-  rw [appOp190_expand, Finsupp.finsetSum_apply,
+  rw [appOp190_expand, sum_apply,
     Finset.sum_eq_single (some (ε, L, false, one_S190 prm))]
-  · simp only [Finsupp.smul_apply, appVec190, ite_true, smul_eq_mul, appW190_self_nil, mul_one]
+  · simp only [smul_apply, appVec190, ite_true, smul_eq_mul, appW190_self_nil, mul_one]
   · intro p hp hne
     obtain ⟨ε', M, rfl⟩ := hV p hp
-    rw [Finsupp.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     simp only [appVec190, ite_true]
     by_contra h
     obtain ⟨M', he, hM'⟩ := appW190_apply_ne (right_ne_zero_of_mul h)
@@ -411,12 +411,12 @@ theorem appOp190_nil_true_apply {V : W190 prm}
     obtain ⟨rfl, rfl, -, -⟩ := he
     exact hne (by rw [show M = L from Subtype.ext (by simpa [nilGL190] using hM'.symm)])
   · intro h
-    rw [Finsupp.notMem_support_iff.mp h, zero_smul, Finsupp.zero_apply]
+    rw [Finsupp.notMem_support_iff.mp h, zero_smul, zero_apply]
 
 theorem lsumOf190_apply_eq_zero {g : SIdx190 prm → W190 prm} {τ : Idx190 prm} (h : ∀ t, g t τ = 0)
     (e : RatFunc ℚ) : lsumOf190 g e τ = 0 := by
-  rw [lsumOf190_apply, Finsupp.sum, Finsupp.finsetSum_apply]
-  exact Finset.sum_eq_zero fun t _ => by rw [Finsupp.smul_apply, h t, smul_zero]
+  rw [lsumOf190_apply, Finsupp.sum, sum_apply]
+  exact Finset.sum_eq_zero fun t _ => by rw [smul_apply, h t, smul_zero]
 
 /-- **The `⊆` half, core step**: if the normal form of `x` has a nonzero coefficient `c` at a
 word `b · s₀`, then `x` is not left singular, witnessed by `z = a c⁻¹`: for `r z ≠ 0`, take the
@@ -468,9 +468,9 @@ theorem not_mem_singularIdeal_of_coeff {x : (R_190 prm)} {s₀ : SIdx190 prm}
       simp [hτ] at he
     · cases ε'
       · rw [alphaOp190_single]
-        simp only [alphaTgt190, mu1Of190_apply, map_smul, hword, Finsupp.smul_apply]
+        simp only [alphaTgt190, mu1Of190_apply, map_smul, hword, smul_apply_ratFunc]
         by_contra hne
-        have hne' : appOp190 L' d' t' V τ ≠ 0 := fun h => hne (by rw [h, smul_zero])
+        have hne' : appOp190 L' d' t' V τ ≠ 0 := fun h => hne (by rw [h, ratFunc_smul_eq, mul_zero])
         obtain ⟨ε'', M, M', hM, he, hM'⟩ := appOp190_apply_ne hVsupp hne'
         simp only [hτ, Option.some.injEq, Prod.mk.injEq] at he
         obtain ⟨rfl, rfl, rfl, rfl⟩ := he
@@ -484,9 +484,9 @@ theorem not_mem_singularIdeal_of_coeff {x : (R_190 prm)} {s₀ : SIdx190 prm}
         simp [alphaTgt190]
   intro h0
   have hcoef := congrArg (fun w => w τ) (congrArg (evL_190 prm) h0)
-  simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply] at hcoef
+  simp only [map_zero, FunLike.coe_zero, Pi.zero_apply] at hcoef
   rw [mul_assoc, mul_assoc, evL_mul_190, evL_mul_190, evL_mul_ιR_190, rhoR_190_a,
-    expand_evL x, Finset.smul_sum, map_sum, map_sum, Finsupp.finsetSum_apply,
+    expand_evL x, Finset.smul_sum, map_sum, map_sum, sum_apply,
     Finset.sum_eq_single (some (false, nilGL190, true, s₀))] at hcoef
   · rw [Finsupp.smul_single, smul_eq_mul, ← hcdef, inv_mul_cancel₀ hc,
       alphaOp190_single_false, hword, appOp190_nil_true_apply hVsupp] at hcoef

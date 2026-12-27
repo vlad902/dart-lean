@@ -159,8 +159,11 @@ theorem not_isOpen_regularLocus_of_surjective_ultra {R : Type*} [CommRing R]
   have hP'p : (((Q π 𝒰 g).map (mkN 𝒰)).comap ψ).IsPrime := Ideal.comap_isPrime _ _
   have hfP' : (⟨_, hP'p⟩ : PrimeSpectrum R) ∈
       (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) := by
-    change f ∉ ((Q π 𝒰 g).map (mkN 𝒰)).comap ψ
-    rw [Ideal.mem_comap]
+    have hiff : (⟨_, hP'p⟩ : PrimeSpectrum R) ∈
+        (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum R)) ↔
+        f ∉ Ideal.comap ψ (Ideal.map (mkN 𝒰) (Q π 𝒰 g)) :=
+      PrimeSpectrum.mem_basicOpen f _
+    rw [hiff, Ideal.mem_comap]
     intro hmem
     have : g ∈ ((Q π 𝒰 g).map (mkN 𝒰)).comap (mkN 𝒰) := by
       rw [Ideal.mem_comap]; change Ideal.Quotient.mk _ g ∈ _; rw [hg]; exact hmem

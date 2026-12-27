@@ -135,7 +135,7 @@ noncomputable def valPoly (f : Polynomial he.Corner) : Polynomial R :=
   rw [valPoly, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_monomial]
   simp only [Finsupp.single_apply]
-  rw [Finset.sum_ite_eq' f.support n (fun m => (f.coeff m).val)]
+  rw [Finset.sum_ite_eq f.support n (fun m => (f.coeff m).val)]
   split_ifs with h
   · rfl
   · rw [Polynomial.notMem_support_iff.mp h]

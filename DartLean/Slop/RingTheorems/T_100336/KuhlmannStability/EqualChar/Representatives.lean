@@ -416,8 +416,7 @@ theorem exists_residue_generator (hN : IsInertiallyGenerated K N O) {k : Subfiel
   have hcompat : (residue O).comp (φ.comp ιF₀) =
       (algebraMap (ResidueField O₀) (ResidueField O)).comp eF.toRingHom := by
     ext z
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, heF,
-      IsLocalRing.ResidueField.algebraMap_residue]
+    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe]
     rfl
   -- primitive element of the separable residue extension and its Hensel lift
   obtain ⟨yb, hyb⟩ := Field.exists_primitive_element (ResidueField O₀) (ResidueField O)

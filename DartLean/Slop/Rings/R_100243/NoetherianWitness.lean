@@ -215,7 +215,7 @@ theorem elem_injective : Function.Injective (elem (K := K)) := by
   rw [psum, psum, ← off_sub, off01, Polynomial.X_pow_dvd_iff] at hd
   have hc := hd k (by omega)
   simp only [coeff_sub, finsetSum_coeff, coeff_monomial, Finsupp.single_apply] at hc
-  simp only [Finset.sum_ite_eq', Finset.mem_range, show k < k + 2 by omega, ite_true] at hc
+  simp only [Finset.sum_ite_eq, Finset.mem_range, show k < k + 2 by omega, ite_true] at hc
   by_cases h1 : k ∈ s <;> by_cases h2 : k ∈ s' <;> simp_all
 
 /-- **The completion `T̂` of `T₂(K[X])` at `I` is not left Noetherian.** -/

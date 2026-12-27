@@ -177,7 +177,7 @@ theorem twoSidedSimple_le_rightSocle (hFPF : P_79.right R) {S : Ideal R}
         rw [map_smul, b.repr_self]
         simp
       have h' := h.trans hfcoord
-      simpa [map_sum, map_smul, b.repr_self, Finsupp.single_apply,
+      simpa [map_sum, map_smul, b.repr_self, Finsupp.single_apply, eq_comm,
         ← Module.End.smul_def] using h'.symm
     let r : R := Finset.univ.sum fun j : Fin m =>
       if idx j = i₀ then (c j).unop else 0

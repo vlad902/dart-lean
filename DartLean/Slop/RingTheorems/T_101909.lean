@@ -123,13 +123,13 @@ theorem exists_eq_rho_of_fpf (h79 : P_79.{u}.right S) {T : Ideal S} (hT : IsAtom
     intro x y hx hy j
     obtain ⟨r, hr⟩ := hx j
     obtain ⟨s, hs⟩ := hy j
-    exact ⟨r + s, by rw [map_add, Finsupp.add_apply, hr, hs, rho_add]⟩
+    exact ⟨r + s, by rw [map_add, add_apply, hr, hs, rho_add]⟩
   have good_mul : ∀ x (s : S), good x → good (rho hR s x) := by
     intro x s hx j
     obtain ⟨r, hr⟩ := hx j
     refine ⟨r * s, ?_⟩
     have : rho hR s x = rho hR s • x := rfl
-    rw [this, map_smul, Finsupp.smul_apply, hr, smul_eq_mul, rho_mul]
+    rw [this, map_smul, smul_apply, hr, smul_eq_mul, rho_mul]
   have good_basis : ∀ i, good (b i) := by
     intro i j
     rw [b.repr_self, Finsupp.single_apply]

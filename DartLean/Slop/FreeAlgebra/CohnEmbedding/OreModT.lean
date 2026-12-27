@@ -121,7 +121,7 @@ theorem oreRel_step (hsep : Separated v) (hOre : LeadingLeftOre v) {x u : Lau R}
   have hkey : ∀ i, (i < bot v x ∨ top v x ≤ i) → m < v (x₁.coeff i) + i := by
     intro i hi
     have hc : x₁.coeff i = r * x.coeff i - s * u.coeff (-β + i) := by
-      rw [hx₁def, coeff_sub, Finsupp.sub_apply, hcx, hcu]
+      rw [hx₁def, coeff_sub, sub_apply, hcx, hcu]
     rcases eq_or_ne i (top v x) with rfl | hne
     · have e : -β + top v x = top v u := by omega
       rw [hc, e]

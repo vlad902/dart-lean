@@ -68,7 +68,7 @@ theorem ψ_ofGhost (g : ℕ+ → ℤ)
         have hm'c : (m' : ℕ) = m := rfl
         have hIH : ψ m' a = g m' := ih m hmn m' rfl
         have hv : (n : ℕ).factorization p = (m' : ℕ).factorization p + 1 := by
-          rw [hm, hm'c, Nat.factorization_mul hp.ne_zero hm0.ne', Finsupp.add_apply,
+          rw [hm, hm'c, Nat.factorization_mul hp.ne_zero hm0.ne', add_apply,
             hp.factorization_self]
           ring
         have h1 := ψ_sub_ψ_dvd_pow a hp (n := n) (m := m') hm (Nat.ordProj_dvd (m' : ℕ) p)

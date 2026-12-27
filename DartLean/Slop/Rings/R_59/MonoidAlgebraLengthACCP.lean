@@ -57,12 +57,12 @@ theorem eq_single_of_top_eq_zero [Semiring k] (hone : ∀ a : A, ℓ a = 0 → a
   classical
   refine MonoidAlgebra.ext (Finsupp.ext fun x => ?_)
   rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
-  by_cases hx : (1 : A) = x
-  · simp [← hx]
+  by_cases hx : x = 1
+  · simp [hx]
   · have : t.coeff x = 0 := by
       by_contra hxt
       have := le_top ℓ (Finsupp.mem_support_iff.mpr hxt)
-      exact hx (hone x (by omega)).symm
+      exact hx (hone x (by omega))
     simp [this, hx]
 
 /-- **ACC on principal left ideals** for a length-graded monoid algebra over a field. -/

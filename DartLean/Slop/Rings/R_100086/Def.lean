@@ -88,9 +88,9 @@ theorem X_smul_apply (e : E) (t : ℕ) : ofE ((Polynomial.X : A) • e) t = ofE 
 theorem smul_apply (f : A) (e : E) (t : ℕ) :
     ofE (f • e) t = ∑ i ∈ Finset.range (f.natDegree + 1), f.coeff i * ofE e (t + i) := by
   rw [ofE_smul, Polynomial.aeval_eq_sum_range, LinearMap.sum_apply,
-    Finsupp.finsetSum_apply]
+    _root_.sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
-  rw [LinearMap.smul_apply, Finsupp.smul_apply, S_pow_apply, smul_eq_mul]
+  rw [LinearMap.smul_apply, _root_.smul_apply, S_pow_apply, smul_eq_mul]
 
 /-- The socle generator `z₁`. -/
 def m₀ : E := toE (Finsupp.single 0 1)
@@ -107,7 +107,7 @@ theorem exists_smul_eq_m₀ {e : E} (he : e ≠ 0) : ∃ f : A, f • e = m₀ :
   have hn : ofE e n ≠ 0 := Finsupp.mem_support_iff.mp ((ofE e).support.max'_mem hs)
   refine ⟨Polynomial.C (ofE e n)⁻¹ * Polynomial.X ^ n, ofE_injective (Finsupp.ext fun t => ?_)⟩
   rw [mul_smul, ofE_smul (Polynomial.C _), Polynomial.aeval_C, Algebra.algebraMap_eq_smul_one,
-    LinearMap.smul_apply, one_apply_eq_self, Finsupp.smul_apply, ofE_smul,
+    LinearMap.smul_apply, one_apply_eq_self, _root_.smul_apply, ofE_smul,
     map_pow, Polynomial.aeval_X, S_pow_apply, m₀, ofE_toE, Finsupp.single_apply]
   rcases Nat.eq_zero_or_pos t with rfl | ht
   · rw [zero_add, smul_eq_mul, inv_mul_cancel₀ hn, ite_eq_left rfl]
@@ -120,8 +120,8 @@ theorem exists_smul_ne_zero {f : A} (hf : f ≠ 0) : ∃ m : E, f • m ≠ 0 :=
   refine ⟨toE (Finsupp.single f.natDegree 1), fun h => ?_⟩
   have := congrArg (fun x => ofE x 0) h
   simp only [smul_apply, ofE_toE, zero_add, Finsupp.single_apply, ofE_zero,
-    Finsupp.coe_zero, Pi.zero_apply, mul_ite, mul_one, mul_zero] at this
-  rw [Finset.sum_ite_eq, ite_eq_left (Finset.self_mem_range_succ _)] at this
+    FunLike.coe_zero, Pi.zero_apply, mul_ite, mul_one, mul_zero] at this
+  rw [Finset.sum_ite_eq', ite_eq_left (Finset.self_mem_range_succ _)] at this
   exact hf (Polynomial.leadingCoeff_eq_zero.mp this)
 
 /-- `R = A ⋉ E = ℚ[y] ⋉ (ℚ[y, y⁻¹] ⧸ ℚ[y])`. -/
@@ -170,7 +170,7 @@ open PowerSeries
 /-- `λ_{j,t}(W)`: the `z_{t+1}`-coordinate of the `X^j`-coefficient of `W`. -/
 def lam (j t : ℕ) : R⟦X⟧ →+ ℚ :=
   AddMonoidHom.mk' (fun W => ofE (coeff j W).snd t) fun W W' => by
-    rw [map_add, snd_add, ofE_add, Finsupp.add_apply]
+    rw [map_add, snd_add, ofE_add, _root_.add_apply]
 
 theorem lam_apply (j t : ℕ) (W : R⟦X⟧) : lam j t W = ofE (coeff j W).snd t := rfl
 
@@ -219,7 +219,7 @@ theorem Y_mul_V {r : ℕ} (hr : 0 < r) : Y * V r = X ^ r * V r := by
     by_cases hj : r ≤ j
     · rw [ite_eq_left hj, coeff_mk, snd_inr, eE_apply hr]
       exact if_congr ⟨fun h => by omega, fun h => by omega⟩ rfl rfl
-    · rw [ite_eq_right hj, snd_zero, ofE_zero, Finsupp.coe_zero, Pi.zero_apply, ite_eq_right]
+    · rw [ite_eq_right hj, snd_zero, ofE_zero, FunLike.coe_zero, Pi.zero_apply, ite_eq_right]
       omega
 
 theorem V_ne_zero {r : ℕ} (hr : 0 < r) : V r ≠ 0 := fun h => by
@@ -260,7 +260,7 @@ theorem eq_zero_of_lam {r : ℕ} {W : R⟦X⟧} (hW : Good r W) (h : ∀ m, lam 
   refine TrivSqZeroExt.ext (by rw [hW.fst_eq, map_zero, fst_zero])
     (ofE_injective (Finsupp.ext fun t => ?_))
   change lam j t W = ofE (snd (coeff j 0)) t
-  rw [map_zero, snd_zero, ofE_zero, Finsupp.coe_zero, Pi.zero_apply, lam_shift hW]
+  rw [map_zero, snd_zero, ofE_zero, FunLike.coe_zero, Pi.zero_apply, lam_shift hW]
   split_ifs
   · exact h _
   · rfl

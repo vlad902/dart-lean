@@ -169,7 +169,7 @@ theorem exists_mul_pow_le {N J P : Ideal R} [hP : P.IsPrime] (hN : IsNoetherianR
   have hbelow : ∀ Q ∈ J'.minimalPrimes, Q ≤ P' → Q = P' := by
     intro Q hQ hQP
     have hQp : Q.IsPrime := hQ.1.1
-    have h1 : Q.comap π = P := hJP _ (Ideal.comap_isPrime π Q)
+    have h1 : Q.comap π = P := hJP _ (Ideal.comap_isPrime Q π)
       (hcomapJ ▸ Ideal.comap_mono hQ.1.2) (hcomapP ▸ Ideal.comap_mono hQP)
     rw [← Ideal.map_comap_of_surjective π hπ Q, h1]
   have hfin := Ideal.finite_minimalPrimes_of_isNoetherianRing (R ⧸ N) J'

@@ -72,8 +72,8 @@ theorem MP_3_P_1 : MP_3 P_1 := by
   ...
 ```
 
-The attributes check that every tagged theorem/definition is sorry-free and matches the expected shape of the
-given statement. The attributes then register the exported theorem statement in an environment extension that can be exported
+The attributes check that every tagged theorem/definition matches the expected shape of the given statement and
+has no `sorry` in its own file; `lake build AxiomCheck` checks that none depends on `sorry` or a custom axiom anywhere. The attributes then register the exported theorem statement in an environment extension that can be exported
 using `lake exe export_results`. The following invocation can be used to compare the formalization against the pinned DaRT
 submodule:
 
@@ -111,6 +111,11 @@ to mathlib (in `MathlibPRs/`), and the formalization of the
 git submodule update --init
 lake exe cache get
 lake build
+```
+
+To check that no tagged declaration depends on `sorry` or a new axiom:
+```sh
+lake build AxiomCheck
 ```
 
 If you want to be extra paranoid and have lots of RAM, run:

@@ -172,7 +172,8 @@ theorem mul_y_eq_zero_iff (r : SF) : algebraMap SF L r * y = 0 ↔ r.fst = 0 := 
 
 theorem mul_eq_zero_iff_of_spec {a : L} {r : SF} {s : S} (h : a * algebraMap SF L s = algebraMap SF L r)
     (z : L) : a * z = 0 ↔ algebraMap SF L r * z = 0 := by
-  rw [← h, mul_right_comm, (IsLocalization.map_units L s).mul_left_eq_zero]
+  rw [← h, mul_assoc, mul_comm (algebraMap SF L s) z, ← mul_assoc,
+    IsUnit.mul_left_eq_zero (IsLocalization.map_units L s)]
 
 theorem hann (a : L) : a * x = 0 ↔ a * y = 0 := by
   obtain ⟨⟨r, s⟩, h⟩ := IsLocalization.surj S a
@@ -188,12 +189,14 @@ theorem hne (c : L) : c * x ≠ y := by
 
 /-- `fst : L → ℚ`. -/
 def φ : L →+* ℚ :=
-  IsLocalization.lift (M := S) (g := (Int.castRingHom ℚ).comp (fstHom ℤ ℤ (ℤ × ℤ)).toRingHom)
-    fun s => by
-      simpa [isUnit_iff_ne_zero] using fst_ne_zero_of_mem_S s.property
+  @IsLocalization.lift SF _ S L _ _ ℚ _ _
+    ((Int.castRingHom ℚ).comp (fstHom ℤ ℤ (ℤ × ℤ)).toRingHom)
+    (fun s => by
+      simpa [isUnit_iff_ne_zero] using fst_ne_zero_of_mem_S s.property)
 
 theorem φ_algebraMap (r : SF) : φ (algebraMap SF L r) = r.fst := by
-  simp [φ, IsLocalization.lift_eq]
+  rw [φ, IsLocalization.lift_eq]
+  rfl
 
 theorem φ_surjective : Function.Surjective φ := by
   intro q
@@ -217,7 +220,19 @@ theorem hmax : (Ideal.torsionOf L L y).IsMaximal := by
     · intro hr; rw [hr, Int.cast_zero] at h'; exact (mul_eq_zero.mp h').resolve_right hs
     · intro ha; rw [ha, zero_mul] at h'; exact_mod_cast h'.symm
   rw [this]
-  exact RingHom.ker_isMaximal_of_surjective φ φ_surjective
+  refine Ideal.isMaximal_iff.mpr ⟨?_, fun J x hJ hx hxJ => ?_⟩
+  · rw [RingHom.mem_ker, map_one]
+    exact one_ne_zero
+  · have hφx : φ x ≠ 0 := fun h => hx (by rw [RingHom.mem_ker]; exact h)
+    obtain ⟨y, hy⟩ := φ_surjective (φ x)⁻¹
+    have hyx : φ (y * x) = 1 := by
+      rw [map_mul, hy, inv_mul_cancel₀ hφx]
+    have h1x : 1 - y * x ∈ RingHom.ker φ := by
+      rw [RingHom.mem_ker, map_sub, map_one, hyx, sub_self]
+    have : 1 - y * x ∈ J := hJ h1x
+    have hyxJ : y * x ∈ J := J.mul_mem_left y hxJ
+    have hsum := J.add_mem this hyxJ
+    simpa using hsum
 
 theorem not_P_107_left_L : ¬ P_107.left L := not_P_107_left_of_socle_pair x y hann hmax hne
 

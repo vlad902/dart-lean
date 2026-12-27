@@ -209,7 +209,7 @@ theorem exists_tower_of_chain (a : ℕ → R)
     have hsupp : ∀ p : L, (s p).support ⊆ (s (A N)).support := by
       intro p x hx
       by_contra hxN
-      have h0 := hzero (Finsupp.lapply x ∘ₗ s)
+      have h0 := hzero (FunLike.evalLinearMap R (L →₀ R) x ∘ₗ s)
         (by simpa using Finsupp.notMem_support_iff.1 hxN) p
       exact (Finsupp.mem_support_iff.1 hx) (by simpa using h0)
     obtain ⟨K, hK⟩ := hbound (A N)

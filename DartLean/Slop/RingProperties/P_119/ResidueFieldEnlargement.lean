@@ -234,7 +234,7 @@ theorem isUnit_ε_sub {i j : Fin n} (h : i ≠ j) : IsUnit (D.ε K i - D.ε K j)
   refine D.isUnit_of_repr_notMem K (Fin.castLE D.le_natDegree i) ?_
   have hij : Fin.castLE D.le_natDegree j ≠ Fin.castLE D.le_natDegree i :=
     fun h' ↦ h (Fin.castLE_injective _ h').symm
-  simp only [ε, map_sub, Basis.repr_self, Finsupp.sub_apply, Finsupp.single_eq_same,
+  simp only [ε, map_sub, Basis.repr_self, sub_apply, Finsupp.single_eq_same,
     Finsupp.single_eq_of_ne' hij, sub_zero]
   exact fun h1 ↦ (maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).2 h1)
 

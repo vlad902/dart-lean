@@ -72,11 +72,11 @@ theorem exists_scalar (N : Ideal R_222) (hN : N ≠ ⊤) :
     have hz : ∀ i, k ≤ i → ∀ v,
         R_222.toEnd (r * ek k 1 - algebraMap ℚ R_222 q * ek k 1) v i = 0 := by
       intro i hi v
-      rw [map_sub, LinearMap.sub_apply, Finsupp.sub_apply, map_mul, map_mul, mul_apply_eq_comp,
+      rw [map_sub, LinearMap.sub_apply, sub_apply, map_mul, map_mul, mul_apply_eq_comp,
         mul_apply_eq_comp, toEnd_algebraMap, toEnd_ek, ekEnd_apply]
       have hv : ekEnd k 1 v = v k • Finsupp.single k (1 : ℚ) := by
         rw [ekEnd, rankOne_apply]
-      rw [hv, map_smul, Finsupp.smul_apply, smul_eq_mul, ← entry_def]
+      rw [hv, map_smul, smul_apply, smul_eq_mul, ← entry_def]
       rcases eq_or_lt_of_le hi with rfl | hki
       · rw [ite_eq_left rfl]; ring
       · rw [entry_eq_zero r hki, ite_eq_right (by omega)]; ring
@@ -89,7 +89,7 @@ theorem exists_scalar (N : Ideal R_222) (hN : N ≠ ⊤) :
     refine ⟨c, ?_⟩
     rw [mul_one, mul_one]
     refine mem_of_rows N n (fun i _ y => hex i y) _ fun i hi v => ?_
-    rw [map_sub, LinearMap.sub_apply, Finsupp.sub_apply, toEnd_algebraMap]
+    rw [map_sub, LinearMap.sub_apply, sub_apply, toEnd_algebraMap]
     exact sub_eq_zero.mpr (hn i hi v)
 
 end R_222.SemiNA

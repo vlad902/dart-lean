@@ -1,6 +1,6 @@
 module
 
-public import TauCeti.Algebra.Subalgebra.Center
+public import TauCeti.Algebra.Subalgebra.Center.Basic
 
 /-! # Center of a product ring
 

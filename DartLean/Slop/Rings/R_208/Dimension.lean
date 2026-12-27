@@ -22,7 +22,7 @@ theorem R_208_card_eq : Cardinal.mk R_208 = Cardinal.continuum := by
       simp only [Cardinal.mk_fintype, Fintype.card_fin, sup_le_iff]
       refine ⟨⟨?_, ?_⟩, le_rfl⟩
       · exact (Polynomial.cardinalMk_le_max (R := ℚ)).trans (by simp)
-      · exact Cardinal.mk_lt_aleph0.le
+      · exact (Cardinal.mk_lt_aleph0 _).le
     (Ideal.Quotient.mk_surjective (I := I_208 (n + 1))).countable
   exact mk_pi_eq_continuum (fun n : ℕ => Factor208 (n + 1))
     (fun n => (Cardinal.mk_le_aleph0 (α := Factor208 (n + 1))).trans Cardinal.aleph0_le_continuum)

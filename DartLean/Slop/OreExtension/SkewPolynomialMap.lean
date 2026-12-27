@@ -45,9 +45,7 @@ theorem coeff_mk [DecidableEq ℕ] (s : Finset ℕ) (v : ℕ → R) (m : ℕ) :
       by_cases hma : m = a
       · subst hma
         simp [ha]
-      · simp only [Finset.mem_insert, hma, false_or]
-        rw [ite_eq_right (Ne.symm hma)]
-        simp
+      · simp [Finset.mem_insert, hma]
 
 end Mk
 

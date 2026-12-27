@@ -161,11 +161,11 @@ theorem isFlat_ker {m : ℕ} (g : Fin m → C(X, ℝ)) :
     · have hx := (x i).property
       rw [LinearMap.mem_ker] at hx
       have := congrArg (fun F : C(X, ℝ) ↦ F t) hx
-      simp only [L, Fintype.linearCombination_apply, ContinuousMap.coe_sum,
-        Finset.sum_apply, smul_eq_mul, ContinuousMap.zero_apply] at this
+      simp only [L, Fintype.linearCombination_apply, FunLike.coe_sum,
+        Finset.sum_apply, smul_eq_mul, zero_apply] at this
       simp only [mulVec, dotProduct, Fintype.sum_sum_type, H, dil, Sum.elim_inl, Sum.elim_inr,
         Pi.zero_apply, mul_zero, Finset.sum_const_zero, add_zero, M]
-      simp only [ContinuousMap.mul_apply] at this
+      simp only [mul_apply] at this
       exact Eq.trans (Finset.sum_congr rfl fun j _ ↦ rfl) this
   -- `H(t) (0, f(t)) = 0`
   have hHf : ∀ t, H t *ᵥ Sum.elim 0 (fun i ↦ f i t) = 0 := by
@@ -173,8 +173,8 @@ theorem isFlat_ker {m : ℕ} (g : Fin m → C(X, ℝ)) :
     ext (j | i)
     · have := congrArg (fun F : Fin m → C(X, ℝ) ↦ F j t) (congrArg Subtype.val hfx)
       simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
-        smul_eq_mul, ContinuousMap.coe_sum, ContinuousMap.mul_apply,
-        ZeroMemClass.coe_zero, Pi.zero_apply, ContinuousMap.zero_apply] at this
+        smul_eq_mul, FunLike.coe_sum, mul_apply,
+        ZeroMemClass.coe_zero, Pi.zero_apply, zero_apply] at this
       simp only [mulVec, dotProduct, Fintype.sum_sum_type, H, dil, Sum.elim_inl, Sum.elim_inr,
         Pi.zero_apply, mul_zero, Finset.sum_const_zero, zero_add, M]
       rw [← this]
@@ -197,8 +197,8 @@ theorem isFlat_ker {m : ℕ} (g : Fin m → C(X, ℝ)) :
     have := congrFun (hPg t) (e k)
     simp only [mulVec, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
       Pi.zero_apply, mul_zero, Finset.sum_const_zero, add_zero] at this
-    simp only [L, Fintype.linearCombination_apply, ContinuousMap.coe_sum, Finset.sum_apply,
-      smul_eq_mul, ContinuousMap.zero_apply]
+    simp only [L, Fintype.linearCombination_apply, FunLike.coe_sum, Finset.sum_apply,
+      smul_eq_mul, zero_apply]
     rw [← this]
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     change P t (Sum.inl j) (e k) * g j t = _
@@ -207,7 +207,7 @@ theorem isFlat_ker {m : ℕ} (g : Fin m → C(X, ℝ)) :
   · apply Subtype.ext
     ext j t
     simp only [Submodule.coe_sum, Submodule.coe_smul, Finset.sum_apply, Pi.smul_apply,
-      smul_eq_mul, ContinuousMap.coe_sum, ContinuousMap.mul_apply]
+      smul_eq_mul, FunLike.coe_sum, mul_apply]
     have h1 := congrFun (congrFun (hPQ t) (Sum.inl j)) (Sum.inr i)
     simp only [H, dil, fromBlocks_apply₁₂, Matrix.mul_apply] at h1
     change M t j i = _
@@ -217,8 +217,8 @@ theorem isFlat_ker {m : ℕ} (g : Fin m → C(X, ℝ)) :
     have := congrFun (hQf t) (e k)
     simp only [mulVec, dotProduct, Fintype.sum_sum_type, Sum.elim_inl, Sum.elim_inr,
       Pi.zero_apply, mul_zero, Finset.sum_const_zero, zero_add] at this
-    simp only [ContinuousMap.coe_sum, Finset.sum_apply, ContinuousMap.mul_apply,
-      ContinuousMap.zero_apply]
+    simp only [FunLike.coe_sum, Finset.sum_apply, mul_apply,
+      zero_apply]
     rw [← this]
     exact Finset.sum_congr rfl fun i _ ↦ mul_comm _ _
 

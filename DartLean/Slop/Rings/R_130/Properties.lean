@@ -193,7 +193,7 @@ theorem bump_mid_pos (n : ℕ) : 0 < bump n (mid n) := by
 theorem bump_ne_zero (n : ℕ) : bump n ≠ 0 := by
   intro h
   have := congrArg (fun f : C(unitInterval, ℝ) => f (mid n)) h
-  simp only [ContinuousMap.zero_apply] at this
+  simp only [zero_apply] at this
   exact absurd this (bump_mid_pos n).ne'
 
 theorem bump_orthogonal {m n : ℕ} (h : m ≠ n) : bump m * bump n = 0 := by
@@ -204,7 +204,7 @@ theorem bump_orthogonal {m n : ℕ} (h : m ≠ n) : bump m * bump n = 0 := by
     · rw [bump_eq_zero_of_le_lo hx, zero_mul]
     · rw [bump_eq_zero_of_hi_le (le_of_lt (lt_of_le_of_lt (hi_le_lo hij) hx)), mul_zero]
   ext x
-  simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply]
+  simp only [mul_apply, zero_apply]
   rcases lt_or_gt_of_ne h with hlt | hlt
   · exact key m n hlt x
   · rw [mul_comm]; exact key n m hlt x
@@ -238,7 +238,7 @@ theorem pw_apply (a : ℝ) (ha : 0 < a) (x : unitInterval) : pw a ha x = ((x : �
 theorem pw_mul (a b : ℝ) (ha : 0 < a) (hb : 0 < b) :
     pw a ha * pw b hb = pw (a + b) (by linarith) := by
   ext x
-  simp only [ContinuousMap.mul_apply, pw_apply]
+  simp only [mul_apply, pw_apply]
   exact (Real.rpow_add' x.property.1 (by linarith)).symm
 
 theorem pw_dvd {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : b ≤ a) : pw b hb ∣ pw a ha := by
@@ -260,7 +260,7 @@ theorem not_pw_dvd {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (hab : b < a) : ¬ pw a
   have ht1 : t ≤ 1 := Real.rpow_le_one hpos.le (by
     rw [div_le_one (by positivity)]; linarith [abs_nonneg M]) (by positivity)
   have key := congrArg (fun f : C(unitInterval, ℝ) => f ⟨t, ht0.le, ht1⟩) hu
-  simp only [ContinuousMap.mul_apply, pw_apply] at key
+  simp only [mul_apply, pw_apply] at key
   have h1 : t ^ c = 1 / (|M| + 2) := by
     simp only [t]
     rw [← Real.rpow_mul hpos.le, one_div_mul_cancel hc.ne', Real.rpow_one]
@@ -340,7 +340,7 @@ theorem mul_ne_zero_of_near {s a : C(I, ℝ)} (hs : s half ≠ 0)
   obtain ⟨ε, hε, hball⟩ := Metric.eventually_nhds_iff.mp hev
   obtain ⟨t, ht, hat⟩ := ha ε hε
   have := congrArg (fun g : C(I, ℝ) => g t) hsa
-  simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply, mul_eq_zero] at this
+  simp only [mul_apply, zero_apply, mul_eq_zero] at this
   exact this.elim (hball ht) hat
 
 theorem dist_half (t : I) : dist t half = |(t : ℝ) - 1 / 2| := by
@@ -361,7 +361,7 @@ theorem not_P_118_R_130 : ¬ P_118 R_130 := by
   set b : C(I, ℝ) := ⟨fun t => max 0 (1 / 2 - (t : ℝ)), by fun_prop⟩
   have hab : a * b = 0 := by
     ext t
-    simp only [a, b, ContinuousMap.mul_apply, ContinuousMap.coe_mk, ContinuousMap.zero_apply]
+    simp only [a, b, mul_apply, ContinuousMap.coe_mk, zero_apply]
     rcases le_total (t : ℝ) (1 / 2) with h | h
     · rw [max_eq_left (by linarith : (t : ℝ) - 1 / 2 ≤ 0), zero_mul]
     · rw [max_eq_left (by linarith : 1 / 2 - (t : ℝ) ≤ 0), mul_zero]
@@ -425,7 +425,7 @@ theorem R_130.vanishNearZero_isRadical : R_130.vanishNearZero.IsRadical := by
   obtain ⟨n, ε, hε, hn⟩ := hf
   refine ⟨ε, hε, fun x hx => ?_⟩
   have h := hn x hx
-  simp only [ContinuousMap.pow_apply] at h
+  simp only [pow_apply] at h
   refine pow_eq_zero_iff ?_ |>.mp h
   rintro rfl
   simp at h
@@ -463,8 +463,8 @@ theorem R_130.ev_mem_jacobson : R_130.ev ∈ R_130.vanishNearZero.jacobson := by
   have hgt : (1 : ℝ) / 2 < u x := hball hmem
   have hmax : max (u x) (1 / 2) = u x := max_eq_left hgt.le
   have hux : u x ≠ 0 := by intro h; rw [h] at hgt; norm_num at hgt
-  simp only [ContinuousMap.sub_apply, ContinuousMap.add_apply, ContinuousMap.mul_apply,
-    ContinuousMap.one_apply, ContinuousMap.coe_mk]
+  simp only [sub_apply, add_apply, mul_apply,
+    one_apply, ContinuousMap.coe_mk]
   rw [hmax]
   field_simp
   rw [← huval x]
@@ -635,7 +635,7 @@ theorem ramp_eq_neg_one {x : unitInterval} (h : 3 / 4 ≤ (x : ℝ)) : ramp x = 
 
 theorem ramp_mul_aF : ramp * aF = bF := by
   ext x
-  simp only [ContinuousMap.mul_apply, aF, bF, ContinuousMap.add_apply, ContinuousMap.sub_apply]
+  simp only [mul_apply, aF, bF, add_apply, sub_apply]
   rcases le_total ((x : ℝ)) (1 / 4) with h | h
   · rw [ramp_eq_one h, pR_eq_zero (by linarith)]; ring
   · rcases le_total ((x : ℝ)) (3 / 4) with h' | h'
@@ -644,7 +644,7 @@ theorem ramp_mul_aF : ramp * aF = bF := by
 
 theorem ramp_mul_bF : ramp * bF = aF := by
   ext x
-  simp only [ContinuousMap.mul_apply, aF, bF, ContinuousMap.add_apply, ContinuousMap.sub_apply]
+  simp only [mul_apply, aF, bF, add_apply, sub_apply]
   rcases le_total ((x : ℝ)) (1 / 4) with h | h
   · rw [ramp_eq_one h, pR_eq_zero (by linarith)]; ring
   · rcases le_total ((x : ℝ)) (3 / 4) with h' | h'
@@ -686,7 +686,7 @@ theorem apply_ne_zero_of_isUnit {v : C(unitInterval, ℝ)} (hv : IsUnit v) (x : 
   obtain ⟨u, rfl⟩ := hv
   have h : ((u : C(unitInterval, ℝ)) * (↑u⁻¹ : C(unitInterval, ℝ))) = 1 := u.mul_inv
   have hx := congrArg (fun f : C(unitInterval, ℝ) => f x) h
-  simp only [ContinuousMap.mul_apply, ContinuousMap.one_apply] at hx
+  simp only [mul_apply, one_apply] at hx
   exact left_ne_zero_of_mul_eq_one hx
 
 end R_130
@@ -697,11 +697,11 @@ theorem not_P_157_continuousMap : ¬ P_157.left C(unitInterval, ℝ) := by
   obtain ⟨v, hv, hvab⟩ := h R_130.aF R_130.bF R_130.span_eq
   -- `v 0 = 1`
   have h0 := congrArg (fun f : C(unitInterval, ℝ) => f ⟨0, unitInterval.zero_mem⟩) hvab
-  simp only [ContinuousMap.mul_apply, R_130.aF_zero, R_130.bF_zero] at h0
+  simp only [mul_apply, R_130.aF_zero, R_130.bF_zero] at h0
   have hv0 : v ⟨0, unitInterval.zero_mem⟩ = 1 := by linarith
   -- `v 1 = -1`
   have h1 := congrArg (fun f : C(unitInterval, ℝ) => f ⟨1, unitInterval.one_mem⟩) hvab
-  simp only [ContinuousMap.mul_apply, R_130.aF_one, R_130.bF_one] at h1
+  simp only [mul_apply, R_130.aF_one, R_130.bF_one] at h1
   have hv1 : v ⟨1, unitInterval.one_mem⟩ = -1 := by linarith
   -- IVT on the connected space `[0,1]`
   have hmem : (0 : ℝ) ∈ Set.Icc (v ⟨1, unitInterval.one_mem⟩) (v ⟨0, unitInterval.zero_mem⟩) := by

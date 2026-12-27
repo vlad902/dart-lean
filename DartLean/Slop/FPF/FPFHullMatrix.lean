@@ -13,6 +13,7 @@ namespace DartLean.FPFHullInvariant
 
 variable {R : Type*} [Ring R]
 
+attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 /-- A regular ring with a full abelian idempotent is stably finite. -/
 theorem isStablyFiniteRing_of_full_abelian (hreg : IsVonNeumannRegular R)
     {e : R} (he : IsIdempotentElem e) (hab : IsAbelianIdem e)
@@ -52,6 +53,7 @@ private theorem matrix_pow_eq_zero_of_nilpotent {S : Type*} [Ring S] (hS : P_12 
     exact Ideal.Quotient.eq_zero_iff_mem.mp (congrFun (congrFun hzero i) j)
   exact (Submodule.mem_bot _).mp hbot
 
+attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 /-- A regular ring with a full abelian idempotent has a uniform bound on the indices of
 its nilpotent elements, by embedding in a corner of matrices over a strongly regular ring. -/
 theorem exists_pow_eq_zero_of_full_abelian (hreg : IsVonNeumannRegular R)

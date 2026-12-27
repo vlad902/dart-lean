@@ -151,7 +151,7 @@ theorem exists_mem_of_lt [IsDomain B] (hJ : IsJ2 B) {u : B} (hu0 : u ≠ 0)
   have hNoeth : IsNoetherianRing D := by
     refine IsNoetherianRing.of_prime fun r hr => ?_
     set r₀ := r.comap ι
-    have hr₀ : r₀.IsPrime := Ideal.comap_isPrime ι r
+    have hr₀ : r₀.IsPrime := Ideal.comap_isPrime r ι
     have hr₀Q : r₀ ≤ Q := by
       intro b hb
       by_contra hbQ
@@ -240,7 +240,7 @@ theorem GoldmanJ2.finite_isMaximal {A : Type u} [CommRing A] (hJ : IsJ2 A) (𝔮
       have hu0 : π v ≠ 0 := fun h0 => hvq (Ideal.Quotient.eq_zero_iff_mem.mp h0)
       have hu : ∀ p : Ideal (A ⧸ 𝔮), p.IsPrime → p ≠ ⊥ → π v ∈ p := by
         intro p hp hp0
-        have hcp : (p.comap π).IsPrime := Ideal.comap_isPrime π p
+        have hcp : (p.comap π).IsPrime := Ideal.comap_isPrime p π
         have hle : 𝔮 ≤ p.comap π := by
           intro a ha
           rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr ha]

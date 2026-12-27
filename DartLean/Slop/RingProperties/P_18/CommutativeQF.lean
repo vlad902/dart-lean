@@ -158,7 +158,7 @@ theorem P_18_of_P_19_of_commRing (h : P_19 A) : P_18 A := by
   have hrangef : LinearMap.range f = Ring.socle A := by
     rw [← hspan]
     ext b
-    simp [hf, LinearMap.mem_range, LinearMap.toSpanSingleton_apply, smul_eq_mul,
+    simp [hf, LinearMap.toSpanSingleton_apply, smul_eq_mul,
       Ideal.mem_span_singleton', eq_comm]
   exact ⟨(hkerf ▸ (LinearMap.quotKerEquivRange f).trans (LinearEquiv.ofEq _ _ hrangef)).symm⟩
 

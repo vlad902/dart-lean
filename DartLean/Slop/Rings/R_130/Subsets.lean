@@ -52,12 +52,12 @@ theorem R_130_idempotents_eq : idempotents R_130 = {0, 1} := by
       ext y
       have hy := hconn.constant_of_mapsTo hdisc f.continuous.continuousOn hmaps
         (Set.mem_univ y) (Set.mem_univ ⟨0, unitInterval.zero_mem⟩)
-      rw [ContinuousMap.zero_apply, hy, h0]
+      rw [zero_apply, hy, h0]
     · right
       ext y
       have hy := hconn.constant_of_mapsTo hdisc f.continuous.continuousOn hmaps
         (Set.mem_univ y) (Set.mem_univ ⟨0, unitInterval.zero_mem⟩)
-      rw [ContinuousMap.one_apply, hy, h1]
+      rw [one_apply, hy, h1]
   · rintro (rfl | rfl) <;> [exact IsIdempotentElem.zero; exact IsIdempotentElem.one]
 
 /-! # The socle of `RING_000130`, `C([0,1], ℝ)`
@@ -111,7 +111,7 @@ theorem R_130_mem_zeroDivisors_aux (f : C(unitInterval, ℝ)) :
     refine (interior_maximal ?_ hopen) hx0
     intro y hy
     have := congrArg (fun h : C(unitInterval, ℝ) => h y) hgf
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply] at this
+    simp only [mul_apply, zero_apply] at this
     exact (mul_eq_zero.mp this).resolve_left hy
   · rintro ⟨x0, hx0⟩
     obtain ⟨g, hg0, hg1, -⟩ := exists_continuous_zero_one_of_isClosed

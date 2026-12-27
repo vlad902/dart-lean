@@ -291,7 +291,7 @@ theorem isUniversallyCatenaryRing_of_isCohenMacaulayRing {R : Type u} [CommRing 
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
   have : IsNoetherianRing (MvPolynomial (Fin n) R) := inferInstance
   have : IsCohenMacaulayRing (MvPolynomial (Fin n) R) := MvPolynomial.fin_isCM_of_isCM R n
-  have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) R ⧸ RingHom.ker f)) :=
+  have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) R ⧸ RingHom.ker f.toRingHom)) :=
     isCatenaryOrder_quotient _ isCatenaryOrder_of_isCohenMacaulayRing
   exact IsCatenaryOrder.of_orderIso
     (PrimeSpectrum.comapEquiv (Ideal.quotientKerAlgEquivOfSurjective hf).toRingEquiv) hquot

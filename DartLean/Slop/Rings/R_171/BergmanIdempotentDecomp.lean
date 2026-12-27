@@ -262,14 +262,14 @@ noncomputable def sComp (μ : Option Λ) (v : T) : (b : (M μ).B) → (S.Ix M L 
 theorem sComp_apply (μ : Option Λ) (v : T) (b : (M μ).B) (t : S.Ix M L μ b) :
     S.sComp M L μ v b t =
       ∑ p, if (M μ).blk p = b then S.kap M L μ b ((M μ).row p * v) t • (M μ).col p else 0 := by
-  simp only [sComp, Finsupp.finsetSum_apply]
+  simp only [sComp, sum_apply]
   refine Finset.sum_congr rfl fun p _ => ?_
   split_ifs <;> simp
 
 theorem sComp_add (μ : Option Λ) (v w : T) :
     S.sComp M L μ (v + w) = S.sComp M L μ v + S.sComp M L μ w := by
   funext b; ext t
-  simp only [Pi.add_apply, Finsupp.add_apply, sComp_apply, ← Finset.sum_add_distrib]
+  simp only [Pi.add_apply, add_apply, sComp_apply, ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun p _ => ?_
   split_ifs <;> simp [mul_add, add_smul]
 
@@ -326,11 +326,11 @@ theorem sComp_smul (μ : Option Λ) {a : T} (ha : a ∈ S.AO μ) {v : T} :
     S.sComp M L μ (a * v) = a • S.sComp M L μ v := by
   obtain ⟨c, hc⟩ := S.exists_coef M μ ha
   funext b; ext t
-  rw [Pi.smul_apply, Finsupp.smul_apply, sComp_apply, sComp_apply, smul_eq_mul, Finset.mul_sum]
+  rw [Pi.smul_apply, smul_apply, sComp_apply, sComp_apply, smul_eq_mul, Finset.mul_sum]
   have hk : ∀ p, S.kap M L μ b ((M μ).row p * (a * v)) t = ∑ p', if (M μ).blk p = (M μ).blk p'
       then c p p' * S.kap M L μ b ((M μ).row p' * v) t else 0 := by
     intro p
-    rw [S.row_mul_a M μ hc, map_sum, Finsupp.finsetSum_apply]
+    rw [S.row_mul_a M μ hc, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun p' _ => ?_
     split_ifs <;> simp
   set F : (M μ).P → (M μ).P → T := fun p p' => if (M μ).blk p = b ∧ (M μ).blk p' = b then
@@ -417,7 +417,7 @@ theorem ev_sMap_ell (j j' : S.J M L) :
       rw [this, Module.Basis.repr_self, Finsupp.single_apply]
       by_cases ht : t = t'
       · subst ht; simp
-      · simp [ht, Ne.symm ht]
+      · simp [Ne.symm ht]
     · simp [hb, Ne.symm hb]
   · simp [ev, sMap, hμ]
 

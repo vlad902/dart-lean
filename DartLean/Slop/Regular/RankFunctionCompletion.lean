@@ -273,7 +273,7 @@ theorem isVonNeumannRegular_completion (hreg : IsVonNeumannRegular R) :
   intro x
   have hε : ∀ n : ℕ, (0 : ℝ) < 1 / 4 / 2 ^ n := fun n ↦ by positivity
   choose a ha using fun n : ℕ ↦
-    (Completion.denseRange_coe (α := R)).exists_dist_lt x (hε n)
+    (Completion.denseRange_coe (X := R)).exists_dist_lt x (hε n)
   have hstep : ∀ n, dist (a n) (a (n + 1)) ≤ 1 / 2 / 2 ^ n := by
     intro n
     rw [← Completion.dist_eq]

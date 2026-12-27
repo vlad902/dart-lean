@@ -122,14 +122,14 @@ theorem coeff_φy (f : Rg K) (b : ℚ≥0) : (φy K f).coeff b = f.coeff (0, b) 
     · simp [Fy, h1, Ne.symm h1]
 
 theorem φx_of_mem_I {f : Rg K} (hf : f ∈ I K) : φx K f = 0 := by
-  have : I K ≤ RingHom.ker (φx K) := by
+  have : I K ≤ RingHom.ker (φx K).toRingHom := by
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨m, ⟨_, h2⟩, rfl⟩
     simp [φx, lift_single, Fx, h2.ne']
   exact this hf
 
 theorem φy_of_mem_I {f : Rg K} (hf : f ∈ I K) : φy K f = 0 := by
-  have : I K ≤ RingHom.ker (φy K) := by
+  have : I K ≤ RingHom.ker (φy K).toRingHom := by
     refine Ideal.span_le.mpr ?_
     rintro _ ⟨m, ⟨h1, _⟩, rfl⟩
     simp [φy, lift_single, Fy, h1.ne']

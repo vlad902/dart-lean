@@ -58,17 +58,21 @@ theorem f_169_homogeneousComponent {p : T169sub} (hp : f_169 p = 0) (n : ℕ) :
     exact Finset.sum_congr rfl fun d _ => f_169_monomial d _
   rw [hfilter, MvPolynomial.coeff_sum]
   simp_rw [coeff_monomial]
-  have hall : ∑ d ∈ p.support, (if μ_169 d = e then p.coeff d else 0) = 0 := by
-    rw [← coeff_f_169, hp]; simp
-  by_cases hcase : ∃ d₀ ∈ p.support.filter (fun d => d.degree = n), μ_169 d₀ = e
+  have hall : ∑ d ∈ p.support, (if e = μ_169 d then p.coeff d else 0) = 0 := by
+    rw [show (∑ d ∈ p.support, if e = μ_169 d then p.coeff d else 0)
+        = ∑ d ∈ p.support, if μ_169 d = e then p.coeff d else 0 from
+      Finset.sum_congr rfl fun d _ => if_congr eq_comm rfl rfl,
+      ← coeff_f_169, hp]
+    simp
+  by_cases hcase : ∃ d₀ ∈ p.support.filter (fun d => d.degree = n), e = μ_169 d₀
   · obtain ⟨d₀, hd₀, hd₀e⟩ := hcase
     have hn : d₀.degree = n := (Finset.mem_filter.mp hd₀).2
     have hsub : ∑ d ∈ p.support.filter (fun d => d.degree = n),
-          (if μ_169 d = e then p.coeff d else 0)
-        = ∑ d ∈ p.support, (if μ_169 d = e then p.coeff d else 0) := by
+          (if e = μ_169 d then p.coeff d else 0)
+        = ∑ d ∈ p.support, (if e = μ_169 d then p.coeff d else 0) := by
       refine Finset.sum_subset (Finset.filter_subset _ _) fun d hd hdf => ?_
       refine ite_eq_right fun hde => absurd (Finset.mem_filter.mpr ⟨hd, ?_⟩) hdf
-      rw [degree_eq_of_μ_eq (hde.trans hd₀e.symm), hn]
+      rw [degree_eq_of_μ_eq (hde.symm.trans hd₀e), hn]
     rw [hsub]; exact hall
   · push Not at hcase
     exact Finset.sum_eq_zero fun d hd => ite_eq_right fun hc => absurd hc (hcase d hd)

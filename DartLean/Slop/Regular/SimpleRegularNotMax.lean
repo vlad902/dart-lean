@@ -262,10 +262,12 @@ private theorem exists_corner_bundle_op
     simpa [IsIdempotentElem] using this
   have hhq : h * q.val.unop = q.val.unop := by
     have := congrArg MulOpposite.unop (Corner.val_mul (isIdempotentElem_op hh) q)
-    simpa using this
+    rw [MulOpposite.unop_mul, MulOpposite.unop_op] at this
+    exact this
   have hqh : q.val.unop * h = q.val.unop := by
     have := congrArg MulOpposite.unop (Corner.mul_val (isIdempotentElem_op hh) q)
-    simpa using this
+    rw [MulOpposite.unop_mul, MulOpposite.unop_op] at this
+    exact this
   have hsize' : N h / (s : ℝ) ≤ N q.val.unop := by
     rw [PseudoRankFunction.corner_apply, le_div_iff₀ hN, one_div_mul_eq_div] at hsize
     exact hsize

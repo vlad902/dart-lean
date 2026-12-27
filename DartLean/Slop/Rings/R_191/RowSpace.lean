@@ -175,7 +175,7 @@ theorem lead191_ne_zero {d : ℕ} {x : V191 prm} (hx : x ∈ FD191 prm d) (hx' :
   have := congrFun h0 i
   have h1 := congrArg (fun f : W190 prm => f ω) this
   simp only [lead191, Finsupp.filter_apply, hω', ite_true, Pi.zero_apply,
-    Finsupp.coe_zero] at h1
+    FunLike.coe_zero] at h1
   exact (Finsupp.mem_support_iff.mp hω) h1
 
 theorem comb_smul_191 {K E : Type*} [Field K] [AddCommGroup E] [Module K E] (x y : E)

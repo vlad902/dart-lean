@@ -1389,7 +1389,7 @@ theorem ltrans_single_of_not_rightDvd {u v : S} (hnd : ¬ ∃ r : S, v = r * u) 
   classical
   refine coeff_injective (Finsupp.ext fun s => ?_)
   rw [coeff_ltrans, coeff_single, Finsupp.single_apply,
-    ite_eq_right (fun h : v = s * u => hnd ⟨s, h⟩)]
+    ite_eq_right (fun h : s * u = v => hnd ⟨s, h.symm⟩)]
   simp
 
 /-- **Cohn's Lemma 2.10.2(i), the substantive half** (Cohn 2006 p. 173): if `u` is not a right
@@ -1486,7 +1486,7 @@ theorem ltrans_eq_single_one_of_rightDvd_maximal {b : MonoidAlgebra k S} {v : S}
   rw [coeff_ltrans, coeff_single, Finsupp.single_apply]
   rcases eq_or_ne s 1 with rfl | hs
   · simp
-  · rw [ite_eq_right (Ne.symm hs)]
+  · rw [ite_eq_right hs]
     by_contra hcon
     exact hs (hvmax (s * v) (Finsupp.mem_support_iff.2 hcon) s rfl)
 

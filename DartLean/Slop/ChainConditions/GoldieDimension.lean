@@ -847,7 +847,9 @@ theorem exists_isUniformSum_prod (hM : HasFiniteUniformDimension R M)
   obtain ⟨n, F, hn, hF, hFess⟩ := exists_isUniformSum_udim hN
   have hinl : Function.Injective (LinearMap.inl R M N) := LinearMap.inl_injective
   have hinr : Function.Injective (LinearMap.inr R M N) := LinearMap.inr_injective
-  have hcompl := LinearMap.isCompl_range_inl_inr (R := R) (M := M) (M₂ := N)
+  have hcompl : IsCompl (LinearMap.range (LinearMap.inl R M N))
+      (LinearMap.range (LinearMap.inr R M N)) := by
+    simpa using Submodule.isCompl_fst_snd R M N
   have h1 : IsEssentialIn (E.map (LinearMap.inl R M N))
       (LinearMap.range (LinearMap.inl R M N)) := by
     have hmap := (isEssentialIn_top_iff.mpr hEess).map hinl

@@ -665,8 +665,8 @@ theorem not_free_span_idempotent {e : S} (he : IsIdempotentElem e) (h0 : e ≠ 0
       change (1 - e) * (b i : S) = 0
       rw [← ha, mul_comm a, ← mul_assoc, sub_mul, one_mul, he.eq, sub_self, zero_mul]
     have := congrArg (fun v => b.repr v i) hkill
-    simp only [map_smul, Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same,
-      smul_eq_mul, mul_one, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [map_smul, Module.Basis.repr_self, smul_apply, Finsupp.single_eq_same,
+      smul_eq_mul, mul_one, map_zero, FunLike.coe_zero, Pi.zero_apply] at this
     exact h1 (sub_eq_zero.mp this).symm
 
 end IdempotentFacts

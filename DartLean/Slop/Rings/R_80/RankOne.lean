@@ -64,7 +64,7 @@ theorem rX_mem (j : ℕ) (t : Z_80 prm) : rX prm j t ∈ sub prm :=
 
 /-- `rY j t : (x, y) ↦ yⱼ • t`. -/
 noncomputable def rY (prm : R_80.Param.{u}) (j : ℕ) (t : Z_80 prm) : E_80 prm :=
-  ((Finsupp.lapply j).comp
+  ((FunLike.evalLinearMap (F_80 prm) (Y_80 prm) j).comp
     (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))).smulRight t
 
 @[simp] theorem rY_apply (j : ℕ) (t z : Z_80 prm) : rY prm j t z = z.2 j • t := rfl

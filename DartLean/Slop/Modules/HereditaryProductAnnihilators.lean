@@ -41,7 +41,7 @@ private theorem projective_countable_free_submodule
       (not_le_of_gt hi) (Finset.le_sup (f := id) hm)
   rw [← hsup]
   refine projective_of_wellOrderedChain S fun n => ?_
-  let f : S n →ₗ[R] R := (Finsupp.lapply n).comp (S n).subtype
+  let f : S n →ₗ[R] R := (FunLike.evalLinearMap R (ℕ →₀ R) n).comp (S n).subtype
   have hker : LinearMap.ker f = (⨆ i < n, S i).comap (S n).subtype := by
     ext x
     change (x : ℕ →₀ R) n = 0 ↔ (x : ℕ →₀ R) ∈ ⨆ i < n, S i
@@ -181,7 +181,7 @@ theorem not_strict_growth (hR : IsLeftHereditaryRing R)
   have hg' (x : E) : g x ∈ J • E := by
     refine mem_smul_bassKer a (hg x).2 fun k => ?_
     obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp (hg x).1
-    rw [← hr, smul_smul, show e 0 = Finsupp.single 0 (1 : R) by rfl, Finsupp.smul_apply,
+    rw [← hr, smul_smul, show e 0 = Finsupp.single 0 (1 : R) by rfl, smul_apply,
       smul_eq_mul, Finsupp.single_apply]
     exact Ideal.mul_mem_right _ _ (J.mul_mem_left _ hw)
   have hθ (x : E) : θ x ∈ J • L := by

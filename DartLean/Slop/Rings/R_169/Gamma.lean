@@ -43,7 +43,7 @@ noncomputable def diagMon (i : ℕ) : VarT169 →₀ ℕ :=
 
 theorem diagMon_apply (k : ℕ) (v : VarT169) :
     diagMon k v = (if VarT169.a k = v then 1 else 0) + (if VarT169.c k = v then 1 else 0) := by
-  simp [diagMon, Finsupp.single_apply]
+  simp [diagMon, Finsupp.single_apply, eq_comm]
 
 theorem degree_diagMon (k : ℕ) : Finsupp.degree (diagMon k) = 2 := by
   simp [diagMon, map_add, Finsupp.degree_single]
@@ -53,7 +53,7 @@ theorem coeff_diagMon_X_mul_X (s t : VarT169) (k : ℕ) :
     (X s * X t : T169sub).coeff (diagMon k)
       = if Finsupp.single s 1 + Finsupp.single t 1 = diagMon k then 1 else 0 := by
   rw [X, X, monomial_mul_monomial, coeff_monomial]
-  simp
+  simp [eq_comm]
 
 /-- `Λ_N`, the truncated diagonal trace `p ↦ ∑_{i<N} coeff_{aᵢcᵢ}(p)`. -/
 noncomputable def lam (N : ℕ) (p : T169sub) : ℚ :=
@@ -104,7 +104,7 @@ theorem lam_mul_of_isHomogeneous {g : T169sub} {n : ℕ} (hg : g.IsHomogeneous n
 theorem add_single_apply (s t v : VarT169) :
     ((Finsupp.single s 1 + Finsupp.single t 1 : VarT169 →₀ ℕ)) v
       = (if s = v then 1 else 0) + (if t = v then 1 else 0) := by
-  simp [Finsupp.single_apply]
+  simp [Finsupp.single_apply, eq_comm]
 
 theorem single_ac_eq_diagMon_iff (i j k : ℕ) :
     (Finsupp.single (VarT169.a i) 1 + Finsupp.single (VarT169.c j) 1 = diagMon k)
@@ -146,7 +146,7 @@ theorem single_cd_ne_diagMon (i j k : ℕ) :
 
 theorem coeff_diagMon_γ (i j k : ℕ) :
     (γ_169 i j).coeff (diagMon k) = if i = k ∧ j = k then 1 else 0 := by
-  rw [γ_169, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
+  rw [γ_169, AddMonoidAlgebra.coeff_sub, sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
     ite_eq_right (single_bd_ne_diagMon i j k), sub_zero]
   exact if_congr (single_ac_eq_diagMon_iff i j k) rfl rfl
 
@@ -164,12 +164,12 @@ theorem lam_γ_diag (i N : ℕ) : lam N (γ_169 i i) = if i < N then 1 else 0 :=
 
 theorem lam_α (i j N : ℕ) : lam N (α_169 i j) = 0 :=
   Finset.sum_eq_zero fun k _ => by
-    rw [α_169, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
+    rw [α_169, AddMonoidAlgebra.coeff_sub, sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
       ite_eq_right (single_ab_ne_diagMon i j k), ite_eq_right (single_ab_ne_diagMon j i k), sub_zero]
 
 theorem lam_β (i j N : ℕ) : lam N (β_169 i j) = 0 :=
   Finset.sum_eq_zero fun k _ => by
-    rw [β_169, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
+    rw [β_169, AddMonoidAlgebra.coeff_sub, sub_apply, coeff_diagMon_X_mul_X, coeff_diagMon_X_mul_X,
       ite_eq_right (single_cd_ne_diagMon i j k), ite_eq_right (single_cd_ne_diagMon j i k), sub_zero]
 
 /-! ### Homogeneity of the degree-`2` generators -/

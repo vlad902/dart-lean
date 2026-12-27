@@ -53,7 +53,7 @@ theorem T_101716 : P_70.left R ∧ P_98.right R → P_100.left R := by
     have hz : (∑ j ∈ (lift x).support, lift x j • j) = (0 : S) := by
       exact Finset.sum_eq_zero fun j _ => Subtype.ext (h j)
     exact hx (congrArg Subtype.val (hsum.symm.trans hz))
-  let f : S →ₗ[R] R := (Finsupp.lapply i).comp lift
+  let f : S →ₗ[R] R := (FunLike.evalLinearMap R (S →₀ R) i).comp lift
   have hpre (b : R) (hb : b * (x : R) ≠ 0) : ∃ a : R, a * (b * (x : R)) = x := by
     have hcb : (f x * b) * (x : R) ≠ 0 := by
       rw [mul_assoc]

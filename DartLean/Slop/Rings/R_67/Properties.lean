@@ -144,7 +144,7 @@ variable {prm : R_67.Param.{u}}
 
 /-- The rank-one idempotent `E₀₀` of `B = R_70F`. -/
 noncomputable def e00B (prm : R_67.Param.{u}) : R_70F prm :=
-  sterEquiv (F_67 prm) (rk (Finsupp.lapply 0) (e_70 0))
+  sterEquiv (F_67 prm) (rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0))
 
 theorem e00B_isGen : IsGen (e00B prm) := (isGen_rk _ _).map _
 
@@ -152,16 +152,16 @@ theorem e00B_mul_self : e00B prm * e00B prm = e00B prm := by
   rw [e00B, ← map_mul]
   congr 1
   refine Subtype.ext (LinearMap.ext fun v => ?_)
-  change ((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
-    (((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm)) v) = _
-  simp [e_70]
+  change ((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
+    (((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm)) v) = _
+  simp [e_70, FunLike.evalLinearMap_apply]
 
 theorem e00B_ne_zero : e00B prm ≠ 0 := by
   intro h
-  have h1 : rk (Finsupp.lapply 0) (e_70 0) = (0 : ↥(R_70sub (F_67 prm))) :=
+  have h1 : rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) = (0 : ↥(R_70sub (F_67 prm))) :=
     (sterEquiv (F_67 prm)).injective (by rw [map_zero]; exact h)
   have h2 := congrArg (fun x : ↥(R_70sub (F_67 prm)) => (x : E_70 (F_67 prm)) (e_70 0) 0) h1
-  simp [e_70] at h2
+  simp [e_70, FunLike.evalLinearMap_apply] at h2
 
 /-- `εᵢⱼ = e₀₀ E_{ij}`. -/
 noncomputable def eps (prm : R_67.Param.{u}) (i j : ℕ) : R_67 prm := mk (e00B prm) i j
@@ -284,16 +284,16 @@ theorem e00B_corner (b : R_70F prm) : ∃ t : F_67 prm, e00B prm * b * e00B prm 
         R70.toeplitz_70_algebraMap _⟩ := by
     refine Subtype.ext (LinearMap.ext fun v => Finsupp.ext fun i => ?_)
     change (diag _ v) i = (algebraMap (F_67 prm) (E_70 (F_67 prm)) _ v) i
-    rw [diag_apply, Module.algebraMap_end_apply, Finsupp.smul_apply, smul_eq_mul]
+    rw [diag_apply, Module.algebraMap_end_apply, smul_apply, smul_eq_mul]
   rw [hcF, e00B, ← RingEquiv.apply_symm_apply (sterEquiv (F_67 prm)) b, ← map_mul, ← map_mul,
     ← map_mul]
   congr 1
   refine Subtype.ext (LinearMap.ext fun v => ?_)
-  change ((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
-    ((b' : E_70 (F_67 prm)) (((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) :
+  change ((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
+    ((b' : E_70 (F_67 prm)) (((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) :
       E_70 (F_67 prm)) v)) = algebraMap (F_67 prm) (E_70 (F_67 prm)) _
-      (((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm)) v)
-  simp only [rk_apply, map_smul, Module.algebraMap_end_apply, Finsupp.lapply_apply, smul_smul]
+      (((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm)) v)
+  simp only [rk_apply, map_smul, Module.algebraMap_end_apply, FunLike.evalLinearMap_apply, smul_smul]
 
 theorem eps_corner (a : R_67 prm) : ∃ t : F_67 prm, eps prm 0 0 * a * eps prm 0 0 =
     kap t * eps prm 0 0 := by
@@ -421,13 +421,13 @@ variable {prm : R_67.Param.{u}}
 
 /-- The rank-one matrix unit `E_{k0}` of `B = R_70F`. -/
 noncomputable def Ek (prm : R_67.Param.{u}) (k : ℕ) : R_70F prm :=
-  sterEquiv (F_67 prm) (rk (Finsupp.lapply 0) (e_70 k))
+  sterEquiv (F_67 prm) (rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 k))
 
 theorem cF_eq (t : F_67 prm) : R_67.cF prm t = sterEquiv (F_67 prm)
     ⟨algebraMap (F_67 prm) (E_70 (F_67 prm)) t, R70.toeplitz_70_algebraMap _⟩ := by
   refine Subtype.ext (LinearMap.ext fun v => Finsupp.ext fun i => ?_)
   change (diag _ v) i = (algebraMap (F_67 prm) (E_70 (F_67 prm)) _ v) i
-  rw [diag_apply, Module.algebraMap_end_apply, Finsupp.smul_apply, smul_eq_mul]
+  rw [diag_apply, Module.algebraMap_end_apply, smul_apply, smul_eq_mul]
 
 /-- `c e₀₀ = ∑ₖ c_{k0} E_{k0}` in `B`. -/
 theorem mul_e00B (c : R_70F prm) :
@@ -495,10 +495,10 @@ theorem Θ_row (v : ℕ → F_67 prm) : Θ prm (eps prm 0 0 * mk (rowB v) 0 0) =
   rw [eps, mk_mul_mk]
   change entry (entry (muAt (e00B prm * rowB v) 0 0) 0 0).val 0 j = v j
   rw [entry_muAt, ite_eq_left rfl, ite_eq_left rfl]
-  change (((rk (Finsupp.lapply 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
+  change (((rk (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0) (e_70 0) : ↥(R_70sub (F_67 prm))) : E_70 (F_67 prm))
     (((rk (Finsupp.linearCombination (F_67 prm) v) (e_70 0) : ↥(R_70sub (F_67 prm))) :
       E_70 (F_67 prm)) (e_70 j))) 0 = v j
-  simp [e_70]
+  simp [e_70, FunLike.evalLinearMap_apply]
 
 theorem not_leftCS : ¬ LeftCS (eps prm 0 0) := by
   rintro ⟨S, hS, hspan⟩

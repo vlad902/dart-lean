@@ -351,7 +351,7 @@ theorem exists_hom_apply_not_mem {J : Ideal R_66} (hJ : Module.Projective R_66 J
   obtain ⟨sec, hsec⟩ := hJ.out
   set u : J := ⟨P * φ, hPφ⟩ with hu
   have hcoord : ∀ a : J, ∃ s : R_66, (sec u) a = P * s := fun a =>
-    hcon ((Finsupp.lapply a).comp sec)
+    hcon ((FunLike.evalLinearMap R_66 (J →₀ R_66) a).comp sec)
   choose cc hcc using hcoord
   have hcc0 : ∀ a : J, cc a ≠ 0 → a ∈ (sec u).support := by
     intro a ha
@@ -364,7 +364,7 @@ theorem exists_hom_apply_not_mem {J : Ideal R_66} (hJ : Module.Projective R_66 J
   set w : (J →₀ R_66) := Finsupp.onFinset (sec u).support cc hcc0 with hw
   have hzw : sec u = P • w := by
     ext a
-    rw [Finsupp.smul_apply, smul_eq_mul, hw, Finsupp.onFinset_apply, ← hcc a]
+    rw [smul_apply, smul_eq_mul, hw, Finsupp.onFinset_apply, ← hcc a]
   have h1 : Finsupp.linearCombination R_66 (id : J → J) (sec u) = u := hsec u
   rw [hzw, map_smul] at h1
   have h2 : P * ((Finsupp.linearCombination R_66 (id : J → J) w : J) : R_66) = P * φ :=

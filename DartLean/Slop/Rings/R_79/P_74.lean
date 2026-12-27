@@ -231,9 +231,9 @@ theorem key_support (q : R_79) (k : ℕ) {Z : List G} (hZ : Z ∈ (cf (q * e k))
     rw [e, smul_mul_assoc, cohnPres_79.mon_append, mul_assoc, mul_assoc, mul_assoc]
   rw [hq, cf_sum] at hZ
   have hZ' := Finsupp.mem_support_iff.1 hZ
-  rw [Finsupp.finsetSum_apply] at hZ'
+  rw [sum_apply] at hZ'
   obtain ⟨P, hP, hZP⟩ := Finset.exists_ne_zero_of_sum_ne_zero hZ'
-  rw [cf_zsmul, Finsupp.smul_apply] at hZP
+  rw [cf_zsmul, smul_apply] at hZP
   have hZP' : Z ∈ (cf (cohnPres_79.mon (P ++ a11 :: M k) * enum k *
       cohnPres_79.mon (X k))).support :=
     Finsupp.mem_support_iff.2 fun h0 => hZP (by rw [h0, smul_zero])
@@ -359,7 +359,8 @@ noncomputable def v0 : V := vec 1
 
 /-- The coefficient of the empty word. -/
 noncomputable def ψZ : NZ →ₗ[ℤ] ℚ :=
-  (Int.castAddHom ℚ).toIntLinearMap ∘ₗ (Finsupp.lapply []) ∘ₗ (CohnNF.Nsub 2 3).subtype
+  (Int.castAddHom ℚ).toIntLinearMap ∘ₗ FunLike.evalLinearMap ℤ (CohnNF.Mod 2 3) [] ∘ₗ
+    (CohnNF.Nsub 2 3).subtype
 
 theorem v0_ne_zero : v0 ≠ 0 := by
   intro h0
@@ -372,7 +373,7 @@ theorem v0_ne_zero : v0 ≠ 0 := by
     have hnot : [] ∉ (cf (q * e k)).support := fun h => by
       simpa using (key_support q k h).1
     simp only [ψZ, LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
-      Finsupp.lapply_apply]
+      FunLike.evalLinearMap_apply]
     have h0 := Finsupp.notMem_support_iff.1 hnot
     simp only [cf] at h0
     rw [h0]
@@ -380,7 +381,7 @@ theorem v0_ne_zero : v0 ≠ 0 := by
   have h1 := hle hmem
   rw [LinearMap.mem_ker, ι1, LinearMap.liftBaseChange_one_tmul] at h1
   simp only [ψZ, LinearMap.coe_comp, Function.comp_apply, Submodule.coe_subtype,
-    Finsupp.lapply_apply] at h1
+    FunLike.evalLinearMap_apply] at h1
   have : (cohnPres_79.ev (1 : R_79) : CohnNF.Mod 2 3) = Finsupp.single [] 1 := by
     simp [CohnPres.ev]
   rw [this] at h1

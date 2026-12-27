@@ -36,7 +36,7 @@ theorem jacobson_pow_three_ne_bot : Ring.jacobson R_157 ^ 3 ≠ ⊥ := by
     (fun i => (mem_jacobson_iff _).mpr (rho_gen i)) [0, 1, 2]
   rw [List.length, List.length, List.length, List.length, h, Submodule.mem_bot] at hmem
   have := coeff_genWord [0, 1, 2] (k := 0) (by norm_num)
-  rw [hmem, MonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
+  rw [hmem, MonoidAlgebra.coeff_zero, zero_apply] at this
   exact vecN_three_ne this.symm
 
 end R_157.Rad

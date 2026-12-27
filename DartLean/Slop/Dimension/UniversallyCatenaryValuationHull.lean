@@ -199,7 +199,7 @@ theorem relTrdeg_le_of_valuationHull [Algebra.FiniteType R A] [Algebra.IsIntegra
   have hcoef := (algebraicIndependent_mk_iff Q z).mp hind H hHQ i₀
   have hHi₀ : H.coeff i₀ = r (c i₀) := by
     rw [hH, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq', hi₀, ↓reduceIte]
+    simp only [MvPolynomial.coeff_monomial, Finset.sum_ite_eq, hi₀, ↓reduceIte]
   rw [hHi₀, hc₀, hQm] at hcoef
   apply hone
   have h1 := hr 1
@@ -232,13 +232,13 @@ theorem isCatenaryOrder_of_two_primes [Algebra.FiniteType R A] (m : Ideal R)
       P.asIdeal.comap f = ⊥ ∧ Q.asIdeal.comap f = m ∧ H P = 0 ∧ H Q = 1 := by
     intro P Q h
     have hPb : P.asIdeal.comap f = ⊥ := by
-      rcases hprime _ (Ideal.comap_isPrime f P.asIdeal) with h1 | h1
+      rcases hprime _ (Ideal.comap_isPrime P.asIdeal f) with h1 | h1
       · exact h1
-      · rcases hprime _ (Ideal.comap_isPrime f Q.asIdeal) with h2 | h2
+      · rcases hprime _ (Ideal.comap_isPrime Q.asIdeal f) with h2 | h2
         · exact absurd (h2 ▸ h) (by simp)
         · exact absurd (h1 ▸ h2 ▸ h) (lt_irrefl _)
     have hQm : Q.asIdeal.comap f = m := by
-      rcases hprime _ (Ideal.comap_isPrime f Q.asIdeal) with h2 | h2
+      rcases hprime _ (Ideal.comap_isPrime Q.asIdeal f) with h2 | h2
       · exact absurd (hPb ▸ h2 ▸ h) (lt_irrefl _)
       · exact h2
     have hQb : Q.asIdeal.comap f ≠ ⊥ := fun h' => (hPb ▸ h' ▸ h).ne rfl

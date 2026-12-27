@@ -232,12 +232,12 @@ theorem eq_const_mul_Zpow_of_common_divisor (prm : R_210.Param.{u}) {d : Frac pr
   subst he
   have h0 : e₁ 0 = 0 := by
     have hle := Finsupp.le_def.mp hle₂ 0
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hle
+    simp only [add_apply, Finsupp.single_apply] at hle
     simp at hle
     omega
   have h1 : e₁ 1 = 0 := by
     have hle := Finsupp.le_def.mp hle₁ 1
-    simp only [Finsupp.add_apply, Finsupp.single_apply] at hle
+    simp only [add_apply, Finsupp.single_apply] at hle
     simp at hle
     omega
   have hesingle : e₁ = Finsupp.single 2 (e₁ 2) := by

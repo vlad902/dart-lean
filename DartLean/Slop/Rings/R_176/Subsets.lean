@@ -61,24 +61,25 @@ theorem R_176_exists_ker {f : Module.End ℚ (ℕ →₀ ℚ)} (hf : f ∈ R_176
   let v : ℕ →₀ ℚ := ∑ c : Fin (i + 1), w c • Finsupp.single (c : ℕ) 1
   have hv : ∀ r, v r = ∑ c : Fin (i + 1), if (c : ℕ) = r then w c else 0 := by
     intro r
-    simp only [v, Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.single_apply,
+    simp only [v, sum_apply, smul_apply, Finsupp.single_apply,
       smul_eq_mul, mul_ite, mul_one, mul_zero]
+    exact Finset.sum_congr rfl fun c _ => by simp only [eq_comm]
   have hfv : ∀ r, f v r = ∑ c : Fin (i + 1), w c * entry f r c := by
     intro r
-    simp only [v, map_sum, map_smul, Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul,
+    simp only [v, map_sum, map_smul, sum_apply, smul_apply, smul_eq_mul,
       entry_def]
   refine ⟨v, ?_, ?_, ?_⟩
   · obtain ⟨c, hc⟩ := Function.ne_iff.mp hw
     intro h0
     apply hc
     have := hv c
-    rw [h0, Finsupp.coe_zero, Pi.zero_apply, Finset.sum_eq_single c] at this
+    rw [h0, FunLike.coe_zero, Pi.zero_apply, Finset.sum_eq_single c] at this
     · simpa using this.symm
     · intro d _ hd
       exact ite_eq_right_iff.mpr fun h => absurd (Fin.ext h) hd
     · simp
   · refine Finsupp.ext fun r => ?_
-    rw [hfv, Finsupp.coe_zero, Pi.zero_apply]
+    rw [hfv, FunLike.coe_zero, Pi.zero_apply]
     by_cases hr : r ≤ i
     · have := congrFun hAw ⟨r, Nat.lt_succ_of_le hr⟩
       simp only [Matrix.mulVec, dotProduct, A, Matrix.of_apply, Pi.zero_apply] at this
@@ -159,7 +160,7 @@ theorem R_176.toEnd_mul_of_row0 {x : R_176}
     rcases Nat.eq_zero_or_pos i with rfl | hi
     · simp [entry_def]
     · rw [show R_176.toEnd y (Finsupp.single 0 1) i = 0 from R_176Sub.column_apply_eq_zero y.property hi,
-        Finsupp.smul_apply, Finsupp.single_eq_of_ne (by omega), smul_zero]
+        smul_apply, Finsupp.single_eq_of_ne (by omega), smul_zero]
   rw [map_mul, mul_apply_eq_comp, LinearMap.smul_apply, hxv,
     show Finsupp.single 0 c = c • Finsupp.single (0 : ℕ) (1 : ℚ) by simp, map_smul, hy0,
     smul_comm]
@@ -188,8 +189,8 @@ theorem R_176_mem_socle_iff (x : R_176) :
     have h0 := congrArg (fun z : R_176 => R_176.toEnd z (Finsupp.single j 1) 0)
       (jacobson_mul_socle_eq_zero hJ hx)
     simp only [map_mul, mul_apply_eq_comp, R_176.toEnd_matrixUnit (Nat.zero_le i),
-      MatrixUnits.mu, rankOne_apply, map_zero, LinearMap.zero_apply, Finsupp.coe_zero,
-      Pi.zero_apply, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h0
+      MatrixUnits.mu, rankOne_apply, map_zero, LinearMap.zero_apply, FunLike.coe_zero,
+      Pi.zero_apply, smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h0
     rw [entry_def]
     exact h0
   · intro hx
@@ -335,10 +336,10 @@ theorem exists_connector {X Y : Module.End ℚ (ℕ →₀ ℚ)} (hX : StrictUpp
       omega
     · rw [hg_other c' (not_exists.mp h)]
       rfl
-  rw [hdec, map_add, map_add, Finsupp.add_apply, hrw, add_zero,
+  rw [hdec, map_add, map_add, add_apply, hrw, add_zero,
     show Finsupp.single (k n) (v (k n)) = v (k n) • Finsupp.single (k n) (1 : ℚ) by
       rw [Finsupp.smul_single_one],
-    map_smul, map_smul, Finsupp.smul_apply, hr_single, hg_k]
+    map_smul, map_smul, smul_apply, hr_single, hg_k]
   exact smul_ne_zero hvk (hfj (b n))
 
 end R_176
@@ -372,7 +373,7 @@ theorem R_176_mem_primeRadical_iff (x : R_176) :
       exact hri
     have h0 : (0 : R_176) ∉ N := fun ⟨_, h⟩ => by
       obtain ⟨i, -, j, hj⟩ := h 0
-      exact hj (by rw [map_zero, entry_def, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply])
+      exact hj (by rw [map_zero, entry_def, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply])
     obtain ⟨P, hP, hPN⟩ := exists_isPrimeIdeal_disjoint hN ⟨x, hdiag, hinf⟩ h0
     exact hPN x ⟨hdiag, hinf⟩ (mem_primeRadical.mp hx P hP)
   · rintro ⟨hstrict, n, hn⟩
@@ -393,7 +394,7 @@ theorem R_176_mem_primeRadical_iff (x : R_176) :
       have hv : R_176.SuppBelow v (N + 1) := fun i hi =>
         R_176.apply_eq_zero_of_mem_Vle hN (by omega)
       have := ha (N + 1) v hv i (by omega)
-      rw [map_zero, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply]
+      rw [map_zero, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply]
       exact this
     · intro m v hv i hi
       refine apply_eq_zero_of_forall _ v i fun j hj => ?_

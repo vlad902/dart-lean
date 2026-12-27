@@ -119,7 +119,7 @@ theorem mem_range_ι_iff (y : AdjoinRoot (f.map (algebraMap R K))) :
 theorem repr_mul_algebraMap (y : AdjoinRoot (f.map (algebraMap R K))) (w : K)
     (k : Fin f.natDegree) :
     (bK K hf).repr (y * algebraMap K _ w) k = (bK K hf).repr y k * w := by
-  rw [mul_comm, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [mul_comm, ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul, mul_comm]
 
 theorem repr_one (hd : 0 < f.natDegree) (k : Fin f.natDegree) :
     (bK K hf).repr 1 k = if (k : ℕ) = 0 then 1 else 0 := by
@@ -127,8 +127,8 @@ theorem repr_one (hd : 0 < f.natDegree) (k : Fin f.natDegree) :
     rw [bK_apply]; simp
   rw [h1, Module.Basis.repr_self, Finsupp.single_apply]
   by_cases hk : (k : ℕ) = 0
-  · rw [ite_eq_left (Fin.ext hk.symm), ite_eq_left hk]
-  · rw [ite_eq_right (fun h => hk (by rw [← h])), ite_eq_right hk]
+  · rw [ite_eq_left (Fin.ext hk), ite_eq_left hk]
+  · rw [ite_eq_right (fun h => hk (congrArg Fin.val h)), ite_eq_right hk]
 
 /-- The algebra structure `T' → K'` given by `ι`. -/
 @[instance_reducible]
@@ -146,7 +146,7 @@ theorem ι_injective [IsFractionRing R K] : Function.Injective (ι K f) := by
   intro x hx
   refine (bR hf).ext_elem fun k => ?_
   have := repr_ι (K := K) hf x k
-  rw [hx, map_zero, Finsupp.zero_apply, eq_comm] at this
+  rw [hx, map_zero, zero_apply, eq_comm] at this
   simpa using (IsFractionRing.injective R K) (this.trans (map_zero _).symm)
 
 include hf in
@@ -160,7 +160,7 @@ theorem colon_ext [IsFractionRing R K] [IsIntegrallyClosed R] (z : K) (s : ℕ) 
   obtain ⟨c, hc⟩ := (Submodule.mem_span_range_iff_exists_fun _).mp (hx l hl)
   have hrepr := congrArg (fun y => (bK K hf).repr y k) hc
   rw [← map_pow, repr_mul_algebraMap] at hrepr
-  rw [← hrepr, map_sum, Finsupp.finsetSum_apply]
+  rw [← hrepr, map_sum, sum_apply]
   refine Submodule.sum_mem _ fun i _ => ?_
   rw [Algebra.smul_def, algebraMap_ext_eq, ← map_pow, repr_mul_algebraMap, repr_ι,
     ← Algebra.smul_def]
@@ -190,7 +190,7 @@ theorem not_mem_range_inv [IsLocalRing R] (hd : 0 < f.natDegree) {z : K}
     have h2 : ι K f p - ι K f q * algebraMap K _ z = 1 := by
       rw [hq, map_mul]; linear_combination hp
     have := congrArg (fun y => (bK K hf).repr y k) h2
-    simp only [map_sub, Finsupp.sub_apply] at this
+    simp only [map_sub, sub_apply] at this
     rw [repr_mul_algebraMap, repr_ι, repr_ι, repr_one hf hd] at this
     rw [← this]; ring
   have hz0 : z ≠ 0 := by rintro rfl; exact hz ⟨0, by simp⟩
@@ -217,9 +217,9 @@ theorem not_mem_range_inv [IsLocalRing R] (hd : 0 < f.natDegree) {z : K}
     have hpq : p = ↑w⁻¹ * q := by rw [hq, ← hw, ← mul_assoc]; simp
     have hpm : ∀ j, (bR hf).repr p j ∈ IsLocalRing.maximalIdeal R := by
       intro j
-      rw [hpq, ← (bR hf).sum_repr q, Finset.mul_sum, map_sum, Finsupp.finsetSum_apply]
+      rw [hpq, ← (bR hf).sum_repr q, Finset.mul_sum, map_sum, sum_apply]
       refine Ideal.sum_mem _ fun k _ => ?_
-      rw [mul_smul_comm, map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [mul_smul_comm, map_smul, smul_apply, smul_eq_mul]
       exact Ideal.mul_mem_right _ _ (hqm k)
     have hp0 := hpm ⟨0, hd⟩
     have hunit : IsUnit ((bR hf).repr p ⟨0, hd⟩ - 1) := by
@@ -266,7 +266,7 @@ theorem coordMod_surjective (a : R) : Function.Surjective (coordMod hf a) := by
   refine ⟨∑ k, r k • bR hf k, funext fun k => ?_⟩
   simp only [coordMod, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply,
     Module.Basis.coord_apply, map_sum, map_smul, Module.Basis.repr_self, Finsupp.single_apply]
-  rw [Finset.sum_eq_single k (by intro b _ hb; simp [hb]) (by simp)]
+  rw [Finset.sum_eq_single k (by intro b _ hb; simp [Ne.symm hb]) (by simp)]
   rw [← hr k, Algebra.smul_def, ite_eq_left rfl]
   change _ * Ideal.Quotient.mk _ 1 = _
   rw [map_one, mul_one]; rfl
@@ -294,7 +294,7 @@ theorem ker_coordMod (a : R) :
     funext k
     simp only [coordMod, LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply,
       Module.Basis.coord_apply, Pi.zero_apply, Submodule.mkQ_apply]
-    rw [mul_comm, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul,
+    rw [mul_comm, ← Algebra.smul_def, map_smul, smul_apply, smul_eq_mul,
       Submodule.Quotient.mk_eq_zero]
     exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self a)
 

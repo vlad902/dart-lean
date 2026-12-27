@@ -148,8 +148,8 @@ theorem eAt_ne_zero {μ ν : R_188.Lam prm} (hμν : μ ≠ ν) (k : ℕ) : eAt 
   rw [hY, MonoidAlgebra.coeff_single_mul_apply, inv_one, one_mul, MonoidAlgebra.coeff_sub,
     MonoidAlgebra.coeff_sub, MonoidAlgebra.coeff_add] at h1
   simp only [u, MonoidAlgebra.single_mul_single, mul_one, MonoidAlgebra.one_def,
-    MonoidAlgebra.coeff_single, Finsupp.coe_sub, Finsupp.coe_add, Pi.add_apply, Pi.sub_apply,
-    Finsupp.single_apply, hne1, hne2, hne3, ite_true, ite_false] at h1
+    MonoidAlgebra.coeff_single, FunLike.coe_sub, FunLike.coe_add, Pi.add_apply, Pi.sub_apply,
+    Finsupp.single_apply, Ne.symm hne1, Ne.symm hne2, Ne.symm hne3, ite_true, ite_false] at h1
   norm_num at h1
 
 /-- Conjugation: `g · y = φ_{h(g)}(y) · g` for `y ∈ ℚA`. -/

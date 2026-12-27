@@ -341,7 +341,9 @@ noncomputable def pr1 : L prm →ₗ[F prm] F prm :=
 
 theorem pr1_pow {k : ℕ} (hk : k < q prm) : pr1 prm (bb prm ^ k) = if k = 1 then 1 else 0 := by
   rw [pr1, (pb prm).basis.coord_apply, repr_pow prm hk, Finsupp.single_apply]
-  simp only [Fin.ext_iff]
+  by_cases h : k = 1
+  · simp [h]
+  · simp [h, Ne.symm h]
 
 theorem finrank_L : Module.finrank (F prm) (L prm) = q prm := by
   rw [(pb prm).finrank, pb_dim]
@@ -361,7 +363,7 @@ theorem trace_pow {m : ℕ} (hm0 : 0 < m) (hmq : m < q prm) :
         (a prm) • bb prm ^ (m + (i : ℕ) - q prm) := by
       rw [Algebra.smul_def, ← bb_pow_q, ← pow_add]
       congr 1; omega
-    rw [hsplit, LinearEquiv.map_smul, repr_pow prm (by omega), Finsupp.smul_apply,
+    rw [hsplit, LinearEquiv.map_smul, repr_pow prm (by omega), smul_apply,
       Finsupp.single_apply, ite_eq_right, smul_zero]
     intro h; rw [Fin.ext_iff] at h; simp at h; omega
 

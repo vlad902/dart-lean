@@ -45,8 +45,9 @@ theorem socle_op_eq_span_normElt
     Ring.socle (MonoidAlgebra k G)ᵐᵒᵖ =
       Ideal.span ({MulOpposite.op (normElt k G)} : Set (MonoidAlgebra k G)ᵐᵒᵖ) := by
   rw [← socle_map (groupAlgebraOpRingEquiv k G), h, Ideal.map_span, Set.image_singleton]
-  norm_cast
-  rw [groupAlgebraOpRingEquiv_normElt]
+  exact congrArg (fun x => Ideal.span ({x} : Set (MonoidAlgebra k G)ᵐᵒᵖ))
+    (show (groupAlgebraOpRingEquiv k G : MonoidAlgebra k G →+* (MonoidAlgebra k G)ᵐᵒᵖ)
+      (normElt k G) = MulOpposite.op (normElt k G) from groupAlgebraOpRingEquiv_normElt k G)
 
 end GroupAlgebraNorm
 

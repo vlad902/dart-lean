@@ -78,7 +78,7 @@ theorem spec_coeff (α : K) (c : τ → K) (p : MvPolynomial (Option τ) K) :
   induction p using MvPolynomial.induction_on with
   | C r =>
     have h : (0 : Option τ →₀ ℕ) ≠ Finsupp.single none 1 := (Finsupp.single_ne_zero.mpr one_ne_zero).symm
-    simp [spec, MvPolynomial.coeff_C, Polynomial.coeff_C, h]
+    simp [spec, MvPolynomial.coeff_C, Polynomial.coeff_C]
   | add p q hp hq =>
     rw [map_add, Polynomial.coeff_add, Polynomial.coeff_add, hp.1, hp.2, hq.1, hq.2]
     exact ⟨by simp, by simp [mul_add]⟩
@@ -205,7 +205,7 @@ theorem base_good {β : Pol s} (ha₀ : a₀ ≠ 0) (hβ : β ∈ base a₀ s) :
     · simp [specAt, MvPolynomial.algebraMap_apply, Polynomial.mapAlg_eq_map]
     · have h : (0 : Option s →₀ ℕ) ≠ Finsupp.single none 1 :=
         (Finsupp.single_ne_zero.mpr one_ne_zero).symm
-      simp [MvPolynomial.algebraMap_apply, MvPolynomial.coeff_C, h]
+      simp [MvPolynomial.algebraMap_apply, MvPolynomial.coeff_C]
   | add x y _ _ hx hy =>
     refine ⟨fun i => ?_, ?_⟩
     · rw [map_add]; exact Subalgebra.add_mem _ (hx.1 i) (hy.1 i)

@@ -231,7 +231,7 @@ def checkedNegativeTags (propNames : Array Name) : MetaM (Std.HashSet Name) := d
     unless ← isDefEq (← inferType (← instZero e.name)) target do
       IO.eprintln s!"  skipped refutation {e.name}: its proof does not match the statement at universe 0"
       continue
-    let bad := (← collectAxioms e.name).filter (!stdAxioms.contains ·)
+    let bad ← importedBadAxioms e.name
     unless bad.isEmpty do
       IO.eprintln s!"  skipped refutation {e.name}: unsupported axioms {bad}"
       continue

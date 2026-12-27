@@ -210,7 +210,7 @@ theorem wd_mul (m n : Var_86 →₀ ℕ) : InC (wd m * wd n - wd (m + n)) := by
   have e : wd m * wd n - wd (m + n) = tv ^ (m none + n none) •
       (uM ^ (m u00) * (vM ^ (m v00) * uM ^ (n u00) - uM ^ (n u00) * vM ^ (m v00)) *
         vM ^ (n v00)) := by
-    simp only [wd, Finsupp.add_apply, pow_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
+    simp only [wd, add_apply, pow_add, Matrix.smul_mul, Matrix.mul_smul, smul_smul]
     rw [mul_comm (tv ^ n none), ← smul_sub]
     congr 1
     noncomm_ring

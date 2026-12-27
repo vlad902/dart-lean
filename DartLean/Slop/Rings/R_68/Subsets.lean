@@ -20,10 +20,10 @@ theorem R_68_mem_idempotents_iff (prm : R_68.Param) (x : R_68 prm) :
   constructor
   · intro h t
     have := congrArg (fun f : C(prm.X, ℝ) => f t) h
-    exact isIdempotentElem_iff_of_noZeroDivisors.mp (by simpa [IsIdempotentElem, ContinuousMap.mul_apply] using this)
+    exact isIdempotentElem_iff_of_noZeroDivisors.mp (by simpa [IsIdempotentElem, mul_apply] using this)
   · intro h
     refine ContinuousMap.ext fun t => ?_
-    simpa [ContinuousMap.mul_apply] using (isIdempotentElem_iff_of_noZeroDivisors.mpr (h t)).eq
+    simpa [mul_apply] using (isIdempotentElem_iff_of_noZeroDivisors.mpr (h t)).eq
 
 /-- `idempotents (R_68 prm)` as a set (`R_68_mem_idempotents_iff`). -/
 @[dart_ring_fact]
@@ -60,7 +60,7 @@ theorem R_68_mem_zeroDivisors_iff (prm : R_68.Param) (x : R_68 prm) :
     refine ⟨t, mem_interior.mpr ⟨{s | g s ≠ 0}, fun s hs => ?_,
       isOpen_ne_fun g.continuous continuous_const, ht⟩⟩
     have := congrArg (fun h : C(prm.X, ℝ) => h s) hgf
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply] at this
+    simp only [mul_apply, zero_apply] at this
     exact (mul_eq_zero.mp this).resolve_left hs
   · rintro ⟨t, ht⟩
     obtain ⟨C, hC, htC, hCU⟩ := prm.zeroDim.isOpen_iff.mp isOpen_interior t ht
@@ -68,7 +68,7 @@ theorem R_68_mem_zeroDivisors_iff (prm : R_68.Param) (x : R_68 prm) :
     refine ⟨g, fun h => ?_, ContinuousMap.ext fun s => ?_⟩
     · have := congrArg (fun h : C(prm.X, ℝ) => h t) h
       simp [g, Set.indicator_of_mem htC] at this
-    · simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply, g, ContinuousMap.coe_mk]
+    · simp only [mul_apply, zero_apply, g, ContinuousMap.coe_mk]
       by_cases hs : s ∈ C
       · have : s ∈ {t | f t = 0} := interior_subset (hCU hs)
         have : f s = 0 := this
@@ -136,14 +136,14 @@ theorem mem_socle_clopenIndicatorCM
       exact hg0 (ContinuousMap.ext h)
     have htU : t ∈ U := by
       by_contra htU
-      simp [e, smul_eq_mul, ContinuousMap.mul_apply, clopenIndicatorCM_apply,
+      simp [e, smul_eq_mul, mul_apply, clopenIndicatorCM_apply,
         Set.indicator_of_notMem htU] at ht
     have hrt : r t ≠ 0 := by
-      simpa [e, smul_eq_mul, ContinuousMap.mul_apply, clopenIndicatorCM_apply,
+      simpa [e, smul_eq_mul, mul_apply, clopenIndicatorCM_apply,
         Set.indicator_of_mem htU] using ht
     have heq : e = ContinuousMap.const X (r t)⁻¹ • (r • e) := by
       refine ContinuousMap.ext fun s => ?_
-      simp only [smul_eq_mul, ContinuousMap.mul_apply, ContinuousMap.const_apply, e,
+      simp only [smul_eq_mul, mul_apply, ContinuousMap.const_apply, e,
         clopenIndicatorCM_apply]
       by_cases hs : s ∈ U
       · rw [Set.indicator_of_mem hs, hU.apply_eq hb r hs htU]
@@ -172,7 +172,7 @@ noncomputable def clopenAtomIdeal (X : Type*) [TopologicalSpace X] : Ideal C(X, 
   smul_mem' := by
     rintro r f ⟨s, hs, hfs⟩
     refine ⟨s, hs, fun t ht => hfs t fun h => ht ?_⟩
-    simp [smul_eq_mul, ContinuousMap.mul_apply, h]
+    simp [smul_eq_mul, mul_apply, h]
 
 /-- **The socle of `C(X, ℝ)` for a space with a base of clopen sets**: the functions whose
 cozero set lies in a finite union of clopen atoms. -/
@@ -197,13 +197,13 @@ theorem mem_socle_continuousMap_iff_of_clopenBasis
       exact hg0 (ContinuousMap.ext h)
     have hgg0 : g * g ≠ 0 := fun h => by
       have := congrArg (fun k : C(X, ℝ) => k t₀) h
-      exact ht₀ (by simpa [ContinuousMap.mul_apply] using this)
+      exact ht₀ (by simpa [mul_apply] using this)
     obtain ⟨r, hr⟩ := Submodule.mem_span_singleton.mp
       ((hspan (g * g) (by simpa [smul_eq_mul] using N.smul_mem g hgN) hgg0).symm ▸ hgN)
     -- `g = r g²`, so `{g ≠ 0} = {r g = 1}` is clopen
     have hrg : ∀ t, g t ≠ 0 ↔ r t * g t = 1 := fun t => by
       have := congrArg (fun k : C(X, ℝ) => k t) hr
-      simp only [smul_eq_mul, ContinuousMap.mul_apply] at this
+      simp only [smul_eq_mul, mul_apply] at this
       constructor
       · intro ht
         have h2 : g t * (r t * g t - 1) = 0 := by linear_combination this
@@ -224,13 +224,13 @@ theorem mem_socle_continuousMap_iff_of_clopenBasis
     have hk0 : k ≠ 0 := fun h => by
       have := congrArg (fun k : C(X, ℝ) => k w) h
       exact hWV hw (by
-        simpa [k, ContinuousMap.mul_apply, clopenIndicatorCM_apply, Set.indicator_of_mem hw]
+        simpa [k, mul_apply, clopenIndicatorCM_apply, Set.indicator_of_mem hw]
           using this)
     obtain ⟨q, hq⟩ := Submodule.mem_span_singleton.mp
       ((hspan k (N.smul_mem _ hgN) hk0).symm ▸ hgN)
     have := congrArg (fun k : C(X, ℝ) => k t) hq
     by_contra htW
-    simp [k, smul_eq_mul, ContinuousMap.mul_apply, clopenIndicatorCM_apply,
+    simp [k, smul_eq_mul, mul_apply, clopenIndicatorCM_apply,
       Set.indicator_of_notMem htW] at this
     exact ht this.symm
   · rintro ⟨s, hs, hfs⟩
@@ -248,8 +248,8 @@ theorem mem_socle_continuousMap_iff_of_clopenBasis
       refine Submodule.add_mem _ (Submodule.smul_mem _ f (mem_socle_clopenIndicatorCM hb hU))
         (ih _ (fun V hV => hs V (Finset.mem_insert_of_mem hV)) fun t ht => ?_)
       have htU : t ∉ U := fun htU => ht (by
-        simp [ContinuousMap.mul_apply, clopenIndicatorCM_apply, Set.indicator_of_mem htU])
-      have hft : f t ≠ 0 := fun h => ht (by simp [ContinuousMap.mul_apply, h])
+        simp [mul_apply, clopenIndicatorCM_apply, Set.indicator_of_mem htU])
+      have hft : f t ≠ 0 := fun h => ht (by simp [mul_apply, h])
       obtain ⟨V, hV, htV⟩ := hfs t hft
       rcases Finset.mem_insert.mp hV with rfl | hV
       · exact (htU htV).elim

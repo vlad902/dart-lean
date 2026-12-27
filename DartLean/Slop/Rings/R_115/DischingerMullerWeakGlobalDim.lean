@@ -340,7 +340,7 @@ theorem p2_apply (u : ι → K) (g : (ℕ →₀ 𝒜) × (ℕ →₀ (ι → �
       + ∑ i, g.2.1 d i * ofS β (C (u i) * X) + (if d = 0 then g.2.2 * ofS β X else 0) := by
   obtain ⟨gr, gu, gz⟩ := g
   simp only [p2, relR, LinearMap.coprod_apply, LinearMap.sub_apply, LinearMap.id_apply,
-    LinearMap.comp_apply, Finsupp.add_apply, Finsupp.coe_sub, Pi.sub_apply,
+    LinearMap.comp_apply, add_apply, FunLike.coe_sub, Pi.sub_apply,
     Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply, LinearMap.toSpanSingleton_apply,
     smul_eq_mul, Finsupp.lsingle_apply, relU_apply]
   rcases d with _ | k
@@ -752,7 +752,7 @@ theorem not_isFlat (hα : Function.Injective α) (I : Type u) [Nonempty I] :
       MulOpposite.unop_zero, TrivSqZeroExt.fst_zero] at h'
     have h0 : (a 0 j).unop.fst = 0 := (mul_eq_zero.mp h').resolve_right X_ne_zero
     ext i : 1
-    rw [Finsupp.smul_apply, smul_E, h0]
+    rw [smul_apply, smul_E, h0]
     simp
   have hx := hxa 0
   simp only [Matrix.cons_val_fin_one, hzero, Finset.sum_const_zero] at hx

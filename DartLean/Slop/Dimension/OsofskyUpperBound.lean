@@ -285,7 +285,7 @@ theorem exists_span_eq_of_ideals {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
     K ⊓ (Finsupp.supported R R (Set.Iic i) : Submodule R (T →₀ R))
   have hmemKi : ∀ {i x}, x ∈ Ki i ↔ x ∈ K ∧ ∀ a, ¬ a ≤ i → x a = 0 := fun {i x} ↦
     and_congr Iff.rfl (Finsupp.mem_supported' R (s := Set.Iic i) x)
-  let pr : T → (T →₀ R) →ₗ[R] R := fun i ↦ Finsupp.lapply i
+  let pr : T → (T →₀ R) →ₗ[R] R := fun i ↦ FunLike.evalLinearMap R (T →₀ R) i
   have hpr : ∀ i x, pr i x = x i := fun _ _ ↦ rfl
   choose g hgcard hgspan using fun i ↦ hR ((Ki i).map (pr i))
   have hlift : ∀ i (r : g i), ∃ y ∈ Ki i, pr i y = r := fun i r ↦ by
@@ -324,10 +324,10 @@ theorem exists_span_eq_of_ideals {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ)
       have hy : ∀ a, ¬ a < i → y a = 0 := by
         intro a ha
         rcases eq_or_lt_of_le (not_lt.mp ha) with rfl | hlt
-        · rw [Finsupp.sub_apply, ← hwx, hpr, sub_self]
+        · rw [sub_apply, ← hwx, hpr, sub_self]
         · have h1 := hxs a (not_le.mpr hlt)
           have h2 := (hmemKi.mp hwKi).2 a (not_le.mpr hlt)
-          rw [Finsupp.sub_apply, h1, h2, sub_zero]
+          rw [sub_apply, h1, h2, sub_zero]
       have hyL : y ∈ Submodule.span R L := by
         rcases eq_or_ne y 0 with h0 | hne
         · rw [h0]; exact zero_mem _

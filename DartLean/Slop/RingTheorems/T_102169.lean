@@ -141,7 +141,11 @@ theorem finite_simple_over_schur (hfpf : P_79.right R) :
   let : Nontrivial S := IsSimpleModule.nontrivial R S
   have he : Nonempty ι := b.index_nonempty
   let i : ι := Classical.choice he
-  let B : Ideal Rᵐᵒᵖ := (LinearMap.ker (Finsupp.lapply i)).map (ev b)
+  let proj : (ι →₀ Hom S) →ₗ[Rᵐᵒᵖ] Hom S :=
+    { toFun := fun f => f i
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  let B : Ideal Rᵐᵒᵖ := (LinearMap.ker proj).map (ev b)
   have hcore (r : Rᵐᵒᵖ) (h : ∀ s, r * s ∈ B) : r = 0 := by
     obtain ⟨f, _, he⟩ := h 1
     have he' : (ev b f).unop = r.unop := by simpa using congrArg unop he

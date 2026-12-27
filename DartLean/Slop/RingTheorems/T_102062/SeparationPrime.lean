@@ -263,7 +263,7 @@ theorem isField_of_isLocalRing_away [IsDomain A] {x : A}
   let m := maximalIdeal A
   let f := algebraMap A B
   let Q : Ideal A := (maximalIdeal B).comap f
-  let : Q.IsPrime := Ideal.comap_isPrime f _
+  let : Q.IsPrime := Ideal.comap_isPrime (maximalIdeal B) f
   have hxQ : x ∉ Q := fun h =>
     (maximalIdeal.isMaximal B).ne_top ((maximalIdeal B).eq_top_of_isUnit_mem h
       (IsLocalization.Away.algebraMap_isUnit (S := B) x))
@@ -381,7 +381,7 @@ theorem separationPrime_ne_bot (hlc : IsLinearlyCompact R R)
     intro Q hQ
     let q := Ideal.Quotient.mk I
     let p := Q.comap q
-    let : p.IsPrime := Ideal.comap_isPrime q Q
+    let : p.IsPrime := Ideal.comap_isPrime Q q
     have hip : I ≤ p := fun y hy => by
       change Ideal.Quotient.mk I y ∈ Q
       rw [Ideal.Quotient.eq_zero_iff_mem.mpr hy]

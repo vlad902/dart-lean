@@ -325,7 +325,7 @@ theorem sum_projO191 (M : ℕ) (y : Y191 prm) :
     ∑ oc ∈ y.support.image (classI191 prm M), projO191 prm M oc y = y := by
   classical
   ext ω
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   simp only [projO191_apply]
   rw [Finset.sum_ite_eq]
   split_ifs with h
@@ -336,7 +336,7 @@ theorem projO191_eq_zero_of_small {M : ℕ} {c : Bool × List ℕ × ℕ} {y : Y
     (hy : y ∈ YS191 prm M) : projO191 prm M (some c) y = 0 := by
   ext ω
   rw [projO191_apply]
-  simp only [Finsupp.coe_zero, Pi.zero_apply]
+  simp only [FunLike.coe_zero, Pi.zero_apply]
   split_ifs with h
   · by_contra hne
     have hs := (Finsupp.mem_supported ℚ y).mp hy (Finsupp.mem_support_iff.mpr hne)
@@ -399,7 +399,7 @@ theorem projO191_single (M : ℕ) (oc : Option (Bool × List ℕ × ℕ)) (ω : 
   simp only [Finsupp.filter_apply, Finsupp.single_apply]
   by_cases h : ω = ω'
   · subst h; by_cases h2 : classI191 prm M ω = oc <;> simp [h2]
-  · by_cases h2 : classI191 prm M ω = oc <;> simp [h, h2]
+  · by_cases h2 : classI191 prm M ω = oc <;> simp [Ne.symm h, h2]
 
 /-- Projection of the image of a monomial operator whose block list already has a big letter. -/
 theorem projO191_monoY_of_big {M : ℕ} {i o : Bool} {V U : List ℕ} {P : ℕ}
@@ -441,17 +441,17 @@ theorem monoY191_apply_image {i o : Bool} {V : List ℕ} {l l' : GL190}
     (hl : appGL191 V l = some l') (d : Bool) (s : SIdx190 prm) (y : Y191 prm) :
     monoY191 prm i o V y (some (o, l', d, s)) = y (some (i, l, d, s)) := by
   classical
-  rw [monoY191, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [monoY191, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply]
   have hterm : ∀ ω, (y ω • monoW191 prm i o V ω) (some (o, l', d, s)) =
       if ω = some (i, l, d, s) then y ω else 0 := by
     intro ω
     rcases ω with _ | ⟨ε, m, d', s'⟩
     · simp [monoW191]
-    · simp only [monoW191, Finsupp.smul_apply, smul_eq_mul]
+    · simp only [monoW191, smul_apply, smul_eq_mul]
       by_cases hε : ε = i
       · subst hε
         rcases hm : appGL191 V m with _ | m'
-        · simp only [Option.elim_none, Finsupp.coe_zero, Pi.zero_apply, mul_zero, ite_true]
+        · simp only [Option.elim_none, FunLike.coe_zero, Pi.zero_apply, mul_zero, ite_true]
           split_ifs with he
           · simp only [Option.some.injEq, Prod.mk.injEq] at he
             obtain ⟨-, rfl, -, -⟩ := he
@@ -478,8 +478,8 @@ theorem monoY191_apply_image {i o : Bool} {V : List ℕ} {l l' : GL190}
               intro h
               simp only [Option.some.injEq, Prod.mk.injEq] at h
               exact he ⟨h.2.1, h.2.2.1, h.2.2.2⟩
-            simp [hne, hne2]
-      · simp only [hε, ite_false, Finsupp.coe_zero, Pi.zero_apply, mul_zero]
+            simp [Ne.symm hne, hne2]
+      · simp only [hε, ite_false, FunLike.coe_zero, Pi.zero_apply, mul_zero]
         split_ifs with he
         · simp only [Option.some.injEq, Prod.mk.injEq] at he; exact absurd he.1 hε
         · rfl
@@ -651,7 +651,7 @@ theorem sum_projO191_of_long {M : ℕ} (hM : 1 ≤ M) {s : ℕ} (hs : 2 ^ M + 2 
   classical
   rw [YL191, Finsupp.mem_supported] at hy
   ext ω
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   simp only [projO191_apply]
   by_cases hω : ω ∈ y.support
   · have hne := classI191_ne_none_of_long hM (le_trans hs (hy hω))

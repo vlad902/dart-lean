@@ -147,7 +147,7 @@ theorem exists_dualBasis_of_projective {P : Ideal A} [Module.Projective A P] (hP
   classical
   obtain ⟨s, hs⟩ := Module.projective_def.mp (inferInstance : Module.Projective A P)
   have hf : ∀ y : P, ∃ q : Q A, ∀ x : P, ι (s x y) = ι (x : A) * q := fun y =>
-    exists_mul_eq_of_linearMap (Finsupp.lapply y ∘ₗ s)
+    exists_mul_eq_of_linearMap (FunLike.evalLinearMap A (P →₀ A) y ∘ₗ s)
   choose qf hqf using hf
   obtain ⟨a, haP, ha⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hP
   set F := (s ⟨a, haP⟩).support
@@ -165,7 +165,7 @@ theorem exists_dualBasis_of_projective {P : Ideal A} [Module.Projective A P] (hP
   let e := F.equivFin
   refine ⟨F.card, fun k => ((e.symm k : P) : A), fun k => qf (e.symm k),
     fun k => (e.symm k).val.property,
-    fun k => mem_dual_of_linearMap (Finsupp.lapply (e.symm k : P) ∘ₗ s) (hqf (e.symm k : P)), ?_⟩
+    fun k => mem_dual_of_linearMap (FunLike.evalLinearMap A (P →₀ A) (e.symm k : P) ∘ₗ s) (hqf (e.symm k : P)), ?_⟩
   rw [← hsum, ← Finset.sum_coe_sort F]
   exact Fintype.sum_equiv e.symm _ _ (fun _ => rfl)
 

@@ -112,7 +112,7 @@ theorem hasFlatRoots : MinPrimeChain.HasFlatRoots C(X, ℝ) := by
   refine ⟨e.comp (f * f), fun y hy => ?_, fun n => ?_⟩
   · ext x
     have hx := congrArg (fun h : C(X, ℝ) => h x) hy
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply, ContinuousMap.comp_apply,
+    simp only [mul_apply, zero_apply, ContinuousMap.comp_apply,
       mul_eq_zero] at hx ⊢
     refine hx.imp (fun h => ?_) id
     change expNegInvGlue (f x * f x) = 0 at h
@@ -122,7 +122,7 @@ theorem hasFlatRoots : MinPrimeChain.HasFlatRoots C(X, ℝ) := by
     refine ⟨f ^ (n + 1) * u.comp (f * f), ?_⟩
     ext x
     change expNegInvGlue (f x * f x) = _
-    simp only [hu, ContinuousMap.mul_apply, ContinuousMap.pow_apply, ContinuousMap.comp_apply]
+    simp only [hu, mul_apply, pow_apply, ContinuousMap.comp_apply]
     ring
 
 /-- **`C(X, ℝ)` has infinite Krull dimension** as soon as some minimal prime lies strictly below

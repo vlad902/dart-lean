@@ -330,7 +330,10 @@ noncomputable def monomial (n : ℕ) (a : k) : DiffPoly d := Finsupp.single n a
 def coeff (f : DiffPoly d) (n : ℕ) : k := (show ℕ →₀ k from f) n
 
 @[simp] theorem coeff_monomial (n m : ℕ) (a : k) :
-    coeff d (monomial d n a) m = if n = m then a else 0 := Finsupp.single_apply
+    coeff d (monomial d n a) m = if n = m then a else 0 := by
+  classical
+  rw [coeff, monomial, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem monomial_injective (n : ℕ) : Function.Injective (monomial d n) :=
   Finsupp.single_injective n

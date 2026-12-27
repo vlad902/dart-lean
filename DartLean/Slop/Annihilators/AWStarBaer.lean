@@ -303,7 +303,7 @@ theorem exists_projection_eq_mul (hS : IsAWStarAlgebra S) {C : NonUnitalStarSuba
   have hfy : f * y = y * f := hAC f (haA σ₀) y hyC
   have hfy' : f * y' = y' * f := hAC f (haA σ₀) y' hy'C
   set h := c⁻¹ • (f * (y - y') * f)
-  have hnormf : ‖f‖ ≤ 1 := IsStarProjection.norm_le f (hproj σ₀)
+  have hnormf : ‖f‖ ≤ 1 := (hproj σ₀).norm_le
   have hh : ‖h‖ < 1 := by
     calc ‖h‖ ≤ ‖c⁻¹‖ * (‖f‖ * ‖y - y'‖ * ‖f‖) := by
           refine (norm_smul_le _ _).trans (mul_le_mul_of_nonneg_left ?_ (norm_nonneg _))

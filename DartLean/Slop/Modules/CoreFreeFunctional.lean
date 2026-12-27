@@ -127,7 +127,7 @@ theorem isRat_map {F : Subfield D} {a : W →ₗ[D] W} (ha : EntriesIn b F a) {w
     simp only [map_smul]
   rw [h1, map_finsuppSum, Finsupp.sum_apply]
   refine Subfield.sum_mem _ fun i _ => ?_
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul]
+  simp only [map_smul, smul_apply, smul_eq_mul]
   exact Subfield.mul_mem _ (hw i) (ha i j)
 
 variable (b) in
@@ -153,7 +153,7 @@ theorem emb_zero (F : Subfield D) : emb b F 0 = 0 :=
 theorem emb_single (F : Subfield D) (j : ι) (c : F) : emb b F (Finsupp.single j c) = (c : D) • b j :=
   b.repr.injective (by
     ext k
-    rw [repr_emb, map_smul, b.repr_self, Finsupp.smul_apply, smul_eq_mul]
+    rw [repr_emb, map_smul, b.repr_self, smul_apply, smul_eq_mul]
     by_cases h : j = k <;> simp [h])
 
 theorem isRat_basis (F : Subfield D) (i : ι) : IsRat b F (b i) := fun j => by
@@ -485,9 +485,9 @@ theorem exists_coreFree_functional_of_basis (b : Basis ι D W) (𝒜 : Set (W �
       exact Finset.sum_congr rfl fun i _ => by rw [hv' ⟨a, ha⟩ i]
     funext i
     have := congrArg (fun z => b.repr z i.val) hu0
-    simp only [repr_emb, map_zero, Finsupp.zero_apply] at this
+    simp only [repr_emb, map_zero, zero_apply] at this
     have h2 : u i.val = y i := by
-      simp only [u, Finset.sum_apply']
+      simp only [u, sum_apply]
       rw [Finset.sum_eq_single i]
       · simp
       · intro k _ hk

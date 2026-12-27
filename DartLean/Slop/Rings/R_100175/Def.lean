@@ -69,10 +69,10 @@ instance : Module A V where
     rw [smul_apply, smul_apply, smul_apply, Subring.coe_mul, Pi.mul_apply, mul_smul]
   smul_zero f := V_ext fun i => by rw [smul_apply, ofV_zero]; simp
   smul_add f x y := V_ext fun i => by
-    rw [smul_apply, ofV_add, ofV_add, Finsupp.add_apply, Finsupp.add_apply, smul_add, smul_apply,
+    rw [smul_apply, ofV_add, ofV_add, _root_.add_apply, _root_.add_apply, smul_add, smul_apply,
       smul_apply]
   add_smul f g x := V_ext fun i => by
-    rw [smul_apply, ofV_add, Finsupp.add_apply, smul_apply, smul_apply, Subring.coe_add,
+    rw [smul_apply, ofV_add, _root_.add_apply, smul_apply, smul_apply, Subring.coe_add,
       Pi.add_apply, add_smul]
   zero_smul x := V_ext fun i => by rw [smul_apply, ofV_zero]; simp
 
@@ -88,7 +88,7 @@ theorem smul_eq_of_two_torsion (f : A) {x : V} (hx : ∀ i, (2 : ℤ) • ofV x 
     f • x = ((f : ℕ → ℤ) 0) • x := V_ext fun i => by
   rw [smul_apply]
   change _ = ((f : ℕ → ℤ) 0 • ofV x) i
-  rw [Finsupp.smul_apply]
+  rw [_root_.smul_apply]
   have h : (2 : ℤ) ∣ (f : ℕ → ℤ) i - (f : ℕ → ℤ) 0 := by
     have := (ZMod.intCast_eq_intCast_iff_dvd_sub ((f : ℕ → ℤ) 0) ((f : ℕ → ℤ) i) 2).mp (f.property i).symm
     exact_mod_cast this
@@ -100,7 +100,7 @@ theorem smul_eq_of_two_torsion (f : A) {x : V} (hx : ∀ i, (2 : ℤ) • ofV x 
 def W : Submodule A V where
   carrier := {x | (∀ i, (2 : ℤ) • ofV x i = 0) ∧ tot x = 0}
   add_mem' {x y} hx hy := ⟨fun i => by
-    rw [ofV_add, Finsupp.add_apply, smul_add, hx.1 i, hy.1 i, add_zero], by
+    rw [ofV_add, _root_.add_apply, smul_add, hx.1 i, hy.1 i, add_zero], by
     rw [map_add, hx.2, hy.2, add_zero]⟩
   zero_mem' := ⟨fun i => by rw [ofV_zero]; simp, map_zero _⟩
   smul_mem' f x hx := by
@@ -123,7 +123,7 @@ def m₀ : E := ι 0 (e 1)
 theorem ι_e_one (i : ℕ) : ι i (e 1) = m₀ := by
   rw [m₀, ι, ι, Submodule.Quotient.eq]
   refine ⟨fun j => ?_, ?_⟩
-  · rw [ofV_sub, ofV_toV, ofV_toV, Finsupp.sub_apply, smul_sub, Finsupp.single_apply, Finsupp.single_apply]
+  · rw [ofV_sub, ofV_toV, ofV_toV, _root_.sub_apply, smul_sub, Finsupp.single_apply, Finsupp.single_apply]
     split_ifs <;> simp [two_smul_e_one]
   · rw [map_sub, tot_single, tot_single, sub_self]
 
@@ -143,11 +143,7 @@ theorem v_smul_single (i : ℕ) (n : ℤ) (x : V) :
   rw [smul_apply, ofV_toV, Finsupp.single_apply]
   change (Pi.single i (n * 2) : ℕ → ℤ) j • _ = _
   rw [Pi.single_apply]
-  split_ifs with h h' h'
-  · subst h; rfl
-  · exact absurd h.symm h'
-  · exact absurd h'.symm h
-  · exact zero_smul _ _
+  by_cases h : j = i <;> simp [h]
 
 /-- Every nonzero element of `E` has an `A`-multiple equal to `m₀`. -/
 theorem exists_smul_eq_m₀ {m : E} (hm : m ≠ 0) : ∃ r : A, r • m = m₀ := by
@@ -161,13 +157,13 @@ theorem exists_smul_eq_m₀ {m : E} (hm : m ≠ 0) : ∃ r : A, r • m = m₀ :
       rw [← map_zsmul]
       have : (2 : ℤ) • x = 0 := V_ext fun i => by
         change ((2 : ℤ) • ofV x) i = 0
-        rw [Finsupp.smul_apply]; exact htor i
+        rw [_root_.smul_apply]; exact htor i
       rw [this, map_zero]
     have hte : tot x = e 1 := (DartLean.R_100173.two_smul_eq_zero h2).resolve_left htot
     refine ⟨1, ?_⟩
     rw [one_smul, m₀, ι, Submodule.Quotient.eq]
     refine ⟨fun j => ?_, ?_⟩
-    · rw [ofV_sub, ofV_toV, Finsupp.sub_apply, smul_sub, htor j, Finsupp.single_apply]
+    · rw [ofV_sub, ofV_toV, _root_.sub_apply, smul_sub, htor j, Finsupp.single_apply]
       split_ifs <;> simp [two_smul_e_one]
     · rw [map_sub, tot_single, hte, sub_self]
   · obtain ⟨i, hi⟩ := not_forall.mp htor

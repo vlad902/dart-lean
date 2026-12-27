@@ -56,7 +56,7 @@ theorem prec_of_eq_mul (hφ : Function.Injective (φ : R →+* R))
   rw [← hab] at hdeg
   unfold Prec
   rcases Nat.eq_zero_or_pos (natDegree b) with hb' | hb'
-  · rw [Prod.lex_def]
+  · rw [Prod.lex_iff]
     right
     refine ⟨by simp only; omega, leadingCoeff_ne_zero ha', ?_⟩
     have hbC := eq_C_of_natDegree_eq_zero hb'
@@ -67,7 +67,7 @@ theorem prec_of_eq_mul (hφ : Function.Injective (φ : R →+* R))
       exact (isUnit_of_mul_isUnit_right hu).map (CRingHom : R →+* SkewPolynomial R)
     · simp only
       rw [hab, leadingCoeff_mul hφ ha' hb0]
-  · rw [Prod.lex_def]
+  · rw [Prod.lex_iff]
     left
     simp only
     omega

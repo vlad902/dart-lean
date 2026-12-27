@@ -43,11 +43,14 @@ open MulOpposite
 
 namespace R_93
 
+theorem coordElt_eq_eval (i : ℕ) :
+    coordElt i = rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i 1) := rfl
+
 /-- A rank-one element factors through the coordinate idempotent `e₀`. -/
 theorem rankOneElt_eq_mul_coordElt_mul (ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) (w : ℕ →₀ ℚ) :
     rankOneElt ψ w =
-      rankOneElt (Finsupp.lapply 0) w * coordElt 0 * rankOneElt ψ (Finsupp.single 0 1) := by
-  rw [coordElt_eq, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
+      rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) w * coordElt 0 * rankOneElt ψ (Finsupp.single 0 1) := by
+  rw [coordElt_eq_eval, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
   simp
 
 theorem exists_toEnd_ne_zero {b : R_93} (hb : b ≠ 0) :
@@ -81,24 +84,24 @@ theorem exists_mul_mul_eq_coordElt {b : R_93} (hb : b ≠ 0) :
   set v := R_93.toEnd b (Finsupp.single i 1)
   obtain ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
     by_contra hno; push Not at hno; exact hi (Finsupp.ext hno)
-  refine ⟨rankOneElt ((v k)⁻¹ • Finsupp.lapply k) (Finsupp.single 0 1),
-    rankOneElt (Finsupp.lapply 0) (Finsupp.single i 1), ?_⟩
-  rw [mul_assoc, mul_rankOneElt, rankOneElt_mul_rankOneElt, coordElt_eq]
+  refine ⟨rankOneElt ((v k)⁻¹ • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) k) (Finsupp.single 0 1),
+    rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (Finsupp.single i 1), ?_⟩
+  rw [mul_assoc, mul_rankOneElt, rankOneElt_mul_rankOneElt, coordElt_eq_eval]
   congr 1
   simp [v, inv_mul_cancel₀ hk]
 
 theorem rankOneElt_lapply_ne_zero {i : ℕ} {w : ℕ →₀ ℚ} (hw : w ≠ 0) :
-    rankOneElt (Finsupp.lapply i) w ≠ 0 := by
+    rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w ≠ 0 := by
   intro h
   have := congrArg (fun x : R_93 => R_93.toEnd x (Finsupp.single i 1)) h
-  simp only [toEnd_rankOneElt, LinearMap.smulRight_apply, Finsupp.lapply_apply,
+  simp only [toEnd_rankOneElt, LinearMap.smulRight_apply, FunLike.evalLinearMap_apply,
     Finsupp.single_eq_same, one_smul, map_zero, LinearMap.zero_apply] at this
   exact hw this
 
 /-- A nonzero `b` survives right multiplication by some coordinate idempotent. -/
 theorem exists_mul_coordElt_ne_zero {b : R_93} (hb : b ≠ 0) : ∃ i, b * coordElt i ≠ 0 := by
   obtain ⟨i, hi⟩ := exists_toEnd_ne_zero hb
-  exact ⟨i, by rw [coordElt_eq, mul_rankOneElt]; exact rankOneElt_lapply_ne_zero hi⟩
+  exact ⟨i, by rw [coordElt_eq_eval, mul_rankOneElt]; exact rankOneElt_lapply_ne_zero hi⟩
 
 end R_93
 
@@ -397,7 +400,7 @@ theorem op_mem_span_of_mem_iSup_rIdeal {ι : Type*} {S : Set R_142} (g : ι → 
 /-- `(1 ⊗ eⱼ) a ∉ C ⊗ C` gives `u` with `(1 ⊗ eⱼ) a u ≡ 1 ⊗ eⱼ` modulo `C ⊗ C`. -/
 theorem exists_Qelt_mul_mul_sub (j : ℕ) {a : R_142} (ha : ¬ IsBot (DartLean.R_142.gElt j * a)) :
     ∃ u, IsBot (DartLean.R_142.gElt j * a * u - DartLean.R_142.gElt j) := by
-  set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (Finsupp.lapply j) ∘ₗ R_93.toEnd (counit' a)
+  set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) ∘ₗ R_93.toEnd (counit' a)
   set y : R_142 := tp 1 (R_93.rankOneElt ψ (Finsupp.single j 1))
   have hxy : IsBot (DartLean.R_142.gElt j * a - y) := by
     have h := Qelt_mul_sub_mem_Jr j a
@@ -409,13 +412,13 @@ theorem exists_Qelt_mul_mul_sub (j : ℕ) {a : R_142} (ha : ¬ IsBot (DartLean.R
     rw [hy0, sub_zero] at hxy
     exact ha hxy
   obtain ⟨w, hw⟩ := exists_apply_eq_one hψ0
-  refine ⟨tp 1 (R_93.rankOneElt (Finsupp.lapply j) w), ?_⟩
-  have hyu : y * tp 1 (R_93.rankOneElt (Finsupp.lapply j) w) = DartLean.R_142.gElt j := by
+  refine ⟨tp 1 (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w), ?_⟩
+  have hyu : y * tp 1 (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w) = DartLean.R_142.gElt j := by
     simp only [y]
-    rw [tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul, ← R_93.coordElt_eq,
+    rw [tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul, ← R_93.coordElt_eq_eval,
       Qelt_eq_tp]
-  have e : DartLean.R_142.gElt j * a * tp 1 (R_93.rankOneElt (Finsupp.lapply j) w) - DartLean.R_142.gElt j =
-      (DartLean.R_142.gElt j * a - y) * tp 1 (R_93.rankOneElt (Finsupp.lapply j) w) := by rw [sub_mul, hyu]
+  have e : DartLean.R_142.gElt j * a * tp 1 (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w) - DartLean.R_142.gElt j =
+      (DartLean.R_142.gElt j * a - y) * tp 1 (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) w) := by rw [sub_mul, hyu]
   rw [e]
   exact isBot_mul_right hxy _
 
@@ -448,7 +451,7 @@ theorem Q'elt_mul_sub_isBot (i : ℕ) (a : R_142) :
 
 theorem exists_Q'elt_mul_mul_sub (i : ℕ) {a : R_142} (ha : ¬ IsBot (Q'elt i * a)) :
     ∃ u, IsBot (Q'elt i * a * u - Q'elt i) := by
-  set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (Finsupp.lapply i) ∘ₗ R_93.toEnd (R_142.counit a)
+  set ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) ∘ₗ R_93.toEnd (R_142.counit a)
   set y : R_142 := tp (R_93.rankOneElt ψ (Finsupp.single i 1)) 1
   have hxy : IsBot (Q'elt i * a - y) := by
     have h := Q'elt_mul_sub_isBot i a
@@ -459,13 +462,13 @@ theorem exists_Q'elt_mul_mul_sub (i : ℕ) {a : R_142} (ha : ¬ IsBot (Q'elt i *
     rw [hy0, sub_zero] at hxy
     exact ha hxy
   obtain ⟨w, hw⟩ := exists_apply_eq_one hψ0
-  refine ⟨tp (R_93.rankOneElt (Finsupp.lapply i) w) 1, ?_⟩
-  have hyu : y * tp (R_93.rankOneElt (Finsupp.lapply i) w) 1 = Q'elt i := by
+  refine ⟨tp (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w) 1, ?_⟩
+  have hyu : y * tp (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w) 1 = Q'elt i := by
     simp only [y]
-    rw [tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul, ← R_93.coordElt_eq,
+    rw [tp_mul_tp, one_mul, R_93.rankOneElt_mul_rankOneElt, hw, one_smul, ← R_93.coordElt_eq_eval,
       Q'elt_eq_tp]
-  have e : Q'elt i * a * tp (R_93.rankOneElt (Finsupp.lapply i) w) 1 - Q'elt i =
-      (Q'elt i * a - y) * tp (R_93.rankOneElt (Finsupp.lapply i) w) 1 := by rw [sub_mul, hyu]
+  have e : Q'elt i * a * tp (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w) 1 - Q'elt i =
+      (Q'elt i * a - y) * tp (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w) 1 := by rw [sub_mul, hyu]
   rw [e]
   exact isBot_mul_right hxy _
 
@@ -831,9 +834,9 @@ theorem toEndVV_tp (a b : R_93) (v w : ℕ →₀ ℚ) :
 theorem single_tmul_single_ne_zero : (Finsupp.single 0 (1 : ℚ) ⊗ₜ[ℚ] Finsupp.single 0 (1 : ℚ) :
     VV) ≠ 0 := by
   intro h
-  have := congrArg (TensorProduct.lift ((LinearMap.mul ℚ ℚ).compl₁₂ (Finsupp.lapply 0)
-    (Finsupp.lapply 0))) h
-  simp at this
+  have := congrArg (TensorProduct.lift ((LinearMap.mul ℚ ℚ).compl₁₂ (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0)
+    (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0))) h
+  simp [FunLike.evalLinearMap_apply] at this
 
 /-- **The representation is faithful**: a nonzero `x` is moved onto `e₀ ⊗ e₀`, which does not
 kill `e₀ ⊗ e₀`. -/

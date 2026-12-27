@@ -76,7 +76,7 @@ theorem not_projective [∀ i, Nontrivial (R i)] : ¬ Module.Projective (∀ i, 
       · subst hk; simp [e, hx]
       · simp [e, hk]
     have h := congrArg (fun f => (f (J i) : ∀ i, R i) i) (s.map_smul (Pi.single i 1 : ∀ i, R i) x)
-    simp only [hex, Finsupp.smul_apply, smul_eq_mul, Pi.mul_apply, Pi.single_eq_same,
+    simp only [hex, smul_apply, smul_eq_mul, Pi.mul_apply, Pi.single_eq_same,
       one_mul] at h
     rw [← h]
     exact hJ1 i

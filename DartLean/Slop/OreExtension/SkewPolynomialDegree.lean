@@ -343,7 +343,7 @@ theorem coeff_C_mul (c : R) (p : SkewPolynomial R) (n : ℕ) :
 omit [MulSemiringAction (Multiplicative ℕ) R] in
 theorem coeff_smul (c : R) (p : SkewPolynomial R) (n : ℕ) :
     coeff (c • p) n = c • coeff p n := by
-  simp only [coeff, SkewMonoidAlgebra.coeff_smul, Finsupp.smul_apply]
+  simp only [coeff, SkewMonoidAlgebra.coeff_smul, smul_apply]
 
 /-- The left `R`-module structure on `SkewPolynomial R` is literally left multiplication by a
 constant. -/
@@ -407,7 +407,7 @@ theorem coeff_toPoly_of_le {n : ℕ} (v : Fin (n + 1) → R) {m : ℕ} (hm : m �
   · intro i _ hi
     rw [coeff_monomial, ite_eq_right]
     intro h
-    apply hi; ext; exact h
+    apply hi; ext; exact h.symm
   · intro h
     exact absurd (Finset.mem_univ _) h
 

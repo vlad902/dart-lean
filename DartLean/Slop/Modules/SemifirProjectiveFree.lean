@@ -210,7 +210,7 @@ theorem free_of_fg_of_basis (hfree : ∀ I : Ideal R, I.FG → Module.Free R I) 
     simp only [ZeroMemClass.coe_zero]
     apply b.repr.injective
     ext i
-    simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [map_zero, FunLike.coe_zero, Pi.zero_apply]
     by_cases hi : i ∈ s
     · exact congrFun hx ⟨i, hi⟩
     · by_contra h
@@ -271,7 +271,7 @@ theorem proj_eq_zero {U : Set ι} {m : M} (hm : m ∈ spanB b Uᶜ) : proj b U m
   classical
   apply b.ext_elem
   intro i
-  rw [repr_proj, map_zero, Finsupp.zero_apply]
+  rw [repr_proj, map_zero, zero_apply]
   split_ifs with hi
   · exact (mem_spanB b).mp hm i (by simpa using hi)
   · rfl
@@ -287,7 +287,7 @@ theorem proj_add_proj_compl (U : Set ι) (m : M) : proj b U m + proj b Uᶜ m = 
   classical
   apply b.ext_elem
   intro i
-  rw [map_add, Finsupp.add_apply, repr_proj, repr_proj]
+  rw [map_add, add_apply, repr_proj, repr_proj]
   by_cases hi : i ∈ U <;> simp [hi]
 
 theorem proj_mem_inter {U V : Set ι} {m : M} (hm : m ∈ spanB b V) :

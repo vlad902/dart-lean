@@ -311,12 +311,12 @@ theorem restr_mul_emb_of_ne {x y : ℕ → K} (hxy : x ≠ y) :
   refine ⟨m₀ + 1, fun n hn => ?_⟩
   ext m
   simp only [restr, emb, mul_apply_eq_comp, lmapDomain_apply, mapDomain_single, lcomapDomain,
-    LinearMap.coe_mk, AddHom.coe_mk, comapDomain_apply, single_apply, coe_zero, Pi.zero_apply]
+    LinearMap.coe_mk, AddHom.coe_mk, comapDomain_apply, single_apply, FunLike.coe_zero, Pi.zero_apply]
   refine ite_eq_right fun h => ?_
   have hl := ncode_injective h
-  have hmn : n = m := by simpa [length_pre] using congrArg List.length hl
+  have hmn : m = n := by simpa [length_pre] using congrArg List.length hl
   subst hmn
-  exact hm₀ (eq_of_pre_eq hl.symm (by omega))
+  exact hm₀ (eq_of_pre_eq hl (by omega))
 
 open Classical in
 theorem mk_restr_mul_emb (x y : ℕ → K) :

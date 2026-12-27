@@ -40,7 +40,7 @@ theorem mem_VS (prm : R_190.Param) {K : ℕ} {w : W190 prm} : w ∈ VS prm K ↔
   Finsupp.mem_supported' _ _
 
 theorem smul_mem_VS {K : ℕ} (e : RatFunc ℚ) {w : W190 prm} (hw : w ∈ VS prm K) : e • w ∈ VS prm K :=
-  (mem_VS prm).mpr fun i hi => by rw [Finsupp.smul_apply, (mem_VS prm).mp hw i hi, smul_zero]
+  (mem_VS prm).mpr fun i hi => by rw [smul_apply, (mem_VS prm).mp hw i hi, smul_zero]
 
 theorem single_mem_VS {K : ℕ} {i : Idx190 prm} (hi : i ∈ Small prm K) (c : RatFunc ℚ) :
     Finsupp.single i c ∈ VS prm K :=
@@ -322,7 +322,7 @@ theorem reduce_left {y : (R_190 prm)} (hy : augQ_190 prm y = 0) (K₀ : ℕ) {ε
       · rcases List.mem_cons.mp hj with rfl | hj
         · omega
         · exact hm j hj
-      rw [hw, Finsupp.coe_finsetSum, Finset.sum_apply,
+      rw [hw, FunLike.coe_sum, Finset.sum_apply,
         Finset.sum_eq_single_of_mem (some (true, m, d, t)) hi₀mem hother,
         betaOp_coeff_190 prm hNpos _ hgN, hgv, muS_190_basis_self, map_one, one_mul,
         consW190_coeff_eq_190]

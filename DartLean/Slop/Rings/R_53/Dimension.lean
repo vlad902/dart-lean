@@ -55,10 +55,10 @@ theorem dvd_prod_primeFactors_pow_iff {n m : ℕ} (hn : n ≠ 0) :
     have h2 := (hp'.pow_dvd_iff_le_factorization (pow_ne_zero m hrad)).mp h1
     rw [Nat.factorization_pow, Nat.factorization_prod
       (fun q hq => (Nat.prime_of_mem_primeFactors hq).ne_zero)] at h2
-    simp only [Finsupp.smul_apply, Finsupp.coe_finsetSum, Finset.sum_apply, smul_eq_mul] at h2
+    simp only [smul_apply, FunLike.coe_sum, Finset.sum_apply, smul_eq_mul] at h2
     rw [Finset.sum_eq_single p (fun q hq hqp => by
         rw [(Nat.prime_of_mem_primeFactors hq).factorization, Finsupp.single_apply,
-          ite_eq_right hqp])
+          ite_eq_right (Ne.symm hqp)])
       (fun h => absurd hp h), hp'.factorization_self, mul_one] at h2
     exact h2
   · intro h

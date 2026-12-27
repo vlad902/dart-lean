@@ -23,7 +23,7 @@ def Tp (i : ℕ) : Subalgebra ℚ T131sub where
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul _ _ hm')
     have h1 := hf a ha
     have h2 := hg b hb
-    simp only [Finsupp.add_apply, h1, h2]
+    simp only [add_apply, h1, h2]
   add_mem' := by
     intro f g hf hg m hm
     have hm' : m ∈ ((f : MvPolynomial ℕ ℚ) + (g : MvPolynomial ℕ ℚ)).support := by
@@ -36,7 +36,7 @@ def Tp (i : ℕ) : Subalgebra ℚ T131sub where
     have hm' : m ∈ (MvPolynomial.C r : MvPolynomial ℕ ℚ).support := by
       simpa [MvPolynomial.algebraMap_eq] using hm
     rw [MvPolynomial.mem_support_iff, MvPolynomial.coeff_C] at hm'
-    have hm0 : m = 0 := by by_contra h; simp [Ne.symm h] at hm'
+    have hm0 : m = 0 := by by_contra h; simp [h] at hm'
     simp [hm0]
 
 theorem mem_Tp {i : ℕ} {f : T131sub} :

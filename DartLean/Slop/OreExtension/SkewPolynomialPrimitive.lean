@@ -67,9 +67,6 @@ theorem coeff_X_mul_zero (f : SkewPolynomial R) : coeff (X * f) 0 = 0 := by
 
 theorem coeff_X_pow (d n : ℕ) : coeff (X ^ d : SkewPolynomial R) n = if n = d then 1 else 0 := by
   rw [← monomial_one_right_eq_X_pow, coeff_monomial]
-  by_cases h : n = d
-  · subst h; simp
-  · rw [ite_eq_right (Ne.symm h), ite_eq_right h]
 
 variable {D : Type*} [DivisionRing D] [MulSemiringAction (Multiplicative ℕ) D]
 

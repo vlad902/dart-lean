@@ -44,21 +44,21 @@ theorem ev_mul_coeff {y x : R_112} {w₀ w₁ : Word}
     (huniq : ∀ p ∈ (ev y).support, ∀ q ∈ (ev x).support, p ++ q = w₀ ++ w₁ → p = w₀)
     (hred : Reduced (w₀ ++ w₁)) :
     ev (y * x) (w₀ ++ w₁) = (ev y) w₀ * (ev x) w₁ := by
-  rw [ev_mul, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [ev_mul, Finsupp.sum, sum_apply]
   have hterm : ∀ p ∈ (ev y).support,
       ((ev y) p • repV (mon p) (ev x)) (w₀ ++ w₁)
         = ∑ q ∈ (ev x).support,
             (if p ++ q = w₀ ++ w₁ then (ev y) p * (ev x) q else 0) := by
     intro p hp
-    rw [repV_mon_ev p (reduced_of_mem_support_ev hp), Finsupp.smul_apply, Finsupp.sum,
-      Finsupp.finsetSum_apply, smul_eq_mul, Finset.mul_sum]
+    rw [repV_mon_ev p (reduced_of_mem_support_ev hp), smul_apply, Finsupp.sum,
+      sum_apply, smul_eq_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun q hq => ?_
     by_cases hpq : p ++ q = w₀ ++ w₁
     · have hr : Reduced (p ++ q) := by rw [hpq]; exact hred
-      rw [ite_eq_left hr, Finsupp.single_apply, ite_eq_left hpq, ite_eq_left hpq]
+      rw [ite_eq_left hr, Finsupp.single_apply, ite_eq_left hpq, ite_eq_left hpq.symm]
     · rw [ite_eq_right hpq]
       split_ifs with hr
-      · rw [Finsupp.single_apply, ite_eq_right hpq, mul_zero]
+      · rw [Finsupp.single_apply, ite_eq_right (fun h => hpq h.symm), mul_zero]
       · simp
   rw [Finset.sum_congr rfl hterm]
   by_cases hw₀ : w₀ ∈ (ev y).support
@@ -240,7 +240,7 @@ theorem mem_support_ch {i : Fin 2} {y : R_112} {w : Word} (hw : w ∈ (ev (ch i 
     conv_lhs => rw [← Finsupp.sum_single (ev y)]
     rw [map_finsuppSum]
     exact Finsupp.sum_congr fun q _ => chop_single i q _
-  rw [hexp, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [hexp, Finsupp.sum, sum_apply]
   refine Finset.sum_eq_zero fun p hp => ?_
   by_cases hh : HeadIs i p
   · rw [ite_eq_left hh]
@@ -248,7 +248,7 @@ theorem mem_support_ch {i : Fin 2} {y : R_112} {w : Word} (hw : w ∈ (ev (ch i 
     rw [Finsupp.single_apply]
     refine ite_eq_right fun hc' => ?_
     rw [List.tail_cons] at hc'
-    rw [hc'] at hp
+    rw [← hc'] at hp
     exact (Finsupp.mem_support_iff.mp hp) hc
   · rw [ite_eq_right hh]; rfl
 
@@ -288,7 +288,7 @@ theorem single_add_filter (v : V) :
     Finsupp.single ([] : Word) (v []) + Finsupp.filter (HeadIs 0) v
       + Finsupp.filter (HeadIs 1) v = v := by
   ext w
-  simp only [Finsupp.add_apply, Finsupp.single_apply, Finsupp.filter_apply]
+  simp only [add_apply, Finsupp.single_apply, Finsupp.filter_apply]
   cases w with
   | nil => simp [HeadIs]
   | cons i l => fin_cases i <;> simp [HeadIs]
@@ -326,7 +326,7 @@ theorem eq_zero_of_a_add_ab {c : ℚ} {W : R_112}
     simpa using huv
   have hc : c = 0 := by
     have := congrArg (fun t : V => t [(0 : Fin 2)]) h0
-    simp only [Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply] at this
+    simp only [add_apply, FunLike.coe_zero, Pi.zero_apply] at this
     rw [Finsupp.single_eq_same, Finsupp.mapDomain_of_notMem_range _ _ (by
       rintro ⟨u, hu⟩; simp at hu)] at this
     simpa using this
@@ -346,7 +346,7 @@ other half, `w·a ≠ 0`, is the zero-divisor theorem `R_112.mul_a_and_a_mul_eq_
 
 theorem ev_one_add_mul_b (w : R_112) : ev (1 + w * R_112.b) [] = 1 := by
   rw [ev_add, ev_mul_b]
-  simp only [Finsupp.add_apply, ev_one]
+  simp only [add_apply, ev_one]
   rw [Finsupp.single_eq_same, Finsupp.mapDomain_of_notMem_range _ _ (by
     rintro ⟨l, hl⟩; simp at hl), add_zero]
 

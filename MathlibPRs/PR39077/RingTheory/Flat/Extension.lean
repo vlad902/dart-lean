@@ -196,8 +196,10 @@ lemma adjoinAlgebraic_maximalIdeal_map_isMaximal (x : K) (int : IsIntegral S x) 
       (Ideal.span {minpoly S x}).map (mapRingHom (residue S)) := by
       simp [minpoly_residueField_eq_map K S x int, Ideal.map_span]
     rw [RingHom.comap_ker, IsScalarTower.algebraMap_eq S S[X], Ideal.quotientMap_comp_mk]
+    have hsurj : Function.Surjective (mapRingHom (residue S)) := by
+      simpa using map_surjective (residue S) residue_surjective
     simp [← Ideal.map_map, ← RingHom.comap_ker, eqmap, ker_mapRingHom, ker_residue,
-      Ideal.comap_map_of_surjective' (mapRingHom _) (map_surjective _ residue_surjective)]
+      Ideal.comap_map_of_surjective' (mapRingHom (residue S)) hsurj]
   rw [← kerf]
   let : Fact _ := ⟨minpoly.irreducible ((isIntegral_residueField_iff K S x).mpr int)⟩
   let := Ideal.Quotient.field (Ideal.span {(minpoly (ResidueField S) x)})
@@ -223,7 +225,7 @@ lemma adjoinAlgebraic_maximalIdeal_eq_map (x : K) (int : IsIntegral S x) :
 
 omit [IsLocalRing S] [IsLocalHom (algebraMap S K)] in
 lemma span_minpoly_le_ker (x : K) : Ideal.span {minpoly S x} ≤
-    RingHom.ker (Polynomial.aeval x) := by
+    RingHom.ker (Polynomial.aeval x).toRingHom := by
   simp
 
 /-- The algebra map for `adjoinAlgebraic` to the whole extension. -/
@@ -266,7 +268,7 @@ lemma adjoinTranscendental_maximalIdeal_eq_map (x : K) (nint : ¬ IsIntegral S x
   exact Localization.AtPrime.map_eq_maximalIdeal.symm
 
 lemma adjoinTranscendental_aeval_ker (x : K) (nint : ¬ IsIntegral S x) :
-    RingHom.ker (Polynomial.aeval x) = (maximalIdeal S).map Polynomial.C := by
+    RingHom.ker (Polynomial.aeval x).toRingHom = (maximalIdeal S).map Polynomial.C := by
   have : (Polynomial.aeval x).toRingHom = (Polynomial.aeval x).toRingHom.comp
     (Polynomial.mapRingHom (IsLocalRing.residue S)) :=
     RingHom.ext (fun p ↦ (Polynomial.aeval_map_algebraMap (ResidueField S) _ _).symm)
@@ -281,8 +283,10 @@ noncomputable abbrev adjoinTranscendentalToK (x : K) (nint : ¬ IsIntegral S x) 
     adjoinTranscendental K S x nint →+* K :=
   IsLocalization.lift (M := ((maximalIdeal S).map Polynomial.C).primeCompl)
     (g := (Polynomial.aeval x).toRingHom) (fun y ↦ by
-      simpa [← RingHom.mem_ker, adjoinTranscendental_aeval_ker K S x nint] using
-        Ideal.mem_primeCompl_iff.mp y.property)
+      rw [isUnit_iff_ne_zero]
+      intro h
+      rw [← RingHom.mem_ker, adjoinTranscendental_aeval_ker K S x nint] at h
+      exact Ideal.mem_primeCompl_iff.mp y.property h)
 
 noncomputable instance (x : K) (nint : ¬ IsIntegral S x) :
     Algebra (adjoinTranscendental K S x nint) K :=

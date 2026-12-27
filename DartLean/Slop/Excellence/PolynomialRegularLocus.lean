@@ -63,7 +63,7 @@ theorem isRegularLocalRing_localizationAtPrime_polynomial {R : Type u} [CommRing
     (h : IsRegularLocalRing (Localization.AtPrime (p.comap (C : R →+* R[X])))) :
     IsRegularLocalRing (Localization.AtPrime p) := by
   set q := p.comap (C : R →+* R[X]) with hq
-  have : q.IsPrime := Ideal.comap_isPrime C p
+  have : q.IsPrime := Ideal.comap_isPrime p C
   have _ : IsRegularLocalRing (Localization.AtPrime q) := h
   let S := (Localization.AtPrime q)[X]
   let pc := Submonoid.map (C : R →+* R[X]).toMonoidHom q.primeCompl
@@ -177,7 +177,7 @@ theorem regularLocus_polynomial (R : Type u) [CommRing R] :
     (preimage_regularLocus_subset_regularLocus_polynomial R)
   have hPprime : P.asIdeal.IsPrime := P.isPrime
   set q : Ideal R := P.asIdeal.comap (C : R →+* R[X]) with hq
-  have _ : q.IsPrime := Ideal.comap_isPrime C P.asIdeal
+  have _ : q.IsPrime := Ideal.comap_isPrime P.asIdeal C
   have hle : q.map (C : R →+* R[X]) ≤ P.asIdeal := Ideal.map_le_iff_le_comap.mpr le_rfl
   have hreg : IsRegularLocalRing (Localization.AtPrime (q.map (C : R →+* R[X]))) :=
     DartLean.isRegularLocalRing_atPrime_of_le hle hP

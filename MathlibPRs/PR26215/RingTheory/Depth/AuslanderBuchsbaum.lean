@@ -135,7 +135,7 @@ lemma basis_lift_ker_le [IsLocalRing R]
   have : x ∈ LinearMap.ker (Finsupp.mapRange.linearMap (Submodule.mkQ (maximalIdeal R) ∘ₗ
     (Shrink.linearEquiv R R))) ↔ ∀ i : ι, x i ∈ (maximalIdeal R).comap (Shrink.ringEquiv R) := by
     simp only [LinearMap.mem_ker, Finsupp.mapRange.linearMap_apply, LinearMap.coe_comp,
-      LinearEquiv.coe_toLinearMap, mem_comap, Finsupp.ext_iff, Finsupp.zero_apply]
+      LinearEquiv.coe_toLinearMap, mem_comap, Finsupp.ext_iff, zero_apply]
     congr!
     simpa [Shrink.ringEquiv] using! Ideal.Quotient.eq_zero_iff_mem
   simp only [LinearEquiv.ker_comp, this, mem_comap]

@@ -126,7 +126,7 @@ theorem P_38_R_176 : P_38 R_176 := by
   have hconst : ∀ i : ℕ, R_176.diagHom e i = R_176.diagHom e 0 := by
     intro i
     have h := congrArg (fun v : ℕ →₀ ℚ => v 0) (hcol i 0 (Nat.zero_le i))
-    simp only [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
+    simp only [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h
     have h2 : R_176.diagHom e 0 = R_176.diagHom e i := by
       rw [R_176.diagHom_apply, entry_def]
       exact h
@@ -217,20 +217,20 @@ theorem exists_mul_eq_zero_of_diagHom_eq_zero {x : R_176} {m : ℕ} (hm : diagHo
   set V : ℕ →₀ ℚ := ∑ i : Fin (m + 1), v i • Finsupp.single (i : ℕ) (1 : ℚ) with hV
   have hVapp : ∀ k : ℕ, V k = if hk : k < m + 1 then v ⟨k, hk⟩ else 0 := by
     intro k
-    rw [hV, Finsupp.finsetSum_apply]
+    rw [hV, sum_apply]
     by_cases hk : k < m + 1
     · rw [dite_eq_left hk]
       rw [Finset.sum_eq_single (⟨k, hk⟩ : Fin (m + 1))]
-      · rw [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+      · rw [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
       · intro b _ hb
-        rw [Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
+        rw [smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
         intro hc
-        exact hb (Fin.ext hc)
+        exact hb (Fin.ext hc.symm)
       · intro hc
         exact absurd (Finset.mem_univ _) hc
     · rw [dite_eq_right hk]
       refine Finset.sum_eq_zero fun b _ => ?_
-      rw [Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
+      rw [smul_apply, Finsupp.single_apply, ite_eq_right, smul_zero]
       intro hc
       exact hk (hc ▸ b.isLt)
   have hVne : V ≠ 0 := by
@@ -246,11 +246,11 @@ theorem exists_mul_eq_zero_of_diagHom_eq_zero {x : R_176} {m : ℕ} (hm : diagHo
   -- `x` kills `V`
   have hxV : R_176.toEnd x V = 0 := by
     refine Finsupp.ext fun k => ?_
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     have hexp : R_176.toEnd x V k = ∑ i : Fin (m + 1), v i * entry (R_176.toEnd x) k i := by
-      rw [hV, map_sum, Finsupp.finsetSum_apply]
+      rw [hV, map_sum, sum_apply]
       refine Finset.sum_congr rfl fun i _ => ?_
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul, entry_def]
+      rw [map_smul, smul_apply, smul_eq_mul, entry_def]
     rw [hexp]
     by_cases hk : k < m + 1
     · have := congrFun hv ⟨k, hk⟩
@@ -357,7 +357,7 @@ theorem R_176.mul_matrixUnit_zero_zero (a : R_176) :
   refine Finsupp.ext fun k => ?_
   rcases Nat.eq_zero_or_pos k with rfl | hk
   · simp [entry_def]
-  · rw [Finsupp.smul_apply, Finsupp.single_eq_of_ne' (Nat.pos_iff_ne_zero.mp hk).symm, smul_zero]
+  · rw [smul_apply, Finsupp.single_eq_of_ne' (Nat.pos_iff_ne_zero.mp hk).symm, smul_zero]
     exact (R_176.toEnd_mem a) k 0 hk
 
 /-- A nonzero `x` with `E₀₀ x = x` generates a minimal left ideal. -/
@@ -384,7 +384,7 @@ theorem P_101_left_R_176 : P_101.left R_176 := by
     refine hB0 (R_176.toEnd_injective (LinearMap.ext fun v => Finsupp.ext fun i => ?_))
     rw [map_zero]
     refine apply_eq_zero_of_forall _ v i fun k _ => ?_
-    rw [entry_def, hcon k, Finsupp.coe_zero, Pi.zero_apply]
+    rw [entry_def, hcon k, FunLike.coe_zero, Pi.zero_apply]
   obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp hj
   set x : R_176 := R_176.matrixUnit 0 i * B
   have hxK : x ∈ K := K.smul_mem _ hBK
@@ -392,8 +392,8 @@ theorem P_101_left_R_176 : P_101.left R_176 := by
     intro h0
     have := congrArg (fun y : R_176 => R_176.toEnd y (Finsupp.single j (1 : ℚ)) 0) h0
     simp only [x, map_mul, mul_apply_eq_comp, R_176.toEnd_matrixUnit (Nat.zero_le i),
-      MatrixUnits.mu, rankOne_apply, map_zero, LinearMap.zero_apply, Finsupp.coe_zero,
-      Pi.zero_apply, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at this
+      MatrixUnits.mu, rankOne_apply, map_zero, LinearMap.zero_apply, FunLike.coe_zero,
+      Pi.zero_apply, smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at this
     exact hi this
   have hrow : R_176.matrixUnit 0 0 * x = x := by
     simp only [x, ← mul_assoc, R_176.matrixUnit_mul le_rfl (Nat.zero_le i), ite_true]

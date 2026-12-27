@@ -828,7 +828,7 @@ theorem iSupIndep_span_of {T : Type*} [Ring T] (e : ℕ → T)
     simp only [sub_self, Finsupp.linearCombination_apply] at this
     rw [Finsupp.sum_sub_index (fun _ _ _ => sub_mul _ _ _), Finsupp.sum_single_index (zero_mul _)]
     simpa [smul_eq_mul] using this.symm.symm) i
-  simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_eq_same, hli, zero_sub,
+  simp only [FunLike.coe_sub, Pi.sub_apply, Finsupp.single_eq_same, hli, zero_sub,
     neg_mul, neg_eq_zero] at hsum
   rw [smul_eq_mul, hsum]
 

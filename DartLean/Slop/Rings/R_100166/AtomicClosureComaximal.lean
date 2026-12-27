@@ -68,7 +68,7 @@ theorem exists_isCoprime_of_step (hS : ∀ s : S, ¬ IsUnit (s : R)) {c : R} (hc
     rw [hmg, hmg, hmg, hD, monGen_add, monGen_add, monGen_add, monGen_add, monGen_add]
     linear_combination (monGen R S a * monGen R S d₁ * monGen R S b * monGen R S d₂) * hαβ'
   have hcoef := congrArg (fun g : StepPoly R S ↦ g.coeff D) key
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_mul_monomial', coeff_mul_monomial',
+  rw [AddMonoidAlgebra.coeff_add, add_apply, coeff_mul_monomial', coeff_mul_monomial',
     coeff_monomial] at hcoef
   simp only [eq_self, ↓reduceIte] at hcoef
   by_cases hall : ∀ s ∈ F, d₁ s = e₁ s
@@ -83,33 +83,33 @@ theorem exists_isCoprime_of_step (hS : ∀ s : S, ¬ IsUnit (s : R)) {c : R} (hc
           by_contra h0
           exact hs (hd₂ (Finsupp.mem_support_iff.mpr h0))
         have := congrArg (fun t ↦ t s) hsum
-        simp only [Finsupp.add_apply, hd1, hd2] at this
+        simp only [add_apply, hd1, hd2] at this
         omega
     have he₁ : e₁ = d₁ := Finsupp.ext fun s ↦ (h1 s).symm
     have he₂ : e₂ = d₂ := by
       refine Finsupp.ext fun s ↦ ?_
       have := congrArg (fun t ↦ t s) hsum
-      simp only [Finsupp.add_apply, ← h1 s] at this
+      simp only [add_apply, ← h1 s] at this
       omega
     subst he₁
     subst he₂
     refine ⟨c₁, c₂, Subtype.ext (eq_baseHom_of_mul_monGen hd').symm,
       Subtype.ext (eq_baseHom_of_mul_monGen hz').symm, ?_⟩
     have hle₁ : e₁ + (b + e₂) ≤ D :=
-      Finsupp.le_def.mpr fun s ↦ by simp only [hD, Finsupp.add_apply]; omega
+      Finsupp.le_def.mpr fun s ↦ by simp only [hD, add_apply]; omega
     have hle₂ : e₂ + (a + e₁) ≤ D :=
-      Finsupp.le_def.mpr fun s ↦ by simp only [hD, Finsupp.add_apply]; omega
+      Finsupp.le_def.mpr fun s ↦ by simp only [hD, add_apply]; omega
     have hs₁ : D - (e₁ + (b + e₂)) = a := by
-      ext s; simp only [hD, Finsupp.add_apply, Finsupp.tsub_apply]; omega
+      ext s; simp only [hD, add_apply, Finsupp.tsub_apply]; omega
     have hs₂ : D - (e₂ + (a + e₁)) = b := by
-      ext s; simp only [hD, Finsupp.add_apply, Finsupp.tsub_apply]; omega
+      ext s; simp only [hD, add_apply, Finsupp.tsub_apply]; omega
     simp only [hle₁, hle₂, ↓reduceIte, hs₁, hs₂] at hcoef
     exact ⟨_, _, hcoef⟩
   · exfalso
     push Not at hall
     obtain ⟨s, hsF, hsne⟩ := hall
     have hss := congrArg (fun t ↦ t s) hsum
-    simp only [Finsupp.add_apply] at hss
+    simp only [add_apply] at hss
     refine hS s (isUnit_of_dvd_one ?_)
     rw [← hcoef]
     rcases lt_or_gt_of_ne hsne with hlt | hlt
@@ -118,10 +118,10 @@ theorem exists_isCoprime_of_step (hS : ∀ s : S, ¬ IsUnit (s : R)) {c : R} (hc
       · split_ifs with hle
         · refine Dvd.dvd.mul_right ((dvd_nfCoef (hs := haF ?_) ?_).trans (kα F haF _)) _
           · have := Finsupp.le_def.mp hle s
-            simp only [hD, Finsupp.add_apply] at this
+            simp only [hD, add_apply] at this
             exact Finsupp.mem_support_iff.mpr (by omega)
           · have := Finsupp.le_def.mp hle s
-            simp only [hD, Finsupp.add_apply, Finsupp.tsub_apply] at this ⊢
+            simp only [hD, add_apply, Finsupp.tsub_apply] at this ⊢
             omega
         · exact dvd_zero _
       · split_ifs
@@ -134,10 +134,10 @@ theorem exists_isCoprime_of_step (hS : ∀ s : S, ¬ IsUnit (s : R)) {c : R} (hc
       · split_ifs with hle
         · refine Dvd.dvd.mul_right ((dvd_nfCoef (hs := hbF ?_) ?_).trans (kβ F hbF _)) _
           · have := Finsupp.le_def.mp hle s
-            simp only [hD, Finsupp.add_apply] at this
+            simp only [hD, add_apply] at this
             exact Finsupp.mem_support_iff.mpr (by omega)
           · have := Finsupp.le_def.mp hle s
-            simp only [hD, Finsupp.add_apply, Finsupp.tsub_apply] at this ⊢
+            simp only [hD, add_apply, Finsupp.tsub_apply] at this ⊢
             omega
         · exact dvd_zero _
 

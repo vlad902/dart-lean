@@ -46,9 +46,9 @@ theorem stepA {z : (R_190 prm)} (hz : z ≠ 0) (hJ : augQ_190 prm z = 0) :
     · intro h0
       have hcoef := congrArg (fun w => w (some (false, (⟨(K + 1) :: l0.val, hgood⟩ : GL190),
         δ0, s0))) (congrArg (evL_190 prm) h0)
-      simp only [map_zero, Finsupp.zero_apply] at hcoef
+      simp only [map_zero, zero_apply] at hcoef
       rw [evL_mul_190, map_mul, mul_apply_eq_comp, rhoR_190_b, rhoR_190_ιR, expand_evL z,
-        map_sum, map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single
+        map_sum, map_sum, sum_apply, Finset.sum_eq_single
           (some (true, l0, δ0, s0))] at hcoef
       · change (betaOp190 prm (c' • Finsupp.single _ e0)) _ = 0 at hcoef
         rw [Finsupp.smul_single, smul_eq_mul, betaOp_coeff_190 prm (by omega) _ hgood,
@@ -59,7 +59,7 @@ theorem stepA {z : (R_190 prm)} (hz : z ≠ 0) (hJ : augQ_190 prm z = 0) :
         change (betaOp190 prm (c' • Finsupp.single _ _)) _ = 0
         rw [Finsupp.smul_single]
         rcases ω with _ | ⟨ε, m', d', t'⟩
-        · rw [evL_190_none, hJ, smul_zero, Finsupp.single_zero, map_zero, Finsupp.zero_apply]
+        · rw [evL_190_none, hJ, smul_zero, Finsupp.single_zero, map_zero, zero_apply]
         · cases ε
           · rw [betaOp_false_190]; rfl
           · rw [betaOp_coeff_190 prm (by omega) _ hgood, consW190_coeff_ne_190 hgood, mul_zero]
@@ -145,9 +145,9 @@ theorem stepB {z' : (R_190 prm)} (hz' : z' ≠ 0)
     intro h0
     have hcoef := congrArg (fun v => v (some (false, (⟨rep ++ l0.val, hgood⟩ : GL190), true, s0)))
       (congrArg (evL_190 prm) h0)
-    simp only [map_zero, Finsupp.zero_apply] at hcoef
+    simp only [map_zero, zero_apply] at hcoef
     rw [evL_mul_190, map_mul, mul_apply_eq_comp, rhoR_190_ιR, ← hw, hexp,
-      map_sum, map_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single
+      map_sum, map_sum, sum_apply, Finset.sum_eq_single
         (some (false, l0, true, s0))] at hcoef
     · change (rhoR_190 prm (coreProd_190 prm rep) (e0⁻¹ • Finsupp.single _ e0)) _ = 0 at hcoef
       rw [Finsupp.smul_single, smul_eq_mul, inv_mul_cancel₀ he0ne,

@@ -95,7 +95,7 @@ theorem P_156_right_R_46 : P_156.right R_46 := by
     intro k
     rw [hFNdef, finsetSum_coeff]
     simp only [coeff_monomial, Finsupp.single_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     split_ifs with hk
     · rfl
     · rw [notMem_support_iff.mp hk]; rfl

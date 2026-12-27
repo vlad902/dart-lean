@@ -73,9 +73,9 @@ theorem exists_top_mul_ne_zero_159 {T : Finset ℕ} {w : R_159} (hw : w ∈ M159
       = ∑ s' ∈ (basis159.repr w).support,
           basis159.repr w s' * basis159.repr (E159 s' * E159 u) T := by
     conv_lhs => rw [← basis159_sum_repr w]
-    rw [Finset.sum_mul, map_sum, Finsupp.finsetSum_apply]
+    rw [Finset.sum_mul, map_sum, sum_apply]
     refine Finset.sum_congr rfl fun s' _ => ?_
-    rw [smul_mul_assoc, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [smul_mul_assoc, map_smul, smul_apply, smul_eq_mul]
   have hds : Disjoint s u := Finset.disjoint_sdiff
   obtain ⟨c, hc, hcm⟩ := E159_mul_of_disjoint hds
   have hsu : s ∪ u = T := Finset.union_sdiff_of_subset hsT

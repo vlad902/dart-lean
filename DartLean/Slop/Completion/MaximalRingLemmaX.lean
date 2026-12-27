@@ -258,7 +258,7 @@ theorem isDiscreteValuationRing_localization [IsIntegrallyClosed R] {Q : Ideal R
     refine ⟨⟨inferInstance, Ideal.span_le.mpr (by simpa using hxm)⟩, ?_⟩
     rintro J ⟨hJ, hxJ⟩ hJm
     have hQJ : Q ≤ Ideal.comap f J := by
-      refine hQ.2 ⟨Ideal.comap_isPrime f J, Ideal.span_le.mpr ?_⟩ ?_
+      refine hQ.2 ⟨Ideal.comap_isPrime J f, Ideal.span_le.mpr ?_⟩ ?_
       · simpa using hxJ (Ideal.mem_span_singleton_self _)
       · exact (Ideal.comap_mono hJm).trans (IsLocalization.AtPrime.under_maximalIdeal D Q).le
     rw [← IsLocalization.AtPrime.map_eq_maximalIdeal Q D]

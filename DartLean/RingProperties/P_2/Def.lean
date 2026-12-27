@@ -3,7 +3,6 @@ module
 public import DartLean.RingProperty
 public import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Group.Units.Opposite
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.SetLike
 
 @[expose] public section

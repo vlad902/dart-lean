@@ -78,7 +78,7 @@ theorem not_isFlat_sum (hbase : ∀ u, ∃ v, v * g u = 0 ∧ ∀ l : B, l * g u
     by_cases hi : i = i₀
     · subst hi; simpa using (mem_J g).1 hb
     · simp [Ne.symm hi]
-  have hq : N g f ≤ LinearMap.ker ((J g (f i₀)).mkQ ∘ₗ Finsupp.lapply i₀) := by
+  have hq : N g f ≤ LinearMap.ker ((J g (f i₀)).mkQ ∘ₗ FunLike.evalLinearMap B (ι →₀ B) i₀) := by
     intro c hc
     rw [LinearMap.mem_ker, LinearMap.comp_apply, Submodule.mkQ_apply,
       Submodule.Quotient.mk_eq_zero, mem_J]
@@ -86,7 +86,7 @@ theorem not_isFlat_sum (hbase : ∀ u, ∃ v, v * g u = 0 ∧ ∀ l : B, l * g u
   have hpq : ∀ x, (N g f).liftQ _ hq ((J g (f i₀)).liftQ _ hp x) = x := by
     intro x
     obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-    simp
+    simp [FunLike.evalLinearMap_apply]
   exact @IsFlat.of_retract _ _ _ _ _ _ _ _ hflat _ _ hpq
 
 section Step
@@ -106,10 +106,12 @@ open Classical in
 theorem psi_apply (c : Idx Up f →₀ B) (i : ι) :
     psi g Up f c i = ∑ p ∈ c.support, if p.val.1 = i then c p * g p.val.2 else 0 := by
   classical
-  simp only [psi, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply,
-    Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+  simp only [psi, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply,
+    _root_.smul_apply, Finsupp.single_apply, smul_eq_mul]
   refine Finset.sum_congr rfl fun p _ ↦ ?_
-  split_ifs <;> simp
+  by_cases h : p.val.1 = i
+  · simp only [h, ite_true]
+  · simp only [h, Ne.symm h, ite_false, mul_zero]
 
 theorem psi_mem (hkill : ∀ u, ∀ h ∈ Up u, g h * g u = 0) (c : Idx Up f →₀ B) :
     psi g Up f c ∈ N g f := by
@@ -166,7 +168,7 @@ theorem psi_eq_zero_iff
     · rw [Finsupp.notMem_support_iff.1 hp₀, zero_mul]
   · intro h0
     ext i
-    rw [psi_apply, Finsupp.coe_zero, Pi.zero_apply]
+    rw [psi_apply, FunLike.coe_zero, Pi.zero_apply]
     refine Finset.sum_eq_zero fun p _ ↦ ?_
     split_ifs
     · exact h0 p

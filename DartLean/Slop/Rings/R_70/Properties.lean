@@ -270,10 +270,11 @@ theorem colSum_mul_E00 (n : ℕ) : colSum n * R_70.matrixUnit 0 0 = colSum n := 
 
 theorem isAtom_E00 : IsAtom (Ideal.span ({R_70.matrixUnit 0 0} : Set R_70)) := by
   refine EndFinsupp.isAtom_span_smulRight_sub (R_70sub ℚ).subtype Subtype.val_injective
-    smulRight_mem_range_70 (ψ := Finsupp.lapply 0) (u := e_70 0) ?_ (e_70_ne_zero 0) rfl
+    smulRight_mem_range_70 (ψ := FunLike.evalLinearMap ℚ (V_70 ℚ) 0) (u := e_70 0) ?_
+    (e_70_ne_zero 0) rfl
   intro h
   have := congrArg (fun θ : V_70 ℚ →ₗ[ℚ] ℚ => θ (e_70 0)) h
-  simp [e_70] at this
+  simp [e_70, FunLike.evalLinearMap_apply] at this
 
 theorem range_f107 : LinearMap.range f107 = Ideal.span ({R_70.matrixUnit 0 0} : Set R_70) := by
   have hle : LinearMap.range f107 ≤ Ideal.span ({R_70.matrixUnit 0 0} : Set R_70) := by
@@ -351,7 +352,7 @@ theorem toeplitz_70_algebraMap {F : Type*} [Field F] (c : F) :
     mul_one, Finsupp.single_apply]
   by_cases h : j = i
   · simp [h]
-  · simp [h]
+  · simp
 
 /-- `R_70sub F` as an `F`-subalgebra of `End_F(F^{(ℕ)})`. -/
 def subAlg (F : Type*) [Field F] : Subalgebra F (E_70 F) :=

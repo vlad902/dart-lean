@@ -100,8 +100,8 @@ theorem R_157.sq_sum_ne_zero : (of g1 + of g2) * (of g1 + of g2) ≠ 0 := by
   have hne : g2 * g1 ≠ g1 * g2 := by decide
   change (MonoidAlgebra.single (g1 * g2) (1 : ZMod 2) + MonoidAlgebra.single (g2 * g1) (1 : ZMod 2)).coeff
     (g1 * g2) = 0 at this
-  simp only [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_single, Finsupp.coe_add, Pi.add_apply,
-    Finsupp.single_apply, hne, ↓reduceIte] at this
+  simp only [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_single, FunLike.coe_add, Pi.add_apply,
+    Finsupp.single_apply, ↓reduceIte] at this
   revert this; decide
 
 /-- In `𝔽₂[S₄]`, nilpotents are not closed under addition (`PROP_000033`): `u = 1 + (01)` and

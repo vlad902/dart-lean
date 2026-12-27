@@ -432,7 +432,7 @@ theorem isDiscreteValuationRing_atPrime (𝔪 : Ideal (AddMonoidAlgebra ℚ ℚ)
     rw [hp, Ideal.span_singleton_eq_bot.mpr rfl] at hspan
     exact hbot hspan.symm
   have hprime : Prime p :=
-    (Ideal.span_singleton_prime hp0).mp (hspan ▸ Ideal.comap_isPrime (levelX N₀) 𝔪)
+    (Ideal.span_singleton_prime hp0).mp (hspan ▸ Ideal.comap_isPrime 𝔪 (levelX N₀))
   have hXnd : ¬ p ∣ Polynomial.X := fun hd =>
     X_notMem_comap h𝔪.ne_top N₀ (hspan ▸ Ideal.mem_span_singleton.mpr hd)
   obtain ⟨hsep, hpc⟩ := separable_of_prime_of_not_dvd_X hprime hXnd

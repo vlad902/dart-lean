@@ -108,7 +108,8 @@ theorem exists_single_of_isUnit {u : AddMonoidAlgebra R A} (hu : IsUnit u) :
       by_contra hne
       have hmem : x ∈ u.coeff.support := Finsupp.mem_support_iff.mpr hne
       exact hx (le_antisymm (Finset.min'_le _ _ hmem) (hmm ▸ Finset.le_max' _ _ hmem))
-    simp [hzero, hx]
+    have hx' : x ≠ g := Ne.symm hx
+    simp [hzero, hx']
 
 variable (R A) in
 /-- **`R[A]` is semiprimitive** for `R` a domain and `A` a nontrivial linearly ordered abelian
@@ -141,7 +142,7 @@ theorem jacobson_eq_bot [Nontrivial A] : Ring.jacobson (AddMonoidAlgebra R A) = 
       -- `hle : a ≤ a - c`
       exact absurd (le_sub_iff_add_le.mp hle) (not_le.mpr (lt_add_of_pos_right a hc))
     rw [hudef]
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hyf, add_zero, hnot,
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, hyf, add_zero, hnot,
       AddMonoidAlgebra.coeff_one_zero]
   -- the exponent `g + b` is positive and carries a nonzero coefficient of `u`
   have hgb_pos : 0 < g + b := by
@@ -152,7 +153,7 @@ theorem jacobson_eq_bot [Nontrivial A] : Ring.jacobson (AddMonoidAlgebra R A) = 
     exact lt_of_lt_of_le hc h
   have hugb : u.coeff (g + b) = f.coeff b := by
     rw [hudef]
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hyf,
+    simp only [AddMonoidAlgebra.coeff_add, add_apply, hyf,
       coeff_one_of_ne (ne_of_gt hgb_pos), zero_add]
     congr 1
     abel

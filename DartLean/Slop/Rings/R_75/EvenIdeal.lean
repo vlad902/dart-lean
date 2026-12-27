@@ -138,7 +138,7 @@ theorem not_projective : ¬ Module.Projective (Quaternion ℤ) evenIdeal := by
   rw [← h]
   refine allSame_sum _ _ fun k _ => ?_
   rw [Submodule.coe_smul, smul_eq_mul]
-  exact allSame_mul (map_mem ((Finsupp.lapply k).comp s) a) k.property
+  exact allSame_mul (map_mem ((FunLike.evalLinearMap (Quaternion ℤ) (evenIdeal →₀ Quaternion ℤ) k).comp s) a) k.property
 
 /-- **`P` is not a generator**: no linear map `Pⁿ → ℍ[ℤ]` is surjective. -/
 theorem not_surjective {n : ℕ} (f : (Fin n → evenIdeal) →ₗ[Quaternion ℤ] Quaternion ℤ) :

@@ -127,7 +127,7 @@ private theorem coeff_mul_mem_right (I : Ideal kᵐᵒᵖ) (f g : DiffPoly d)
   have aux (p : ℕ →₀ k) (hp : ∀ n, op (p n) ∈ I) :
       ∀ n, op (act d p q n) ∈ I := by
     induction p using Finsupp.induction with
-    | zero => simp [Finsupp.zero_apply]
+    | zero => simp [zero_apply]
     | single_add m a p hm ha ih =>
       have hma : op a ∈ I := by
         simpa [Finsupp.notMem_support_iff.mp hm] using hp m
@@ -139,9 +139,9 @@ private theorem coeff_mul_mem_right (I : Ideal kᵐᵒᵖ) (f g : DiffPoly d)
           exact I.zero_mem
         · simpa [Finsupp.single_eq_of_ne (Ne.symm h)] using hp n
       intro n
-      rw [act_right_distrib, Finsupp.add_apply, op_add]
+      rw [act_right_distrib, add_apply, op_add]
       apply I.add_mem _ (ih hrest n)
-      rw [act_single, end_mul_apply, lmul_apply, Finsupp.smul_apply, smul_eq_mul, op_mul]
+      rw [act_single, end_mul_apply, lmul_apply, smul_apply, smul_eq_mul, op_mul]
       exact I.mul_mem_left _ hma
   exact aux f hf
 
@@ -296,7 +296,7 @@ private theorem sum_translate_injective {p : DiffPoly d} {m : ℕ} (hp : DegLe d
           lt_of_le_of_ne (Finset.le_max' s i (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hvi⟩)) hi
         exact (degLe_iff.mp (translate_degLe d p hp i (v i))) _ (by omega)
     · simp
-  simp only [Finsupp.finsetSum_apply, Finsupp.zero_apply] at hcoeff
+  simp only [sum_apply, zero_apply] at hcoeff
   rw [hsum, show (mulTranslate d p j (v j)) (j.val + m) =
       (v j : k) * coeff d p m from translate_coeff_top d p hp j (v j)] at hcoeff
   apply (Finset.mem_filter.mp hj).2
@@ -323,7 +323,7 @@ private theorem sum_translate_degree {n N D : ℕ} {p : Fin n → DiffPoly d} {m
     (a : Fin n → Fin N → k) :
     ∀ r ≥ N + D, (∑ i : Fin n, ∑ j : Fin N, mulTranslate d (p i) j (a i j)) r = 0 := by
   intro r hr
-  simp only [Finsupp.finsetSum_apply]
+  simp only [sum_apply]
   apply Finset.sum_eq_zero
   intro i _
   apply Finset.sum_eq_zero
@@ -376,7 +376,7 @@ private theorem n_mul_le_translate {n : ℕ} (I : Fin n → Ideal (DiffPoly d))
       funext t
       change (∑ i : Fin n, ∑ j : Fin N, mulTranslate d (p i) j (c • (a i j : k))) t =
         c • (∑ i : Fin n, ∑ j : Fin N, mulTranslate d (p i) j (a i j)) t
-      simp only [map_smul, ← Finset.smul_sum, Finsupp.smul_apply] }
+      simp only [map_smul, ← Finset.smul_sum, smul_apply] }
   have hfinj : Function.Injective f := by
     rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
     intro a ha

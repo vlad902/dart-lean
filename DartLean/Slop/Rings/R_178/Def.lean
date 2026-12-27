@@ -6,6 +6,7 @@ public import Mathlib.RingTheory.HahnSeries.PowerSeries
 public import Mathlib.RingTheory.HahnSeries.Summable
 public import Mathlib.SetTheory.Cardinal.Continuum
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.Algebra.Field.ZMod
 public import DartLean.Attributes
 public import Mathlib.Tactic.Continuity.Init
 

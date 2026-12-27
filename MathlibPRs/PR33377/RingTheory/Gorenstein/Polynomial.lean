@@ -172,7 +172,7 @@ theorem Polynomial.isGorensteinRing_of_isGorensteinRing [IsNoetherianRing R] [Is
     convert IsLocalization.isLocalization_isLocalization_atPrime_isLocalization pc
       (Localization.AtPrime pS) pS
     exact (IsLocalization.under_map_of_isPrime_disjoint pc _ ‹_› disj).symm
-  have := (isGorensteinRing_def R).mp ‹_› q (comap_isPrime C p)
+  have := (isGorensteinRing_def R).mp ‹_› q (comap_isPrime p C)
   have : comap C pS = maximalIdeal (Localization.AtPrime q) := by
     rw [← IsLocalization.map_under q.primeCompl _ (comap C pS),
       ← IsLocalization.map_under q.primeCompl _ (maximalIdeal (Localization.AtPrime q))]

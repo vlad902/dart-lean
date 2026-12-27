@@ -196,12 +196,12 @@ noncomputable def adj (f : E_80 prm) (hf : f ∈ sub prm) : E_80 prm where
   map_add' w w' := Prod.ext (funext fun j => by
       simp only [adjFun_fst, Prod.fst_add, Pi.add_apply, pair_add_right])
     (Finsupp.ext fun j => by
-      simp only [adjFun_snd, Prod.snd_add, Finsupp.coe_add, Pi.add_apply, pair_add_right])
+      simp only [adjFun_snd, Prod.snd_add, FunLike.coe_add, Pi.add_apply, pair_add_right])
   map_smul' c w := Prod.ext (funext fun j => by
       simp only [adjFun_fst, Prod.smul_fst, Pi.smul_apply, pair_smul_right, smul_eq_mul,
         RingHom.id_apply])
     (Finsupp.ext fun j => by
-      simp only [adjFun_snd, Prod.smul_snd, Finsupp.coe_smul, Pi.smul_apply, pair_smul_right,
+      simp only [adjFun_snd, Prod.smul_snd, FunLike.coe_smul, Pi.smul_apply, pair_smul_right,
         smul_eq_mul, RingHom.id_apply])
 
 theorem adj_fst (f : E_80 prm) (hf : f ∈ sub prm) (w : Z_80 prm) (j : ℕ) :
@@ -220,7 +220,7 @@ theorem adj_mem (f : E_80 prm) (hf : f ∈ sub prm) : adj prm f hf ∈ sub prm :
     T, S, fun u hu => Finsupp.ext fun j => ?_, fun u j hj => ?_⟩
   · rw [adj_fst, pair_comm, pair_inl]
     exact dot_eq_zero _ _ hu
-  · rw [adj_snd, pair_comm, pair_inl, Finsupp.coe_zero, Pi.zero_apply]
+  · rw [adj_snd, pair_comm, pair_inl, FunLike.coe_zero, Pi.zero_apply]
     refine dot_eq_zero _ _ fun k hk => hu k ?_
     by_contra hkT
     exact (Finsupp.mem_support_iff.mp hk) (hT _ k hkT)

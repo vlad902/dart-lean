@@ -196,7 +196,7 @@ theorem boundedGenerators [Finite ι] [IsSemisimpleModule S L] (κ : Cardinal.{u
     have h1 : Cardinal.lift.{u} #((Σ i, Fin (d i)) × (Σ j, Fin (d j))) ≤ κ := by
       apply le_trans _ hκ
       rw [← Cardinal.lift_aleph0.{u, 0}]
-      exact Cardinal.lift_le.mpr Cardinal.mk_lt_aleph0.le
+      exact Cardinal.lift_le.mpr (Cardinal.mk_lt_aleph0 _).le
     have h2 : (⨆ ij, #(cornerBasis e L ij)) ≤ κ := by
       refine ciSup_le' fun ij => Cardinal.mk_range_le.trans ?_
       rw [← Module.Free.rank_eq_card_chooseBasisIndex]

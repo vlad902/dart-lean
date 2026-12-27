@@ -91,19 +91,20 @@ theorem R_174_zeroDivisors_eq :
 theorem R_174.sum_mul_toEnd_apply {x : R_174} {w : ℕ →₀ ℚ} {i : ℕ}
     (hw : R_174.toEnd (star x) w = Finsupp.single i 1) (u : ℕ →₀ ℚ) :
     (w.sum fun k c => c * R_174.toEnd x u k) = u i := by
-  let φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := w.sum fun k c => c • Finsupp.lapply k
+  let φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ :=
+    w.sum fun k c => c • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) k
   have hφ : ∀ u, φ u = w.sum fun k c => c * u k := fun u => by
-    simp [φ, Finsupp.sum, LinearMap.sum_apply]
-  have key : φ ∘ₗ R_174.toEnd x = Finsupp.lapply i := by
+    simp [φ, Finsupp.sum, LinearMap.sum_apply, FunLike.evalLinearMap_apply]
+  have key : φ ∘ₗ R_174.toEnd x = FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i := by
     ext l
-    simp only [LinearMap.comp_apply, Finsupp.lapply_apply, hφ]
+    simp only [LinearMap.comp_apply, FunLike.evalLinearMap_apply, hφ]
     have h : (R_174.toEnd (star x) w) l = (Finsupp.single i (1 : ℚ)) l := by rw [hw]
-    rw [apply_eq_sum, Finsupp.sum, Finset.sum_apply'] at h
+    rw [apply_eq_sum, Finsupp.sum, sum_apply] at h
     rw [Finsupp.sum, show (Finsupp.lsingle l (1 : ℚ)) i = (Finsupp.single i (1 : ℚ)) l by
       simp [Finsupp.single_apply, eq_comm], ← h]
     refine Finset.sum_congr rfl fun k _ => ?_
     change _ = (w k • R_174.toEnd (star x) (Finsupp.single k 1)) l
-    rw [Finsupp.smul_apply, smul_eq_mul]
+    rw [smul_apply, smul_eq_mul]
     congr 1
     change entry (R_174.toEnd x) k l = entry (R_174.toEnd (star x)) l k
     exact (entry_transpose _ _ l k).symm
@@ -189,7 +190,8 @@ theorem R_174.mem_finColsIdeal {x : R_174} :
 
 /-- A rank-one map whose row is a row of an element of `R_174` has finitely many nonzero columns. -/
 theorem R_174.finCols_of_rowRankOne {r f : R_174} {j : ℕ} {u : ℕ →₀ ℚ}
-    (hr : R_174.toEnd r = ((Finsupp.lapply j).comp (R_174.toEnd f)).smulRight u) :
+    (hr : R_174.toEnd r =
+      ((FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j).comp (R_174.toEnd f)).smulRight u) :
     {k : ℕ | R_174.toEnd r (Finsupp.single k 1) ≠ 0}.Finite :=
   ((mem_R_174Sub.mp f.property) j).subset fun k hk h0 => hk (by
     rw [hr, LinearMap.smulRight_apply, LinearMap.comp_apply]

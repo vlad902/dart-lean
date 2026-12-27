@@ -28,7 +28,8 @@ def rAnnL (t : R_114) : Ideal R_114 where
   zero_mem' := by simp
   smul_mem' c x hx := by simp_all [smul_eq_mul, mul_assoc]
 
-theorem jacobson_le_ker_eps : Ring.jacobson R_114 ≤ RingHom.ker eps := by
+theorem jacobson_le_ker_eps :
+    Ring.jacobson R_114 ≤ RingHom.ker (eps : R_114 →+* ZMod 2) := by
   have : RingHomSurjective (eps : R_114 →+* ZMod 2) :=
     ⟨fun z => ⟨algebraMap (ZMod 2) R_114 z, by simp⟩⟩
   refine (Ring.le_comap_jacobson (f := (eps : R_114 →+* ZMod 2))).trans ?_
@@ -39,7 +40,8 @@ theorem jacobson_le_ker_eps : Ring.jacobson R_114 ≤ RingHom.ker eps := by
   replace hx := hJ hx
   simpa [RingHom.mem_ker] using hx
 
-theorem pow_four_eq_bot {I : Ideal R_114} (hI : I ≤ RingHom.ker eps) : I ^ 4 = ⊥ := by
+theorem pow_four_eq_bot {I : Ideal R_114}
+    (hI : I ≤ RingHom.ker (eps : R_114 →+* ZMod 2)) : I ^ 4 = ⊥ := by
   have hK : ∀ x ∈ I, eps x = 0 := fun x hx => RingHom.mem_ker.mp (hI hx)
   refine le_bot_iff.mp ?_
   rw [show 4 = 3 + 1 from rfl, Submodule.pow_succ, Ideal.mul_le]
@@ -64,11 +66,13 @@ end R_114
 `ε : R_114 ↠ 𝔽₂`.  (`⊆` is `jacobson_le_ker_eps`; `⊇` because `ker ε` is nilpotent of index 4,
 so `1 + y x` is a unit for every `x ∈ ker ε`.) -/
 @[dart_ring_fact]
-theorem R_114_jacobson_eq : Ring.jacobson R_114 = RingHom.ker R_114.eps := by
+theorem R_114_jacobson_eq :
+    Ring.jacobson R_114 = RingHom.ker (R_114.eps : R_114 →+* ZMod 2) := by
   refine le_antisymm R_114.jacobson_le_ker_eps fun x hx => ?_
   rw [TauCeti.Ring.mem_jacobson_iff_isUnit_one_add_mul_left]
   intro y
-  have hz : y * x ∈ RingHom.ker R_114.eps := Ideal.mul_mem_left _ y hx
+  have hz : y * x ∈ RingHom.ker (R_114.eps : R_114 →+* ZMod 2) :=
+    Ideal.mul_mem_left _ y hx
   have h4 : (Ideal.span {y * x}) ^ 4 = ⊥ :=
     R_114.pow_four_eq_bot (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hz))
   have hn : IsNilpotent (y * x) := by
@@ -197,6 +201,7 @@ instance R_114_finite : Finite R_114 := P_43_R_114
 
 theorem R_114_mem_jacobson_iff {x : R_114} : x ∈ Ring.jacobson R_114 ↔ R_114.eps x = 0 := by
   rw [R_114_jacobson_eq, RingHom.mem_ker]
+  rfl
 
 theorem R_114_jacobson_pow_four : Ring.jacobson R_114 ^ 4 = ⊥ :=
   R_114.pow_four_eq_bot R_114.jacobson_le_ker_eps
@@ -516,7 +521,8 @@ instance R_114_isLocalRing : IsLocalRing R_114 := P_23_R_114
 /-- **`SUBSET_000010` for `RING_000114`**: the unique maximal left ideal (the nonunits) is the
 Jacobson radical (`T_100031`), `R_114_jacobson_eq`. -/
 @[dart_ring_fact]
-theorem R_114_maximalIdeal_eq : IsLocalRing.nonunitsIdeal R_114 = RingHom.ker R_114.eps := by
+theorem R_114_maximalIdeal_eq :
+    IsLocalRing.nonunitsIdeal R_114 = RingHom.ker (R_114.eps : R_114 →+* ZMod 2) := by
   rw [← IsLocalRing.jacobson_eq_nonunitsIdeal]; exact R_114_jacobson_eq
 
 end DartLean

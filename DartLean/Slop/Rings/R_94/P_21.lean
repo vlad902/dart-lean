@@ -14,8 +14,8 @@ namespace DartLean
 theorem R_94_sum_single_apply (s : Finset ℕ) (i : ℕ) :
     (∑ j ∈ s, Finsupp.single j (1 : ℕ)) i = if i ∈ s then 1 else 0 := by
   classical
-  rw [Finset.sum_apply']
-  simp [Finsupp.single_apply, Finset.sum_ite_eq']
+  rw [sum_apply]
+  simp [Finsupp.single_apply]
 
 /-- The product of the variables indexed by `s` is the squarefree monomial on `s`. -/
 theorem R_94_prod_X (s : Finset ℕ) :
@@ -57,7 +57,7 @@ theorem R_94_prod_X_notMem (s : Finset ℕ)
     exact absurd (le_trans this (hd_le i)) (by omega)
   · have hi := hle i
     have hj := hle j
-    rw [Finsupp.add_apply, Finsupp.single_eq_same] at hi hj
+    rw [add_apply, Finsupp.single_eq_same] at hi hj
     have hi' : 1 ≤ d i := le_trans (by omega) hi
     have hj' : 1 ≤ d j := le_trans (by omega) hj
     exact h i (hd_mem i (by omega)) j (hd_mem j (by omega)) hij

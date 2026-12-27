@@ -22,8 +22,8 @@ theorem le : R_44Subalg ≤ R_222Sub := by
   refine ⟨c, n, fun i hi v => ?_⟩
   have hsv : s v ∈ Vlt n := range_le_Vlt hs1 hn ⟨v, rfl⟩
   have h0 : s v i = 0 := (Finsupp.mem_supported' ℚ _).mp hsv i (by simpa using hi)
-  rw [LinearMap.add_apply, Finsupp.add_apply, h0, add_zero, LinearMap.smul_apply,
-    one_apply_eq_self, Finsupp.smul_apply, smul_eq_mul]
+  rw [LinearMap.add_apply, add_apply, h0, add_zero, LinearMap.smul_apply,
+    one_apply_eq_self, smul_apply, smul_eq_mul]
 
 end RR_238
 

@@ -402,7 +402,7 @@ theorem isolates_maximal_of_domain (hd : P_104.left D) (hh : P_70.right D)
     have he' : z = φ r := mul_right_cancel₀ haV he
     exact he' ▸ (hk.symm ▸ hz)
   let r' : Ko := ⟨op r, hrK⟩
-  let f := (Finsupp.lapply i).comp s
+  let f := (FunLike.evalLinearMap Dᵐᵒᵖ (Ko →₀ Dᵐᵒᵖ) i).comp s
   have hre : op e • a' = op a • r' := Subtype.ext (congrArg op hr)
   have heq := congrArg (fun z : Ko => (f z).unop) hre
   change (f (op e • a')).unop = (f (op a • r')).unop at heq
@@ -680,7 +680,7 @@ private theorem punctured_unit (hd : P_104.right R) (hh : P_70.left R)
     exact hc
   let : Module.Projective R L := hh L
   obtain ⟨s, hs⟩ := Module.projective_lifting_property p (LinearMap.id : L →ₗ[R] L) hp
-  let f : L →ₗ[R] R := (Finsupp.lapply none).comp s
+  let f : L →ₗ[R] R := (FunLike.evalLinearMap R (Option (pierceIdeal m) →₀ R) none).comp s
   let a' := vL none
   have hrec : (a : R) = ∑ i ∈ (s a').support, s a' i * v i := by
     have he := congrArg (fun g : L →ₗ[R] L => (g a' : R)) hs
@@ -832,14 +832,14 @@ theorem hereditary_right (hd : P_104.right R) (hh : P_70.left R) :
     intro i
     have hv : e i • v i = v i := Subtype.ext (congrArg (fun z : Z => (z : R)) i.property.1.eq)
     have h := congrArg (fun x : K => s x i) hv
-    simpa only [map_smul, Finsupp.smul_apply, smul_eq_mul, w] using h
+    simpa only [map_smul, smul_apply, smul_eq_mul, w] using h
   have hdw (d : Z) (hdK : (d : R) ∈ K) (i : ι) :
       (d : R) * w i = s ⟨d, hdK⟩ i * e i := by
     let d' : K := ⟨d, hdK⟩
     have hde : (d : R) • v i = e i • d' :=
       Subtype.ext ((Subring.mem_center_iff.mp d.property (e i)).symm)
     have h := congrArg (fun x : K => s x i) hde
-    rw [s.map_smul, s.map_smul, Finsupp.smul_apply, Finsupp.smul_apply,
+    rw [s.map_smul, s.map_smul, smul_apply, smul_apply,
       smul_eq_mul, smul_eq_mul, ← hec] at h
     exact h
   have hfix (x : I) : ∃ d : Z, ∃ hdK : (d : R) ∈ K, (d : R) * x.val.unop = x.val.unop := by

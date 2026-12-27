@@ -386,7 +386,7 @@ theorem Θ_surjective : Function.Surjective (Θ k D) := by
   intro p
   have hε : ∀ n : ℕ, (0 : ℝ) < 1 / 4 / 2 ^ n := fun n ↦ by positivity
   choose a ha using fun n : ℕ ↦
-    (Completion.denseRange_coe (α := Lω k D)).exists_dist_lt p (hε n)
+    (Completion.denseRange_coe (X := Lω k D)).exists_dist_lt p (hε n)
   have hstep : ∀ n, dist (a n) (a (n + 1)) ≤ 1 / 2 / 2 ^ n := by
     intro n
     rw [← Completion.dist_eq]

@@ -457,7 +457,7 @@ noncomputable def iota (n : ℕ) : (Fin n → K prm) →ₗ[K prm] (Fin n × Fin
 variable (prm) in
 /-- The `δ₀`-coefficients of the `e`-slots. -/
 noncomputable def proj0 (n : ℕ) : (Fin n × Fin 2 → V prm) →ₗ[K prm] (Fin n → K prm) :=
-  LinearMap.pi fun a => Finsupp.lapply 0 ∘ₗ LinearMap.proj (a, 0)
+  LinearMap.pi fun a => FunLike.evalLinearMap (K prm) (V prm) 0 ∘ₗ LinearMap.proj (a, 0)
 
 theorem proj0_iota {n : ℕ} (c : Fin n → K prm) : proj0 prm n (iota prm n c) = c := by
   funext a; simp [proj0, iota]

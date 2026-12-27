@@ -60,17 +60,17 @@ lemma autHom_one_coeff (c : prm.kˣ) (t : R_121.T prm) (i : ℤ) :
   induction t using MonoidAlgebra.induction_linear with
   | zero => simp
   | add a b ha hb =>
-    rw [map_add, MonoidAlgebra.coeff_add, Finsupp.add_apply, ha, hb, MonoidAlgebra.coeff_add,
-      Finsupp.add_apply, add_mul]
+    rw [map_add, MonoidAlgebra.coeff_add, add_apply, ha, hb, MonoidAlgebra.coeff_add,
+      add_apply, add_mul]
   | single m r =>
     rw [QuantumTorus.autHom_single, MonoidAlgebra.coeff_single, MonoidAlgebra.coeff_single,
       Finsupp.single_apply, Finsupp.single_apply]
     by_cases hm : m = ofAdd i
     · have hm' : ofAdd (1 * toAdd m) = ofAdd i := by rw [one_mul, ofAdd_toAdd]; exact hm
-      rw [ite_eq_left hm', ite_eq_left hm, hm, toAdd_ofAdd]
+      rw [ite_eq_left hm'.symm, ite_eq_left hm.symm, hm, toAdd_ofAdd]
     · have hm' : ¬ ofAdd (1 * toAdd m) = ofAdd i := by
         rw [one_mul, ofAdd_toAdd]; exact hm
-      rw [ite_eq_right hm, ite_eq_right hm', zero_mul]
+      rw [ite_eq_right (Ne.symm hm'), ite_eq_right (Ne.symm hm), zero_mul]
 
 /-- Coefficients of the `ℤ`-action on `T`: `(x^j t x^{-j})_i = λ^{ij} t_i`. -/
 lemma smul_coeff (j i : ℤ) (t : R_121.T prm) :
@@ -120,7 +120,7 @@ theorem eq_top_of_const (I : TwoSidedIdeal (R_121.S prm)) (t₀ : R_121.T prm) (
     exact I.sub_mem h1 h2
   have hcoeff : ∀ i : ℤ, t'.coeff (ofAdd i) = t.coeff (ofAdd i) * (Lam prm i - Lam prm i₀) := by
     intro i
-    rw [ht', MonoidAlgebra.coeff_sub, Finsupp.sub_apply, smul_coeff,
+    rw [ht', MonoidAlgebra.coeff_sub, sub_apply, smul_coeff,
       MonoidAlgebra.coeff_single_mul_apply]
     simp only [inv_one, one_mul]
     ring
@@ -144,7 +144,7 @@ theorem eq_top_of_const (I : TwoSidedIdeal (R_121.S prm)) (t₀ : R_121.T prm) (
   have hmono : ∀ m : Multiplicative ℤ, m ≠ m₀ → t.coeff m = 0 := by
     intro m hm
     have h := hcoeff (toAdd m)
-    rw [ht'0, MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    rw [ht'0, MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at h
     have hne : Lam prm (toAdd m) - Lam prm i₀ ≠ 0 := by
       refine sub_ne_zero.mpr fun h' => hm ?_
       have := lam_zpow_inj prm h'
@@ -157,8 +157,8 @@ theorem eq_top_of_const (I : TwoSidedIdeal (R_121.S prm)) (t₀ : R_121.T prm) (
     ext m
     rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
     by_cases hm : m₀ = m
-    · rw [ite_eq_left hm, ← hm]
-    · rw [ite_eq_right hm, hmono m (Ne.symm hm)]
+    · rw [ite_eq_left hm.symm, ← hm]
+    · rw [ite_eq_right (Ne.symm hm), hmono m (Ne.symm hm)]
   have hunit : MonoidAlgebra.single m₀⁻¹ c⁻¹ * t = 1 := by
     rw [ht_eq, MonoidAlgebra.single_mul_single, inv_mul_cancel, inv_mul_cancel₀ hc0,
       MonoidAlgebra.one_def]
@@ -184,7 +184,7 @@ theorem exists_const (I : TwoSidedIdeal (R_121.S prm)) (hI : I ≠ ⊥) :
   have hcoeff : ∀ j : ℤ, f'.coeff (ofAdd j) =
       MonoidAlgebra.single (ofAdd (1 : ℤ)) (Lam prm j₀ - Lam prm j) * f.coeff (ofAdd j) := by
     intro j
-    rw [hf', coeff_sub, Finsupp.sub_apply, coeff_single_mul, coeff_mul_single, inv_one,
+    rw [hf', coeff_sub, sub_apply, coeff_single_mul, coeff_mul_single, inv_one,
       one_mul, mul_one, one_smul, smul_Y, MonoidAlgebra.single_sub, sub_mul, mul_comm (f.coeff _)]
   have hf'0 : f' = 0 := by
     by_contra hne
@@ -204,7 +204,7 @@ theorem exists_const (I : TwoSidedIdeal (R_121.S prm)) (hI : I ≠ ⊥) :
   have hmono : ∀ g : Multiplicative ℤ, g ≠ g₀ → f.coeff g = 0 := by
     intro g hg
     have h := hcoeff (toAdd g)
-    rw [hf'0, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h
+    rw [hf'0, coeff_zero, FunLike.coe_zero, Pi.zero_apply] at h
     have hne : MonoidAlgebra.single (ofAdd (1 : ℤ)) (Lam prm j₀ - Lam prm (toAdd g)) ≠
         (0 : R_121.T prm) := by
       rw [ne_eq, MonoidAlgebra.single_eq_zero, sub_eq_zero]
@@ -218,8 +218,8 @@ theorem exists_const (I : TwoSidedIdeal (R_121.S prm)) (hI : I ≠ ⊥) :
     intro g
     rw [coeff_single_apply]
     by_cases hg : g₀ = g
-    · rw [ite_eq_left hg, ← hg]
-    · rw [ite_eq_right hg, hmono g (Ne.symm hg)]
+    · rw [ite_eq_left hg.symm, ← hg]
+    · rw [ite_eq_right (Ne.symm hg), hmono g (Ne.symm hg)]
   refine ⟨t, ht0, ?_⟩
   have hmem : f * single g₀⁻¹ 1 ∈ I := I.mul_mem_right _ _ hfI
   rw [hf_eq, single_mul_single, mul_inv_cancel, smul_one, mul_one] at hmem
@@ -250,15 +250,15 @@ lemma eq_zero_of_mul_y (u : R_121.S prm)
   simp only [coeff_mul_single, coeff_single_mul, inv_one, mul_one, one_mul, one_smul] at hc
   have hc' : u.coeff g * bY prm (toAdd g) = QuantumTorus.Y (-1) * u.coeff g := by
     rw [← smul_Y, ← hg]; exact hc
-  rw [coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+  rw [coeff_zero, FunLike.coe_zero, Pi.zero_apply]
   have hne : (bY prm (toAdd g) - QuantumTorus.Y (-1) : R_121.T prm) ≠ 0 := by
     intro h0
     have := congrArg (fun t : R_121.T prm => t.coeff (ofAdd (1 : ℤ))) h0
     have hne1 : (ofAdd (-1 : ℤ) : Multiplicative ℤ) ≠ ofAdd 1 := by decide
     simp only [bY, QuantumTorus.Y] at this
-    rw [MonoidAlgebra.coeff_sub, Finsupp.sub_apply, MonoidAlgebra.coeff_single,
+    rw [MonoidAlgebra.coeff_sub, sub_apply, MonoidAlgebra.coeff_single,
       MonoidAlgebra.coeff_single, Finsupp.single_apply, Finsupp.single_apply, ite_eq_left rfl,
-      ite_eq_right hne1, MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply,
+      ite_eq_right (Ne.symm hne1), MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply,
       sub_zero] at this
     exact lam_ne_zero prm _ this
   have h2 : (bY prm (toAdd g) - QuantumTorus.Y (-1)) * u.coeff g = 0 := by
@@ -281,11 +281,11 @@ lemma decompTwo {S : Type*} [Ring S] [MulSemiringAction (Multiplicative (ZMod 2)
   classical
   apply SkewMonoidAlgebra.ext
   intro g
-  rw [coeff_add, Finsupp.add_apply]
+  rw [coeff_add, add_apply]
   rcases cases_hTwo g with rfl | rfl
   · rw [coeff_single_apply, coeff_single_apply, ite_eq_left rfl,
-      ite_eq_right one_ne_hTwo.symm, add_zero]
-  · rw [coeff_single_apply, coeff_single_apply, ite_eq_right one_ne_hTwo, ite_eq_left rfl,
+      ite_eq_right one_ne_hTwo, add_zero]
+  · rw [coeff_single_apply, coeff_single_apply, ite_eq_right one_ne_hTwo.symm, ite_eq_left rfl,
       zero_add]
 
 end R_121

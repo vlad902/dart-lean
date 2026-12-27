@@ -120,9 +120,9 @@ theorem sub_sum_mem_Len {n : ℕ} {f : MonoidAlgebra k M} (hf : f ∈ S.Len (n +
   intro w hw
   by_contra hlen
   apply Finsupp.mem_support_iff.mp hw
-  rw [coeff_sub, coeff_sum, Finsupp.sub_apply, Finsupp.finsetSum_apply]
+  rw [coeff_sub, coeff_sum, sub_apply, sum_apply]
   simp only [coeff_single, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hwU
   · simp
   · rw [sub_zero]
@@ -218,7 +218,7 @@ theorem exists_corr [IsLeftCancelMul M] [DecidableEq M] {d n : ℕ} {w : Fin m �
     -- read off the coefficient of `s` in `μ ξ = 0`
     have h0 : (mu w ξ).coeff s = 0 := by rw [hξ]; rfl
     rw [← coeff_single_one_mul P, ← hs, ← h0, mu_apply, hY, Finset.mul_sum, coeff_sum, coeff_sum,
-      Finsupp.finsetSum_apply, Finsupp.finsetSum_apply]
+      sum_apply, sum_apply]
     refine Finset.sum_congr rfl fun i _ => ?_
     -- split `ξ i` into the part at prefix `P`, the other top words, and the low part
     have hdec : ξ i = ∑ u ∈ Uf, single u ((ξ i).coeff u) +
@@ -229,7 +229,7 @@ theorem exists_corr [IsLeftCancelMul M] [DecidableEq M] {d n : ℕ} {w : Fin m �
       S.coeff_eq_zero_of_Len (S.mul_mem_Len (S.sub_sum_mem_Len (hlenξ i) U (hU i)) (hwL i))
         (by omega)
     have hother : ((∑ u ∈ U with ¬ S.hd n u = P, single u ((ξ i).coeff u)) * w i).coeff s = 0 := by
-      rw [Finset.sum_mul, coeff_sum, Finsupp.finsetSum_apply]
+      rw [Finset.sum_mul, coeff_sum, sum_apply]
       refine Finset.sum_eq_zero fun u hu => ?_
       obtain ⟨huU, hne⟩ := Finset.mem_filter.mp hu
       by_contra hc
@@ -237,7 +237,7 @@ theorem exists_corr [IsLeftCancelMul M] [DecidableEq M] {d n : ℕ} {w : Fin m �
         (support_coeff_single_mul_subset _ _ _ (Finsupp.mem_support_iff.mpr hc))
       apply hne
       rw [← S.hd_mul n u q' (hU' u huU).ge, hq', hhdPt]
-    rw [hdec, add_mul, add_mul, coeff_add, coeff_add, Finsupp.add_apply, Finsupp.add_apply,
+    rw [hdec, add_mul, add_mul, coeff_add, coeff_add, add_apply, add_apply,
       hsingle, mul_assoc, hlow, hother, add_zero, add_zero]
   have hYspan : Y ∈ Submodule.span (MonoidAlgebra k M) (Set.range w) :=
     Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)

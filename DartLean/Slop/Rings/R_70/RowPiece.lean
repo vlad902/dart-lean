@@ -27,15 +27,15 @@ theorem eq_zero_of_rowsVanish_zero {F : (E_70 ℚ)} (h : RowsVanish 0 F) : F = 0
 
 /-- The `m`-th row of `F`, as a rank-one element of `R_70`. -/
 noncomputable def rowPiece (F : (E_70 ℚ)) (m : ℕ) : R_70 :=
-  ⟨LinearMap.smulRight ((Finsupp.lapply m).comp (F : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 m),
+  ⟨LinearMap.smulRight ((FunLike.evalLinearMap ℚ (V_70 ℚ) m).comp (F : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 m),
     toeplitz_70_smulRight _ _⟩
 
 theorem rowsVanish_sub_rowPiece {F : (E_70 ℚ)} {m : ℕ} (h : RowsVanish (m + 1) F) :
     RowsVanish m (F - val70 (rowPiece F m)) := by
   intro v k hk
   change F v k - ((F v m) • e_70 m) k = 0
-  rw [e_70, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
-  by_cases hkm : m = k
+  rw [e_70, smul_apply, Finsupp.single_apply, smul_eq_mul]
+  by_cases hkm : k = m
   · rw [ite_eq_left hkm, mul_one, ← hkm, sub_self]
   · rw [ite_eq_right hkm, mul_zero, sub_zero]
     exact h v k (by omega)

@@ -105,14 +105,14 @@ variable {y : Fin 2 → σ}
 
 theorem coeff_encL (hy : y 0 ≠ y 1) (c : Fin 2 → FA K σ) (i : Fin 2) (w : FreeMonoid σ) :
     (encL y c).coeff (FreeMonoid.of (y i) * w) = (c i).coeff w := by
-  simp only [encL, Fin.sum_univ_two, coeff_add, Finsupp.add_apply]
+  simp only [encL, Fin.sum_univ_two, coeff_add, add_apply]
   fin_cases i
   · simp [coeff_gen_mul, coeff_gen_mul_of_ne (Ne.symm hy)]
   · simp [coeff_gen_mul, coeff_gen_mul_of_ne hy]
 
 theorem coeff_encR (hy : y 0 ≠ y 1) (r : Fin 2 → FA K σ) (k : Fin 2) (w : FreeMonoid σ) :
     (encR y r).coeff (w * FreeMonoid.of (y k)) = (r k).coeff w := by
-  simp only [encR, Fin.sum_univ_two, coeff_add, Finsupp.add_apply]
+  simp only [encR, Fin.sum_univ_two, coeff_add, add_apply]
   fin_cases k
   · simp [coeff_mul_gen, coeff_mul_gen_of_ne (Ne.symm hy)]
   · simp [coeff_mul_gen, coeff_mul_gen_of_ne hy]
@@ -344,8 +344,8 @@ theorem genMat_bilin (hg : ∀ i k i' k', g i k = g i' k' → i = i' ∧ k = k')
     intro i k
     have := congrArg (fun f : FA K σ => f.coeff (FreeMonoid.of (g i k))) h
     simp only [vecMul, dotProduct, Fin.sum_univ_two, genMat, Matrix.of_apply, hr,
-      ← Algebra.smul_def, coeff_add, Finsupp.add_apply, coeff_smul_apply,
-      coeff_gen_of, hg', coeff_zero, Finsupp.coe_zero, Pi.zero_apply, smul_eq_mul] at this
+      ← Algebra.smul_def, coeff_add, add_apply, coeff_smul_apply,
+      coeff_gen_of, hg', coeff_zero, FunLike.coe_zero, Pi.zero_apply, smul_eq_mul] at this
     fin_cases i <;> fin_cases k <;> simpa [mul_comm] using this
   by_contra hne
   rw [not_or] at hne

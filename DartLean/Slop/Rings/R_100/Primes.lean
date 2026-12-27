@@ -35,7 +35,7 @@ theorem eq_zero_of_mem_span_X_image {σ R : Type*} [CommRing R] {s : Set σ}
   have hs : ((f.vars : Set σ)) ⊆ sᶜ := fun j hj => hv j hj
   rw [← aeval_ite_mem_eq_self f hs]
   have hle : Ideal.span (X '' s : Set (MvPolynomial σ R)) ≤
-      RingHom.ker (aeval (R := R) (fun i ↦ if i ∈ sᶜ then (X i : MvPolynomial σ R) else 0)) := by
+      RingHom.ker (aeval (R := R) (fun i ↦ if i ∈ sᶜ then (X i : MvPolynomial σ R) else 0)).toRingHom := by
     rw [Ideal.span_le]
     rintro _ ⟨j, hj, rfl⟩
     simp [hj]
@@ -54,7 +54,7 @@ theorem index_eq {a b j : ℕ} (ha : j ∈ prm.I a) (hb : j ∈ prm.I b) : a = b
 
 /-- Every part is finite: `|I_i| < |I_{i+1}| ≤ ℵ₀`. -/
 theorem finite_I (i : ℕ) : (prm.I i).Finite :=
-  Cardinal.lt_aleph0_iff_set_finite.mp
+  Cardinal.mk_set_lt_aleph0_iff.mp
     ((prm.card_lt i).trans_le (Cardinal.mk_le_aleph0 (α := prm.I (i + 1))))
 
 /-- `i ≤ |I_i|`. -/

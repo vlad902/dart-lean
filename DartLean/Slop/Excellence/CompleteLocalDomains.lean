@@ -404,7 +404,7 @@ theorem exists_nonzero_derivation_apply_of_approx
       have ha' : algebraMap D T (t - algebraMap A D a) ∈ maximalIdeal T ^ (n + 1) := by
         have h := Ideal.mem_map_of_mem (algebraMap D T) ha
         rw [Ideal.map_pow] at h
-        exact (pow_le_pow_left' (IsLocalRing.map_maximalIdeal_le (algebraMap D T))
+        exact (pow_le_pow_left (IsLocalRing.map_maximalIdeal_le (algebraMap D T))
           (n + 1)) h
       have hδa : δ (algebraMap D T (algebraMap A D a)) = 0 := by
         apply IsFractionRing.injective T F

@@ -152,12 +152,12 @@ theorem isDefectless_of_isGalois_of_charP (hN : IsInertiallyGenerated K N O) (E 
     have hevB₂ : evB B d₂ = e' ^ p * evB B d := by rw [hd₂, evB_smul, map_pow]
     have hd₂le : ∀ b, O.valuation (algebraMap K N (d₂ b)) ≤ 1 := by
       intro b
-      rw [hd₂, Finsupp.smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve]
+      rw [hd₂, smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve]
       by_cases hb : b ∈ d.support
       · rw [inv_mul_le_one₀ (pos_iff_ne_zero.2 hvdj0)]; exact hjmax b hb
       · rw [Finsupp.notMem_support_iff.1 hb, map_zero, map_zero, mul_zero] ; exact zero_le
     have hd₂j : O.valuation (algebraMap K N (d₂ j)) = 1 := by
-      rw [hd₂, Finsupp.smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve,
+      rw [hd₂, smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve,
         inv_mul_cancel₀ hvdj0]
     have hA : evB B d₂ ∈ O :=
       (O.valuation_le_one_iff _).1 (valuation_evB_le hR d₂ fun b _ => hd₂le b)
@@ -280,12 +280,12 @@ theorem isDefectless_of_isPurelyInseparable_of_charP (hN : IsInertiallyGenerated
   have hevB₂ : evB B d₂ = e' ^ p * evB B d := by rw [hd₂, evB_smul, map_pow]
   have hd₂le : ∀ b, O.valuation (algebraMap K N (d₂ b)) ≤ 1 := by
     intro b
-    rw [hd₂, Finsupp.smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve]
+    rw [hd₂, smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve]
     by_cases hb : b ∈ d.support
     · rw [inv_mul_le_one₀ (pos_iff_ne_zero.2 hvdj0)]; exact hjmax b hb
     · rw [Finsupp.notMem_support_iff.1 hb, map_zero, map_zero, mul_zero] ; exact zero_le
   have hd₂j : O.valuation (algebraMap K N (d₂ j)) = 1 := by
-    rw [hd₂, Finsupp.smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve,
+    rw [hd₂, smul_apply, smul_eq_mul, map_mul, map_mul, map_pow, map_pow, hve,
       inv_mul_cancel₀ hvdj0]
   have hA : evB B d₂ ∈ O :=
     (O.valuation_le_one_iff _).1 (valuation_evB_le hR d₂ fun b _ => hd₂le b)

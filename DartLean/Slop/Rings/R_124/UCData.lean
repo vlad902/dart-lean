@@ -37,7 +37,7 @@ theorem evOrigin_eq_coeff0 (r : R_124) : R_124.evOrigin r = coeff0 r := by
     · subst hm
       simp
     · have : ((m : CohnMonoid) : ℚ × ℚ) ≠ 0 := fun h => hm (Subtype.ext h)
-      simp [this, hm]
+      simp [this, Ne.symm hm]
 
 /-- `τ ∈ T` is supported on the open quadrant. -/
 def IsInt (τ : T124) : Prop :=
@@ -162,14 +162,15 @@ theorem evOrigin_u124 : R_124.evOrigin u124 = 0 := by
   have := congrArg (fun s : CohnMonoid => (s : ℚ × ℚ).1) h
   simp [pt] at this
 
-theorem coeff_mem_ker {f : Rn n} (hf : f ∈ RingHom.ker (εn n)) (m : Fin n →₀ ℕ) :
+theorem coeff_mem_ker {f : Rn n} (hf : f ∈ (εn n).ker) (m : Fin n →₀ ℕ) :
     R_124.evOrigin (f.coeff m) = 0 := by
   have := congrArg (fun g : Bn n => g.coeff m) (RingHom.mem_ker.1 hf)
-  rwa [εn_apply, MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  change (εn n f).coeff m = (0 : Bn n).coeff m at this
+  rwa [εn_apply, MvPolynomial.coeff_map, AddMonoidAlgebra.coeff_zero, FunLike.coe_zero,
     Pi.zero_apply] at this
 
 theorem ker_le (P : Ideal (Rn n)) [P.IsPrime] (hu : MvPolynomial.C u124 ∈ P) :
-    RingHom.ker (εn n) ≤ P := by
+    (εn n).ker ≤ P := by
   intro f hf
   have hC : ∀ r : R_124, R_124.evOrigin r = 0 → MvPolynomial.C r ∈ P := by
     intro r hr
@@ -193,7 +194,7 @@ theorem algebraMap_ρn (t : Tn n) :
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [MvPolynomial.map_monomial, iota_rho, MvPolynomial.C_mul_monomial]
 
-theorem isInt_coeff_mul {r : Rn n} (hr : r ∈ RingHom.ker (εn n)) (t : Tn n)
+theorem isInt_coeff_mul {r : Rn n} (hr : r ∈ (εn n).ker) (t : Tn n)
     (m : Fin n →₀ ℕ) : IsInt ((MvPolynomial.map iota r * t).coeff m) := by
   classical
   rw [MvPolynomial.coeff_mul]
@@ -201,12 +202,14 @@ theorem isInt_coeff_mul {r : Rn n} (hr : r ∈ RingHom.ker (εn n)) (t : Tn n)
   rw [MvPolynomial.coeff_map]
   exact isInt_mul (isInt_iota (coeff_mem_ker n hr x.1)) _
 
-theorem ker_mul (r : Rn n) (hr : r ∈ RingHom.ker (εn n)) (t : Tn n) :
-    ∃ r' ∈ RingHom.ker (εn n),
+theorem ker_mul (r : Rn n) (hr : r ∈ (εn n).ker) (t : Tn n) :
+    ∃ r' ∈ (εn n).ker,
       algebraMap (Rn n) (Tn n) r' = algebraMap (Rn n) (Tn n) r * t := by
   set τ := MvPolynomial.map iota r * t
   refine ⟨∑ m ∈ τ.support, MvPolynomial.monomial m (sec (τ.coeff m)), ?_, ?_⟩
-  · rw [RingHom.mem_ker, εn_apply, map_sum]
+  · rw [RingHom.mem_ker]
+    change εn n _ = 0
+    rw [εn_apply, map_sum]
     refine Finset.sum_eq_zero fun m _ => ?_
     rw [MvPolynomial.map_monomial, evOrigin_sec (isInt_coeff_mul n hr t m),
       MvPolynomial.monomial_zero]

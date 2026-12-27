@@ -40,7 +40,7 @@ theorem coeff_Afun (α : ℤ →₀ ℕ) (a : SkewPolynomial R_158) (m : ℕ) :
   classical
   rw [Afun, SkewPolynomial.sum_def, DartLean.SkewPolynomial.coeff_finset_sum]
   simp only [SkewPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hm
   · rfl
   · rw [SkewPolynomial.notMem_support_iff.mp hm, cT_zero]
@@ -80,7 +80,7 @@ theorem coeff_Apoly (α : ℤ →₀ ℕ) (p : Polynomial (SkewPolynomial R_158)
   classical
   rw [Apoly, Polynomial.sum_def, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hi
   · rfl
   · rw [Polynomial.notMem_support_iff.mp hi, ← AHom_apply, map_zero]

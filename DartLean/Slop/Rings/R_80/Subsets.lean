@@ -55,11 +55,13 @@ variable {prm : R_80.Param.{u}}
 
 /-- The `0`-th coordinate functional of `Y`, a continuous functional. -/
 noncomputable def phiY0 (prm : R_80.Param.{u}) : Z_80 prm →ₗ[F_80 prm] F_80 prm :=
-  Finsupp.lapply 0 ∘ₗ LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm)
+  FunLike.evalLinearMap (F_80 prm) (Y_80 prm) 0 ∘ₗ
+    LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm)
 
 theorem phiY0_cont : Admissible prm (phiY0 prm) := ⟨∅, fun u _ => by simp [phiY0]⟩
 
-theorem phiY0_apply : phiY0 prm (0, Finsupp.single 0 1) = 1 := by simp [phiY0]
+theorem phiY0_apply : phiY0 prm (0, Finsupp.single 0 1) = 1 := by
+  simp [phiY0, FunLike.evalLinearMap_apply]
 
 end R_80
 
@@ -110,9 +112,9 @@ theorem R_80.mem_zeroDivisors_sub_iff (prm : R_80.Param.{u}) (x : ↥(R_80.sub p
       · have h2 : ((y : E_80 prm) w).2 ≠ 0 := fun h2 => hw (Prod.ext h1 h2)
         obtain ⟨i, hi⟩ := Finsupp.ne_iff.mp h2
         obtain ⟨S, -, hS, -⟩ := y.property.2
-        refine ⟨Finsupp.lapply i ∘ₗ LinearMap.snd _ _ _ ∘ₗ (y : E_80 prm),
-          ⟨S, fun u hu => by simp [hS u hu]⟩, fun h0 => hi ?_, ?_⟩
-        · simpa using LinearMap.congr_fun h0 w
+        refine ⟨FunLike.evalLinearMap (F_80 prm) (Y_80 prm) i ∘ₗ LinearMap.snd _ _ _ ∘ₗ
+            (y : E_80 prm), ⟨S, fun u hu => by simp [hS u hu]⟩, fun h0 => hi ?_, ?_⟩
+        · simpa [FunLike.evalLinearMap_apply] using LinearMap.congr_fun h0 w
         · rw [LinearMap.comp_assoc, LinearMap.comp_assoc, ← Module.End.mul_eq_comp, hyf]
           simp
       · obtain ⟨i, hi⟩ := Function.ne_iff.mp h1

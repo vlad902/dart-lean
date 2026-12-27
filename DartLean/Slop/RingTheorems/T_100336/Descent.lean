@@ -140,15 +140,15 @@ theorem exists_retraction {D E : Type u} [CommRing D] [CommRing E] [IsDomain E] 
   have h1 : (1 : A) ∈ T := hT ▸ Submodule.mem_top
   obtain ⟨k, α, w, hw⟩ := Submodule.mem_span_set'.mp h1
   choose zb hzb using fun i => (w i).property
-  let rA : A' →ₗ[A] A := ∑ i, α i • ((Finsupp.lapply (zb i).2) ∘ₗ s ∘ₗ
+  let rA : A' →ₗ[A] A := ∑ i, α i • ((FunLike.evalLinearMap A (A' →₀ A) (zb i).2) ∘ₗ s ∘ₗ
     LinearMap.mulLeft A ((zb i).1))
   have hrA : ∀ a : A, rA (algebraMap A A' a) = a := fun a => by
     simp only [rA, LinearMap.sum_apply, LinearMap.smul_apply,
-      LinearMap.comp_apply, LinearMap.mulLeft_apply, Finsupp.lapply_apply]
+      LinearMap.comp_apply, LinearMap.mulLeft_apply, FunLike.evalLinearMap_apply]
     conv_rhs => rw [← mul_one a, ← hw]
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Algebra.commutes, ← Algebra.smul_def, map_smul, Finsupp.smul_apply, ← hzb i]
+    rw [← Algebra.commutes, ← Algebra.smul_def, map_smul, smul_apply, ← hzb i]
     simp only [smul_eq_mul]; ring
   refine ⟨fun x => if hx : x ∈ A' then ((rA ⟨x, hx⟩ : A) : E) else 0, ?_, ?_, ?_, ?_⟩
   · intro x
@@ -196,7 +196,7 @@ theorem exists_eq_sum_mul_of_retraction {D E : Type u} [CommRing D] [CommRing E]
   let ρ : MvPolynomial σ E → MvPolynomial σ E := fun p =>
     ∑ m ∈ p.support, monomial m (r (p.coeff m))
   have hρ : ∀ p m, (ρ p).coeff m = r (p.coeff m) := fun p m => by
-    simp only [ρ, coeff_sum, coeff_monomial, Finset.sum_ite_eq', mem_support_iff]
+    simp only [ρ, coeff_sum, coeff_monomial, Finset.sum_ite_eq, mem_support_iff]
     split_ifs with hm
     · rfl
     · rw [not_not.mp hm, hr0]

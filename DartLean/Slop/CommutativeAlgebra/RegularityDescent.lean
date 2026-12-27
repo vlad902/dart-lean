@@ -145,7 +145,7 @@ theorem IsRegularLocalRing.of_module_finite_free (R T : Type u) [CommRing R] [Is
   let retr : Retract (ModuleCat.of R ↥(maximalIdeal R))
       (ModuleCat.of R (ι →₀ ↥(maximalIdeal R))) :=
     { i := ModuleCat.ofHom (Finsupp.lsingle i₀)
-      r := ModuleCat.ofHom (Finsupp.lapply i₀)
+      r := ModuleCat.ofHom (FunLike.evalLinearMap R (ι →₀ ↥(maximalIdeal R)) i₀)
       retract := by ext x; simp }
   have : HasProjectiveDimensionLE (ModuleCat.of R ↥(maximalIdeal R)) d :=
     retr.hasProjectiveDimensionLT (d + 1)

@@ -92,7 +92,7 @@ private theorem exists_separatingFamily (hR : P_11 R) {U : Ideal R}
   obtain ⟨F, hF, hcard⟩ := csInf_mem hsize
   refine ⟨F, hF, ?_, fun G hG hzero => ?_⟩
   · by_contra! hfin
-    have := Cardinal.lt_aleph0_iff_finite.mp hfin
+    have := Cardinal.mk_lt_aleph0_iff.mp hfin
     exact cut_finite_ne_bot hU.ne_bot hs (Set.toFinite F) hF
   · exact hG.not_ge (hcard ▸ csInf_le (OrderBot.bddBelow sizes) ⟨G, hzero, rfl⟩)
 

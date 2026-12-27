@@ -47,7 +47,7 @@ theorem inc191_zero (prm : R_190.Param) : inc191 (0 : Y191 prm) = 0 := by ext ω
 
 theorem inc191_sum {ι : Type*} (s : Finset ι) (f : ι → Y191 prm) :
     inc191 (∑ i ∈ s, f i) = ∑ i ∈ s, inc191 (f i) := by
-  ext ω; simp [Finsupp.finsetSum_apply]
+  ext ω; simp [sum_apply]
 
 theorem inc191_single (ω : Idx190 prm) (c : ℚ) :
     inc191 (Finsupp.single ω c) = Finsupp.single ω (algebraMap ℚ (RatFunc ℚ) c) := by
@@ -79,7 +79,7 @@ noncomputable def sSupp191 (w : W190 prm) : Finset (SIdx190 prm) :=
 theorem cq191_eq_zero_of_not_mem {σ : SIdx190 prm} {w : W190 prm} (h : σ ∉ sSupp191 w) :
     cq191 σ w = 0 := by
   ext ω
-  rw [cq191_apply, muS_190_apply, Finsupp.coe_zero, Pi.zero_apply]
+  rw [cq191_apply, muS_190_apply, FunLike.coe_zero, Pi.zero_apply]
   by_contra hne
   apply h
   refine Finset.mem_biUnion.mpr ⟨ω, ?_, Finsupp.mem_support_iff.mpr hne⟩
@@ -92,8 +92,8 @@ theorem cq191_eq_zero_of_not_mem {σ : SIdx190 prm} {w : W190 prm} (h : σ ∉ s
 theorem expand191 (w : W190 prm) {F : Finset (SIdx190 prm)} (hF : sSupp191 w ⊆ F) :
     ∑ σ ∈ F, ((σ : RatFunc ℚ)) • inc191 (cq191 σ w) = w := by
   ext ω
-  rw [Finsupp.finsetSum_apply]
-  simp only [Finsupp.smul_apply, inc191_apply, cq191_apply, smul_eq_mul, muS_190_apply]
+  rw [sum_apply]
+  simp only [smul_apply, inc191_apply, cq191_apply, smul_eq_mul, muS_190_apply]
   have hsub : ((basis_190 prm).repr (w ω)).support ⊆ F := by
     intro σ hσ
     apply hF
@@ -110,8 +110,8 @@ theorem expand191 (w : W190 prm) {F : Finset (SIdx190 prm)} (hF : sSupp191 w ⊆
 
 theorem inc191_smul (c : ℚ) (y : Y191 prm) : inc191 (c • y) = c • inc191 y := by
   ext ω
-  simp only [inc191_apply, Finsupp.smul_apply, smul_eq_mul, map_mul]
-  rw [Algebra.smul_def]
+  simp only [inc191_apply, smul_apply, smul_apply_ratFunc, smul_eq_mul, map_mul]
+  rw [ratFunc_smul_eq]
 
 /-- The block index of a basis element, `0` if it is not some `X⁻ʲ`. -/
 noncomputable def jOf191 (σ : SIdx190 prm) : ℕ := (blockIdx190 σ).getD 0
@@ -126,9 +126,9 @@ theorem monoW191_true_false_zero (ω : Idx190 prm) : monoW191 prm true false [0]
     simp [monoW191, this]
 
 theorem monoY191_none (i o : Bool) (V : List ℕ) (y : Y191 prm) : monoY191 prm i o V y none = 0 := by
-  rw [monoY191, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [monoY191, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply]
   refine Finset.sum_eq_zero fun ω _ => ?_
-  rw [Finsupp.smul_apply]
+  rw [smul_apply]
   rcases ω with _ | ⟨ε, l, d, s⟩
   · simp [monoW191]
   · simp only [monoW191]
@@ -237,7 +237,7 @@ theorem betaOp191 {w : W190 prm} (hw : w none = 0) {F : Finset (SIdx190 prm)} (h
 theorem cq191_smul_inc (σ : SIdx190 prm) (e : RatFunc ℚ) (y : Y191 prm) :
     cq191 σ (e • inc191 y) = muS_190 σ e • y := by
   ext ω
-  simp only [cq191_apply, Finsupp.smul_apply, inc191_apply, smul_eq_mul]
+  simp only [cq191_apply, smul_apply, inc191_apply, smul_eq_mul]
   rw [mul_comm, muS_190_algMul, mul_comm]
 
 /-- `ℚ(X)`-scalars in coordinates. -/
@@ -306,7 +306,7 @@ theorem KT191_sub {L : Submodule ℚ (X191 prm)} {w w' : WP191 prm} (hw : w ∈ 
 theorem KT191_smul_ιR {L : Submodule ℚ (X191 prm)} {w : WP191 prm} (hw : w ∈ KT191 L) (e : RatFunc ℚ) :
     ιR_190 prm e • w ∈ KT191 L := by
   refine ⟨fun k => ?_, fun σ => ?_⟩
-  · rw [smul_WP191_apply, rhoR_190_ιR, scalOp190_apply, Finsupp.smul_apply, hw.1 k, smul_zero]
+  · rw [smul_WP191_apply, rhoR_190_ιR, scalOp190_apply, smul_apply, hw.1 k, smul_zero]
   · have : cqX191 σ (ιR_190 prm e • w) =
         ∑ τ ∈ sSuppP191 w, muS_190 σ (e * (τ : RatFunc ℚ)) • cqX191 τ w := by
       funext k
@@ -342,7 +342,7 @@ theorem KT191_smul_b {L : Submodule ℚ (X191 prm)}
     rw [smul_WP191_apply, rhoR_190_b]
     exact betaOp191 (hw.1 k) (sSupp191_le_P w k)
   refine ⟨fun k => ?_, fun σ => ?_⟩
-  · rw [hrep, inc191_apply, Finsupp.finsetSum_apply]
+  · rw [hrep, inc191_apply, sum_apply]
     simp [monoY191_none]
   · have : cqX191 σ (b_R190 prm • w) = if σ = one_S190 prm then
         ∑ τ ∈ sSuppP191 w, monoX191 prm true false [jOf191 τ] (cqX191 τ w) else 0 := by
@@ -418,8 +418,8 @@ theorem rat_smul_WP191 (q : ℚ) (w : WP191 prm) :
   funext k
   rw [smul_WP191_apply, rhoR_190_ιR, scalOp190_apply, Pi.smul_apply]
   ext ω
-  simp only [Finsupp.smul_apply, smul_eq_mul]
-  rw [Algebra.smul_def]
+  simp only [smul_apply, smul_apply_ratFunc, smul_eq_mul]
+  rw [ratFunc_smul_eq]
 
 /-! ### Realizing the monomial operators by ring elements -/
 
@@ -473,9 +473,9 @@ theorem exists_smul_incX_single191 (o : Bool) (j : ℕ) {x : X191 prm} (hx : ∀
       have : monoX191 prm true false [0] x k = 0 := by
         ext ω
         simp only [monoX191, liftX191_apply, monoY191, Finsupp.linearCombination_apply,
-          Finsupp.sum, Finsupp.finsetSum_apply]
+          Finsupp.sum, sum_apply]
         refine Finset.sum_eq_zero fun ω' _ => ?_
-        rw [Finsupp.smul_apply, monoW191_true_false_zero]; simp
+        rw [smul_apply, monoW191_true_false_zero]; simp
       simp [incX191, this, inc191_zero]
     · exact ⟨_, incX191_monoX_b hj hx⟩
   cases o
@@ -583,15 +583,15 @@ theorem XiV191_le_span : XiV191 v ≤ Submodule.span ℚ
     funext k'
     rw [Finset.sum_apply]
     ext ω'
-    rw [Finsupp.finsetSum_apply]
-    simp only [Finset.sum_apply, Pi.smul_apply, Finsupp.coe_finsetSum, Finsupp.smul_apply]
+    rw [sum_apply]
+    simp only [Finset.sum_apply, Pi.smul_apply, FunLike.coe_sum, smul_apply]
     rw [Finset.sum_eq_single k']
     · simp only [Pi.single_eq_same, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one,
         mul_zero]
       by_cases h : ω' ∈ flagSet191 v
       · rw [Finset.sum_eq_single ω']
         · simp
-        · intro b _ hb; simp [hb]
+        · intro b _ hb; simp [Ne.symm hb]
         · intro h'; exact absurd h h'
       · have := (Finsupp.mem_supported ℚ (x k')).mp (hx' k')
         have h0 : x k' ω' = 0 := by
@@ -600,7 +600,7 @@ theorem XiV191_le_span : XiV191 v ≤ Submodule.span ℚ
         rw [h0]
         refine (Finset.sum_eq_zero fun b hb => ?_).symm
         have : b ≠ ω' := fun hbω => h (hbω ▸ hb)
-        simp [this]
+        simp [Ne.symm this]
     · intro k _ hk
       simp [Ne.symm hk]
     · simp
@@ -625,7 +625,7 @@ theorem supported_flag_self {ω : Idx190 prm} (hω : ω ∈ suppP191 v) : ω ∈
 theorem mem_supp_of_smul {e : RatFunc ℚ} {σ : SIdx190 prm} (k : Fin 2) {ω : Idx190 prm}
     (hω : ω ∈ (cq191 σ ((ιR_190 prm e • v) k)).support) : ω ∈ suppP191 v := by
   rw [Finsupp.mem_support_iff, cq191_apply, smul_WP191_apply, rhoR_190_ιR, scalOp190_apply,
-    Finsupp.smul_apply] at hω
+    smul_apply] at hω
   have : v k ω ≠ 0 := by intro h; rw [h, smul_zero, map_zero] at hω; exact hω rfl
   fin_cases k
   · exact Finset.mem_union_left _ (Finsupp.mem_support_iff.mpr this)
@@ -642,7 +642,7 @@ variable {v}
 
 theorem none_smul (hv : ∀ k, v k none = 0) (e : RatFunc ℚ) (k : Fin 2) :
     (ιR_190 prm e • v) k none = 0 := by
-  rw [smul_WP191_apply, rhoR_190_ιR, scalOp190_apply, Finsupp.smul_apply, hv k, smul_zero]
+  rw [smul_WP191_apply, rhoR_190_ιR, scalOp190_apply, smul_apply, hv k, smul_zero]
 
 theorem cqX_a_eq (hv : ∀ k, v k none = 0) (e : RatFunc ℚ) :
     cqX191 (one_S190 prm) (a_R190 prm • (ιR_190 prm e • v)) =
@@ -755,7 +755,7 @@ theorem KT191_closed (hv : ∀ k, v k none = 0) {w : WP191 prm}
   refine ⟨fun k => ?_, fun σ => ?_⟩
   · obtain ⟨u, hu, hd⟩ := hw 1
     have h1 := KT191_none_of_DW le_rfl hd k
-    rw [Pi.sub_apply, Finsupp.sub_apply, hu.1 k, sub_zero] at h1
+    rw [Pi.sub_apply, sub_apply, hu.1 k, sub_zero] at h1
     exact h1
   · refine closure_LQ191 (XiV191_small v) (G0V191_sub hv) fun s => ?_
     obtain ⟨u, hu, hd⟩ := hw (2 * s + 2)
@@ -798,7 +798,7 @@ theorem LQ191_none {G : Set (X191 prm)} (hG : ∀ g ∈ G, ∀ k, g k none = 0) 
 theorem G0V191_none (hv : ∀ k, v k none = 0) : ∀ g ∈ G0V191 v, ∀ k, g k none = 0 := by
   rintro g (⟨e, rfl⟩ | ⟨e, rfl⟩) k
   · rw [cqX_a_eq hv]; exact monoX191_none _ _ _ _ k
-  · rw [cqX_b_eq hv, Finset.sum_apply, Finsupp.finsetSum_apply]
+  · rw [cqX_b_eq hv, Finset.sum_apply, sum_apply]
     exact Finset.sum_eq_zero fun τ _ => monoX191_none _ _ _ _ k
 
 /-- `1 ⊗ L ⊆ R_190 · v`. -/

@@ -15,7 +15,7 @@ namespace R_94
 noncomputable def dd (n : ℕ) : ℕ →₀ ℕ := ∑ i ∈ Finset.Icc n (2 * n), Finsupp.single i 1
 
 theorem dd_apply (n i : ℕ) : dd n i = if i ∈ Finset.Icc n (2 * n) then 1 else 0 := by
-  simp [dd, Finsupp.finsetSum_apply, Finsupp.single_apply]
+  simp [dd, sum_apply, Finsupp.single_apply]
 
 theorem dd_injective : Function.Injective dd := by
   intro m n h
@@ -35,7 +35,7 @@ theorem dd_not_divisible (n : ℕ) : ¬ ∃ e ∈ T94set, e ≤ dd n := by
     split_ifs at this <;> omega
   · have hi := hle i
     have hj := hle j
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc] at hi hj
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc] at hi hj
     split_ifs at hi hj <;> omega
 
 /-- Every `x_j` times `x^{dd n}` is divisible by a generator. -/
@@ -44,20 +44,20 @@ theorem dd_socle (n : ℕ) : ∀ j : ℕ, ∃ e ∈ T94set, e ≤ Finsupp.single
   by_cases hj : j ∈ Finset.Icc n (2 * n)
   · refine ⟨Finsupp.single j 2, Or.inl ⟨j, rfl⟩, ?_⟩
     intro k
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply]
     by_cases hk : j = k
     · subst hk; simp [hj]
-    · simp [hk]
+    · simp [Ne.symm hk]
   · rw [Finset.mem_Icc] at hj
     by_cases hlt : j < n
     · refine ⟨Finsupp.single j 1 + Finsupp.single (2 * n) 1, Or.inr ⟨j, 2 * n, by omega, rfl⟩, ?_⟩
       intro k
-      simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc]
-      by_cases h1 : j = k <;> by_cases h2 : 2 * n = k <;> simp [h1, h2] <;> split_ifs <;> omega
+      simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc]
+      by_cases h1 : k = j <;> by_cases h2 : k = 2 * n <;> simp [h1, h2] <;> split_ifs <;> omega
     · refine ⟨Finsupp.single n 1 + Finsupp.single j 1, Or.inr ⟨n, j, by omega, rfl⟩, ?_⟩
       intro k
-      simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc]
-      by_cases h1 : n = k <;> by_cases h2 : j = k <;> simp [h1, h2] <;> split_ifs <;> omega
+      simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, dd_apply, Finset.mem_Icc]
+      by_cases h1 : k = n <;> by_cases h2 : k = j <;> simp [h1, h2] <;> split_ifs <;> omega
 
 /-- The socle element `x^{dd n}` of `R_94`. -/
 noncomputable def ss (n : ℕ) : R_94 := π_94 (monomial (dd n) 1)
@@ -85,7 +85,7 @@ theorem ell_mul_ss (n m : ℕ) (r : R_94) : ell n (r * ss m) = if m = n then φ_
   by_cases h : m = n
   · subst h; simp
   · have : dd m ≠ dd n := fun h' => h (dd_injective h')
-    simp [this, h]
+    simp [Ne.symm this, h]
 
 theorem not_P_85_left : ¬ P_85.left R_94 := by
   intro h

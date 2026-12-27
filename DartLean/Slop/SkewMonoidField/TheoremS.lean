@@ -82,7 +82,7 @@ theorem coeff_finset_sum {ι : Type*} (s : Finset ι) (f : ι → SkewMonoidAlge
   induction s using Finset.induction_on with
   | empty => simp
   | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, coeff_add,
-      Finsupp.add_apply, ih]
+      add_apply, ih]
 
 theorem single_eq_smul_single_one (b : M) (c : F) :
     (single b c : SkewMonoidAlgebra F M) = c • single b 1 := by
@@ -119,7 +119,7 @@ theorem exists_mul_ne_zero_of_mem_U [S0Ideal M] [ColourFamilies M] {m : M} (hm :
       exact hh0 (funext hcon)
     intro hya
     have hc := congrArg (fun z => z.coeff δ₀.val) hya
-    simp only [coeff_zero, Finsupp.coe_zero, Pi.zero_apply, hy, Finset.sum_mul,
+    simp only [coeff_zero, FunLike.coe_zero, Pi.zero_apply, hy, Finset.sum_mul,
       coeff_finset_sum] at hc
     rw [Finset.sum_eq_single δ₀] at hc
     · rw [coeff_single_mul_eq_sum, Finset.sum_eq_single n₀] at hc
@@ -142,8 +142,8 @@ theorem exists_mul_ne_zero_of_mem_U [S0Ideal M] [ColourFamilies M] {m : M} (hm :
       refine Finset.sum_congr rfl fun δ _ => ?_
       rw [single_eq_smul_single_one, smul_mul_assoc, smul_mul_assoc]
     ext p
-    rw [hexp, coeff_finset_sum, coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
-    simp only [coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [hexp, coeff_finset_sum, coeff_zero, FunLike.coe_zero, Pi.zero_apply]
+    simp only [coeff_smul, smul_apply, smul_eq_mul]
     by_cases hp : p ∈ P
     · have := congrFun hhker ⟨p, hp⟩
       simp only [Matrix.mulVec, dotProduct, Pi.zero_apply, K] at this

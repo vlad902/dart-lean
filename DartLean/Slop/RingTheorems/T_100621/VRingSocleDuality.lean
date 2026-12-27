@@ -108,7 +108,7 @@ theorem DualPair.finite {D V W : Type*} [DivisionRing D] [AddCommGroup V] [Modul
   obtain ⟨j, hj⟩ : ∃ j, bQ.repr (F.mkQ 1) j ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    exact hq (bQ.repr.injective (by ext j; rw [hcon j, map_zero, Finsupp.zero_apply]))
+    exact hq (bQ.repr.injective (by ext j; rw [hcon j, map_zero, zero_apply]))
   let Λ : (ι → Dᵐᵒᵖ) →ₗ[Dᵐᵒᵖ] Dᵐᵒᵖ := (bQ.coord j).comp F.mkQ
   have hΛ1 : Λ 1 ≠ 0 := by simpa [Λ] using hj
   have hΛF : ∀ g ∈ F, Λ g = 0 := fun g hg => by

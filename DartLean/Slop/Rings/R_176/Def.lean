@@ -47,12 +47,12 @@ noncomputable def R_176Sub : Subalgebra ℚ (Module.End ℚ (ℕ →₀ ℚ)) wh
     exact hf i k (lt_of_le_of_lt (not_lt.mp hkj) hji)
   add_mem' := by
     intro f g hf hg i j hji
-    rw [entry_def, LinearMap.add_apply, Finsupp.add_apply, ← entry_def, ← entry_def,
+    rw [entry_def, LinearMap.add_apply, add_apply, ← entry_def, ← entry_def,
       hf i j hji, hg i j hji, add_zero]
   algebraMap_mem' := by
     intro q i j hji
     rw [entry_def, Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, one_apply_eq_self,
-      Finsupp.smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero]
+      smul_apply, Finsupp.single_eq_of_ne' hji.ne, smul_zero]
 
 theorem mem_R_176Sub {f : Module.End ℚ (ℕ →₀ ℚ)} :
     f ∈ R_176Sub ↔ ∀ i j : ℕ, j < i → entry f i j = 0 := Iff.rfl
@@ -127,7 +127,7 @@ theorem R_176_not_isAtom (p : Ideal R_176ᵐᵒᵖ) : ¬ IsAtom p := by
     push Not at hcon
     refine hx0 (LinearMap.ext fun v => Finsupp.ext fun i => ?_)
     refine apply_eq_zero_of_forall _ v i fun k _ => ?_
-    rw [entry_def, hcon k, Finsupp.coe_zero, Pi.zero_apply]
+    rw [entry_def, hcon k, FunLike.coe_zero, Pi.zero_apply]
   set E : R_176 := ⟨rankOne (j₀ + 1) (Finsupp.single j₀ (1 : ℚ)),
     rankOne_single_mem_R_176Sub' (Nat.le_succ j₀)⟩ with hE
   set q : R_176 := x * E with hq

@@ -59,7 +59,7 @@ theorem not_two_pow_dvd_mul {x y m m' : ℕ} (hx : ¬ 2 ^ m ∣ x) (hy : ¬ 2 ^ 
   rw [Nat.prime_two.pow_dvd_iff_le_factorization hx0] at hx
   rw [Nat.prime_two.pow_dvd_iff_le_factorization hy0] at hy
   rw [Nat.prime_two.pow_dvd_iff_le_factorization (mul_ne_zero hx0 hy0),
-    Nat.factorization_mul hx0 hy0, Finsupp.add_apply]
+    Nat.factorization_mul hx0 hy0, add_apply]
   omega
 
 /-- In `ℤ/2ⁿ`: if `2^M ∤ a` and `2^M ∣ c` (with `M ≤ n`), then `a ∣ c`. -/

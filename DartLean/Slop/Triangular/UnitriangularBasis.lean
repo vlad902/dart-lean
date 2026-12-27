@@ -59,9 +59,9 @@ theorem linearIndependent_of_unitriangular (htrans : ∀ a b c, r a b → r b c 
   obtain ⟨i₀, hi₀, hmax⟩ := Finset.exists_rel_maximal (fun i j => r (lw i) (lw j))
     (fun _ _ _ h h' => htrans _ _ _ h h') (fun _ => hirr _) l.support hs
   have := congrArg (fun x => b.repr x (lw i₀)) hl
-  simp only [Finsupp.linearCombination_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+  simp only [Finsupp.linearCombination_apply, map_zero, FunLike.coe_zero, Pi.zero_apply] at this
   rw [map_finsuppSum, Finsupp.sum_apply] at this
-  simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [map_smul, smul_apply, smul_eq_mul] at this
   rw [Finsupp.sum, Finset.sum_eq_single i₀] at this
   · rw [h1, mul_one] at this
     exact (Finsupp.mem_support_iff.1 hi₀) this

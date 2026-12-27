@@ -356,11 +356,11 @@ private theorem iInf_pow_le_mul {R : Type u} [Ring R] (h70 : P_70.right R) :
       (fun x y hx hy => ⟨add_mem hx.1 hy.1, fun hxy z => ?_⟩)
     · have heq : (⟨op (j * t), hx⟩ : jacOp R) = op t • (⟨op j, hj⟩ : jacOp R) :=
         Subtype.ext (by simp [op_mul])
-      rw [heq, map_smul, Finsupp.smul_apply, smul_eq_mul, unop_mul, unop_op]
+      rw [heq, map_smul, smul_apply, smul_eq_mul, unop_mul, unop_op]
       exact Ideal.mul_mem_left _ _ ht
     · have heq : (⟨op (x + y), hxy⟩ : jacOp R) = ⟨op x, hx.1⟩ + ⟨op y, hy.1⟩ :=
         Subtype.ext (by simp)
-      rw [heq, map_add, Finsupp.add_apply, unop_add]
+      rw [heq, map_add, add_apply, unop_add]
       exact add_mem (hx.2 _ z) (hy.2 _ z)
   intro k hk
   have hkn : ∀ n, k ∈ J ^ n := fun n => Submodule.mem_iInf _ |>.mp hk n

@@ -162,7 +162,7 @@ theorem exists_prod_eq_zero_of_sq_eq_zero (hLC : P_170.left R) (d : ℕ → R)
     by_contra h
     have := hl (Finsupp.mem_support_iff.mpr h)
     simp at this
-  simp only [Finsupp.coe_sub, Pi.sub_apply, hrm, hem, hlm] at hmem
+  simp only [FunLike.coe_sub, Pi.sub_apply, hrm, hem, hlm] at hmem
   apply h1A
   have := A.sub_mem (A.neg_mem hmem) (ht m)
   convert this using 1

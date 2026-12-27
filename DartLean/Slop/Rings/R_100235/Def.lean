@@ -147,7 +147,7 @@ lemma τ_add (f g : D) : τ (f + g) = τ f + τ g := by
   · intro i hi; exact coeff_single_two_eq_zero fun h' => hi (Finset.mem_union_right _ h')
   · intro i hi; exact coeff_single_two_eq_zero fun h' => hi (Finset.mem_union_left _ h')
   · intro i hi
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, coeff_single_two_eq_zero fun h' => hi (Finset.mem_union_left _ h'),
+    rw [AddMonoidAlgebra.coeff_add, add_apply, coeff_single_two_eq_zero fun h' => hi (Finset.mem_union_left _ h'),
       coeff_single_two_eq_zero fun h' => hi (Finset.mem_union_right _ h'), add_zero]
 
 lemma τ_mul_low (d : D) {f : D} (hf : Low f) : τ (d * f) = d.coeff 0 * τ f := by
@@ -161,11 +161,11 @@ lemma τ_X_mul_X (i k : ℕ) : τ (X i * X k : D) = if i = k then 1 else 0 := by
   · rw [Finset.sum_singleton, coeff_two_mul_of_mem (X_mem_𝔪 i) (X_mem_𝔪 k)]
     by_cases h : i = k
     · subst h; simp
-    · simp [coeff_X, h, Finsupp.single_left_inj one_ne_zero, Ne.symm h]
+    · simp [coeff_X, h, Finsupp.single_left_inj one_ne_zero]
   · intro j hj
     rw [coeff_two_mul_of_mem (X_mem_𝔪 i) (X_mem_𝔪 k), coeff_X]
     rw [Finset.mem_singleton] at hj
-    simp [Finsupp.single_left_inj one_ne_zero, Ne.symm hj]
+    simp [Finsupp.single_left_inj one_ne_zero, hj]
 
 /-! ### The modules `V`, `Tor`, `W` -/
 
@@ -291,7 +291,7 @@ theorem block : ∀ a0 a1 a2 a3 b0 b1 b2 b3 : F,
   decide
 
 lemma coeff_add' (f g : D) (m : ℕ →₀ ℕ) : (f + g).coeff m = f.coeff m + g.coeff m := by
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
 
 /-- **`μ y z = 0` iff its three `D`-components vanish.** -/
 theorem μ_eq_zero_iff (y z : V) : μ y z = 0 ↔ c1 y z = 0 ∧ c2 y z = 0 ∧ c3 y z = 0 := by

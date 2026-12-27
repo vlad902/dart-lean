@@ -230,8 +230,8 @@ theorem coeff_scaleVars (U : Finset S) (g : StepPoly R S) (e : S →₀ ℕ) :
     split_ifs with h
     · rw [h]
     · rw [zero_mul]
-  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
-      Finsupp.add_apply, hp, hq, add_mul]
+  | add p q hp hq => rw [map_add, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_add, add_apply,
+      add_apply, hp, hq, add_mul]
 
 theorem scaleWeight_ne_zero (hS : ∀ s : S, (s : R) ≠ 0) (U : Finset S) (m : S →₀ ℕ) :
     scaleWeight U m ≠ 0 :=
@@ -243,7 +243,7 @@ theorem scaleVars_injective (hS : ∀ s : S, (s : R) ≠ 0) (U : Finset S) :
   ext e
   have := congrArg (fun p : StepPoly R S ↦ p.coeff e) hg
   simp only [coeff_scaleVars] at this
-  simp only [AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this ⊢
+  simp only [AddMonoidAlgebra.coeff_zero, zero_apply] at this ⊢
   exact (mul_eq_zero.mp this).resolve_right (scaleWeight_ne_zero hS U e)
 
 /-- The field endomorphism `θ_U` of `K = Frac (R[X_s : s ∈ S])` extending `scaleVars U`. -/
@@ -353,7 +353,7 @@ theorem mem_stepSubring_of_dvd {z : StepFrac R S} {d : S →₀ ℕ} {g : StepPo
     intro e
     have hαβ : (e - d) + d = (d - e) + e := by
       refine Finsupp.ext fun t ↦ ?_
-      simp only [Finsupp.add_apply, Finsupp.tsub_apply]
+      simp only [add_apply, Finsupp.tsub_apply]
       omega
     calc term e * monGen R S d
         = baseHom R S (r e) * (divMon R S (d - e) * monGen R S ((e - d) + d)) := by

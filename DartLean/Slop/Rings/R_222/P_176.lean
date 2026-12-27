@@ -48,7 +48,7 @@ theorem P_176_left_R_222 : P_176.left R_222 := by
   let M : Ideal R_222 :=
     { carrier := {y | y ∈ N ∧ entry (R_222.toEnd y) k j = 0}
       add_mem' := fun {a b} ha hb => ⟨N.add_mem ha.1 hb.1, by
-        rw [map_add, entry_def, LinearMap.add_apply, Finsupp.add_apply, ← entry_def,
+        rw [map_add, entry_def, LinearMap.add_apply, add_apply, ← entry_def,
           ← entry_def, ha.2, hb.2, add_zero]⟩
       zero_mem' := ⟨N.zero_mem, by rw [map_zero]; rfl⟩
       smul_mem' := fun c y hy => ⟨N.smul_mem c hy.1, by
@@ -64,7 +64,7 @@ theorem P_176_left_R_222 : P_176.left R_222 := by
     set c := entry (R_222.toEnd b) k j / entry (R_222.toEnd a) k j
     have hdiff : b - ek k c * a ∈ M := by
       refine ⟨N.sub_mem hb (N.mul_mem_left _ haN), ?_⟩
-      rw [map_sub, entry_def, LinearMap.sub_apply, Finsupp.sub_apply, ← entry_def, ← entry_def,
+      rw [map_sub, entry_def, LinearMap.sub_apply, sub_apply, ← entry_def, ← entry_def,
         hrow _ _ haN, entry_ek_self, div_mul_cancel₀ _ ha0, sub_self]
     have := M'.add_mem (hMM' hdiff) (M'.mul_mem_left (ek k c) haM')
     rwa [sub_add_cancel] at this

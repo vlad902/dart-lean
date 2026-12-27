@@ -81,7 +81,7 @@ theorem exists_idempotent_atom (hinj : Function.Injective φ)
   set c := (φ x v) i
   set w : ι →₀ K := c⁻¹ • v with hw
   obtain ⟨y, hy⟩ := hrange i w
-  let θ : (ι →₀ K) →ₗ[K] K := Finsupp.lapply i ∘ₗ (φ x : (ι →₀ K) →ₗ[K] (ι →₀ K))
+  let θ : (ι →₀ K) →ₗ[K] K := FunLike.evalLinearMap K (ι →₀ K) i ∘ₗ (φ x : (ι →₀ K) →ₗ[K] (ι →₀ K))
   have hθ : ∀ u, θ u = (φ x u) i := fun _ => rfl
   have happ : ∀ u, φ (y * x) u = θ u • w := fun u => by
     rw [map_mul, mul_apply_eq_comp, hy, rankOne_apply, hθ]
@@ -221,7 +221,7 @@ theorem toCenter_injective : Function.Injective (toCenter A) := by
   have h1 := congrArg (fun z : Subring.center (kap A) =>
     ((z : kap A) : Module.End K (ℕ →₀ K)) (Finsupp.single 0 1) 0) h
   change scal (a : K) (Finsupp.single 0 1) 0 = scal (b : K) (Finsupp.single 0 1) 0 at h1
-  simp only [scal_apply, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h1
+  simp only [scal_apply, smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at h1
   exact Subtype.ext h1
 
 theorem not_fg_range_scal {c : K} (hc : c ≠ 0) : ¬ (LinearMap.range (scal c)).FG := by

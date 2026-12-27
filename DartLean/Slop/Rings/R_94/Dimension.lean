@@ -26,7 +26,7 @@ theorem I_94_coeff_X_zero {f : S_94} (hf : f ∈ I_94) : f.coeff (Finsupp.single
     simp only [Finsupp.single_eq_same, Finsupp.single_apply] at this
     split_ifs at this <;> omega
   · have := hle j
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same,
       Finsupp.single_apply] at this
     split_ifs at this <;> omega
 
@@ -54,8 +54,8 @@ theorem exists_T94_le (d e : ℕ →₀ ℕ) {i : ℕ} (hi : 1 ≤ e i)
   · obtain ⟨j, hj⟩ := h2
     exact ⟨Finsupp.single j 2, Or.inl ⟨j, rfl⟩, Finsupp.single_le_iff.mpr hj⟩
   push Not at h2
-  have hd1 : ∀ j, d j ≤ 1 := fun j => by have := h2 j; simp only [Finsupp.add_apply] at this; omega
-  have hdi : d i = 0 := by have := h2 i; simp only [Finsupp.add_apply] at this; omega
+  have hd1 : ∀ j, d j ≤ 1 := fun j => by have := h2 j; simp only [add_apply] at this; omega
+  have hdi : d i = 0 := by have := h2 i; simp only [add_apply] at this; omega
   have hiS : i ∉ d.support := by simp [hdi]
   have hcard : i + 1 ≤ d.support.card := by
     refine hdeg.trans ?_
@@ -71,9 +71,9 @@ theorem exists_T94_le (d e : ℕ →₀ ℕ) {i : ℕ} (hi : 1 ≤ e i)
     intro j hj
     rw [hs, Finset.mem_insert] at hj
     rcases hj with rfl | hj
-    · simp only [Finsupp.add_apply]; omega
+    · simp only [add_apply]; omega
     · have := Finsupp.mem_support_iff.mp hj
-      simp only [Finsupp.add_apply]; omega
+      simp only [add_apply]; omega
   obtain ⟨b, hb, hab⟩ : ∃ b ∈ s, a + i + 1 ≤ b := by
     by_contra hcon
     push Not at hcon
@@ -86,9 +86,9 @@ theorem exists_T94_le (d e : ℕ →₀ ℕ) {i : ℕ} (hi : 1 ≤ e i)
   refine ⟨Finsupp.single a 1 + Finsupp.single b 1, Or.inr ⟨a, b, by omega, rfl⟩, fun j => ?_⟩
   have h1 := hmem a haS
   have h2' := hmem b hb
-  simp only [Finsupp.add_apply, Finsupp.single_apply] at h1 h2' ⊢
+  simp only [add_apply, Finsupp.single_apply] at h1 h2' ⊢
   have h2j := h2 j
-  simp only [Finsupp.add_apply] at h2j
+  simp only [add_apply] at h2j
   split_ifs with hja hjb hjb <;> subst_vars <;> omega
 
 /-- `J(R_94)` lies in the image of the ideal of the variables. -/
@@ -133,7 +133,7 @@ theorem exists_jacobson_pow_mul_eq_zero {x : R_94} (hx : x ∈ Ring.jacobson R_9
     push Not at hcon
     refine hm₁ne (Finsupp.ext fun k => ?_)
     have := hcon k
-    rw [Finsupp.coe_zero, Pi.zero_apply]
+    rw [FunLike.coe_zero, Pi.zero_apply]
     omega
   have hiv : i ∈ f.vars := (mem_vars_iff_mem_support i).mpr ⟨m₁, hm₁, Finsupp.mem_support_iff.mpr (by omega)⟩
   have hiN : i + 1 ≤ f.vars.sup (· + 1) := Finset.le_sup (f := (· + 1)) hiv

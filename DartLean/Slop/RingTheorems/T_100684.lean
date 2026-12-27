@@ -83,7 +83,7 @@ theorem core (hsoc : Ring.socle R ≠ ⊥) (hnot : ¬ InvariantBasisNumber R) :
     ∑ j ∈ Finset.range k, Finsupp.single j (⟨w j, hwW j⟩ : W)
   have hvk : ∀ k, v k k = 0 := by
     intro k
-    simp only [v, Finsupp.finsetSum_apply]
+    simp only [v, sum_apply]
     refine Finset.sum_eq_zero fun j hj => ?_
     simp only [Finset.mem_range] at hj
     simp [show j ≠ k by omega]
@@ -111,7 +111,7 @@ theorem core (hsoc : Ring.socle R ≠ ⊥) (hnot : ¬ InvariantBasisNumber R) :
     obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hmem
     rw [← smul_eq_mul, ← ψ.map_smul] at hc
     have hv := congrArg (fun g : ℕ →₀ W => (g k : R)) (hψ hc)
-    simp only [Finsupp.smul_apply, hvk, smul_zero, hvs, Finsupp.add_apply,
+    simp only [smul_apply, hvk, smul_zero, hvs, add_apply,
       Finsupp.single_eq_same, ZeroMemClass.coe_zero, zero_add] at hv
     exact hw0 k hv.symm
 

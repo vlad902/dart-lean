@@ -86,7 +86,7 @@ noncomputable def single (i : ℕ) (d : D) : DorrohExt D := Unitization.inr (Fin
 
 @[simp] theorem ev_single (i j : ℕ) (d : D) : ev j (single i d) = if i = j then d else 0 := by
   rw [ev_apply]
-  simp [single, Finsupp.single_apply]
+  simp [single, Finsupp.single_apply, eq_comm]
 
 theorem mul_single [CharZero D] (x : DorrohExt D) (i : ℕ) (d : D) :
     x * single i d = single i (ev i x * d) :=

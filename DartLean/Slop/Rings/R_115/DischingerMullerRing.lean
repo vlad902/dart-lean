@@ -25,7 +25,7 @@ theorem coeff_sum_monomial_range (a : ℕ → A) (N : ℕ) (ha : ∀ i, N < i �
     (∑ i ∈ Finset.range (N + 1), Polynomial.monomial i (a i)).coeff j = a j := by
   rw [Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with h
   · rfl
   · rw [ha j (by simp at h; omega)]

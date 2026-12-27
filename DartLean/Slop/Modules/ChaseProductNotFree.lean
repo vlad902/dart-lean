@@ -141,8 +141,8 @@ theorem false_of_basis [RankCondition R] (p : R) (hcan : ∀ a c : R, p * a = p 
       simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
       rw [← hy j]; abel
     have h2 := congrArg (fun w => b.repr w (a r)) hX
-    simp only [map_add, map_sum, map_smul, Finsupp.add_apply, Finset.sum_apply',
-      Finsupp.smul_apply, smul_eq_mul, Finset.sum_range_succ] at h2
+    simp only [map_add, map_sum, map_smul, add_apply, sum_apply,
+      smul_apply, smul_eq_mul, Finset.sum_range_succ] at h2
     rw [Finset.sum_eq_zero (fun k hk => hzero k r (Finset.mem_range.mp hk)), zero_add, hXr] at h2
     apply hdiag r
     exact ⟨-b.repr y (a r), by rw [mul_neg, eq_neg_iff_add_eq_zero]; exact h2.symm⟩

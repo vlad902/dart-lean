@@ -362,7 +362,7 @@ theorem IsFiltComplete.map_of_free [Module.Free A A'] [Module.Finite A A'] {I : 
   refine ⟨fun m n h ↦ Ideal.map_mono (hK.antitone h), fun n ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
   · rw [← Ideal.map_pow]; exact Ideal.map_mono (hK.pow_le n)
   · refine b.ext_elem fun i ↦ ?_
-    rw [map_zero, Finsupp.zero_apply]
+    rw [map_zero, zero_apply]
     exact hK.separated _ fun n ↦ (hm _ _).mp (hx n) i
   · have hc : ∀ i, ∃ y : A, ∀ n, y - b.repr (x n) i ∈ K n := fun i ↦
       hK.complete (fun n ↦ b.repr (x n) i) fun n ↦ by
@@ -371,7 +371,7 @@ theorem IsFiltComplete.map_of_free [Module.Free A A'] [Module.Finite A A'] {I : 
     refine ⟨b.equivFun.symm y, fun n ↦ (hm _ _).mpr fun i ↦ ?_⟩
     have : b.repr (b.equivFun.symm y) i = y i := by
       rw [← b.equivFun_apply, LinearEquiv.apply_symm_apply]
-    rw [map_sub, Finsupp.sub_apply, this]
+    rw [map_sub, sub_apply, this]
     exact hy i n
 
 end Free

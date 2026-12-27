@@ -55,7 +55,7 @@ theorem R_161.exists_ι_near (prm : R_161.Param) (x : R_161 prm) {ε : ℝ} (hε
     ∃ (v : ℕ) (A : RankCompletion.Mat prm.k prm.D v),
       R_161.N prm (x - R_161.ι prm v (MulOpposite.op A)) < ε := by
   obtain ⟨y, hy⟩ := (UniformSpace.Completion.denseRange_coe
-    (α := RankCompletion.Lim prm.k prm.D)).exists_dist_lt (MulOpposite.unop x) hε
+    (X := RankCompletion.Lim prm.k prm.D)).exists_dist_lt (MulOpposite.unop x) hε
   obtain ⟨v, A, rfl⟩ := RankCompletion.exists_ιL prm.k prm.D y
   refine ⟨v, A, ?_⟩
   rw [RankCompletion.dist_eq_NC] at hy

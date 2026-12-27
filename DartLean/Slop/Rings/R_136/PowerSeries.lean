@@ -258,7 +258,7 @@ noncomputable def content (x : Word k) : Fin k →₀ ℕ := ∑ j, Finsupp.sing
 
 theorem deg_content (x : Word k) : deg (content x) = x.1 := by
   classical
-  simp only [deg, content, Finsupp.coe_finsetSum, Finset.sum_apply]
+  simp only [deg, content, FunLike.coe_sum, Finset.sum_apply]
   rw [Finset.sum_comm]
   simp [Finsupp.single_apply]
 

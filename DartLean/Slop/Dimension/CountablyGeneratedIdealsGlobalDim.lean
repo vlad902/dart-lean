@@ -98,10 +98,10 @@ theorem countablyGeneratedBelow_stageSub (h : CountablyGeneratedSubmodules R R) 
       simpa using fun hi ↦ (Nat.not_lt_zero i (hx' hi))
     simp [Finsupp.support_eq_empty.mp this]
   | succ n ih =>
-    refine countablyGeneratedBelow_of_map (Finsupp.lapply n) ih h ?_
+    refine countablyGeneratedBelow_of_map (FunLike.evalLinearMap R (ℕ →₀ R) n) ih h ?_
     rintro x ⟨hx, hx0⟩
     have hx : x ∈ Finsupp.supported R R (Set.Iio (n + 1)) := hx
-    have hx0 : x ∈ LinearMap.ker (Finsupp.lapply (R := R) (M := R) n) := hx0
+    have hx0 : x ∈ LinearMap.ker (FunLike.evalLinearMap R (ℕ →₀ R) n) := hx0
     change x ∈ Finsupp.supported R R (Set.Iio n)
     rw [Finsupp.mem_supported] at hx ⊢
     intro i hi

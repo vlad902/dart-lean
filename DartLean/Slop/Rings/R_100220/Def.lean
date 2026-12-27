@@ -220,7 +220,7 @@ theorem not_forall_dvd_of_pow {c : W.{u}} {a : K.{u}} (ha : a ≠ 0) {k : ℕ} (
       rw [pow_succ]
       calc _ ≤ 1 * W.{u}.valuation ((bW.{u} m : W.{u}) : L.{u}) := by
             gcongr
-            · exact pow_le_one' (hcv.trans hbv) _
+            · exact pow_le_one (hcv.trans hbv) _
         _ = _ := one_mul _
     apply mem_V_of_mem_W
     rw [← W.{u}.valuation_le_one_iff, map_mul, map_inv₀, ← hb, map_mul, map_inv₀, heq]

@@ -664,9 +664,10 @@ theorem finiteDimensional_of_P_85_right (h85 : P_85.right R) (C : AddSubgroup R)
   have hf0 := (linearIndependent_iff.mp hv) f hf
   have hfi : f i = 0 := by rw [hf0]; rfl
   have hιa : ι (MulOpposite.unop a) = 0 := by
-    simp only [f, Finsupp.sub_apply, Finsupp.coe_finsetSum, Finset.sum_apply,
+    simp only [f, sub_apply, FunLike.coe_sum, Finset.sum_apply,
       Finsupp.single_eq_same] at hfi
-    rw [Finset.sum_eq_zero fun l _ => by rw [Finsupp.single_apply, ite_eq_right (hk l)], zero_sub,
+    rw [Finset.sum_eq_zero fun l _ => by
+      rw [Finsupp.single_apply, ite_eq_right (Ne.symm (hk l))], zero_sub,
       neg_eq_zero]
       at hfi
     exact hfi
@@ -819,7 +820,7 @@ theorem exists_vectorSpace (hd : P_104.left R) (h85 : P_85.right R) {P : Set R} 
       fun r x => by
         rw [smul_def]
         simp only [φD, RingHom.coe_comp, Function.comp_apply, RingHom.op_apply_apply,
-          MulOpposite.unop_op, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
+          MulOpposite.unop_op, RingEquiv.toRingHom_eq_coe]
         rw [show ψ (OreLocalization.numeratorRingHom (Ideal.Quotient.mk I r)) =
             ρ (Ideal.Quotient.mk I r) from OreLocalization.universalHom_commutes _ _ _, hρ]
         rfl

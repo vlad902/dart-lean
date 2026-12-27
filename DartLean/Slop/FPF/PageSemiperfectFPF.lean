@@ -361,9 +361,10 @@ theorem nonempty_linearEquiv_of_isEssential' {M : Type u} [AddCommGroup M] [Modu
     set V := (Submodule.span R {a - b}).map (LinearMap.inr R P Y)
     have hV0 : V ≠ ⊥ := (map_ne_bot_iff LinearMap.inr_injective).mpr
       (by simpa [Submodule.span_singleton_eq_bot] using hy)
-    have hdisj : Disjoint V ((LinearMap.ker g).map F) :=
-      (LinearMap.disjoint_inl_inr (R := R) (M := P) (M₂ := Y)).symm.mono
-        LinearMap.map_le_range hmapinl
+    have hdisj : Disjoint V ((LinearMap.ker g).map F) := by
+      have h := (Submodule.disjoint_fst_snd R P Y).symm
+      rw [← LinearMap.range_inl, ← LinearMap.range_inr] at h
+      exact h.mono LinearMap.map_le_range hmapinl
     have hchain : HasIndepChain (n + 1) (⊤ : Submodule R (P × Y)) :=
       ⟨V, _, hV0, le_top, le_top, hdisj, hchF⟩
     have := hasIndepChain_le_udim (hchain.top_of_injective φ.symm.injective)

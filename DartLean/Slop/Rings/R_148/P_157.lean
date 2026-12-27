@@ -123,7 +123,7 @@ theorem not_P_157_left_R_148 : ¬ P_157.left R_148 := by
     rw [monoT_add]; rfl
   have hpf0 : ProgFree (Finsupp.single (-1) 1 + Finsupp.single 0 1 : ℤ →₀ ℕ) := by
     refine progFree_of_support {-1, 0} (fun i hi => ?_) (fun z a ha => ?_)
-    · simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
+    · simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       split_ifs at hi <;> omega
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
@@ -163,40 +163,40 @@ theorem not_P_157_left_R_148 : ¬ P_157.left R_148 := by
   set γ4 : ℤ →₀ ℕ := Finsupp.single (-2) 1 + Finsupp.single 0 1 + Finsupp.single 4 1
   have pf2 : ProgFree γ2 := by
     refine progFree_of_support {-2, 1, 2} (fun i hi => ?_) (fun z a ha => ?_)
-    · simp only [γ2, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
+    · simp only [γ2, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       split_ifs at hi <;> omega
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       omega
   have pf4 : ProgFree γ4 := by
     refine progFree_of_support {-2, 0, 4} (fun i hi => ?_) (fun z a ha => ?_)
-    · simp only [γ4, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
+    · simp only [γ4, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
       simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       split_ifs at hi <;> omega
     · simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
       omega
   have le2 : Finsupp.single 1 1 + Finsupp.single 2 1 ≤ γ2 := by
     intro i
-    simp only [γ2, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    simp only [γ2, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
     split_ifs <;> omega
   have sub2 : γ2 - (Finsupp.single 1 1 + Finsupp.single 2 1) = Finsupp.single (-2) 1 := by
     ext i
-    simp only [γ2, Finsupp.coe_tsub, Pi.sub_apply, Finsupp.coe_add, Pi.add_apply,
+    simp only [γ2, Finsupp.coe_tsub, Pi.sub_apply, FunLike.coe_add, Pi.add_apply,
       Finsupp.single_apply]
     split_ifs <;> omega
   have le4 : Finsupp.single 0 1 + Finsupp.single 4 1 ≤ γ4 := by
     intro i
-    simp only [γ4, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    simp only [γ4, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
     split_ifs <;> omega
   have sub4 : γ4 - (Finsupp.single 0 1 + Finsupp.single 4 1) = Finsupp.single (-2) 1 := by
     ext i
-    simp only [γ4, Finsupp.coe_tsub, Pi.sub_apply, Finsupp.coe_add, Pi.add_apply,
+    simp only [γ4, Finsupp.coe_tsub, Pi.sub_apply, FunLike.coe_add, Pi.add_apply,
       Finsupp.single_apply]
     split_ifs <;> omega
   have nle4 : ¬ Finsupp.single 3 1 + Finsupp.single 4 1 ≤ γ4 := by
     intro h
     have := h 3
-    simp only [γ4, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at this
+    simp only [γ4, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at this
     norm_num at this
   have hm2 : R_158.x 1 * (R_158.x (-2) * R_158.x 2) = monoT γ2 := by
     rw [x_eq_monoT, x_eq_monoT, x_eq_monoT, ← monoT_add, ← monoT_add]

@@ -373,7 +373,7 @@ theorem mem_minimalPrimes_of_forall [IsDomain R] [IsLocalRing R] (hab : IsAB5Sta
   obtain ⟨Q, hQ, hQ0, hzQ⟩ := exists_isPrime_ne_bot_notMem
     (show f z ≠ 0 from fun h => hz (hinj (h.trans (map_zero f).symm))) h1 h2
   refine hzQ ?_
-  have hQc : (Q.comap f).IsPrime := Ideal.comap_isPrime f Q
+  have hQc : (Q.comap f).IsPrime := Ideal.comap_isPrime Q f
   refine Ideal.mem_comap.mp (hzP _ hQc fun h => hQ0 ?_)
   have hmc : (Q.comap f).map f = Q := IsLocalization.map_under P.primeCompl A Q
   rw [← hmc, h, Ideal.map_bot]

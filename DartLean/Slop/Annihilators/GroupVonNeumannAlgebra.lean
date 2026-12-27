@@ -40,7 +40,7 @@ noncomputable def reindexₗ (σ : G ≃ G) : ℓ²(G, ℂ) →ₗ[ℂ] ℓ²(G,
     have hf := (memℓp_gen_iff hp).1 (lp.memℓp f)
     exact (memℓp_gen_iff hp).2
       ((σ.summable_iff (f := fun x => ‖f x‖ ^ (2 : ENNReal).toReal)).2 hf)⟩
-  map_add' f g := by ext x; simp; rfl
+  map_add' f g := by ext x; simp
   map_smul' c f := by ext x; simp
 
 theorem reindexₗ_apply (σ : G ≃ G) (f : ℓ²(G, ℂ)) (x : G) : reindexₗ σ f x = f (σ x) := rfl
@@ -284,8 +284,7 @@ theorem isFactor_rightCommutant
   have := eq_zero_of_apply_δ_one hmem (by
     ext k
     simp only [sub_apply, Algebra.algebraMap_eq_smul_one, smul_apply, one_apply_eq_self,
-      lp.coeFn_sub, lp.coeFn_smul, Pi.sub_apply, Pi.smul_apply, δ_apply, smul_eq_mul,
-      lp.coeFn_zero, Pi.zero_apply]
+      δ_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply]
     split_ifs with hk
     · subst hk; simp [ζ]
     · simpa using hsupp k hk)

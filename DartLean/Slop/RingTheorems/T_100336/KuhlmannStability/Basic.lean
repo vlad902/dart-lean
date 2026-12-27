@@ -354,7 +354,7 @@ theorem exists_root_of_isUnit_derivative (f : R[X]) (hf : f.Monic) (a : R)
     ∃ b : R, f.IsRoot b ∧ b - a ∈ maximalIdeal R ∧
       ∃ u : R, IsUnit u ∧ f.eval a = (a - b) * u := by
   obtain ⟨b, hb, hab⟩ := HenselianLocalRing.is_henselian f hf a h1 h2
-  obtain ⟨k, hk⟩ := Polynomial.binomExpansion f b (a - b)
+  obtain ⟨k, hk⟩ := Polynomial.binom_expansion f b (a - b)
   have hab' : a - b ∈ maximalIdeal R := by
     rw [← neg_sub]; exact (maximalIdeal R).neg_mem hab
   have hb' : IsUnit (f.derivative.eval b) := by

@@ -48,7 +48,7 @@ theorem exists_left_annihilator (s : Finset (R_190 prm)) (hs : ∀ y ∈ s, augQ
 
 /-- The `ω`-coordinate of the normal form. -/
 noncomputable def ell (ω : Idx190 prm) : (R_190 prm) →+ RatFunc ℚ :=
-  (Finsupp.applyAddHom ω).comp (evL_190 prm).toAddMonoidHom
+  (FunLike.evalAddMonoidHom (W190 prm) ω).comp (evL_190 prm).toAddMonoidHom
 
 theorem ell_apply (ω : Idx190 prm) (x : (R_190 prm)) : ell ω x = evL_190 prm x ω := rfl
 
@@ -91,7 +91,7 @@ theorem eq_zero_of_mul_eq_zero_left {f g : (R_190 prm)[X]} (hfg : f * g = 0)
           intro k
           rw [hP, Polynomial.finsetSum_coeff]
           simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
-          rw [Finset.sum_ite_eq']
+          rw [Finset.sum_ite_eq]
           split_ifs with hk
           · rfl
           · rw [Polynomial.notMem_support_iff.mp hk, map_zero]
@@ -134,7 +134,7 @@ theorem revPoly_coeff (f : (R_190 prm)[X]) (n : ℕ) : (revPoly f).coeff n = rev
   classical
   rw [revPoly, Polynomial.finsetSum_coeff]
   simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hn
   · rfl
   · rw [Polynomial.notMem_support_iff.mp hn, rev_190_zero]

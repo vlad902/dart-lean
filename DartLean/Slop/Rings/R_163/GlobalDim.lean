@@ -69,12 +69,12 @@ theorem act_y_apply_of_head_ne {m : ℕ} {S : Finset (Sig163 m)} {T : List Let16
   classical
   cases w with
   | nil =>
-      rw [act163_nil, Finsupp.single_apply, ite_eq_right (fun h ↦ hT [] h.symm)]
+      rw [act163_nil, Finsupp.single_apply, ite_eq_right (hT [])]
   | cons h t =>
       by_cases hk : kill163 (.y m S) h
-      · rw [act163_cons_of_kill _ hk, Finsupp.zero_apply]
+      · rw [act163_cons_of_kill _ hk, zero_apply]
       · rw [act163_cons_of_not_kill _ hk, corr163_y, add_zero, Finsupp.single_apply,
-          ite_eq_right (fun h' ↦ hT _ h'.symm)]
+          ite_eq_right (hT _)]
 
 theorem actL_y_apply_of_head_ne {m : ℕ} {S : Finset (Sig163 m)} {T : List Let163}
     (hT : ∀ t, T ≠ .y m S :: t) (v : V163) : actL163 (.y m S) v T = 0 :=
@@ -101,15 +101,17 @@ theorem head_of_mul_eq_zero {q : L} {r : R_163} (h : rep163 (yL q) * r = 0) :
         · rw [ite_eq_right (by simpa [eq_comm] using hw0), ite_eq_right (Ne.symm hw0)]
     | cons h' t' =>
         by_cases hk : kill163 (yL q) h'
-        · rw [act163_cons_of_kill _ hk, Finsupp.zero_apply, ite_eq_right]
+        · rw [act163_cons_of_kill _ hk, zero_apply, ite_eq_right]
           rintro rfl
           exact hnk h' t' rfl hk
         · rw [act163_cons_of_not_kill _ hk, yL, corr163_y, add_zero, Finsupp.single_apply]
           by_cases hw' : h' :: t' = w
           · rw [ite_eq_left (by rw [hw']), ite_eq_left hw']
-          · rw [ite_eq_right (by simpa using hw'), ite_eq_right hw']
+          · rw [ite_eq_right (by
+                intro hc
+                exact hw' (by simpa using hc.symm)), ite_eq_right hw']
   have h1 := actL163_apply_eq (v := Phi163 r) w key
-  rw [← Phi_mul, h, Phi163_zero, Finsupp.zero_apply] at h1
+  rw [← Phi_mul, h, Phi163_zero, zero_apply] at h1
   exact (Finsupp.mem_support_iff.1 hw) h1.symm
 
 theorem hkill (u : L) : ∀ h ∈ UpY u, gY h * gY u = 0 := by
@@ -151,11 +153,11 @@ theorem hdirect (u : L) {κ : Type} (s : Finset κ) (h : κ → L) (b : κ → R
     rw [← Phi_mul] at this
     rw [Phi163_eq_zero this, MulOpposite.op_zero]
   ext T
-  rw [Finsupp.zero_apply]
+  rw [zero_apply]
   by_cases hT : ∃ t, T = yL (h k₀) :: t
   · obtain ⟨t, rfl⟩ := hT
     have h0 := congrArg (fun v : V163 ↦ v (yL (h k₀) :: t)) hPhi
-    simp only [Finsupp.finsetSum_apply, Finsupp.zero_apply] at h0
+    simp only [sum_apply, zero_apply] at h0
     rw [Finset.sum_eq_single k₀ ?_ (fun h ↦ absurd hk₀ h)] at h0
     · exact h0
     · intro k hk hne
@@ -182,7 +184,7 @@ theorem actL_y_apply_single (q q' : L) {z : V163} (hz : z ∈ wordsSat163 (· �
       exfalso
       apply hw
       by_cases hk : kill163 (yL q) h
-      · rw [act163_cons_of_kill _ hk, Finsupp.zero_apply]
+      · rw [act163_cons_of_kill _ hk, zero_apply]
       · rw [act163_cons_of_not_kill _ hk, yL, corr163_y, add_zero, Finsupp.single_apply,
           ite_eq_right (by simp)]
 
@@ -205,7 +207,7 @@ theorem hbase (u : L) :
     | zero => intro z _; simp
     | add x y _ _ hx hy =>
         intro z hz
-        rw [MulOpposite.unop_add, map_add, LinearMap.add_apply, Finsupp.add_apply, hx z hz,
+        rw [MulOpposite.unop_add, map_add, LinearMap.add_apply, add_apply, hx z hz,
           hy z hz, add_zero]
     | smul a x _ hx =>
         intro z hz

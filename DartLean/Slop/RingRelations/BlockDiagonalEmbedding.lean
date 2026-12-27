@@ -70,13 +70,13 @@ theorem blockHom_single (A : Matrix ι ι ℚ) (l k : ℕ) :
     · intro j _ hj
       rw [Finsupp.single_apply, ite_eq_right, mul_zero]
       intro h
-      exact hj (by rw [h, Equiv.apply_symm_apply])
+      exact hj (by rw [← h, Equiv.apply_symm_apply])
     · simp
   · rw [ite_eq_right hq]
     refine Finset.sum_eq_zero fun j _ => ?_
     rw [Finsupp.single_apply, ite_eq_right, mul_zero]
     intro h
-    exact hq (by rw [h, Equiv.apply_symm_apply])
+    exact hq (by rw [← h, Equiv.apply_symm_apply])
 
 theorem entry_blockHom (A : Matrix ι ι ℚ) (k l : ℕ) :
     entry (blockHom σ A) k l = if (σ k).1 = (σ l).1 then A (σ k).2 (σ l).2 else 0 :=

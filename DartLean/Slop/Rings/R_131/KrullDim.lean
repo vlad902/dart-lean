@@ -28,7 +28,7 @@ theorem Xsq_notMem_p131 {i j : ℕ} (h : i ≠ j) : Xsq i ∉ p131 j := by
     rw [MvPolynomial.mem_support_iff, coeff_X_sq, ite_eq_left rfl]
     norm_num
   have h1 := hc _ hmem
-  rw [Finsupp.single_apply, ite_eq_right h] at h1
+  rw [Finsupp.single_apply, ite_eq_right (Ne.symm h)] at h1
   omega
 
 /-- Every nonzero prime of `T_S` contracts to one of the `pᵢ`. -/

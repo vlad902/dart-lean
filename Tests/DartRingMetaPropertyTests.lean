@@ -177,9 +177,7 @@ warning: declaration uses `sorry`
 @[dart_metaproperty]
 theorem C18.MP_9201_P_9202 : MP_9201 P_9202 := sorry
 
--- A `sorry` in a theorem from another module is rejected.
-/-- error: @[dart_metaproperty] declaration `DartLean.Tests.C19.MP_9201_P_9202` contains `sorry` -/
-#guard_msgs in
+-- A `sorry` in a theorem from another module is not seen here, only by `AxiomCheck`.
 @[dart_metaproperty]
 theorem C19.MP_9201_P_9202 : MP_9201 P_9202 := absurd importedSorry (by decide)
 
@@ -198,7 +196,8 @@ info: [(DartLean.Tests.C1.MP_9201_P_9202, (DartLean.Tests.MP_9201, (DartLean.Tes
  (DartLean.Tests.C3.MP_9201_P_9201, (DartLean.Tests.MP_9201, (DartLean.Tests.P_9201, true))),
  (DartLean.Tests.C4.not_MP_9202_P_9201, (DartLean.Tests.MP_9202, (DartLean.Tests.P_9201, false))),
  (DartLean.Tests.C5.not_MP_9202_P_9202, (DartLean.Tests.MP_9202, (DartLean.Tests.P_9202, false))),
- (DartLean.Tests.C6.MP_9201_P_9201, (DartLean.Tests.MP_9201, (DartLean.Tests.P_9201, true)))]
+ (DartLean.Tests.C6.MP_9201_P_9201, (DartLean.Tests.MP_9201, (DartLean.Tests.P_9201, true))),
+ (DartLean.Tests.C19.MP_9201_P_9202, (DartLean.Tests.MP_9201, (DartLean.Tests.P_9202, true)))]
 -/
 #guard_msgs in
 #eval show CoreM Unit from do

@@ -218,7 +218,7 @@ theorem level_le_map (r : ℕ) :
     · intro m _
       rcases eq_or_ne m 1 with rfl | hm
       · simp
-      · rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
+      · rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right hm]
         exact dvd_zero _
     · simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Polynomial.aeval_monomial, pow_one,
         map_pow, map_ofNat]

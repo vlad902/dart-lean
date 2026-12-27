@@ -507,8 +507,8 @@ theorem mk_eq_one_of_notMem {𝔪 : Ideal Z} (h𝔪 : 𝔪.IsPrime) {e : Z} (he 
   have h1 : 1 - e ∈ 𝔪 := by
     refine (h𝔪.mem_or_mem (?_ : e * (1 - e) ∈ 𝔪)).resolve_left hm
     rw [mul_sub, mul_one, he.eq, sub_self]; exact 𝔪.zero_mem
-  have h2 := mk_eq_zero_of_mem (R := R) he.one_sub h1
-  push_cast at h2
+  have h2 : Ideal.Quotient.mk (pierceIdeal 𝔪) (1 - (e : R)) = 0 := by
+    simpa using mk_eq_zero_of_mem (R := R) he.one_sub h1
   rw [map_sub, map_one, sub_eq_zero] at h2
   exact h2.symm
 

@@ -112,7 +112,7 @@ theorem eq_zero_of_sum_mul_X_zero_pow {s : Finset ℕ} {Q : ℕ → P k}
           rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.coeff_mul_monomial']
           split_ifs with hle
           · refine mul_eq_zero_of_left (hQ j _ ?_) _
-            rw [Finsupp.tsub_apply, Finsupp.add_apply, Finsupp.single_eq_same,
+            rw [Finsupp.tsub_apply, add_apply, Finsupp.single_eq_same,
               Finsupp.single_eq_same, hm0]
             have hji' : j ≤ i := by simpa [hm0] using Finsupp.single_le_iff.mp hle
             omega

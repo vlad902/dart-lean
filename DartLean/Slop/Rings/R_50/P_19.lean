@@ -278,20 +278,20 @@ theorem single_two_ne_mZZ : Finsupp.single (2 : Fin 3) 1 ≠ mZZ := fun h => by
 
 @[simp] theorem lam_one : lam (1 : R_50) = 0 := by
   have h : (1 : R_50) = π_50 1 := (map_one π_50).symm
-  rw [h, lam_π, L_apply, coeff_one, coeff_one, ite_eq_right (Ne.symm mXY_ne_zero),
-    ite_eq_right (Ne.symm mZZ_ne_zero), add_zero]
+  rw [h, lam_π, L_apply, coeff_one, coeff_one, ite_eq_right mXY_ne_zero,
+    ite_eq_right mZZ_ne_zero, add_zero]
 
 @[simp] theorem lam_xx : lam xx = 0 := by
-  rw [xx, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right single_zero_ne_mXY,
-    ite_eq_right single_zero_ne_mZZ, add_zero]
+  rw [xx, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right (Ne.symm single_zero_ne_mXY),
+    ite_eq_right (Ne.symm single_zero_ne_mZZ), add_zero]
 
 @[simp] theorem lam_yy : lam yy = 0 := by
-  rw [yy, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right single_one_ne_mXY,
-    ite_eq_right single_one_ne_mZZ, add_zero]
+  rw [yy, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right (Ne.symm single_one_ne_mXY),
+    ite_eq_right (Ne.symm single_one_ne_mZZ), add_zero]
 
 @[simp] theorem lam_zz : lam zz = 0 := by
-  rw [zz, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right single_two_ne_mXY,
-    ite_eq_right single_two_ne_mZZ, add_zero]
+  rw [zz, lam_π, L_apply, coeff_X, coeff_X, ite_eq_right (Ne.symm single_two_ne_mXY),
+    ite_eq_right (Ne.symm single_two_ne_mZZ), add_zero]
 
 @[simp] theorem lam_xy : lam (xx * yy) = 1 := by
   have h : xx * yy = π_50 (monomial mXY 1) := by
@@ -300,7 +300,8 @@ theorem single_two_ne_mZZ : Finsupp.single (2 : Fin 3) 1 ≠ mZZ := fun h => by
   have hne : mXY ≠ mZZ := fun hc => by
     have := congrArg (fun m : Fin 3 →₀ ℕ => m 0) hc
     simp [mXY, mZZ] at this
-  rw [h, lam_π, L_apply, coeff_monomial, coeff_monomial, ite_eq_left rfl, ite_eq_right hne, add_zero]
+  rw [h, lam_π, L_apply, coeff_monomial, coeff_monomial, ite_eq_left rfl,
+    ite_eq_right (Ne.symm hne), add_zero]
 
 /-! ### Nondegeneracy -/
 

@@ -68,7 +68,7 @@ theorem qsub_inv {x : P F M} (hx : x ∈ Qsub F M) :
         exact K'.val.zero_mem
     · simp [inj]
   · exact ⟨0, fun K => by
-      simpa only [Prod.fst_zero, Finsupp.coe_zero, Pi.zero_apply, Prod.mk_zero_zero] using
+      simpa only [Prod.fst_zero, FunLike.coe_zero, Pi.zero_apply, Prod.mk_zero_zero] using
         K.val.zero_mem, by simp⟩
   · intro x y hx hy
     obtain ⟨c, hc, hc2⟩ := hx

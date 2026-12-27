@@ -131,10 +131,10 @@ theorem cancel_over_free (hsr : IsStableRange1 O) {C P G : Type u}
   let g₂ := e₂.toLinearMap ∘ₗ LinearMap.inr O C G
   have h₁ : IsCompl (LinearMap.range f₁) (LinearMap.range g₁) := by
     simpa [f₁, g₁, LinearMap.range_comp] using
-      (Submodule.isCompl_map e₁) (LinearMap.isCompl_range_inl_inr (R := O) (M := C) (M₂ := P))
+      (Submodule.isCompl_map e₁) (Submodule.isCompl_fst_snd O C P)
   have h₂ : IsCompl (LinearMap.range f₂) (LinearMap.range g₂) := by
     simpa [f₂, g₂, LinearMap.range_comp] using
-      (Submodule.isCompl_map e₂) (LinearMap.isCompl_range_inl_inr (R := O) (M := C) (M₂ := G))
+      (Submodule.isCompl_map e₂) (Submodule.isCompl_fst_snd O C G)
   let p₁ := LinearEquiv.ofInjective f₁ (e₁.injective.comp LinearMap.inl_injective)
   let p₂ := LinearEquiv.ofInjective f₂ (e₂.injective.comp LinearMap.inl_injective)
   let q₁ := LinearEquiv.ofInjective g₁ (e₁.injective.comp LinearMap.inr_injective)

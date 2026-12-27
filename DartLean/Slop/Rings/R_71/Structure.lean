@@ -138,7 +138,7 @@ theorem m71_mem_span_of_ne_zero {z : R_71} (hz : z ≠ 0) : m71 ∈ Ideal.span (
   obtain ⟨c, d, v, rfl⟩ := nf71 z
   rcases DartLean.SemiArtinianCompletion.zmod2_cases c with rfl | rfl
   · by_cases hv : ∀ i, v i = 0
-    · have hv0 : v = 0 := Finsupp.ext fun i => by rw [hv i, Finsupp.zero_apply]
+    · have hv0 : v = 0 := Finsupp.ext fun i => by rw [hv i, zero_apply]
       subst hv0
       rcases DartLean.SemiArtinianCompletion.zmod2_cases d with rfl | rfl
       · exact absurd (by simp) hz

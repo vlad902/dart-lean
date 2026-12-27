@@ -50,17 +50,17 @@ noncomputable abbrev cf (s : R_121.S prm) (a b : ℤ) : prm.k :=
 
 lemma cf_add (s s' : R_121.S prm) (a b : ℤ) :
     cf prm (s + s') a b = cf prm s a b + cf prm s' a b := by
-  simp only [cf, coeff_add, Finsupp.add_apply, MonoidAlgebra.coeff_add]
+  simp only [cf, coeff_add, add_apply, MonoidAlgebra.coeff_add]
 
 lemma cf_neg (s : R_121.S prm) (a b : ℤ) : cf prm (-s) a b = -cf prm s a b := by
-  simp only [cf, coeff_neg, Finsupp.neg_apply, MonoidAlgebra.coeff_neg]
+  simp only [cf, coeff_neg, neg_apply, MonoidAlgebra.coeff_neg]
 
 lemma cf_sub (s s' : R_121.S prm) (a b : ℤ) :
     cf prm (s - s') a b = cf prm s a b - cf prm s' a b := by
   rw [sub_eq_add_neg, cf_add, cf_neg, ← sub_eq_add_neg]
 
 lemma cf_zero (a b : ℤ) : cf prm 0 a b = 0 := by
-  simp only [cf, coeff_zero, Finsupp.coe_zero, Pi.zero_apply, MonoidAlgebra.coeff_zero]
+  simp only [cf, coeff_zero, FunLike.coe_zero, Pi.zero_apply, MonoidAlgebra.coeff_zero]
 
 lemma cf_sum {ι : Type*} (s : Finset ι) (F : ι → R_121.S prm) (a b : ℤ) :
     cf prm (∑ i ∈ s, F i) a b = ∑ i ∈ s, cf prm (F i) a b := by
@@ -232,7 +232,7 @@ lemma mem_supp2 {s : R_121.S prm} {p : ℤ × ℤ} : p ∈ supp2 prm s ↔ cf pr
     rw [mem_support_iff]
     intro h0
     apply hp
-    simp only [cf, h0, MonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [cf, h0, MonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply]
 
 /-- Reconstruction of `s` from its monomials. -/
 lemma recon (s : R_121.S prm) :
@@ -475,7 +475,7 @@ theorem P_37_R_121 (prm : R_121.Param.{u}) : P_37 (R_121 prm) := by
     rw [hsq] at hE
     have h1 := congrArg (fun t => SkewMonoidAlgebra.coeff t 1) hE
     have h2 := congrArg (fun t => SkewMonoidAlgebra.coeff t hTwo) hE
-    simp only [coeff_add, Finsupp.add_apply, coeff_single_apply, ite_true, hne, hne.symm,
+    simp only [coeff_add, add_apply, coeff_single_apply, ite_true, hne, hne.symm,
       ite_false, add_zero, zero_add] at h1 h2
     by_cases hg0 : g = 0
     · subst hg0

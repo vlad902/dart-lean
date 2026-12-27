@@ -366,7 +366,10 @@ theorem isFGCRing_adicCompletion_of_ringEquiv {A B : Type u} [CommRing A] [CommR
     · intro y
       obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective y
       exact ⟨Ideal.Quotient.mk _ (e.symm b), by
-        rw [level_mk, RingEquiv.coe_toRingHom, RingEquiv.apply_symm_apply]⟩
+        rw [level_mk]
+        change Ideal.Quotient.mk (J ^ n • ⊤) (e (e.symm b)) =
+          Ideal.Quotient.mk (J ^ n • ⊤) b
+        rw [e.apply_symm_apply]⟩
   exact isFGCRing_of_ringEquiv (RingEquiv.ofBijective _ hbij) (h _)
 
 /-- **Every `I`-adic completion of a commutative FGC ring is FGC.** -/

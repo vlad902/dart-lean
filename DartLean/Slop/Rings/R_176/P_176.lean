@@ -42,17 +42,17 @@ theorem entry_mul_single_term (f g : Module.End ℚ (ℕ →₀ ℚ)) {i j k : �
     have hm0 : w m ≠ 0 := Finsupp.mem_support_iff.mp hm
     have hmk : m ≠ k := by
       rintro rfl
-      exact hm0 (by rw [hw, Finsupp.sub_apply, Finsupp.single_eq_same, sub_self])
+      exact hm0 (by rw [hw, sub_apply, Finsupp.single_eq_same, sub_self])
     rcases h m hmk with h1 | h1
     · exact h1
     · exfalso
       apply hm0
-      rw [hw, Finsupp.sub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hmk), sub_zero, hvm, h1]
+      rw [hw, sub_apply, Finsupp.single_apply, ite_eq_right hmk, sub_zero, hvm, h1]
   have hsplit : v = Finsupp.single k (v k) + w := by rw [hw]; abel
   have hsm : (Finsupp.single k (v k) : ℕ →₀ ℚ) = v k • Finsupp.single k (1 : ℚ) := by
     rw [Finsupp.smul_single, smul_eq_mul, mul_one]
-  rw [entry_def, mul_apply_eq_comp, ← hv, hsplit, map_add, Finsupp.add_apply,
-    apply_eq_zero_of_forall f w i hwsupp, add_zero, hsm, map_smul, Finsupp.smul_apply,
+  rw [entry_def, mul_apply_eq_comp, ← hv, hsplit, map_add, add_apply,
+    apply_eq_zero_of_forall f w i hwsupp, add_zero, hsm, map_smul, smul_apply,
     smul_eq_mul]
   exact mul_comm _ _
 
@@ -106,7 +106,7 @@ theorem P_176_left_R_176 : P_176.left R_176 := by
   let M : Ideal R_176 :=
     { carrier := {y | y ∈ N ∧ entry (toEnd y) k j = 0}
       add_mem' := fun {a b} ha hb => ⟨N.add_mem ha.1 hb.1, by
-        rw [map_add, entry_def, LinearMap.add_apply, Finsupp.add_apply, ← entry_def,
+        rw [map_add, entry_def, LinearMap.add_apply, add_apply, ← entry_def,
           ← entry_def, ha.2, hb.2, add_zero]⟩
       zero_mem' := ⟨N.zero_mem, by rw [map_zero]; rfl⟩
       smul_mem' := fun c y hy => ⟨N.smul_mem c hy.1, by
@@ -122,7 +122,7 @@ theorem P_176_left_R_176 : P_176.left R_176 := by
     set c := entry (toEnd b) k j / entry (toEnd a) k j
     have hdiff : b - dk k c * a ∈ M := by
       refine ⟨N.sub_mem hb (N.mul_mem_left _ haN), ?_⟩
-      rw [map_sub, entry_def, LinearMap.sub_apply, Finsupp.sub_apply, ← entry_def, ← entry_def,
+      rw [map_sub, entry_def, LinearMap.sub_apply, sub_apply, ← entry_def, ← entry_def,
         hrow _ _ haN, entry_dk_self, div_mul_cancel₀ _ ha0, sub_self]
     have := M'.add_mem (hMM' hdiff) (M'.mul_mem_left (dk k c) haM')
     rwa [sub_add_cancel] at this
@@ -155,7 +155,7 @@ theorem P_176_right_R_176 : P_176.right R_176 := by
   let M : Ideal R_176ᵐᵒᵖ :=
     { carrier := {z | z ∈ I ∧ entry (toEnd z.unop) i k = 0}
       add_mem' := fun {a b} ha hb => ⟨I.add_mem ha.1 hb.1, by
-        rw [MulOpposite.unop_add, map_add, entry_def, LinearMap.add_apply, Finsupp.add_apply,
+        rw [MulOpposite.unop_add, map_add, entry_def, LinearMap.add_apply, add_apply,
           ← entry_def, ← entry_def, ha.2, hb.2, add_zero]⟩
       zero_mem' := ⟨I.zero_mem, by rw [MulOpposite.unop_zero, map_zero]; rfl⟩
       smul_mem' := fun c z hz => ⟨I.smul_mem c hz.1, by
@@ -171,7 +171,7 @@ theorem P_176_right_R_176 : P_176.right R_176 := by
     set c := entry (toEnd b.unop) i k / entry (toEnd a.unop) i k
     have hdiff : b - MulOpposite.op (dk k c) * a ∈ M := by
       refine ⟨I.sub_mem hb (I.mul_mem_left _ haI), ?_⟩
-      rw [MulOpposite.unop_sub, map_sub, entry_def, LinearMap.sub_apply, Finsupp.sub_apply,
+      rw [MulOpposite.unop_sub, map_sub, entry_def, LinearMap.sub_apply, sub_apply,
         ← entry_def, ← entry_def, hrow _ _ haI, MulOpposite.unop_op, entry_dk_self,
         mul_div_cancel₀ _ ha0, sub_self]
     have := M'.add_mem (hMM' hdiff) (M'.mul_mem_left (MulOpposite.op (dk k c)) haM')

@@ -50,12 +50,12 @@ theorem F15_ne_top : F15 ≠ ⊤ := by
 
 /-- A nonzero rank-one endomorphism: `v ↦ v 0 • δ₀`. -/
 noncomputable def e15 : E15 :=
-  LinearMap.smulRight (Finsupp.lapply (0 : ℕ) : V15 →ₗ[ℚ] ℚ) (Finsupp.single (0 : ℕ) (1 : ℚ))
+  LinearMap.smulRight (FunLike.evalLinearMap ℚ V15 (0 : ℕ) : V15 →ₗ[ℚ] ℚ) (Finsupp.single (0 : ℕ) (1 : ℚ))
 
 theorem e15_ne_zero : e15 ≠ 0 := by
   intro h
   have := congrArg (fun f : E15 => f (Finsupp.single (0 : ℕ) (1 : ℚ))) h
-  simp [e15, LinearMap.smulRight_apply, Finsupp.lapply_apply] at this
+  simp [e15, LinearMap.smulRight_apply, FunLike.evalLinearMap_apply] at this
 
 theorem e15_mem_F15 : e15 ∈ F15 := by
   rw [mem_F15]

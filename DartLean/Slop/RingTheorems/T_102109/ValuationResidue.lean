@@ -1110,7 +1110,7 @@ private theorem dim_zero_of_surj_of_ker_ne_bot {B : Type u} [CommRing B]
     rw [show g x = 0 from hx]
     exact zero_mem _
   have hne : Q.comap g ≠ ⊥ := fun h => hker (le_bot_iff.mp (h ▸ hle))
-  have hm := Ring.DimensionLEOne.maximalOfPrime hne (Ideal.comap_isPrime g Q)
+  have hm := Ring.DimensionLEOne.maximalOfPrime hne (Ideal.comap_isPrime Q g)
   have h := Ideal.map_eq_top_or_isMaximal_of_surjective g hg hm
   rw [Ideal.map_comap_of_surjective _ hg] at h
   exact h.resolve_left hQ.ne_top

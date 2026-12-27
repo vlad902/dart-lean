@@ -55,15 +55,15 @@ theorem R_163_isUnit_iff (r : R_163) : IsUnit r ↔ eps163 r = 1 ∧
       rw [← sec163_Phi163 s, ← sec163_Phi163 (1 + q)]
       congr 1
       ext w
-      rw [Phi_add, Phi_one, Finsupp.add_apply, Phi_truncWords]
+      rw [Phi_add, Phi_one, add_apply, Phi_truncWords]
       by_cases hw : w.length < d
       · simp only [Finsupp.filter_apply, hw, ite_true]
         rcases w with _ | ⟨a, w⟩
         · rw [← eps_Phi, ← eps_Phi, hεs, map_sum]
           simp [hx]
         · rw [Phi_inverse_eq hs hx (N := d + 1) (by omega), Finset.sum_range_succ', Phi_add,
-            Finsupp.add_apply, pow_zero, Phi_one]
-          simp only [Finsupp.single_apply, Ne.symm (List.cons_ne_nil a w),
+            add_apply, pow_zero, Phi_one]
+          simp only [Finsupp.single_apply, List.cons_ne_nil a w,
             ite_false, add_zero, zero_add]
           rfl
       · simp only [Finsupp.filter_apply, hw, ite_false]

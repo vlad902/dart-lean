@@ -261,7 +261,7 @@ theorem isOpen_regularLocus (hab : IsAB5Star R R) {n : ℕ} (hdim : DimLE R n) :
     have h1 : (⊥ : Ideal A).comap f ≤ P := by
       rw [← IsLocalization.under_map_of_isPrime_disjoint p.asIdeal.primeCompl A hPprime hdisj]
       exact Ideal.comap_mono bot_le
-    exact le_antisymm (hP.2 ⟨Ideal.comap_isPrime f ⊥, bot_le⟩ h1) h1
+    exact le_antisymm (hP.2 ⟨Ideal.comap_isPrime ⊥ f, bot_le⟩ h1) h1
   obtain ⟨p₁, hp₁, hp₁p⟩ := Ideal.exists_minimalPrimes_le
     (show (⊥ : Ideal R) ≤ p.asIdeal from bot_le)
   have hp₁prime : p₁.IsPrime := hp₁.1.1

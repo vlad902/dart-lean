@@ -156,7 +156,7 @@ noncomputable def pmap (φ : KLLRing →+ ℚ) (f : KLLRing[X]) : ℚ[X] :=
 @[simp] theorem coeff_pmap (φ : KLLRing →+ ℚ) (f : KLLRing[X]) (k : ℕ) :
     (pmap φ f).coeff k = φ (f.coeff k) := by
   classical
-  simp only [pmap, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+  simp only [pmap, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
     mem_support_iff]
   split_ifs with h
   · rfl
@@ -337,7 +337,7 @@ noncomputable def gen (n : ℕ) : KLLRing := ⟨0, Finsupp.single n 1, 0⟩
 
 @[simp] theorem gen_c (n : ℕ) : (gen n).c = 0 := rfl
 @[simp] theorem gen_u (n i : ℕ) : (gen n).u i = if n = i then 1 else 0 := by
-  simp [gen, Finsupp.single_apply]
+  simp [gen, Finsupp.single_apply, eq_comm]
 @[simp] theorem gen_w (n i j : ℕ) : (gen n).w i j = 0 := rfl
 
 theorem sum_antidiagonal_ite (n a b : ℕ) :
@@ -385,7 +385,7 @@ theorem not_P_155_powerSeries_KLLRing : ¬ P_155 (PowerSeries KLLRing) := by
     rw [this, pKLL_sq, hq]; simp
   have h01 := h _ _ hfg 0 1
   simp only [coeff_add, coeff_sub, coeff_C, coeff_C_mul, coeff_X, ite_true, ite_false,
-    one_ne_zero, mul_one, mul_zero, add_zero, zero_sub] at h01
+    one_ne_zero, mul_one, zero_sub] at h01
   have h2 := congrArg (fun s => ((PowerSeries.coeff 2 s).w 1 1)) h01
   simp only [mul_neg, map_neg, neg_w, PowerSeries.coeff_mul, q, PowerSeries.coeff_rescale,
     pKLL, PowerSeries.coeff_mk, map_zero, zero_w, neg_eq_zero, sum_w] at h2

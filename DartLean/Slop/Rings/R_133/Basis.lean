@@ -241,7 +241,7 @@ private theorem eval_sum' (z : Option (PairIdx (sr prm) (sr prm)) →₀ prm.K)
       ((stdCK : CKSys (End_ prm) (sr prm) (sr prm)).basisFam i
         (Finsupp.single x (1 : prm.K))) y) = 0 := by
   let ev : End_ prm →ₗ[prm.K] prm.K :=
-    (Finsupp.lapply y).comp (LinearMap.applyₗ (Finsupp.single x (1 : prm.K)))
+    (FunLike.evalLinearMap prm.K (PMod prm.K Unit prm.X) y).comp (LinearMap.applyₗ (Finsupp.single x (1 : prm.K)))
   have h := Finsupp.apply_linearCombination prm.K ev
     (CKSys.basisFam (stdCK : CKSys (End_ prm) (sr prm) (sr prm))) z
   have hev : ∀ T : End_ prm, ev T = T (Finsupp.single x (1 : prm.K)) y := fun _ => rfl
@@ -286,7 +286,7 @@ theorem std_eq_zero (z : Option (PairIdx (sr prm) (sr prm)) →₀ prm.K) (hnone
                   Finsupp.single (x.v, x.l ++ x₀.k.drop x.k.length) (1 : prm.K) else 0) =
                   Finsupp.single (x.v, x.l) 1 := by
                 rw [ite_eq_left hc, hkk, List.drop_length, List.append_nil]
-              rw [hval, Finsupp.single_apply, ite_eq_right hxne, mul_zero]
+              rw [hval, Finsupp.single_apply, ite_eq_right (Ne.symm hxne), mul_zero]
             · rw [ite_eq_right hc]; simp
       · intro _; simp
 

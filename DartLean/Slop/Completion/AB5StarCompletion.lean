@@ -68,14 +68,8 @@ theorem map_comap_adicCompletion (hab : IsAB5Star A A)
   have hcm : ∀ J : Ideal A, (J.map ι).comap ι = J := fun J =>
     Ideal.comap_map_eq_self_of_faithfullyFlat J
   have hsurj : ∀ (n : ℕ) (x : AdicCompletion (maximalIdeal A) A), ∃ a : A,
-      x - ι a ∈ (maximalIdeal A ^ n).map ι := by
-    intro n x
-    obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ (maximalIdeal A) n x)
-    refine ⟨a, ?_⟩
-    rw [← AdicCompletion.ker_evalₐ_eq_map_pow hfg n, RingHom.mem_ker, map_sub, ← ha]
-    change _ - AdicCompletion.evalₐ (maximalIdeal A) n
-      (AdicCompletion.of (maximalIdeal A) A a) = 0
-    rw [AdicCompletion.evalₐ_of, sub_self]
+      x - ι a ∈ (maximalIdeal A ^ n).map ι :=
+    fun n x => AdicCompletion.exists_sub_algebraMap_mem_map_pow hfg n x
   let I : ℕ → Ideal A := fun n => (𝔞 ⊔ (maximalIdeal A ^ n).map ι).comap ι
   have hpow : ∀ n, maximalIdeal A ^ n ≤ I n := fun n => Ideal.map_le_iff_le_comap.mp le_sup_right
   have hmapI : ∀ n, (I n).map ι = 𝔞 ⊔ (maximalIdeal A ^ n).map ι := by

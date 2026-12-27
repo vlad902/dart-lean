@@ -134,7 +134,7 @@ theorem coeff_mapRingHom (r : SkewMonoidAlgebra F M) (m : M) :
   | single n a =>
     rw [mapRingHom_single, coeff_single_apply, coeff_single_apply]
     split_ifs <;> simp
-  | add x y hx hy => rw [map_add, coeff_add, coeff_add, Finsupp.add_apply, Finsupp.add_apply, hx, hy,
+  | add x y hx hy => rw [map_add, coeff_add, coeff_add, add_apply, add_apply, hx, hy,
       map_add]
 
 /-- `σ` intertwines the canonical actions: `σ (r ⬝ g) = σ_*(r) ⬝ σ g`. -/

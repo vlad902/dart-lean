@@ -48,8 +48,8 @@ theorem IsLeftBounded.of_ringEquiv {R S : Type u} [Ring R] [Ring S] (e : R ≃+*
   · rw [TwoSidedIdeal.mem_asIdeal, RingEquiv.mapTwoSidedIdeal_apply,
       TwoSidedIdeal.mem_comap] at hx
     have := hTL ((TwoSidedIdeal.mem_asIdeal).2 hx)
-    rw [RingEquiv.idealComapOrderIso_apply, Ideal.mem_comap, RingEquiv.apply_symm_apply] at this
-    exact this
+    rw [RingEquiv.idealComapOrderIso_apply, Ideal.mem_comap] at this
+    simpa using this
 
 theorem isLeftBounded_congr {R S : Type u} [Ring R] [Ring S] (e : R ≃+* S) :
     IsLeftBounded R ↔ IsLeftBounded S :=

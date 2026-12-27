@@ -748,7 +748,7 @@ private theorem probe_shift_leftMul {d : ℕ} (hdodd : d % 2 = 1) (f : E)
       by_cases hj : j = 0
       · subst j
         simp
-      · simp [hj, coeff_monomial]
+      · simp [hj, Ne.symm hj, coeff_monomial]
     · simp [hm]
 
 private theorem specialize_shift_marker {d d' m : ℕ} (hd' : 3 ≤ d') (hne : d' ≠ d) :

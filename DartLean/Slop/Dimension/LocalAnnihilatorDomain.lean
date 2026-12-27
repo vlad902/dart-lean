@@ -126,12 +126,12 @@ theorem exists_eq_mul_of_projective_ideal [IsLocalRing S] (hdim : HasFiniteUnifo
     LinearMap.congr_fun hσ p
   by_cases hex : ∃ p q : P, IsUnit (σ p q)
   · obtain ⟨p, q, v, hv⟩ := hex
-    let f : P →ₗ[S] S := Finsupp.lapply q ∘ₗ σ
+    let f : P →ₗ[S] S := FunLike.evalLinearMap S (P →₀ S) q ∘ₗ σ
     have hf : ∀ y : P, f y = σ y q := fun _ => rfl
     let u0 : P := ((↑v⁻¹ : S)) • p
     have hfu0 : f u0 = 1 := by
       simp only [u0, map_smul, hf]
-      rw [Finsupp.smul_apply, ← hv, smul_eq_mul, Units.inv_mul]
+      rw [smul_apply, ← hv, smul_eq_mul, Units.inv_mul]
     have hreg : ∀ t : S, t * (u0 : S) = 0 → t = 0 := fun t ht => by
       have h0 : t • u0 = 0 := Subtype.ext (by simpa using ht)
       have := congrArg f h0

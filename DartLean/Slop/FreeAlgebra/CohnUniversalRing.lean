@@ -866,8 +866,8 @@ theorem opw_top_coeff {L U W U' : List (CohnGen m n)} {g h g' h' : CohnGen m n}
           subst hw
           exact fun hb => hjunc z hz ((bad_inl_right z i v' v).1 hb)
       rw [actw_inl_bad i v x y U hv hx, map_sub, actw_inl_bad i v x y [] hv hx,
-        Finsupp.sub_apply, hlow, hsum, Finsupp.finsetSum_apply, Finsupp.sub_apply,
-        Finsupp.finsetSum_apply]
+        sub_apply, hlow, hsum, sum_apply, sub_apply,
+        sum_apply]
       have hz2 : ((if i = y then Finsupp.single ([] : List (CohnGen m n)) 1
           else 0 : Mod m n)) [g', h'] = 0 := by
         split_ifs <;> simp
@@ -877,12 +877,12 @@ theorem opw_top_coeff {L U W U' : List (CohnGen m n)} {g h g' h' : CohnGen m n}
         rw [ite_eq_left ⟨rfl, rfl⟩, zero_sub, zero_sub]
         congr 1
         refine Finset.sum_congr rfl fun v' _ => ?_
-        simp [Finsupp.single_apply, eq_comm]
+        simp [Finsupp.single_apply]
       · rw [ite_eq_right hWU, zero_sub, neg_eq_zero]
         refine Finset.sum_eq_zero fun v' _ => ?_
         rw [Finsupp.single_apply, ite_eq_right]
         intro hcon
-        obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon
+        obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon.symm
         exact hWU ⟨e1, e4⟩
     · -- Cohn's move (9): `b_{v0} a_{0y} ↦ δ_{vy} - ∑_{i' ≠ 0} b_{vi'} a_{i'y}`.
       obtain ⟨hi, hx⟩ : (i : ℕ) = 0 ∧ (x : ℕ) = 0 := hbad
@@ -909,8 +909,8 @@ theorem opw_top_coeff {L U W U' : List (CohnGen m n)} {g h g' h' : CohnGen m n}
           subst hw
           exact fun hb => hjunc z hz ((bad_inr_right z v i' i).1 hb)
       rw [actw_inr_bad v i x y U hi hx, map_sub, actw_inr_bad v i x y [] hi hx,
-        Finsupp.sub_apply, hlow, hsum, Finsupp.finsetSum_apply, Finsupp.sub_apply,
-        Finsupp.finsetSum_apply]
+        sub_apply, hlow, hsum, sum_apply, sub_apply,
+        sum_apply]
       have hz2 : ((if v = y then Finsupp.single ([] : List (CohnGen m n)) 1
           else 0 : Mod m n)) [g', h'] = 0 := by
         split_ifs <;> simp
@@ -920,12 +920,12 @@ theorem opw_top_coeff {L U W U' : List (CohnGen m n)} {g h g' h' : CohnGen m n}
         rw [ite_eq_left ⟨rfl, rfl⟩, zero_sub, zero_sub]
         congr 1
         refine Finset.sum_congr rfl fun i' _ => ?_
-        simp [Finsupp.single_apply, eq_comm]
+        simp [Finsupp.single_apply]
       · rw [ite_eq_right hWU, zero_sub, neg_eq_zero]
         refine Finset.sum_eq_zero fun i' _ => ?_
         rw [Finsupp.single_apply, ite_eq_right]
         intro hcon
-        obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon
+        obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon.symm
         exact hWU ⟨e1, e4⟩
     · exact absurd hbad (by simp [Bad])
   · -- no forbidden factor at the junction: the words simply concatenate
@@ -949,7 +949,7 @@ theorem opw_top_coeff {L U W U' : List (CohnGen m n)} {g h g' h' : CohnGen m n}
       simp
     · rw [ite_eq_right hWU, ite_eq_right]
       intro hcon
-      obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon
+      obtain ⟨e1, -, -, e4⟩ := (append_cons₂_eq_iff hW).1 hcon.symm
       exact hWU ⟨e1, e4⟩
 
 /-! ### Reindexing a `Finsupp` sum along an injection -/
@@ -978,11 +978,11 @@ theorem sum_support_reindex {ι κ : Type*} [Fintype κ]
 theorem opw_apply_expand (l : List (CohnGen m n)) (s : Mod m n) (T : List (CohnGen m n)) :
     (opw l s) T = ∑ u ∈ s.support, s u * (opw l (Finsupp.single u 1)) T := by
   conv_lhs => rw [← Finsupp.sum_single s]
-  rw [Finsupp.sum, map_sum, Finsupp.finsetSum_apply]
+  rw [Finsupp.sum, map_sum, sum_apply]
   refine Finset.sum_congr rfl fun u _ => ?_
   rw [show Finsupp.single u (s u) = s u • Finsupp.single u (1 : ℤ) by
       rw [Finsupp.smul_single, smul_eq_mul, mul_one],
-    map_smul, Finsupp.smul_apply, smul_eq_mul]
+    map_smul, smul_apply, smul_eq_mul]
 
 theorem opw_single_coeff_of_short {L u W U : List (CohnGen m n)} {g' h' : CohnGen m n}
     (hlt : L.length + u.length < W.length + U.length + 2) :
@@ -1058,7 +1058,7 @@ theorem coeff_ll (a b : Fin m × Fin n) (g' h' : CohnGen m n) :
   · rw [ite_eq_right h, ite_eq_right]
     intro hc
     simp only [List.cons.injEq] at hc
-    exact h ⟨hc.1.symm, hc.2.1.symm⟩
+    exact h ⟨hc.1, hc.2.1⟩
 
 theorem coeff_rr (a b : Fin n × Fin m) (g' h' : CohnGen m n) :
     (actw (Sum.inr a) [Sum.inr b]) [g', h']
@@ -1069,7 +1069,7 @@ theorem coeff_rr (a b : Fin n × Fin m) (g' h' : CohnGen m n) :
   · rw [ite_eq_right h, ite_eq_right]
     intro hc
     simp only [List.cons.injEq] at hc
-    exact h ⟨hc.1.symm, hc.2.1.symm⟩
+    exact h ⟨hc.1, hc.2.1⟩
 
 theorem coeff_lr (i : Fin m) (v w : Fin n) (k : Fin m) (g' h' : CohnGen m n) :
     (actw (Sum.inl (i, v)) [Sum.inr (w, k)]) [g', h']
@@ -1077,8 +1077,8 @@ theorem coeff_lr (i : Fin m) (v w : Fin n) (k : Fin m) (g' h' : CohnGen m n) :
           -∑ v' ∈ pos n, (if g' = Sum.inl (i, v') ∧ h' = Sum.inr (v', k) then 1 else 0)
         else (if g' = Sum.inl (i, v) ∧ h' = Sum.inr (w, k) then 1 else 0) := by
   by_cases hb : (v : ℕ) = 0 ∧ (w : ℕ) = 0
-  · rw [actw_inl_bad i v w k [] hb.1 hb.2, ite_eq_left hb, Finsupp.sub_apply,
-      Finsupp.finsetSum_apply]
+  · rw [actw_inl_bad i v w k [] hb.1 hb.2, ite_eq_left hb, sub_apply,
+      sum_apply]
     have h0 : ((if i = k then Finsupp.single ([] : List (CohnGen m n)) 1
         else 0 : Mod m n)) [g', h'] = 0 := by split_ifs <;> simp
     rw [h0, zero_sub]
@@ -1090,14 +1090,14 @@ theorem coeff_lr (i : Fin m) (v w : Fin n) (k : Fin m) (g' h' : CohnGen m n) :
     · rw [ite_eq_right h, ite_eq_right]
       intro hc
       simp only [List.cons.injEq] at hc
-      exact h ⟨hc.1.symm, hc.2.1.symm⟩
+      exact h ⟨hc.1, hc.2.1⟩
   · rw [actw_of_not_bad _ _ (by simpa [Bad] using hb), ite_eq_right hb, Finsupp.single_apply]
     by_cases h : g' = Sum.inl (i, v) ∧ h' = Sum.inr (w, k)
     · obtain ⟨rfl, rfl⟩ := h; simp
     · rw [ite_eq_right h, ite_eq_right]
       intro hc
       simp only [List.cons.injEq] at hc
-      exact h ⟨hc.1.symm, hc.2.1.symm⟩
+      exact h ⟨hc.1, hc.2.1⟩
 
 theorem coeff_rl (v : Fin n) (i j : Fin m) (w : Fin n) (g' h' : CohnGen m n) :
     (actw (Sum.inr (v, i)) [Sum.inl (j, w)]) [g', h']
@@ -1105,8 +1105,8 @@ theorem coeff_rl (v : Fin n) (i j : Fin m) (w : Fin n) (g' h' : CohnGen m n) :
           -∑ i' ∈ pos m, (if g' = Sum.inr (v, i') ∧ h' = Sum.inl (i', w) then 1 else 0)
         else (if g' = Sum.inr (v, i) ∧ h' = Sum.inl (j, w) then 1 else 0) := by
   by_cases hb : (i : ℕ) = 0 ∧ (j : ℕ) = 0
-  · rw [actw_inr_bad v i j w [] hb.1 hb.2, ite_eq_left hb, Finsupp.sub_apply,
-      Finsupp.finsetSum_apply]
+  · rw [actw_inr_bad v i j w [] hb.1 hb.2, ite_eq_left hb, sub_apply,
+      sum_apply]
     have h0 : ((if v = w then Finsupp.single ([] : List (CohnGen m n)) 1
         else 0 : Mod m n)) [g', h'] = 0 := by split_ifs <;> simp
     rw [h0, zero_sub]
@@ -1118,14 +1118,14 @@ theorem coeff_rl (v : Fin n) (i j : Fin m) (w : Fin n) (g' h' : CohnGen m n) :
     · rw [ite_eq_right h, ite_eq_right]
       intro hc
       simp only [List.cons.injEq] at hc
-      exact h ⟨hc.1.symm, hc.2.1.symm⟩
+      exact h ⟨hc.1, hc.2.1⟩
   · rw [actw_of_not_bad _ _ (by simpa [Bad] using hb), ite_eq_right hb, Finsupp.single_apply]
     by_cases h : g' = Sum.inr (v, i) ∧ h' = Sum.inl (j, w)
     · obtain ⟨rfl, rfl⟩ := h; simp
     · rw [ite_eq_right h, ite_eq_right]
       intro hc
       simp only [List.cons.injEq] at hc
-      exact h ⟨hc.1.symm, hc.2.1.symm⟩
+      exact h ⟨hc.1, hc.2.1⟩
 
 /-- An `aa` junction is never forbidden and is never produced by a reduction. -/
 theorem coeff_aa (i k : Fin m) (j l : Fin n) (g h : CohnGen m n) :
@@ -1744,9 +1744,9 @@ theorem ev_mul_coeff (hm : 0 < m) (hn : 0 < n) {x y : R} {p q : ℕ}
       conv_lhs => rw [P.ev_eq_sum hm hn x]
       rw [Finset.sum_mul, P.ev_sum]
       exact Finset.sum_congr rfl fun l _ => by rw [smul_mul_assoc, P.ev_zsmul]
-    rw [h1, Submodule.coe_sum, Finsupp.finsetSum_apply]
+    rw [h1, Submodule.coe_sum, sum_apply]
     refine Finset.sum_congr rfl fun l _ => ?_
-    rw [SetLike.val_smul, Finsupp.smul_apply, smul_eq_mul, P.ev_mul_eq, P.rep_mon, rho_monF_coe]
+    rw [SetLike.val_smul, smul_apply, smul_eq_mul, P.ev_mul_eq, P.rep_mon, rho_monF_coe]
   have h0L : ∀ l ∈ (P.ev x : CohnNF.Mod m n).support, (∀ g : CohnGen m n, l ≠ W ++ [g]) →
       (CohnNF.opw l (P.ev y : CohnNF.Mod m n)) (W ++ g' :: h' :: U) = 0 := by
     intro l hl hne

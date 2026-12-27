@@ -22,7 +22,7 @@ theorem HenselianLocalRing.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] 
     have hmapSymm : (IsLocalRing.maximalIdeal S).map φ.symm = IsLocalRing.maximalIdeal R :=
       IsLocalRing.map_ringEquiv_maximalIdeal φ.symm
     have hmemR : f.eval a₀ ∈ IsLocalRing.maximalIdeal R := by
-      rw [heval, ← hmapSymm]; exact Ideal.mem_map_of_mem φ.symm hmem
+      rw [heval, ← hmapSymm]; exact Ideal.mem_map_of_mem φ.symm.toRingHom hmem
     have hderiv : f.derivative.eval a₀ = φ.symm (g.derivative.eval b₀) := by
       rw [hf, Polynomial.derivative_map, ha₀]
       exact Polynomial.eval_map_apply φ.symm.toRingHom b₀
@@ -44,7 +44,7 @@ theorem HenselianLocalRing.of_ringEquiv {R S : Type*} [CommRing R] [CommRing S] 
         rw [map_sub, ha₀]
         simp
       rw [this, ← hmap]
-      exact Ideal.mem_map_of_mem φ hclose
+      exact Ideal.mem_map_of_mem φ.toRingHom hclose
 
 /-- DART `PROP_000150` ("Henselian local"): *a commutative local ring in which every factorization
 of a monic polynomial over `R/𝔪` into coprime monic factors lifts to `R[x]`*.

@@ -166,7 +166,7 @@ theorem nfRep_toS_ne {V : NV prm} (hV : V ∈ Finsupp.supported (R_171.K prm) (R
     rw [good_mul prm (hsupp x hx) (hsupp w hw), smul_smul, mul_comm]
   have hcoef := congrArg (fun v : NV prm => v T) hfix
   rw [hVT, hexp] at hcoef
-  simp only [Finsupp.finsetSum_apply, Finsupp.smul_apply, smul_eq_mul, sgl_apply] at hcoef
+  simp only [sum_apply, smul_apply, smul_eq_mul, sgl_apply] at hcoef
   -- only `(w₁, w₁)` contributes
   have huniq : ∀ w ∈ V.support, ∀ w' ∈ V.support, w.val ++ w'.val.tail = T.val → w = w₁ ∧ w' = w₁ := by
     intro w hw w' hw' he

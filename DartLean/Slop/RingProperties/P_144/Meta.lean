@@ -580,7 +580,7 @@ private theorem coeff_supportSum (x : R[X]) (r : ℕ → R) (m : ℕ) :
     (∑ n ∈ x.support, monomial n (r n)).coeff m = if m ∈ x.support then r m else 0 := by
   classical
   rw [Polynomial.finsetSum_coeff]
-  simp [Polynomial.coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq']
+  simp [Polynomial.coeff_monomial, Finsupp.single_apply]
 
 /-- The corner set of a *constant* idempotent is computed coefficientwise. -/
 theorem mem_cornerRange_polynomial_iff (c : R) {x : R[X]} :

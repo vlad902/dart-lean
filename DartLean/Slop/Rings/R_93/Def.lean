@@ -131,7 +131,7 @@ theorem R_93.exists_smul_eq {v : ℕ →₀ ℚ} (hv : v ≠ 0) (w : ℕ →₀ 
     by_contra hcon
     push Not at hcon
     exact hv (Finsupp.ext hcon)
-  set φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (v i)⁻¹ • Finsupp.lapply i with hφ
+  set φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ := (v i)⁻¹ • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i with hφ
   set f : Module.End ℚ (ℕ →₀ ℚ) := φ.smulRight w with hf
   have hmem : f ∈ R_93Sub := by
     refine R_58S_le_R_93Sub (mem_R_58S.mpr ((Submodule.fg_span_singleton w).of_le ?_))
@@ -139,7 +139,7 @@ theorem R_93.exists_smul_eq {v : ℕ →₀ ℚ} (hv : v ≠ 0) (w : ℕ →₀ 
     exact Submodule.mem_span_singleton.mpr ⟨φ x, rfl⟩
   refine ⟨(⟨f, hmem⟩ : R_93Sub), ?_⟩
   change f v = w
-  simp [hf, hφ, inv_mul_cancel₀ hi]
+  simp [hf, hφ, FunLike.evalLinearMap_apply, inv_mul_cancel₀ hi]
 
 /-- `V = ℕ →₀ ℚ` is a **simple** `R_93`-module. -/
 instance R_93.isSimpleModuleV : IsSimpleModule R_93 (ℕ →₀ ℚ) := by

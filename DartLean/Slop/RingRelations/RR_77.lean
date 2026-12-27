@@ -22,9 +22,9 @@ theorem le : R_173Sub ≤ R_174Sub := by
   refine hj ?_
   have hx : x = (x - algebraMap ℚ _ q) + algebraMap ℚ _ q := by abel
   rw [entry_def, hx, LinearMap.add_apply, h.1, zero_add, Algebra.algebraMap_eq_smul_one,
-    LinearMap.smul_apply, one_apply_eq_self, Finsupp.smul_apply,
+    LinearMap.smul_apply, one_apply_eq_self, smul_apply,
     Finsupp.single_apply]
-  simp [h.2]
+  simp [Ne.symm h.2]
 
 end RR_77
 

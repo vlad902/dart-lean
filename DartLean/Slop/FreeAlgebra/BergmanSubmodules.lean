@@ -525,7 +525,7 @@ omit [DecidableEq Λ] in
 theorem supp_add (y z : T) : S.supp (y + z) ⊆ S.supp y ∪ S.supp z := by
   intro w hw
   rw [Finset.mem_union, S.mem_supp, S.mem_supp]
-  rw [S.mem_supp, map_add, Finsupp.add_apply] at hw
+  rw [S.mem_supp, map_add, add_apply] at hw
   by_contra h
   push Not at h
   exact hw (by rw [h.1, h.2, add_zero])
@@ -570,8 +570,8 @@ noncomputable def ind (F : Finset K) : K →₀ ℕ := ∑ p ∈ F, Finsupp.sing
 
 theorem ind_apply (F : Finset K) (j : K) : ind F j = if j ∈ F then 1 else 0 := by
   classical
-  simp only [ind, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  simp only [ind, sum_apply, Finsupp.single_apply]
+  rw [Finset.sum_ite_eq]
 
 theorem ind_lt_ind {F G : Finset K} {a : K} (ha : a ∈ G) (haF : a ∉ F)
     (h : ∀ b ∈ F, b ∉ G → b < a) : toColex (ind F) < toColex (ind G) := by
@@ -807,17 +807,17 @@ theorem reduce {μ : Option Λ} {y x : T} {u : α.Mono} (hu : u ∈ S.suppO μ y
     rw [S.mem_supp] at hw ⊢
     intro hy
     apply hw
-    rw [map_sub, Finsupp.sub_apply, hy, zero_sub, neg_eq_zero]
+    rw [map_sub, sub_apply, hy, zero_sub, neg_eq_zero]
     by_contra hne
     have h3 : stripO μ w = stripO μ u := h2 (S.mem_supp.2 hne)
     exact h1 (h3.trans hu')
   have hX : ∀ w ∈ S.supp xr, w ∈ S.supp x ∧ w ≠ u := by
     intro w hw
-    rw [S.mem_supp, hxr, map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply,
+    rw [S.mem_supp, hxr, map_sub, map_smul, sub_apply, smul_apply,
       Module.Basis.repr_self] at hw
     by_cases hwu : w = u
     · subst hwu; simp [hcx] at hw
-    · simp only [Finsupp.single_apply, Ne.symm hwu, ite_false, smul_zero, sub_zero] at hw
+    · simp only [Finsupp.single_apply, hwu, ite_false, smul_zero, sub_zero] at hw
       exact ⟨S.mem_supp.2 hw, hwu⟩
   rw [hdec]
   refine ind_lt_ind (a := S.keyK μ u) (Finset.mem_image_of_mem _ hu) ?_ ?_
@@ -1253,7 +1253,7 @@ theorem sum_terms_eq_zero (F : Finset (Option Λ × List X)) (ℓ : Option Λ ×
   have hqF := (Finset.mem_filter.1 hq).1
   set LT : α.Mono := ⟨(q.2 ++ (u q).val.1, (u q).val.2), hval q hq⟩ with hLT
   have hcoord := congrArg (fun z => S.bas.repr z LT) hsum
-  simp only [map_sum, Finsupp.finsetSum_apply, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+  simp only [map_sum, sum_apply, map_zero, FunLike.coe_zero, Pi.zero_apply]
     at hcoord
   rw [← Finset.add_sum_erase _ _ hqF] at hcoord
   have hrest : ∑ x ∈ F.erase q, S.bas.repr (S.pw x.2 * ℓ x) LT = 0 := by
@@ -1407,16 +1407,16 @@ theorem repOK_add {D₁ D₂ : (Option Λ × List X) →₀ T} (h₁ : S.RepOK L
   refine ⟨?_, ?_, fun t ht => ?_⟩
   · rcases Finset.mem_union.1 hmem with h | h
     exacts [(h₁ p h).1, (h₂ p h).1]
-  · rw [Finsupp.add_apply]; exact add_mem a1 b1
-  · rw [Finsupp.add_apply, mul_add, a2 t ht, b2 t ht]
+  · rw [add_apply]; exact add_mem a1 b1
+  · rw [add_apply, mul_add, a2 t ht, b2 t ht]
 
 theorem repOK_neg {D : (Option Λ × List X) →₀ T} (h : S.RepOK L D) : S.RepOK L (-D) := by
   intro p hp
   rw [Finsupp.support_neg] at hp
   obtain ⟨h1, h2, h3⟩ := h p hp
   refine ⟨h1, ?_, fun t ht => ?_⟩
-  · rw [Finsupp.neg_apply]; exact neg_mem h2
-  · rw [Finsupp.neg_apply, mul_neg, h3 t ht]
+  · rw [neg_apply]; exact neg_mem h2
+  · rw [neg_apply, mul_neg, h3 t ht]
 
 theorem repOK_single {p : Option Λ × List X} {z : T} (h1 : Adm (α := α) p.1 p.2)
     (h2 : z ∈ S.Lsub L p.1) (h3 : ∀ t ∈ p.2.getLast?, S.E (α.tgt t) * z = z) :

@@ -616,7 +616,8 @@ theorem stdCK_basisFam_some_single (x : PairIdx sr rg) (w : V) (m : List Edg) :
 
 private noncomputable def evalPt (x y : V × List Edg) :
     Module.End K (PMod K V Edg) →ₗ[K] K :=
-  (Finsupp.lapply y).comp (LinearMap.applyₗ (Finsupp.single x (1 : K)))
+  (FunLike.evalLinearMap K (V × List Edg →₀ K) y).comp
+    (LinearMap.applyₗ (Finsupp.single x (1 : K)))
 
 omit [DecidableEq V] [DecidableEq Edg] in
 private theorem evalPt_apply (x y : V × List Edg) (T : Module.End K (PMod K V Edg)) :
@@ -696,7 +697,7 @@ theorem eq_zero_of_forall_path_apply [Infinite V] (z : Option (PairIdx sr rg) �
                     Finsupp.single (x.v, x.l ++ x₀.k.drop x.k.length) (1 : K) else 0) =
                     Finsupp.single (x.v, x.l) 1 := by
                   rw [ite_eq_left hc, hkk, List.drop_length, List.append_nil]
-                rw [hval, Finsupp.single_apply, ite_eq_right hxne, mul_zero]
+                rw [hval, Finsupp.single_apply, ite_eq_right (Ne.symm hxne), mul_zero]
               · rw [ite_eq_right hc]; simp
         · intro _; simp
   exact key trivial

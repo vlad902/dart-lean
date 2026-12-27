@@ -28,7 +28,7 @@ theorem diagEnd_mem {q : ℕ → ℚ} (hq : EvConstQ q) : R_176.diagEnd q ∈ R_
   refine ⟨R_176.diagEnd_mem q, c, N, fun i hi v => ?_⟩
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add a b ha hb => rw [map_add, Finsupp.add_apply, ha, hb, Finsupp.add_apply, mul_add]
+  | add a b ha hb => rw [map_add, add_apply, ha, hb, add_apply, mul_add]
   | single j b =>
     rw [R_176.diagEnd_single, Finsupp.single_apply, Finsupp.single_apply]
     split_ifs with h

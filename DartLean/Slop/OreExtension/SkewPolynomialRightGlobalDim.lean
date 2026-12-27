@@ -475,11 +475,10 @@ noncomputable def d : Q (Tw M) →ₗ[(SkewPolynomial A)ᵐᵒᵖ] Q (Res M) :=
     | hsg i m =>
       rw [monomial_smul_sg, dAdd_sg, dAdd_sg, smul_sub, monomial_smul_sg, monomial_smul_sg,
         show i + j + 1 = i + 1 + j by omega]
-      congr 2
-      · change op (SkewPolynomial.C (α (αi i c))) • twToM m =
-          op (SkewPolynomial.C (αi (i + 1) c)) • twToM m
-        rw [αi_succ]
-      · change op (SkewPolynomial.X : SkewPolynomial A) •
+      apply congrArg₂ (· - ·)
+      · congr 1
+      · congr 1
+        change op (SkewPolynomial.X : SkewPolynomial A) •
             op (SkewPolynomial.C (α (αi i c))) • twToM m =
           op (SkewPolynomial.C (αi i c)) • op (SkewPolynomial.X : SkewPolynomial A) • twToM m
         exact op_X_C _ _
@@ -561,7 +560,7 @@ noncomputable def sv (k : ℕ) : Res M →+ Q (Tw M) :=
 theorem sv_apply (k : ℕ) (m : Res M) :
     sv A M k m = ∑ j ∈ Finset.range k,
       sg j (toTw (op ((SkewPolynomial.X : SkewPolynomial A) ^ (k - 1 - j)) • toM m)) := by
-  rw [sv, AddMonoidHom.finsetSum_apply]
+  rw [sv, sum_apply]
   rfl
 
 variable (A M) in

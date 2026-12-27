@@ -115,7 +115,7 @@ theorem not_isJ2_of_isolating (m : ℕ → Ideal R) (hm : ∀ n, (m n).IsMaximal
       obtain ⟨w, hwm, hwP⟩ : ∃ w ∈ m n₀, Ideal.Quotient.mk I w ∉ P := by
         by_contra! hcon
         have hle : m n₀ ≤ Q.comap (Ideal.Quotient.mk I) := fun w hw => hPQ (hcon w hw)
-        have heq := (hm n₀).eq_of_le (Ideal.comap_isPrime _ Q).ne_top hle
+        have heq := (hm n₀).eq_of_le (Ideal.comap_isPrime Q (Ideal.Quotient.mk I)).ne_top hle
         exact hcm n₀ (heq ▸ (hJQ (hδJ n₀) : δ n₀ ∈ Q))
       have hrw : Ideal.Quotient.mk I (r * w) ∉ P := by
         rw [map_mul]

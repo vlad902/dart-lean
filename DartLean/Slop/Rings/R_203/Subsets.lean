@@ -42,12 +42,12 @@ theorem isNilpotent_iff {K : Type*} [CommRing K] [IsReduced K] (A : Matrix (Fin 
     have h2 := congrArg (fun p : K[X] => p.coeff 2) h0
     have h1 := congrArg (fun p : K[X] => p.coeff 1) h0
     have h00 := congrArg (fun p : K[X] => p.coeff 0) h0
-    simp only [AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add, Finsupp.coe_sub,
-      Finsupp.coe_add, Pi.sub_apply, Pi.add_apply, coeff_X_pow, Nat.reduceEqDiff, ↓reduceIte,
+    simp only [AddMonoidAlgebra.coeff_sub, AddMonoidAlgebra.coeff_add, FunLike.coe_sub,
+      FunLike.coe_add, Pi.sub_apply, Pi.add_apply, coeff_X_pow, Nat.reduceEqDiff, ↓reduceIte,
       coeff_C_mul, mul_one, zero_sub, coeff_mul_X, coeff_C_succ, add_zero, sub_zero,
-      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply, neg_eq_zero,
+      AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply, neg_eq_zero,
       OfNat.one_ne_ofNat, mul_zero, sub_self, coeff_C, zero_add, OfNat.zero_ne_ofNat,
-      mul_coeff_zero, coeff_X, one_ne_zero] at h2 h1 h00
+      mul_coeff_zero, coeff_X] at h2 h1 h00
     exact ⟨h2, h1, h00⟩
   · rintro ⟨ht, hm, hd⟩
     refine ⟨3, ?_⟩

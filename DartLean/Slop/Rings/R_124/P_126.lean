@@ -37,7 +37,7 @@ open AddMonoidAlgebra
 def emb (g₁ g₂ : CohnMonoid) : (Fin 2 →₀ ℕ) →+ CohnMonoid where
   toFun f := f 0 • g₁ + f 1 • g₂
   map_zero' := by simp
-  map_add' a b := by simp only [Finsupp.add_apply, add_smul]; abel
+  map_add' a b := by simp only [add_apply, add_smul]; abel
 
 theorem emb_apply (g₁ g₂ : CohnMonoid) (f : Fin 2 →₀ ℕ) :
     emb g₁ g₂ f = f 0 • g₁ + f 1 • g₂ := rfl

@@ -44,19 +44,19 @@ theorem entry_mul_diag {f g : Module.End ℚ (ℕ →₀ ℚ)} (hf : f ∈ R_176
     have hki : k ≠ i := by
       rintro rfl
       refine hk0 ?_
-      rw [hwdef, Finsupp.sub_apply, Finsupp.single_eq_same, sub_self]
+      rw [hwdef, sub_apply, Finsupp.single_eq_same, sub_self]
     have hwk : w k = v k := by
-      rw [hwdef, Finsupp.sub_apply, Finsupp.single_apply, ite_eq_right (fun h => hki h.symm), sub_zero]
+      rw [hwdef, sub_apply, Finsupp.single_apply, ite_eq_right hki, sub_zero]
     have hvk0 : v k ≠ 0 := by rw [← hwk]; exact hk0
     have hklt : k < i := lt_of_le_of_ne (not_lt.mp fun h => hvk0 (hvk k h)) hki
     exact hf i k hklt
   have hsplit : v = Finsupp.single i (v i) + w := by rw [hwdef]; abel
   have hkey : (f v) i = v i * entry f i i := by
     conv_lhs => rw [hsplit]
-    rw [map_add, Finsupp.add_apply, apply_eq_zero_of_forall f w i hwsupp, add_zero]
+    rw [map_add, add_apply, apply_eq_zero_of_forall f w i hwsupp, add_zero]
     have hsm : (Finsupp.single i (v i) : ℕ →₀ ℚ) = v i • Finsupp.single i (1 : ℚ) := by
       rw [Finsupp.smul_single, smul_eq_mul, mul_one]
-    rw [hsm, map_smul, Finsupp.smul_apply, smul_eq_mul, entry_def]
+    rw [hsm, map_smul, smul_apply, smul_eq_mul, entry_def]
   rw [entry_def, mul_apply_eq_comp, hv, hkey, hvi, mul_comm]
 
 theorem diagFun_mul (x y : R_176) : diagFun (x * y) = diagFun x * diagFun y := by
@@ -71,7 +71,7 @@ theorem diagFun_one : diagFun 1 = 1 := by
 
 theorem diagFun_add (x y : R_176) : diagFun (x + y) = diagFun x + diagFun y := by
   funext i
-  rw [diagFun_apply, map_add, entry_def, LinearMap.add_apply, Finsupp.add_apply]
+  rw [diagFun_apply, map_add, entry_def, LinearMap.add_apply, add_apply]
   rfl
 
 theorem diagFun_zero : diagFun 0 = 0 := by
@@ -104,9 +104,6 @@ theorem diagEnd_single (q : ℕ → ℚ) (j : ℕ) (c : ℚ) :
 theorem entry_diagEnd (q : ℕ → ℚ) (i j : ℕ) :
     entry (diagEnd q) i j = if i = j then q j else 0 := by
   rw [entry_def, diagEnd_single, mul_one, Finsupp.single_apply]
-  by_cases h : j = i
-  · subst h; simp
-  · rw [ite_eq_right h, ite_eq_right (fun hc => h hc.symm)]
 
 theorem diagEnd_mem (q : ℕ → ℚ) : diagEnd q ∈ R_176Sub := by
   intro i j hji

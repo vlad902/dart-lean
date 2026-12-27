@@ -27,7 +27,7 @@ namespace T100336
 theorem isPrufer_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B)
     (h : IsPrufer A) : IsPrufer B := by
   intro J hJ
-  have hI : (J.comap e).FG := by
+  have hI : (J.comap e.toRingHom).FG := by
     have := Ideal.FG.map hJ (e.symm : B →+* A)
     rwa [Ideal.map_comap_of_equiv] at this
   have hP := h _ hI
@@ -37,17 +37,24 @@ theorem isPrufer_of_ringEquiv {A B : Type u} [CommRing A] [CommRing B] (e : A �
     change (e (e.symm b * a)) • j = b • (e a • j)
     simp [mul_smul]⟩
   have hl : Module.Projective A J := by
-    let f : (J.comap e) →ₗ[A] J :=
+    let f : (J.comap e.toRingHom) →ₗ[A] J :=
       { toFun := fun x => ⟨e x, x.property⟩
-        map_add' := fun x y => by ext; simp
-        map_smul' := fun a x => by ext; simp; rfl }
+        map_add' := fun x y => Subtype.ext (map_add e x.val y.val)
+        map_smul' := fun a x => Subtype.ext (by
+          change e ((a : A) * (x : A)) = e a * e (x : A)
+          rw [map_mul]) }
     have hb : Function.Bijective f := by
       constructor
       · intro x y hxy
-        ext
-        simpa [f] using congrArg Subtype.val hxy
+        apply Subtype.ext
+        have h : (f x : B) = (f y : B) := congrArg Subtype.val hxy
+        change e (x : A) = e (y : A) at h
+        exact e.injective h
       · rintro ⟨y, hy⟩
-        exact ⟨⟨e.symm y, Ideal.mem_comap.mpr (by simpa using hy)⟩, by ext; simp [f]⟩
+        exact ⟨⟨e.symm y, Ideal.mem_comap.mpr (by simpa using hy)⟩, by
+          apply Subtype.ext
+          change e (e.symm y) = y
+          exact e.apply_symm_apply y⟩
     exact Module.Projective.of_equiv (LinearEquiv.ofBijective f hb)
   have : Module.Free B A := Module.Free.of_equiv
     ({ toFun := e.symm, map_add' := map_add _, invFun := e,

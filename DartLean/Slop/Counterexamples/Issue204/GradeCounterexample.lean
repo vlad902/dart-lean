@@ -160,24 +160,24 @@ theorem key_identity : bp F R_u * a F =
   noncomm_ring
 
 theorem repr_s4 : (stdBasis F).repr (bp F R_u * a F) s4 = 1 := by
-  have h1 : s1 ≠ s4 := by decide
-  have h2 : s2 ≠ s4 := by decide
-  have h3 : s3 ≠ s4 := by decide
-  have h5 : s5 ≠ s4 := by decide
-  have h6 : s6 ≠ s4 := by decide
-  have h7 : s7 ≠ s4 := by decide
-  have h8 : s8 ≠ s4 := by decide
-  have h9 : s9 ≠ s4 := by decide
-  have h10 : s10 ≠ s4 := by decide
-  have h11 : s11 ≠ s4 := by decide
-  have h12 : s12 ≠ s4 := by decide
-  have h13 : s13 ≠ s4 := by decide
-  have h14 : s14 ≠ s4 := by decide
-  have h15 : s15 ≠ s4 := by decide
-  have h16 : s16 ≠ s4 := by decide
+  have h1 : s4 ≠ s1 := by decide
+  have h2 : s4 ≠ s2 := by decide
+  have h3 : s4 ≠ s3 := by decide
+  have h5 : s4 ≠ s5 := by decide
+  have h6 : s4 ≠ s6 := by decide
+  have h7 : s4 ≠ s7 := by decide
+  have h8 : s4 ≠ s8 := by decide
+  have h9 : s4 ≠ s9 := by decide
+  have h10 : s4 ≠ s10 := by decide
+  have h11 : s4 ≠ s11 := by decide
+  have h12 : s4 ≠ s12 := by decide
+  have h13 : s4 ≠ s13 := by decide
+  have h14 : s4 ≠ s14 := by decide
+  have h15 : s4 ≠ s15 := by decide
+  have h16 : s4 ≠ s16 := by decide
   rw [key_identity]
-  simp only [← stdBasis_apply, map_add, map_sub, Module.Basis.repr_self, Finsupp.add_apply,
-    Finsupp.coe_sub, Pi.sub_apply, Finsupp.single_apply, h1, h2, h3, h5, h6, h7, h8, h9, h10, h11,
+  simp only [← stdBasis_apply, map_add, map_sub, Module.Basis.repr_self, add_apply,
+    FunLike.coe_sub, Pi.sub_apply, Finsupp.single_apply, h1, h2, h3, h5, h6, h7, h8, h9, h10, h11,
     h12, h13, h14, h15, h16]
   simp
 

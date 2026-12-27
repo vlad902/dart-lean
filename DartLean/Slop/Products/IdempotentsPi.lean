@@ -3,7 +3,6 @@ module
 public import Mathlib.Algebra.Ring.Pi
 public import Mathlib.Algebra.GroupWithZero.Idempotent
 public import Mathlib.Algebra.Ring.Subring.Defs
-public import Mathlib.Data.Finset.Attr
 
 /-! # Idempotents of products of domains
 

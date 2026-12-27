@@ -146,7 +146,7 @@ theorem D_smul (c : K) (v : V K) : D δ (c • v) = δ c • v + c • D δ v :=
   ext i; simp [D_apply, δ.leibniz]
 
 theorem D_sub (v w : V K) : D δ (v - w) = D δ v - D δ w := by
-  ext i; simp only [D_apply, Finsupp.coe_sub, Pi.sub_apply]
+  ext i; simp only [D_apply, FunLike.coe_sub, Pi.sub_apply]
   rw [eq_sub_iff_add_eq, ← δ.map_add, sub_add_cancel]
 
 /-- `[D, f] = D f − f D`, a `K`-linear map. -/

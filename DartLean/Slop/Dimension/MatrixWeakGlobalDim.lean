@@ -2,6 +2,7 @@ module
 
 public import DartLean.Slop.Dimension.WeakGlobalDimLocalization
 public import DartLean.Slop.Dimension.ArtinianLocalGlobalDim
+public import Mathlib.RingTheory.Morita.Matrix
 
 @[expose] public section
 

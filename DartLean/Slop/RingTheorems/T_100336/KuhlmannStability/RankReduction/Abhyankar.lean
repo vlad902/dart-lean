@@ -442,7 +442,7 @@ theorem finite_integralClosure_of_descent
       rw [hS'', mem_smul_span_basis_iff]
       intro i
       refine ⟨a i - algebraMap O₁ O (c i), hc i, ?_⟩
-      simp only [map_sub, Finsupp.sub_apply, ha, hψcoord, hrepr]
+      simp only [map_sub, sub_apply, ha, hψcoord, hrepr]
     have hYS : ψ y ∈ S'' := hψmem y
     have hpow : ψ (y ^ N) ∈ maximalIdeal O • S'' := by
       obtain ⟨t, ht⟩ := sub_dvd_pow_sub_pow (⟨ψ y, hYS⟩ : S) x N

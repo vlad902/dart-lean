@@ -97,7 +97,7 @@ theorem mono131_mem_span {i : ℕ} {m : ℕ →₀ ℕ} (hm : ∀ j, m j ≠ 1) 
       intro j
       by_cases hj : i = j
       · subst hj; exact hki
-      · rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right hj, Nat.sub_zero]
+      · rw [Finsupp.tsub_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hj), Nat.sub_zero]
         exact hm j
     have hmem : (monomial (m - Finsupp.single i k) c : MvPolynomial ℕ ℚ) ∈ T131sub :=
       monomial_mem_T131sub he c
@@ -171,7 +171,7 @@ theorem coeff_restrictSupp_aux (s : (ℕ →₀ ℕ) → Prop) (p : MvPolynomial
   rw [restrictSupp, coeff_sum,
     Finset.sum_congr rfl
       (fun e (_ : e ∈ Finset.filter s p.support) => coeff_monomial d e (p.coeff e)),
-    Finset.sum_ite_eq' (Finset.filter s p.support) d (fun e => p.coeff e)]
+    Finset.sum_ite_eq (Finset.filter s p.support) d (fun e => p.coeff e)]
 
 open scoped Classical in
 theorem coeff_restrictSupp_pos {s : (ℕ →₀ ℕ) → Prop} {p : MvPolynomial ℕ ℚ} {d : ℕ →₀ ℕ}
@@ -195,7 +195,7 @@ theorem restrictSupp_spec {s : (ℕ →₀ ℕ) → Prop} {p : MvPolynomial ℕ 
 theorem restrictSupp_add (i : ℕ) (p : MvPolynomial ℕ ℚ) :
     restrictSupp (fun d => Even (d i)) p + restrictSupp (fun d => ¬ Even (d i)) p = p := by
   ext d
-  rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+  rw [AddMonoidAlgebra.coeff_add, add_apply]
   by_cases h : Even (d i)
   · rw [coeff_restrictSupp_pos h, coeff_restrictSupp_neg (not_not_intro h), add_zero]
   · rw [coeff_restrictSupp_neg h, coeff_restrictSupp_pos h, zero_add]
@@ -282,7 +282,7 @@ theorem exists_companion {i : ℕ} {f : MvPolynomial ℕ ℚ} (hf0 : f ≠ 0) (h
   have hgsupp : ∀ d ∈ g.support, ∀ j, j ≠ i → d j ≠ 1 := by
     intro d hd j hj
     have h := hfT _ (hmemf d hd) j
-    rwa [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hj), zero_add] at h
+    rwa [add_apply, Finsupp.single_apply, ite_eq_right hj, zero_add] at h
   obtain ⟨d0, hd0mem, hd0i⟩ : ∃ d ∈ g.support, d i = 0 := by
     by_contra h
     push Not at h
@@ -291,7 +291,7 @@ theorem exists_companion {i : ℕ} {f : MvPolynomial ℕ ℚ} (hf0 : f ≠ 0) (h
     have hmem := hmemf d0 hd0mem
     have h1 : 1 ≤ (Finsupp.single i e + d0) i := X_dvd_iff_support.mp hfi _ hmem
     have h2 := hfT _ hmem i
-    rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_left rfl, hd0i, add_zero] at h1 h2
+    rw [add_apply, Finsupp.single_apply, ite_eq_left rfl, hd0i, add_zero] at h1 h2
     omega
   refine ⟨e, (X i) ^ e * signPart i g, g * signPart i g, he2, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · -- `t ∈ T`
@@ -303,9 +303,9 @@ theorem exists_companion {i : ℕ} {f : MvPolynomial ℕ ℚ} (hf0 : f ≠ 0) (h
     rw [support_signPart] at hb
     by_cases hj : j = i
     · subst hj
-      rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_left rfl]
+      rw [add_apply, Finsupp.single_apply, ite_eq_left rfl]
       omega
-    · rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (Ne.symm hj), zero_add]
+    · rw [add_apply, Finsupp.single_apply, ite_eq_right hj, zero_add]
       exact hgsupp b hb j hj
   · -- `w ∈ T`
     intro m hm j
@@ -318,7 +318,7 @@ theorem exists_companion {i : ℕ} {f : MvPolynomial ℕ ℚ} (hf0 : f ≠ 0) (h
       rw [support_signPart] at hb
       have h1 := hgsupp a ha j hj
       have h2 := hgsupp b hb j hj
-      rw [Finsupp.add_apply]
+      rw [add_apply]
       omega
   · exact mul_ne_zero hg0 (signPart_ne_zero hg0)
   · rw [hg]; ring
@@ -399,7 +399,7 @@ theorem single_two_ne {i j : ℕ} (h : i ≠ j) :
   simp [h] at h1
 
 theorem coeff_X_sq (i : ℕ) (d : ℕ →₀ ℕ) :
-    ((X i : MvPolynomial ℕ ℚ) ^ 2).coeff d = if Finsupp.single i 2 = d then 1 else 0 := by
+    ((X i : MvPolynomial ℕ ℚ) ^ 2).coeff d = if d = Finsupp.single i 2 then 1 else 0 := by
   rw [X_pow_eq_monomial, coeff_monomial]
 
 /-- **At most one `xᵢ²` can lie in a prime disjoint from `S`**: otherwise `xᵢ² + xⱼ² ∈ q ∩ S`. -/
@@ -415,16 +415,16 @@ theorem Xsq_mem_unique {q : Ideal T131sub} (hqS : ∀ s ∈ S_131, s ∉ q) {i j
     have hmem : Finsupp.single j 2 ∈ ((X k : MvPolynomial ℕ ℚ) ^ 2
         + (X j : MvPolynomial ℕ ℚ) ^ 2).support := by
       simp [MvPolynomial.mem_support_iff, coeff_X_sq,
-        single_two_ne hne]
+        single_two_ne (Ne.symm hne)]
     have := hk _ hmem
-    rw [Finsupp.single_apply, ite_eq_right (Ne.symm hne)] at this
+    rw [Finsupp.single_apply, ite_eq_right hne] at this
     omega
   · have hmem : Finsupp.single i 2 ∈ ((X i : MvPolynomial ℕ ℚ) ^ 2
         + (X j : MvPolynomial ℕ ℚ) ^ 2).support := by
       simp [MvPolynomial.mem_support_iff, coeff_X_sq,
-        single_two_ne (Ne.symm hne)]
+        single_two_ne hne]
     have := hk _ hmem
-    rw [Finsupp.single_apply, ite_eq_right (Ne.symm hki)] at this
+    rw [Finsupp.single_apply, ite_eq_right hki] at this
     omega
 
 /-- **The classification**: a nonzero prime of `T` disjoint from `S` is one of the `pᵢ`. -/

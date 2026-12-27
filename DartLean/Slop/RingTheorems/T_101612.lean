@@ -220,7 +220,8 @@ theorem symmetry_mul_cp_eq_bot (hd : P_104.left R) (hsn : P_176.right R) (hqd : 
       rwa [he, Ideal.mem_bot, ← op_zero, op_inj] at ho)
   obtain ⟨J, hJ, hNJ⟩ := exists_maximal_mul_not_le hqd hsn hNo
   have : J.IsTwoSided := ⟨fun b ha => hqd J hJ _ ha b⟩
-  let m := (_root_.NCAdicCompletion.opIdeal' J).comap (RingEquiv.opOp R)
+  let m := (_root_.NCAdicCompletion.opIdeal' J).comap
+    (RingEquiv.opOp R : R →+* Rᵐᵒᵖᵐᵒᵖ)
   have := opposite_isMaximal hJ
   have hm : m.IsMaximal := Ideal.comap_isMaximal_of_equiv (RingEquiv.opOp R)
   apply hNJ

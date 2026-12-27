@@ -138,7 +138,7 @@ theorem dualMap_injective (g : M →ₗ[R] N) (hg : Function.Surjective g) :
 theorem dualMap_surjective (g : M →ₗ[R] N) (hg : Function.Injective g) :
     Function.Surjective (dualMap g) := by
   intro χ
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
     g.toAddMonoidHom hg (toHom χ)
   exact ⟨ofHom h, by ext m; exact congrArg (fun φ : M →+ AddCircle (1 : ℚ) ↦ φ m) hh⟩
 
@@ -188,7 +188,7 @@ theorem baer_rightDual_pi (b : ℕ) : Module.Baer Rᵐᵒᵖ (RightDual R (Fin b
       map_add' := fun _ _ ↦ rfl }
   have hι : Function.Injective ι := fun y y' h ↦ funext fun i ↦
     Subtype.ext (congrFun h i)
-  obtain ⟨H', hH'⟩ := (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom
+  obtain ⟨H', hH'⟩ := (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
     ι hι H
   -- `z ↦ (v ↦ H' (op (vᵢ) * z)ᵢ)`
   let inner : Rᵐᵒᵖ → (Fin b → R) →+ (Fin b → Rᵐᵒᵖ) := fun z ↦
@@ -525,7 +525,7 @@ theorem globalDimension_le_globalDimension_op (R : Type u) [Ring R] [IsNoetheria
 theorem globalDimension_eq_of_ringEquiv {R S : Type u} [Ring R] [Ring S] (e : R ≃+* S) :
     globalDimension.{u} R = globalDimension.{u} S := by
   rw [← tauCeti_globalDimension_eq, ← tauCeti_globalDimension_eq]
-  exact e.globalDimension_eq
+  exact (ModuleCat.restrictScalarsEquivalenceOfRingEquiv e).globalDimension_eq.symm
 
 /-- **The mirror**: a right Noetherian ring has right global dimension at most its left one. -/
 theorem globalDimension_op_le_globalDimension (R : Type u) [Ring R] [IsNoetherianRing Rᵐᵒᵖ] :
@@ -610,7 +610,7 @@ theorem baer_rightDual_of_isFlat {F : Type u} [AddCommGroup F] [Module R F] (hF 
     rw [show (QuotientAddGroup.quotientKerEquivRange μ).symm ⟨μ c, c, rfl⟩ =
       (c : P →₀ ℤ) from (AddEquiv.symm_apply_eq _).mpr rfl]
     rfl
-  obtain ⟨ψ, hψ⟩ := (Module.Baer.of_divisible (AddCircle (1 : ℚ))).extension_property_addMonoidHom
+  obtain ⟨ψ, hψ⟩ := (Module.Baer.of_isDivisibleBy (AddCircle (1 : ℚ))).extension_property_addMonoidHom
     μ.range.subtype Subtype.val_injective φ
   let G : Rᵐᵒᵖ →ₗ[Rᵐᵒᵖ] RightDual R F :=
     { toFun := fun z ↦ ofHom (ψ.comp (DistribSMul.toAddMonoidHom F z.unop))

@@ -270,7 +270,7 @@ private theorem not_projective_chain [IsSimpleModule R V] (hduo : P_84.right R)
       rw [← hd, mul_smul, mul_smul, hru, smul_zero, smul_zero]
     · have hzero : (s (x 0)) j = 0 := Finsupp.notMem_support_iff.mp hj
       have he := congrArg (fun z : J => (s z) j) hc
-      rw [map_smul, Finsupp.smul_apply, smul_eq_mul, hzero] at he
+      rw [map_smul, smul_apply, smul_eq_mul, hzero] at he
       rw [mul_smul]
       by_contra hn
       obtain ⟨m, hm⟩ := action_surjective hduo hn (r (N + 1) • v)

@@ -165,8 +165,8 @@ theorem exists_column_bundles {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) {s : ℕ}
     have hle (q : Prev p) : q.val.1 ≤ p.1 := by
       obtain ⟨q, hq⟩ := q
       cases hq with
-      | left m n h => exact h.le
-      | right => exact le_rfl
+      | inl h => exact h.le
+      | inr h => exact h.1.le
     have hF : Function.Injective F := by
       intro x y he
       have hfst := congrArg Prod.fst he
@@ -212,8 +212,8 @@ theorem exists_column_bundles {μ : Cardinal.{u}} (hμ : ℵ₀ < μ) {s : ℕ}
     · rintro ⟨⟨⟨⟨b, m⟩, hb⟩, j⟩, rfl⟩
       refine ⟨b, m, j.down, ?_, rfl⟩
       cases hb with
-      | left m n h => exact Or.inl h
-      | right _ h => exact Or.inr ⟨rfl, h⟩
+      | inl h => exact Or.inl h
+      | inr h => exact Or.inr ⟨h.1, h.2⟩
     · rintro ⟨b, m, j, h, rfl⟩
       rcases h with h | ⟨heq, h⟩
       · have hb : Prod.Lex (fun x y : ι => x < y) (fun x y : ℕ => x < y) (b, m) (a, n) :=

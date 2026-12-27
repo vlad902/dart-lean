@@ -78,7 +78,7 @@ theorem projective_of_split_data (I : Ideal (EvConst S)) (U h : EvConst S) (hh :
         ext o : 1
         rcases o with _ | n
         · simp [co, Finsupp.ofSupportFinite_coe]
-        · simp only [Finsupp.ofSupportFinite_coe, Finsupp.coe_add, Pi.add_apply, co,
+        · simp only [Finsupp.ofSupportFinite_coe, FunLike.coe_add, Pi.add_apply, co,
             Option.elim_some]
           exact ext S fun m => by
             simp only [map_add, φ_eval, Submodule.coe_add, mul_add]
@@ -87,7 +87,7 @@ theorem projective_of_split_data (I : Ideal (EvConst S)) (U h : EvConst S) (hh :
         ext o : 1
         rcases o with _ | n
         · simp [co, Finsupp.ofSupportFinite_coe]
-        · simp only [Finsupp.ofSupportFinite_coe, Finsupp.coe_smul, Pi.smul_apply, co,
+        · simp only [Finsupp.ofSupportFinite_coe, FunLike.coe_smul, Pi.smul_apply, co,
             Option.elim_some, RingHom.id_apply, smul_eq_mul]
           exact ext S fun m => by
             simp only [map_mul, φ_eval, Submodule.coe_smul, smul_eq_mul]
@@ -105,9 +105,9 @@ theorem projective_of_split_data (I : Ideal (EvConst S)) (U h : EvConst S) (hh :
     rcases o with _ | k
     · simp [i, co, Finsupp.ofSupportFinite_coe]
     · simp only [i, LinearMap.coe_mk, AddHom.coe_mk, Finsupp.ofSupportFinite_coe, co,
-        Option.elim_some, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, reduceCtorEq,
-        ite_false, zero_add, Finsupp.finsetSum_apply, Option.some.injEq]
-      rw [Finset.sum_ite_eq']
+        Option.elim_some, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, reduceCtorEq,
+        ite_false, zero_add, sum_apply, Option.some.injEq]
+      rw [Finset.sum_ite_eq]
       split_ifs with hk
       · rfl
       · exact φ_tail x M hM k (by simpa using hk)

@@ -296,7 +296,7 @@ lemma pathSubst_coeff (src dst : E → V) (f : WordAlgebra E)
     · by_cases hu : Connects src dst x u.toList y <;>
         by_cases hw : Connects src dst x w.toList y <;> simp [hu, hw, Ne.symm h]
   | add f g hf hg =>
-    simp only [map_add, Matrix.add_apply, MonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [map_add, Matrix.add_apply, MonoidAlgebra.coeff_add, add_apply]
     rw [hf, hg]
     split <;> simp_all
   | smul c f hf =>
@@ -306,7 +306,7 @@ lemma pathSubst_coeff (src dst : E → V) (f : WordAlgebra E)
       change pathSubst src dst (MonoidAlgebra.single 1 c) = _
       simp [pathSubst]
     rw [he, Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, Matrix.smul_apply,
-      ← Algebra.smul_def, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_smul, Finsupp.smul_apply, Finsupp.smul_apply, hf]
+      ← Algebra.smul_def, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_smul, smul_apply, smul_apply, hf]
     split <;> simp_all
 
 lemma pathSubst_supported (src dst : E → V) (f : WordAlgebra E) (x y : V) :

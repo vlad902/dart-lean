@@ -39,7 +39,7 @@ theorem exists_gcd (x y : ℚ) : ∃ g u v p q : ℚ, u * x + v * y = g ∧ p * 
     obtain ⟨q, hq⟩ := Int.gcd_dvd_right a b
     have hg := Int.gcd_eq_gcd_ab a b
     refine ⟨((Int.gcd a b : ℤ) : ℚ), (Int.gcdA a b : ℤ), (Int.gcdB a b : ℤ), p, q, ?_, ?_, ?_,
-      fun _ _ => by simp [-Int.cast_natCast, -RingHom.mem_range]⟩
+      fun _ _ => by simp [-Int.cast_natCast]⟩
     · rw [hg]
       push_cast
       simp only [eq_intCast]
@@ -163,7 +163,7 @@ theorem P_139_R_230 : P_139 R_230 := by
   have key : ∀ x : R_230, (∀ᶠ i in (U : Filter ℕ), x.val i = 0) → x ∈ Q := by
     intro x hx
     refine (hQ.mem_or_mem (x := R_230.ofInt (ind _ {i | x.val i = 0})) ?_).resolve_left
-      (ind_notMem_of_nilGerm_le (Ideal.comap_isPrime R_230.ofInt Q) hUQ hx)
+      (ind_notMem_of_nilGerm_le (Ideal.comap_isPrime Q R_230.ofInt) hUQ hx)
     rw [R_230.ofInt_ind_mul fun _ hi => hi]
     exact Q.zero_mem
   rcases U.le_cofinite_or_eq_pure with hU | ⟨i, rfl⟩

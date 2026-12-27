@@ -53,7 +53,7 @@ theorem exists_top {f g : R_35} (hf : f ≠ 0) (hg : g ≠ 0) :
     · exact Tact_mem_Flt' ha'' hB'
     · exact Tact_mem_Flt' ha'' ((Flt_mono (Nat.le_succ _)) hb'')
   refine ⟨P, hPlen, ?_⟩
-  rw [psi_mul, hdecomp, Finsupp.add_apply, apply_eq_zero_of_mem_Flt hz (by rw [hPlen]),
+  rw [psi_mul, hdecomp, add_apply, apply_eq_zero_of_mem_Flt hz (by rw [hPlen]),
     add_zero]
   exact hPne
 

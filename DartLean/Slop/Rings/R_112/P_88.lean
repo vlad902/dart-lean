@@ -190,15 +190,15 @@ theorem theta_inj {f g : FAQ} (h : theta f + theta g * a = 0) : f = 0 ∧ g = 0 
   constructor
   · refine MonoidAlgebra.coeff_injective (Finsupp.ext fun w => ?_)
     have := congrArg (fun F => F (σ w)) hc
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.mapDomain_apply_of_injective σ_injective,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.mapDomain_apply_of_injective σ_injective,
       Finsupp.mapDomain_of_notMem_range _ _ (show σ w ∉ Set.range τ from
-        fun ⟨v, hv⟩ => τ_ne_σ v w hv), add_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+        fun ⟨v, hv⟩ => τ_ne_σ v w hv), add_zero, FunLike.coe_zero, Pi.zero_apply] at this
     simpa using this
   · refine MonoidAlgebra.coeff_injective (Finsupp.ext fun w => ?_)
     have := congrArg (fun F => F (τ w)) hc
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.mapDomain_apply_of_injective τ_injective,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.mapDomain_apply_of_injective τ_injective,
       Finsupp.mapDomain_of_notMem_range _ _ (show τ w ∉ Set.range σ from
-        fun ⟨v, hv⟩ => τ_ne_σ w v hv.symm), zero_add, Finsupp.coe_zero, Pi.zero_apply] at this
+        fun ⟨v, hv⟩ => τ_ne_σ w v hv.symm), zero_add, FunLike.coe_zero, Pi.zero_apply] at this
     simpa using this
 
 /-! ### `(f, g) ↦ θ f + θ g · a` is surjective -/

@@ -90,7 +90,7 @@ theorem exists_single_of_isUnit {u : R_124} (hu : IsUnit u) :
   rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
   by_cases h : s = s'
   · subst h; simp
-  · simp only [h, ite_false]
+  · simp only [Ne.symm h, ite_false]
     by_contra hne
     have h1 := coeff_psi u s'
     have h2 := coeff_psi u s
@@ -98,8 +98,8 @@ theorem exists_single_of_isUnit {u : R_124} (hu : IsUnit u) :
     by_cases e1 : g = lexHom s'
     · by_cases e2 : g = lexHom s
       · exact h (lexHom_injective (e2.symm.trans e1))
-      · simp only [e2, ite_false] at h2; exact hs h2.symm
-    · simp only [e1, ite_false] at h1; exact hne h1.symm
+      · simp only [Ne.symm e2, ite_false] at h2; exact hs h2.symm
+    · simp only [Ne.symm e1, ite_false] at h1; exact hne h1.symm
 
 theorem one_eq_single : (1 : R_124) = AddMonoidAlgebra.single 0 1 := AddMonoidAlgebra.one_def
 
@@ -114,7 +114,7 @@ theorem eq_one_of_isUnit {u : R_124} (hu : IsUnit u) : u = 1 := by
     by_contra hne
     have h := congrArg (fun x : R_124 => x.coeff 0) hw
     simp only [AddMonoidAlgebra.coeff_single, Finsupp.single_apply] at h
-    simp [hne] at h
+    simp [Ne.symm hne] at h
   have hs0 : s = 0 := by
     have := (coe_add_eq_zero_iff s s').mp (by rw [hs]; rfl)
     exact Subtype.ext this.1
@@ -158,9 +158,9 @@ theorem not_P_27_R_124 : ¬ P_27 R_124 := by
       have := congrArg (fun x : CohnMonoid => (x : ℚ × ℚ).1) h'
       simp [oneOne] at this
     rw [one_eq_single, a, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single,
-      AddMonoidAlgebra.coeff_single, Finsupp.add_apply, Finsupp.single_apply,
+      AddMonoidAlgebra.coeff_single, add_apply, Finsupp.single_apply,
       Finsupp.single_apply] at this
-    simp [h0.symm] at this
+    simp [h0] at this
   have h4 := mul_left_cancel₀ hne (by simpa using h1 : (1 + a) * (r * (1 + a)) = (1 + a) * 1)
   exact not_isUnit_one_add_a (IsUnit.of_mul_eq_one r (by rw [mul_comm]; exact h4))
 
@@ -182,7 +182,7 @@ prime. This is done in transcendence-degree form, which removes the need for Jar
 theorem R_124.isUniversallyCatenaryRing : IsUniversallyCatenaryRing R_124 := by
   intro A _ _ hft
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
-  have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) R_124 ⧸ RingHom.ker f)) :=
+  have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) R_124 ⧸ RingHom.ker f.toRingHom)) :=
     isCatenaryOrder_quotient _ (R_124.isCatenaryOrder_mvPolynomial n)
   exact IsCatenaryOrder.of_orderIso
     (PrimeSpectrum.comapEquiv (Ideal.quotientKerAlgEquivOfSurjective hf).toRingEquiv) hquot
@@ -390,7 +390,7 @@ theorem evOrigin_eq_coeff (f : R_124) : evOrigin f = (phi f).coeff 0 := by
     simp only [chiOrigin, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd, ← sumHom_eq_zero_iff]
     by_cases h : sumHom s = 0
     · simp [h]
-    · simp [h]
+    · simp [h, Ne.symm h]
 
 end R_124
 

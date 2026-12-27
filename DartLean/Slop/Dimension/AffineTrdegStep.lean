@@ -145,7 +145,7 @@ theorem trdeg_quotient_add_one_eq {D : Type*} [CommRing D] [IsDomain D] [Algebra
     have h := TrdegQuotient.trdeg_eq_of_isAlgebraic (k := k) B D
     rw [MvPolynomial.trdeg_of_isDomain, Cardinal.mk_fin, Cardinal.lift_natCast,
       Cardinal.lift_natCast] at h
-    exact (Cardinal.lift_eq_nat_iff.1 h.symm)
+    exact (Cardinal.lift_eq_natCast_iff.1 h.symm)
   -- `trdeg k (D ⧸ L) = trdeg k (B ⧸ p)`
   have hDL :=
     TrdegQuotient.trdeg_eq_of_isAlgebraic (k := k) (B ⧸ p) (D ⧸ L)
@@ -178,10 +178,10 @@ theorem trdeg_quotient_add_one_eq_of_mem_minimalPrimes {A : Type*} [CommRing A] 
     [Algebra.FiniteType k A] {q : Ideal A} [q.IsPrime] {g : A} (hg : g ∉ q) {L : Ideal A}
     (hL : L ∈ (q ⊔ Ideal.span {g}).minimalPrimes) :
     trdeg k (A ⧸ L) + 1 = trdeg k (A ⧸ q) := by
-  let f := Ideal.Quotient.mkₐ k q
+  let f : A →+* A ⧸ q := Ideal.Quotient.mk q
   have hLp : L.IsPrime := hL.1.1
   have hqL : q ≤ L := le_sup_left.trans hL.1.2
-  have hker : RingHom.ker (f : A →+* A ⧸ q) ≤ L := by
+  have hker : RingHom.ker f ≤ L := by
     change RingHom.ker (Ideal.Quotient.mk q) ≤ L
     rw [Ideal.mk_ker]
     exact hqL
@@ -189,7 +189,7 @@ theorem trdeg_quotient_add_one_eq_of_mem_minimalPrimes {A : Type*} [CommRing A] 
     have hspan : Ideal.span {f g} = (Ideal.span {g}).map f := by
       rw [Ideal.map_span, Set.image_singleton]
     rw [hspan]
-    refine ⟨⟨Ideal.map_isPrime_of_surjective (f := (f : A →+* A ⧸ q))
+    refine ⟨⟨Ideal.map_isPrime_of_surjective (f := f)
       Ideal.Quotient.mk_surjective hker, Ideal.map_mono (le_sup_right.trans hL.1.2)⟩, ?_⟩
     intro r ⟨hr, hxr⟩ hrp
     rw [Ideal.map_le_iff_le_comap]
@@ -201,7 +201,8 @@ theorem trdeg_quotient_add_one_eq_of_mem_minimalPrimes {A : Type*} [CommRing A] 
       exact Ideal.comap_map_of_surjective' _ Ideal.Quotient.mk_surjective L |>.trans
         (sup_eq_left.mpr hker)
   have hg' : f g ≠ 0 := by
-    rw [Ne, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem]
+    change Ideal.Quotient.mk q g ≠ 0
+    rw [Ne, Ideal.Quotient.eq_zero_iff_mem]
     exact hg
   have := trdeg_quotient_add_one_eq (k := k) hg' hmin
   rwa [AlgEquiv.trdeg_eq (DoubleQuot.quotQuotEquivQuotOfLEₐ k hqL)] at this

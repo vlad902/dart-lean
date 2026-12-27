@@ -149,8 +149,8 @@ theorem muAt_apply (a : A) (i j : ℕ) (v : W A) :
   · subst hq
     by_cases hp : p = i
     · subst hp; simp
-    · simp [hp, Ne.symm hp]
-  · simp [hq]
+    · simp [hp]
+  · simp [hq, Ne.symm hq]
 
 theorem muAt_add (a b : A) (i j : ℕ) : muAt (a + b) i j = muAt a i j + muAt b i j := by
   refine ext_entry fun p q => ?_
@@ -178,14 +178,14 @@ theorem muAt_mul (a b : A) (i j k l : ℕ) :
   by_cases h : j = k
   · subst h
     rw [ite_eq_left rfl, ite_eq_left rfl, muAt_apply, mul_assoc]
-  · rw [ite_eq_right h, ite_eq_right (Ne.symm h), mul_zero, Finsupp.single_zero, LinearMap.zero_apply]
+  · rw [ite_eq_right h, ite_eq_right h, mul_zero, Finsupp.single_zero, LinearMap.zero_apply]
 
 theorem finEntries_muAt (a : A) (i j : ℕ) : FinEntries (muAt a i j) := by
   classical
   refine ⟨{i, j}, fun q hq => ?_, fun q p hp => ?_⟩
   · rw [muAt_apply, e, Finsupp.single_apply,
-      ite_eq_right (fun h : q = j => hq (by simp [h])), mul_zero, Finsupp.single_zero]
-  · rw [muAt_apply, Finsupp.single_apply, ite_eq_right (fun h : i = p => hp (by simp [h]))]
+      ite_eq_right (fun h : j = q => hq (by simp [h])), mul_zero, Finsupp.single_zero]
+  · rw [muAt_apply, Finsupp.single_apply, ite_eq_right (fun h : p = i => hp (by simp [h]))]
 
 /-! ### The corner `Mₙ(A) ⊆ M_ℕ(A)` -/
 

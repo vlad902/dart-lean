@@ -21,7 +21,7 @@ theorem R_202_card_eq : Cardinal.mk R_202 = Cardinal.continuum := by
   · calc Cardinal.mk R_202 ≤ Cardinal.mk (MvPolynomial (Fin 3) ℝ) :=
           Cardinal.mk_le_of_surjective (Ideal.Quotient.mk_surjective (I := I_202))
       _ ≤ _ := MvPolynomial.cardinalMk_le_max.trans
-          (sup_le (sup_le (by rw [Cardinal.mk_real]) (Cardinal.mk_lt_aleph0.le.trans
+          (sup_le (sup_le (by rw [Cardinal.mk_real]) ((Cardinal.mk_lt_aleph0 (Fin 3)).le.trans
             Cardinal.aleph0_le_continuum)) Cardinal.aleph0_le_continuum)
   · rw [← Cardinal.mk_real]
     exact Cardinal.mk_le_of_injective (algebraMap ℝ R_202).injective

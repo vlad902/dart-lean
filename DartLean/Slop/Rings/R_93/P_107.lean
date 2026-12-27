@@ -39,11 +39,11 @@ def coordFinite : Submodule ℚ (Dual ℚ (ℕ →₀ ℚ)) where
     exact hn.2)
 
 theorem lapply_mem_coordFinite (n : ℕ) :
-    (Finsupp.lapply n : Dual ℚ (ℕ →₀ ℚ)) ∈ coordFinite := by
+    (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) n : Dual ℚ (ℕ →₀ ℚ)) ∈ coordFinite := by
   refine Set.Finite.subset (Set.finite_singleton n) fun m hm => ?_
-  simp only [Set.mem_ofPred_eq, Finsupp.lapply_apply, Finsupp.single_apply, ne_eq,
+  simp only [Set.mem_ofPred_eq, FunLike.evalLinearMap_apply, Finsupp.single_apply, ne_eq,
     ite_eq_right_iff, one_ne_zero, imp_false, Classical.not_not] at hm
-  simpa using hm
+  simpa using hm.symm
 
 /-- The "sum of all coordinates" functional is not in `coordFinite`. -/
 theorem coordFinite_lt_top : coordFinite < ⊤ := by
@@ -64,8 +64,8 @@ theorem exists_notMem_range_eval :
   refine ⟨ξ, hξ0, fun v hv => hξ0 ?_⟩
   have hv0 : v = 0 := by
     ext n
-    have : ξ (Finsupp.lapply n : Dual ℚ (ℕ →₀ ℚ)) = 0 := by
-      have hmem : ξ (Finsupp.lapply n : Dual ℚ (ℕ →₀ ℚ)) ∈ coordFinite.map ξ :=
+    have : ξ (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) n : Dual ℚ (ℕ →₀ ℚ)) = 0 := by
+      have hmem : ξ (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) n : Dual ℚ (ℕ →₀ ℚ)) ∈ coordFinite.map ξ :=
         Submodule.mem_map_of_mem (lapply_mem_coordFinite n)
       rw [hξ] at hmem
       simpa using hmem
@@ -96,7 +96,7 @@ theorem rankOneElt_mem_socIdeal (ψ : Dual ℚ (ℕ →₀ ℚ)) (w : ℕ →₀
     exact Submodule.mem_span_singleton.mpr ⟨ψ x, rfl⟩))
 
 theorem eq_zero_of_forall_dual {v : ℕ →₀ ℚ} (h : ∀ ψ : Dual ℚ (ℕ →₀ ℚ), ψ v = 0) : v = 0 :=
-  Finsupp.ext fun n => by simpa using h (Finsupp.lapply n)
+  Finsupp.ext fun n => by simpa using h (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) n)
 
 /-- The vector `Φ x` with `ψ (Φ x) = ξ (ψ ∘ x)`. -/
 theorem exists_rep (ξ : Dual ℚ (Dual ℚ (ℕ →₀ ℚ))) (x : socIdeal) :
@@ -125,7 +125,7 @@ theorem rep_eq {ξ : Dual ℚ (Dual ℚ (ℕ →₀ ℚ))} {x : socIdeal} {v : �
 
 /-- The map `x ↦ (Φ x) ⊗ e₀*`. -/
 noncomputable def repMap (ξ : Dual ℚ (Dual ℚ (ℕ →₀ ℚ))) : socIdeal →ₗ[R_93] R_93 where
-  toFun x := rankOneElt (Finsupp.lapply 0) (rep ξ x)
+  toFun x := rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (rep ξ x)
   map_add' x y := by
     have : rep ξ (x + y) = rep ξ x + rep ξ y := rep_eq fun ψ => by
       rw [map_add, rep_spec, rep_spec, ← map_add]
@@ -142,11 +142,11 @@ noncomputable def repMap (ξ : Dual ℚ (Dual ℚ (ℕ →₀ ℚ))) : socIdeal 
     simp [this, map_mul, mul_apply_eq_comp]
 
 theorem toEnd_repMap (ξ : Dual ℚ (Dual ℚ (ℕ →₀ ℚ))) (x : socIdeal) :
-    R_93.toEnd (repMap ξ x) = LinearMap.smulRight (Finsupp.lapply 0) (rep ξ x) := rfl
+    R_93.toEnd (repMap ξ x) = LinearMap.smulRight (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (rep ξ x) := rfl
 
 theorem lapply_comp_smulRight (ψ : Dual ℚ (ℕ →₀ ℚ)) :
-    (Finsupp.lapply 0 : Dual ℚ (ℕ →₀ ℚ)) ∘ₗ LinearMap.smulRight ψ (Finsupp.single 0 1) = ψ :=
-  LinearMap.ext fun v => by simp
+    (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0 : Dual ℚ (ℕ →₀ ℚ)) ∘ₗ LinearMap.smulRight ψ (Finsupp.single 0 1) = ψ :=
+  LinearMap.ext fun v => by simp [FunLike.evalLinearMap_apply]
 
 end R_93
 
@@ -156,7 +156,7 @@ open R_93 in
 theorem not_P_107_left_R_93 : ¬ P_107.left R_93 := by
   intro h
   obtain ⟨ξ, hξ0, hξ⟩ := exists_notMem_range_eval
-  set E : R_93 := rankOneElt (Finsupp.lapply 0) (Finsupp.single 0 1)
+  set E : R_93 := rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) (Finsupp.single 0 1)
   have hatom : IsAtom (Ideal.span ({E} : Set R_93)) :=
     ScalarFR.isAtom_span toEndAlg toEndAlg_injective toEndAlg_rankOne
       (Finsupp.single_ne_zero.mpr one_ne_zero) rfl
@@ -179,11 +179,11 @@ theorem not_P_107_left_R_93 : ¬ P_107.left R_93 := by
       exact (Submodule.mem_bot _).mp this
     have h1 := congrArg (fun t => R_93.toEnd t (Finsupp.single 0 1) 0) hmem
     simp only [toEnd_repMap, LinearMap.smulRight_apply, map_zero, LinearMap.zero_apply,
-      Finsupp.coe_zero, Pi.zero_apply] at h1
+      FunLike.coe_zero, Pi.zero_apply] at h1
     have h2 := rep_spec ξ ⟨_, rankOneElt_mem_socIdeal ψ (Finsupp.single 0 1)⟩
-      (Finsupp.lapply 0)
+      (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0)
     rw [toEnd_rankOneElt, lapply_comp_smulRight] at h2
-    simp only [Finsupp.lapply_apply, Finsupp.single_eq_same, one_smul] at h1 h2
+    simp only [FunLike.evalLinearMap_apply, Finsupp.single_eq_same, one_smul] at h1 h2
     exact hψ (h2 ▸ h1)
   have hsimple : IsSimpleModule R_93 (LinearMap.range (repMap ξ)) := by
     rw [isSimpleModule_iff_isAtom]
@@ -201,9 +201,9 @@ theorem not_P_107_left_R_93 : ¬ P_107.left R_93 := by
   have h3 := congrArg (fun t => R_93.toEnd t (Finsupp.single 0 1) 0) h1
   simp only [map_mul, mul_apply_eq_comp, toEnd_repMap, toEnd_rankOneElt,
     LinearMap.smulRight_apply] at h3
-  have h4 := rep_spec ξ ⟨_, hx⟩ (Finsupp.lapply 0)
+  have h4 := rep_spec ξ ⟨_, hx⟩ (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0)
   rw [toEnd_rankOneElt, lapply_comp_smulRight] at h4
-  simp only [Finsupp.lapply_apply, Finsupp.single_eq_same, one_smul, Finsupp.smul_apply,
+  simp only [FunLike.evalLinearMap_apply, Finsupp.single_eq_same, one_smul, smul_apply,
     smul_eq_mul, mul_one] at h3 h4
   rw [Module.Dual.eval_apply, h3, h4]
 

@@ -44,19 +44,19 @@ noncomputable def vw (y : F) : TruncatedWittVector p 2 F := TruncatedWittVector.
 /-- `(x, 0)`. -/
 noncomputable def tw (x : F) : TruncatedWittVector p 2 F := TruncatedWittVector.mk p ![x, 0]
 
-omit hp [CharP F p] in
+omit [CharP F p] in
 @[simp] theorem vw_coeff_zero (y : F) : (vw (p := p) y).coeff 0 = 0 := by
   simp [vw, TruncatedWittVector.coeff_mk]
 
-omit hp [CharP F p] in
+omit [CharP F p] in
 @[simp] theorem vw_coeff_one (y : F) : (vw (p := p) y).coeff 1 = y := by
   simp [vw, TruncatedWittVector.coeff_mk]
 
-omit hp [CharP F p] in
+omit [CharP F p] in
 @[simp] theorem tw_coeff_zero (x : F) : (tw (p := p) x).coeff 0 = x := by
   simp [tw, TruncatedWittVector.coeff_mk]
 
-omit hp [Field F] [CharP F p] in
+omit [CharP F p] in
 theorem ext2 {x y : TruncatedWittVector p 2 F} (h0 : x.coeff 0 = y.coeff 0)
     (h1 : x.coeff 1 = y.coeff 1) : x = y :=
   TruncatedWittVector.ext fun i => by fin_cases i; exacts [h0, h1]
@@ -79,7 +79,7 @@ theorem mul_vw (w : TruncatedWittVector p 2 F) (y : F) :
   ext2 (by rw [coeff_zero_mul]; simp)
     (by rw [mul_comm, mul_coeff_one_of_coeff_zero _ _ (vw_coeff_zero _)]; simp [mul_comm])
 
-omit hp [CharP F p] in
+omit [CharP F p] in
 theorem eq_vw_of_coeff_zero (w : TruncatedWittVector p 2 F) (h : w.coeff 0 = 0) :
     w = vw (w.coeff 1) :=
   ext2 (by simp [h]) (by simp)

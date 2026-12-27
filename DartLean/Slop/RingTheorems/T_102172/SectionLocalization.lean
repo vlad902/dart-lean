@@ -171,7 +171,7 @@ noncomputable def finiteParameter : finiteChartAlgebra ε c hc :=
     rw [mem_supported]
     intro k hk
     have hne : (1 : ℤ) ≠ k := fun he => hk (he ▸ Set.mem_Ici.mpr zero_le_one)
-    rw [T_apply, ite_eq_right hne], zero_mem _⟩⟩
+    rw [T_apply, ite_eq_right hne.symm], zero_mem _⟩⟩
 
 theorem finiteParameter_pow_val (m : ℕ) :
     ((finiteParameter ε c hc ^ m : finiteChartAlgebra ε c hc) : Overlap ε c) =
@@ -201,7 +201,7 @@ private theorem exists_mul_finiteParameter_mem (x : Overlap ε c) :
   have hT : (T (m : ℤ) : LaurentPolynomial A) ∈ supported A (Set.Ici (m : ℤ)) := by
     refine mem_supported.mpr fun k hk => ?_
     have hne : (m : ℤ) ≠ k := fun he => hk (he ▸ Set.mem_Ici.mpr le_rfl)
-    rw [T_apply, ite_eq_right hne]
+    rw [T_apply, ite_eq_right hne.symm]
   refine ⟨m, ?_⟩
   change overlapCoordinates ε c (((finiteParameter ε c hc ^ m : finiteChartAlgebra ε c hc) :
     Overlap ε c) * x) ∈ finiteChart A

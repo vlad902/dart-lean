@@ -207,7 +207,7 @@ theorem U_ne_bot [S0Ideal M] [CommonLeftIdentity M] : U F M ≠ ⊥ := by
 theorem single_one_mul_eq_smul (f : F) (x : SkewMonoidAlgebra F M) :
     single 1 f * x = f • x := by
   ext n
-  rw [coeff_single_one_mul, coeff_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [coeff_single_one_mul, coeff_smul, smul_apply, smul_eq_mul]
 
 /-- If `e` fixes every monomial of `x` from the left, then `single e c * x` has coefficients
 `c * e(x_n)`. -/
@@ -229,7 +229,7 @@ theorem eq_zero_of_single_mul_eq_zero [IsLeftCancelMul M] {m : M} {c : F} (hc : 
     {x : SkewMonoidAlgebra F M} (h : single m c * x = 0) : x = 0 := by
   ext n
   have := congrArg (fun z => z.coeff (m * n)) h
-  simp only [coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at this
+  simp only [coeff_zero, FunLike.coe_zero, Pi.zero_apply] at this
   rw [coeff_single_mul_aux x (z := n) (fun a => ⟨fun h => mul_left_cancel h, fun h => h ▸ rfl⟩),
     mul_eq_zero] at this
   rcases this with h | h
@@ -258,7 +258,7 @@ theorem exists_leftUnit [S0Ideal M] [CommonLeftIdentity M] (x : SkewMonoidAlgebr
   set x' := x - single e c * x with hx'
   have hx'U : x' ∈ U F M := sub_mem hx ((U F M).mul_mem_left _ _ hx)
   have hcoeff : ∀ y, x'.coeff y = x.coeff y - c * e • x.coeff y := fun y => by
-    rw [hx', coeff_sub, Finsupp.sub_apply, hw₁]
+    rw [hx', coeff_sub, sub_apply, hw₁]
   have hsub : x'.support ⊆ x.support.erase m₁ := by
     intro y hy
     rw [mem_support_iff, hcoeff] at hy
@@ -305,7 +305,7 @@ theorem exists_leftUnit_finset [S0Ideal M] [CommonLeftIdentity M]
 /-- **Coefficient trick**: `m₁(g) a - a g = Σ f_i (m₁(g) - m_i(g)) m_i`. -/
 theorem coeff_trick (a : SkewMonoidAlgebra F M) (m₁ : M) (g : F) (n : M) :
     (single 1 (m₁ • g) * a - a * single 1 g).coeff n = a.coeff n * (m₁ • g - n • g) := by
-  rw [coeff_sub, Finsupp.sub_apply, coeff_single_one_mul, coeff_mul_single_one]
+  rw [coeff_sub, sub_apply, coeff_single_one_mul, coeff_mul_single_one]
   ring
 
 /-- With a faithful action, every nonzero two-sided ideal contains a nonzero monomial
@@ -336,7 +336,7 @@ theorem exists_single_mem_of_ne_bot [FaithfulSMul M F]
     have hy0 : y ≠ 0 := by
       intro h
       have := congrArg (fun z => z.coeff m₂) h
-      simp only [hy, coeff_trick, coeff_zero, Finsupp.coe_zero, Pi.zero_apply, mul_eq_zero,
+      simp only [hy, coeff_trick, coeff_zero, FunLike.coe_zero, Pi.zero_apply, mul_eq_zero,
         sub_eq_zero] at this
       rcases this with h | h
       · exact hm₂ h
@@ -359,7 +359,7 @@ theorem exists_single_mem_of_ne_bot [FaithfulSMul M F]
     rw [coeff_single, Finsupp.single_apply]
     split_ifs with h
     · rw [h]
-    · exact hone n (Ne.symm h)
+    · exact hone n h
   rwa [← this]
 
 /-- A monomial `single 1 f` with `f ≠ 0` is a unit. -/
@@ -532,7 +532,7 @@ theorem isIdempotentElem_iff [S0Ideal M] [IsLeftCancelMul M] {e : SkewMonoidAlge
     · exact Or.inl (eq_zero_of_eq_mul_of_mem_U (mem_U.mpr h) he.eq.symm)
     · right
       have hfU : 1 - e ∈ U F M := mem_U.mpr (by
-        rw [coeff_sub, Finsupp.sub_apply, coeff_one, Finsupp.single_eq_same, ← aug_apply, h,
+        rw [coeff_sub, sub_apply, coeff_one, Finsupp.single_eq_same, ← aug_apply, h,
           sub_self])
       have hf : 1 - e = (1 - e) * (1 - e) := by
         rw [sub_mul, mul_sub, mul_sub, he.eq]; noncomm_ring

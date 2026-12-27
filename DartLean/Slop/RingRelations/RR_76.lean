@@ -45,7 +45,7 @@ theorem π_ι (v : ℕ →₀ F) : π F (ι F v) = v := by
       HahnSeries.coeff_single, Finsupp.single_apply]
     by_cases h : i = j
     · subst h; simp
-    · rw [ite_eq_right (by omega), ite_eq_right (Ne.symm h), smul_zero]
+    · rw [ite_eq_right (by omega), ite_eq_right h, smul_zero]
 
 theorem ι_mem_V (v : ℕ →₀ F) : ι F v ∈ V F := by
   rw [ι, Finsupp.linearCombination_apply, Finsupp.sum]
@@ -94,7 +94,7 @@ theorem bc_rows (f : Module.End ℚ (ℕ →₀ ℚ)) (hf : f ∈ R_173FM) :
     simp only [id] at this
     omega
   change RR_78.bc F f w i = 0
-  rw [RR_78.bc, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [RR_78.bc, Finsupp.linearCombination_apply, Finsupp.sum, sum_apply]
   refine Finset.sum_eq_zero fun j _ => ?_
   simp [hcol j]
 

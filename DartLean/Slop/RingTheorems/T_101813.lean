@@ -494,7 +494,7 @@ theorem isBezout_op_of_central_block [IsBezout R] [IsSemisimpleRing B]
   have hc' : e ∈ Set.center R := Semigroup.mem_center_iff.mpr fun a => (hc a).symm
   let ε := he.map π
   let β := he.cornerQuotientJacobsonEquiv.trans
-    ((ε.cornerEquiv φ).trans (fstCornerEquiv (ε.map φ) hφ))
+    ((ε.cornerEquiv (ε.map φ) φ rfl).trans (fstCornerEquiv (ε.map φ) hφ))
   let swap : (R ⧸ Ring.jacobson R) ≃+* C × B := φ.trans (RingEquiv.prodComm (R := B) (S := C))
   have hswap : swap (π (1 - e)) = (1, 0) := by
     change Prod.swap (φ (π (1 - e))) = _
@@ -502,7 +502,7 @@ theorem isBezout_op_of_central_block [IsBezout R] [IsSemisimpleRing B]
     exact Prod.ext (sub_zero _) (sub_self _)
   let ε' := hec.map π
   let γ := hec.cornerQuotientJacobsonEquiv.trans
-    ((ε'.cornerEquiv swap).trans (fstCornerEquiv (ε'.map swap) hswap))
+    ((ε'.cornerEquiv (ε'.map swap) swap rfl).trans (fstCornerEquiv (ε'.map swap) hswap))
   have hBL : P_67.left he.Corner :=
     IsBezout.of_surjective
       (((RingHom.fst he.Corner hec.Corner).comp

@@ -28,7 +28,7 @@ variable {F : Type u} [Field F]
 theorem toeplitz_70_shiftUp : Toeplitz_70 (shiftUp : E_70 F) := by
   have hentry : ∀ i j : ℕ, entry_70 (shiftUp : E_70 F) i j = if j + 1 = i then 1 else 0 := by
     intro i j
-    simp [entry_70, e_70, Finsupp.single_apply]
+    simp [entry_70, e_70, Finsupp.single_apply, eq_comm]
   refine ⟨0, fun i j _ => ?_⟩
   rw [hentry, hentry]
   by_cases h : j + 1 = i
@@ -40,7 +40,7 @@ superdiagonal pattern except at `(0,0)`; from row `1` on the recursion holds. -/
 theorem toeplitz_70_shiftDown : Toeplitz_70 (shiftDown : E_70 F) := by
   have hentry : ∀ i j : ℕ, entry_70 (shiftDown : E_70 F) i j = if j.pred = i then 1 else 0 := by
     intro i j
-    simp [entry_70, e_70, Finsupp.single_apply]
+    simp [entry_70, e_70, Finsupp.single_apply, eq_comm]
   refine ⟨1, fun i j hi => ?_⟩
   rw [hentry, hentry]
   match j with

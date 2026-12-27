@@ -161,7 +161,7 @@ theorem valuation_step_le {σ L R : N} {m : O.ValueGroup} (hm : m < 1)
   have hσi : ∀ i, 1 ≤ i → O.valuation (σ ^ i) ≤ m := fun i hi => by
     rw [map_pow]
     calc O.valuation σ ^ i ≤ m ^ i := pow_le_pow_left₀ zero_le hσ i
-      _ ≤ m ^ 1 := pow_le_pow_right_of_le_one' hm1 hi
+      _ ≤ m ^ 1 := pow_le_pow_right_of_le_one hm1 hi
       _ = m := pow_one m
   have hmid : O.valuation (∑ i ∈ Finset.Ico 1 p, (p.choose i : N) * σ ^ i) ≤ vp * m := by
     refine Valuation.map_sum_le _ fun i hi => ?_
@@ -173,7 +173,7 @@ theorem valuation_step_le {σ L R : N} {m : O.ValueGroup} (hm : m < 1)
   have hS1v : O.valuation (S - 1) ≤ max (m ^ p) (vp * m) := by
     rw [hS1]; exact Valuation.map_add_le_max' _ _ _ |>.trans (max_le_max hσp hmid)
   have hmaxm : max (m ^ p) (vp * m) ≤ m :=
-    max_le (by simpa using pow_le_pow_right_of_le_one' hm1 hp1.le)
+    max_le (by simpa using pow_le_pow_right_of_le_one hm1 hp1.le)
       (by simpa using mul_le_mul_left hvp m)
   have hSv : O.valuation S = 1 := by
     have h1 : O.valuation (S - 1) < 1 := lt_of_le_of_lt (hS1v.trans hmaxm) hm
@@ -193,14 +193,14 @@ theorem valuation_step_le {σ L R : N} {m : O.ValueGroup} (hm : m < 1)
     rw [show S = 1 + (S - 1) by ring, hS1, hsplit]
     ring
   rw [hnum, map_div₀, hSv, div_one]
-  have hm2 : m ^ p ≤ m ^ 2 := pow_le_pow_right_of_le_one' hm1 hp.out.two_le
+  have hm2 : m ^ p ≤ m ^ 2 := pow_le_pow_right_of_le_one hm1 hp.out.two_le
   have hA : O.valuation (∑ i ∈ Finset.Ico 2 p, (p.choose i : N) * σ ^ i) ≤ M := by
     refine le_max_of_le_left (Valuation.map_sum_le _ fun i hi => ?_)
     obtain ⟨hi2, hip⟩ := Finset.mem_Ico.1 hi
     rw [map_mul, map_pow]
     refine mul_le_mul' (valuation_choose_le O p (by omega) hip) ?_
     calc O.valuation σ ^ i ≤ m ^ i := pow_le_pow_left₀ zero_le hσ i
-      _ ≤ m ^ 2 := pow_le_pow_right_of_le_one' hm1 hi2
+      _ ≤ m ^ 2 := pow_le_pow_right_of_le_one hm1 hi2
   have hB : O.valuation (σ ^ p - L) ≤ M :=
     le_max_of_le_left (hL.trans (mul_le_mul_right hm2 _))
   have hC : O.valuation (R * (S - 1)) ≤ M := by
@@ -211,7 +211,7 @@ theorem valuation_step_le {σ L R : N} {m : O.ValueGroup} (hm : m < 1)
       refine le_max_of_le_left ?_
       calc m ^ p * (vp * m) = vp * (m ^ p * m) := mul_left_comm _ _ _
         _ ≤ vp * (m * m) := mul_le_mul_right (mul_le_mul_left
-            (by simpa using pow_le_pow_right_of_le_one' hm1 hp1.le) _) _
+            (by simpa using pow_le_pow_right_of_le_one hm1 hp1.le) _) _
         _ = vp * m ^ 2 := by rw [sq]
     · rw [max_eq_left h]; exact le_max_right _ _
   have hD : O.valuation (p * σ * (S - 1)) ≤ M := by

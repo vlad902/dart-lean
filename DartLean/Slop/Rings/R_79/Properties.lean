@@ -178,7 +178,7 @@ theorem eq_intCast_of_degN_eq_zero {x : R_79} (hx : x ≠ 0) (h0 : cohnPres_79.d
 theorem coeff_intCast_mul (κ : ℤ) (y : R_79) (w : List (CohnGen 2 3)) :
     (cohnPres_79.ev ((κ : R_79) * y) : CohnNF.Mod 2 3) w =
       κ * (cohnPres_79.ev y : CohnNF.Mod 2 3) w := by
-  rw [← zsmul_eq_mul, cohnPres_79.ev_zsmul, Submodule.coe_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [← zsmul_eq_mul, cohnPres_79.ev_zsmul, Submodule.coe_smul, smul_apply, smul_eq_mul]
 
 end R_79
 

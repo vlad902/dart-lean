@@ -51,20 +51,20 @@ theorem lsum_mem_T (φ : ℕ → F' →ₗ[F] V F') (ψ : ℕ → F' →ₗ[F'] 
     Finsupp.lsum F φ ∈ T F F' := by
   classical
   refine ⟨Finsupp.lsum F' (fun m => if N ≤ m then ψ m else 0),
-    ∑ m ∈ Finset.range N, φ m ∘ₗ Finsupp.lapply m, ?_, ?_⟩
+    ∑ m ∈ Finset.range N, φ m ∘ₗ FunLike.evalLinearMap F (ℕ →₀ F') m, ?_, ?_⟩
   · refine Finset.sum_induction _ IsFinRank (fun _ _ => IsFinRank.add) isFinRank_zero ?_
     intro m _
     exact Submodule.finiteDimensional_of_le (LinearMap.range_comp_le_range _ _)
   · refine Finsupp.lhom_ext fun m c => ?_
     rw [Finsupp.lsum_single, LinearMap.add_apply, incl_apply, Finsupp.lsum_single,
       LinearMap.sum_apply]
-    have hs : ∀ k, (φ k ∘ₗ Finsupp.lapply k) (Finsupp.single m c) =
+    have hs : ∀ k, (φ k ∘ₗ FunLike.evalLinearMap F (ℕ →₀ F') k) (Finsupp.single m c) =
         if k = m then φ m c else 0 := by
       intro k
-      rw [LinearMap.comp_apply, Finsupp.lapply_apply, Finsupp.single_apply]
+      rw [LinearMap.comp_apply, FunLike.evalLinearMap_apply, Finsupp.single_apply]
       by_cases hk : k = m
       · subst hk; simp
-      · rw [ite_eq_right (Ne.symm hk), ite_eq_right hk, map_zero]
+      · rw [ite_eq_right hk, ite_eq_right hk, map_zero]
     simp_rw [hs]
     rw [Finset.sum_ite_eq']
     by_cases hm : N ≤ m
@@ -329,7 +329,7 @@ theorem aa_mul_bb (i j : Fin (NN + 1)) :
         · subst hk
           simp only [ite_true]
           rw [one_smul, piL_smul_ell, f1S_single_zero]
-        · simp [hk, Ne.symm hk]
+        · simp [Ne.symm hk]
   · simp only [bCoord, Finsupp.lsingle_apply]
     rw [aa_single, tt]
     simp only [aCoord, tt_mod, tt_div]

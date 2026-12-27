@@ -349,11 +349,9 @@ variable {R : Type u} [Ring R] {E : Type u} [AddCommGroup E] [Module R E]
 /-- A product of two injective modules is injective. -/
 theorem injective_prod {A B : Type u} [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B]
     (hA : Module.Injective R A) (hB : Module.Injective R B) : Module.Injective R (A × B) := by
-  refine injective_of_isCompl_of_injective LinearMap.isCompl_range_inl_inr ?_ ?_
-  · exact injective_of_linearEquiv
-      (LinearEquiv.ofInjective (LinearMap.inl R A B) LinearMap.inl_injective) hA
-  · exact injective_of_linearEquiv
-      (LinearEquiv.ofInjective (LinearMap.inr R A B) LinearMap.inr_injective) hB
+  refine injective_of_isCompl_of_injective (Submodule.isCompl_fst_snd R A B) ?_ ?_
+  · exact injective_of_linearEquiv (Submodule.fstEquiv R A B).symm hA
+  · exact injective_of_linearEquiv (Submodule.sndEquiv R A B).symm hB
 
 /-- **Injective modules are quasi-continuous.** -/
 theorem isQC_of_injective (hE : Module.Injective R E) : IsQC R E where

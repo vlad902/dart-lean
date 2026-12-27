@@ -171,7 +171,7 @@ variable {S : Type*} [Ring S]
 theorem range_toSpanSingleton (x : S) :
     LinearMap.range (LinearMap.toSpanSingleton S S x) = Ideal.span ({x} : Set S) := by
   ext b
-  simp [LinearMap.mem_range, LinearMap.toSpanSingleton_apply, smul_eq_mul,
+  simp [LinearMap.toSpanSingleton_apply, smul_eq_mul,
     Ideal.mem_span_singleton', eq_comm]
 
 /-- Two principal left ideals with the same left annihilator are isomorphic: both are

@@ -178,9 +178,9 @@ theorem sub_sum_mem_len {n : ℕ} {f : MonoidAlgebra k (FreeMonoid σ)} (hf : f 
   intro w hw
   by_contra hlen
   apply Finsupp.mem_support_iff.mp hw
-  rw [coeff_sub, coeff_sum, Finsupp.sub_apply, Finsupp.finsetSum_apply]
+  rw [coeff_sub, coeff_sum, sub_apply, sum_apply]
   simp only [coeff_single, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hwU
   · simp
   · rw [sub_zero]
@@ -223,8 +223,8 @@ theorem coeff_h_eq_zero {X0 : Set σ} {d : ℕ} {w : Fin m → MonoidAlgebra k (
     {v : FreeMonoid σ} (hT : Top X0 d u v) :
     (∑ i, (ξ i).coeff u • w i).coeff v = 0 := by
   have h0 : (mu w ξ).coeff (u * v) = 0 := by rw [hξ]; rfl
-  rw [mu_apply, coeff_sum, Finsupp.finsetSum_apply] at h0
-  rw [coeff_sum, Finsupp.finsetSum_apply]
+  rw [mu_apply, coeff_sum, sum_apply] at h0
+  rw [coeff_sum, sum_apply]
   rw [← h0]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [coeff_mul_of_unique, coeff_smul_apply, smul_eq_mul]

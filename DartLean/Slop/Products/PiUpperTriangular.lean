@@ -1320,13 +1320,13 @@ theorem not_P_156_left_UT [Nontrivial K] (hm : 1 < m) : ¬ P_156.left (UT m K) :
     have h0 : f.coeff 0 = (0 : Polynomial (UT m K)).coeff 0 := by rw [hc]
     rwa [hfdef, Polynomial.coeff_add, Polynomial.coeff_C_zero, Polynomial.coeff_monomial,
       Finsupp.single_apply, ite_eq_right (by norm_num), add_zero, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at h0
+      FunLike.coe_zero, Pi.zero_apply] at h0
   have hgne : g ≠ 0 := by
     intro hc
     have h0 : g.coeff 0 = (0 : Polynomial (UT m K)).coeff 0 := by rw [hc]
     rw [hgdef, Polynomial.coeff_add, Polynomial.coeff_C_zero, Polynomial.coeff_monomial,
       Finsupp.single_apply, ite_eq_right (by norm_num), add_zero, AddMonoidAlgebra.coeff_zero,
-      Finsupp.coe_zero, Pi.zero_apply] at h0
+      FunLike.coe_zero, Pi.zero_apply] at h0
     have h1 : (1 : Matrix (Fin m) (Fin m) K) i1 i1 - e00.val i1 i1
         = (0 : Matrix (Fin m) (Fin m) K) i1 i1 :=
       congrFun (congrFun (congrArg Subtype.val h0) i1) i1

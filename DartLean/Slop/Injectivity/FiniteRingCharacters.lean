@@ -151,7 +151,7 @@ theorem baer_Dl : Module.Baer R (Dl R) := by
     { toFun := fun l => g l 1
       map_zero' := by rw [map_zero]; rfl
       map_add' := fun a b => by rw [map_add]; rfl }
-  obtain ⟨Ψ, hΨ⟩ := (Module.Baer.of_divisible Q).extension_property_addMonoidHom
+  obtain ⟨Ψ, hΨ⟩ := (Module.Baer.of_isDivisibleBy Q).extension_property_addMonoidHom
     (I.subtype.toAddMonoidHom) Subtype.val_injective ψ
   let g' : R →ₗ[R] Dl R :=
     { toFun := fun r => r • Dl.mk Ψ

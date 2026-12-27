@@ -64,11 +64,11 @@ theorem repr_prW (t : T) (v : α.Mono) :
       by_cases hv : v ∈ W1 l i₁
       · rw [ite_eq_left hv]
       · rw [ite_eq_right hv, LinearMap.zero_apply, Module.Basis.coord_apply,
-          Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right (fun h : u = v => hv (h ▸ hu))]
+          Module.Basis.repr_self, Finsupp.single_apply, ite_eq_right (fun h : v = u => hv (h.symm ▸ hu))]
     · rw [Set.indicator_of_notMem hu, map_zero]
       by_cases hv : v ∈ W1 l i₁
       · rw [ite_eq_left hv, Module.Basis.coord_apply, Module.Basis.repr_self,
-          Finsupp.single_apply, ite_eq_right (fun h : u = v => hu (h ▸ hv))]
+          Finsupp.single_apply, ite_eq_right (fun h : v = u => hu (h ▸ hv))]
       · rw [ite_eq_right hv, LinearMap.zero_apply]
   have := LinearMap.congr_fun h t
   simp only [LinearMap.comp_apply, Module.Basis.coord_apply] at this
@@ -88,12 +88,12 @@ theorem prW_eq_zero_iff (t : T) :
   constructor
   · intro h v hv hvW
     have := congrArg (fun z => S.bas.repr z v) h
-    simp only [repr_prW, Set.indicator_of_mem hvW, map_zero, Finsupp.coe_zero,
+    simp only [repr_prW, Set.indicator_of_mem hvW, map_zero, FunLike.coe_zero,
       Pi.zero_apply] at this
     exact (S.mem_supp.1 hv) this
   · intro h
     refine S.bas.repr.injective (Finsupp.ext fun v => ?_)
-    rw [repr_prW, map_zero, Finsupp.coe_zero, Pi.zero_apply]
+    rw [repr_prW, map_zero, FunLike.coe_zero, Pi.zero_apply]
     by_cases hvW : v ∈ W1 l i₁
     · rw [Set.indicator_of_mem hvW]
       by_contra hne
@@ -481,7 +481,7 @@ theorem projective_of_unitized (P : Submodule (S.alg (some l)) T) :
       have hylt : ∀ v ∈ S.supp y, v ∈ W1 l i₁ → S.code v < S.code w := by
         intro v hv hvW
         have hrep : S.bas.repr y v = S.bas.repr x v - cc * S.bas.repr (p wL) v := by
-          rw [hy, map_sub, map_smul, Finsupp.sub_apply, Finsupp.smul_apply, hqrepr v hvW,
+          rw [hy, map_sub, map_smul, sub_apply, smul_apply, hqrepr v hvW,
             smul_eq_mul]
         have hvw : v ≠ w := by
           rintro rfl

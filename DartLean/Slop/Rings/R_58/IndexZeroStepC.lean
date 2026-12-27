@@ -257,11 +257,11 @@ noncomputable def Φ : V →ₗ[k] (ℕ →₀ V) where
   toFun v := Finsupp.ofSupportFinite (fun i => cs.E i v) (cs.finite_support_vec hD v)
   map_add' v w := by
     ext i
-    rw [Finsupp.add_apply]
+    rw [add_apply]
     exact map_add (cs.E i) v w
   map_smul' c v := by
     ext i
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     exact map_smul (cs.E i) c v
 
 theorem Φ_apply (v : V) (i : ℕ) : cs.Φ hD v i = cs.E i v := rfl
@@ -393,12 +393,12 @@ theorem no_least : ∃ (y : Module.End k V) (G : ℕ → Module.End k V),
           rw [h0, map_zero]))
       map_add' := fun v w => by
         ext i
-        rw [Finsupp.add_apply]
+        rw [add_apply]
         change φ i (cs.E i (v + w)) = φ i (cs.E i v) + φ i (cs.E i w)
         rw [map_add, map_add]
       map_smul' := fun a v => by
         ext i
-        rw [Finsupp.smul_apply]
+        rw [smul_apply]
         change φ i (cs.E i (a • v)) = a • φ i (cs.E i v)
         rw [map_smul, map_smul] }
   set y : Module.End k V := Finsupp.linearCombination k (fun i => f (fib i)) ∘ₗ Ψ with hydef

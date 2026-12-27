@@ -81,14 +81,14 @@ theorem exists_zsmul_mahler_sum_approx (φ : C(ℤ_[p], ℤ_[p])) {ε : ℝ} (h�
   set B : ℤ_[p] := (∑ n ∈ s, PadicInt.mahlerTerm (c n) n) x with hB
   have hpt : ‖B - φ x‖ ≤ ε := by
     have h1 := ContinuousMap.norm_coe_le_norm ((∑ n ∈ s, PadicInt.mahlerTerm (c n) n) - φ) x
-    rw [ContinuousMap.sub_apply] at h1
+    rw [sub_apply] at h1
     rw [dist_eq_norm] at hs
     exact le_of_lt (lt_of_le_of_lt h1 hs)
   have hdiff : ‖A - B‖ ≤ ε := by
     have hrw : A - B = ∑ j ∈ s, ((a j : ℤ_[p]) - c j) * mahler j x := by
-      rw [hA, hB, ContinuousMap.sum_apply, ContinuousMap.sum_apply, ← Finset.sum_sub_distrib]
+      rw [hA, hB, sum_apply, sum_apply, ← Finset.sum_sub_distrib]
       refine Finset.sum_congr rfl fun j _ ↦ ?_
-      rw [PadicInt.mahlerTerm_apply, ContinuousMap.smul_apply, zsmul_eq_mul, smul_eq_mul, sub_mul,
+      rw [PadicInt.mahlerTerm_apply, smul_apply, zsmul_eq_mul, smul_eq_mul, sub_mul,
         mul_comm (mahler j x) (c j)]
     rw [hrw]
     refine norm_sum_le_of_forall_le_of_nonneg hε.le fun j _ ↦ ?_

@@ -155,7 +155,7 @@ theorem isNormalRingPred_polynomial (R : Type u) [CommRing R]
       IsDomain (Localization.AtPrime p) ∧ IsIntegrallyClosed (Localization.AtPrime p) := by
   intro p hp
   let q := p.comap (C : R →+* R[X])
-  have : q.IsPrime := comap_isPrime C p
+  have : q.IsPrime := Ideal.comap_isPrime p (C : R →+* R[X])
   obtain ⟨hdq, hicq⟩ := h q
   have _ : IsDomain (Localization.AtPrime q) := hdq
   have _ : IsIntegrallyClosed (Localization.AtPrime q) := hicq

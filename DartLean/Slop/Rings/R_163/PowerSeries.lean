@@ -480,7 +480,7 @@ lemma Phi163_mul_v163 (v : Var163) (r : R_163) :
 
 lemma actL163_apply (u : Let163) (v : V163) (T : List Let163) :
     actL163 u v T = ∑ w ∈ v.support, v w * act163 u w T := by
-  simp [actL163, Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.finsetSum_apply]
+  simp [actL163, Finsupp.linearCombination_apply, Finsupp.sum]
 
 lemma actL163_apply_eq_zero {u : Let163} {v : V163} {T : List Let163}
     (h : ∀ w, act163 u w T ≠ 0 → v w = 0) : actL163 u v T = 0 := by
@@ -507,27 +507,27 @@ lemma act163_a0_b0c (m : ℕ) (t w : List Let163) :
   | nil => simp
   | cons h t' =>
       by_cases hk : kill163 (LA163 0) h
-      · rw [act163_cons_of_kill _ hk, Finsupp.coe_zero, Pi.zero_apply, eq_comm, ite_eq_right_iff]
+      · rw [act163_cons_of_kill _ hk, FunLike.coe_zero, Pi.zero_apply, eq_comm, ite_eq_right_iff]
         rintro ⟨⟩
         exact absurd hk (not_kill163_g_g _ _)
       · rw [act163_cons_of_not_kill _ hk]
         rcases h with (j|j|j|j) | ⟨m', S⟩ | ⟨m', S⟩
         case g.d =>
-          simp only [corr163, Finsupp.coe_add, Finsupp.coe_finsetSum, Pi.add_apply, ne_eq,
+          simp only [corr163, FunLike.coe_add, FunLike.coe_sum, Pi.add_apply, ne_eq,
             List.cons.injEq, Let163.g.injEq, reduceCtorEq, false_and, and_self,
             not_false_eq_true, Finsupp.single_eq_of_ne, Finset.sum_apply, Finset.sum_const_zero,
             Finsupp.single_apply, Gen163.b.injEq, Gen163.c.injEq, Finset.sum_boole, zero_add,
             Gen163.d.injEq]
           split_ifs with hj
           · obtain ⟨rfl, rfl⟩ := hj
-            have : {x ∈ Finset.antidiagonal j | x.1 = 0 ∧ x.2 = j ∧ t' = t'} = {(0, j)} := by
+            have : {x ∈ Finset.antidiagonal j | 0 = x.1 ∧ j = x.2 ∧ t' = t'} = {(0, j)} := by
               ext ⟨a, b⟩
               simp only [Finset.mem_filter, Finset.mem_antidiagonal, Finset.mem_singleton,
                 Prod.mk.injEq, and_true]
               omega
             rw [this, Finset.card_singleton, Nat.cast_one]
           · rw [Finset.card_eq_zero.mpr, Nat.cast_zero]
-            refine Finset.filter_eq_empty_iff.mpr fun ⟨a, b⟩ hab ⟨ha, hb, ht⟩ => hj ⟨?_, ht⟩
+            refine Finset.filter_eq_empty_iff.mpr fun ⟨a, b⟩ hab ⟨ha, hb, ht⟩ => hj ⟨?_, ht.symm⟩
             rw [Finset.mem_antidiagonal] at hab
             simp only at ha hb
             omega
@@ -551,7 +551,7 @@ lemma act163_bn_bn {n : ℕ} (w : List Let163) (hw : ∀ h t, w = h :: t → ¬ 
   | nil => simp [Finsupp.single_apply]
   | cons h t' =>
       by_cases hk : kill163 (LB163 (n + 1)) h
-      · rw [act163_cons_of_kill _ hk, Finsupp.coe_zero, Pi.zero_apply, eq_comm, ite_eq_right_iff]
+      · rw [act163_cons_of_kill _ hk, FunLike.coe_zero, Pi.zero_apply, eq_comm, ite_eq_right_iff]
         rintro rfl; exact absurd hk (hw h t' rfl)
       · simp [act163_cons_of_not_kill _ hk, corr163_b_succ, Finsupp.single_apply, eq_comm]
 
@@ -675,7 +675,7 @@ theorem eq_zero_of_alpha163_beta163 {ζ : PowerSeries R_163} (ha : alpha163 * ζ
   have hD : ∀ N m t, Phi163 (PowerSeries.coeff N ζ) (LD163 m :: t) = 0 := by
     intro N m t
     have h1 := congrArg (· (LB163 0 :: LC163 m :: t)) (hE N)
-    simp only [Finsupp.finsetSum_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
+    simp only [sum_apply, FunLike.coe_zero, Pi.zero_apply] at h1
     rw [Finset.sum_eq_single (0, N)] at h1
     · rwa [actL163_apply_eq _ (act163_a0_b0c m t)] at h1
     · rintro ⟨i, j⟩ hij hne
@@ -698,7 +698,7 @@ theorem eq_zero_of_alpha163_beta163 {ζ : PowerSeries R_163} (ha : alpha163 * ζ
   have hwk : ∀ h t, w = h :: t → ¬ kill163 (LB163 n) h :=
     fun h t e hkill => hnB w hw ⟨h, t, e, hkill⟩
   have h1 := congrArg (· (LB163 n :: w)) (hF (n + k))
-  simp only [Finsupp.finsetSum_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
+  simp only [sum_apply, FunLike.coe_zero, Pi.zero_apply] at h1
   rw [Finset.sum_eq_single (n, k)] at h1
   · rw [actL163_apply_eq w (act163_bn_bn w hwk hn0)] at h1
     exact Finsupp.mem_support_iff.mp hw h1

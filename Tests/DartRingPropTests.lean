@@ -68,9 +68,7 @@ def notAPropName : SymmetricRingProperty where
 @[dart_property]
 def P_9005 : Nat := 5
 
--- A `sorry` reached through a definition from another module is rejected.
-/-- error: @[dart_property] declaration `DartLean.Tests.P_9006` contains `sorry` -/
-#guard_msgs in
+-- A `sorry` in a definition from another module is not seen here, only by `AxiomCheck`.
 @[dart_property]
 def P_9006 : RingProperty where
   toPred _R := importedSorryNat = importedSorryNat

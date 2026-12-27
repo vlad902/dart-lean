@@ -217,7 +217,7 @@ theorem relTrdeg_le_of_le_of_valuationRing [IsDomain V] [ValuationRing V] [Algeb
     rfl
   have hH0 : H = 0 := (injective_iff_map_eq_zero _).mp hindS H hH
   have hcoef : H.coeff i₀ = 1 := by
-    simp only [H, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq', hi₀,
+    simp only [H, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq, hi₀,
       ↓reduceIte, hc₀]
     exact Subtype.ext (by simp [ρ])
   have : Nontrivial C := Ideal.Quotient.nontrivial_iff.mpr h𝔮'.ne_top
@@ -296,13 +296,13 @@ theorem exists_prime_between_of_valuationRing [IsDomain V] [ValuationRing V]
   obtain ⟨rV, hrV, h0rV, hrV𝔮, hrVc⟩ : ∃ rV : Ideal V, rV.IsPrime ∧
       (⊥ : Ideal D').comap ψ ≤ rV ∧ rV ≤ 𝔮'.comap ψ ∧ rV.comap (algebraMap R V) = r := by
     by_cases h1 : r₀ ≤ (⊥ : Ideal D').comap ψ
-    · refine ⟨_, Ideal.comap_isPrime ψ ⊥, le_rfl, Ideal.comap_mono bot_le, ?_⟩
+    · refine ⟨_, Ideal.comap_isPrime (⊥ : Ideal D') ψ, le_rfl, Ideal.comap_mono bot_le, ?_⟩
       rw [h0R]
       refine le_antisymm hpr ?_
       rw [← hr₀c, ← h0R]
       exact Ideal.comap_mono h1
     by_cases h2 : 𝔮'.comap ψ ≤ r₀
-    · refine ⟨_, Ideal.comap_isPrime ψ 𝔮', Ideal.comap_mono bot_le, le_rfl, ?_⟩
+    · refine ⟨_, Ideal.comap_isPrime 𝔮' ψ, Ideal.comap_mono bot_le, le_rfl, ?_⟩
       rw [hQR]
       refine le_antisymm ?_ hrq
       rw [← hr₀c, ← hQR]
@@ -312,7 +312,7 @@ theorem exists_prime_between_of_valuationRing [IsDomain V] [ValuationRing V]
   have : IsDomain D' := inferInstance
   obtain ⟨Q'', hQ'', -, hQ''𝔮', hQ''c⟩ := UCPrufer.exists_prime_between (R := V) (A := D')
     (P := ⊥) (Q := 𝔮') bot_le (locallyChain_of_valuationRing' _) rV h0rV hrV𝔮
-  refine ⟨Q''.comap θ, Ideal.comap_isPrime θ Q'', ?_, ?_, ?_⟩
+  refine ⟨Q''.comap θ, Ideal.comap_isPrime Q'' θ, ?_, ?_, ?_⟩
   · exact hθ0.symm.le.trans (Ideal.comap_mono bot_le)
   · exact (Ideal.comap_mono hQ''𝔮').trans hθQ.le
   · rw [← hcomapR]

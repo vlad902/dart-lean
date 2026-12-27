@@ -507,7 +507,7 @@ theorem section_rank_le_of_le_span {A N : Type u} [Ring A] [AddCommGroup N] [Mod
     exact le_iSup L t' (Submodule.mem_map_of_mem hyt')
   have hcard : max ℵ₀ (#(Finset X)) ≤ max ℵ₀ (#X) := by
     cases finite_or_infinite X with
-    | inl h => exact max_le le_sup_left ((lt_aleph0_of_finite (Finset X)).le.trans le_sup_left)
+    | inl h => exact max_le le_sup_left ((mk_lt_aleph0 (Finset X)).le.trans le_sup_left)
     | inr h => rw [mk_finset_of_infinite]
   exact (rank_le_max_aleph0_of_finite_cover L hL htop).trans hcard
 

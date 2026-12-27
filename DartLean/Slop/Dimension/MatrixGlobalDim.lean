@@ -1,6 +1,7 @@
 module
 
 public import DartLean.Slop.Dimension.GlobalDimensionSymmetric
+public import TauCeti.RingTheory.Morita.GlobalDimension
 
 @[expose] public section
 

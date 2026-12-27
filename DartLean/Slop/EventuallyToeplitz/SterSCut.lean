@@ -177,7 +177,7 @@ theorem diag_mul_comm {c : A} (hc : ∀ b : A, c * b = b * c) (f : E A) :
     diag c * f = f * diag c := by
   have hd : ∀ v : W A, diag c v = MulOpposite.op c • v := fun v =>
     Finsupp.ext fun i => by
-      rw [diag_apply, Finsupp.smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, hc]
+      rw [diag_apply, smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, hc]
   refine LinearMap.ext fun v => ?_
   change diag c (f v) = f (diag c v)
   rw [hd, hd, map_smul]

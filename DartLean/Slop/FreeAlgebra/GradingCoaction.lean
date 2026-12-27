@@ -129,7 +129,7 @@ theorem IsHomog.pow {d : ℕ} {x : R} (hx : G.IsHomog d x) (m : ℕ) :
 theorem IsHomog.dg_eq_zero {d : ℕ} {x : R} (hx : G.IsHomog d x) {n : ℕ} (hn : n ≠ d) :
     G.dg n x = 0 := by
   rw [dg, hx, Polynomial.coeff_monomial, Finsupp.single_apply]
-  exact ite_eq_right_iff.mpr fun h => absurd h.symm hn
+  exact ite_eq_right_iff.mpr fun h => absurd h hn
 
 theorem IsHomog.dg_self {d : ℕ} {x : R} (hx : G.IsHomog d x) : G.dg d x = x := by
   rw [dg, hx, Polynomial.coeff_monomial, Finsupp.single_apply]

@@ -124,7 +124,7 @@ theorem eq_zero_of_sum_pow_eq_zero (ht : t ∉ G) (c : Fin p → k) (hc : ∀ j,
     · simp
     · intro b _ hb
       rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right_iff]
-      exact fun h => absurd (Fin.ext h) hb
+      exact fun h => absurd (Fin.ext h) (Ne.symm hb)
     · intro h; exact absurd (Finset.mem_univ j) h
   have haeval : (aeval t) q = 0 := by
     rw [hqdef, map_sum, ← hsum]

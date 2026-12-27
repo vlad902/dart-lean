@@ -105,8 +105,9 @@ theorem not_isFinProdSimple_of_P_9 {R : Type} [Ring R] [Nontrivial R] (h9 : P_9 
   let g : S default →+* A := f.comp (e.symm.toRingHom.comp (RingEquiv.piUnique S).symm.toRingHom)
   have hg : Function.Injective g := g.injective
   have hx : ∀ z, g (RingEquiv.piUnique S (e z)) = f z := fun z => by
-    simp only [g, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-      RingEquiv.symm_apply_apply]
+    simp only [g, RingHom.comp_apply]
+    change f (e.symm ((RingEquiv.piUnique S).symm ((RingEquiv.piUnique S) (e z)))) = f z
+    rw [(RingEquiv.piUnique S).symm_apply_apply, e.symm_apply_apply]
   refine hf fun x y hxy => e.injective ((RingEquiv.piUnique S).injective (hg ?_))
   rw [hx, hx, hxy]
 

@@ -79,7 +79,7 @@ noncomputable def ugen (i : ι) : MonoidAlgebra (ZMod 2) G := 1 + single (gen i)
 
 theorem coeff_mul_ugen (x : MonoidAlgebra (ZMod 2) G) (i : ι) (g : G) :
     (x * ugen gen i).coeff g = x.coeff g + x.coeff (g * (gen i)⁻¹) := by
-  rw [ugen, mul_add, mul_one, coeff_add, Finsupp.add_apply, coeff_mul_single_apply, mul_one]
+  rw [ugen, mul_add, mul_one, coeff_add, add_apply, coeff_mul_single_apply, mul_one]
 
 /-- The coefficient vector of a word `genWord (ugen gen) l`, computed by the recursion of
 `coeff_mul_ugen`. -/
@@ -92,7 +92,6 @@ theorem coeff_genWord [DecidableEq G] (l : List ι) (g : G) :
   induction l generalizing g with
   | nil =>
     simp only [genWord, cw, one_def, coeff_single, Finsupp.single_apply]
-    by_cases h : g = 1 <;> simp [h, eq_comm]
   | cons b l ih => rw [genWord, coeff_mul_ugen, ih, ih]; rfl
 
 theorem ugen_mem_augIdeal (i : ι) : ugen gen i ∈ augIdeal G := by
@@ -132,16 +131,16 @@ theorem augIdeal_le_span [Finite G] (hgen : ∀ g : G, ∃ l, gprod gen l = g) :
     exact single_add_one_mem gen l
   have hsum : x = ∑ g, x.coeff g • (single g 1 + 1 : MonoidAlgebra (ZMod 2) G) := by
     refine coeff_injective (Finsupp.ext fun h => ?_)
-    rw [coeff_sum, Finsupp.finsetSum_apply]
+    rw [coeff_sum, sum_apply]
     have hterm : ∀ i, (x.coeff i • (single i 1 + 1 : MonoidAlgebra (ZMod 2) G)).coeff h
-        = x.coeff i * (if i = h then 1 else 0) +
+        = x.coeff i * (if h = i then 1 else 0) +
           x.coeff i * (1 : MonoidAlgebra (ZMod 2) G).coeff h := by
       intro i
-      rw [coeff_smul, coeff_add, coeff_single, Finsupp.smul_apply, Finsupp.add_apply,
+      rw [coeff_smul, coeff_add, coeff_single, _root_.smul_apply, add_apply,
         Finsupp.single_apply, smul_eq_mul, mul_add]
     simp_rw [hterm]
     rw [Finset.sum_add_distrib]
-    have h1 : ∑ g, x.coeff g * (if g = h then 1 else 0) = x.coeff h := by simp
+    have h1 : ∑ g, x.coeff g * (if h = g then 1 else 0) = x.coeff h := by simp
     have h2 : ∑ g, x.coeff g * (1 : MonoidAlgebra (ZMod 2) G).coeff h
         = aug G x * (1 : MonoidAlgebra (ZMod 2) G).coeff h := by
       rw [← Finset.sum_mul, aug_apply, Finsupp.sum_fintype _ _ (fun _ => rfl)]

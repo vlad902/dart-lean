@@ -98,11 +98,11 @@ private theorem insertEnd_mem (b : Fin 2) : insertEnd b ∈ R_174Sub := by
     change entry (insertEnd b) (coordinate b k) j ≠ 0 at hj
     rw [entry_def, insertEnd_single, Finsupp.single_apply] at hj
     by_contra h
-    exact hj (ite_eq_right (fun he => h ((coordinate_injective b) he)))
+    exact hj (ite_eq_right (fun he => h ((coordinate_injective b) he).symm))
   · refine Set.finite_empty.subset fun j hj => ?_
     change entry (insertEnd b) i j ≠ 0 at hj
     rw [entry_def, insertEnd_single, Finsupp.single_apply] at hj
-    exact False.elim (hj (ite_eq_right (fun he => hi ⟨j, he⟩)))
+    exact False.elim (hj (ite_eq_right (fun he => hi ⟨j, he.symm⟩)))
 
 private noncomputable def insertCoord (b : Fin 2) : R_174 :=
   ⟨insertEnd b, insertEnd_mem b⟩

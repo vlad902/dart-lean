@@ -625,10 +625,10 @@ lemma eps_sec (v : V163) : eps163 (sec163 v) = v [] := by
   induction v using Finsupp.induction with
   | zero => simp
   | single_add w c v _ _ ih =>
-    rw [map_add, map_add, ih, Finsupp.add_apply, add_left_inj]
+    rw [map_add, map_add, ih, add_apply, add_left_inj]
     rw [← Finsupp.smul_single_one, map_smul, map_smul]
     change c • eps163 (sec163 (e163 w)) = (c • Finsupp.single w 1) []
-    rw [Finsupp.smul_apply]
+    rw [smul_apply]
     rw [sec163_e163]
     cases w with
     | nil => simp [word163_nil]

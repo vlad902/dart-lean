@@ -36,13 +36,13 @@ theorem repr_mem_of_mem_mul {I : Ideal R} [I.IsTwoSided] {ι : Type*} (b : Modul
   induction hx using Submodule.mul_induction_on' with
   | mem_mul_mem a ha c hc =>
     have : (⟨a * c, hxI⟩ : I) = a • (⟨c, hc⟩ : I) := rfl
-    rw [this, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [this, map_smul, smul_apply, smul_eq_mul]
     exact Ideal.mul_mem_right _ _ ha
   | add y hy z hz ihy ihz =>
     have hyI : y ∈ I := Ideal.mul_le_left hy
     have hzI : z ∈ I := Ideal.mul_le_left hz
     have : (⟨y + z, hxI⟩ : I) = ⟨y, hyI⟩ + ⟨z, hzI⟩ := rfl
-    rw [this, map_add, Finsupp.add_apply]
+    rw [this, map_add, add_apply]
     exact I.add_mem (ihy hyI) (ihz hzI)
 
 /-- A two-sided ideal that is free as a left module and idempotent (`I ≤ I * I`) is

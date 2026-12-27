@@ -725,14 +725,14 @@ theorem realValuationOfEmbedding_restrict_dense [MulArchimedean V.ValueGroup]
     have hu0 : 0 < ((u⁻¹ : V.ValueGroupˣ) : V.ValueGroup) :=
       pos_iff_ne_zero.mpr (Units.ne_zero _)
     have hu1 : ((u⁻¹ : V.ValueGroupˣ) : V.ValueGroup) < 1 :=
-      (Units.val_lt_val).mpr ((inv_lt_one').mpr hu)
+      (Units.val_lt_val).mpr ((inv_lt_one).mpr hu)
     obtain ⟨r, hrm, hr⟩ := hdense _ hu0 hu1
     have hfr : (f r : K) ≠ 0 := (Valuation.pos_iff V.valuation).mp (hu0.trans hr)
     have hr0 : r ≠ 0 := fun h => hfr (by simp [h])
     refine ⟨r, hr0, (w.pos_iff hr0).mpr hrm, ?_⟩
     rw [hw r hr0, (strictMono_embedding V e he).lt_iff_lt]
     change (valueUnit V (f r : K) hfr)⁻¹ < u
-    rw [inv_lt']
+    rw [inv_lt]
     exact (Units.val_lt_val).mp hr
   obtain ⟨a, ha, ha0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hm
   have hG : G ≠ ⊥ := by

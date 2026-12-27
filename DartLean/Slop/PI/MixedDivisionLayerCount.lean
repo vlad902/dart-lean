@@ -404,7 +404,7 @@ theorem false_of_finite_center [Module.Finite (Subring.center K) K] [Module.Fini
   have hT : #T ≤ κ := by
     refine mk_range_le.trans ?_
     simp only [mk_prod, lift_id]
-    have hι : #ι ≤ κ := (lt_aleph0_of_finite ι).le.trans hκ
+    have hι : #ι ≤ κ := (mk_lt_aleph0 ι).le.trans hκ
     calc #G * (#ι * #I) ≤ κ * (κ * κ) := mul_le_mul' hGr (mul_le_mul' hι hI)
       _ = κ := by rw [mul_eq_self hκ, mul_eq_self hκ]
   have hrank : Module.rank Kᵐᵒᵖ (L →ₗ[K] K) ≤ κ := by

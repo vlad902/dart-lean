@@ -82,7 +82,7 @@ theorem le_lval {p : Lau R} {c : WithTop ℤ} (h : ∀ i, c ≤ v (p.coeff i) + 
 
 theorem min_le_lval_add (p q : Lau R) : min (lval v p) (lval v q) ≤ lval v (p + q) :=
   le_lval v fun i => by
-    rw [coeff_add, Finsupp.add_apply]
+    rw [coeff_add, add_apply]
     calc min (lval v p) (lval v q) ≤ min (v (p.coeff i) + i) (v (q.coeff i) + i) :=
           min_le_min (lval_le v p i) (lval_le v q i)
       _ = min (v (p.coeff i)) (v (q.coeff i)) + i := min_add_add_right _ _ _

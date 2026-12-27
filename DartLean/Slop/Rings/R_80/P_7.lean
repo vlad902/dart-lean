@@ -58,7 +58,7 @@ theorem apply_eq_zero_of_closure {f : E_80 prm} (hf : f ∈ sub prm) (W : Submod
     obtain ⟨n, hn⟩ := readsBelow_of_finset prm (l := l) Si hSi
     exact hx n l (fun w hw => by simp [l, hW w hw]) hn
   · let l : (X_80 prm) →ₗ[F_80 prm] F_80 prm :=
-      (Finsupp.lapply k).comp ((LinearMap.snd _ _ _).comp (f.comp (LinearMap.inl _ _ _)))
+      (FunLike.evalLinearMap (F_80 prm) (Y_80 prm) k).comp ((LinearMap.snd _ _ _).comp (f.comp (LinearMap.inl _ _ _)))
     obtain ⟨n, hn⟩ := readsBelow_of_finset prm (l := l) S (fun u hu => by simp [l, hS u hu])
     exact hx n l (fun w hw => by simp [l, hW w hw]) hn
 

@@ -169,7 +169,7 @@ noncomputable def infinityParameter : infinityChartAlgebra ε c hc₁ :=
     change (T (-1) : LaurentPolynomial A) ∈ supported A (Set.Iic 0)
     rw [mem_supported]
     intro k hk
-    have hn : (-1 : ℤ) ≠ k := fun h => hk (h ▸ by decide)
+    have hn : k ≠ (-1 : ℤ) := fun h => hk (h ▸ by decide)
     rw [T_apply, ite_eq_right hn]⟩
 
 theorem infinityParameter_pow_val (m : ℕ) :
@@ -315,7 +315,7 @@ theorem isUnit_infinityParameter_of_section_constant
     have hT : (T (1 : ℤ) : LaurentPolynomial A) ∈ supported A (Set.Iic 1) := by
       rw [mem_supported]
       intro k hk
-      exact (T_apply k 1).trans (ite_eq_right (fun he => hk (Set.mem_Iic.mpr he.ge)))
+      exact (T_apply k 1).trans (ite_eq_right (fun he => hk (Set.mem_Iic.mpr he.le)))
     exact mul_mem_supported_Iic hT hp
   let v : V := ⟨algebraMap (LaurentPolynomial A) B (T 1 * p), by
     change (T 1 * p, 0) ∈ infinityChart A 0

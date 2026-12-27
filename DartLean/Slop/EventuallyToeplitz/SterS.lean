@@ -79,7 +79,7 @@ theorem entry_def (f : E A) (i j : ℕ) : entry f i j = f (e j) i := rfl
 @[simp] theorem entry_zero (i j : ℕ) : entry (0 : E A) i j = 0 := rfl
 
 theorem entry_one (i j : ℕ) : entry (1 : E A) i j = if j = i then 1 else 0 := by
-  simp [entry, e, Finsupp.single_apply]
+  simp [entry, e, Finsupp.single_apply, eq_comm]
 
 /-- Expanding `v` over the basis: `v = ∑ⱼ eⱼ · vⱼ`. -/
 theorem sum_smul_e (v : W A) : (v.sum fun j c => (MulOpposite.op c) • e j) = v := by
@@ -89,7 +89,7 @@ theorem sum_smul_e (v : W A) : (v.sum fun j c => (MulOpposite.op c) • e j) = v
 theorem apply_eq_sum (f : E A) (v : W A) (i : ℕ) :
     f v i = ∑ j ∈ v.support, entry f i j * v j := by
   conv_lhs => rw [← sum_smul_e v]
-  rw [map_finsuppSum, Finsupp.sum, Finsupp.finsetSum_apply]
+  rw [map_finsuppSum, Finsupp.sum, sum_apply]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [map_smul]
   rfl
@@ -424,7 +424,7 @@ noncomputable def diagHom : A →+* E A where
 @[simp] theorem diagHom_apply (a : A) : (diagHom : A →+* E A) a = diag a := rfl
 
 theorem entry_diag (a : A) (i j : ℕ) : entry (diag a) i j = if j = i then a else 0 := by
-  simp [entry, e, Finsupp.single_apply]
+  simp [entry, e, Finsupp.single_apply, eq_comm]
 
 /-- `x` has only finitely many nonzero entries: all of them sit inside `S × S`. -/
 def FinEntries (x : E A) : Prop :=
@@ -485,7 +485,7 @@ theorem FinEntries.mul_diag (a : A) {x : E A} (hx : FinEntries x) : FinEntries (
   · change x (diag a (e j)) = 0
     rw [hkey j, h1 j hj, smul_zero]
   · change x (diag a (e j)) i = 0
-    rw [hkey j, Finsupp.smul_apply, h2 j i hi]
+    rw [hkey j, smul_apply, h2 j i hi]
     simp
 
 end SterS

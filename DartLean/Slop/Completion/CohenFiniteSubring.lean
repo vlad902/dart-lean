@@ -223,7 +223,7 @@ theorem isHausdorff_of_map_le {Λ R : Type u} [CommRing Λ] [CommRing R] [Algebr
     refine Submodule.smul_le.2 fun a ha x _ ↦ ?_
     have hmap : Ideal.map (algebraMap Λ R) (I ^ n) ≤ J ^ n := by
       rw [Ideal.map_pow]
-      exact pow_le_pow_left' h n
+      exact pow_le_pow_left h n
     have hmem : algebraMap Λ R a ∈ J ^ n := hmap (Ideal.mem_map_of_mem _ ha)
     have hsm : a • x = (algebraMap Λ R a) • x := (algebraMap_smul R a x).symm
     rw [Submodule.restrictScalars_mem, hsm]

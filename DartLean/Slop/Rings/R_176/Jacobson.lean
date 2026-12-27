@@ -132,8 +132,8 @@ theorem geomCol_eq (_hu : StrictUpper u) (j : ℕ) :
 
 theorem geomCol_apply_eq_zero (hu : StrictUpper u) {i j : ℕ} (hij : j ≤ i) (hne : i ≠ j) :
     geomCol u j i = 0 := by
-  rw [geomCol_eq hu, Finsupp.add_apply, Finsupp.single_apply, ite_eq_right (fun hc => hne hc.symm),
-    zero_add, Finsupp.finsetSum_apply]
+  rw [geomCol_eq hu, add_apply, Finsupp.single_apply, ite_eq_right hne,
+    zero_add, sum_apply]
   refine Finset.sum_eq_zero fun n _ => ?_
   have h1 : SuppBelow (u (Finsupp.single j (1 : ℚ))) j :=
     SuppBelow.apply_succ hu (suppBelow_single j 1)
@@ -144,7 +144,7 @@ theorem geomCol_apply_eq_zero (hu : StrictUpper u) {i j : ℕ} (hij : j ≤ i) (
 
 /-- The diagonal entry of the geometric series is `1`. -/
 theorem geomCol_diag (hu : StrictUpper u) (j : ℕ) : geomCol u j j = 1 := by
-  rw [geomCol_eq hu, Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.finsetSum_apply]
+  rw [geomCol_eq hu, add_apply, Finsupp.single_eq_same, sum_apply]
   have hz : ∀ n ∈ Finset.range j, (u ^ (n + 1)) (Finsupp.single j (1 : ℚ)) j = 0 := by
     intro n _
     have h1 : SuppBelow (u (Finsupp.single j (1 : ℚ))) j :=
@@ -167,8 +167,12 @@ theorem strictUpper_one_sub_geom (hu : StrictUpper u) : StrictUpper (1 - geom u)
   intro i k hki
   have h1 : entry (1 - geom u : Module.End ℚ (ℕ →₀ ℚ)) i k
       = (if k = i then (1 : ℚ) else 0) - geomCol u k i := by
-    rw [entry_def, LinearMap.sub_apply, Finsupp.sub_apply, one_apply_eq_self,
+    rw [entry_def, LinearMap.sub_apply, sub_apply, one_apply_eq_self,
       Finsupp.single_apply, ← entry_geom hu, entry_def]
+    by_cases h : i = k
+    · subst h; simp
+    · have h' : k ≠ i := fun hc => h hc.symm
+      simp [h, h']
   rw [h1]
   by_cases h : k = i
   · subst h
@@ -213,7 +217,7 @@ theorem strictUpper_of_mem_ker {x : R_176} (hx : x ∈ RingHom.ker diagHom) :
     exact mem_ker_diagHom_iff.mp hx k
 
 theorem entry_neg (f : Module.End ℚ (ℕ →₀ ℚ)) (i j : ℕ) : entry (-f) i j = -entry f i j := by
-  rw [entry_def, entry_def, LinearMap.neg_apply, Finsupp.neg_apply]
+  rw [entry_def, entry_def, LinearMap.neg_apply, neg_apply]
 
 theorem isUnit_one_add_mul_of_mem_ker {x : R_176} (hx : x ∈ RingHom.ker diagHom) (y : R_176) :
     IsUnit (1 + y * x) := by

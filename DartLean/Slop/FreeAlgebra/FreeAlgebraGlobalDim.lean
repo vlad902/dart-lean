@@ -438,7 +438,7 @@ theorem sv_append (x : X) (L : List X) (m : M) :
   | nil =>
     simp [sv, FreeMonoid.ofList_nil]
   | cons a L ih =>
-    simp only [sv, List.cons_append, AddMonoidHom.add_apply, AddMonoidHom.comp_apply,
+    simp only [sv, List.cons_append, add_apply, AddMonoidHom.comp_apply,
       sgHom_apply, Finsupp.singleAddHom_apply, smulHom_apply]
     rw [ih, smul_add, ι_smul_sg, FreeMonoid.ofList_append, FreeMonoid.ofList_singleton, map_mul,
       wd_of, mul_smul, FreeMonoid.ofList_cons]

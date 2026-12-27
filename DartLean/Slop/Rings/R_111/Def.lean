@@ -226,24 +226,28 @@ theorem φ_y (prm : Param.{u}) :
   simp
 
 theorem φ_injective (prm : Param.{u}) : Function.Injective (φ prm) := by
-  rw [RingHom.injective_iff_ker_eq_bot, eq_bot_iff]
-  intro z hz
-  rw [RingHom.mem_ker] at hz
-  rw [Ideal.mem_bot]
+  intro z w hzw
   obtain ⟨⟨a, b⟩, rfl⟩ := IsLocalization.mk'_surjective (den prm) z
-  have h0 : (φ prm (IsLocalization.mk' (Aalg prm) a b) : RatFunc (F prm)) = 0 := by
-    rw [hz]; rfl
-  rw [φ_val, φ₀_mk'] at h0
-  have hsu : Cmap prm (ψ prm (b : Polynomial (F prm))) ≠ 0 := fun h =>
-    ψ_ne_zero_of_mem_den prm b.property (Cmap_injective prm (by rw [h, map_zero]))
-  have ha0 : Cmap prm (ψ prm a) = 0 := by
-    rcases mul_eq_zero.mp h0 with h | h
-    · exact h
-    · exact absurd (inv_eq_zero.mp h) hsu
-  have ha : a = 0 :=
-    ψ_injective prm (by rw [map_zero]; exact Cmap_injective prm (by rw [map_zero]; exact ha0))
-  rw [ha]
-  simp
+  obtain ⟨⟨a', b'⟩, rfl⟩ := IsLocalization.mk'_surjective (den prm) w
+  let D : Polynomial (F prm) →+* RatFunc (F prm) := (Cmap prm).comp (ψ prm)
+  have hDinj : Function.Injective D := (Cmap_injective prm).comp (ψ_injective prm)
+  have hDb : D b ≠ 0 := by
+    intro h
+    exact ψ_ne_zero_of_mem_den prm b.property (Cmap_injective prm (by simpa [D] using h))
+  have hDb' : D b' ≠ 0 := by
+    intro h
+    exact ψ_ne_zero_of_mem_den prm b'.property (Cmap_injective prm (by simpa [D] using h))
+  have h0 : D a * (D b)⁻¹ = D a' * (D b')⁻¹ := by
+    have := congrArg Subtype.val hzw
+    rw [φ_val, φ_val, φ₀_mk', φ₀_mk'] at this
+    exact this
+  have hcross : a * b' = a' * b := by
+    apply hDinj
+    rw [map_mul, map_mul]
+    field_simp [hDb, hDb'] at h0
+    simpa [mul_comm] using h0
+  rw [IsLocalization.mk'_eq_iff_eq']
+  rw [hcross]
 
 end R_111
 

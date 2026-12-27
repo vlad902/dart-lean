@@ -87,7 +87,7 @@ theorem nonempty_socleEquiv_of_generator {x : R}
   have hrangef : LinearMap.range f = Ring.socle R := by
     rw [← hspan]
     ext b
-    simp [hf, LinearMap.mem_range, LinearMap.toSpanSingleton_apply, smul_eq_mul,
+    simp [hf, LinearMap.toSpanSingleton_apply, smul_eq_mul,
       Ideal.mem_span_singleton', eq_comm]
   exact ⟨(hkerf ▸ (LinearMap.quotKerEquivRange f).trans (LinearEquiv.ofEq _ _ hrangef)).symm⟩
 

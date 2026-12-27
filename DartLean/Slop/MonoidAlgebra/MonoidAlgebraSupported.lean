@@ -109,7 +109,7 @@ theorem constCoeff_apply (f : AddMonoidAlgebra R M) : constCoeff R f = f.coeff 0
 @[simp]
 theorem constCoeff_single [DecidableEq M] (m : M) (r : R) :
     constCoeff R (AddMonoidAlgebra.single m r) = if m = 0 then r else 0 := by
-  simp [constCoeff_apply, AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
+  simp [constCoeff_apply, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, eq_comm]
 
 end ConstCoeff
 

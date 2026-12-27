@@ -12,7 +12,8 @@ public meta section
 
 Home for the `@[dart_property]`, `@[dart_ring_theorem]`, `@[dart_metaproperty]`,
 `@[dart_ring]`, `@[dart_ring_property]` and `@[dart_ring_fact]` attributes. Each attribute
-marks a declaration as a checked, exportable DART entry: named per DART's convention, and transitively sorry-free.
+marks a declaration as a checked, exportable DART entry: named per DART's convention, and sorry-free
+(checked within its own file here, and transitively by `lake build AxiomCheck`).
 Successfully-tagged declarations are recorded in a persistent environment extension, for later use
 by an export script that dumps the collected data to JSON.
 
@@ -23,9 +24,13 @@ namespace DartLean
 
 open Lean Meta
 
+/-- Throws if `declName` uses `sorry` or a non-standard axiom, as far as this file can tell. This is
+only early feedback: under the module system the proofs of imported theorems aren't loaded, so
+imported declarations other than axioms are not inspected. `lake build AxiomCheck` checks everything
+the tagged declarations depend on. -/
 def ensureDartAttrSorryFree {m : Type → Type} [Monad m] [MonadEnv m] [MonadError m]
     (attrTag : String) (declName : Name) : m Unit := do
-  let axioms ← collectAxioms declName
+  let { axioms, .. } ← collectAxiomsCore declName (localOnly := true)
   for ax in axioms do
     unless [``propext, ``Classical.choice, ``Quot.sound].contains ax do
       if ax == ``sorryAx then
@@ -637,8 +642,8 @@ initialize dartRingTheoremAttr : Unit ←
       let info ← getConstInfo declName
       -- Accepts `.axiomInfo` as well as `.thmInfo`: in a `module`-header file, a `public`
       -- theorem is exported as an `axiomInfo` placeholder carrying just its type. That doesn't
-      -- hinder `ensureDartAttrSorryFree`: `collectAxioms` reads the kernel environment, which keeps
-      -- the real proof, and uses precomputed axiom lists for imported declarations.
+      -- hinder `ensureDartAttrSorryFree`: `collectAxiomsCore` reads the kernel environment, which
+      -- keeps the real proof.
       unless info matches .thmInfo _ | .axiomInfo _ do
         throwError "@[dart_ring_theorem] may only be applied to a `theorem`, `{declName}` is not \
           one"

@@ -177,8 +177,9 @@ theorem coeff_listSum_dg (L : List S4) (h : S4) :
   induction L with
   | nil => simp
   | cons g L ih =>
-    rw [List.map_cons, List.sum_cons, MonoidAlgebra.coeff_add, Finsupp.add_apply, ih, dg,
+    rw [List.map_cons, List.sum_cons, MonoidAlgebra.coeff_add, add_apply, ih, dg,
       MonoidAlgebra.coeff_single, Finsupp.single_apply, List.map_cons, List.sum_cons]
+    by_cases hg : h = g <;> simp [hg, eq_comm]
 
 theorem N_coeff_table : ∀ i j : Fin 6,
     (V4l.map fun v => if v * tau j = tau i then (1 : ZMod 2) else 0).sum =
@@ -190,7 +191,7 @@ theorem N_coeff (i j : Fin 6) : (N j).coeff (tau i) = if j = i then 1 else 0 := 
   exact N_coeff_table i j
 
 theorem Nv_coeff (d : Fin 6 → ZMod 2) (i : Fin 6) : (Nv d).coeff (tau i) = d i := by
-  rw [Nv, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  rw [Nv, MonoidAlgebra.coeff_sum, sum_apply]
   calc _ = ∑ j, (if j = i then d j else 0) := Finset.sum_congr rfl fun j _ => by
           rw [MonoidAlgebra.coeff_smul_apply, N_coeff, smul_eq_mul, mul_ite, mul_one, mul_zero]
     _ = d i := by simp
@@ -218,7 +219,7 @@ theorem eq_Nv_of_mem_socle {x : R_157} (hx : x ∈ Ring.socle R_157) :
   have hyv : ∀ v ∈ V4l, dg v * y = y := fun v hv => by
     rw [hy, mul_sub, dg_mul_eq_of_mem_socle hx v hv, dg_mul_Nv, actV_V4 hv]
   have hy0 : ∀ i, y.coeff (tau i) = 0 := fun i => by
-    rw [hy, MonoidAlgebra.coeff_sub, Finsupp.sub_apply, Nv_coeff, sub_self]
+    rw [hy, MonoidAlgebra.coeff_sub, sub_apply, Nv_coeff, sub_self]
   have : y = 0 := GroupAlgebraFun.ext_coeff fun g => by
     obtain ⟨i, v, hv, rfl⟩ := exists_right g
     have h := congrArg (fun z : R_157 => z.coeff (v * tau i)) (hyv v hv)

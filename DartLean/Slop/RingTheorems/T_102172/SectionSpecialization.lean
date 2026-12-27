@@ -565,8 +565,12 @@ noncomputable abbrev mono (j : ℤ) (a : A) : LaurentPolynomial A :=
   AddMonoidAlgebra.single j a
 
 private theorem mono_coeff (j k : ℤ) (x : A) :
-    (mono j x).coeff k = if j = k then x else 0 :=
-  Finsupp.single_apply
+    (mono j x).coeff k = if j = k then x else 0 := by
+  change (Finsupp.single j x : ℤ →₀ A) k = _
+  rw [Finsupp.single_apply]
+  by_cases h : j = k
+  · simp [h]
+  · simp [h, Ne.symm h]
 
 private theorem mono_mem {U : Set ℤ} {j : ℤ} (hj : j ∈ U) (x : A) :
     mono j x ∈ supported A U := by
@@ -586,7 +590,7 @@ theorem pencilPolynomial_coeff_zero (cuts : List A) (a b : A) {n : ℕ} (hn : cu
   have hn0 : (n : ℤ) ≠ 0 := by omega
   have hi (i : Fin cuts.length) : (i.val + 1 : ℤ) ≠ 0 := by omega
   simp only [pencilPolynomial, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
-    Finsupp.add_apply, Finsupp.finsetSum_apply, mono_coeff,
+    add_apply, sum_apply, mono_coeff,
     ite_true, hn0, hi, ite_false, Finset.sum_const_zero, add_zero]
 
 theorem pencilPolynomial_coeff_top (cuts : List A) (a b : A) {n : ℕ} (hn : cuts.length < n) :
@@ -594,7 +598,7 @@ theorem pencilPolynomial_coeff_top (cuts : List A) (a b : A) {n : ℕ} (hn : cut
   have hn0 : (0 : ℤ) ≠ n := by omega
   have hi (i : Fin cuts.length) : (i.val + 1 : ℤ) ≠ n := by omega
   simp only [pencilPolynomial, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
-    Finsupp.add_apply, Finsupp.finsetSum_apply, mono_coeff,
+    add_apply, sum_apply, mono_coeff,
     ite_true, hn0, hi, ite_false, Finset.sum_const_zero, add_zero, zero_add]
 
 theorem pencilPolynomial_coeff_cut (cuts : List A) (a b : A) {n : ℕ} (hn : cuts.length < n)
@@ -603,7 +607,7 @@ theorem pencilPolynomial_coeff_cut (cuts : List A) (a b : A) {n : ℕ} (hn : cut
   have hi₀ : (0 : ℤ) ≠ i.val + 1 := by omega
   have hi₁ : (n : ℤ) ≠ i.val + 1 := by omega
   simp only [pencilPolynomial, AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_sum,
-    Finsupp.add_apply, Finsupp.finsetSum_apply, mono_coeff,
+    add_apply, sum_apply, mono_coeff,
     hi₀, hi₁, ite_false, zero_add]
   rw [Finset.sum_eq_single i]
   · rw [ite_eq_left rfl]
@@ -645,7 +649,7 @@ private noncomputable def pencilRelationTail (cuts : List A) (u : Fin cuts.lengt
 
 private theorem pencilRelationTail_coeff_left (cuts : List A) (u : Fin cuts.length → A) :
     (pencilRelationTail cuts u).coeff (-1) = 0 := by
-  simp only [pencilRelationTail, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  simp only [pencilRelationTail, AddMonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro i _
   have hi : (-1 - (i.val + 1 : ℤ)) ≠ -1 := by omega
@@ -654,7 +658,7 @@ private theorem pencilRelationTail_coeff_left (cuts : List A) (u : Fin cuts.leng
 private theorem pencilRelationTail_coeff_right (cuts : List A) (u : Fin cuts.length → A)
     {n : ℕ} (hn : cuts.length < n) :
     (pencilRelationTail cuts u).coeff (-1 - n) = 0 := by
-  simp only [pencilRelationTail, AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply]
+  simp only [pencilRelationTail, AddMonoidAlgebra.coeff_sum, sum_apply]
   apply Finset.sum_eq_zero
   intro i _
   have hi : (-1 - (i.val + 1 : ℤ)) ≠ -1 - n := by omega
@@ -680,7 +684,7 @@ theorem exists_pencilRow_relation (cuts : List A) (a b x z : A) {n : ℕ} (hn : 
   refine ⟨⟨(0, r), ⟨zero_mem _, hr⟩⟩, ?_, ?_, ?_⟩
   · simp only [coefficientRow_apply, zero_mul, zero_add]
     simp only [r, pencilRelationTail, mul_add, Finset.mul_sum, AddMonoidAlgebra.coeff_add,
-      AddMonoidAlgebra.coeff_sum, Finsupp.add_apply, Finsupp.finsetSum_apply,
+      AddMonoidAlgebra.coeff_sum, add_apply, sum_apply,
       AddMonoidAlgebra.coeff_mul_single_apply]
     have hn' : (-1 : ℤ) + -(-1 - (n : ℤ)) = n := by omega
     simp only [neg_neg, show (-1 : ℤ) + 1 = 0 by decide, hn', pencilPolynomial_coeff_zero cuts a b hn,
@@ -691,11 +695,11 @@ theorem exists_pencilRow_relation (cuts : List A) (a b x z : A) {n : ℕ} (hn : 
       Finset.sum_neg_distrib]
     exact add_neg_eq_zero.mpr (hu.symm.trans (Finset.sum_congr rfl fun i _ => mul_comm _ _))
   · have hn0 : (-1 - (n : ℤ)) ≠ -1 := by omega
-    simp only [r, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+    simp only [r, AddMonoidAlgebra.coeff_add, add_apply,
       mono_coeff, eq_self, ite_true, ite_eq_right hn0,
       pencilRelationTail_coeff_left, add_zero]
   · have hn0 : (-1 : ℤ) ≠ -1 - n := by omega
-    simp only [r, AddMonoidAlgebra.coeff_add, Finsupp.add_apply,
+    simp only [r, AddMonoidAlgebra.coeff_add, add_apply,
       mono_coeff, eq_self, ite_true, ite_eq_right hn0,
       pencilRelationTail_coeff_right cuts _ hn, zero_add, add_zero, neg_neg]
 
@@ -797,7 +801,7 @@ theorem pencilPairCoordinates_is_relation (f : A →+* B)
   have hh : s.h = mono 0 (f a) + mono n (-f b) := map_pencilPolynomial f cuts a b n hf
   change coefficientRow s.g s.h z = 0 at he
   rw [coefficientRow_apply, hg, hh, zero_mul, zero_add, add_mul, AddMonoidAlgebra.coeff_add,
-    Finsupp.add_apply] at he
+    add_apply] at he
   have h₀ : (mono 0 (f a) * z.2).coeff (-1) = f a * z.2.coeff (-1) :=
     AddMonoidAlgebra.coeff_single_zero_mul z.2 (f a) (-1)
   have h₁ : (mono n (-f b) * z.2).coeff (-1) = (-f b) * z.2.coeff (-1 - n) := by

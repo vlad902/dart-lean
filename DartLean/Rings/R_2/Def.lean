@@ -1,7 +1,6 @@
 module
 
 public import DartLean.Attributes
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Data.Rat.Cast.Order
 public import Mathlib.Tactic.ContinuousFunctionalCalculus
 public import Mathlib.Tactic.NormNum.Abs

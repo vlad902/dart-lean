@@ -262,7 +262,7 @@ omit [IsLocalRing R] [IsNoetherianRing R] in
 theorem sum_smul_derivation_apply (w : Fin n → R) (x : R) :
     (∑ i, w i • δ i) x = ∑ i, w i * δ i x := by
   have h : ⇑(∑ i, w i • δ i) = ∑ i, ⇑(w i • δ i) :=
-    map_sum (FunLike.coeAddMonoidHom (Derivation ℤ R R) R (fun _ => R)) _ _
+    map_sum (FunLike.coeAddMonoidHom (Derivation ℤ R R)) _ _
   rw [h, Finset.sum_apply]
   simp
 
@@ -480,9 +480,6 @@ theorem exists_jacobian_data_of_derivations
       simpa using this
     simp only [lam, LinearMap.comp_apply, h1, Module.Basis.coord_apply, Module.Basis.repr_self,
       Finsupp.single_apply]
-    rcases eq_or_ne a b with rfl | h
-    · simp
-    · simp [h, Ne.symm h]
   let Lam : Fin s → Fin m → FractionRing (R ⧸ P) := fun a j ↦ lam a (Pi.single j 1)
   have hLam : ∀ a v, lam a v = ∑ j, v j * Lam a j := by
     intro a v

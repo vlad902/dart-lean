@@ -142,9 +142,9 @@ theorem single_smul (u : FreeMonoid L) (m : V) :
 theorem smul_apply (t : S) (m : V) (β : B) :
     (t • m) β = ∑ u ∈ t.coeff.support, t.coeff u * wact (FreeMonoid.toList u) m β := by
   rw [smul_def, φ, MonoidAlgebra.lift_apply, Finsupp.sum, LinearMap.sum_apply,
-    Finsupp.finsetSum_apply]
+    _root_.sum_apply]
   refine Finset.sum_congr rfl fun u _ => ?_
-  rw [LinearMap.smul_apply, Finsupp.smul_apply, smul_eq_mul, act_eq_wact]
+  rw [LinearMap.smul_apply, _root_.smul_apply, smul_eq_mul, act_eq_wact]
 
 /-! ### Supports -/
 
@@ -240,9 +240,9 @@ theorem wact_apply_eq_sum (l : List L) (m : V) (β : B) :
     wact l m β = ∑ b ∈ m.support, m b * wact l (Finsupp.single b 1) β := by
   classical
   conv_lhs => rw [← Finsupp.sum_single m]
-  rw [Finsupp.sum, map_sum, Finsupp.finsetSum_apply]
+  rw [Finsupp.sum, map_sum, _root_.sum_apply]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [← Finsupp.smul_single_one, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [← Finsupp.smul_single_one, map_smul, _root_.smul_apply, smul_eq_mul]
 
 /-! ### The degree argument on the tail part -/
 
@@ -272,13 +272,13 @@ theorem smul_apply_long (t : S) (m : V) {u : FreeMonoid L} (hu : u ∈ t.coeff.s
     · rw [wact_tail _ _ hw', Finsupp.single_apply]
       have hw'l : w'.length ≤ w.length := hbmax _ hb'
       by_cases h : (k, FreeMonoid.toList u' ++ w') = (i, FreeMonoid.toList u ++ w)
-      · rw [ite_eq_left h]
+      · rw [ite_eq_left h.symm]
         obtain ⟨h1, h2⟩ := Prod.mk.inj h
         have hlen := congrArg List.length h2
         simp only [List.length_append] at hlen
         obtain ⟨h3, h4⟩ := List.append_inj h2 (by omega)
         rw [ite_eq_left ⟨FreeMonoid.ext h3, by rw [h1, h4]⟩]
-      · rw [ite_eq_right h, ite_eq_right]
+      · rw [ite_eq_right (fun heq => h heq.symm), ite_eq_right]
         rintro ⟨rfl, hb⟩
         obtain ⟨rfl, rfl⟩ := Prod.mk.inj hb
         exact h rfl
@@ -352,11 +352,11 @@ theorem pure_eq_sum {m : V} (hm : ∀ b ∈ m.support, b.2 = []) :
     m = ∑ k ∈ m.support.image Prod.fst, a k := by
   classical
   ext ⟨i, w⟩
-  rw [Finsupp.finsetSum_apply]
+  rw [_root_.sum_apply]
   simp only [a, Finsupp.single_apply, Prod.mk.injEq]
   rcases eq_or_ne w [] with rfl | hw
   · simp only [and_true]
-    rw [Finset.sum_ite_eq' (m.support.image Prod.fst) i (fun _ => (1 : ZMod 2))]
+    rw [Finset.sum_ite_eq (m.support.image Prod.fst) i (fun _ => (1 : ZMod 2))]
     by_cases hi : (i, ([] : List L)) ∈ m.support
     · rw [ite_eq_left (Finset.mem_image.mpr ⟨_, hi, rfl⟩)]
       exact zmod2_eq_one (Finsupp.mem_support_iff.mp hi)
@@ -368,7 +368,7 @@ theorem pure_eq_sum {m : V} (hm : ∀ b ∈ m.support, b.2 = []) :
         simp only at this
         subst this
         exact hi hk
-  · rw [Finset.sum_eq_zero (fun k _ => ite_eq_right (fun h => hw h.2.symm))]
+  · rw [Finset.sum_eq_zero (fun k _ => ite_eq_right (fun h => hw h.2))]
     exact Finsupp.notMem_support_iff.mp (fun h => hw (hm _ h))
 
 theorem v_smul_sum {P : Finset ℤ} (hP : P.Nonempty) :
@@ -447,7 +447,7 @@ theorem eq_one_of_nd_eq_zero {t : S} (ht : t ≠ 0) (h : nd t = 0) : t = 1 := by
   · subst hw
     rw [ite_eq_left rfl]
     exact zmod2_eq_one (Finsupp.mem_support_iff.mp h1)
-  · rw [ite_eq_right hw]
+  · rw [ite_eq_right (Ne.symm hw)]
     exact Finsupp.notMem_support_iff.mp fun hw' => hw (hsupp w hw').symm
 
 /-! ### `Rn` has ACC on principal left ideals -/

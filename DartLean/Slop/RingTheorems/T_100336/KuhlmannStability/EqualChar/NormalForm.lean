@@ -55,8 +55,10 @@ theorem sum_ne_pow_sub_self (B : Set F) (hB : ∀ b ∈ B, b ^ p ∈ B)
   have hpow : ∀ b : B, bs.repr (y ^ p) b = ∑ i ∈ e.support, (e i) ^ p * if φ i = b then 1 else 0 := by
     intro b
     rw [hy']
-    simp_rw [map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum, Finset.sum_apply,
-      Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    simp_rw [map_sum, map_smul, Module.Basis.repr_self, FunLike.coe_sum, Finset.sum_apply,
+      smul_apply, Finsupp.single_apply, smul_eq_mul]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [if_congr eq_comm rfl rfl]
   have hF1 : ∀ b : B, (∀ z : F, z ^ p ≠ (b : F)) → bs.repr (y ^ p) b = 0 := by
     intro b hb
     rw [hpow]
@@ -77,12 +79,12 @@ theorem sum_ne_pow_sub_self (B : Set F) (hB : ∀ b ∈ B, b ^ p ∈ B)
       rw [ite_eq_right (fun h => hi (by rw [← hφinj h]; exact hj)), mul_zero]
   have hL : ∀ b : B, bs.repr (∑ b ∈ s, c b • (b : F)) b = if b ∈ s then c b else 0 := by
     intro b
-    simp_rw [← hbs, map_sum, map_smul, Module.Basis.repr_self, Finsupp.coe_finsetSum,
-      Finset.sum_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one,
+    simp_rw [← hbs, map_sum, map_smul, Module.Basis.repr_self, FunLike.coe_sum,
+      Finset.sum_apply, smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one,
       mul_zero]
-    rw [Finset.sum_ite_eq' s b]
+    rw [Finset.sum_ite_eq]
   have hRHS : ∀ b : B, bs.repr (y ^ p - y) b = bs.repr (y ^ p) b - e b := by
-    intro b; rw [map_sub, Finsupp.sub_apply]
+    intro b; rw [map_sub, sub_apply]
   obtain ⟨j, hj, hcj⟩ := hc
   -- the coefficient of `y` at `j` is nonzero
   have hej : e j ≠ 0 := by
@@ -597,7 +599,7 @@ theorem exists_lt_valuation_sub_pow (hO : IsRankOneComplete O) (p : ℕ) [hp : F
   have hvle : ∀ i j : ℕ, i ≤ j → O.valuation (ϖ ^ j) ≤ O.valuation (ϖ ^ i) := by
     intro i j hij
     rw [map_pow, map_pow]
-    exact pow_le_pow_right_of_le_one' hϖv hij
+    exact pow_le_pow_right_of_le_one hϖv hij
   have hnO : ∀ i, n i ∈ O := by
     intro i
     have h1 : (n i) ^ p ∈ O := by

@@ -51,7 +51,7 @@ theorem lo_add_hi (n : ℕ) (x : FA K (Fin 3)) : lo n x + hi n x = x := by
 
 theorem coeff_hi (n : ℕ) (x : FA K (Fin 3)) (w : Wd) :
     (hi n x).coeff w = if n ≤ w.toList.length then x.coeff w else 0 := by
-  simp only [hi, LinearMap.sub_apply, LinearMap.id_apply, coeff_sub, Finsupp.coe_sub,
+  simp only [hi, LinearMap.sub_apply, LinearMap.id_apply, coeff_sub, FunLike.coe_sub,
     Pi.sub_apply, coeff_lo]
   split_ifs <;> first | omega | simp
 
@@ -85,7 +85,7 @@ theorem hi_of_isHomog {n D : ℕ} {z : FA K (Fin 3)} (hz : IsHomog z D) :
     rw [coeff_hi]
     by_cases hw : w ∈ z.coeff.support
     · have := hz w hw
-      simp only [show ¬ n ≤ w.toList.length by omega, ↓reduceIte, coeff_zero, Finsupp.coe_zero,
+      simp only [show ¬ n ≤ w.toList.length by omega, ↓reduceIte, coeff_zero, FunLike.coe_zero,
         Pi.zero_apply]
     · simp [Finsupp.notMem_support_iff.mp hw]
 

@@ -225,6 +225,7 @@ private theorem fg_socle (h35 : P_35 R) (h87 : P_87.left R) (h24 : P_24 R) :
   have : IsSemisimpleRing (R ⧸ Ring.jacobson R) := by
     let : IsArtinianRing (R ⧸ Ring.jacobson R) := h24
     exact IsArtinianRing.isSemisimpleRing_iff_jacobson.mpr (Ring.jacobson_quotient_jacobson R)
+  have : TauCeti.IsSemilocalRing R := ⟨this⟩
   obtain ⟨n, D, d, hD, hd, ⟨e⟩⟩ :=
     IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing (R ⧸ Ring.jacobson R)
   have hsimpleMatrix : ∀ i : Fin n,

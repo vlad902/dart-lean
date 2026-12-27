@@ -71,14 +71,14 @@ theorem ext_coeff {f g : OrePoly δ} (h : ∀ n, coeff δ f n = coeff δ g n) : 
 
 @[simp] theorem coeff_add (f g : OrePoly δ) (n : ℕ) :
     coeff δ (f + g) n = coeff δ f n + coeff δ g n :=
-  Finsupp.add_apply (show ℕ →₀ k from f) (show ℕ →₀ k from g) n
+  add_apply (show ℕ →₀ k from f) (show ℕ →₀ k from g) n
 
 @[simp] theorem coeff_neg (f : OrePoly δ) (n : ℕ) : coeff δ (-f) n = -coeff δ f n :=
-  Finsupp.neg_apply (g := (show ℕ →₀ k from f)) (a := n)
+  neg_apply (show ℕ →₀ k from f) n
 
 @[simp] theorem coeff_sub (f g : OrePoly δ) (n : ℕ) :
     coeff δ (f - g) n = coeff δ f n - coeff δ g n :=
-  Finsupp.sub_apply (g₁ := (show ℕ →₀ k from f)) (g₂ := (show ℕ →₀ k from g)) (a := n)
+  sub_apply (show ℕ →₀ k from f) (show ℕ →₀ k from g) n
 
 theorem eq_zero_of_forall_coeff_eq_zero {f : OrePoly δ} (h : ∀ n, coeff δ f n = 0) : f = 0 :=
   ext_coeff δ fun n => by rw [h n, coeff_zero]
@@ -285,11 +285,11 @@ theorem X_mul_eq (f : OrePoly δ) : X δ * f = Xop δ f := by
 theorem Xop_apply_succ (p : ℕ →₀ k) (m : ℕ) :
     Xop δ p (m + 1) = σ (p m) + δ (p (m + 1)) := by
   change (twistShift σ p + coeffDeriv δ p) (m + 1) = _
-  rw [Finsupp.add_apply, twistShift_apply_succ, coeffDeriv_apply]
+  rw [add_apply, twistShift_apply_succ, coeffDeriv_apply]
 
 theorem Xop_apply_zero (p : ℕ →₀ k) : Xop δ p 0 = δ (p 0) := by
   change (twistShift σ p + coeffDeriv δ p) 0 = _
-  rw [Finsupp.add_apply, twistShift_apply_zero, coeffDeriv_apply, zero_add]
+  rw [add_apply, twistShift_apply_zero, coeffDeriv_apply, zero_add]
 
 /-- **The coefficients of `t * f`**: `t · (Σ aₘ tᵐ) = Σ (σ aₘ) tᵐ⁺¹ + Σ (δ aₘ) tᵐ`.  The
 derivation only ever feeds the *same* index, never a higher one — this is the reason the whole
@@ -306,7 +306,7 @@ theorem coeff_X_mul_zero (f : OrePoly δ) : coeff δ (X δ * f) 0 = δ (coeff δ
 /-! ## Left multiplication by `tⁿ` and by constants -/
 
 theorem lmul_apply_apply (a : k) (p : ℕ →₀ k) (m : ℕ) : lmul a p m = a * p m := by
-  rw [lmul_apply, Finsupp.smul_apply, smul_eq_mul]
+  rw [lmul_apply, smul_apply, smul_eq_mul]
 
 @[simp] theorem coeff_C_mul (a : k) (f : OrePoly δ) (m : ℕ) :
     coeff δ (C δ a * f) m = a * coeff δ f m := by

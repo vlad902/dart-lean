@@ -228,7 +228,9 @@ noncomputable def polynomialSectionEquiv (ε : A) (c f : A[X]) :
       exact ⟨⟨y.re, by simp⟩, ⟨y.im, by simp⟩⟩
     · rintro ⟨⟨r, hr⟩, ⟨s, hs⟩⟩
       exact ⟨⟨r, s⟩, by ext <;> simp [hr, hs]⟩
-  exact (Ideal.quotientEquivAlgOfEq A hk).trans (Ideal.quotientKerAlgEquivOfSurjective hsurj)
+  have e1 := Ideal.quotientEquivAlgOfEq A hk
+  have e2 := Ideal.quotientKerAlgEquivOfSurjective hsurj
+  exact e1.trans e2
 
 section BaseChange
 
@@ -821,7 +823,9 @@ noncomputable def scalarQuadraticQuotientEquiv (c e p : A[X]) :
       exact ⟨⟨y.re, by simp⟩, ⟨y.im, by simp⟩⟩
     · rintro ⟨⟨r, hr⟩, ⟨s, hs⟩⟩
       exact ⟨⟨r, s⟩, by ext <;> simp [hr, hs]⟩
-  exact (Ideal.quotientEquivAlgOfEq A hk).trans (Ideal.quotientKerAlgEquivOfSurjective hsurj)
+  have e1 := Ideal.quotientEquivAlgOfEq A hk
+  have e2 := Ideal.quotientKerAlgEquivOfSurjective hsurj
+  exact e1.trans e2
 
 /-- The chart tower resulting from imposing the monic slope equation on the base. -/
 noncomputable def scalarQuadraticQuotientEquivTower (c e p : A[X]) :
@@ -895,7 +899,7 @@ theorem dvr_adjoinRoot_slope {a : V} (ha : Irreducible a) {n : ℕ} (hn : 0 < n)
         Irreducible (AdjoinRoot.root (X ^ n - C a)) := by
   have hd : (X ^ n - C a : V[X]).natDegree = n := natDegree_X_pow_sub_C a
   exact dvr_adjoinRoot_eisenstein (monic_X_pow_sub_C _ (Nat.ne_of_gt hn)) (by rw [hd]; exact hn)
-    (TauCeti.isEisensteinAt_X_pow_sub_C_of_irreducible ha hn)
+    (TauCeti.isEisensteinAt_X_pow_sub_C_of_irreducible ha n)
 
 private theorem irreducible_neg_of_irreducible {R : Type*} [CommRing R] {a : R}
     (h : Irreducible a) : Irreducible (-a) :=

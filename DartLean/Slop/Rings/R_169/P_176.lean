@@ -26,7 +26,7 @@ noncomputable def low (k : ℕ) : Ideal D_169 where
   carrier := {p | ∀ d : VarD169 →₀ ℕ, d.degree < k → p.coeff d = 0}
   zero_mem' d _ := by simp
   add_mem' {p q} hp hq d hd := by
-    rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply, hp d hd, hq d hd, add_zero]
+    rw [AddMonoidAlgebra.coeff_add, add_apply, hp d hd, hq d hd, add_zero]
   smul_mem' c p hp d hd := by
     classical
     rw [smul_eq_mul, coeff_mul]

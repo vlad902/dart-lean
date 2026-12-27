@@ -168,14 +168,14 @@ theorem c51_system_not_solvable :
     have hcoeff : (H * single (b51 n) 1 -
         ∑ j ∈ Finset.range (n + 1), single (e51 j + b51 n) (1 : ZMod 2)).coeff 1 =
         H.coeff (e51 n) - 1 := by
-      rw [coeff_sub, Finsupp.sub_apply, ← e51_add_b51 n, coeff_mul_single_add, mul_one]
+      rw [coeff_sub, sub_apply, ← e51_add_b51 n, coeff_mul_single_add, mul_one]
       congr 1
-      rw [coeff_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single n]
+      rw [coeff_sum, sum_apply, Finset.sum_eq_single n]
       · simp [coeff_single]
       · intro j _ hjn
         rw [coeff_single, Finsupp.single_apply, ite_eq_right_iff]
         intro hj
-        exact absurd (e51_add_b51_eq_one_iff.mp (hj.trans (e51_add_b51 n))) hjn
+        exact absurd (e51_injective (add_right_cancel hj)) (Ne.symm hjn)
       · intro hn; simp at hn
     by_contra hnot
     rw [Finsupp.notMem_support_iff] at hnot

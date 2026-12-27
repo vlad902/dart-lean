@@ -273,7 +273,7 @@ theorem coordPoly_coeff (p : Polynomial R_112) (w : Word) (e : ℕ) :
   rw [coordPoly, Polynomial.finsetSum_coeff]
   by_cases he : e ∈ p.support
   · rw [Finset.sum_eq_single e (fun d _ hd => by
-      rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right hd]) (fun hc => absurd he hc)]
+      rw [Polynomial.coeff_monomial, Finsupp.single_apply, ite_eq_right (Ne.symm hd)]) (fun hc => absurd he hc)]
     rw [Polynomial.coeff_monomial, Finsupp.single_eq_same]
   · rw [Finset.sum_eq_zero fun d hd => by
       simp only [Polynomial.coeff_monomial, Finsupp.single_apply]
@@ -295,9 +295,9 @@ theorem eval_coordPoly (p : Polynomial R_112) (w : Word) (l : ℚ) :
   have hlin : ev (evalQ l p) = ∑ e ∈ p.support, (l ^ e) • ev (p.coeff e) := by
     rw [hsum, ← evL_apply, map_sum]
     simp only [evL_apply, map_smul]
-  rw [coordPoly, Polynomial.eval_finsetSum, hlin, Finsupp.finsetSum_apply]
+  rw [coordPoly, Polynomial.eval_finsetSum, hlin, sum_apply]
   refine Finset.sum_congr rfl fun e _ => ?_
-  rw [Polynomial.eval_monomial, Finsupp.smul_apply, smul_eq_mul, mul_comm]
+  rw [Polynomial.eval_monomial, smul_apply, smul_eq_mul, mul_comm]
 
 /-- A nonzero polynomial over `R_112` vanishes at only finitely many rational points. -/
 theorem finite_setOf_evalQ_eq_zero {p : Polynomial R_112} (hp : p ≠ 0) :
@@ -400,7 +400,7 @@ theorem eq_zero_of_const_add_mul_b_mul_a {e : ℚ} {r : R_112}
       by_contra hc
       have := (Finsupp.mem_supported ℚ _).1 (ev_mul_b_mem r) (Finsupp.mem_support_iff.mpr hc)
       simp [EndsIn] at this
-    simp only [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.coe_zero, Pi.zero_apply] at h0
+    simp only [add_apply, Finsupp.single_eq_same, FunLike.coe_zero, Pi.zero_apply] at h0
     rw [hmd, hnil, add_zero] at h0
     exact h0
   subst he

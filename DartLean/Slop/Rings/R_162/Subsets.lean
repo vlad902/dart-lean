@@ -78,7 +78,7 @@ theorem R_162.exists_toHat_near (prm : R_162.Param) (x : prm.baerDimData.Hat) {�
     (hε : 0 < ε) : ∃ a : prm.S,
       prm.baerDimData.hatRankFunction (x - prm.baerDimData.toHat a) < ε := by
   obtain ⟨y, hy⟩ := (UniformSpace.Completion.denseRange_coe
-    (α := PseudoRankFunction.WithRank prm.baerDimData.rank)).exists_dist_lt x hε
+    (X := PseudoRankFunction.WithRank prm.baerDimData.rank)).exists_dist_lt x hε
   refine ⟨prm.baerDimData.ofW y, ?_⟩
   rwa [BaerStar.BaerDimData.coe_eq_toHat, BaerStar.BaerDimData.dist_eq_hatRank] at hy
 

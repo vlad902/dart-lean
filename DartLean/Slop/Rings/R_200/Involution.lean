@@ -24,31 +24,25 @@ section
 variable {F : Type*} [Field F] [IsAlgClosed F]
 
 /-- In an algebraically closed field, `Additive Fˣ` is divisible. -/
-@[instance_reducible]
-def divisibleUnits : DivisibleBy (Additive Fˣ) ℤ :=
-  divisibleByOfSMulRightSurj _ _ fun {n} hn x => by
-    have hn' : 0 < n.natAbs := Int.natAbs_pos.2 hn
+theorem divisibleUnits : IsDivisibleBy (Additive Fˣ) ℕ :=
+  (isDivisibleBy_iff_smul_surjective (Additive Fˣ) ℕ).mpr fun {n} hn x => by
+    have hn' : 0 < n := Nat.pos_of_ne_zero hn
     obtain ⟨z, hz⟩ := IsAlgClosed.exists_pow_nat_eq ((Additive.toMul x : Fˣ) : F) hn'
     have hz0 : z ≠ 0 := by
       rintro rfl
       rw [zero_pow hn'.ne'] at hz
       exact (Additive.toMul x).ne_zero hz.symm
-    have hzx : Units.mk0 z hz0 ^ n.natAbs = Additive.toMul x := Units.ext (by simpa using hz)
-    rcases Int.natAbs_eq n with h | h
-    · refine ⟨Additive.ofMul (Units.mk0 z hz0), ?_⟩
-      change Additive.ofMul (Units.mk0 z hz0 ^ n) = x
-      rw [h, zpow_natCast, hzx]
-      rfl
-    · refine ⟨Additive.ofMul (Units.mk0 z hz0)⁻¹, ?_⟩
-      change Additive.ofMul ((Units.mk0 z hz0)⁻¹ ^ n) = x
-      rw [h, zpow_neg, zpow_natCast, inv_pow, inv_inv, hzx]
-      rfl
+    have hzx : Units.mk0 z hz0 ^ n = Additive.toMul x := Units.ext (by simpa using hz)
+    refine ⟨Additive.ofMul (Units.mk0 z hz0), ?_⟩
+    change Additive.ofMul (Units.mk0 z hz0 ^ n) = x
+    rw [hzx]
+    rfl
 
 /-- A character `χ : ℚ → Fˣ` with prescribed `χ(1) = a` (`Fˣ` is divisible, hence injective). -/
 theorem exists_char (a : Fˣ) :
     ∃ χ : ℚ →+ Additive Fˣ, χ 1 = Additive.ofMul a := by
   let := divisibleUnits (F := F)
-  obtain ⟨h, hh⟩ := (Module.Baer.of_divisible (Additive Fˣ)).extension_property_addMonoidHom
+  obtain ⟨h, hh⟩ := (Module.Baer.of_isDivisibleBy (Additive Fˣ)).extension_property_addMonoidHom
     (Int.castAddHom ℚ) Int.cast_injective (zmultiplesHom (Additive Fˣ) (Additive.ofMul a))
   refine ⟨h, ?_⟩
   have := DFunLike.congr_fun hh 1
@@ -140,13 +134,13 @@ def twistDataConj (s : F ≃+* F) (χ : ℚ →+ Additive Fˣ) {i : Fˣ}
     (hχ : χ 1 = Additive.ofMul i) (hi : (i : F) ^ 2 = -1) : TwistData F where
   σ := s
   θ g := ((Additive.toMul (χ (exps g 0)) * Additive.toMul (χ (exps g 1)) : Fˣ) : F)
-  map_add g h := by simp [Finsupp.add_apply, map_add]; ring
+  map_add g h := by simp [_root_.add_apply, map_add]; ring
   map_zero := by simp
   gen j hj := by simp [gen, show j ≠ 0 by omega, show j ≠ 1 by omega]
   tw_mul := by
     have h1 : χ (-1) = Additive.ofMul i⁻¹ := by rw [map_neg, hχ]; rfl
     simp only [tw, gen, Bool.false_eq_true, ↓reduceIte, exps_neg, exps_ofExps,
-      Finsupp.coe_neg, Pi.neg_apply, Finsupp.single_eq_same, Finsupp.single_apply,
+      FunLike.coe_neg, Pi.neg_apply, Finsupp.single_eq_same, Finsupp.single_apply,
       one_ne_zero, zero_ne_one, ↓reduceIte, neg_zero, map_zero, h1, toMul_ofMul, toMul_zero,
       mul_one, one_mul, Units.val_inv_eq_inv_val, ← sq]
     rw [inv_pow, hi, inv_neg, inv_one]

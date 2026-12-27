@@ -148,7 +148,7 @@ theorem exists_finite_moments (a : R_133 prm) (ha : ¬ IsAlgebraic prm.K a)
   let col (i : Fin 4) : (Fin 4 → prm.K) →ₗ[prm.K] prm.K := LinearMap.proj i
   let ev (ij : (Unit × List prm.X) × (Unit × List prm.X)) :
       End_ prm →ₗ[prm.K] prm.K :=
-    (Finsupp.lapply ij.2).comp (LinearMap.applyₗ (Finsupp.single ij.1 1))
+    (FunLike.evalLinearMap prm.K (PMod prm.K Unit prm.X) ij.2).comp (LinearMap.applyₗ (Finsupp.single ij.1 1))
   let E : (Fin 4 → prm.K) →ₗ[prm.K] End_ prm :=
     ∑ i : Fin 4, (col i).smulRight (A ^ (i : ℕ))
   have hE (x : Fin 4 → prm.K) : E x = ∑ i : Fin 4, x i • A ^ (i : ℕ) := by
@@ -291,7 +291,7 @@ theorem compressWords_square_defect [DecidableEq I] (T : Finset I) (A : Module.E
   classical
   have hgap : A v - extendWords T (restrictWords T (A v)) = Finsupp.single j (A v j) := by
     ext i
-    rw [Finsupp.sub_apply, extendWords_restrictWords]
+    rw [sub_apply, extendWords_restrictWords]
     by_cases hi : i = j
     · subst i
       simp [hj]
@@ -385,8 +385,8 @@ theorem nonempty_momentWordData (a : R_133 prm) (ha : ¬ IsAlgebraic prm.K a) :
   have hout (m : {ij // ij ∈ c.support}) : outWord m ∈ T₁ m := by simp [T₁]
   let g (m : J) : ({p // p ∈ T m} →₀ prm.K) →ₗ[prm.K] prm.K :=
     match m with
-    | none => b₀ • Finsupp.lapply ⟨k, hkT⟩
-    | some t => c t.val • Finsupp.lapply ⟨outWord t, hout t⟩
+    | none => b₀ • FunLike.evalLinearMap prm.K ({p // p ∈ T none} →₀ prm.K) ⟨k, hkT⟩
+    | some t => c t.val • FunLike.evalLinearMap prm.K ({p // p ∈ T (some t)} →₀ prm.K) ⟨outWord t, hout t⟩
   let w : (∀ m : J, {p // p ∈ T m} →₀ prm.K) →ₗ[prm.K] prm.K :=
     ∑ m, (g m).comp (LinearMap.proj m)
   have hTm (m : {ij // ij ∈ c.support}) (n : ℕ) (hn : n < 4) :

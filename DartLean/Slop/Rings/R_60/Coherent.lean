@@ -103,18 +103,18 @@ theorem mod_eq_of_vec {n : ℕ} {c r : ℕ →₀ ℕ} (hc : c.support ⊆ Finse
       r i := by
   have hci : c i = 0 := Finsupp.notMem_support_iff.mp fun h =>
     absurd (Finset.mem_range.mp (hc h)) (not_lt.mpr hi)
-  simp only [Finsupp.add_apply, Finsupp.single_apply, hci, zero_add]
+  simp only [add_apply, Finsupp.single_apply, hci, zero_add]
   have h1 : ∀ (X : ℕ) (b : Prop) [Decidable b], (if b then X * pr prm i else 0) % pr prm i = 0 := by
     intro X b _
     split_ifs <;> simp
   have key : ∀ j : ℕ, (if j = i then (if j = i then 1 else 0) else 0) = (if j = i then 1 else 0) :=
     fun j => by split_ifs <;> rfl
-  rw [Nat.add_mod, Nat.add_mod (if n = i then _ else 0)]
-  have e1 : (if n = i then s * pr prm n else 0) % pr prm i = 0 := by
+  rw [Nat.add_mod, Nat.add_mod (if i = n then _ else 0)]
+  have e1 : (if i = n then s * pr prm n else 0) % pr prm i = 0 := by
     split_ifs with h
     · subst h; simp
     · simp
-  have e2 : (if L = i then T * pr prm L else 0) % pr prm i = 0 := by
+  have e2 : (if i = L then T * pr prm L else 0) % pr prm i = 0 := by
     split_ifs with h
     · subst h; simp
     · simp
@@ -284,7 +284,7 @@ theorem mS_ev_mem_Sn {n : ℕ} (c : ℕ →₀ ℕ) (hc : c.support ⊆ Finset.r
     have hsupp := Finsupp.support_add_eq hdisj
     have hci : c i = 0 := Finsupp.notMem_support_iff.mp hi
     have hin : i < n := Finset.mem_range.mp (hc (by
-      rw [Finsupp.mem_support_iff, Finsupp.add_apply, hci]; simpa using hk))
+      rw [Finsupp.mem_support_iff, add_apply, hci]; simpa using hk))
     have hc' : c.support ⊆ Finset.range n := fun j hj => hc (by
       rw [hsupp]
       exact Finset.mem_union_right _ hj)
@@ -367,8 +367,8 @@ theorem linearIndependent_vB (n : ℕ) : LinearIndependent (Sn prm n) (vB (prm :
   change (((g i₀ : Sn prm n) : S prm) : Amb prm).coeff a = 0
   by_cases ha : a ∈ Mn prm n
   · have h1 := congrArg (fun z : Amb prm => z.coeff (a + i₀.val)) hA
-    simp only [AddMonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, coeff_mul_mono,
-      AddMonoidAlgebra.coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at h1
+    simp only [AddMonoidAlgebra.coeff_sum, sum_apply, coeff_mul_mono,
+      AddMonoidAlgebra.coeff_zero, FunLike.coe_zero, Pi.zero_apply] at h1
     rw [Finset.sum_eq_single i₀] at h1
     · simpa [le_add_self] using h1
     · intro i _ hne

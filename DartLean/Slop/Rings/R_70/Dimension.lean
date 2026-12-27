@@ -62,8 +62,8 @@ theorem R_70_krullDim_eq : ringClassicalKrullDim R_70 = 1 :=
   SocleDiv.ringClassicalKrullDim_eq_one R70.prime (fun _ => R70.mem_soc)
     (fun _ => R70.exists_left_inv) (fun _ => R70.exists_right_inv) (fun _ _ => R70.finRk_add)
     (fun a _ => R70.finRk_mul_left a) (fun _ a => R70.finRk_mul_right a) R70.not_finRk_one
-    ⟨⟨_, toeplitz_70_smulRight (Finsupp.lapply 0) (e_70 0)⟩,
-      ⟨_, rowsVanish_smulRight (Finsupp.lapply 0) (e_70 0)⟩, fun h => by
+    ⟨⟨_, toeplitz_70_smulRight (FunLike.evalLinearMap ℚ (V_70 ℚ) 0) (e_70 0)⟩,
+      ⟨_, rowsVanish_smulRight (FunLike.evalLinearMap ℚ (V_70 ℚ) 0) (e_70 0)⟩, fun h => by
         have := congrArg (fun x : R_70 => (val70 x) (e_70 0) 0) h
         simp [val70, e_70] at this⟩
 

@@ -14,7 +14,7 @@ theorem Ring.DimensionLEOne.of_bijective {R S : Type*} [CommRing R] [CommRing S]
     [Ring.DimensionLEOne R] (f : R →+* S) (hf : Function.Bijective f) :
     Ring.DimensionLEOne S where
   maximalOfPrime {p} hp0 hpp := by
-    have hcp : (Ideal.comap f p).IsPrime := Ideal.comap_isPrime f p
+    have hcp : (Ideal.comap f p).IsPrime := Ideal.comap_isPrime p f
     have hne : Ideal.comap f p ≠ ⊥ := by
       intro he
       apply hp0

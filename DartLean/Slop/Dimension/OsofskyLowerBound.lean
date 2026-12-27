@@ -72,7 +72,11 @@ noncomputable def sg (σ : Finset J) (x : R) : Cc R J := Finsupp.single σ x
 
 theorem sg_apply [DecidableEq J] (σ τ : Finset J) (x : R) :
     sg σ x τ = if σ = τ then x else 0 := by
-  exact Finsupp.single_apply
+  rw [sg, Finsupp.single_apply]
+  by_cases h : σ = τ
+  · simp [h]
+  · have h' : ¬ τ = σ := fun hh => h hh.symm
+    simp [h, h']
 
 @[simp] theorem sg_apply_self (σ : Finset J) (x : R) : sg σ x σ = x := by
   classical
@@ -90,13 +94,13 @@ theorem zsmul_sg (n : ℤ) (σ : Finset J) (x : R) : n • sg σ x = sg σ (n �
   Finsupp.smul_single n σ x
 
 theorem add_apply (c c' : Cc R J) (σ : Finset J) : (c + c') σ = c σ + c' σ :=
-  Finsupp.add_apply c c' σ
+  _root_.add_apply c c' σ
 
 theorem sub_apply (c c' : Cc R J) (σ : Finset J) : (c - c') σ = c σ - c' σ :=
-  Finsupp.sub_apply c c' σ
+  _root_.sub_apply c c' σ
 
-theorem smul_apply (r : R) (c : Cc R J) (σ : Finset J) : (r • c) σ = r * c σ :=
-  Finsupp.smul_apply r c σ
+theorem smul_apply (r : R) (c : Cc R J) (σ : Finset J) : (r • c) σ = r * c σ := by
+  rw [_root_.smul_apply c r σ, smul_eq_mul]
 
 theorem zero_apply (σ : Finset J) : (0 : Cc R J) σ = 0 := rfl
 
@@ -137,8 +141,9 @@ theorem diag_sg (f : Finset J → R) (σ : Finset J) (x : R) : diag f (sg σ x) 
 
 theorem diag_apply (f : Finset J → R) (c : Cc R J) (σ : Finset J) : diag f c σ = c σ * f σ := by
   classical
-  have h : ((Finsupp.lapply σ : Cc R J →ₗ[R] R) ∘ₗ diag f) =
-      LinearMap.mulRight R (f σ) ∘ₗ (Finsupp.lapply σ : Cc R J →ₗ[R] R) := lhom_ext fun τ x ↦ by
+  have h : ((FunLike.evalLinearMap R (Cc R J) σ : Cc R J →ₗ[R] R) ∘ₗ diag f) =
+      LinearMap.mulRight R (f σ) ∘ₗ
+        (FunLike.evalLinearMap R (Cc R J) σ : Cc R J →ₗ[R] R) := lhom_ext fun τ x ↦ by
     change diag f (sg τ x) σ = sg τ x σ * f σ
     rw [diag_sg, sg_apply, sg_apply]
     split_ifs with h
@@ -1090,7 +1095,7 @@ theorem eq_sg_empty {w : A} {S : Set J} {y : Cc R J} (hy : y ∈ Chn φ e w 0 S)
 theorem nonempty_linearEquiv_span [LinearOrder J] (he : ∀ i, IsIdempotentElem (e i)) :
     Nonempty (Mn φ e 1 1 Set.univ ≃ₗ[R] Submodule.span R (Set.range fun i ↦ φ (e i))) := by
   classical
-  let ev : Cc R J →ₗ[R] R := Finsupp.lapply ∅
+  let ev : Cc R J →ₗ[R] R := FunLike.evalLinearMap R (Cc R J) ∅
   have hinj : Function.Injective (ev ∘ₗ (Mn φ e 1 1 Set.univ).subtype) := by
     intro y y' h
     have hy := eq_sg_empty φ e (Mn_le φ e IsIdempotentElem.one he y.property)

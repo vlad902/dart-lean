@@ -223,7 +223,12 @@ lemma hasProjectiveDimensionLE_finsupp_quotient_regular [Small.{v} R] (ι : Type
     ((Shrink.linearEquiv R _).symm.toLinearMap.comp
       (Ideal.Quotient.mkₐ R (Ideal.span {x})).toLinearMap).comp (Shrink.linearEquiv R R).toLinearMap
   have inj : Function.Injective f' := by simpa [f'] using! regR
-  have surj : Function.Surjective g' := by simpa [g'] using Ideal.Quotient.mk_surjective
+  have surj : Function.Surjective g' := by
+    intro y
+    obtain ⟨r, hr⟩ :=
+      Ideal.Quotient.mk_surjective ((Shrink.linearEquiv R (R ⧸ Ideal.span {x})) y)
+    refine ⟨(Shrink.linearEquiv R R).symm r, ?_⟩
+    simp [g', hr]
   have exac : Function.Exact f' g' := by
     intro y
     simp only [LinearMap.coe_comp, LinearEquiv.coe_toLinearMap, AlgHom.coe_toLinearMap,

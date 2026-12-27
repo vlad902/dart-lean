@@ -293,6 +293,7 @@ section Lift
 
 variable {R : Type u} [Ring R]
 
+attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 /-- **A π-regular left FPF ring whose Jacobson quotient has bounded index is left
 self-injective**. -/
 theorem injective_of_fpf_of_bdd (h79 : P_79.{u}.left R) (h46 : P_46 R) {n : ℕ}

@@ -108,7 +108,7 @@ theorem wc_spec {w : FreeMonoid (Fin 2)} {f : R_192} {n : ℕ} {u : R_192Free}
     have hlen := FA.lowDeg_of_mem_augIdeal_pow (by rw [R_192I] at h3; exact h3) w hmem
     omega
   have h5 : (rep f (w.toList.length + 1)).coeff w - u.coeff w = 0 := by
-    rw [← Finsupp.sub_apply, ← MonoidAlgebra.coeff_sub]
+    rw [← sub_apply, ← MonoidAlgebra.coeff_sub]
     exact h4
   exact sub_eq_zero.mp h5
 
@@ -125,7 +125,7 @@ noncomputable def wcHom (w : FreeMonoid (Fin 2)) : R_192 →+ ℚ where
   map_add' f g := by
     rw [wc_spec (n := w.toList.length + 1) (u := rep f (w.toList.length + 1) + rep g (w.toList.length + 1))
       (lt_add_one _) (by rw [coeff_add, ← mkQuot_rep f, ← mkQuot_rep g, map_add])]
-    rw [wc, wc, MonoidAlgebra.coeff_add, Finsupp.add_apply]
+    rw [wc, wc, MonoidAlgebra.coeff_add, add_apply]
 
 @[simp] theorem wcHom_apply (w : FreeMonoid (Fin 2)) (f : R_192) : wcHom w f = wc w f := rfl
 

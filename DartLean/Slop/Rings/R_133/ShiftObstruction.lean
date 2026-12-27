@@ -38,7 +38,7 @@ theorem eq_zero_of_add_stdE_eq_zero (x : prm.X) {v : PMod prm.K Unit prm.X}
   obtain ⟨⟨u, w⟩, hw, hmin⟩ := Finset.exists_min_image v.support (fun p => p.2.length)
     (Finsupp.support_nonempty_iff.mpr hv)
   have hw0 := congrArg (fun z => z ((), w)) h
-  simp only [Finsupp.add_apply, Finsupp.zero_apply] at hw0
+  simp only [add_apply, zero_apply] at hw0
   apply Finsupp.mem_support_iff.mp hw
   cases w with
   | nil => rwa [DartLean.R_133.NotOre.E_apply_nil, add_zero] at hw0
@@ -59,7 +59,7 @@ theorem eq_zero_of_add_stdS_eq_zero (x : prm.X) {v : PMod prm.K Unit prm.X}
   obtain ⟨⟨u, w⟩, hw, hmax⟩ := Finset.exists_max_image v.support (fun p => p.2.length)
     (Finsupp.support_nonempty_iff.mpr hv)
   have hw0 := congrArg (fun z => z ((), w)) h
-  simp only [Finsupp.add_apply, Finsupp.zero_apply, DartLean.R_133.NotOre.S_apply] at hw0
+  simp only [add_apply, zero_apply, DartLean.R_133.NotOre.S_apply] at hw0
   have hnot : ((), x :: w) ∉ v.support := fun hmem => by
     have := hmax _ hmem
     simp at this
@@ -124,7 +124,7 @@ theorem phiW_sub_stdE_stdS (x : prm.X) (w : List prm.X) (hw : ∀ w', w ≠ x ::
   induction v using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-      rw [map_add, map_add, add_sub_add_comm, map_add, hf, hg, Finsupp.add_apply]
+      rw [map_add, map_add, add_sub_add_comm, map_add, hf, hg, add_apply]
   | single p c =>
       obtain ⟨u, m⟩ := p
       cases m with
@@ -138,11 +138,14 @@ theorem phiW_sub_stdE_stdS (x : prm.X) (w : List prm.X) (hw : ∀ w', w ≠ x ::
               Finsupp.single_apply, ite_eq_right]
             rintro h
             simp only [Prod.mk.injEq, true_and] at h
-            exact hw m h.symm
+            exact hw m h
           · rw [stdS_single_cons, ite_eq_right (fun h => hf h.2), map_zero, sub_zero, phiW,
               Finsupp.linearCombination_single]
             simp only [stripLetter, ite_eq_right hf, Finsupp.single_apply, Prod.mk.injEq, true_and]
-            split_ifs <;> simp_all
+            by_cases h : f :: m = w
+            · subst h; simp
+            · have h' : w ≠ f :: m := fun hc => h hc.symm
+              simp [h, h']
 
 open scoped Classical in
 /-- **`im (1 - x x*) ∩ im (1 + x) = 0`** on the Fock space. -/
@@ -151,7 +154,7 @@ theorem sub_stdE_stdS_eq_zero (x : prm.X) {z₁ z₂ : PMod prm.K Unit prm.X}
       z₂ + stdE prm.K (sr prm) (sr prm) x z₂) :
     z₁ - stdE prm.K (sr prm) (sr prm) x (stdS prm.K (sr prm) (sr prm) x z₁) = 0 := by
   ext ⟨u, w⟩
-  rw [Finsupp.sub_apply, Finsupp.zero_apply]
+  rw [sub_apply, zero_apply]
   by_cases hw : ∃ w', w = x :: w'
   · obtain ⟨w', rfl⟩ := hw
     rw [DartLean.R_133.NotOre.E_apply_cons, ite_eq_left rfl, DartLean.R_133.NotOre.S_apply, sub_self]

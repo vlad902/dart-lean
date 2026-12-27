@@ -212,7 +212,7 @@ theorem Bnd.mul {m : ℕ} {x y : F⟦Γ⟧} {P Q : Set Γ} {d e : ℕ} (hx : Bnd
     (hy : Bnd m y Q e) : Bnd m (x * y) (P + Q) (d + e) :=
   supp_mul hx hy fun _ _ ⟨p, hp, t, ht, h1, h2⟩ ⟨q, hq, u, hu, h3, h4⟩ =>
     ⟨p + q, Set.add_mem_add hp hq, t + u, add_mem ht hu, by rw [h1, h3]; abel,
-      by rw [exps_add, Finsupp.add_apply, h2, h4]; push_cast; ring⟩
+      by rw [exps_add, _root_.add_apply, h2, h4]; push_cast; ring⟩
 
 theorem Bnd.dn {m : ℕ} {x : F⟦Γ⟧} {P : Set Γ} {d : ℕ} (hx : Bnd m x P d) (b : Bool) :
     Bnd m (DN F b (2 * m) x) P (d + δ b 1) := by
@@ -221,7 +221,7 @@ theorem Bnd.dn {m : ℕ} {x : F⟦Γ⟧} {P : Set Γ} {d : ℕ} (hx : Bnd m x P 
   obtain ⟨p, hp, t, ht, rfl, htd⟩ := hx g₁ hg₁
   refine ⟨p, hp, m' + t, add_mem (mem_Mset_of_w hk b hm') ht, by abel, ?_⟩
   obtain ⟨-, h0, -⟩ := w_support b hk m' hm'
-  rw [exps_add, Finsupp.add_apply, h0, htd]
+  rw [exps_add, _root_.add_apply, h0, htd]
   cases b <;> simp [δ]
 
 theorem Bnd.dn_pow {m : ℕ} {x : F⟦Γ⟧} {P : Set Γ} {d : ℕ} (hx : Bnd m x P d) (b : Bool)
@@ -248,7 +248,7 @@ def mkFam {α : Type*} (m : ℕ) (f : α → F⟦Γ⟧) (deg : α → ℕ)
       have hle : exps p 0 ≤ exps (hP.isWF.min hPn) 0 := exps_zero_anti (hP.isWF.min_le hPn hp)
       change deg a ≤ _
       refine Nat.cast_le.1 (le_trans ?_ (Nat.le_ceil _))
-      rw [exps_add, Finsupp.add_apply, htd]
+      rw [exps_add, _root_.add_apply, htd]
       linarith
     · refine Set.finite_empty.subset fun a ha => ?_
       obtain ⟨p, hp, -⟩ := h a g ha

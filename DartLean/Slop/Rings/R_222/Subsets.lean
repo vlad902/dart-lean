@@ -38,7 +38,7 @@ theorem diagChar_apply (x : R_222) (i : ℕ) : diagChar i x = diagHom x i := rfl
 
 theorem diagHom_algebraMap (q : ℚ) (i : ℕ) : diagHom (algebraMap ℚ R_222 q) i = q := by
   rw [diagHom_apply, toEnd_algebraMap, entry_def, Algebra.algebraMap_eq_smul_one,
-    LinearMap.smul_apply, one_apply_eq_self, Finsupp.smul_apply, Finsupp.single_eq_same,
+    LinearMap.smul_apply, one_apply_eq_self, smul_apply, Finsupp.single_eq_same,
     smul_eq_mul, mul_one]
 
 theorem diagChar_surjective (i : ℕ) : Function.Surjective (diagChar i) := fun q =>
@@ -177,7 +177,7 @@ theorem mem_primeRadical_of_diag_zero {x : R_222} (hx : diagHom x = 0) :
     have hv : R_176.SuppBelow v (N + 1) := fun i hi =>
       R_176.apply_eq_zero_of_mem_Vle hN (by omega)
     have := ha (N + 1) v hv i (by omega)
-    rw [map_zero, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply]
+    rw [map_zero, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply]
     exact this
   · intro m v hv i hi
     refine apply_eq_zero_of_forall _ v i fun j hj => ?_

@@ -121,7 +121,8 @@ theorem admissible_rX (j : ℕ) :
   ⟨{j}, fun u hu => by simpa using hu j (Finset.mem_singleton_self j)⟩
 
 theorem admissible_rY (j : ℕ) :
-    Admissible prm ((Finsupp.lapply j).comp (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))) :=
+    Admissible prm ((FunLike.evalLinearMap (F_80 prm) (Y_80 prm) j).comp
+      (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))) :=
   ⟨∅, fun u _ => by simp⟩
 
 end R_80
@@ -142,9 +143,10 @@ theorem R_80_mem_socle_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
       push Not at hc
       exact hw (Prod.ext h1 (Finsupp.ext hc))
     refine ⟨⟨_, smulRight_mem_sub (admissible_rY j) w⟩, ?_, range_smulRight_fg _ _⟩
-    change ((Finsupp.lapply j).comp (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))).smulRight w w
-      ≠ 0
-    simpa [hj] using hw
+    change ((FunLike.evalLinearMap (F_80 prm) (Y_80 prm) j).comp
+      (LinearMap.snd (F_80 prm) (X_80 prm) (Y_80 prm))).smulRight w w ≠ 0
+    rw [LinearMap.smulRight_apply, LinearMap.comp_apply, FunLike.evalLinearMap_apply]
+    exact smul_ne_zero hj hw
   · obtain ⟨j, hj⟩ : ∃ j, w.1 j ≠ 0 := by
       by_contra hc
       push Not at hc
@@ -152,6 +154,8 @@ theorem R_80_mem_socle_iff (prm : R_80.Param.{u}) (x : R_80 prm) :
     refine ⟨⟨_, smulRight_mem_sub (admissible_rX j) w⟩, ?_, range_smulRight_fg _ _⟩
     change ((LinearMap.proj j).comp (LinearMap.fst (F_80 prm) (X_80 prm) (Y_80 prm))).smulRight w w
       ≠ 0
-    simpa [hj] using hw
+    rw [LinearMap.smulRight_apply, LinearMap.comp_apply]
+    change w.1 j • w ≠ 0
+    exact smul_ne_zero hj hw
 
 end DartLean

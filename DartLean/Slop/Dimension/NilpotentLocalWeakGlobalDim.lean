@@ -142,9 +142,9 @@ theorem Good.step {k : ℕ} (hk : maximalIdeal R ^ k = ⊥) {N : ModuleCat.{u} R
     have hz := linearIndependent_iff.mp b.linearIndependent _ h0
     ext i
     have hi := congrArg (fun g => g i) hz
-    simp only [Finsupp.mapRange_apply, Finsupp.coe_zero, Pi.zero_apply,
+    simp only [Finsupp.mapRange_apply, FunLike.coe_zero, Pi.zero_apply,
       Ideal.Quotient.eq_zero_iff_mem] at hi
-    simp only [Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul, FunLike.coe_zero, Pi.zero_apply]
     rw [mul_comm]
     exact hsM _ hi
   -- the index set is nonempty, and `s • eᵢ` is a nonzero element of the kernel

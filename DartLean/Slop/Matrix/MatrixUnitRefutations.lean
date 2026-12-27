@@ -45,7 +45,7 @@ theorem mu_mul (i j k l : ℕ) : mu i j * mu k l = if j = k then mu i l else 0 :
   by_cases h : j = k
   · subst h
     simp [mu]
-  · rw [ite_eq_right h, ite_eq_right (fun hk : k = j => h hk.symm), zero_smul, rankOne_eq_zero_iff.mpr rfl]
+  · rw [ite_eq_right h, ite_eq_right h, zero_smul, rankOne_eq_zero_iff.mpr rfl]
 
 theorem mu_ne_zero (i j : ℕ) : mu i j ≠ 0 := fun h =>
   Finsupp.single_ne_zero.mpr one_ne_zero (rankOne_eq_zero_iff.mp h)

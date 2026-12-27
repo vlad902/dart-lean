@@ -222,7 +222,7 @@ theorem span_le_or_le (h11 : P_11 R) (h85 : P_85.left R) (h71 : P_71.left R) {n 
   set f := ε i with hfdef
   have hf : IsLocalIdempotent f := hloc i
   have hff : f * f = f := hf.isIdempotentElem.eq
-  let φ : L →ₗ[R] R := Finsupp.lapply m ∘ₗ s
+  let φ : L →ₗ[R] R := FunLike.evalLinearMap R (L →₀ R) m ∘ₗ s
   have hφ : ∀ l, φ l = s l m := fun _ => rfl
   -- a left inverse of `φ l₀ * f` modulo the corner
   obtain ⟨t, ht⟩ := exists_sub_mem_of_not_mem hf (x := φ l₀) hnot

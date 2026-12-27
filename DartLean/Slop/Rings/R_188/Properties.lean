@@ -108,7 +108,7 @@ theorem exists_uniqueMul3 (prm : R_188.Param.{u}) (s t : Finset (R_188.G prm))
   -- Step 1: the `λ`-coordinate pins down `a.right`.
   have hr : a.right = a0.right := by
     have h1 := congrArg (fun f => f (((a0.right : R_188.H) : Equiv.Perm ℕ) 0, l)) hL
-    simp only [Finsupp.add_apply, phi_toAdd_apply, hzl a has, hzl b hbs, hzl a0 ha0s,
+    simp only [add_apply, phi_toAdd_apply, hzl a has, hzl b hbs, hzl a0 ha0s,
       hzl b0 hb0s, add_zero, zero_add, e, toAdd_ofAdd, H_apply_apply] at h1
     rw [Finsupp.single_apply, Finsupp.single_apply] at h1
     simp only [Prod.mk.injEq, and_true, ite_true] at h1
@@ -118,7 +118,9 @@ theorem exists_uniqueMul3 (prm : R_188.Param.{u}) (s t : Finset (R_188.G prm))
       have := H_apply_apply a.right (((a0.right : R_188.H) : Equiv.Perm ℕ) 0)
       rw [← hc] at this
       exact this
-    · simp [hc] at h1
+    · have hx0 : ¬ ((a.right : R_188.H) : Equiv.Perm ℕ)
+          (((a0.right : R_188.H) : Equiv.Perm ℕ) 0) = 0 := fun h => hc h.symm
+      simp [hx0] at h1
   -- Step 2: the `H`-part pins down `b.right`.
   have hr' : b.right = b0.right := by
     have h2 := congrArg SemidirectProduct.right hab
@@ -380,7 +382,7 @@ theorem conjAvoid : GroupAlgebraICC.ConjAvoid (R_188.G prm) := by
       intro h0
       exact hs0 (Multiplicative.toAdd.injective h0)
     have hp' := congrArg (fun w => w p) hL
-    simp only [Finsupp.add_apply, phi_toAdd_apply, h1, OneMemClass.coe_one,
+    simp only [add_apply, phi_toAdd_apply, h1, OneMemClass.coe_one,
       Equiv.Perm.one_apply] at hp'
     have hpT := (hT s hsS p hp).1
     have hk : ¬ ((k : Equiv.Perm ℕ) p.1, p.2).1 < 2 ^ T := by
@@ -397,7 +399,7 @@ theorem conjAvoid : GroupAlgebraICC.ConjAvoid (R_188.G prm) := by
       intro h0
       exact h1 (H_ext (by rw [h0]; rfl))
     have hp' := congrArg (fun w => w (((s.right : R_188.H) : Equiv.Perm ℕ) 0, l)) hL
-    simp only [Finsupp.add_apply, phi_toAdd_apply, H_apply_apply, hzl s hsS, hzl f hfS,
+    simp only [add_apply, phi_toAdd_apply, H_apply_apply, hzl s hsS, hzl f hfS,
       zero_add, add_zero, v, toAdd_ofAdd] at hp'
     have hne : ((0 : ℕ), l) ≠ (((s.right : R_188.H) : Equiv.Perm ℕ) 0, l) := fun h =>
       h0 (congrArg Prod.fst h).symm

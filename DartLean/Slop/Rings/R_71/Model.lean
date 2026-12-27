@@ -62,11 +62,11 @@ theorem single_mul_single_ZMod2 (i j : ℕ) :
   ext k
   by_cases hij : i = j
   · subst hij
-    simp [Finsupp.mul_apply, Finsupp.single_apply]
-  · rw [ite_eq_right hij, Finsupp.mul_apply, Finsupp.single_apply, Finsupp.single_apply]
-    by_cases hik : i = k
-    · rw [ite_eq_left hik, ite_eq_right (by omega), mul_zero, Finsupp.zero_apply]
-    · rw [ite_eq_right hik, zero_mul, Finsupp.zero_apply]
+    simp [Finsupp.single_apply]
+  · rw [ite_eq_right hij, mul_apply, Finsupp.single_apply, Finsupp.single_apply]
+    by_cases hik : k = i
+    · rw [ite_eq_left hik, ite_eq_right (by omega), mul_zero, zero_apply]
+    · rw [ite_eq_right hik, zero_mul, zero_apply]
 
 @[simp] theorem B71_single_single (i j : ℕ) :
     B71 (Finsupp.single i (1 : ZMod 2)) (Finsupp.single j 1) = if i = j then 1 else 0 := by

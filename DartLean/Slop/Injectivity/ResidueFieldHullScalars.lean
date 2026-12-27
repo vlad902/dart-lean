@@ -1037,7 +1037,9 @@ theorem homIterate_apply {S : Type u} [Semiring S] (r : S →+* S) (n : ℕ) (b 
     homIterate r n b = r^[n] b := by
   induction n generalizing b with
   | zero => rfl
-  | succ n ih => exact ih (r b)
+  | succ n ih =>
+    rw [show homIterate r (n + 1) = (homIterate r n).comp r from rfl,
+      RingHom.comp_apply, ih (r b), Function.iterate_succ_apply]
 
 theorem homIterate_surjective {S : Type u} [Semiring S] {r : S →+* S}
     (hr : Function.Surjective r) (n : ℕ) : Function.Surjective (homIterate r n) := by

@@ -414,7 +414,7 @@ theorem duo_of_distrib_of_hereditary (hd : P_104.left R)
     have hcoef : ∀ k, N < k → p * h (zI (N + 1)) k = 0 := by
       intro k hk
       have := congrArg (fun f => f k) (congrArg h hI)
-      simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at this
+      simp only [map_smul, smul_apply, smul_eq_mul] at this
       rw [← this, hNk k hk, mul_zero]
     have hHp : ¬ H p := by
       rintro ⟨s, hs, hsp⟩
@@ -455,7 +455,7 @@ theorem projective_span_singleton_of_P_72 (hr : P_72.left R) (x : R) :
   obtain ⟨p, hp⟩ := hr x
   have hrange : LinearMap.range (LinearMap.mulRight R x) = Ideal.span {x} := by
     ext y
-    simp [LinearMap.mem_range, Ideal.mem_span_singleton']
+    simp [Ideal.mem_span_singleton']
   have e1 : (R ⧸ LinearMap.ker (LinearMap.mulRight R x)) ≃ₗ[R] p :=
     Submodule.quotientEquivOfIsCompl _ _ hp
   have e2 : (R ⧸ LinearMap.ker (LinearMap.mulRight R x)) ≃ₗ[R]

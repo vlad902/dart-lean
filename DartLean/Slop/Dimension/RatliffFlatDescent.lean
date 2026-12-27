@@ -223,7 +223,7 @@ theorem map_mk_mem_minimalPrimes {I J Q : Ideal S} (hIJ : I ≤ J) (hQ : Q ∈ J
   have hJY : J ≤ Y.comap (Ideal.Quotient.mk I) := Ideal.map_le_iff_le_comap.mp hY.2
   have hle : Y.comap (Ideal.Quotient.mk I) ≤ Q := by
     rw [← hcomapQ]; exact Ideal.comap_mono hYQ
-  have := hQ.2 ⟨Ideal.comap_isPrime _ Y, hJY⟩ hle
+  have := hQ.2 ⟨Ideal.comap_isPrime Y (Ideal.Quotient.mk I), hJY⟩ hle
   calc Q.map (Ideal.Quotient.mk I) ≤ (Y.comap (Ideal.Quotient.mk I)).map (Ideal.Quotient.mk I) :=
         Ideal.map_mono this
     _ = Y := Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective Y
@@ -348,7 +348,7 @@ theorem isUniversallyCatenaryRing_of_isDomain_localCompletion (A : Type u) [Comm
   intro B _ _ hft
   obtain ⟨n, f, hf⟩ := Algebra.FiniteType.iff_quotient_mvPolynomial''.mp hft
   suffices hcat : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) A)) by
-    have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) A ⧸ RingHom.ker f)) :=
+    have hquot : IsCatenaryOrder (PrimeSpectrum (MvPolynomial (Fin n) A ⧸ RingHom.ker f.toRingHom)) :=
       isCatenaryOrder_quotient _ hcat
     exact IsCatenaryOrder.of_orderIso
       (PrimeSpectrum.comapEquiv (Ideal.quotientKerAlgEquivOfSurjective hf).toRingEquiv) hquot

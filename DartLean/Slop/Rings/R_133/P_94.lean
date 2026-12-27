@@ -36,7 +36,7 @@ theorem E_apply_cons (x y : prm.X) (m : List prm.X) (v : PMod prm.K Unit prm.X) 
   induction v using Finsupp.induction_linear with
   | zero => simp
   | add f g hf hg =>
-    simp only [map_add, Finsupp.add_apply, hf, hg]
+    simp only [map_add, add_apply, hf, hg]
     split_ifs <;> simp
   | single p c =>
     obtain ⟨w, l⟩ := p
@@ -49,7 +49,7 @@ theorem E_apply_nil (x : prm.X) (v : PMod prm.K Unit prm.X) :
     stdE prm.K (sr prm) (sr prm) x v ((), []) = 0 := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => simp only [map_add, Finsupp.add_apply, hf, hg, add_zero]
+  | add f g hf hg => simp only [map_add, add_apply, hf, hg, add_zero]
   | single p c =>
     obtain ⟨w, l⟩ := p
     rw [stdE_single]
@@ -60,7 +60,7 @@ theorem S_apply (x : prm.X) (m : List prm.X) (v : PMod prm.K Unit prm.X) :
     stdS prm.K (sr prm) (sr prm) x v ((), m) = v ((), x :: m) := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add f g hf hg => simp only [map_add, Finsupp.add_apply, hf, hg]
+  | add f g hf hg => simp only [map_add, add_apply, hf, hg]
   | single p c =>
     obtain ⟨w, l⟩ := p
     cases l with
@@ -78,7 +78,7 @@ theorem eq_zero_of_add_E (x : prm.X) {v : PMod prm.K Unit prm.X}
   obtain ⟨⟨⟨⟩, m⟩, hp, hmin⟩ := Finset.exists_min_image v.support (fun p => p.2.length)
     (Finsupp.support_nonempty_iff.mpr hv)
   have h1 := congrArg (fun z => z ((), m)) h
-  simp only [Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply] at h1
+  simp only [add_apply, FunLike.coe_zero, Pi.zero_apply] at h1
   have hE : stdE prm.K (sr prm) (sr prm) x v ((), m) = 0 := by
     cases m with
     | nil => exact E_apply_nil x v
@@ -100,7 +100,7 @@ theorem eq_zero_of_add_S (x : prm.X) {v : PMod prm.K Unit prm.X}
   obtain ⟨⟨⟨⟩, m⟩, hp, hmax⟩ := Finset.exists_max_image v.support (fun p => p.2.length)
     (Finsupp.support_nonempty_iff.mpr hv)
   have h1 := congrArg (fun z => z ((), m)) h
-  simp only [Finsupp.add_apply, Finsupp.coe_zero, Pi.zero_apply, S_apply] at h1
+  simp only [add_apply, FunLike.coe_zero, Pi.zero_apply, S_apply] at h1
   have hS : v ((), x :: m) = 0 := by
     by_contra hne
     have := hmax _ (Finsupp.mem_support_iff.mpr hne)
@@ -116,7 +116,7 @@ theorem eq_zero_of_add_E_cons (x : prm.X) {y : PMod prm.K Unit prm.X}
   obtain ⟨⟨⟨⟩, m⟩, hp, hmax⟩ := Finset.exists_max_image y.support (fun p => p.2.length)
     (Finsupp.support_nonempty_iff.mpr hy)
   have h1 := h m
-  simp only [Finsupp.add_apply, E_apply_cons, ite_true] at h1
+  simp only [add_apply, E_apply_cons, ite_true] at h1
   have hS : y ((), x :: m) = 0 := by
     by_contra hne
     have := hmax _ (Finsupp.mem_support_iff.mpr hne)
@@ -162,7 +162,7 @@ open scoped Classical in
 theorem rep_a_apply_cons (x : prm.X) (w : PMod prm.K Unit prm.X) (m : List prm.X) :
     rep prm (1 - gE prm x * gS prm x) w ((), x :: m) = 0 := by
   rw [map_sub, map_one, map_mul, rep_gE, rep_gS, LinearMap.sub_apply, one_apply_eq_self,
-    mul_apply_eq_comp, Finsupp.sub_apply, E_apply_cons, S_apply]
+    mul_apply_eq_comp, sub_apply, E_apply_cons, S_apply]
   simp
 
 theorem a_ne_zero (x : prm.X) : (1 - gE prm x * gS prm x : R_133 prm) ≠ 0 := by
@@ -170,7 +170,7 @@ theorem a_ne_zero (x : prm.X) : (1 - gE prm x * gS prm x : R_133 prm) ≠ 0 := b
   intro h
   have h1 := congrArg (fun z => rep prm z (Finsupp.single ((), []) (1 : prm.K)) ((), [])) h
   simp only [map_sub, map_one, map_mul, rep_gS, LinearMap.sub_apply, one_apply_eq_self,
-    mul_apply_eq_comp, stdS_single_nil, map_zero, Finsupp.coe_zero,
+    mul_apply_eq_comp, stdS_single_nil, map_zero, FunLike.coe_zero,
     Pi.zero_apply, LinearMap.zero_apply, sub_zero, Finsupp.single_eq_same] at h1
   exact one_ne_zero h1
 

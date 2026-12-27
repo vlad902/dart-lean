@@ -99,7 +99,7 @@ theorem mem_I_149_iff (prm : R_149.Param.{u}) {f : R_149Series prm} :
       have h1 : ¬ (ex2 ≤ m) := by rw [le_iff]; simp only [ex2_zero, ex2_one]; omega
       have h2 : ¬ (ex + ey ≤ m) := by
         rw [le_iff]
-        simp only [Finsupp.add_apply, ex_zero, ex_one, ey_zero, ey_one]
+        simp only [add_apply, ex_zero, ex_one, ey_zero, ey_one]
         omega
       rw [← hab, map_add, X_zero_sq_eq, X_zero_mul_X_one_eq, coeff_mul_monomial,
         coeff_mul_monomial, ite_eq_right h1, ite_eq_right h2, add_zero]
@@ -125,7 +125,7 @@ theorem mem_I_149_iff (prm : R_149.Param.{u}) {f : R_149Series prm} :
           rw [ite_eq_right hn1, zero_add, ite_eq_right hn2, hmex, h1]
         · have hp2 : ex + ey ≤ m := hle2.mpr ⟨by omega, hm1⟩
           have hsub0 : (m - (ex + ey)) 0 = 0 := by
-            simp only [Finsupp.tsub_apply, Finsupp.add_apply, ex_zero, ey_zero]
+            simp only [Finsupp.tsub_apply, add_apply, ex_zero, ey_zero]
             omega
           rw [ite_eq_right hn1, zero_add, ite_eq_left hp2, coeff_divXY, ite_eq_left hsub0,
             mul_one, tsub_add_cancel_of_le hp2]
@@ -134,7 +134,7 @@ theorem mem_I_149_iff (prm : R_149.Param.{u}) {f : R_149Series prm} :
       rcases le_or_gt 1 (m 1) with hm1 | hm1
       · have hp2 : ex + ey ≤ m := hle2.mpr ⟨by omega, hm1⟩
         have hsubne : ¬ ((m - (ex + ey)) 0 = 0) := by
-          simp only [Finsupp.tsub_apply, Finsupp.add_apply, ex_zero, ey_zero]
+          simp only [Finsupp.tsub_apply, add_apply, ex_zero, ey_zero]
           omega
         rw [ite_eq_left hp2, coeff_divXY, ite_eq_right hsubne, zero_mul, add_zero]
       · have hn2 : ¬ (ex + ey ≤ m) := fun h => by have := (hle2.mp h).2; omega

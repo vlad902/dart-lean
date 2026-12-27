@@ -184,9 +184,9 @@ theorem no_fixed_gcd (d u v : A) (hd : σA d = d) (ha : d ∣ a₀) (hb : d ∣ 
   have hc : c = 0 := by
     rw [← single_eq_C_mul_T, ← single_eq_C_mul_T] at h
     have := congrArg (fun f : A => f.coeff k) h
-    simp only [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single, Finsupp.add_apply,
+    simp only [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single, _root_.add_apply,
       Finsupp.single_apply] at this
-    simpa [show ¬(-k - 1 = k) by omega] using this
+    simpa [show ¬(k = -k - 1) by omega] using this
   subst hc
   have := congrArg (fun f : A => f.eval₂ (RingHom.id ℂ) 1) hww
   simp at this

@@ -251,8 +251,8 @@ theorem weakGlobalDim_le_of_fg_comm (n : ℕ)
     · intro hx
       refine ⟨e.symm x, ?_, by simp⟩
       change e.symm x ∈ J.comap e
-      rw [Ideal.mem_comap, RingEquiv.apply_symm_apply]
-      exact hx
+      rw [Ideal.mem_comap]
+      simpa using hx
   let e' : (ModuleCat.of R (R ⧸ I)) ≃ₛₗ[RingHomClass.toRingHom e]
       (ModuleCat.of Rᵐᵒᵖ (Rᵐᵒᵖ ⧸ J)) :=
     Submodule.Quotient.equiv (I : Submodule R R) (J : Submodule Rᵐᵒᵖ Rᵐᵒᵖ) e.toSemilinearEquiv hmap

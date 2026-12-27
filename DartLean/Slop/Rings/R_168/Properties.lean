@@ -128,7 +128,7 @@ theorem not_P_70_left_R_168 : ¬ P_70.left R_168 := by
   intro h
   obtain ⟨s, hs⟩ := (h R_168.evenLim).out
   set two : R_168.evenLim := ⟨2, R_168.two_mem_evenLim⟩
-  choose d hd using fun j : R_168.evenLim => R_168.exists_two_mul ((Finsupp.lapply j).comp s)
+  choose d hd using fun j : R_168.evenLim => R_168.exists_two_mul ((FunLike.evalLinearMap R_168 (R_168.evenLim →₀ R_168) j).comp s)
   have h1 := congrArg Subtype.val (hs two)
   rw [Finsupp.linearCombination_apply, Finsupp.sum, Submodule.coe_sum] at h1
   simp only [Submodule.coe_smul, id, smul_eq_mul] at h1

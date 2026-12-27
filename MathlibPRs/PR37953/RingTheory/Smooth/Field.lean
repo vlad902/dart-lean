@@ -86,7 +86,7 @@ lemma Algebra.h1Cotangent_eq_comap_of_algebraMap_injective [Algebra S T] [IsScal
 
 lemma Algebra.Extension.ker_eq_comap_of_subalgebra (S : Subalgebra R T) :
     (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val) := by
+    (MvPolynomial.rename S.val).toRingHom := by
   have algmap_eq : (algebraMap (Generators.self R T).toExtension.Ring T).comp
     (MvPolynomial.rename S.val).toRingHom = S.val.toRingHom.comp
     (algebraMap (Generators.self R S).toExtension.Ring S) :=
@@ -111,7 +111,7 @@ lemma Algebra.h1Cotangent_subsingleton_of_subalgebra
     simp only [Subalgebra.coe_val, SetLike.coe_sort_coe, MvPolynomial.rename_rename, hy']
     congr 1
   have eqcomap : (Generators.self R S).toExtension.ker = (Generators.self R T).toExtension.ker.comap
-    (MvPolynomial.rename S.val) := Algebra.Extension.ker_eq_comap_of_subalgebra S
+    (MvPolynomial.rename S.val).toRingHom := Algebra.Extension.ker_eq_comap_of_subalgebra S
   have zmem : z ∈ (Generators.self R S).toExtension.ker := by
     simpa [eqcomap] using! Ideal.mem_comap.mpr (hz ▸ y.property)
   let z' : (Generators.self R ↥S).toExtension.Cotangent := Ideal.toCotangent _ ⟨z, zmem⟩

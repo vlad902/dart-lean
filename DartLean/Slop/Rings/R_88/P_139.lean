@@ -29,7 +29,7 @@ def noExpOne : Subalgebra ℝ (MvPolynomial ℕ ℝ) where
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (MvPolynomial.support_mul f g hm)
     have h1 := hf a ha i
     have h2 := hg b hb i
-    simp only [Finsupp.add_apply]
+    simp only [add_apply]
     omega
   add_mem' := by
     intro f g hf hg m hm i
@@ -39,7 +39,7 @@ def noExpOne : Subalgebra ℝ (MvPolynomial ℕ ℝ) where
   algebraMap_mem' := by
     intro r m hm i
     rw [MvPolynomial.algebraMap_eq, MvPolynomial.mem_support_iff, MvPolynomial.coeff_C] at hm
-    have hm0 : m = 0 := by by_contra h; simp [Ne.symm h] at hm
+    have hm0 : m = 0 := by by_contra h; rw [ite_eq_right h] at hm; exact hm rfl
     simp [hm0]
 
 theorem X_pow_mem_noExpOne (i : ℕ) {k : ℕ} (hk : k ≠ 1) :

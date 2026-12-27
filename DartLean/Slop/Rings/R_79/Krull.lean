@@ -232,13 +232,13 @@ theorem Eop_single (i j m : ℕ) :
 theorem Eop_apply (i j : ℕ) (x : W D) : Eop i j x = single i (x j) := by
   induction x using Finsupp.induction_linear with
   | zero => simp
-  | add x y hx hy => rw [map_add, hx, hy, Finsupp.add_apply, single_add]
+  | add x y hx hy => rw [map_add, hx, hy, add_apply, single_add]
   | single m a =>
     rw [← smul_single_one, map_smul, Eop_single, smul_ite, smul_single_one, smul_zero,
-      Finsupp.smul_apply, single_apply, smul_eq_mul]
+      smul_apply, single_apply, smul_eq_mul]
     by_cases h : m = j
-    · rw [ite_eq_left h, ite_eq_left h, mul_one]
-    · rw [ite_eq_right h, ite_eq_right h, mul_zero, single_zero]
+    · simp [h]
+    · simp [h, Ne.symm h]
 
 /-- The image of `R_79`. -/
 def InIm (d : ℕ → D) (L : Module.End D (W D)) : Prop := ∃ s : R_79, φ d s = L
@@ -419,7 +419,7 @@ theorem inter_gen (d : ℕ → D) (d' : ℕ → D') (hd : ∀ i, f (d i) = d' i)
     Inter f (gen d g) (gen d' g) := by
   have hN : Inter f (N d) (N d') := inter_op f _ _ fun m => by
     ext k
-    simp only [Finsupp.mapRange_apply, Finsupp.smul_apply, single_apply, smul_eq_mul, map_mul,
+    simp only [Finsupp.mapRange_apply, smul_apply, single_apply, smul_eq_mul, map_mul,
       coef]
     split_ifs <;> simp [hd]
   have hi1 : Inter f (i1 : Module.End D (W D)) i1 := inter_op f _ _ fun m => by simp

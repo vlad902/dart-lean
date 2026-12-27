@@ -162,7 +162,7 @@ theorem Param.firstOrderSolvable (prm : Param.{u}) :
     intro c' h
     have h1 := congrArg (fun q : MvPolynomial (Fin 2) prm.k => q.coeff (Finsupp.single 1 1)) h
     have hne : (0 : Fin 2 →₀ ℕ) ≠ Finsupp.single 1 1 := (Finsupp.single_ne_zero.mpr one_ne_zero).symm
-    simp [p, MvPolynomial.coeff_C, hne] at h1
+    simp [p, MvPolynomial.coeff_C] at h1
   obtain ⟨ξ, hξ⟩ := prm.exists_root 1 p hp
   refine ⟨ξ, ?_⟩
   simp only [p, map_sub, map_add, map_mul, MvPolynomial.eval_X, MvPolynomial.eval_C] at hξ

@@ -57,8 +57,9 @@ private theorem coeff_commSq :
     commSq.coeff (FreeMonoid.of 0 * FreeMonoid.of 1 * (FreeMonoid.of 0 * FreeMonoid.of 1)) = 1 := by
   classical
   simp only [commSq, MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_sub, MonoidAlgebra.coeff_single,
-    Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.single_apply,
-    ite_eq_right w0110_ne_w0101, ite_eq_right w1001_ne_w0101, ite_eq_right w1010_ne_w0101]
+    FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.single_apply,
+    ite_eq_right (Ne.symm w0110_ne_w0101), ite_eq_right (Ne.symm w1001_ne_w0101),
+    ite_eq_right (Ne.symm w1010_ne_w0101)]
   simp
 
 /-- `commSq` is monic: every word in its support is one of the four (equal-length) words above,
@@ -81,9 +82,9 @@ private theorem commSq_monic :
   · classical
     refine absurd ?_ hv
     simp only [commSq, MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_sub, MonoidAlgebra.coeff_single,
-      Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.single_apply,
-      ite_eq_right (Ne.symm h0101), ite_eq_right (Ne.symm h0110), ite_eq_right (Ne.symm h1001),
-      ite_eq_right (Ne.symm h1010)]
+      FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.single_apply,
+      ite_eq_right h0101, ite_eq_right h0110, ite_eq_right h1001,
+      ite_eq_right h1010]
     ring
 
 private theorem evalPI_commSq {R : Type u} [Ring R] (r : Fin 2 → R) :

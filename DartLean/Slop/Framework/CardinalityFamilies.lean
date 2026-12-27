@@ -218,7 +218,7 @@ theorem mk_univLoc_le {R : Type u} [Ring R] (Sig : ∀ n : ℕ, Matrix (Fin n) (
         Fintype.card_fin, lift_uzero, lift_natCast]
       exact power_nat_le_max.trans (max_comm _ _).le
     have hF : lift.{u} #(Fin n × Fin n) ≤ κ :=
-      (lift_lt_aleph0.mpr (lt_aleph0_of_finite _)).le.trans hκ
+      (lift_lt_aleph0.mpr (mk_lt_aleph0 _)).le.trans hκ
     rw [mk_prod]
     simp only [lift_uzero]
     exact mul_le_of_le hκ ((mk_subtype_le _).trans hM) hF

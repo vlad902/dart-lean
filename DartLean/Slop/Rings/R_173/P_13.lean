@@ -35,7 +35,7 @@ variable (N : ℕ)
 
 /-- Restriction of a finitely supported vector to its first `N` coordinates. -/
 noncomputable def res : (ℕ →₀ ℚ) →ₗ[ℚ] (Fin N → ℚ) :=
-  LinearMap.pi fun i : Fin N => Finsupp.lapply (i : ℕ)
+  LinearMap.pi fun i : Fin N => FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) (i : ℕ)
 
 /-- Inclusion of `ℚ^N` as the first `N` coordinates. -/
 noncomputable def inc : (Fin N → ℚ) →ₗ[ℚ] (ℕ →₀ ℚ) :=
@@ -50,7 +50,7 @@ theorem inc_apply (w : Fin N → ℚ) :
 @[simp] theorem res_inc (w : Fin N → ℚ) : res N (inc N w) = w := by
   funext j
   rw [res_apply, inc_apply]
-  rw [Finsupp.finsetSum_apply]
+  rw [sum_apply]
   rw [Finset.sum_eq_single j]
   · simp
   · intro b _ hb
@@ -86,7 +86,7 @@ theorem emb_single_of_lt (M : Matrix (Fin N) (Fin N) ℚ) {j : ℕ} (hj : j < N)
     · have : i = (⟨j, hj⟩ : Fin N) := Fin.ext h
       subst this
       simp
-    · rw [Finsupp.single_apply, Pi.single_apply, ite_eq_right (Ne.symm h),
+    · rw [Finsupp.single_apply, Pi.single_apply, ite_eq_right h,
         ite_eq_right (show ¬ i = (⟨j, hj⟩ : Fin N) from fun hc => h (congrArg Fin.val hc))]
   rw [emb_apply, hres, Matrix.mulVec_single, inc_apply]
   simp
@@ -172,7 +172,7 @@ theorem R_173FM_eq_emb {f : Module.End ℚ (ℕ →₀ ℚ)} (hf : f ∈ R_173FM
   by_cases hj : j < N
   · rw [emb_single_of_lt N _ hj]
     refine Finsupp.ext fun m => ?_
-    rw [Finsupp.finsetSum_apply]
+    rw [sum_apply]
     by_cases hm : m < N
     · rw [Finset.sum_eq_single (⟨m, hm⟩ : Fin N)]
       · simp [entry_def]

@@ -276,7 +276,7 @@ theorem finite_integralClosure_mvPolynomial_of_descent {σ : Type v} {B : Type u
         rw [← pb.basis.sum_repr (P.coeff α : L₀)]
         refine Finset.sum_eq_zero fun i _ => ?_
         have h := congrArg (fun q : MvPolynomial σ F => q.coeff α) (hQ i)
-        simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq',
+        simp only [Q, MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial, Finset.sum_ite_eq,
           hα, ite_true] at h
         change lam α i • _ = 0
         rw [h]

@@ -105,7 +105,7 @@ private theorem corner_eq_zero (hV : P_75.left R) (hm : P_156.right R)
   have hfire (i : Fin n) : f.coeff (3 * (i.val + 1) + 1) = z i := by
     rw [hf]
     have h0 : 3 * (i.val + 1) + 1 ≠ 0 := by omega
-    have h1 : 1 ≠ 3 * (i.val + 1) + 1 := by omega
+    have h1 : 3 * (i.val + 1) + 1 ≠ 1 := by omega
     have hz := hcoef (3 * (i.val + 1) + 1) (by intro j; omega)
     simp only [coeff_add, coeff_C, h0, ite_false, coeff_monomial, Finsupp.single_apply, h1,
       coeff_C_mul, hz, mul_zero, hshift, hcoefAt, hza, zero_add]

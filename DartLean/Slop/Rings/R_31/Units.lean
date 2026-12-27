@@ -47,20 +47,21 @@ theorem aug_mk_eq_coeff (f : KS prm) : aug prm (mk prm f) = f.coeff 1 := by
   classical
   induction f using MonoidAlgebra.induction_linear with
   | zero => simp
-  | add f g hf hg => rw [map_add, map_add, hf, hg, MonoidAlgebra.coeff_add, Finsupp.add_apply]
+  | add f g hf hg => rw [map_add, map_add, hf, hg, MonoidAlgebra.coeff_add, add_apply]
   | single s r =>
     rw [mk_single, map_mul, AlgHom.commutes, aug_basisElem, MonoidAlgebra.coeff_single,
       Finsupp.single_apply]
     by_cases hs : s = 1
     · simp [hs]
-    · simp [hs]
+    · rw [ite_eq_right hs, ite_eq_right (Ne.symm hs)]
+      simp
 
 /-- The `T`-coefficients of a product equal to `1`. -/
 theorem coeff_mul_of_mk_mul_eq_one {U V : KS prm} (h : mk prm U * mk prm V = 1) {k : S prm}
     (hk : k ∈ T prm) [Decidable (k = 1)] : (U * V).coeff k = if k = 1 then 1 else 0 := by
   have h0 : mk prm (U * V - 1) = 0 := by rw [map_sub, map_mul, h, map_one, sub_self]
   have := (mk_eq_zero_iff _).1 h0 k hk
-  rw [MonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero, MonoidAlgebra.one_def,
+  rw [MonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero, MonoidAlgebra.one_def,
     MonoidAlgebra.coeff_single] at this
   rw [this]
   by_cases hk1 : k = 1

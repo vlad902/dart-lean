@@ -21,7 +21,7 @@ noncomputable def toEndAlg : R_93 →ₐ[ℚ] Module.End ℚ (ℕ →₀ ℚ) :=
 theorem toEndAlg_injective : Function.Injective toEndAlg := Subtype.val_injective
 
 theorem toEndAlg_rankOne (i : ℕ) (w : ℕ →₀ ℚ) : ∃ a : R_93, toEndAlg a = rankOne i w :=
-  ⟨rankOneElt (Finsupp.lapply i) w, rfl⟩
+  ⟨rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) w, rfl⟩
 
 theorem toEndAlg_fr (x : R_93) : ∃ q : ℚ,
     (LinearMap.range (toEndAlg x - algebraMap ℚ (Module.End ℚ (ℕ →₀ ℚ)) q)).FG := by

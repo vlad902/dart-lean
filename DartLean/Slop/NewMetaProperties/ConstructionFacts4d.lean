@@ -216,8 +216,8 @@ theorem not_finite_rank_identity [Nontrivial A] [Infinite ι] {n : ℕ}
   classical
   obtain ⟨j, hj⟩ := Infinite.exists_notMem_finset (Finset.univ.biUnion fun k => (w k).support)
   have := congrArg (fun v => v j) (h (Finsupp.single j 1))
-  simp only [Finsupp.single_eq_same, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul] at this
+  simp only [Finsupp.single_eq_same, FunLike.coe_sum, Finset.sum_apply,
+    FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] at this
   rw [Finset.sum_eq_zero fun k _ => ?_] at this
   · exact one_ne_zero this
   · have : j ∉ (w k).support := fun hk => hj (Finset.mem_biUnion.mpr ⟨k, Finset.mem_univ _, hk⟩)
@@ -231,7 +231,7 @@ theorem not_P_79_left_end [Nontrivial A] [Infinite ι] (i₀ : ι) :
   intro hP
   let e₀ : ι →₀ A := Finsupp.single i₀ 1
   -- `r w` sends `e₀` to `w`
-  let r : (ι →₀ A) → 𝔼 := fun w => (Finsupp.lapply i₀).smulRight w
+  let r : (ι →₀ A) → 𝔼 := fun w => (FunLike.evalLinearMap A (ι →₀ A) i₀).smulRight w
   have hr : ∀ w x, r w x = x i₀ • w := fun w x => rfl
   have hre : ∀ w, r w • e₀ = w := fun w => by
     change r w e₀ = w; rw [hr]; simp [e₀]
@@ -252,7 +252,8 @@ theorem not_P_79_left_end [Nontrivial A] [Infinite ι] (i₀ : ι) :
     have : Pi.single k (w k) = r (w k) • LinearMap.single 𝔼 (fun _ => ι →₀ A) k e₀ := by
       rw [← map_smul, hre]; rfl
     rw [this, map_smul, smul_eq_mul]
-  refine not_finite_rank_identity (fun k => Finsupp.lapply i₀ ∘ₗ c k) w fun v => ?_
+  refine not_finite_rank_identity
+    (fun k => FunLike.evalLinearMap A (ι →₀ A) i₀ ∘ₗ c k) w fun v => ?_
   have := congrArg (fun g : 𝔼 => g v) hsum
   simp only [one_apply_eq_self, LinearMap.coe_sum, Finset.sum_apply,
     mul_apply_eq_comp] at this
@@ -265,7 +266,7 @@ theorem not_P_79_right_end [Nontrivial A] [Infinite ι] (i₀ : ι) :
   classical
   intro hP
   let e₀ : ι →₀ A := Finsupp.single i₀ 1
-  let π₀ : RowMod A ι := RowMod.ofLin (Finsupp.lapply i₀)
+  let π₀ : RowMod A ι := RowMod.ofLin (FunLike.evalLinearMap A (ι →₀ A) i₀)
   -- `s φ = v ↦ φ v • e₀`, so `π₀ ∘ s φ = φ`
   let s : RowMod A ι → 𝔼 := fun φ => LinearMap.smulRight φ.toLin e₀
   have hs : ∀ φ : RowMod A ι, MulOpposite.op (s φ) • π₀ = φ := fun φ =>
@@ -279,7 +280,8 @@ theorem not_P_79_right_end [Nontrivial A] [Infinite ι] (i₀ : ι) :
     apply MulOpposite.unop_injective
     apply LinearMap.ext; intro v
     ext i
-    simpa using congrArg (fun φ : RowMod A ι => φ.toLin v) (h (RowMod.ofLin (Finsupp.lapply i)))⟩
+    simpa using congrArg (fun φ : RowMod A ι => φ.toLin v)
+      (h (RowMod.ofLin (FunLike.evalLinearMap A (ι →₀ A) i)))⟩
   obtain ⟨n, F, hF⟩ := hP (RowMod A ι) hfin hfaith
   obtain ⟨w, hw⟩ := hF (MulOpposite.op 1)
   let d : Fin n → 𝔼 := fun k => (F (LinearMap.single 𝔼ᵐᵒᵖ (fun _ => RowMod A ι) k π₀)).unop

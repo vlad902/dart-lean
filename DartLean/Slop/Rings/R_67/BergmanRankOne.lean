@@ -58,7 +58,7 @@ theorem rowsVanish_smulRight (θ : V_70 F →ₗ[F] F) (w : V_70 F) :
     have hle : k ≤ w.support.sup id := Finset.le_sup (f := id) hmem
     omega
   change (θ v • w) k = 0
-  rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
+  rw [smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
 
 /-- The rank-one element `θ ⊗ w` of `R_70sub F`. -/
 noncomputable def rk (θ : V_70 F →ₗ[F] F) (w : V_70 F) : ↥(R_70sub F) :=
@@ -83,11 +83,11 @@ theorem isGen_rk (θ : V_70 F →ₗ[F] F) (w : V_70 F) : IsGen (rk θ w) := by
       change (c : E_70 F) (θ v • w) = 0
       rw [map_smul, h, smul_zero]
     obtain ⟨m, hm⟩ := exists_coord_ne hcw
-    refine ⟨rk (((c : E_70 F) w m)⁻¹ • Finsupp.lapply m) w, Subtype.ext (LinearMap.ext fun v => ?_)⟩
-    change (rk (((c : E_70 F) w m)⁻¹ • Finsupp.lapply m) w : E_70 F)
+    refine ⟨rk (((c : E_70 F) w m)⁻¹ • FunLike.evalLinearMap F (V_70 F) m) w, Subtype.ext (LinearMap.ext fun v => ?_)⟩
+    change (rk (((c : E_70 F) w m)⁻¹ • FunLike.evalLinearMap F (V_70 F) m) w : E_70 F)
       ((c : E_70 F) (θ v • w)) = θ v • w
     rw [map_smul, rk_apply, map_smul]
-    simp [inv_mul_cancel₀ hm]
+    simp [FunLike.evalLinearMap_apply, inv_mul_cancel₀ hm]
   · obtain ⟨u, hu⟩ : ∃ u, θ ((c : E_70 F) u) ≠ 0 := by
       by_contra h
       push Not at h
@@ -102,24 +102,24 @@ theorem isGen_rk (θ : V_70 F →ₗ[F] F) (w : V_70 F) : IsGen (rk θ w) := by
 /-- **A finite-rank matrix is the sum of its rows**, each a rank-one element. -/
 theorem eq_sum_rk {x : ↥(R_70sub F)} {n : ℕ} (h : RowsVanish n (x : E_70 F)) :
     x = ∑ i ∈ Finset.range n,
-      rk ((Finsupp.lapply i).comp ((x : E_70 F) : V_70 F →ₗ[F] V_70 F)) (e_70 i) := by
+      rk ((FunLike.evalLinearMap F (V_70 F) i).comp ((x : E_70 F) : V_70 F →ₗ[F] V_70 F)) (e_70 i) := by
   classical
   refine Subtype.ext ?_
-  rw [show ((∑ i ∈ Finset.range n, rk ((Finsupp.lapply i).comp ((x : E_70 F) :
+  rw [show ((∑ i ∈ Finset.range n, rk ((FunLike.evalLinearMap F (V_70 F) i).comp ((x : E_70 F) :
       V_70 F →ₗ[F] V_70 F)) (e_70 i) : ↥(R_70sub F)) : E_70 F) =
-      ∑ i ∈ Finset.range n, LinearMap.smulRight ((Finsupp.lapply i).comp ((x : E_70 F) :
+      ∑ i ∈ Finset.range n, LinearMap.smulRight ((FunLike.evalLinearMap F (V_70 F) i).comp ((x : E_70 F) :
         V_70 F →ₗ[F] V_70 F)) (e_70 i) from map_sum (R_70sub F).subtype _ _]
   refine LinearMap.ext fun v => Finsupp.ext fun k => ?_
-  rw [LinearMap.sum_apply, Finsupp.finsetSum_apply]
+  rw [LinearMap.sum_apply, sum_apply]
   have hterm : ∀ i : ℕ,
-      ((LinearMap.smulRight ((Finsupp.lapply i).comp ((x : E_70 F) : V_70 F →ₗ[F] V_70 F))
+      ((LinearMap.smulRight ((FunLike.evalLinearMap F (V_70 F) i).comp ((x : E_70 F) : V_70 F →ₗ[F] V_70 F))
         (e_70 i)) v) k = if i = k then (x : E_70 F) v k else 0 := by
     intro i
     change (((x : E_70 F) v i) • e_70 i) k = _
-    rw [e_70, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    rw [e_70, smul_apply, Finsupp.single_apply, smul_eq_mul]
     by_cases hik : i = k
-    · rw [ite_eq_left hik, ite_eq_left hik, hik, mul_one]
-    · rw [ite_eq_right hik, ite_eq_right hik, mul_zero]
+    · rw [ite_eq_left hik.symm, ite_eq_left hik, hik, mul_one]
+    · rw [ite_eq_right (Ne.symm hik), ite_eq_right hik, mul_zero]
   simp only [hterm, Finset.sum_ite_eq']
   by_cases hk : k < n
   · rw [ite_eq_left (Finset.mem_range.2 hk)]
@@ -138,7 +138,7 @@ theorem exists_sum_isGen (x : ↥(SterS.sub F F)) (hx : SterS.symbol F F x = 0) 
   obtain ⟨n, hn⟩ := (symbol_eq_zero_iff' x).mp hx
   set y := (sterEquiv F).symm x
   refine ⟨Finset.range n, fun i => sterEquiv F
-    (rk ((Finsupp.lapply i).comp ((y : E_70 F) : V_70 F →ₗ[F] V_70 F)) (e_70 i)),
+    (rk ((FunLike.evalLinearMap F (V_70 F) i).comp ((y : E_70 F) : V_70 F →ₗ[F] V_70 F)) (e_70 i)),
     fun i => (isGen_rk _ _).map (sterEquiv F), ?_⟩
   have h := congrArg (sterEquiv F) (eq_sum_rk hn)
   rw [RingEquiv.apply_symm_apply] at h

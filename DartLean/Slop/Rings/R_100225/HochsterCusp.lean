@@ -49,7 +49,7 @@ def cusp : Subalgebra (ZMod 2) Poly where
     obtain ⟨a, ha, b, hb, rfl⟩ := Finset.mem_add.mp (support_mul f g hd)
     have h1 := hf a ha i
     have h2 := hg b hb i
-    simp only [Finsupp.add_apply]
+    simp only [_root_.add_apply]
     omega
   add_mem' := by
     classical
@@ -75,7 +75,7 @@ theorem monomial_mem_cusp {d : ℕ →₀ ℕ} (hd : ∀ i, d i ≠ 1) (r : ZMod
   intro e he i
   have : e = d := by
     by_contra hne
-    rw [mem_support_iff, coeff_monomial, ite_eq_right (Ne.symm hne)] at he
+    rw [mem_support_iff, coeff_monomial, ite_eq_right hne] at he
     exact he rfl
   exact this ▸ hd i
 
@@ -117,7 +117,7 @@ theorem xPow_notMem_P {i j : ℕ} (hij : i ≠ j) {n : ℕ} (hn : n ≠ 1) : xPo
   push Not
   refine ⟨Finsupp.single i n, ?_, ?_⟩
   · rw [support_monomial, ite_eq_right one_ne_zero, Finset.mem_singleton]
-  · rw [Finsupp.single_apply, ite_eq_right hij]
+  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hij)]
 
 /-- Distinct `P_i` are incomparable. -/
 theorem eq_of_P_le {i j : ℕ} (h : P i ≤ P j) : i = j := by

@@ -35,8 +35,7 @@ theorem coeff_one_add_X (n : ℕ) :
   · obtain rfl : n = 0 := by omega
     simp
   · simp
-  · simp [show n ≠ 0 by omega, show n ≠ 1 by omega, show (0 : ℕ) ≠ n by omega,
-      show (1 : ℕ) ≠ n by omega]
+  · simp [show n ≠ 0 by omega, show n ≠ 1 by omega]
 
 theorem natDegree_one_add_X : natDegree (1 + SkewPolynomial.X : SkewPolynomial R_158) = 1 := by
   refine le_antisymm (natDegree_le_iff.mpr fun m hm => ?_) (le_natDegree_of_ne_zero ?_)

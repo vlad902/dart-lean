@@ -41,7 +41,7 @@ theorem apply_eq_sum_70 (f : E_70 F) (v : V_70 F) (i : ℕ) :
   calc f v i = f (v.sum fun j c => c • e_70 j) i := by rw [hv]
     _ = (v.sum fun j c => c • f (e_70 j)) i := by rw [map_finsuppSum]; simp
     _ = ∑ m ∈ v.support, v m * entry_70 f i m := by
-        rw [Finsupp.sum, Finsupp.finsetSum_apply]; rfl
+        rw [Finsupp.sum, sum_apply]; rfl
 
 /-- The entrywise matrix product: `(f g)_{i j} = ∑_m f_{i m} g_{m j}`, the sum being finite by
 column-finiteness of `g`. -/
@@ -101,7 +101,7 @@ theorem not_ordGe_one_one : ¬ OrdGe (1 : E_70 F) 1 := by
   exact one_ne_zero this
 
 theorem entry_70_shiftUp (i j : ℕ) : entry_70 (shiftUp : E_70 F) i j = if j + 1 = i then 1 else 0 := by
-  simp [entry_70, e_70, Finsupp.single_apply]
+  simp [entry_70, e_70, Finsupp.single_apply, eq_comm]
 
 theorem ordGe_shiftUp : OrdGe (shiftUp : E_70 F) (-1) :=
   ⟨0, fun i j _ hij => by rw [entry_70_shiftUp, ite_eq_right (by omega)]⟩
@@ -286,29 +286,30 @@ theorem not_injective_of_ordGe_one {f : E_70 F} (h : OrdGe f 1) : ¬ Function.In
   intro hinj
   set emb : (Fin (n + 1) → F) →ₗ[F] V_70 F :=
     Fintype.linearCombination F (fun j : Fin (n + 1) => e_70 (j : ℕ)) with hemb
-  set pr : V_70 F →ₗ[F] (Fin n → F) := LinearMap.pi (fun i : Fin n => Finsupp.lapply (i : ℕ)) with hpr
+  set pr : V_70 F →ₗ[F] (Fin n → F) :=
+    LinearMap.pi (fun i : Fin n => FunLike.evalLinearMap F (V_70 F) (i : ℕ)) with hpr
   set L : (Fin (n + 1) → F) →ₗ[F] (Fin n → F) := pr ∘ₗ (f ∘ₗ emb) with hL
   have hker : LinearMap.ker L ≠ ⊥ := LinearMap.ker_ne_bot_of_finrank_lt (by simp)
   obtain ⟨lam, hlam, hlam0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hker
   have hLlam : L lam = 0 := LinearMap.mem_ker.mp hlam
   have hembapp : ∀ (k : ℕ), (emb lam) k = ∑ j : Fin (n + 1), lam j * (e_70 (j : ℕ)) k := by
     intro k
-    rw [hemb, Fintype.linearCombination_apply, Finsupp.finsetSum_apply]
+    rw [hemb, Fintype.linearCombination_apply, sum_apply]
     simp
   have hfemb : ∀ (i : ℕ), (f (emb lam)) i = ∑ j : Fin (n + 1), lam j * (f (e_70 (j : ℕ))) i := by
     intro i
     have : f (emb lam) = ∑ j : Fin (n + 1), lam j • f (e_70 (j : ℕ)) := by
       rw [hemb, Fintype.linearCombination_apply, map_sum]
       simp
-    rw [this, Finsupp.finsetSum_apply]
+    rw [this, sum_apply]
     simp
   -- `f (emb lam) = 0`
   have hz : f (emb lam) = 0 := by
     refine Finsupp.ext fun i => ?_
     by_cases hi : i < n
     · have := congrFun hLlam ⟨i, hi⟩
-      simpa [hL, hpr, Finsupp.lapply_apply] using this
-    · rw [hfemb i, Finsupp.coe_zero, Pi.zero_apply]
+      simpa [hL, hpr, FunLike.evalLinearMap_apply] using this
+    · rw [hfemb i, FunLike.coe_zero, Pi.zero_apply]
       refine Finset.sum_eq_zero fun j _ => ?_
       have : (f (e_70 (j : ℕ))) i = 0 := hn i (j : ℕ) (by omega) (by
         have : (j : ℕ) < n + 1 := j.isLt

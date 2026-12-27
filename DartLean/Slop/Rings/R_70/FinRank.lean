@@ -43,7 +43,7 @@ theorem rowsVanish_smulRight (θ : (V_70 ℚ) →ₗ[ℚ] ℚ) (w : (V_70 ℚ)) 
     have hle : k ≤ w.support.sup id := Finset.le_sup (f := id) hmem
     omega
   change (θ v • w) k = 0
-  rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
+  rw [smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
 
 theorem toeplitz_70_smulRight (θ : (V_70 ℚ) →ₗ[ℚ] ℚ) (w : (V_70 ℚ)) :
     Toeplitz_70 (LinearMap.smulRight θ w) :=
@@ -56,19 +56,19 @@ theorem smulRight_mem_range_70 (θ : (V_70 ℚ) →ₗ[ℚ] ℚ) (w : (V_70 ℚ)
 /-- **A finite-rank matrix is the sum of its rows**, each row being a rank-one map. -/
 theorem smulRight_decomp {A : (E_70 ℚ)} {n : ℕ} (h : RowsVanish n A) :
     A = ∑ i ∈ Finset.range n,
-      LinearMap.smulRight ((Finsupp.lapply i).comp (A : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 i) := by
+      LinearMap.smulRight ((FunLike.evalLinearMap ℚ (V_70 ℚ) i).comp (A : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 i) := by
   classical
   refine LinearMap.ext fun v => Finsupp.ext fun k => ?_
-  rw [LinearMap.sum_apply, Finsupp.finsetSum_apply]
+  rw [LinearMap.sum_apply, sum_apply]
   have hterm : ∀ i : ℕ,
-      ((LinearMap.smulRight ((Finsupp.lapply i).comp (A : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 i)) v) k
+      ((LinearMap.smulRight ((FunLike.evalLinearMap ℚ (V_70 ℚ) i).comp (A : (V_70 ℚ) →ₗ[ℚ] (V_70 ℚ))) (e_70 i)) v) k
         = if i = k then A v k else 0 := by
     intro i
     change ((A v i) • e_70 i) k = _
-    rw [e_70, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+    rw [e_70, smul_apply, Finsupp.single_apply, smul_eq_mul]
     by_cases hik : i = k
-    · rw [ite_eq_left hik, ite_eq_left hik, hik, mul_one]
-    · rw [ite_eq_right hik, ite_eq_right hik, mul_zero]
+    · rw [ite_eq_left hik.symm, ite_eq_left hik, hik, mul_one]
+    · rw [ite_eq_right (Ne.symm hik), ite_eq_right hik, mul_zero]
   simp only [hterm, Finset.sum_ite_eq']
   by_cases hk : k < n
   · rw [ite_eq_left (Finset.mem_range.2 hk)]

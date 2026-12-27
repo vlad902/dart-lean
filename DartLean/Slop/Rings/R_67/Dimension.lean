@@ -79,8 +79,8 @@ variable {prm : R_67.Param.{u}}
 
 /-- A nonzero element of `I_B = ker ψ ⊆ B`: the rank-one matrix unit `e₀₀` of Bergman's ring. -/
 noncomputable def rk1 (prm : R_67.Param.{u}) : R_70F prm :=
-  sterEquiv (F_67 prm) ⟨LinearMap.smulRight (Finsupp.lapply 0) (e_70 0),
-    toeplitz_70_of_rowsVanish (R_67.rowsVanish_smulRight _ _)⟩
+  sterEquiv (F_67 prm) ⟨LinearMap.smulRight (FunLike.evalLinearMap (F_67 prm) (V_70 (F_67 prm)) 0)
+      (e_70 0), toeplitz_70_of_rowsVanish (R_67.rowsVanish_smulRight _ _)⟩
 
 theorem symbol_rk1 : symbol (F_67 prm) (F_67 prm) (rk1 prm) = 0 :=
   (symbol_eq_zero_iff' _).2 ⟨_, by
@@ -90,7 +90,7 @@ theorem rk1_ne_zero : rk1 prm ≠ 0 := by
   intro h
   rw [rk1, map_eq_zero_iff _ (sterEquiv (F_67 prm)).injective] at h
   have := congrArg (fun x : ↥(R_70sub (F_67 prm)) => (x.val (e_70 0)) 0) h
-  simp [e_70] at this
+  simp [e_70, FunLike.evalLinearMap_apply] at this
 
 /-- The layer `M_fin(I_B)` as a two-sided ideal. -/
 noncomputable def lay1Ideal (prm : R_67.Param.{u}) : TwoSidedIdeal (R_67 prm) :=

@@ -58,7 +58,7 @@ theorem apply_eq_sum (f : Module.End K (ι →₀ K)) (v : ι →₀ K) :
 theorem entry_mul (f g : Module.End K (ι →₀ K)) (i j : ι) :
     entry (f * g) i j = (g (Finsupp.single j (1 : K))).sum fun k c => c * entry f i k := by
   rw [entry_def, mul_apply_eq_comp, apply_eq_sum f (g (Finsupp.single j 1)), Finsupp.sum,
-    Finsupp.sum, Finset.sum_apply']
+    Finsupp.sum, sum_apply]
   exact Finset.sum_congr rfl fun k _ => rfl
 
 /-! ### Rows and the transpose -/

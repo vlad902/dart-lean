@@ -276,14 +276,14 @@ theorem surv190_eq_none_of_mul_a {x : (R_190 prm)} (hx : x * a_R190 prm = 0) {ω
   obtain ⟨ω', hω'⟩ := Option.ne_none_iff_exists'.mp hne
   have h0 : ρa190 prm (evL_190 prm x) = 0 := by rw [← evL_mul_a_190, hx, map_zero]
   have hc := congrArg (fun w => w ω') h0
-  simp only [Finsupp.zero_apply] at hc
-  rw [ρa190, Finsupp.lsum_apply, Finsupp.sum, Finsupp.finsetSum_apply,
+  simp only [zero_apply] at hc
+  rw [ρa190, Finsupp.lsum_apply, Finsupp.sum, sum_apply,
     Finset.sum_eq_single ω] at hc
   · rw [tgtA190_of_surv hω', Finsupp.single_eq_same] at hc
     exact (Finsupp.mem_support_iff.mp hω) hc
   · intro ω'' _ hne'
     rcases h'' : surv190 prm ω'' with _ | ω'''
-    · rw [tgtA190_of_not_surv h'', Finsupp.zero_apply]
+    · rw [tgtA190_of_not_surv h'', zero_apply]
     · rw [tgtA190_of_surv h'', Finsupp.single_apply]
       split_ifs with heq
       · subst heq; exact absurd (surv190_inj h'' hω') hne'

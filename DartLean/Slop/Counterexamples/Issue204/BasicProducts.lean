@@ -112,15 +112,15 @@ theorem coeff_gen (l : Letter) (w : List Letter) :
   rw [coeff_def, gen]
   simp only [FreeAlgebra.equivMonoidAlgebraFreeMonoid, AlgEquiv.ofAlgHom_apply,
     FreeAlgebra.lift_ι_apply, MonoidAlgebra.of_apply, MonoidAlgebra.coeff_single]
-  rw [← wordEquiv_singleton, Finsupp.single_apply, wordEquiv.injective.eq_iff, @eq_comm _ [l] w]
-  congr 1
+  rw [← wordEquiv_singleton, Finsupp.single_apply, wordEquiv.injective.eq_iff]
+  by_cases h : w = [l] <;> simp [h]
 
 theorem coeff_one (w : List Letter) : coeff (1 : A F) w = if w = [] then 1 else 0 := by
   classical
   rw [coeff_def, map_one]
   rw [MonoidAlgebra.one_def, MonoidAlgebra.coeff_single, ← wordEquiv_nil, Finsupp.single_apply,
-    wordEquiv.injective.eq_iff, @eq_comm _ [] w]
-  congr 1
+    wordEquiv.injective.eq_iff]
+  by_cases h : w = [] <;> simp [h]
 
 /-! ### Homogeneity -/
 

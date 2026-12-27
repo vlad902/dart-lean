@@ -81,14 +81,14 @@ theorem not_fg_lannA (prm : R_190.Param) : ¬ (lannA prm).FG := by
     rw [hGs]; exact WK_mul_a prm K hK
   obtain ⟨f, -, hf⟩ := Submodule.mem_span_finset.mp hW
   have hcoef := congrArg (fun x => evL_190 prm x (ωK prm K hK)) hf
-  simp only [evL_WK, Finsupp.single_eq_same, map_sum, map_smul, Finsupp.finsetSum_apply] at hcoef
+  simp only [evL_WK, Finsupp.single_eq_same, map_sum, map_smul, sum_apply] at hcoef
   obtain ⟨g, hg, hg0⟩ := Finset.exists_ne_zero_of_sum_ne_zero (s := Gs)
     (f := fun i => (f i • evL_190 prm i) (ωK prm K hK)) (by rw [hcoef]; exact one_ne_zero)
   have hgA : g * a_R190 prm = 0 := by
     have : g ∈ lannA prm := hGs ▸ Submodule.subset_span hg
     exact this
   rw [smul_def_190, ← Finsupp.sum_single (evL_190 prm g), Finsupp.sum, map_sum,
-    Finsupp.finsetSum_apply] at hg0
+    sum_apply] at hg0
   obtain ⟨ω, hω, hω0⟩ := Finset.exists_ne_zero_of_sum_ne_zero hg0
   have hsurv := surv190_eq_none_of_mul_a hgA hω
   rcases ω with _ | ⟨ε, l, δ, s⟩

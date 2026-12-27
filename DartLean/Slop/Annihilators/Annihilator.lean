@@ -187,11 +187,13 @@ by a ring isomorphism carries left annihilators to left annihilators. -/
 theorem comap_leftAnnihilator {S : Type*} [Ring S] (φ : R ≃+* S) (X : Set S) :
     φ.idealComapOrderIso (leftAnnihilator X) = leftAnnihilator (φ.symm '' X) := by
   ext r
-  simp only [RingEquiv.idealComapOrderIso, RelIso.coe_fn_mk, Equiv.coe_fn_mk, Ideal.mem_comap,
-    mem_leftAnnihilator, Set.mem_image, forall_exists_index, and_imp]
-  refine ⟨fun h _ x hx hxr => hxr ▸ ?_, fun h x hx => ?_⟩
-  · exact φ.injective (by rw [map_mul, φ.apply_symm_apply, h x hx, map_zero])
-  · have := h (φ.symm x) x hx rfl
+  change φ r ∈ leftAnnihilator X ↔ r ∈ leftAnnihilator (φ.symm '' X)
+  simp only [mem_leftAnnihilator, Set.mem_image]
+  constructor
+  · rintro h y ⟨x, hx, rfl⟩
+    exact φ.injective (by rw [map_mul, φ.apply_symm_apply, h x hx, map_zero])
+  · intro h x hx
+    have := h (φ.symm x) ⟨x, hx, rfl⟩
     have : φ (r * φ.symm x) = 0 := by rw [this, map_zero]
     rwa [map_mul, φ.apply_symm_apply] at this
 

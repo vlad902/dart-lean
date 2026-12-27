@@ -80,20 +80,20 @@ theorem not_P_156_left_R_195 : ¬ P_156.left R_195 := by
   have hf0 : C R_195.eL + S ≠ 0 := by
     intro hf
     have := congrArg (fun p => p.coeff 0) hf
-    simp only [coeff_add, coeff_C_zero, coeff_monomial, Finsupp.single_apply, one_ne_zero, ↓reduceIte, add_zero, coeff_zero, S] at this
+    simp only [coeff_add, coeff_C_zero, coeff_monomial_apply, zero_ne_one, ↓reduceIte, add_zero, coeff_zero, S] at this
     exact R_195.eL_ne_zero this
   have hg0 : C R_195.emL - S ≠ 0 := by
     intro hg0
     have := congrArg (fun p => p.coeff 0) hg0
-    simp only [coeff_sub, coeff_C_zero, coeff_monomial, Finsupp.single_apply, one_ne_zero, ↓reduceIte, sub_zero, coeff_zero, S] at this
+    simp only [coeff_sub, coeff_C_zero, coeff_monomial_apply, zero_ne_one, ↓reduceIte, sub_zero, coeff_zero, S] at this
     exact R_195.emL_ne_zero this
   obtain ⟨r, hr, hrg⟩ := h (C R_195.eL + S) (C R_195.emL - S) hf0 hg0 hfg
   apply hr
   have c0 := congrArg (fun p => p.coeff 0) hrg
   have c1 := congrArg (fun p => p.coeff 1) hrg
-  simp only [coeff_C_mul, coeff_sub, coeff_C_zero, coeff_zero, S, coeff_monomial, Finsupp.single_apply] at c0 c1
-  simp only [one_ne_zero, ↓reduceIte, sub_zero, coeff_C_succ, zero_sub, mul_neg, neg_eq_zero] at c0 c1
-  exact R_195.eq_zero_of_mul_emL_uL c0 (by simpa using c1)
+  simp only [coeff_C_mul, coeff_sub, coeff_C_zero, coeff_zero, S, coeff_monomial_apply] at c0 c1
+  simp only [zero_ne_one, ↓reduceIte, sub_zero, coeff_C_succ, zero_sub, mul_neg, neg_eq_zero] at c0 c1
+  exact R_195.eq_zero_of_mul_emL_uL c0 c1
 
 namespace R_195
 

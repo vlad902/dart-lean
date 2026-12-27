@@ -57,7 +57,8 @@ theorem exists_sum_smulRight_of_fg {a : Module.End K V} (h : (LinearMap.range a)
   have : Module.Finite K (LinearMap.range a) := Module.Finite.iff_fg.mpr h
   set B := Module.finBasis K (LinearMap.range a) with hB
   refine ⟨Module.finrank K (LinearMap.range a),
-    fun i => (Finsupp.lapply i).comp ((B.repr : _ ≃ₗ[K] _).toLinearMap.comp a.rangeRestrict),
+    fun i => (FunLike.evalLinearMap K (Fin (Module.finrank K (LinearMap.range a)) →₀ K) i).comp
+      ((B.repr : _ ≃ₗ[K] _).toLinearMap.comp a.rangeRestrict),
     fun i => ((B i : LinearMap.range a) : V), ?_⟩
   refine LinearMap.ext fun v => ?_
   have hrep := B.sum_repr (a.rangeRestrict v)

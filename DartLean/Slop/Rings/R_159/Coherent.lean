@@ -79,18 +79,18 @@ theorem eq_zero_of_sum_E_mul159 {T : Finset ℕ} (U : Finset (Finset ℕ))
   intro u0 hu0
   apply basis159.repr.injective
   ext t
-  rw [map_zero, Finsupp.zero_apply]
+  rw [map_zero, zero_apply]
   by_cases htT : t ⊆ T
   · have hexp : ∀ u, basis159.repr (E159 u * z u) (u0 ∪ t)
         = ∑ t' ∈ (basis159.repr (z u)).support,
             basis159.repr (z u) t' * basis159.repr (E159 u * E159 t') (u0 ∪ t) := by
       intro u
       conv_lhs => rw [← basis159_sum_repr (z u)]
-      rw [Finset.mul_sum, map_sum, Finsupp.finsetSum_apply]
+      rw [Finset.mul_sum, map_sum, sum_apply]
       refine Finset.sum_congr rfl fun t' _ => ?_
-      rw [mul_smul_comm, map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [mul_smul_comm, map_smul, smul_apply, smul_eq_mul]
     have hc := congrArg (fun x => basis159.repr x (u0 ∪ t)) h
-    simp only [map_sum, Finsupp.finsetSum_apply, map_zero, Finsupp.zero_apply] at hc
+    simp only [map_sum, sum_apply, map_zero, zero_apply] at hc
     simp only [hexp] at hc
     rw [Finset.sum_eq_single u0] at hc
     · by_cases hts : t ∈ (basis159.repr (z u0)).support
@@ -98,7 +98,7 @@ theorem eq_zero_of_sum_E_mul159 {T : Finset ℕ} (U : Finset (Finset ℕ))
         · obtain ⟨c, hc0, hcm⟩ := E159_mul_of_disjoint
             (Finset.disjoint_of_subset_right htT (hU u0 hu0))
           rw [hcm, map_smul, repr_E159] at hc
-          simp only [Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at hc
+          simp only [smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one] at hc
           exact (mul_eq_zero.mp hc).resolve_right hc0
         · intro t' ht' hne
           rw [repr_E_mul_E159_eq_zero, mul_zero]

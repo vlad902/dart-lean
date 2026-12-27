@@ -65,7 +65,7 @@ theorem exists_basic_idempotent (R : Type u) [Ring R] [TauCeti.IsSemiperfectRing
   obtain ⟨e, he, hpe, hfull⟩ := TauCeti.IsSemiperfectRing.exists_isIdempotentElem_full_eq p hp hfullp
   refine ⟨e, he, hfull, n, D, hD, ⟨(CornerJ.quotientJacobsonEquiv he).trans ?_⟩⟩
   have hφe : φ (π e) = E := by rw [show π e = p from hpe, φ.apply_symm_apply]
-  exact ((he.map π).cornerEquiv φ).trans
+  exact ((he.map π).cornerEquiv ((he.map π).map φ) φ rfl).trans
     ((cornerEquivOfEqual ((he.map π).map φ) hE hφe).trans
       (hE.cornerPiEquiv.trans (RingEquiv.piCongrRight fun i => matrixCornerEquiv (i₀ i))))
 

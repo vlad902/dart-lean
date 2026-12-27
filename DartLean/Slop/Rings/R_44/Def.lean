@@ -350,14 +350,14 @@ instance : Infinite R_44 :=
 
 /-- The matrix unit `E_{ij}`, as an endomorphism of `V = ℕ →₀ ℚ`. -/
 noncomputable def muMat (i j : ℕ) : End ℚ V_44 :=
-  (Finsupp.lsingle i : ℚ →ₗ[ℚ] V_44).comp (Finsupp.lapply j)
+  (Finsupp.lsingle i : ℚ →ₗ[ℚ] V_44).comp (FunLike.evalLinearMap ℚ V_44 j)
 
 theorem muMat_ev (i j k : ℕ) : muMat i j (ev44 k) = if k = j then ev44 i else 0 := by
   have hval : muMat i j (ev44 k) = Finsupp.single i ((ev44 k) j) := rfl
   rw [hval, ev44, Finsupp.single_apply]
   by_cases h : k = j
   · simp [h, ev44]
-  · simp [h, Finsupp.single_zero]
+  · simp [h, show ¬ j = k by omega]
 
 theorem muMat_mem_S_44 {i j : ℕ} (hij : i < j) : muMat i j ∈ S_44 := by
   refine ⟨fun k => ?_, j + 1, fun k hk => ?_⟩

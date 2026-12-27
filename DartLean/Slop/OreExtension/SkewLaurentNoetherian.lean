@@ -74,12 +74,12 @@ variable {A : Type*} [CommRing A] [MulSemiringAction (Multiplicative ℤ) A]
 omit [MulSemiringAction (Multiplicative ℤ) A] in
 lemma coeff_add' (f g : SkewMonoidAlgebra A (Multiplicative ℤ)) (a : Multiplicative ℤ) :
     (f + g).coeff a = f.coeff a + g.coeff a := by
-  rw [coeff_add, Finsupp.add_apply]
+  rw [coeff_add, add_apply]
 
 omit [MulSemiringAction (Multiplicative ℤ) A] in
 lemma coeff_sub' (f g : SkewMonoidAlgebra A (Multiplicative ℤ)) (a : Multiplicative ℤ) :
     (f - g).coeff a = f.coeff a - g.coeff a := by
-  rw [coeff_sub, Finsupp.sub_apply]
+  rw [coeff_sub, sub_apply]
 
 /-- `f` is supported in `[-n, 0]`. -/
 def Bnd (n : ℕ) (f : SkewMonoidAlgebra A (Multiplicative ℤ)) : Prop :=
@@ -144,7 +144,7 @@ theorem mem_of_lc {I J : AddSubgroup (SkewMonoidAlgebra A (Multiplicative ℤ))}
       have : g - f = 0 := by
         apply SkewMonoidAlgebra.ext
         intro a
-        rw [coeff_zero, Finsupp.zero_apply]
+        rw [coeff_zero, zero_apply]
         by_contra hne
         have := (hb.sub hbf) (toAdd a) hne
         have ha : a = 1 := by

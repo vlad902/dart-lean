@@ -136,9 +136,9 @@ def J (z : M) (P : Ideal Λ) : Submodule Λ (MonoidAlgebra Λ M) where
   carrier := {f | ∀ m, m ≠ z → f.coeff m ∈ P}
   zero_mem' m _ := by simp
   add_mem' hf hg m hm := by
-    rw [MonoidAlgebra.coeff_add, Finsupp.add_apply]; exact P.add_mem (hf m hm) (hg m hm)
+    rw [MonoidAlgebra.coeff_add, add_apply]; exact P.add_mem (hf m hm) (hg m hm)
   smul_mem' c f hf m hm := by
-    rw [MonoidAlgebra.coeff_smul, Finsupp.smul_apply, smul_eq_mul]; exact P.mul_mem_left c (hf m hm)
+    rw [MonoidAlgebra.coeff_smul, smul_apply, smul_eq_mul]; exact P.mul_mem_left c (hf m hm)
 
 omit [Monoid M] in
 theorem mem_J_top (z : M) (f : MonoidAlgebra Λ M) : f ∈ J z (⊤ : Ideal Λ) := fun _ _ => trivial
@@ -305,7 +305,7 @@ theorem coeff_eq_zero_of_mem_I (prm : R_133.Param.{u})
     (hm : m ≠ R_133.zeroElt prm) : g.coeff m = 0 := by
   classical
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hg
-  rw [R_133.mul_zeroBasis, MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hm)]
+  rw [R_133.mul_zeroBasis, MonoidAlgebra.coeff_single, Finsupp.single_apply, ite_eq_right hm]
 
 /-! ### Lifting coefficients to characteristic zero -/
 

@@ -88,7 +88,7 @@ theorem dvd_pow_of_mem_minimalPrimes {P : Ideal D} [P.IsPrime] {a : D}
   push Not at hxr
   obtain ⟨Q', ⟨hQ'a, hQ'p⟩, hxQ'⟩ := hxr
   set Q := Ideal.comap f Q'
-  have hQp : Q.IsPrime := Ideal.comap_isPrime f Q'
+  have hQp : Q.IsPrime := Ideal.comap_isPrime Q' f
   have haQ : a ∈ Q := by
     rw [Ideal.mem_comap]; exact hQ'a (Ideal.mem_span_singleton_self _)
   have hQP : Q ≤ P := by

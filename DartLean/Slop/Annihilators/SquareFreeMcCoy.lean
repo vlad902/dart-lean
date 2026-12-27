@@ -344,7 +344,7 @@ theorem P_156_left_of_sqFree (hsq : SqFree (⊤ : Submodule R R)) : P_156.left R
     rw [hFdef, finsetSum_coeff]
     simp only [coeff_monomial]
     simp only [Finsupp.single_apply]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
     simp
   have hFκ : ∀ s y, F.coeff s (κ y) = κ (y * g.coeff s) := by
     intro s y

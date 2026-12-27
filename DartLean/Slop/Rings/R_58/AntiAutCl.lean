@@ -74,7 +74,7 @@ theorem cl_d₀ (x : R_58) : ∃ e : R_58, IsIdempotentElem e ∧ Commute e d₀
     rw [← map_mul, ← map_mul, hχ, indicator_mul_self]
   · have h0 : diag (1 - χ) * X = 0 := by
       refine LinearMap.ext fun v => Finsupp.ext fun i => ?_
-      rw [mul_apply_eq_comp, diag_apply, LinearMap.zero_apply, Finsupp.coe_zero,
+      rw [mul_apply_eq_comp, diag_apply, LinearMap.zero_apply, FunLike.coe_zero,
         Pi.zero_apply]
       by_cases hi : i ∈ S
       · rw [Pi.sub_apply, hχ, Set.indicator_of_mem hi, Pi.one_apply, sub_self, zero_mul]

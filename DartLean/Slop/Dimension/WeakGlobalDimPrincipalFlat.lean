@@ -54,10 +54,10 @@ theorem isFlat_supported (h : ∀ I : Ideal R, IsFlat R I) {ι : Type u} (s : Fi
       -- the coordinate `t`, restricted to `N`
       obtain ⟨I, f, hf, hfv⟩ : ∃ (I : Ideal R) (f : N →ₗ[R] I), Function.Surjective f ∧
           ∀ v : N, (f v : R) = (v : ι →₀ R) t :=
-        ⟨_, ((Finsupp.lapply t).comp N.subtype).rangeRestrict,
+        ⟨_, ((FunLike.evalLinearMap R (ι →₀ R) t).comp N.subtype).rangeRestrict,
           LinearMap.surjective_rangeRestrict _, fun _ => rfl⟩
       -- the kernel, as a submodule of the ambient free module
-      let N' : Submodule R (ι →₀ R) := N ⊓ LinearMap.ker (Finsupp.lapply t)
+      let N' : Submodule R (ι →₀ R) := N ⊓ LinearMap.ker (FunLike.evalLinearMap R (ι →₀ R) t)
       have hN' : N' ≤ Finsupp.supported R R (s : Set ι) := by
         rintro v ⟨hvN, hvK⟩
         have hvt : v t = 0 := hvK

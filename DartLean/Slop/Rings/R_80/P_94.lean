@@ -124,7 +124,7 @@ theorem sOreE_inr_single_odd (i : ℕ) :
   · simp only [map_zero, zero_add, mOdd, LinearMap.coe_mk, AddHom.coe_mk,
       Pi.single_apply, Finsupp.single_apply]
     by_cases hk : k % 2 = 1
-    · simp [hk, eq_comm]
+    · simp [hk]
     · have : k ≠ 2 * i + 1 := by omega
       simp [hk, this]
   · simp [tY]

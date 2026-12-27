@@ -151,7 +151,7 @@ theorem exists_mul_eq_mul_coeff_notMem {D σ : Type*} [CommRing D] [IsDomain D] 
   have hcoeff : ∀ n, h'.coeff n = if n ∈ s then E n * ∏ m' ∈ s.erase n, U m' else 0 := by
     intro n
     simp only [h', MvPolynomial.coeff_sum, MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq']
+    rw [Finset.sum_ite_eq]
   refine ⟨h.coeff m₀, ha0, ∏ m ∈ s, U m, hUs s, h', ?_, m₀, ?_⟩
   · ext n
     rw [MvPolynomial.coeff_C_mul, MvPolynomial.coeff_C_mul, hcoeff]

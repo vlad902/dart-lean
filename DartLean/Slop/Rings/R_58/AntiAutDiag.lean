@@ -123,7 +123,7 @@ theorem hasFiniteRange_sub_diag {X : Module.End ℚ V} (h : (X * D₀ - D₀ * X
       · subst hl; simp [D₀]
       · simp [D₀, hl]
     rw [LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp, hD, map_smul] at hc
-    simp only [Finsupp.coe_sub, Pi.sub_apply, Finsupp.smul_apply, smul_eq_mul, D₀,
+    simp only [FunLike.coe_sub, Pi.sub_apply, smul_apply, smul_eq_mul, D₀,
       diag_apply] at hc
     have hne : (j : ℚ) - i ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hji)
     have : ((j : ℚ) - i) * entry X i j = 0 := by rw [entry_def]; linear_combination hc
@@ -134,7 +134,7 @@ theorem hasFiniteRange_sub_diag {X : Module.End ℚ V} (h : (X * D₀ - D₀ * X
   intro i hi
   by_contra hiS
   refine Finsupp.mem_support_iff.mp hi (apply_eq_zero_of_forall _ v i fun j _ => ?_)
-  rw [entry_def, LinearMap.sub_apply, Finsupp.coe_sub, Pi.sub_apply, diag_apply]
+  rw [entry_def, LinearMap.sub_apply, FunLike.coe_sub, Pi.sub_apply, diag_apply]
   by_cases hji : j = i
   · subst hji; simp [entry_def]
   · rw [← entry_def, hoff i hiS j hji]; simp [hji]

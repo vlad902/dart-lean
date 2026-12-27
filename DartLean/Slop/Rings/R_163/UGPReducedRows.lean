@@ -131,7 +131,7 @@ variable {E X I : Type*}
 
 /-- The vector of constant coefficients of a row. -/
 noncomputable def rowAugmentation : (X → WordAlgebra E) →ₗ[ZMod 2] (X → ZMod 2) :=
-  LinearMap.pi fun i => ((Finsupp.lapply 1).comp
+  LinearMap.pi fun i => ((FunLike.evalLinearMap (ZMod 2) (FreeMonoid E →₀ ZMod 2) 1).comp
     (MonoidAlgebra.coeffLinearEquiv (ZMod 2)).toLinearMap).comp (LinearMap.proj i)
 
 @[simp] lemma rowAugmentation_apply (v : X → WordAlgebra E) (i : X) :
@@ -221,7 +221,8 @@ variable {R I X E : Type*} [Ring R]
 /-- Extend a row by zero outside a selected set of coordinates. -/
 noncomputable def extendSupportedRow (p : I → Prop) :
     ({i // p i} →₀ R) →ₗ[R] (I → R) :=
-  open Classical in LinearMap.pi fun i => if h : p i then Finsupp.lapply ⟨i, h⟩ else 0
+  open Classical in LinearMap.pi fun i => if h : p i then
+    FunLike.evalLinearMap R ({i // p i} →₀ R) ⟨i, h⟩ else 0
 
 lemma extendSupportedRow_apply_of_pos (p : I → Prop) (x : {i // p i} →₀ R) (i : I) (h : p i) :
     extendSupportedRow p x i = x ⟨i, h⟩ := by
@@ -416,7 +417,7 @@ private lemma exists_quotient_pivot {Y : Type*}
   obtain ⟨b, hbp, hbl, hb⟩ := homogeneous_relation_pivot (fun i y => top i y) coeff d D
     hcoeff (fun j h => by have := hdLe j (hgood j h); omega)
     (fun y => by
-      have he := congrArg (Finsupp.lapply (R := WordAlgebra E) y) htop0
+      have he := congrArg (FunLike.evalLinearMap (WordAlgebra E) (Y →₀ WordAlgebra E) y) htop0
       rw [map_sum, map_zero] at he
       exact he)
     p hp0 (fun i hi => hpmax _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hi⟩))
@@ -444,7 +445,7 @@ private lemma exists_quotient_pivot {Y : Type*}
     rw [hb y]
     rw [show (∑ j, quotientPart (d p) hpp q (b j • v j)) y =
         ∑ j, (quotientPart (d p) hpp q (b j • v j)) y from
-      map_sum (Finsupp.lapply (R := WordAlgebra E) y) _ _]
+      map_sum (FunLike.evalLinearMap (WordAlgebra E) (Y →₀ WordAlgebra E) y) _ _]
     apply Finset.sum_congr rfl
     intro j _
     by_cases hj : b j = 0
@@ -455,7 +456,7 @@ private lemma exists_quotient_pivot {Y : Type*}
       have hp' := quotientPart_smul_of_bounds (d p - d j) (d j) (by dsimp [d]; omega)
         q (b j) (v j) hh.boundedDegree (ambientRow_bounded _)
       simp only [he, hh.part_eq, ← show top j = _ from dite_eq_left hjg] at hp'
-      exact (congrArg (Finsupp.lapply (R := WordAlgebra E) y) hp').symm
+      exact (congrArg (FunLike.evalLinearMap (WordAlgebra E) (Y →₀ WordAlgebra E) y) hp').symm
   exact ⟨p, b, hpp, hbp, hxb, hxq⟩
 
 omit [DecidableEq X] in

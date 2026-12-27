@@ -62,7 +62,7 @@ theorem endOfE_mem {c : ℕ → ℕ → ℚ} {n : ℕ} (hc : ∀ i j, n ≤ i �
   refine ⟨fun i j hji => by rw [entry_endOfE, ite_eq_right (by omega)], 0, n, fun i hi v => ?_⟩
   rw [zero_mul, endOfE, Finsupp.linearCombination_apply, Finsupp.sum_apply, Finsupp.sum]
   refine Finset.sum_eq_zero fun j _ => ?_
-  rw [Finsupp.smul_apply, Finsupp.onFinset_apply, hc i j hi, ite_self, smul_zero]
+  rw [smul_apply, Finsupp.onFinset_apply, hc i j hi, ite_self, smul_zero]
 
 /-- The element of `R_222` with entries `c i j` (`i ≤ j`), all rows `≥ n` being zero. -/
 noncomputable def ofE (c : ℕ → ℕ → ℚ) (n : ℕ) (hc : ∀ i j, n ≤ i → c i j = 0) : R_222 :=

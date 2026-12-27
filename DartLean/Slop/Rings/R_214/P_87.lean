@@ -165,7 +165,7 @@ theorem linearIndependent_vG {N : ℕ} (hN : 1 ≤ N) : LinearIndependent (AN pr
     by_cases hb : b ∈ (Φ prm (P G0)).support
     · have hb2 := suppIn_Φ_rename prm (Q G0) b hb
       have h := congrArg (fun v => v (unionG G0.val b)) hsum
-      simp only [Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_zero, Pi.zero_apply] at h
+      simp only [FunLike.coe_sum, Finset.sum_apply, FunLike.coe_zero, Pi.zero_apply] at h
       rw [Finset.sum_eq_single G0] at h
       · rw [Finsupp.mapDomain_apply' {c : Bx | c.2 ⊆ Finset.range N}] at h
         · simpa using h

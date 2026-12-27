@@ -85,7 +85,7 @@ theorem eq_zero (φ : (ℕ → G) →+ ℤ) (h : ∀ n (g : G), φ (Pi.single n 
     simp only [Pi.add_apply]
     push_cast
     rw [← add_zsmul, hab n, one_zsmul]
-  rw [AddMonoidHom.zero_apply, hx, map_add, map_pow_smul_eq_zero φ h (by norm_num),
+  rw [zero_apply, hx, map_add, map_pow_smul_eq_zero φ h (by norm_num),
     map_pow_smul_eq_zero φ h (by norm_num), add_zero]
 
 end Specker

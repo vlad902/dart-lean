@@ -119,7 +119,7 @@ theorem Z_ne (d w : FreeMonoid (Fin 2)) {n m : ℕ} (h : n ≠ m) : d * Z n ≠ 
 theorem coeff_sum_mul_z (S : Finset ℕ) (h : ℕ → F) {m : ℕ} (hm : m ∈ S) (w : FreeMonoid (Fin 2)) :
     (e (∑ n ∈ S, h n * z n)).coeff (w * Z m) = (e (h m)).coeff w := by
   classical
-  rw [map_sum, MonoidAlgebra.coeff_sum, Finsupp.finsetSum_apply, Finset.sum_eq_single m]
+  rw [map_sum, MonoidAlgebra.coeff_sum, sum_apply, Finset.sum_eq_single m]
   · rw [show e (h m * z m) = e (h m) * e (z m) from map_mul e _ _, e_z,
       MonoidAlgebra.coeff_mul_single_mul, mul_one]
   · intro n _ hnm

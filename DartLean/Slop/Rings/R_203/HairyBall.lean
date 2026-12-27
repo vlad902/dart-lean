@@ -142,7 +142,7 @@ lemma lipschitz_u {L : NNReal} (hL : LipschitzOnWith L (w v) (sphere (0 : E) 1))
   intro x y
   rw [dist_eq_norm, dist_eq_norm]
   push_cast
-  have hL0 : (0 : ℝ) ≤ L := L.property
+  have hL0 : (0 : ℝ) ≤ L := L.val_nonneg
   by_cases hx : x = 0
   · subst hx
     have : u v 0 = 0 := by simp [u]
@@ -395,7 +395,7 @@ theorem statement : Statement := by
   have hK := lipschitz_u hv hL
   set K : NNReal := 1 + 2 * L
   have hK1 : (1 : ℝ) ≤ K := by
-    have : (0 : ℝ) ≤ L := L.property
+    have : (0 : ℝ) ≤ L := L.val_nonneg
     simp only [K]; push_cast; linarith
   set h : ℝ := 1 / (4 * K)
   have hh0 : 0 < h := by positivity

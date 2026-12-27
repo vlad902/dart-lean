@@ -52,7 +52,7 @@ private theorem nilpotent_span_of_duo (hduo : P_84.left R) (s : Finset R)
     let : L.IsTwoSided := hduo L
     let q := Ideal.Quotient.mk K
     have hq : Function.Surjective q := Ideal.Quotient.mk_surjective
-    let : (L.map q).IsTwoSided := Ideal.instIsTwoSidedMapRingHomOfRingHomSurjective q L
+    let : (L.map q).IsTwoSided := inferInstance
     obtain ⟨m, hm⟩ := hs x (Finset.mem_insert_self _ _)
     obtain ⟨n, hn⟩ := ih fun y hy => hs y (Finset.mem_insert_of_mem hy)
     have hmap : L.map q = Ideal.span ({q x} : Set _) := by

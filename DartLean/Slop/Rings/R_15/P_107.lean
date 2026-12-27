@@ -30,9 +30,9 @@ theorem apply_of_mem_supported (r : E) {F : Finset ℕ} {w : V}
     r w = ∑ j ∈ F, w j • r (Finsupp.single j 1) := by
   have hw' : w = ∑ j ∈ F, w j • Finsupp.single j (1 : ℚ) := by
     ext i
-    rw [Finsupp.finsetSum_apply]
-    simp only [Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
-    rw [Finset.sum_ite_eq']
+    rw [sum_apply]
+    simp only [smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
+    rw [Finset.sum_ite_eq]
     split_ifs with hi
     · rfl
     · by_contra h
@@ -102,7 +102,7 @@ noncomputable def Psi : T →ₗ[E] V where
     exact hi (by simp [row_eq_zero hF h]))
   map_add' s t := by
     ext i
-    simp only [Finsupp.ofSupportFinite_coe, Finsupp.add_apply, ← map_add]
+    simp only [Finsupp.ofSupportFinite_coe, add_apply, ← map_add]
     rfl
   map_smul' r s := by
     obtain ⟨F, hF⟩ := s.property
@@ -111,7 +111,7 @@ noncomputable def Psi : T →ₗ[E] V where
     have hrow : row (r • s : T).val i = ∑ j ∈ F, r (Finsupp.single j 1) i • row s.val j := by
       funext k
       change r (s.val (Finsupp.single k 1)) i = _
-      rw [apply_of_mem_supported r (hF _), Finsupp.finsetSum_apply, Finset.sum_apply]
+      rw [apply_of_mem_supported r (hF _), sum_apply, Finset.sum_apply]
       refine Finset.sum_congr rfl fun j _ => ?_
       simp [row, mul_comm]
     have hsupp : Finsupp.ofSupportFinite (fun i => θ (row s.val i)) (by
@@ -125,7 +125,7 @@ noncomputable def Psi : T →ₗ[E] V where
         row_eq_zero hF h])
     rw [hrow, map_sum]
     change _ = (r _) i
-    rw [apply_of_mem_supported r hsupp, Finsupp.finsetSum_apply]
+    rw [apply_of_mem_supported r hsupp, sum_apply]
     refine Finset.sum_congr rfl fun j _ => ?_
     simp [Finsupp.ofSupportFinite_coe, mul_comm]
 
@@ -133,7 +133,7 @@ theorem Psi_apply (s : T) (i : ℕ) : Psi θ s i = θ (row s.val i) := rfl
 
 /-- `w ↦ (x ↦ x₀ w)`, an injective `E`-linear map `V → E`. -/
 noncomputable def iota : V →ₗ[E] E where
-  toFun w := (Finsupp.lapply 0).smulRight w
+  toFun w := (FunLike.evalLinearMap ℚ V 0).smulRight w
   map_add' v w := by ext x; simp
   map_smul' r w := by ext x; simp
 
@@ -149,7 +149,7 @@ noncomputable def s1 : E :=
   (Finsupp.linearCombination ℚ (fun _ : ℕ => (1 : ℚ))).smulRight (Finsupp.single 0 1)
 
 /-- The map `x ↦ xₖ e₀`. -/
-noncomputable def sk (k : ℕ) : E := (Finsupp.lapply k).smulRight (Finsupp.single 0 1)
+noncomputable def sk (k : ℕ) : E := (FunLike.evalLinearMap ℚ V k).smulRight (Finsupp.single 0 1)
 
 theorem s1_mem : s1 ∈ T := ⟨{0}, fun x y hy => by
   simp only [Finset.coe_singleton, Set.mem_singleton_iff]
@@ -167,7 +167,7 @@ theorem row_s1 (i : ℕ) : row s1 i = (Finsupp.single 0 (1 : ℚ) i) • fun _ =
 
 theorem row_sk (k i : ℕ) : row (sk k) i = ⇑(Finsupp.single k (Finsupp.single 0 (1 : ℚ) i)) := by
   funext k'
-  simp only [row, sk, LinearMap.smulRight_apply, Finsupp.lapply_apply, Finsupp.smul_apply,
+  simp only [row, sk, LinearMap.smulRight_apply, FunLike.evalLinearMap_apply, smul_apply,
     smul_eq_mul, Finsupp.single_apply]
   split_ifs <;> simp_all
 
@@ -213,7 +213,7 @@ theorem not_P_107_left_R_15 : ¬ P_107.left R_15 := by
     change iota (Psi θ ⟨sk k, sk_mem k⟩) _ = sk k v at this
     rw [hPsik, map_zero, LinearMap.zero_apply] at this
     have := congrArg (fun w : ℕ →₀ ℚ => w 0) this
-    simpa [sk] using this.symm
+    simpa [sk, FunLike.evalLinearMap_apply] using this.symm
   have := LinearMap.congr_fun (hgs s1 s1_mem) (Finsupp.single 0 1)
   change iota (Psi θ ⟨s1, s1_mem⟩) _ = s1 v at this
   rw [hPsi1, hv, map_zero, iota_apply] at this

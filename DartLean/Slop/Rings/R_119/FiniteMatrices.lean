@@ -136,11 +136,11 @@ theorem rep_emb_single (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ) (j : Fin N) :
 
 theorem rep_emb_single_apply (N : ℕ) (A : Matrix (Fin N) (Fin N) ℚ) (i j : Fin N) :
     R_119.rep (emb N A) (Finsupp.single (j : ℕ) 1) i = A i j := by
-  rw [rep_emb_single, Finsupp.finsetSum_apply, Finset.sum_eq_single i]
+  rw [rep_emb_single, sum_apply, Finset.sum_eq_single i]
   · simp
   · intro k _ hk
-    rw [Finsupp.smul_apply, Finsupp.single_apply, ite_eq_right (fun h => hk (Fin.ext h)),
-      smul_zero]
+    rw [smul_apply, Finsupp.single_apply,
+      ite_eq_right (fun h => hk (Fin.ext h).symm), smul_zero]
   · simp
 
 theorem emb_injective (N : ℕ) : Function.Injective (emb N) := by

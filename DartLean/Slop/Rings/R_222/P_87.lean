@@ -148,7 +148,7 @@ theorem semihereditary_left : P_71.left R_222 := by
     refine ⟨max N (Finset.univ.sup nc), fun r hr v => ?_⟩
     rw [zero_mul]
     simp only [colMap, LinearMap.comp_apply, map_sum, LinearMap.sum_apply, smul_eq_mul, map_mul,
-      mul_apply_eq_comp, Finset.sum_apply']
+      mul_apply_eq_comp, sum_apply]
     refine Finset.sum_eq_zero fun i _ => ?_
     have h1 : R_222.toEnd (c i) (R_222.toEnd (x i) (g (LinearMap.single ℚ _ k v))) r =
         γ i * R_222.toEnd (x i) (g (LinearMap.single ℚ _ k v)) r :=
@@ -165,7 +165,7 @@ theorem semihereditary_left : P_71.left R_222 := by
     let Θ : (Fin m → ℕ →₀ ℚ) →ₗ[ℚ] (ℕ →₀ ℚ) := (a k0)⁻¹ • (Pt ∘ₗ LinearMap.proj k0)
     have hΘ : ∀ u r, Θ u r = (a k0)⁻¹ * (if N ≤ r then u k0 r else 0) := fun u r => by
       simp only [Θ, LinearMap.smul_apply, LinearMap.comp_apply, LinearMap.proj_apply,
-        Finsupp.smul_apply, smul_eq_mul, hPt]
+        smul_apply, smul_eq_mul, hPt]
     let Φ : (Fin m → ℕ →₀ ℚ) →ₗ[ℚ] (Fin m → ℕ →₀ ℚ) := LinearMap.id - X ∘ₗ Θ
     have hΦ : ∀ u, Φ u = u - X (Θ u) := fun _ => rfl
     let Low : Submodule ℚ (ℕ →₀ ℚ) := Finsupp.supported ℚ ℚ {r | r < N}
@@ -181,7 +181,7 @@ theorem semihereditary_left : P_71.left R_222 := by
       intro v
       refine hW0.mpr ⟨?_, fun r hr => ?_⟩
       · rw [hΦ, ← map_sub]; exact ⟨_, rfl⟩
-      · rw [hΦ, Pi.sub_apply, Finsupp.sub_apply, hXapp, hXapp, hN k0 r hr, hN k0 r hr, hΘ,
+      · rw [hΦ, Pi.sub_apply, sub_apply, hXapp, hXapp, hN k0 r hr, hN k0 r hr, hΘ,
           ite_eq_left hr, hXapp, hN k0 r hr, ← mul_assoc, ← mul_assoc, mul_inv_cancel₀ hk0, one_mul,
           sub_self]
     obtain ⟨f', hf'W, hf'fix, hf'flag⟩ := exists_proj_VleM W0
@@ -220,7 +220,7 @@ theorem semihereditary_left : P_71.left R_222 := by
       refine ⟨γ * ((a k0)⁻¹ * if k0 = k then 1 else 0), max ny N, fun r hr v => ?_⟩
       have h1 : colMap g y k v r = γ * g (Pi.single k v) r := hy r (le_of_max_le_left hr) _
       have hr' : N ≤ r := le_of_max_le_right hr
-      rw [h1, hg, Finsupp.add_apply, hLow.mp (t _).property r hr', add_zero, hΘ, ite_eq_left hr',
+      rw [h1, hg, add_apply, hLow.mp (t _).property r hr', add_zero, hΘ, ite_eq_left hr',
         Pi.single_apply]
       split_ifs <;> simp [mul_assoc]
 

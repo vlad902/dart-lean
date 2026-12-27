@@ -143,18 +143,18 @@ theorem exists_interpolate (hsi : P_80.left R) (y t : ℕ → R)
           refine Finset.card_lt_card
             ((Finset.ssubset_iff_of_subset fun i hi => ?_).mpr ⟨n, ?_, fun h => ?_⟩)
           · have hi' := (Finset.mem_filter.mp hi).2
-            rw [Finsupp.smul_apply, smul_eq_mul, mul_assoc s, mul_assoc s] at hi'
+            rw [smul_apply, smul_eq_mul, mul_assoc s, mul_assoc s] at hi'
             have h0 : v i * y i * t i ≠ 0 := fun h => hi' (by rw [h, mul_zero])
             exact Finset.mem_filter.mpr
               ⟨Finsupp.mem_support_iff.mpr fun h => h0 (by simp [h]), h0⟩
           · exact Finset.mem_filter.mpr
               ⟨Finsupp.mem_support_iff.mpr fun h => hn (by simp [h]), hn⟩
           · apply (Finset.mem_filter.mp h).2
-            rwa [Finsupp.smul_apply, smul_eq_mul, mul_assoc s (v n)]
+            rwa [smul_apply, smul_eq_mul, mul_assoc s (v n)]
         obtain ⟨s', h1, h2⟩ := ih (s • v) (s * z) (L.smul_mem s hz)
           (fun h => hs (by
             have := hp0 _ (hsplit _ _ (L.smul_mem s hz) h) n
-            rwa [Finsupp.smul_apply, smul_eq_mul, mul_assoc] at this))
+            rwa [smul_apply, smul_eq_mul, mul_assoc] at this))
           (Nat.lt_succ_iff.mp (hlt.trans_le hcard))
         refine ⟨s' * s, ?_, ?_⟩
         · rwa [mul_assoc, ← hpsv]

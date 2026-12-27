@@ -598,10 +598,10 @@ theorem module_finite_of_projective_of_isEssential_fg (hns : IsLeftNonsingular R
   -- Off `I₀` the coordinate functionals kill `N`, hence vanish.
   have hvanish : ∀ i : M, i ∉ I₀ → ∀ x : M, (s x) i = 0 := by
     intro i hi
-    have hker : N ≤ LinearMap.ker ((Finsupp.lapply i).comp s) := by
+    have hker : N ≤ LinearMap.ker ((FunLike.evalLinearMap R (M →₀ R) i).comp s) := by
       rw [← hB, Submodule.span_le]
       intro b hb
-      simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.comp_apply, Finsupp.lapply_apply]
+      simp only [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.comp_apply, FunLike.evalLinearMap_apply]
       by_contra hne
       exact hi (Finset.mem_biUnion.mpr ⟨b, hb, Finsupp.mem_support_iff.mpr hne⟩)
     have := eq_zero_of_isEssential_le_ker hns hN hker

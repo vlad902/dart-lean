@@ -50,7 +50,7 @@ theorem R_58S_ne_top : R_58S ≠ ⊤ := by
 /-- `S ≠ ⊥`: the rank-one endomorphism `x ↦ x 0 • e₀` is a nonzero element of finite rank. -/
 theorem R_58S_ne_bot : R_58S ≠ ⊥ := by
   set f : Module.End ℚ (ℕ →₀ ℚ) :=
-    (Finsupp.lsingle (0 : ℕ)) ∘ₗ (Finsupp.lapply (0 : ℕ)) with hf
+    (Finsupp.lsingle (0 : ℕ)) ∘ₗ (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) (0 : ℕ)) with hf
   have hmem : f ∈ R_58S := by
     refine mem_R_58S.mpr (Submodule.FG.of_le (Submodule.fg_span_singleton
       (Finsupp.single (0 : ℕ) (1 : ℚ))) ?_)

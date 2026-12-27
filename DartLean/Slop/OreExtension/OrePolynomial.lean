@@ -332,7 +332,10 @@ noncomputable def monomial (n : ℕ) (a : k) : OrePoly δ := Finsupp.single n a
 def coeff (f : OrePoly δ) (n : ℕ) : k := (show ℕ →₀ k from f) n
 
 @[simp] theorem coeff_monomial (n m : ℕ) (a : k) :
-    coeff δ (monomial δ n a) m = if n = m then a else 0 := Finsupp.single_apply
+    coeff δ (monomial δ n a) m = if n = m then a else 0 := by
+  classical
+  rw [coeff, monomial, Finsupp.single_apply]
+  exact if_congr eq_comm rfl rfl
 
 theorem monomial_injective (n : ℕ) : Function.Injective (monomial δ n) :=
   Finsupp.single_injective n

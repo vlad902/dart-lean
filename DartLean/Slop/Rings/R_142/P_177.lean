@@ -278,9 +278,9 @@ theorem exists_mul_mul_rankOne {ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ} {w : ℕ 
   have hv : v ≠ 0 := fun h => hc (by rw [h, rankOneElt_zero_right])
   obtain ⟨k, hk⟩ : ∃ k, v k ≠ 0 := by
     by_contra hno; push Not at hno; exact hv (Finsupp.ext hno)
-  refine ⟨rankOneElt ((v k)⁻¹ • Finsupp.lapply k) w, ?_⟩
+  refine ⟨rankOneElt ((v k)⁻¹ • FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) k) w, ?_⟩
   rw [mul_rankOneElt, toEnd_rankOneElt]
-  simp [inv_mul_cancel₀ hk]
+  simp [FunLike.evalLinearMap_apply, inv_mul_cancel₀ hk]
 
 /-- `R (ρ ⊗ ρ')` is a minimal left ideal for rank-one `ρ, ρ'` (via density). -/
 theorem exists_mul_mul_rankOnePair {ψ ψ' : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ} (hψ : ψ ≠ 0) (hψ' : ψ' ≠ 0)
@@ -290,17 +290,21 @@ theorem exists_mul_mul_rankOnePair {ψ ψ' : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ} (
   obtain ⟨u, hu⟩ := exists_apply_eq_one hψ
   obtain ⟨u', hu'⟩ := exists_apply_eq_one hψ'
   set z := tp (rankOneElt ψ w) (rankOneElt ψ' w')
-  set A2 := tp (rankOneElt (Finsupp.lapply 0) u) (rankOneElt (Finsupp.lapply 0) u')
+  set A2 := tp (rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) u)
+    (rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) u')
   set B2 := tp (rankOneElt ψ (Finsupp.single 0 1)) (rankOneElt ψ' (Finsupp.single 0 1))
-  have hzA : z * A2 = tp (rankOneElt (Finsupp.lapply 0) w) (rankOneElt (Finsupp.lapply 0) w') := by
+  have hzA : z * A2 = tp (rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) w)
+      (rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) w') := by
     rw [tp_mul_tp, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt, hu, hu', one_smul]
   have hzAB : z * A2 * B2 = z := by
     rw [hzA, tp_mul_tp, rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
-    simp [z]
+    simp [z, FunLike.evalLinearMap_apply]
   have hzAP : z * A2 * Pelt 0 0 = z * A2 := by
-    rw [hzA, Pelt_eq_tp, tp_mul_tp, coordElt_eq, rankOneElt_mul_rankOneElt,
-      rankOneElt_mul_rankOneElt]
-    simp
+    rw [hzA, Pelt_eq_tp, tp_mul_tp,
+      show coordElt 0 = rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0)
+        (Finsupp.single 0 1) from rfl,
+      rankOneElt_mul_rankOneElt, rankOneElt_mul_rankOneElt]
+    simp [FunLike.evalLinearMap_apply]
   set y := r * z * A2
   have hyP : y * Pelt 0 0 = y := by simp only [y, mul_assoc] at hzAP ⊢; rw [hzAP]
   have hy : y * Pelt 0 0 ≠ 0 := by

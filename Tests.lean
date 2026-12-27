@@ -1,4 +1,5 @@
 import Tests.AxiomHelpers
+import Tests.AxiomCheckTests
 import Tests.DartRingPropTests
 import Tests.DartRingTheoremTests
 import Tests.DartRingMetaPropertyTests

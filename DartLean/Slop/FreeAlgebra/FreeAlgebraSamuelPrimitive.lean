@@ -300,14 +300,14 @@ theorem fOp_single {m : ℕ} (hm : 1 ≤ m) (c : K) :
     fOp K (Finsupp.single m c) = Finsupp.single (m - 1) c := by
   ext j
   rw [fOp_apply, Finsupp.single_apply, Finsupp.single_apply]
-  have h : m = j + 1 ↔ m - 1 = j := by omega
+  have h : j + 1 = m ↔ j = m - 1 := by omega
   simp only [h]
 
 theorem fOp_pow_single {m k : ℕ} (hk : k ≤ m) (c : K) :
     (fOp K ^ k) (Finsupp.single m c) = Finsupp.single (m - k) c := by
   ext j
   rw [fOp_pow_apply, Finsupp.single_apply, Finsupp.single_apply]
-  have h : m = j + k ↔ m - k = j := by omega
+  have h : j + k = m ↔ j = m - k := by omega
   simp only [h]
 
 theorem gOp_single (m : ℕ) (c : K) : gOp K (Finsupp.single m c) = Finsupp.single (phi m) c := by
@@ -379,14 +379,14 @@ theorem rep_injective : Function.Injective (rep K) := by
     refine Finset.sum_congr rfl fun u hu => ?_
     rw [LinearMap.smul_apply, zHom_apply, opL_single K _ n (hn1 u hu)]
   have h0 := congrArg (fun v : V K => v (T (enc u₀.toList) n)) key
-  simp only [ha, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply,
-    Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
+  simp only [ha, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply,
+    sum_apply, smul_apply, Finsupp.single_apply, smul_eq_mul,
     mul_ite, mul_one, mul_zero] at h0
   rw [Finset.sum_eq_single u₀] at h0
   · simp only [↓reduceIte] at h0
     exact (Finsupp.mem_support_iff.mp hu₀) h0.symm
   · intro b hb hb0
-    simp only [hn2 b hb u₀ hu₀ hb0, ↓reduceIte]
+    simp only [Ne.symm (hn2 b hb u₀ hu₀ hb0), ↓reduceIte]
   · intro h; exact absurd hu₀ h
 
 /-- `f` is `z₀`. -/
@@ -406,7 +406,7 @@ theorem exists_rep_eq_single_zero {x : V K} (hx : x ≠ 0) :
     rw [fOp_pow_apply, Finsupp.single_apply]
     rcases j with _ | j
     · simp
-    · simp only [show ¬ (0 = j + 1) by omega, ↓reduceIte]
+    · simp only [show ¬ (j + 1 = 0) by omega, ↓reduceIte]
       by_contra hne
       have := x.support.le_max' _ (Finsupp.mem_support_iff.mpr hne)
       omega

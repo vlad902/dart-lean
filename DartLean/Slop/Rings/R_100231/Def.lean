@@ -117,9 +117,9 @@ theorem Q2_mul (f a : B) (hf : f ∈ Hd 1) (ha : a ∈ Hd 1) : Q2 (f * a) = π (
     simp only [S, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq]
     have hu : u = s ∨ u = t := by
       have := congrArg (fun ν : Var →₀ ℕ => ν u) hmem
-      simp only [e2, Finsupp.add_apply, Finsupp.single_apply] at this
+      simp only [e2, add_apply, Finsupp.single_apply] at this
       by_contra h; push Not at h
-      simp [Ne.symm h.1, Ne.symm h.2] at this
+      simp [h.1, h.2] at this
     rcases hu with rfl | rfl
     · left
       have h' : Finsupp.single u 1 + Finsupp.single v 1 =
@@ -258,7 +258,7 @@ theorem co_X (s u : Var) : co (X s : B) u = if u = s then 1 else 0 := by
   by_cases h : u = s
   · subst h; simp
   · rw [ite_eq_right, ite_eq_right h]
-    intro h'; exact h (Finsupp.single_left_injective one_ne_zero h').symm
+    intro h'; exact h (Finsupp.single_left_injective one_ne_zero h')
 
 theorem co_Vv (m r : ℕ) (u : Var) :
     co (Vv m r) u = match u with

@@ -205,7 +205,7 @@ theorem isAlgebraic_of_transpose {T : Module.End ℚ VV} (hT : T ∈ R_174Sub)
     (h : IsAlgebraic ℚ (transpose T hT)) : IsAlgebraic ℚ T := by
   obtain ⟨p, hp, hz⟩ := h
   refine ⟨p, hp, LinearMap.ext fun x => Finsupp.ext fun i => ?_⟩
-  rw [LinearMap.zero_apply, Finsupp.zero_apply, ← pair_single_right]
+  rw [LinearMap.zero_apply, zero_apply, ← pair_single_right]
   have hpair (y : VV) :
       pair (Polynomial.aeval T p x) y = pair x (Polynomial.aeval (transpose T hT) p y) := by
     simp only [Polynomial.aeval_eq_sum_range, LinearMap.sum_apply, LinearMap.smul_apply]
@@ -693,7 +693,7 @@ private theorem synthesis_surjective {T : Module.End ℚ VV} {x : ℕ → VV}
 private theorem synthesis_g {T : Module.End ℚ VV} {x g : ℕ → VV} (h : CyclicPair T x g)
     (z : VV) (i : ℕ) : pair (synthesis T x z) (g i) = z (cyclicCoordinate (Sum.inr i)) := by
   have he : (pairLinear (g i)).comp (synthesis T x) =
-      Finsupp.lapply (cyclicCoordinate (Sum.inr i)) := by
+      FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) (cyclicCoordinate (Sum.inr i)) := by
     apply Finsupp.lhom_ext'
     intro j
     apply LinearMap.ext
@@ -705,7 +705,7 @@ private theorem synthesis_g {T : Module.End ℚ VV} {x g : ℕ → VV} (h : Cycl
     rcases j with j | j
     · simp [h.1]
     · rw [show Sum.elim x (T ∘ x) (Sum.inr j) = T (x j) by rfl, h.2]
-      simp [Finsupp.single_apply, eq_comm]
+      simp [Finsupp.single_apply]
   exact DFunLike.congr_fun he z
 
 private theorem synthesis_injective {T : Module.End ℚ VV} (hT : T ∈ R_174Sub)
@@ -756,10 +756,10 @@ private theorem exists_pair_coordinates {T : Module.End ℚ VV} (hT : T ∈ R_17
       zero_mem' := ⟨0, fun i => by simp [pair]⟩
       add_mem' := by
         rintro a b ⟨za, ha⟩ ⟨zb, hb⟩
-        exact ⟨za + zb, fun i => by rw [pair_add_right, ha, hb, Finsupp.add_apply]⟩
+        exact ⟨za + zb, fun i => by rw [pair_add_right, ha, hb, add_apply]⟩
       smul_mem' := by
         rintro c v ⟨z, hz⟩
-        exact ⟨c • z, fun i => by rw [pair_smul_right, hz, Finsupp.smul_apply, smul_eq_mul]⟩ }
+        exact ⟨c • z, fun i => by rw [pair_smul_right, hz, smul_apply, smul_eq_mul]⟩ }
   have hle : cyclicSpan U g ≤ P := by
     apply Submodule.span_le.mpr
     rintro _ (⟨i, rfl⟩ | ⟨i, rfl⟩)
@@ -767,6 +767,7 @@ private theorem exists_pair_coordinates {T : Module.End ℚ VV} (hT : T ∈ R_17
     · refine ⟨Finsupp.single i 1, fun j => ?_⟩
       change pair (x j) (EndFinsupp.transpose T hT (g i)) = _
       rw [← pair_transpose T hT, h.2, Finsupp.single_apply]
+      exact if_congr eq_comm rfl rfl
   exact hle (by rw [hdual]; trivial)
 
 private theorem synthesis_mem {T : Module.End ℚ VV} (hT : T ∈ R_174Sub)
@@ -806,7 +807,14 @@ private theorem transpose_synthesis_surjective {T : Module.End ℚ VV} (hT : T �
     rw [hcoord]
     rcases j with j | j
     · simp [h.1]
-    · exact (h.2 i j).trans (by simp [Finsupp.single_apply])
+    · rw [show Sum.elim x (T ∘ x) (Sum.inr j) = T (x j) by rfl,
+        h.2, Finsupp.single_apply]
+      by_cases hij : i = j
+      · subst hij; simp
+      · have hji : ¬ cyclicCoordinate (Sum.inr j) = cyclicCoordinate (Sum.inr i) := by
+          intro hc
+          exact hij (Sum.inr.inj (cyclicCoordinate.injective hc)).symm
+        simp [hij, hji]
   have hright (z : VV) (hz : ∀ i, z (cyclicCoordinate (Sum.inl i)) = 0) :
       z ∈ LinearMap.range Q := by
     rw [← Finsupp.sum_single z, Finsupp.sum]
@@ -824,10 +832,10 @@ private theorem transpose_synthesis_surjective {T : Module.End ℚ VV} (hT : T �
     have hv : Q w - v ∈ LinearMap.range Q := by
       apply hright
       intro j
-      rw [Finsupp.sub_apply, hcoord]
+      rw [sub_apply, hcoord]
       change pair (x j) (EndFinsupp.transpose T hT (g i)) - _ = _
       rw [← pair_transpose T hT, h.2]
-      simp [v, Finsupp.single_apply]
+      simp [v, Finsupp.single_apply, eq_comm]
     simpa using (LinearMap.range Q).sub_mem (show Q w ∈ LinearMap.range Q from ⟨w, rfl⟩) hv
   rw [← LinearMap.range_eq_top]
   apply le_antisymm le_top

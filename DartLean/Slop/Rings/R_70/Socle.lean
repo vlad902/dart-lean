@@ -46,14 +46,16 @@ theorem finRk_mul_right {x : R_70} (a : R_70) (hx : FinRk x) : FinRk (x * a) := 
 theorem not_finRk_one : ¬ FinRk 1 := fun ⟨n, hn⟩ => not_rowsVanish_one n hn
 
 theorem rowPiece_eq_zero {F : E_70 ℚ} {m : ℕ}
-    (hθ : (Finsupp.lapply m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0) : rowPiece F m = 0 := by
+    (hθ : (FunLike.evalLinearMap ℚ (V_70 ℚ) m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0) :
+    rowPiece F m = 0 := by
   refine Subtype.ext ?_
-  change LinearMap.smulRight ((Finsupp.lapply m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ)) (e_70 m) = 0
+  change LinearMap.smulRight ((FunLike.evalLinearMap ℚ (V_70 ℚ) m).comp
+    (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ)) (e_70 m) = 0
   rw [hθ]
   exact LinearMap.ext fun v => by simp
 
 theorem rowPiece_mem_soc (F : E_70 ℚ) (m : ℕ) : rowPiece F m ∈ SocleDiv.soc R_70 := by
-  by_cases hθ : (Finsupp.lapply m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0
+  by_cases hθ : (FunLike.evalLinearMap ℚ (V_70 ℚ) m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0
   · rw [rowPiece_eq_zero hθ]; exact Submodule.zero_mem _
   · exact SocleDiv.le_soc (EndFinsupp.isAtom_span_smulRight_sub (R_70sub ℚ).subtype
       Subtype.val_injective smulRight_mem_range_70 hθ (e_70_ne_zero m) rfl)
@@ -61,7 +63,7 @@ theorem rowPiece_mem_soc (F : E_70 ℚ) (m : ℕ) : rowPiece F m ∈ SocleDiv.so
 
 theorem rowPiece_op_mem_soc (F : E_70 ℚ) (m : ℕ) :
     MulOpposite.op (rowPiece F m) ∈ SocleDiv.soc R_70ᵐᵒᵖ := by
-  by_cases hθ : (Finsupp.lapply m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0
+  by_cases hθ : (FunLike.evalLinearMap ℚ (V_70 ℚ) m).comp (F : V_70 ℚ →ₗ[ℚ] V_70 ℚ) = 0
   · rw [rowPiece_eq_zero hθ, MulOpposite.op_zero]; exact Submodule.zero_mem _
   · exact SocleDiv.le_soc (EndFinsupp.isAtom_span_smulRight_sub_op (R_70sub ℚ).subtype
       Subtype.val_injective smulRight_mem_range_70 hθ (e_70_ne_zero m) rfl)

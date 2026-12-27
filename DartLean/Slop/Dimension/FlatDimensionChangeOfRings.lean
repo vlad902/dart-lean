@@ -79,7 +79,7 @@ theorem ρ_surjective (ι : Type u) : Function.Surjective (ρ x ι) :=
 
 theorem ρ_eq_zero_iff {ι : Type u} (k : ι →₀ S) : ρ x ι k = 0 ↔ ∀ i, k i ∈ Ideal.span {x} := by
   simp only [Finsupp.ext_iff, Finsupp.mapRange.linearMap_apply, Finsupp.mapRange_apply,
-    Finsupp.coe_zero, Pi.zero_apply, Algebra.linearMap_apply, Ideal.Quotient.algebraMap_eq,
+    FunLike.coe_zero, Pi.zero_apply, Algebra.linearMap_apply, Ideal.Quotient.algebraMap_eq,
     Ideal.Quotient.eq_zero_iff_mem]
 
 /-- `x` kills every `S ⧸ (x)`-module. -/
@@ -95,7 +95,7 @@ theorem smul_injective (hx : x ∈ nonZeroDivisors S) (ι : Type u) :
   intro f g h
   ext i
   have := congrArg (fun f : ι →₀ S ↦ f i) h
-  simp only [Finsupp.smul_apply, smul_eq_mul] at this
+  simp only [smul_apply, smul_eq_mul] at this
   exact (mul_cancel_left_mem_nonZeroDivisors hx).mp this
 
 theorem exists_smul_eq (hx : x ∈ nonZeroDivisors S) {ι : Type u} (k : ι →₀ S)

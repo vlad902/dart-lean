@@ -90,12 +90,12 @@ theorem stabilizes_of_antitone (h70 : P_70.right A) {a : A} (ha : a ≠ 0) (P : 
   have hkey : ∀ j y : L, s x₀ j = 0 → s y j = 0 := by
     intro j y hj
     obtain ⟨i, q, hq, hy⟩ := y.property
-    obtain ⟨p', hp'⟩ := exists_functional_eq h71 ha P hP hfg haP i (Finsupp.lapply j ∘ₗ s)
+    obtain ⟨p', hp'⟩ := exists_functional_eq h71 ha P hP hfg haP i (FunLike.evalLinearMap Aᵐᵒᵖ (L →₀ Aᵐᵒᵖ) j ∘ₗ s)
     have h0 := hp' x₀ 1 (one_mem_dual _) (by simp [x₀])
-    simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lapply_apply, hj, unop_zero,
+    simp only [LinearMap.coe_comp, Function.comp_apply, FunLike.evalLinearMap_apply, hj, unop_zero,
       map_zero, mul_one] at h0
     have h1 := hp' y q hq hy
-    simp only [LinearMap.coe_comp, Function.comp_apply, Finsupp.lapply_apply, ← h0,
+    simp only [LinearMap.coe_comp, Function.comp_apply, FunLike.evalLinearMap_apply, ← h0,
       zero_mul, ι_eq_zero, unop_eq_zero_iff] at h1
     exact h1
   set F := (s x₀).support

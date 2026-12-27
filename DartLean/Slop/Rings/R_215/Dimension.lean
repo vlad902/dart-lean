@@ -30,10 +30,10 @@ theorem ringKrullDim_polynomial_A_le_two :
   set f : Polynomial prm.K →ₐ[prm.K] R_214Base prm := Polynomial.aeval (x_214 prm 1) with hfdef
   have hAeq : R_214.A prm = f.range := by
     rw [R_214.A]; exact Algebra.adjoin_singleton_eq_range_aeval prm.K (x_214 prm 1)
-  have he : (R_214.A prm) ≃+* Polynomial prm.K ⧸ RingHom.ker f :=
-    ((Subalgebra.equivOfEq (R_214.A prm) f.range hAeq).trans
-      (Ideal.quotientKerEquivRange f).symm).toRingEquiv
-  rw [ringKrullDim_eq_of_ringEquiv ((Polynomial.mapEquiv he).trans
+  have he : (R_214.A prm) ≃ₐ[prm.K]
+      Polynomial prm.K ⧸ RingHom.ker (f : Polynomial prm.K →+* R_214Base prm) :=
+    (Subalgebra.equivOfEq (R_214.A prm) f.range hAeq).trans (Ideal.quotientKerEquivRange f).symm
+  rw [ringKrullDim_eq_of_ringEquiv ((Polynomial.mapEquiv he.toRingEquiv).trans
     (Ideal.polynomialQuotientEquivQuotientPolynomial _))]
   refine (ringKrullDim_quotient_le _).trans ?_
   rw [Polynomial.ringKrullDim_of_isNoetherianRing, Polynomial.ringKrullDim_of_isNoetherianRing,

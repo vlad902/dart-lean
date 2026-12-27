@@ -933,14 +933,14 @@ theorem Tact_sub_barmul {d e : ℕ} {a b : NM}
 
 /-- `(a, b) ↦ a P₁ * b P₂`, as a bilinear map. -/
 noncomputable def prodAt (P₁ P₂ : List (Fin 8)) : NM →ₗ[ℚ] NM →ₗ[ℚ] ℚ :=
-  (LinearMap.mul ℚ ℚ).compl₁₂ (Finsupp.lapply P₁) (Finsupp.lapply P₂)
+  (LinearMap.mul ℚ ℚ).compl₁₂ (FunLike.evalLinearMap ℚ NM P₁) (FunLike.evalLinearMap ℚ NM P₂)
 
 @[simp] theorem prodAt_apply (P₁ P₂ : List (Fin 8)) (a b : NM) :
     prodAt P₁ P₂ a b = a P₁ * b P₂ := rfl
 
 /-- `(a, b) ↦ (barmul a b) P`, as a bilinear map. -/
 noncomputable def barAt (P : List (Fin 8)) : NM →ₗ[ℚ] NM →ₗ[ℚ] ℚ :=
-  barmul.compr₂ (Finsupp.lapply P)
+  barmul.compr₂ (FunLike.evalLinearMap ℚ NM P)
 
 @[simp] theorem barAt_apply (P : List (Fin 8)) (a b : NM) : barAt P a b = barmul a b P := rfl
 
@@ -989,7 +989,7 @@ theorem barmul_coeff_one {d e : ℕ} {a b : NM}
   · intro W hWr hWl V hVr hVl
     have hlen : W.length = P₁.length := by rw [hWl, h₁]
     simp only [LinearMap.sub_apply, barAt_apply, prodAt_apply, barmul_single,
-      Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, sub_eq_zero]
+      smul_apply, Finsupp.single_apply, smul_eq_mul, sub_eq_zero]
     by_cases hb2 : bad2 W V = true
     · obtain ⟨hlW, hrV⟩ := bad2_iff.1 hb2
       have e1 : joinW W V ≠ P₁ ++ P₂ := by
@@ -1002,16 +1002,17 @@ theorem barmul_coeff_one {d e : ℕ} {a b : NM}
       have e2 : ¬(W = P₁ ∧ V = P₂) := by
         rintro ⟨rfl, rfl⟩
         simp [badPair, hlW, hrV] at hc1
-      rw [ite_eq_zero_of_not e1, mul_zero, ite_mul_ite_eq_zero e2]
+      rw [ite_eq_zero_of_not e1.symm, mul_zero,
+        ite_mul_ite_eq_zero (by rintro ⟨h1, h2⟩; exact e2 ⟨h1.symm, h2.symm⟩)]
     · simp only [Bool.not_eq_true] at hb2
       rw [epsW_of_not_bad2 hb2, one_mul, joinW_of_not_bad2 hb2]
       by_cases hWP : W = P₁
       · by_cases hVP : V = P₂
-        · rw [ite_eq_one_of (by rw [hWP, hVP]), ite_mul_ite_eq_one hWP hVP]
-        · rw [ite_eq_zero_of_not (fun he => hVP (List.append_inj he hlen).2),
-            ite_mul_ite_eq_zero (by tauto)]
-      · rw [ite_eq_zero_of_not (fun he => hWP (List.append_inj he hlen).1),
-          ite_mul_ite_eq_zero (by tauto)]
+        · rw [ite_eq_one_of (by rw [hWP, hVP]), ite_mul_ite_eq_one hWP.symm hVP.symm]
+        · rw [ite_eq_zero_of_not (fun he => hVP (List.append_inj he hlen.symm).2.symm),
+            ite_mul_ite_eq_zero (by rintro ⟨_, h2⟩; exact hVP h2.symm)]
+      · rw [ite_eq_zero_of_not (fun he => hWP (List.append_inj he hlen.symm).1.symm),
+          ite_mul_ite_eq_zero (by rintro ⟨h1, _⟩; exact hWP h1.symm)]
 
 /-- Coefficient of the graded product at a word whose split point is "matched": two pairs of
 basis words contribute, with opposite signs. -/
@@ -1029,45 +1030,45 @@ theorem barmul_coeff_two {d e : ℕ} {a b : NM}
   · intro W hWr hWl V hVr hVl
     have hlen : W.length = P₁.length := by rw [hWl, h₁]
     simp only [LinearMap.add_apply, LinearMap.sub_apply, barAt_apply, prodAt_apply, barmul_single,
-      Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul]
+      smul_apply, Finsupp.single_apply, smul_eq_mul]
     by_cases hb2 : bad2 W V = true
     · obtain ⟨hlW, hrV⟩ := bad2_iff.1 hb2
-      have e2 : ¬(W = P₁ ∧ V = P₂) := by
+      have e2 : ¬(P₁ = W ∧ P₂ = V) := by
         rintro ⟨rfl, rfl⟩
         simp [badPair, hlW, hrV] at hc1
       rw [epsW_of_bad2 hb2, ite_mul_ite_eq_zero e2]
-      by_cases hA : W = sigmaW P₁ ∧ V = tauW P₂
+      by_cases hA : sigmaW P₁ = W ∧ tauW P₂ = V
       · obtain ⟨hA1, hA2⟩ := hA
-        have hj : joinW W V = P₁ ++ P₂ := by
-          rw [joinW_of_bad2 hb2, hA1, hA2, sigmaW_sigmaW, tauW_tauW]
+        have hj : P₁ ++ P₂ = joinW W V := by
+          rw [joinW_of_bad2 hb2, ← hA1, ← hA2, sigmaW_sigmaW, tauW_tauW]
         rw [ite_eq_one_of hj, ite_mul_ite_eq_one hA1 hA2]
         ring
-      · have hj : joinW W V ≠ P₁ ++ P₂ := by
+      · have hj : P₁ ++ P₂ ≠ joinW W V := by
           rw [joinW_of_bad2 hb2]
           intro he
-          obtain ⟨g1, g2⟩ := List.append_inj he (by simpa using hlen)
-          exact hA ⟨by rw [← g1, sigmaW_sigmaW], by rw [← g2, tauW_tauW]⟩
+          obtain ⟨g1, g2⟩ := List.append_inj he (by simpa using hlen.symm)
+          exact hA ⟨by rw [g1, sigmaW_sigmaW], by rw [g2, tauW_tauW]⟩
         rw [ite_eq_zero_of_not hj, ite_mul_ite_eq_zero hA]
         ring
     · simp only [Bool.not_eq_true] at hb2
-      have e3 : ¬(W = sigmaW P₁ ∧ V = tauW P₂) := by
+      have e3 : ¬(sigmaW P₁ = W ∧ tauW P₂ = V) := by
         rintro ⟨h1, h2⟩
         have hcon : bad2 W V = true := by
           refine bad2_iff.2 ⟨?_, ?_⟩
-          · rw [h1, lastLtr_sigmaW]; exact isL_sgm_of_isLm hc2
-          · rw [h2, headLtr_tauW]; exact isR_tau_of_isRm hc3
+          · rw [← h1, lastLtr_sigmaW]; exact isL_sgm_of_isLm hc2
+          · rw [← h2, headLtr_tauW]; exact isR_tau_of_isRm hc3
         rw [hb2] at hcon
         exact absurd hcon (by simp)
       rw [epsW_of_not_bad2 hb2, one_mul, joinW_of_not_bad2 hb2, ite_mul_ite_eq_zero e3]
       by_cases hWP : W = P₁
       · by_cases hVP : V = P₂
-        · rw [ite_eq_one_of (by rw [hWP, hVP]), ite_mul_ite_eq_one hWP hVP]
+        · rw [ite_eq_one_of (by rw [hWP, hVP]), ite_mul_ite_eq_one hWP.symm hVP.symm]
           ring
-        · rw [ite_eq_zero_of_not (fun he => hVP (List.append_inj he hlen).2),
-            ite_mul_ite_eq_zero (by tauto)]
+        · rw [ite_eq_zero_of_not (fun he => hVP (List.append_inj he hlen.symm).2.symm),
+            ite_mul_ite_eq_zero (by rintro ⟨_, h2⟩; exact hVP h2.symm)]
           ring
-      · rw [ite_eq_zero_of_not (fun he => hWP (List.append_inj he hlen).1),
-          ite_mul_ite_eq_zero (by tauto)]
+      · rw [ite_eq_zero_of_not (fun he => hWP (List.append_inj he hlen.symm).1.symm),
+          ite_mul_ite_eq_zero (by rintro ⟨h1, _⟩; exact hWP h1.symm)]
         ring
 
 /-! ## Cohn's argument: the top-degree part has no zero divisors -/
@@ -1191,7 +1192,7 @@ theorem split (a : NM) (haV : a ∈ Vred) (ha0 : a ≠ 0) :
     intro hc
     have h2 : (a.filter (fun V => V.length = degM a)) W = a W := by
       simp [hW1]
-    rw [hc, Finsupp.zero_apply] at h2
+    rw [hc, zero_apply] at h2
     exact (Finsupp.mem_support_iff.1 hWmem) h2.symm
 
 theorem mul_ne_zero_of_ne_zero {f g : R_35} (hf : f ≠ 0) (hg : g ≠ 0) : f * g ≠ 0 := by

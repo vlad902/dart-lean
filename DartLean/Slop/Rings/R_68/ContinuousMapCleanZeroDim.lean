@@ -191,7 +191,7 @@ theorem isTopologicalBasis_clopens_stoneCech_of_clean (h : IsCleanCX X) :
       rw [mem_closure_iff]
       intro O hO hpO
       have hO' : IsOpen (O ∩ F ⁻¹' Iio (1 / 3 : ℝ)) := hO.inter (isOpen_Iio.preimage F.continuous)
-      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (α := X)).exists_mem_open hO'
+      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (X := X)).exists_mem_open hO'
         ⟨p, hpO, by simp only [Set.mem_preimage, hFp, Set.mem_Iio]; norm_num⟩
       exact ⟨stoneCechUnit x, hxO, ⟨x, hUA x (hf_small x hxF), rfl⟩⟩
     have hsub : closure (stoneCechUnit '' U) ⊆ V :=
@@ -204,7 +204,7 @@ theorem isTopologicalBasis_clopens_stoneCech_of_clean (h : IsCleanCX X) :
       rw [mem_closure_iff]
       intro O hO hqO
       have hO' : IsOpen (O ∩ F ⁻¹' Ioi (2 / 3 : ℝ)) := hO.inter (isOpen_Ioi.preimage F.continuous)
-      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (α := X)).exists_mem_open hO'
+      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (X := X)).exists_mem_open hO'
         ⟨q, hqO, by simp only [Set.mem_preimage, hFc q hqW, Set.mem_Ioi]; norm_num⟩
       exact ⟨stoneCechUnit x, hxO, ⟨x, hUB x (hf_big x hxF), rfl⟩⟩
     have hsub : closure (stoneCechUnit '' Uᶜ) ⊆ Vᶜ :=
@@ -250,11 +250,11 @@ theorem exists_idempotent_mul_of_ne_zero
   have hprod : ∀ x : X, (f * g) x = if x ∈ U then (1 : ℝ) else 0 := by
     intro x
     by_cases hx : x ∈ U
-    · simp [ContinuousMap.mul_apply, hgx x, hx, mul_inv_cancel₀ (hne x hx)]
-    · simp [ContinuousMap.mul_apply, hgx x, hx]
+    · simp [hgx x, hx, mul_inv_cancel₀ (hne x hx)]
+    · simp [hgx x, hx]
   refine ⟨g, ?_, ?_⟩
   · ext x
-    simp only [ContinuousMap.mul_apply, hprod x]
+    simp only [mul_apply, hprod x]
     by_cases hx : x ∈ U <;> simp [hx]
   · intro h0
     have hx0 := hprod x₀

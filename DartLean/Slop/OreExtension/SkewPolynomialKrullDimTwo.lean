@@ -75,6 +75,9 @@ theorem coeff_X_pow (n m : ℕ) :
     SkewPolynomial.coeff ((SkewPolynomial.X : SkewPolynomial R) ^ n) m
       = if n = m then 1 else 0 := by
   rw [← SkewPolynomial.monomial_one_right_eq_X_pow, SkewPolynomial.coeff_monomial]
+  by_cases h : n = m
+  · rw [h]
+  · simp [h, Ne.symm h]
 
 /-- `⊥` is prime in a ring without zero divisors. -/
 theorem isPrimeIdeal_bot {A : Type*} [Ring A] [Nontrivial A] [NoZeroDivisors A] :
@@ -287,8 +290,8 @@ theorem isArtinianRing_quotient [IsDomain O] [IsPrincipalIdealRing O] {P : TwoSi
       refine SkewPolynomial.ext_iff.mpr fun n => ?_
       rw [SkewPolynomial.coeff_finset_sum]
       simp only [SkewPolynomial.coeff_monomial]
-      rw [Fin.sum_univ_eq_sum_range (fun j => if j = n then r.coeff j else 0) m,
-        Finset.sum_ite_eq' (Finset.range m) n (fun j => r.coeff j)]
+      rw [Fin.sum_univ_eq_sum_range (fun j => if n = j then r.coeff j else 0) m,
+        Finset.sum_ite_eq (Finset.range m) n (fun j => r.coeff j)]
       split_ifs with h
       · rfl
       · exact hri n (by simpa using h)

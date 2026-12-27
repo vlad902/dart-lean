@@ -67,7 +67,7 @@ lemma cf_ι (s : R_121.S prm) (n : ℤ) :
   classical
   induction s using SkewMonoidAlgebra.induction_on with
   | zero => simp
-  | add f g hf hg => rw [map_add, SkewLaurent.cf_add, hf, hg, coeff_add, Finsupp.add_apply,
+  | add f g hf hg => rw [map_add, SkewLaurent.cf_add, hf, hg, coeff_add, add_apply,
       map_add]
   | single g t =>
     rw [ι_single]

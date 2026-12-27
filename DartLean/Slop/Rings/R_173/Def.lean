@@ -50,7 +50,7 @@ theorem mem_R_173FM_iff_entries {f : Module.End ℚ (ℕ →₀ ℚ)} :
     rintro ⟨i, j⟩ hij
     have hj : f (Finsupp.single j (1 : ℚ)) ≠ 0 := by
       intro h0
-      exact hij (by rw [entry_def, h0, Finsupp.coe_zero, Pi.zero_apply])
+      exact hij (by rw [entry_def, h0, FunLike.coe_zero, Pi.zero_apply])
     exact Set.mem_biUnion hj ⟨i, Finsupp.mem_support_iff.mpr hij, rfl⟩
   · intro hf
     refine Set.Finite.subset (hf.image Prod.snd) ?_

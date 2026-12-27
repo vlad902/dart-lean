@@ -80,16 +80,15 @@ theorem exists_ext_not_commute {z : D} (hz : z ∉ Set.range (algebraMap F D)) :
     have := congrArg (fun v => v [γ]) h'
     simp only [TensorRing.toV_preT_mul_lamT, Finsupp.sum_apply, Finsupp.single_apply,
       List.cons.injEq, and_true] at this
-    rw [Finsupp.sum_ite_self_eq'] at this
+    rw [Finsupp.sum_ite_self_eq] at this
     rw [this]
-    simp only [eq_comm]
   apply hz
   set r := (basis i).repr (lmul i z (basis i (idx1 i))) with hr
   have hr' : r = Finsupp.single (idx1 i) (r (idx1 i)) := by
     ext γ
     by_cases hγ : γ = idx1 i
     · subst hγ; simp
-    · simp only [Finsupp.single_apply, Ne.symm hγ, ↓reduceIte]
+    · rw [Finsupp.single_apply, ite_eq_right hγ]
       have := hδ γ
       simp only [hγ, ↓reduceIte] at this
       rw [bimod_δ] at this
@@ -97,7 +96,7 @@ theorem exists_ext_not_commute {z : D} (hz : z ∉ Set.range (algebraMap F D)) :
       have h0 : unop (r γ) = 0 := by
         have hinj : Function.Injective i := (algebraMap F D).injective
         exact hinj (by rw [this, map_zero])
-      exact congrArg op h0
+      exact (unop_eq_zero_iff (r γ)).mp h0
   refine ⟨unop (r (idx1 i)), ?_⟩
   have hb : lmul i z (basis i (idx1 i)) = r (idx1 i) • basis i (idx1 i) := by
     have e1 : lmul i z (basis i (idx1 i)) = (basis i).repr.symm r := by

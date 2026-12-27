@@ -19,11 +19,11 @@ theorem R_94_x1_mul_x2_ne_zero : π_94 (X 1) * π_94 (X 2) ≠ 0 := by
   rintro ⟨e, he, hle⟩
   rcases he with ⟨i, rfl⟩ | ⟨i, j, hij, rfl⟩
   · have := hle i
-    simp only [Finsupp.single_eq_same, Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at this
+    simp only [Finsupp.single_eq_same, FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at this
     split_ifs at this <;> omega
   · have hi := hle i
     have hj := hle j
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi hj
     split_ifs at hi hj <;> omega
 
 /-- `RING_000094` is not Armendariz (`PROP_000155`): `(x₂ + x₃ t)(x₂ - x₃ t) = x₂² - x₃² t² = 0`

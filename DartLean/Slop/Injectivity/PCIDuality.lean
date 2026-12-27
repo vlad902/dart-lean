@@ -107,7 +107,7 @@ theorem exists_mem_eq_of_forall_mul_mem [IsDomain R] (hore : LeftOre R) {L : Ide
   classical
   obtain ⟨s, hs⟩ := Module.Projective.out (R := R) (P := L)
   have hq : ∀ i : L, ∃ q : D, ∀ x : L, ι (s x i) = ι x * q := fun i =>
-    exists_mul_eq_of_linearMap ι hι hore L ((Finsupp.lapply i).comp s)
+    exists_mul_eq_of_linearMap ι hι hore L ((FunLike.evalLinearMap R (L →₀ R) i).comp s)
   choose q hq using hq
   have hmem : ∀ i, ∃ r : R, ι r = p * q i := fun i =>
     hp (q i) fun x hx => ⟨s ⟨x, hx⟩ i, hq i ⟨x, hx⟩⟩

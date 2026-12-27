@@ -715,7 +715,7 @@ theorem hasWeakAlgorithm : (filtration M).HasWeakAlgorithm := by
 theorem lam_apply_nil (k : K) (v : V K B) : lam M k v [] = k * v [] := by
   induction v using Finsupp.induction_linear with
   | zero => simp
-  | add a b ha hb => rw [map_add, Finsupp.add_apply, ha, hb, Finsupp.add_apply, mul_add]
+  | add a b ha hb => rw [map_add, add_apply, ha, hb, add_apply, mul_add]
   | single w c =>
     rw [lam_single]
     cases w with
@@ -729,7 +729,7 @@ theorem lam_apply_nil (k : K) (v : V K B) : lam M k v [] = k * v [] := by
 theorem ρ_apply_nil' (x y : V K B) : ρ M x y [] = x [] * y [] := by
   induction x using Finsupp.induction_linear with
   | zero => simp
-  | add a b ha hb => rw [map_add, endAdd_apply, Finsupp.add_apply, ha, hb, Finsupp.add_apply,
+  | add a b ha hb => rw [map_add, endAdd_apply, add_apply, ha, hb, add_apply,
       add_mul]
   | single w c =>
     rw [ρ_single, endMul_apply, preW_apply]

@@ -112,7 +112,7 @@ noncomputable def liftFst (B : Type u) [Ring B] (p : A[X]) : (A × B)[X] :=
 @[simp] theorem coeff_liftFst (p : A[X]) (n : ℕ) :
     (liftFst B p).coeff n = (p.coeff n, (0 : B)) := by
   simp only [liftFst, Polynomial.sum, finsetSum_coeff, coeff_monomial, Finsupp.single_apply,
-    Finset.sum_ite_eq']
+    Finset.sum_ite_eq]
   split_ifs with hn
   · rfl
   · rw [mem_support_iff, not_not] at hn
@@ -142,11 +142,9 @@ theorem socle_prod : Ring.socle (A × B) = (Ring.socle A).prod (Ring.socle B) :=
     rw [Ideal.ideal_prod_eq m]
     rcases isAtom_prod_cases hm' with ⟨h1, h2⟩ | ⟨h1, h2⟩
     · refine Ideal.prod_mono (TauCeti.le_socle ((isSimpleModule_iff_isAtom).2 h1)) ?_
-      change Ideal.map (RingHom.snd A B) m ≤ _
       rw [show Ideal.map (RingHom.snd A B) m = ⊥ from h2]
       exact bot_le
     · refine Ideal.prod_mono ?_ (TauCeti.le_socle ((isSimpleModule_iff_isAtom).2 h2))
-      change Ideal.map (RingHom.fst A B) m ≤ _
       rw [show Ideal.map (RingHom.fst A B) m = ⊥ from h1]
       exact bot_le
   · rw [Ideal.ideal_prod_eq (Ring.socle (A × B))]

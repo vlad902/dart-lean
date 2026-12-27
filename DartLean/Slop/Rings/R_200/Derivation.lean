@@ -126,7 +126,7 @@ theorem E_mul (k : ℕ) (a b : F⟦Γ⟧) : E k (a * b) = E k a * b + a * E k b 
     ← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun ij hij => ?_
   obtain ⟨-, -, h⟩ := Finset.mem_antidiagonal.1 hij
-  rw [← h, coeff_E, coeff_E, exps_add, Finsupp.add_apply]
+  rw [← h, coeff_E, coeff_E, exps_add, add_apply]
   push_cast
   ring
 

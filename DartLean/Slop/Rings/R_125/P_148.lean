@@ -57,13 +57,13 @@ private theorem diff_apply (p : ℕ →₀ M) (n : ℕ) :
     diff p n = (n + 1) • p (n + 1) := by
   induction p using Finsupp.induction_linear with
   | zero => simp
-  | add p q hp hq => simp only [map_add, Finsupp.add_apply, hp, hq, nsmul_add]
+  | add p q hp hq => simp only [map_add, add_apply, hp, hq, nsmul_add]
   | single i m =>
     cases i with
     | zero => simp [diff_single]
     | succ i =>
       rw [diff_single_succ, Finsupp.single_apply, Finsupp.single_apply]
-      by_cases h : i = n
+      by_cases h : n = i
       · simp [h]
       · simp [h]
 

@@ -361,8 +361,9 @@ theorem exists_comp_eq {K X V W : Type*} [Field K] [AddCommGroup X] [Module K X]
 
 /-- The rank-one idempotent `e₀ ⊗ e₀*`. -/
 theorem toEnd_rankOneElt_e0_apply (v : ℕ →₀ ℚ) :
-    R_93.toEnd (rankOneElt (Finsupp.lapply 0) (Finsupp.single 0 1)) v =
-      v 0 • Finsupp.single 0 1 := rfl
+    R_93.toEnd (rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0)
+      (Finsupp.single 0 1)) v = v 0 • Finsupp.single 0 1 := by
+  simp [FunLike.evalLinearMap_apply]
 
 end R_93
 
@@ -373,7 +374,7 @@ theorem P_108_right_R_93 : P_108.right R_93 := by
   classical
   intro T f hfg
   set e₀ : ℕ →₀ ℚ := Finsupp.single 0 1
-  set φ₀ : Module.Dual ℚ (ℕ →₀ ℚ) := Finsupp.lapply 0
+  set φ₀ : Module.Dual ℚ (ℕ →₀ ℚ) := FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0
   -- `Φ, Ψ : ℚ^{(T × V)} → V`
   set Φ := Finsupp.linearCombination ℚ
     (fun p : T × (ℕ →₀ ℚ) => R_93.toEnd (p.1 : R_93ᵐᵒᵖ).unop p.2)
@@ -385,7 +386,7 @@ theorem P_108_right_R_93 : P_108.right R_93 := by
     set r : T × (ℕ →₀ ℚ) → R_93 := fun p => rankOneElt φ₀ (x p • p.2)
     set t' : T := ∑ p ∈ x.support, MulOpposite.op (r p) • p.1
     have hr : ∀ p, R_93.toEnd (r p) e₀ = x p • p.2 := fun p => by
-      simp [r, φ₀, e₀]
+      simp [r, φ₀, e₀, FunLike.evalLinearMap_apply]
     have ht'e : R_93.toEnd (t' : R_93ᵐᵒᵖ).unop e₀ = 0 := by
       rw [← hx]
       simp only [t', Submodule.coe_sum, Submodule.coe_smul, Finset.unop_sum, smul_eq_mul,
@@ -405,7 +406,8 @@ theorem P_108_right_R_93 : P_108.right R_93 := by
     have h1 := congrArg (fun z : R_93ᵐᵒᵖ => R_93.toEnd z.unop e₀) (map_smul f (MulOpposite.op P) t')
     simp only [hP0, map_zero, MulOpposite.unop_zero, LinearMap.zero_apply, smul_eq_mul,
       MulOpposite.unop_mul, MulOpposite.unop_op] at h1
-    rw [map_mul, mul_apply_eq_comp, show R_93.toEnd P e₀ = e₀ by simp [P, φ₀, e₀]] at h1
+    rw [map_mul, mul_apply_eq_comp,
+      show R_93.toEnd P e₀ = e₀ by simp [P, φ₀, e₀, FunLike.evalLinearMap_apply]] at h1
     rw [← hft']
     exact h1.symm
   obtain ⟨c, hc, hcrange⟩ := R_93.exists_comp_eq Φ Ψ hker

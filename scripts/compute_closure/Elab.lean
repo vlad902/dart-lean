@@ -159,10 +159,43 @@ def tryThm (name : Name) (type value : Expr) : CoreM (Option String) := do
 /-- The axioms a kernel-checked declaration of the closure may use. -/
 def stdAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
 
-/-- The axioms the constant `c` uses, as `collectAxioms` finds them, memoized in the state across
-calls: an imported constant's come from `collectAxioms` (precomputed per module), those of a
-theorem, definition or opaque of this run from its type and value. Without the memo, every closure
-constant would walk `DartClosure.tables` again. -/
+/-- Imported constants known to depend only on `stdAxioms`. Only imported ones, which can't change
+during a run, unlike the constants the closure adds. -/
+initialize cleanImportedRef : IO.Ref (Std.HashSet Name) ← IO.mkRef {}
+
+/-- The axioms the imported constant `c` uses that aren't in `stdAxioms`.
+
+`collectAxioms` walks all `c` depends on again on every call, so this first walks only what no
+earlier call has. If that meets no other axiom, then neither does anything it visited, as all they
+depend on was visited now or before, and they are remembered. Otherwise nothing is, and
+`collectAxioms` gives the answer. -/
+def importedBadAxioms (c : Name) : CoreM (Array Name) := do
+  let env ← getEnv
+  let kenv := env.checked.get
+  let clean ← cleanImportedRef.get
+  let mut seen : Std.HashSet Name := {}
+  let mut todo := #[c]
+  while !todo.isEmpty do
+    let d := todo.back!
+    todo := todo.pop
+    if clean.contains d || seen.contains d then continue
+    seen := seen.insert d
+    let some info := kenv.find? d | throwError "{c} depends on the unknown constant {d}"
+    if (env.getModuleIdxFor? d).isNone then
+      throwError "the imported constant {c} depends on {d}, which isn't imported"
+    -- a theorem whose proof isn't loaded is an axiom here too
+    if info matches .axiomInfo _ && !stdAxioms.contains d then
+      return (← collectAxioms c).filter (!stdAxioms.contains ·)
+    todo := todo ++ info.type.getUsedConstants
+    if let some v := info.value? (allowOpaque := true) then todo := todo ++ v.getUsedConstants
+    if let .inductInfo v := info then todo := todo ++ v.ctors
+  cleanImportedRef.modify fun s => seen.fold (·.insert ·) s
+  return #[]
+
+/-- The axioms the constant `c` uses, memoized in the state across calls: for an imported constant
+only those outside `stdAxioms` (`importedBadAxioms`), for a theorem, definition or opaque of this run
+those of its type and value. Without the memo, every closure constant would walk
+`DartClosure.tables` again. -/
 partial def axiomsMemo (c : Name) : StateRefT (NameMap NameSet) CoreM NameSet := do
   if let some s := (← get).find? c then return s
   -- a cycle, if any, sees nothing more
@@ -172,7 +205,7 @@ partial def axiomsMemo (c : Name) : StateRefT (NameMap NameSet) CoreM NameSet :=
     es.foldlM (init := acc) fun acc e => e.getUsedConstants.foldlM (init := acc) fun acc d =>
       return (← axiomsMemo d).foldl NameSet.insert acc
   let r ← if (env.getModuleIdxFor? c).isSome then
-      pure ((← collectAxioms c).foldl NameSet.insert {})
+      pure ((← importedBadAxioms c).foldl NameSet.insert {})
     else match env.checked.get.find? c with
       | some (.thmInfo v) => own [v.type, v.value] {}
       | some (.defnInfo v) => own [v.type, v.value] {}

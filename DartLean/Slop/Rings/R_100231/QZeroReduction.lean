@@ -139,7 +139,7 @@ theorem step2x {x y : ℕ → MvPolynomial σ K × MvPolynomial σ K} (hv : CC1V
     · exact (QZero_lc (r k) (hv.1 _ _ (by omega))).mpr (hv.1 _ _ (by omega))
     · exact hv.2 _ ((QZero_lc (r n) (hv.1 _ _ (by omega))).mp hn)
     · simp [lc, r, MvPolynomial.coeff_C_mul, (h1 _).1]
-    · simp only [lc, r, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, MvPolynomial.coeff_C_mul]
+    · simp only [lc, r, AddMonoidAlgebra.coeff_sub, sub_apply, MvPolynomial.coeff_C_mul]
       rw [div_mul_cancel₀ _ hi, sub_self]
   · push Not at hex
     exact ⟨x, y, hv, fun n => ⟨(h1 n).1, (h1 n).2, hex n⟩⟩
@@ -161,7 +161,7 @@ theorem step2y {x y : ℕ → MvPolynomial σ K × MvPolynomial σ K} (hv : CC1V
     · exact (QZero_lc_left (r n) (hv.1 _ _ (by have := hm n; omega))).mpr (hv.1 _ _ hk)
     · exact hv.2 _ ((QZero_lc_left (r n) (hv.1 _ _ (hm n))).mp hn)
     · simp [lc, r, MvPolynomial.coeff_C_mul, (h1 _).2.1]
-    · simp only [lc, r, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, MvPolynomial.coeff_C_mul]
+    · simp only [lc, r, AddMonoidAlgebra.coeff_sub, sub_apply, MvPolynomial.coeff_C_mul]
       rw [div_mul_cancel₀ _ (hne n), sub_self]
   · push Not at hfr
     obtain ⟨N, hN⟩ := hfr
@@ -171,7 +171,7 @@ theorem step2y {x y : ℕ → MvPolynomial σ K × MvPolynomial σ K} (hv : CC1V
 omit h3 in
 theorem sub_hcZ_one_mem {f : MvPolynomial σ K} (hf : f ∈ Bge 1) : f - hcZ 1 f ∈ Bge 2 := by
   refine mem_Bge.mpr fun μ hμ => ?_
-  rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, coeff_hcZ] at hμ
+  rw [AddMonoidAlgebra.coeff_sub, sub_apply, coeff_hcZ] at hμ
   split_ifs at hμ with h
   · simp at hμ
   · have := mem_Bge.mp hf μ (by simpa using hμ); omega

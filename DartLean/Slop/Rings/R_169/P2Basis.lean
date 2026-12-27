@@ -144,7 +144,7 @@ def Red169 (d : VarT169 →₀ ℕ) (c : ℚ) : Prop :=
 theorem support_monomial_mem {d e : VarT169 →₀ ℕ} {c : ℚ}
     (he : e ∈ (monomial d c : T169sub).support) : e = d := by
   by_contra hc
-  exact MvPolynomial.mem_support_iff.mp he (by simp [coeff_monomial, Ne.symm hc])
+  exact MvPolynomial.mem_support_iff.mp he (by simp [coeff_monomial, hc])
 
 theorem support_three_mem {d1 d2 d3 e : VarT169 →₀ ℕ} {c : ℚ}
     (he : e ∈ (monomial d1 c - monomial d2 c + monomial d3 c : T169sub).support) :
@@ -152,7 +152,7 @@ theorem support_three_mem {d1 d2 d3 e : VarT169 →₀ ℕ} {c : ℚ}
   by_contra hc
   push Not at hc
   refine MvPolynomial.mem_support_iff.mp he ?_
-  simp [coeff_monomial, Ne.symm hc.1, Ne.symm hc.2.1, Ne.symm hc.2.2]
+  simp [coeff_monomial, hc.1, hc.2.1, hc.2.2]
 
 theorem red_of_good' {d : VarT169 →₀ ℕ} (hd : Good169' d) (c : ℚ) : Red169 d c :=
   ⟨monomial d c, fun e he => support_monomial_mem he ▸ hd, by simp⟩
@@ -317,10 +317,10 @@ theorem exists_sub_smul_γ_mem_I_of_isHomogeneous_two {q : T169sub} (hq : q.IsHo
     · exact h3 ▸ Or.inr rfl
     refine absurd ?_ (MvPolynomial.mem_support_iff.mp he)
     rw [hz'def, C_mul_γ_eq]
-    simp [MvPolynomial.notMem_support_iff.mp h1, coeff_monomial, Ne.symm h2, Ne.symm h3]
+    simp [MvPolynomial.notMem_support_iff.mp h1, coeff_monomial, h2, h3]
   have hz'ac : z'.coeff (pr169 (.a 0) (.c 0)) = 0 := by
     rw [hz'def, C_mul_γ_eq]
-    simp [coeff_monomial, Ne.symm pr_ac_ne_pr_bd, ← hk]
+    simp [coeff_monomial, pr_ac_ne_pr_bd, ← hk]
   have hfz' : f_169 z' = 0 := by
     rw [hz'def, map_sub, map_mul, f_eq_zero_of_mem_Pker (γ_169_mem 0 0), mul_zero, hfz, sub_zero]
   have hz'0 : z' = 0 := by

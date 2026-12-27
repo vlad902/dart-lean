@@ -101,7 +101,7 @@ theorem not_projective_K0 : ¬ Module.Projective R K0 := by
   rw [Finsupp.linearCombination_apply, Finsupp.sum, Submodule.coe_sum, map_sum] at h1
   have hzero : ∀ p ∈ (s xK).support, L ((((s xK) p • id p : K0)) : R) = 0 := by
     intro p _
-    let φ : K0 →ₗ[R] R := Finsupp.lapply p ∘ₗ s
+    let φ : K0 →ₗ[R] R := FunLike.evalLinearMap R (K0 →₀ R) p ∘ₗ s
     have hφ : φ xK = s xK p := rfl
     have := map_xK_mem φ
     rw [hφ, mem_K0] at this

@@ -80,7 +80,7 @@ theorem isTopologicalBasis_clopens_stoneCech_of_sepZeroOne (h : SepZeroOne X) :
       rw [mem_closure_iff]
       intro O hO hpO
       have hO' : IsOpen (O ∩ F ⁻¹' Iio (1 / 3 : ℝ)) := hO.inter (isOpen_Iio.preimage F.continuous)
-      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (α := X)).exists_mem_open hO'
+      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (X := X)).exists_mem_open hO'
         ⟨p, hpO, by simp only [Set.mem_preimage, hFp, Set.mem_Iio]; norm_num⟩
       exact ⟨stoneCechUnit x, hxO, ⟨x, hUA x (hf_small x hxF), rfl⟩⟩
     have hsub : closure (stoneCechUnit '' U) ⊆ V :=
@@ -92,7 +92,7 @@ theorem isTopologicalBasis_clopens_stoneCech_of_sepZeroOne (h : SepZeroOne X) :
       rw [mem_closure_iff]
       intro O hO hqO
       have hO' : IsOpen (O ∩ F ⁻¹' Ioi (2 / 3 : ℝ)) := hO.inter (isOpen_Ioi.preimage F.continuous)
-      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (α := X)).exists_mem_open hO'
+      obtain ⟨x, hxO, hxF⟩ := (denseRange_stoneCechUnit (X := X)).exists_mem_open hO'
         ⟨q, hqO, by simp only [Set.mem_preimage, hFc q hqW, Set.mem_Ioi]; norm_num⟩
       exact ⟨stoneCechUnit x, hxO, ⟨x, hUB x (hf_big x hxF), rfl⟩⟩
     have hsub : closure (stoneCechUnit '' Uᶜ) ⊆ Vᶜ :=
@@ -131,7 +131,7 @@ theorem sepZeroOne_of_ugp (h : P_157.left C(X, ℝ)) : SepZeroOne X := by
   set s : C(X, ℝ) := ⟨fun x => max (-1) (min 1 (2 * φ x)), by fun_prop⟩
   have hss : s * s * a = a := by
     ext x
-    simp only [ContinuousMap.mul_apply, a, s, ContinuousMap.coe_mk]
+    simp only [mul_apply, a, s, ContinuousMap.coe_mk]
     rcases le_total (|φ x|) (1 / 2) with h | h
     · rw [max_eq_left (by linarith : |φ x| - 1 / 2 ≤ 0), mul_zero]
     · rcases le_total 0 (φ x) with h' | h'
@@ -177,7 +177,7 @@ theorem sepZeroOne_of_coherent (h : P_87.left C(X, ℝ)) : SepZeroOne X := by
   set q : C(X, ℝ) := ⟨fun x => max 0 (f x - 1 / 2), by fun_prop⟩
   have hpq : p * q = 0 := by
     ext x
-    simp only [p, q, ContinuousMap.mul_apply, ContinuousMap.coe_mk, ContinuousMap.zero_apply]
+    simp only [p, q, mul_apply, ContinuousMap.coe_mk, zero_apply]
     rcases le_total (f x) (1 / 2) with h | h
     · rw [max_eq_left (by linarith : f x - 1 / 2 ≤ 0), mul_zero]
     · rw [max_eq_left (by linarith : 1 / 2 - f x ≤ 0), zero_mul]
@@ -198,7 +198,7 @@ theorem sepZeroOne_of_coherent (h : P_87.left C(X, ℝ)) : SepZeroOne X := by
     intro g hg x hqx
     have h0 := (hker g).mp (hG ▸ Submodule.subset_span hg)
     have := congrArg (fun k : C(X, ℝ) => k x) h0
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply, mul_eq_zero] at this
+    simp only [mul_apply, zero_apply, mul_eq_zero] at this
     exact this.resolve_right hqx
   have hspan : ∀ y, y * q = 0 → ∃ c : C(X, ℝ) → C(X, ℝ), ∀ x, y x = ∑ g ∈ G, c g x * g x := by
     intro y hy
@@ -222,7 +222,7 @@ theorem sepZeroOne_of_coherent (h : P_87.left C(X, ℝ)) : SepZeroOne X := by
   have ht2 : ∀ x, t x ^ 2 = Real.sqrt (H x) := fun x => Real.sq_sqrt (Real.sqrt_nonneg _)
   have htq : t * q = 0 := by
     ext x
-    simp only [ContinuousMap.mul_apply, ContinuousMap.zero_apply]
+    simp only [mul_apply, zero_apply]
     by_cases hqx : q x = 0
     · rw [hqx, mul_zero]
     · have : H x = 0 := (hH0 x).mpr fun g hg => hGq g hg x hqx

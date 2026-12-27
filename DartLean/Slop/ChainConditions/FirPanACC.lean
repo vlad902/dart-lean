@@ -107,7 +107,7 @@ theorem exists_eq_of_monotone_of_forall_free {F M : Type*} [Ring F] [RankConditi
       exact (le_iSup N i) this
     let L' : (Fin m → F) →ₗ[F] U := L.codRestrict U hLU
     let φ : (Fin m → F) →ₗ[F] (Fin (m + 1) → F) :=
-      (LinearMap.pi fun j => (Finsupp.lapply (e j)).comp b.repr.toLinearMap).comp L'
+      (LinearMap.pi fun j => (FunLike.evalLinearMap F (ι →₀ F) (e j)).comp b.repr.toLinearMap).comp L'
     have hsurj : Function.Surjective φ := by
       intro t
       let u : U := ∑ j, t j • b (e j)
@@ -118,10 +118,10 @@ theorem exists_eq_of_monotone_of_forall_free {F M : Type*} [Ring F] [RankConditi
       obtain ⟨c, hc⟩ := huN
       refine ⟨c, funext fun j' => ?_⟩
       have hcu : L' c = u := Subtype.ext hc
-      simp only [φ, LinearMap.comp_apply, hcu, LinearMap.pi_apply, Finsupp.lapply_apply,
+      simp only [φ, LinearMap.comp_apply, hcu, LinearMap.pi_apply, FunLike.evalLinearMap_apply,
         LinearEquiv.coe_toLinearMap, u, map_sum, map_smul, Module.Basis.repr_self,
         Finsupp.single_apply, e.injective.eq_iff,
-        smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+        smul_eq_mul, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
     have := le_of_fin_surjective F φ hsurj
     omega
   have := Fintype.ofFinite ι

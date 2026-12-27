@@ -179,7 +179,7 @@ theorem hensel_root_unique {A : Type*} [CommRing A] [IsLocalRing A] (f : A[X]) {
   have hd : y - x ∈ maximalIdeal A := by
     have := Ideal.sub_mem _ hyz hxz
     rwa [sub_sub_sub_cancel_right] at this
-  obtain ⟨k, hk⟩ := Polynomial.binomExpansion f x (y - x)
+  obtain ⟨k, hk⟩ := Polynomial.binom_expansion f x (y - x)
   rw [add_sub_cancel, hy.eq_zero, hx.eq_zero] at hk
   have hu2 : IsUnit (f.derivative.eval x + k * (y - x)) := by
     by_contra hn

@@ -31,7 +31,7 @@ any quotient with nil augmentation ideal. -/
 theorem isNilpotent_single_of_ne_zero (π : AddMonoidAlgebra k M →+* R)
     (hnil : ∀ g : AddMonoidAlgebra k M, g.coeff 0 = 0 → IsNilpotent (π g))
     {b : M} (hb : b ≠ 0) : IsNilpotent (π (single b (1 : k))) :=
-  hnil _ (by rw [coeff_single, Finsupp.single_apply, ite_eq_right hb])
+  hnil _ (by rw [coeff_single, Finsupp.single_apply, ite_eq_right (Ne.symm hb)])
 
 variable [IsLocalRing R]
 

@@ -46,7 +46,7 @@ namespace R_93
 
 /-- The rank-one coordinate idempotent `eᵢ : x ↦ xᵢ · δᵢ`, as an element of `R_93`. -/
 noncomputable def coordElt (i : ℕ) : R_93 :=
-  rankOneElt (Finsupp.lapply i) (Finsupp.single i (1 : ℚ))
+  rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single i (1 : ℚ))
 
 theorem toEnd_coordElt_apply (i : ℕ) (v : ℕ →₀ ℚ) :
     R_93.toEnd (coordElt i) v = v i • Finsupp.single i (1 : ℚ) := rfl
@@ -80,7 +80,7 @@ theorem coordElt_mul_rankOneElt (i : ℕ) (ψ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ
     coordElt i * rankOneElt ψ w = rankOneElt ((w i) • ψ) (Finsupp.single i (1 : ℚ)) := by
   refine R_93.toEnd_injective (LinearMap.ext fun v => ?_)
   rw [map_mul, mul_apply_eq_comp, toEnd_rankOneElt, toEnd_rankOneElt, toEnd_coordElt_apply]
-  simp only [LinearMap.smulRight_apply, LinearMap.smul_apply, smul_eq_mul, Finsupp.smul_apply]
+  simp only [LinearMap.smulRight_apply, LinearMap.smul_apply, smul_eq_mul, smul_apply]
   rw [mul_comm]
 
 /-- **The socle is killed by `eᵢ` for large `i`.** -/
@@ -153,7 +153,7 @@ namespace R_93
 
 /-- The `ℚ`-linear functional `y ↦ (y · δ_N)_N` on `R_93`; it sends `coordElt N` to `1`. -/
 noncomputable def evalCoord (N : ℕ) : R_93 →ₗ[ℚ] ℚ :=
-  (Finsupp.lapply N) ∘ₗ (LinearMap.applyₗ (Finsupp.single N (1 : ℚ))) ∘ₗ
+  (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) N) ∘ₗ (LinearMap.applyₗ (Finsupp.single N (1 : ℚ))) ∘ₗ
     (R_93Sub.val : R_93Sub →ₐ[ℚ] Module.End ℚ (ℕ →₀ ℚ)).toLinearMap
 
 theorem evalCoord_apply (N : ℕ) (y : R_93) :
@@ -324,7 +324,7 @@ theorem exists_not_projective_span {Ω : Type} [hΩ : Uncountable Ω]
       rw [hElval, hgKval]
       exact hcomm i
     have hap := congrArg (fun d : ((ℕ ⊕ Ω) →₀ R_142) => d (Sum.inr β)) (congrArg σ heq)
-    simp only [map_smul, Finsupp.smul_apply, smul_eq_mul] at hap
+    simp only [map_smul, smul_apply, smul_eq_mul] at hap
     rw [hap, hβ i, mul_zero]
   have hcx0 : R_142.counit ((σ (hEl β)) (Sum.inr β)) = 0 :=
     counit_eq_zero_of_forall_gElt_mul hgx0

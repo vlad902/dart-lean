@@ -112,7 +112,7 @@ theorem nfCoef_mono {F F' : Finset S} (hFF : F ⊆ F') {d : S →₀ ℕ} (hd : 
 theorem support_subset_support_add {α : Type*} (d₁ d₂ : α →₀ ℕ) :
     d₁.support ⊆ (d₁ + d₂).support := by
   intro x hx
-  simp only [Finsupp.mem_support_iff, Finsupp.add_apply] at *
+  simp only [Finsupp.mem_support_iff, add_apply] at *
   omega
 
 omit [IsDomain R] in
@@ -121,7 +121,7 @@ theorem nfCoef_add_sub {F : Finset S} {d₁ d₂ e : S →₀ ℕ} (h : d₂ ≤
   refine Finset.prod_congr rfl fun s _ ↦ ?_
   have hs := Finsupp.le_def.mp h s
   have : (d₁ + d₂) s - e s = d₁ s - (e - d₂) s := by
-    simp only [Finsupp.add_apply, Finsupp.tsub_apply]; omega
+    simp only [add_apply, Finsupp.tsub_apply]; omega
   rw [this]
 
 omit [IsDomain R] in
@@ -131,7 +131,7 @@ theorem nfCoef_add_dvd (F : Finset S) (d₁ d₂ e₁ e₂ : S →₀ ℕ) :
   refine Finset.prod_dvd_prod_of_dvd _ _ fun s _ ↦ ?_
   rw [← pow_add]
   refine pow_dvd_pow _ ?_
-  simp only [Finsupp.add_apply]
+  simp only [add_apply]
   omega
 
 /-- Roitman's normal-form predicate for elements of the ambient field of `𝒜(R; S)`. -/
@@ -172,7 +172,7 @@ theorem isStepNF_of_mem {f : StepFrac R S} (hf : f ∈ stepSubring R S) : IsStep
           rw [this]
           simp
         · have hz : (C (s : R) : StepPoly R S).coeff e = 0 := by
-            simp [coeff_C, Ne.symm he]
+            simp [coeff_C, he]
           rw [hz]
           exact dvd_zero _
   | one => exact ⟨0, 1, by simp, by intro F _ e; simp [nfCoef]⟩
@@ -191,7 +191,7 @@ theorem isStepNF_of_mem {f : StepFrac R S} (hf : f ∈ stepSubring R S) : IsStep
       have hd₁ : d₁.support ⊆ F := (support_subset_support_add d₁ d₂).trans hF
       have hd₂ : d₂.support ⊆ F := by
         rw [add_comm] at hF; exact (support_subset_support_add d₂ d₁).trans hF
-      rw [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+      rw [AddMonoidAlgebra.coeff_add, add_apply]
       refine dvd_add ?_ ?_
       · rw [coeff_mul_monomial']
         split_ifs with hle
@@ -352,13 +352,13 @@ theorem exists_baseHom_of_mul_eq_baseHom {a b : StepFrac R S} (ha : a ∈ stepSu
           by_contra h0
           exact hs (hd₂ (Finsupp.mem_support_iff.mpr h0))
         have := congrArg (fun t ↦ t s) hsum
-        simp only [Finsupp.add_apply, hd1, hd2] at this
+        simp only [add_apply, hd1, hd2] at this
         omega
     have he₁ : e₁ = d₁ := Finsupp.ext fun s ↦ (h1 s).symm
     have he₂ : e₂ = d₂ := by
       refine Finsupp.ext fun s ↦ ?_
       have := congrArg (fun t ↦ t s) hsum
-      simp only [Finsupp.add_apply, ← h1 s] at this
+      simp only [add_apply, ← h1 s] at this
       omega
     subst he₁
     subst he₂
@@ -368,7 +368,7 @@ theorem exists_baseHom_of_mul_eq_baseHom {a b : StepFrac R S} (ha : a ∈ stepSu
     refine Or.inr ⟨s, ?_⟩
     have hex : 1 ≤ (d₁ s - e₁ s) + (d₂ s - e₂ s) := by
       have := congrArg (fun t ↦ t s) hsum
-      simp only [Finsupp.add_apply] at this
+      simp only [add_apply] at this
       omega
     exact (dvd_pow_self (s : R) (by omega)).trans
       (dvd_trans (pow_dvd_pow _ hex) (pow_dvd_of_nfCoef hn₁ hn₂ hprod hsF))
@@ -462,7 +462,7 @@ theorem irreducible_xElt (hS : ∀ s : S, (s : R) ∈ Red R) (s : S) :
       have h1 := Finsupp.le_def.mp hle₁ t
       have h2 := Finsupp.le_def.mp hle₂ t
       have := congrArg (fun z ↦ z t) hsum
-      simp only [Finsupp.add_apply] at this
+      simp only [add_apply] at this
       omega
     by_cases hcase : e₁ s = d₁ s
     · refine Or.inl ?_
@@ -546,7 +546,7 @@ theorem irreducible_divElt (hS : ∀ s : S, (s : R) ∈ Red R) (s : S) :
     rw [C_mul_X_eq_monomial] at hpoly
     have : (s : R) = 0 := by
       have := congrArg (fun p : StepPoly R S ↦ p.coeff 0) hpoly
-      simpa [Finsupp.single_eq_zero] using this
+      simpa [Finsupp.single_eq_zero, eq_comm] using this
     exact hs0 this
   · intro a b hab
     have hstart : (a : StepFrac R S) * (b : StepFrac R S) * monGen R S (Finsupp.single s 1) =
@@ -566,7 +566,7 @@ theorem irreducible_divElt (hS : ∀ s : S, (s : R) ∈ Red R) (s : S) :
     have hsumpt : ∀ t : S, d₁ t + d₂ t = e₁ t + e₂ t + (Finsupp.single s 1 : S →₀ ℕ) t := by
       intro t
       have := congrArg (fun z ↦ z t) hsum
-      simp only [Finsupp.add_apply] at this
+      simp only [add_apply] at this
       omega
     have hexs : 1 ≤ ex s := by
       have := hsumpt s
@@ -953,7 +953,7 @@ theorem shiftCoef_mul_dvd {d : StepFrac R S} {p q : S →₀ ℕ} {c₁ : R} (hc
   rw [hm₂, hcoeff] at hnf
   rw [nfCoef_eq_shiftCoef (p := p) (q := q) hqF (fun t ↦ by
     have := congrArg (fun z ↦ z t) hsum
-    simpa only [Finsupp.add_apply] using this)] at hnf
+    simpa only [add_apply] using this)] at hnf
   rw [← hprod]
   exact mul_dvd_mul_left c₁ hnf
 
@@ -967,7 +967,7 @@ theorem dvd_baseHom_shiftCoef {d : StepFrac R S} {p q : S →₀ ℕ} {c₁ : R}
   set α : S →₀ ℕ := p - q with hα
   have hαβ : α + q = β + p := by
     refine Finsupp.ext fun t ↦ ?_
-    simp only [hα, hβ, Finsupp.add_apply, Finsupp.tsub_apply]
+    simp only [hα, hβ, add_apply, Finsupp.tsub_apply]
     omega
   refine ⟨divMon R S β * monGen R S α,
     Subring.mul_mem _ (divMon_mem β) (monGen_mem α), ?_⟩

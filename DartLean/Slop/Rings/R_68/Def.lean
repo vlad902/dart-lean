@@ -69,7 +69,7 @@ theorem R_68.Param.nonempty_X (P : R_68.Param.{u}) : Nonempty P.X := by
   by_contra h
   rw [not_nonempty_iff] at h
   have hu : (Set.univ : Set (StoneCech P.X)) = ∅ := by
-    rw [← (denseRange_stoneCechUnit (α := P.X)).closure_eq, Set.range_eq_empty, closure_empty]
+    rw [← (denseRange_stoneCechUnit (X := P.X)).closure_eq, Set.range_eq_empty, closure_empty]
   have hempty : IsEmpty (StoneCech P.X) := Set.univ_eq_empty_iff.1 hu
   exact P.beta_not_zeroDim (TopologicalSpace.isTopologicalBasis_of_isOpen_of_nhds
     (fun _ hs => hs.isOpen) fun a _ _ _ => (hempty.false a).elim)

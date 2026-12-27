@@ -333,7 +333,7 @@ theorem theta_eps (j : ι) (w : ((N j : Type u) →₀ R)) : theta N j (eps N j 
 theorem theta_eq_zero_of_mem_suppLT {j : ι} {p : FreeP N} (hp : p ∈ suppLT N j) :
     theta N j p = 0 := by
   refine Finsupp.ext fun x ↦ ?_
-  rw [theta_apply, Finsupp.coe_zero, Pi.zero_apply]
+  rw [theta_apply, FunLike.coe_zero, Pi.zero_apply]
   exact (mem_suppLT N).mp hp _ (lt_irrefl j)
 
 theorem eps_mem_suppLE (j : ι) (w : ((N j : Type u) →₀ R)) : eps N j w ∈ suppLE N j := by
@@ -347,10 +347,10 @@ theorem sub_eps_theta_mem_suppLT {j : ι} {z : FreeP N} (hz : z ∈ suppLE N j) 
   obtain ⟨i, x⟩ := σ
   change ¬ i < j at hσ
   rcases eq_or_ne i j with rfl | hij
-  · rw [Finsupp.sub_apply, eps_apply, theta_apply, sub_self]
+  · rw [sub_apply, eps_apply, theta_apply, sub_self]
   · have h1 : z ⟨i, x⟩ = 0 :=
       (mem_suppLE N).mp hz _ fun h ↦ hσ (lt_of_le_of_ne h hij)
-    rw [Finsupp.sub_apply, h1, eps_apply_of_ne N hij, sub_zero]
+    rw [sub_apply, h1, eps_apply_of_ne N hij, sub_zero]
 
 omit [LinearOrder ι] in
 theorem phi_eps (j : ι) (w : ((N j : Type u) →₀ R)) :
@@ -623,7 +623,7 @@ theorem isCClosed_iUnion {ι : Type*} [Preorder ι] [IsDirectedOrder ι] [Nonemp
 theorem mk_finset_le {α : Type u} {κ : Cardinal.{u}} (h : #α ≤ κ) (hκ : ℵ₀ ≤ κ) :
     #(Finset α) ≤ κ := by
   rcases finite_or_infinite α with hα | hα
-  · exact (lt_aleph0_of_finite (Finset α)).le.trans hκ
+  · exact (mk_lt_aleph0 (Finset α)).le.trans hκ
   · rwa [mk_finset_of_infinite]
 
 theorem mk_cStep_le {κ : Cardinal.{u}} (hκ : ℵ₀ ≤ κ) (hc : ∀ t, (c t).Countable) {s : Set M}

@@ -142,6 +142,6 @@ theorem exists_pow_le_principal {I : Ideal R} [IsAdicComplete I R] {x : R}
   obtain ⟨N, hN⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hle (hJ e)
   exact ⟨k * N, by
     rw [pow_mul]
-    exact (pow_le_pow_left' (pow_le_of_le_sup_next (hJ e) happrox) N).trans hN⟩
+    exact (pow_le_pow_left (pow_le_of_le_sup_next (hJ e) happrox) N).trans hN⟩
 
 end DartLean.AdicBaire

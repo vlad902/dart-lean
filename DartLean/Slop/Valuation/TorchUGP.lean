@@ -58,7 +58,7 @@ of arguments. -/
 theorem exists_isUnit_eval_sub (f : V[X]) {x y : V} (hy : IsUnit (f.derivative.eval y))
     (hxy : x - y ∈ maximalIdeal V) :
     ∃ c : V, IsUnit c ∧ f.eval x - f.eval y = (x - y) * c := by
-  obtain ⟨k, hk⟩ := f.binomExpansion y (x - y)
+  obtain ⟨k, hk⟩ := f.binom_expansion y (x - y)
   refine ⟨f.derivative.eval y + k * (x - y), isUnit_add_of_mem_maximalIdeal hy
     (Ideal.mul_mem_left _ _ hxy), ?_⟩
   rw [show y + (x - y) = x by ring] at hk
@@ -114,7 +114,7 @@ theorem exists_root_of_isMaximalCongruence (hV : IsMaximalCongruence V) (f : V[X
     exact add_mem (Ideal.mem_span_singleton_self _) (Ideal.mul_mem_right _ _ (hz x))
   -- Newton step
   obtain ⟨w, hw⟩ := (hder z hzS).exists_left_inv
-  obtain ⟨k, hk⟩ := f.binomExpansion z (-(f.eval z * w))
+  obtain ⟨k, hk⟩ := f.binom_expansion z (-(f.eval z * w))
   have hx : z + -(f.eval z * w) - a₀ ∈ maximalIdeal V := by
     rw [show z + -(f.eval z * w) - a₀ = (z - a₀) - f.eval z * w by ring]
     exact sub_mem hzS (Ideal.mul_mem_right _ _ hfz)

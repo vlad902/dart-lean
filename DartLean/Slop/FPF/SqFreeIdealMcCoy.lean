@@ -307,7 +307,7 @@ theorem P_156_left_of_sqFree_ideals (h79 : P_79.left R)
   set fT : R[X] := ∑ j ∈ Finset.range (N + 1), monomial j (t j)
   have hfT : ∀ j, fT.coeff j = t j := by
     intro j
-    simp only [fT, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq',
+    simp only [fT, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq,
       Finset.mem_range]
     split_ifs with hj
     · rfl

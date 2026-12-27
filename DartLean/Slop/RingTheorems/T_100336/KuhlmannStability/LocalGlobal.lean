@@ -213,7 +213,9 @@ private theorem isGaussElement_map (O : ValuationSubring N) (hmem : ∀ a, j0 a 
       rw [Finset.sum_eq_single j]
       · simp
       · intro i _ hij
-        rw [ite_eq_right_iff.2 (fun e => absurd (Finsupp.single_injective _ e) hij), mul_zero]
+        have hne : Finsupp.single (0 : Fin 1) j ≠ Finsupp.single (0 : Fin 1) i :=
+          fun h => hij (Finsupp.single_injective _ h).symm
+        simp [hne]
       · intro hj'; exact absurd hj hj'
     rw [hcoeff, hhj] at hc
     exact (maximalIdeal.isMaximal V).ne_top ((Ideal.eq_top_iff_one _).2 hc)

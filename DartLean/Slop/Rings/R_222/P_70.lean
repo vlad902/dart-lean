@@ -126,10 +126,10 @@ noncomputable def E (n : ℕ) : Submodule Sᵒ Sᵒ where
   carrier := {a | ∀ i, n ≤ i → ∀ w, R_222.toEnd a.unop w i = 0}
   add_mem' {a b} ha hb i hi w := by
     change R_222.toEnd (a.unop + b.unop) w i = 0
-    rw [map_add, LinearMap.add_apply, Finsupp.add_apply, ha i hi w, hb i hi w, add_zero]
+    rw [map_add, LinearMap.add_apply, add_apply, ha i hi w, hb i hi w, add_zero]
   zero_mem' i _ w := by
     change R_222.toEnd 0 w i = 0
-    rw [map_zero, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply]
+    rw [map_zero, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply]
   smul_mem' c a ha i hi w := by
     change R_222.toEnd (a.unop * c.unop) w i = 0
     rw [map_mul, mul_apply_eq_comp]
@@ -146,7 +146,7 @@ theorem eq_of_toEnd {a b : Sᵒ} (h : R_222.toEnd a.unop = R_222.toEnd b.unop) :
 theorem E_zero : E 0 = ⊥ := by
   refine eq_bot_iff.mpr fun a ha => (Submodule.mem_bot _).mpr (eq_of_toEnd ?_)
   refine LinearMap.ext fun w => Finsupp.ext fun i => ?_
-  rw [ha i (Nat.zero_le i) w, unop_zero, map_zero, LinearMap.zero_apply, Finsupp.coe_zero,
+  rw [ha i (Nat.zero_le i) w, unop_zero, map_zero, LinearMap.zero_apply, FunLike.coe_zero,
     Pi.zero_apply]
 
 /-- An element of `R_222` from an endomorphism in `R_222Sub` (typed as `R_222`). -/
@@ -210,7 +210,7 @@ theorem step (A B : Submodule Sᵒ Sᵒ) (hAB : A ≤ B) (x : R_222) (hx : op x 
 noncomputable def Emm (m : ℕ) : R_222 :=
   mk (rankOne m (Finsupp.single m (1 : ℚ))) ⟨rankOne_single_mem_R_176Sub m, 0, m + 1,
     fun i hi w => by
-      rw [rankOne_apply, Finsupp.smul_apply, Finsupp.single_eq_of_ne' (by omega), smul_zero,
+      rw [rankOne_apply, smul_apply, Finsupp.single_eq_of_ne' (by omega), smul_zero,
         zero_mul]⟩
 
 theorem toEnd_Emm (m : ℕ) : R_222.toEnd (Emm m) = rankOne m (Finsupp.single m (1 : ℚ)) := rfl
@@ -240,12 +240,12 @@ theorem exists_split (K : Submodule Sᵒ Sᵒ) (n : ℕ) :
     have h1 : ∀ b ∈ K ⊓ E (n + 1), g ∘ₗ R_222.toEnd (unop b) ∈ R_222Sub := by
       intro b hb
       refine ⟨fun i j hji => ?_, 0, m + 1, fun i hi w => ?_⟩
-      · rw [entry_def, LinearMap.comp_apply, hg, Finsupp.smul_apply, smul_eq_mul]
+      · rw [entry_def, LinearMap.comp_apply, hg, smul_apply, smul_eq_mul]
         by_cases him : i = m
         · subst him
           rw [hmin j hji b hb, mul_zero, zero_mul]
         · rw [Finsupp.single_eq_of_ne' (Ne.symm him), mul_zero]
-      · rw [LinearMap.comp_apply, hg, Finsupp.smul_apply, Finsupp.single_eq_of_ne' (by omega),
+      · rw [LinearMap.comp_apply, hg, smul_apply, Finsupp.single_eq_of_ne' (by omega),
           smul_zero, zero_mul]
     refine ⟨_, step (K ⊓ E n) (K ⊓ E (n + 1)) hAB x ?_ g h1 ?_ ?_ ?_⟩
     · change op (Emm m) • b₀ ∈ _
@@ -256,7 +256,7 @@ theorem exists_split (K : Submodule Sᵒ Sᵒ) (n : ℕ) :
         LinearMap.zero_apply]
     · rw [hxEnd]
       refine LinearMap.ext fun w => ?_
-      simp only [LinearMap.comp_apply, hg, rankOne_apply, Finsupp.smul_apply,
+      simp only [LinearMap.comp_apply, hg, rankOne_apply, smul_apply,
         Finsupp.single_eq_same, smul_eq_mul, mul_one]
       congr 1
       field_simp
@@ -265,10 +265,10 @@ theorem exists_split (K : Submodule Sᵒ Sᵒ) (n : ℕ) :
       · change op (mk (g ∘ₗ R_222.toEnd (unop b)) (h1 b hb)) • (op x) ∈ K
         exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ hb₀.1)
       · change R_222.toEnd (b.unop - x * mk (g ∘ₗ R_222.toEnd (unop b)) (h1 b hb)) w i = 0
-        rw [map_sub, map_mul, hxEnd, LinearMap.sub_apply, Finsupp.sub_apply,
+        rw [map_sub, map_mul, hxEnd, LinearMap.sub_apply, sub_apply,
           mul_apply_eq_comp]
         change R_222.toEnd b.unop w i - rankOne m v (g (R_222.toEnd b.unop w)) i = 0
-        rw [rankOne_apply, hg, Finsupp.smul_apply, Finsupp.smul_apply, Finsupp.single_eq_same,
+        rw [rankOne_apply, hg, smul_apply, smul_apply, Finsupp.single_eq_same,
           smul_eq_mul, smul_eq_mul, mul_one]
         rcases Nat.eq_or_lt_of_le hi with rfl | hlt
         · field_simp
@@ -336,7 +336,7 @@ theorem P_70_right_R_222 : P_70.right R_222 := by
   have hxEnd : ∀ w, R_222.toEnd x w = R_222.toEnd b₀.unop (proj N w) := fun _ => rfl
   let g : Module.End ℚ (ℕ →₀ ℚ) := c⁻¹ • proj N
   have hg : ∀ w i, g w i = if N ≤ i then c⁻¹ * w i else 0 := fun w i => by
-    simp only [g, LinearMap.smul_apply, Finsupp.smul_apply, proj_apply, smul_eq_mul]
+    simp only [g, LinearMap.smul_apply, smul_apply, proj_apply, smul_eq_mul]
     split_ifs <;> simp
   have h1 : ∀ b ∈ K, g ∘ₗ R_222.toEnd (unop b) ∈ R_222Sub := fun b _ =>
     R_222Sub.mul_mem (R_222Sub.smul_mem (proj_mem N) _) (R_222.toEnd_mem _)
@@ -347,7 +347,7 @@ theorem P_70_right_R_222 : P_70.right R_222 := by
   have h2 : ∀ a ∈ K ⊓ E N, g ∘ₗ R_222.toEnd (unop a) = 0 := by
     intro a ha
     refine LinearMap.ext fun w => Finsupp.ext fun i => ?_
-    rw [LinearMap.comp_apply, hg, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply]
+    rw [LinearMap.comp_apply, hg, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply]
     split_ifs with hi
     · rw [(mem_E.mp ha.2) i hi w, mul_zero]
     · rfl
@@ -366,7 +366,7 @@ theorem P_70_right_R_222 : P_70.right R_222 := by
     · change op (mk (g ∘ₗ R_222.toEnd (unop b)) (h1 b hb)) • (op f • b₀) ∈ K
       exact Submodule.smul_mem _ _ (Submodule.smul_mem _ _ hb₀K)
     · change R_222.toEnd (b.unop - x * mk (g ∘ₗ R_222.toEnd (unop b)) (h1 b hb)) w i = 0
-      rw [map_sub, map_mul, LinearMap.sub_apply, Finsupp.sub_apply, mul_apply_eq_comp,
+      rw [map_sub, map_mul, LinearMap.sub_apply, sub_apply, mul_apply_eq_comp,
         hxEnd]
       change R_222.toEnd b.unop w i - R_222.toEnd b₀.unop (proj N (g (R_222.toEnd b.unop w))) i
         = 0
@@ -433,21 +433,21 @@ theorem rowMat_apply (k : ℕ) (w : ℕ → ℚ) (v : ℕ →₀ ℚ) :
 
 theorem rowMat_apply_of_ne {k i : ℕ} (h : k ≠ i) (w : ℕ → ℚ) (v : ℕ →₀ ℚ) :
     rowMat k w v i = 0 := by
-  rw [rowMat_apply, Finsupp.smul_apply, Finsupp.single_eq_of_ne' h, smul_zero]
+  rw [rowMat_apply, smul_apply, Finsupp.single_eq_of_ne' h, smul_zero]
 
 theorem rowMat_mem {k : ℕ} {w : ℕ → ℚ} (hw : ∀ j < k, w j = 0) : rowMat k w ∈ R_222Sub := by
   refine ⟨fun i j hji => ?_, 0, k + 1, fun i hi v => ?_⟩
   · rw [entry_def]
     by_cases hik : k = i
     · subst hik
-      rw [rowMat_apply, Finsupp.smul_apply, Finsupp.linearCombination_single, hw j hji,
+      rw [rowMat_apply, smul_apply, Finsupp.linearCombination_single, hw j hji,
         smul_zero, zero_smul]
     · exact rowMat_apply_of_ne hik w _
   · rw [rowMat_apply_of_ne (by omega), zero_mul]
 
 theorem E_mem (k : ℕ) : rankOne k (Finsupp.single 0 (1 : ℚ)) ∈ R_222Sub :=
   ⟨rankOne_single_mem_R_176Sub' (Nat.zero_le k), 0, 1, fun i hi v => by
-    rw [rankOne_apply, Finsupp.smul_apply, Finsupp.single_eq_of_ne' (by omega), smul_zero,
+    rw [rankOne_apply, smul_apply, Finsupp.single_eq_of_ne' (by omega), smul_zero,
       zero_mul]⟩
 
 /-- The left ideal of elements of `R_222` with only finitely many nonzero rows. -/
@@ -456,7 +456,7 @@ noncomputable def Iid : Ideal R_222 where
   add_mem' := by
     rintro f g ⟨n, hn⟩ ⟨m, hm⟩
     refine ⟨max n m, fun i hi v => ?_⟩
-    rw [map_add, LinearMap.add_apply, Finsupp.add_apply, hn i (le_of_max_le_left hi),
+    rw [map_add, LinearMap.add_apply, add_apply, hn i (le_of_max_le_left hi),
       hm i (le_of_max_le_right hi), add_zero]
   zero_mem' := ⟨0, fun _ _ _ => rfl⟩
   smul_mem' := by
@@ -498,7 +498,7 @@ theorem y_eq_smul {k : ℕ} {w : ℕ → ℚ} (hw : ∀ j < k, w j = 0) :
     y w = E k • rowI k w hw := by
   refine Subtype.ext (Subtype.ext (LinearMap.ext fun v => ?_))
   change rowMat 0 w v = rankOne k (Finsupp.single 0 (1 : ℚ)) (rowMat k w v)
-  rw [rankOne_apply, rowMat_apply, rowMat_apply, Finsupp.smul_apply, Finsupp.single_eq_same,
+  rw [rankOne_apply, rowMat_apply, rowMat_apply, smul_apply, Finsupp.single_eq_same,
     smul_eq_mul, mul_one]
 
 section
@@ -509,12 +509,12 @@ variable (s : Iid →ₗ[R_222] Iid →₀ R_222)
 noncomputable def T (p : Iid) (w : ℕ → ℚ) : R_222 := s (y w) p * (p : R_222)
 
 theorem T_sub (p : Iid) (w w' : ℕ → ℚ) : T s p (w - w') = T s p w - T s p w' := by
-  simp only [T, y_sub, map_sub, Finsupp.sub_apply, sub_mul]
+  simp only [T, y_sub, map_sub, sub_apply, sub_mul]
 
 theorem T_eq_zero {p : Iid} {k : ℕ}
     (hk : ∀ i, k ≤ i → ∀ v, R_222.toEnd (p : R_222) v i = 0)
     {w : ℕ → ℚ} (hw : ∀ j < k, w j = 0) : T s p w = 0 := by
-  rw [T, y_eq_smul hw, map_smul, Finsupp.smul_apply, smul_eq_mul]
+  rw [T, y_eq_smul hw, map_smul, smul_apply, smul_eq_mul]
   set z : R_222 := s (rowI k w hw) p
   refine R_222.toEnd_injective (LinearMap.ext fun v => ?_)
   rw [map_zero, map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]

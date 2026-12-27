@@ -417,14 +417,14 @@ theorem weakGlobalDim_mvPolynomial_quot_eq_top {σ K : Type u} [Field K]
       f.coeff (Finsupp.single i 1) = g.coeff (Finsupp.single i 1) := by
     intro f g h
     have := hI1 _ (Ideal.Quotient.eq.mp h)
-    rwa [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero] at this
+    rwa [AddMonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero] at this
   let β₀ : A ⧸ I →+ K :=
     { toFun := fun x => (rep x).coeff (Finsupp.single i 1)
       map_zero' := by
         rw [hcoeff (rep 0) 0 (by rw [hrep, map_zero])]; simp
       map_add' := fun x y => by
         rw [hcoeff (rep (x + y)) (rep x + rep y) (by rw [hrep, map_add, hrep, hrep]),
-          AddMonoidAlgebra.coeff_add, Finsupp.add_apply] }
+          AddMonoidAlgebra.coeff_add, add_apply] }
   have hβ₀ : ∀ f, β₀ (mk f) = f.coeff (Finsupp.single i 1) := fun f =>
     hcoeff _ _ (hrep _)
   have hspan : ∀ f : A, constantCoeff f = 0 → f * X i ∈ I := by
@@ -573,7 +573,7 @@ theorem projective_ideal_tsze_of_le {e : S}
         have : pv (t • x) = t.fst • pv x := Subtype.ext (hpv t x)
         rw [this, map_smul]
         refine Finsupp.ext fun q => ?_
-        rw [Finsupp.mapRange_apply, Finsupp.smul_apply, Finsupp.smul_apply,
+        rw [Finsupp.mapRange_apply, smul_apply, smul_apply,
           Finsupp.mapRange_apply, smul_eq_mul, RingHom.id_apply, smul_eq_mul, hιmul] }
   let g : (P →₀ T) →ₗ[T] L :=
     Finsupp.linearCombination T (fun q : P => (⟨TrivSqZeroExt.inr (q : M), q.property⟩ : L))

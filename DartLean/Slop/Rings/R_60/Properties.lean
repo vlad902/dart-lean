@@ -130,13 +130,13 @@ theorem gen_atom (i : ℕ) {a b : ℚ≥0} (ha : a ∈ M prm) (hb : b ∈ M prm)
     simpa [Finsupp.single_apply, Ne.symm hx] using this
   obtain ⟨j, hj⟩ := Finsupp.ne_iff.mp hc
   obtain ⟨l, hl⟩ := Finsupp.ne_iff.mp hc'
-  rw [Finsupp.coe_zero, Pi.zero_apply] at hj hl
+  rw [FunLike.coe_zero, Pi.zero_apply] at hj hl
   have hji : j = i := by by_contra h; exact hj (off j h).1
   have hli : l = i := by by_contra h; exact hl (off l h).2
   rw [hji] at hj
   rw [hli] at hl
   have := congrArg (· i) hcc
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_eq_same] at this
+  simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_eq_same] at this
   omega
 
 /-- Exponents that are sums of two nonzero elements of `M`. -/
@@ -444,7 +444,7 @@ theorem q0_notMem_M : q0 prm ∉ M prm := by
   have hev : ev prm (c + Finsupp.single 1 (pr prm 1)) = ev prm (Finsupp.single 0 (k + 1)) := by
     rw [map_add, ← hc, DartLean.R_60.ev_single', DartLean.R_60.ev_single', pr_one_smul_gen, q0_add hk]
   have hmod := ev_eq_imp_modEq prm hev 0
-  simp only [Finsupp.add_apply, Finsupp.single_apply, one_ne_zero, ↓reduceIte, add_zero] at hmod
+  simp only [add_apply, Finsupp.single_apply, ↓reduceIte] at hmod
   rw [Nat.mod_eq_of_lt (a := k + 1) (b := pr prm 0) (by omega)] at hmod
   have hle : k + 1 ≤ c 0 := by rw [← hmod]; exact Nat.mod_le _ _
   have h1 : (k + 1) • gen prm 0 ≤ ev prm c :=

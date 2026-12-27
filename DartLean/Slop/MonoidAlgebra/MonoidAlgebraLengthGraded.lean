@@ -125,7 +125,8 @@ theorem eq_single_one_of_isUnit [UniqueProds A] (hmul : ∀ a b : A, ℓ (a * b)
       exact hx (hone x (by
         have := hamax x (Finsupp.mem_support_iff.mpr hxu)
         omega)).symm
-    simp [this, hx]
+    have hx' : x ≠ (1 : A) := Ne.symm hx
+    simp [this, hx']
 
 /-- **A length-graded monoid algebra over a division ring is semiprimitive.** -/
 theorem jacobson_eq_bot {R A : Type*} [DivisionRing R] [Monoid A] [UniqueProds A] (ℓ : A → ℕ)

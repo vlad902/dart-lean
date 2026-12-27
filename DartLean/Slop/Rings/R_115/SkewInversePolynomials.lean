@@ -211,8 +211,8 @@ def coeff (e : SkewInversePoly K α β) (i : ℕ) : K := e.toFinsupp i
 noncomputable def single (i : ℕ) (c : K) : SkewInversePoly K α β := ⟨Finsupp.single i c⟩
 
 @[simp] theorem coeff_single (i : ℕ) (c : K) (m : ℕ) :
-    (single i c : SkewInversePoly K α β).coeff m = if i = m then c else 0 :=
-  Finsupp.single_apply
+    (single i c : SkewInversePoly K α β).coeff m = if i = m then c else 0 := by
+  simp [single, coeff, Finsupp.single_apply, eq_comm]
 
 /-! ### The additive structure (pointwise) -/
 

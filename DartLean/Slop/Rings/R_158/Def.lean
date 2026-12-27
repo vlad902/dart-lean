@@ -71,7 +71,7 @@ theorem notMem_R_158Ideal (m : ℤ →₀ ℕ) (c : ℚ) (hc : c ≠ 0)
   have h1 := hle z
   have h2 := hle (z + a)
   have h3 := hle (z + 2 * a)
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at h1 h2 h3
+  simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at h1 h2 h3
   rcases hm z a ha with h | h | h <;> split_ifs at h1 h2 h3 <;> omega
 
 /-- Convenient form of `notMem_R_158Ideal`: it suffices to exhibit a progression-free set
@@ -139,7 +139,7 @@ theorem coeff_killOutside (T : Set ℤ) (f : MvPolynomial ℤ ℚ) (m : ℤ →�
   · intro b _ hb
     rw [killOutside_monomial]
     split_ifs
-    · simp [coeff_monomial, hb]
+    · simp [coeff_monomial, Ne.symm hb]
     · simp
   · intro hnm
     rw [killOutside_monomial]
@@ -147,7 +147,7 @@ theorem coeff_killOutside (T : Set ℤ) (f : MvPolynomial ℤ ℚ) (m : ℤ →�
     simp [hz]
 
 theorem R_158Ideal_le_ker_killOutside {T : Set ℤ} (hT : ProgressionFree T) :
-    R_158Ideal ≤ RingHom.ker (killOutside T) := by
+    R_158Ideal ≤ RingHom.ker (killOutside T : MvPolynomial ℤ ℚ →+* MvPolynomial ℤ ℚ) := by
   rw [R_158Ideal, Ideal.span_le]
   rintro _ ⟨g, ⟨z, a, ha, rfl⟩, rfl⟩
   have hne1 : z + a ≠ z := by omega
@@ -158,9 +158,9 @@ theorem R_158Ideal_le_ker_killOutside {T : Set ℤ} (hT : ProgressionFree T) :
         Finsupp.single (z + 2 * a) 1 : ℤ →₀ ℕ).support := by
     intro i hi
     rw [Finsupp.mem_support_iff]
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
     rcases hi with rfl | rfl | rfl <;> split_ifs <;> omega
-  rw [SetLike.mem_coe, RingHom.mem_ker, ← AlgHom.coe_toRingHom, ← RingHom.coe_coe]
+  rw [SetLike.mem_coe, RingHom.mem_ker]
   change killOutside T _ = 0
   rw [killOutside_monomial, ite_eq_right]
   intro hall
@@ -181,17 +181,17 @@ theorem exists_killOutside_ne_zero {f : MvPolynomial ℤ ℚ} (hf : f ∉ R_158I
     have hA : a ≠ 0 := by omega
     have hB : a ≠ 2 * a := by omega
     intro i
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
     rcases eq_or_ne z i with rfl | e1
-    · simp [show z + a ≠ z from by omega, show z + 2 * a ≠ z from by omega]
+    · simp [show z ≠ z + a from by omega, show z ≠ z + 2 * a from by omega]
       omega
     · rcases eq_or_ne (z + a) i with rfl | e2
-      · simp [show z + 2 * a ≠ z + a from by omega, hA]
+      · simp [show z + a ≠ z from by omega, show z + a ≠ z + 2 * a from by omega]
         omega
       · rcases eq_or_ne (z + 2 * a) i with rfl | e3
-        · simp [hA, hB]
+        · simp [show z + 2 * a ≠ z from by omega, show z + 2 * a ≠ z + a from by omega]
           omega
-        · simp [e1, e2, e3]
+        · simp [Ne.symm e1, Ne.symm e2, Ne.symm e3]
   · intro hzero
     have hc := coeff_killOutside (m.support : Set ℤ) f m (by simp)
     rw [hzero] at hc
@@ -203,8 +203,9 @@ theorem R_158Ideal_isRadical : R_158Ideal.IsRadical := by
   obtain ⟨n, hfn⟩ := hfrad
   by_contra hf
   obtain ⟨T, hT, hne⟩ := exists_killOutside_ne_zero hf
-  have hprime : (RingHom.ker (killOutside T)).IsPrime := RingHom.ker_isPrime _
-  have hmem : f ∈ RingHom.ker (killOutside T) :=
+  have hprime : (RingHom.ker (killOutside T : MvPolynomial ℤ ℚ →+* MvPolynomial ℤ ℚ)).IsPrime :=
+    RingHom.ker_isPrime _
+  have hmem : f ∈ RingHom.ker (killOutside T : MvPolynomial ℤ ℚ →+* MvPolynomial ℤ ℚ) :=
     hprime.mem_of_pow_mem n (R_158Ideal_le_ker_killOutside hT hfn)
   exact hne (RingHom.mem_ker.mp hmem)
 
@@ -234,8 +235,8 @@ theorem x_zero_ne_zero : x 0 ≠ 0 := by
     (by
       intro i hi
       simp only [Finsupp.single_apply] at hi
-      by_cases h0 : (0 : ℤ) = i
-      · exact h0 ▸ rfl
+      by_cases h0 : i = (0 : ℤ)
+      · exact Set.mem_singleton_iff.mpr h0
       · simp [h0] at hi)
     (by
       rintro z a ha ⟨h1, h2, h3⟩
@@ -249,11 +250,11 @@ theorem x_one_mul_x_two_ne_zero : x 1 * x 2 ≠ 0 := by
     (Finsupp.single 1 1 + Finsupp.single 2 1) 1 one_ne_zero {1, 2}
     (by
       intro i hi
-      simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
-      by_cases h1 : (1 : ℤ) = i
-      · exact Or.inl h1.symm
-      · by_cases h2 : (2 : ℤ) = i
-        · exact Or.inr h2.symm
+      simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at hi
+      by_cases h1 : i = (1 : ℤ)
+      · exact Or.inl h1
+      · by_cases h2 : i = (2 : ℤ)
+        · exact Or.inr h2
         · simp [h1, h2] at hi)
     (by
       rintro z a ha ⟨h1, h2, h3⟩
@@ -284,8 +285,9 @@ intersection of the maximal ideals of `R_158` is `⊥`. -/
 
 /-- For `f ∉ I` there is a `ℚ`-point of `ℚ[xᵢ : i ∈ ℤ]` vanishing on `I` but not on `f`. -/
 theorem exists_point_ne_zero {f : MvPolynomial ℤ ℚ} (hf : f ∉ R_158Ideal) :
-    ∃ c : ℤ → ℚ, R_158Ideal ≤ RingHom.ker (aeval c : MvPolynomial ℤ ℚ →ₐ[ℚ] ℚ) ∧
-      aeval c f ≠ 0 := by
+    ∃ c : ℤ → ℚ,
+      R_158Ideal ≤ RingHom.ker (MvPolynomial.aeval (R := ℚ) c).toRingHom ∧
+      MvPolynomial.aeval (R := ℚ) c f ≠ 0 := by
   classical
   obtain ⟨T, hT, hne⟩ := exists_killOutside_ne_zero hf
   obtain ⟨x, hx⟩ : ∃ x : ℤ → ℚ, eval x (killOutside T f) ≠ 0 := by
@@ -299,12 +301,14 @@ theorem exists_point_ne_zero {f : MvPolynomial ℤ ℚ} (hf : f ∉ R_158Ideal) 
       simp only [aeval_X, AlgHom.coe_comp, Function.comp_apply, killOutside]
       split_ifs <;> simp
   · intro g hg
-    have hker := R_158Ideal_le_ker_killOutside hT hg
-    rw [RingHom.mem_ker] at hker ⊢
+    have hker : killOutside T g = 0 := by
+      simpa [RingHom.mem_ker] using R_158Ideal_le_ker_killOutside hT hg
+    rw [RingHom.mem_ker]
+    change (aeval fun i => if i ∈ T then x i else 0) g = 0
     rw [show ((aeval fun i => if i ∈ T then x i else 0) : MvPolynomial ℤ ℚ →ₐ[ℚ] ℚ) g
       = ((aeval x).comp (killOutside T)) g from congrFun (congrArg _ hcomp) g]
     simp only [AlgHom.coe_comp, Function.comp_apply]
-    rw [show killOutside T g = 0 from hker, map_zero]
+    rw [hker, map_zero]
   · rw [show ((aeval fun i => if i ∈ T then x i else 0) : MvPolynomial ℤ ℚ →ₐ[ℚ] ℚ) f
       = ((aeval x).comp (killOutside T)) f from congrFun (congrArg _ hcomp) f]
     simpa using hx
@@ -318,7 +322,7 @@ theorem R_158Ideal_le_ker_constantCoeff :
       Finsupp.single (z + 2 * a) 1 : ℤ →₀ ℕ) ≠ 0 := by
     intro h
     have hz := congrFun (congrArg (fun t : ℤ →₀ ℕ => (t : ℤ → ℕ)) h) z
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply, Finsupp.coe_zero,
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply, FunLike.coe_zero,
       Pi.zero_apply] at hz
     split_ifs at hz
   rw [SetLike.mem_coe, RingHom.mem_ker, constantCoeff_monomial, ite_eq_right hne]

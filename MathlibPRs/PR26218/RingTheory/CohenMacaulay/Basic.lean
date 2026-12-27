@@ -472,11 +472,12 @@ lemma isCohenMacaulayRing_of_ringEquiv {R R' : Type*} [CommRing R] [CommRing R']
     [IsNoetherianRing R] (e : R ≃+* R') [CM : IsCohenMacaulayRing R] :
     IsCohenMacaulayRing R' := by
   apply (isCohenMacaulayRing_def R').mpr (fun p' hp' ↦ ?_)
-  let p := p'.comap e
-  have := (isCohenMacaulayRing_def R).mp ‹_› p (Ideal.comap_isPrime e p')
+  let p := p'.comap e.toRingHom
+  have hp : p.IsPrime := Ideal.comap_isPrime p' e.toRingHom
+  have := (isCohenMacaulayRing_def R).mp ‹_› p hp
   exact isCohenMacaulayLocalRing_of_ringEquiv
-    (IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime p) (Localization.AtPrime p') e
-      (e.map_primeCompl_comap_eq p'))
+    (IsLocalization.ringEquivOfRingEquiv (M := p.primeCompl)
+      (Localization.AtPrime p) (Localization.AtPrime p') e (e.map_primeCompl_comap_eq p'))
 
 lemma IsCohenMacaulayRing.of_isCohenMacaulayLocalRing [IsCohenMacaulayLocalRing R]
     [IsNoetherianRing R] : IsCohenMacaulayRing R := by

@@ -35,20 +35,21 @@ theorem gen_le (m : ℤ →₀ ℕ) (z a : ℤ) (ha : 0 < a) (h1 : m z ≠ 0) (h
     (h3 : m (z + 2 * a) ≠ 0) :
     (Finsupp.single z 1 + Finsupp.single (z + a) 1 + Finsupp.single (z + 2 * a) 1 : ℤ →₀ ℕ)
       ≤ m := by
-  have hA : a ≠ 0 := by omega
-  have hB : a ≠ 2 * a := by omega
   intro i
-  simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply]
-  rcases eq_or_ne z i with rfl | e1
-  · simp [show z + a ≠ z from by omega, show z + 2 * a ≠ z from by omega]
+  simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply]
+  by_cases h1' : i = z
+  · rw [h1']
+    simp [show z ≠ z + a from by omega, show z ≠ z + 2 * a from by omega]
     omega
-  · rcases eq_or_ne (z + a) i with rfl | e2
-    · simp [show z + 2 * a ≠ z + a from by omega, hA]
+  · by_cases h2' : i = z + a
+    · rw [h2']
+      simp [show z + a ≠ z from by omega, show z + a ≠ z + 2 * a from by omega]
       omega
-    · rcases eq_or_ne (z + 2 * a) i with rfl | e3
-      · simp [hA, hB]
+    · by_cases h3' : i = z + 2 * a
+      · rw [h3']
+        simp [show z + 2 * a ≠ z from by omega, show z + 2 * a ≠ z + a from by omega]
         omega
-      · simp [e1, e2, e3]
+      · simp [h1', h2', h3']
 
 /-- `f ∉ I` exactly when some monomial of `f` has a progression-free index set. -/
 theorem notMem_iff {f : MvPolynomial ℤ ℚ} :
@@ -67,7 +68,7 @@ theorem notMem_iff {f : MvPolynomial ℤ ℚ} :
     have h1 := hle z
     have h2 := hle (z + a)
     have h3 := hle (z + 2 * a)
-    simp only [Finsupp.coe_add, Pi.add_apply, Finsupp.single_apply] at h1 h2 h3
+    simp only [FunLike.coe_add, Pi.add_apply, Finsupp.single_apply] at h1 h2 h3
     rcases hm z a ha with h | h | h <;> split_ifs at h1 h2 h3 <;> omega
 
 /-- A variable dividing `p` is visible in every exponent vector of `p`. -/
@@ -102,7 +103,7 @@ theorem mul_eq_zero_of_eq {z a : ℤ} (ha : 0 < a) (u v : R_158)
   by_cases hdiff : (X z * f - X (z + a) * X (z + 2 * a) * g).coeff m = 0
   swap
   · exact (mem_R_158Ideal_iff.mp h) m (MvPolynomial.mem_support_iff.mpr hdiff)
-  · rw [AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply, sub_eq_zero] at hdiff
+  · rw [AddMonoidAlgebra.coeff_sub, sub_apply, sub_eq_zero] at hdiff
     have hne : (X z * f).coeff m ≠ 0 := MvPolynomial.mem_support_iff.mp hm
     have hne2 : (X (z + a) * X (z + 2 * a) * g).coeff m ≠ 0 := hdiff ▸ hne
     refine ⟨_, ⟨z, a, ha, rfl⟩, gen_le m z a ha ?_ ?_ ?_⟩

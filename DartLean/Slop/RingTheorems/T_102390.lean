@@ -59,7 +59,7 @@ variable {M : Type u} [AddCommGroup M] [Module A M] {ι : Type u}
 
 /-- The rank-one matrix unit `E_{p,q} : f ↦ single p (f q)` on `ι →₀ M`. -/
 noncomputable def finsuppMatrixUnit (p q : ι) : (ι →₀ M) →ₗ[A] (ι →₀ M) :=
-  (Finsupp.lsingle p : M →ₗ[A] (ι →₀ M)).comp (Finsupp.lapply q : (ι →₀ M) →ₗ[A] M)
+  (Finsupp.lsingle p : M →ₗ[A] (ι →₀ M)).comp (FunLike.evalLinearMap A (ι →₀ M) q : (ι →₀ M) →ₗ[A] M)
 
 @[simp] lemma finsuppMatrixUnit_apply (p q : ι) (f : ι →₀ M) :
     finsuppMatrixUnit (A := A) (M := M) p q f = Finsupp.single p (f q) := rfl

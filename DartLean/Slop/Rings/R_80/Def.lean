@@ -177,9 +177,9 @@ theorem apply_snd_eq_sum_of_finEntries (prm : R_80.Param.{u}) {f : (E_80 prm)} {
   have h := hS _ (sub_finset_sum_apply prm u S)
   rw [apply_sub_sum prm f S u] at h
   have h2 := congrArg (fun z : (Y_80 prm) => z i) h
-  simp only [Prod.snd_sub, Prod.snd_sum, Prod.smul_snd, Finsupp.coe_sub, Pi.sub_apply,
-    Finsupp.coe_finsetSum, Finset.sum_apply, Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul,
-    Finsupp.coe_zero, Pi.zero_apply] at h2
+  simp only [Prod.snd_sub, Prod.snd_sum, Prod.smul_snd, FunLike.coe_sub, Pi.sub_apply,
+    FunLike.coe_sum, Finset.sum_apply, FunLike.coe_smul, Pi.smul_apply, smul_eq_mul,
+    FunLike.coe_zero, Pi.zero_apply] at h2
   exact sub_eq_zero.mp h2
 
 /-- Expanding the image of a vector of `Y`: only the columns in its support contribute. -/
@@ -193,7 +193,7 @@ theorem apply_inr_snd_apply (prm : R_80.Param.{u}) (f : (E_80 prm)) (y : (Y_80 p
     · simp only [Prod.snd_sum, Prod.smul_snd, Finsupp.smul_single, smul_eq_mul, mul_one]
       exact (Finsupp.sum_single y).symm
   rw [hy, map_sum]
-  simp only [Prod.snd_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+  simp only [Prod.snd_sum, FunLike.coe_sum, Finset.sum_apply]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul]
   simp
@@ -299,7 +299,7 @@ theorem FinEntries.mul (prm : R_80.Param.{u}) {f g : (E_80 prm)} (hf : FinEntrie
   · rw [Finset.mem_union, not_or] at hk
     obtain ⟨hk1, hk2⟩ := hk
     rw [hsplit u]
-    simp only [Prod.snd_add, Finsupp.add_apply]
+    simp only [Prod.snd_add, add_apply]
     rw [hTf _ k hk1, zero_add, apply_inr_snd_apply prm]
     refine Finset.sum_eq_zero fun i hi => ?_
     have hiTg : i ∈ Tg := by

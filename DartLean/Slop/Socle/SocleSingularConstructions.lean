@@ -84,7 +84,7 @@ in any left ideal containing all of those. -/
 theorem socle_le_of_rowRankOne (hinj : Function.Injective φ)
     (hrange : ∀ (i : ι) (w : ι →₀ K), rankOne i w ∈ Set.range φ) (I : Ideal S)
     (hI : ∀ (r f : S) (j : ι) (u : ι →₀ K),
-      φ r = ((Finsupp.lapply j).comp (φ f)).smulRight u → r ∈ I) :
+      φ r = ((FunLike.evalLinearMap K (ι →₀ K) j).comp (φ f)).smulRight u → r ∈ I) :
     Ring.socle S ≤ I := by
   rw [socle_eq_sSup_atoms]
   refine sSup_le fun L hL => ?_
@@ -92,11 +92,15 @@ theorem socle_le_of_rowRankOne (hinj : Function.Injective φ)
   have hφf : φ f ≠ 0 := fun h => hf0 (hinj (by rw [h, map_zero]))
   obtain ⟨v, j, hvj⟩ := exists_apply_apply_ne_zero hφf
   obtain ⟨c, hc⟩ := hrange j (Finsupp.single j 1)
-  set ψ : (ι →₀ K) →ₗ[K] K := (Finsupp.lapply j).comp (φ f) with hψ
-  have hψ0 : ψ ≠ 0 := fun h => hvj (by simpa [hψ] using LinearMap.congr_fun h v)
+  set ψ : (ι →₀ K) →ₗ[K] K := (FunLike.evalLinearMap K (ι →₀ K) j).comp (φ f) with hψ
+  have hψ0 : ψ ≠ 0 := fun h => hvj (by
+    have hv := LinearMap.congr_fun h v
+    rw [hψ] at hv
+    change (FunLike.evalLinearMap K (ι →₀ K) j) ((φ f) v) = 0 at hv
+    rwa [FunLike.evalLinearMap_apply] at hv)
   have hcf : φ (c * f) = ψ.smulRight (Finsupp.single j 1) := by
     rw [map_mul, hc]
-    exact LinearMap.ext fun w => by simp [hψ, rankOne_apply]
+    exact LinearMap.ext fun w => by simp [hψ, rankOne_apply, FunLike.evalLinearMap_apply]
   have hcf0 : c * f ≠ 0 := fun h => smulRight_ne_zero hψ0
     (Finsupp.single_ne_zero.mpr one_ne_zero) (by rw [← hcf, h, map_zero])
   rw [← eq_span_of_isAtom hL (Ideal.mul_mem_left _ c hfL) hcf0]
@@ -111,7 +115,7 @@ ring and `u` a column of one. -/
 theorem socle_op_le_of_rowRankOne (hinj : Function.Injective φ)
     (hrange : ∀ (i : ι) (w : ι →₀ K), rankOne i w ∈ Set.range φ) (I : Ideal Sᵐᵒᵖ)
     (hI : ∀ (r f : S) (j : ι) (u : ι →₀ K),
-      φ r = ((Finsupp.lapply j).comp (φ f)).smulRight u → MulOpposite.op r ∈ I) :
+      φ r = ((FunLike.evalLinearMap K (ι →₀ K) j).comp (φ f)).smulRight u → MulOpposite.op r ∈ I) :
     Ring.socle Sᵐᵒᵖ ≤ I := by
   rw [socle_eq_sSup_atoms]
   refine sSup_le fun L hL => ?_
@@ -137,7 +141,7 @@ theorem socle_op_le_of_rowRankOne (hinj : Function.Injective φ)
   rw [hx']
   refine hI _ d.unop k u ?_
   rw [map_mul, hfc]
-  exact LinearMap.ext fun w => by simp [rankOne_apply]
+  exact LinearMap.ext fun w => by simp [rankOne_apply, FunLike.evalLinearMap_apply]
 
 /-- **A rank-one map generates a minimal right ideal**, needing only the maps `ψ ⊗ w` with the
 same row `ψ` (cf. `isAtom_span_smulRight_sub_op`, which asks for every rank-one map). -/
@@ -319,8 +323,11 @@ section SubringSocleMem
 
 variable {K ι : Type*} [Field K] {S : Type*} [Ring S] (φ : S →+* Module.End K (ι →₀ K))
 
-theorem lapply_ne_zero (j : ι) : (Finsupp.lapply j : (ι →₀ K) →ₗ[K] K) ≠ 0 := fun h => by
-  simpa using LinearMap.congr_fun h (Finsupp.single j 1)
+theorem lapply_ne_zero (j : ι) : (FunLike.evalLinearMap K (ι →₀ K) j : (ι →₀ K) →ₗ[K] K) ≠ 0 := fun h => by
+  have h1 := LinearMap.congr_fun h (Finsupp.single j 1)
+  change (FunLike.evalLinearMap K (ι →₀ K) j) (Finsupp.single j 1) = 0 at h1
+  rw [FunLike.evalLinearMap_apply, Finsupp.single_eq_same] at h1
+  exact one_ne_zero h1
 
 /-- In a subring containing every rank-one map, a finite-rank element lies in the left socle. -/
 theorem mem_socle_of_fg_range (hinj : Function.Injective φ)

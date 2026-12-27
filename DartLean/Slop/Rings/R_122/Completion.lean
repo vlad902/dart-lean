@@ -34,8 +34,8 @@ noncomputable def maxI : Ideal R_122 := (maximalIdeal ℤ_[2]).comap R_122toR_84
 
 theorem maxI_ne_top : maxI ≠ ⊤ := fun h => by
   have : (1 : R_122) ∈ maxI := h ▸ Submodule.mem_top
-  exact (maximalIdeal.isMaximal ℤ_[2]).ne_top
-    ((Ideal.eq_top_iff_one _).mpr (by simp [maxI] at this))
+  rw [maxI, Ideal.mem_comap, map_one] at this
+  exact (maximalIdeal.isMaximal ℤ_[2]).ne_top ((Ideal.eq_top_iff_one _).mpr this)
 
 theorem inl_two_mem : (TrivSqZeroExt.inl (2 : ℤ_[2]) : R_122) ∈ maxI := by
   change R_122toR_84 (TrivSqZeroExt.inl 2) ∈ maximalIdeal ℤ_[2]

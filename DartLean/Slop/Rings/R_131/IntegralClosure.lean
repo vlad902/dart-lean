@@ -54,7 +54,7 @@ theorem Xcu_mul_ne_Xsq_mul {i : ℕ} {t u : T131sub} (hu : u ∉ p131 i) :
     exact MvPolynomial.mem_support_iff.mp hm
   have hbad := T_131_le_noExpOne t.property (Finsupp.single i 1 + m)
     (MvPolynomial.mem_support_iff.mpr hco) i
-  rw [Finsupp.add_apply, Finsupp.single_apply, ite_eq_left rfl, hmi0] at hbad
+  rw [add_apply, Finsupp.single_apply, ite_eq_left rfl, hmi0] at hbad
   omega
 
 /-- `xᵢ² ≠ 0` in `T`. -/

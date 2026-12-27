@@ -53,9 +53,9 @@ theorem isUniversallyCatenaryRing_of_forall_isMaximal {B : Type u} [CommRing B]
     have hx' := (hs p x).mp hx
     have hy' := (hs q y).mp hy
     have hxp : x.asIdeal.comap (algebraMap B A) = p.asIdeal :=
-      (hpmax.eq_of_le (Ideal.comap_isPrime (algebraMap B A) x.asIdeal).ne_top hx').symm
+      (hpmax.eq_of_le (Ideal.comap_isPrime x.asIdeal (algebraMap B A)).ne_top hx').symm
     have hyq : y.asIdeal.comap (algebraMap B A) = q.asIdeal :=
-      (hqmax.eq_of_le (Ideal.comap_isPrime (algebraMap B A) y.asIdeal).ne_top hy').symm
+      (hqmax.eq_of_le (Ideal.comap_isPrime y.asIdeal (algebraMap B A)).ne_top hy').symm
     have hpq : p = q := by
       have hle : p.asIdeal ≤ q.asIdeal := by
         rw [← hxp, ← hyq]; exact Ideal.comap_mono hxy

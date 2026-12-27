@@ -34,7 +34,7 @@ theorem mem_span_iff_ε_eq_zero {s : Set ℕ} {g : R_100Poly} :
   set J := Ideal.span (X '' s : Set R_100Poly)
   constructor
   · intro hg
-    have hle : J ≤ RingHom.ker (ε s) := by
+    have hle : J ≤ RingHom.ker (ε s).toRingHom := by
       rw [Ideal.span_le]
       rintro _ ⟨j, hj, rfl⟩
       exact ε_X_of_mem hj

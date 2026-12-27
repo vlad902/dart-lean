@@ -301,7 +301,9 @@ theorem ker_toAq : RingHom.ker toAq = Ring.jacobson R_186 := by
   rw [DartLean.R_186_jacobson_eq]
   ext x
   simp only [RingHom.mem_ker, toAq, RingHom.coe_comp, Function.comp_apply,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, EmbeddingLike.map_eq_zero_iff]
+    RingEquiv.toRingHom_eq_coe]
+  exact RingEquiv.map_eq_zero_iff (f := R_186.Core.I.quotientEquiv (Ideal.span {R_186.Core.g})
+    (MvPolynomial.finSuccEquiv ℚ 2).toRingEquiv span_g_eq_map)
 
 /-- Units lift modulo the Jacobson radical. -/
 theorem isUnit_of_isUnit_toAq {x : R_186} (h : IsUnit (toAq x)) : IsUnit x := by

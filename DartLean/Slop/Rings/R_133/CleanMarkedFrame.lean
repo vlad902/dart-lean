@@ -80,9 +80,9 @@ theorem tagged_entry (A : End_ prm) (i j : d.Index) :
   · rw [ite_eq_right h]
     have hz : d.basis ⟨jt, jw⟩ it = 0 := by
       ext k
-      rw [d.basis_apply, Finsupp.zero_apply, ite_eq_right]
+      rw [d.basis_apply, zero_apply, ite_eq_right]
       exact fun he => h (congrArg Sigma.fst he)
-    rw [hz, map_zero, Finsupp.zero_apply]
+    rw [hz, map_zero, zero_apply]
 
 
 open scoped Classical in

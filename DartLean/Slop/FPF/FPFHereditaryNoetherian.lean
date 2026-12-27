@@ -133,7 +133,7 @@ theorem P_70_left (h70 : P_70.left R) : P_70.left S := by
   have s_smul : ∀ (v b : R) (hb : b ∈ L) (x : L),
       s ⟨v * b, L.mul_mem_left v hb⟩ x = v * s ⟨b, hb⟩ x := fun v b hb x => by
     have : (⟨v * b, L.mul_mem_left v hb⟩ : L) = v • ⟨b, hb⟩ := rfl
-    rw [this, map_smul, Finsupp.smul_apply, smul_eq_mul]
+    rw [this, map_smul, smul_apply, smul_eq_mul]
   -- independence of the presentation
   have G0_eq : ∀ {k : S} {t b t' b' : R} (hb : b ∈ L) (hb' : b' ∈ L), IsUnit (φ t) →
       IsUnit (φ t') → φ t * k = φ b → φ t' * k = φ b' → G0 t b hb = G0 t' b' hb' := by
@@ -165,9 +165,9 @@ theorem P_70_left (h70 : P_70.left R) : P_70.left S := by
           G_eq (k₁ + k₂) (L.add_mem hb₁ hb₂) ht (by
             rw [Submodule.coe_add, mul_add, h₁, h₂, map_add])]
         ext x
-        simp only [Finsupp.add_apply, G0_apply]
+        simp only [add_apply, G0_apply]
         have : (⟨b₁ + b₂, L.add_mem hb₁ hb₂⟩ : L) = ⟨b₁, hb₁⟩ + ⟨b₂, hb₂⟩ := rfl
-        rw [this, map_add, Finsupp.add_apply, map_add, mul_add]
+        rw [this, map_add, add_apply, map_add, mul_add]
       map_smul' := fun q k => by
         obtain ⟨u, cq, hu, hq⟩ := hfr q
         obtain ⟨v, c', hv, hvc⟩ := ore hinj hfr (c := cq) (htd k)
@@ -177,7 +177,7 @@ theorem P_70_left (h70 : P_70.left R) : P_70.left S := by
           rw [Submodule.coe_smul, smul_eq_mul, map_mul, mul_assoc, ← mul_assoc (φ u), hq,
             ← mul_assoc, ← map_mul, hvc, map_mul, mul_assoc, hbd k, map_mul])]
         ext x
-        rw [Finsupp.smul_apply, smul_eq_mul, G0_apply, G0_apply, s_smul c' (bd k) (hbdL k), map_mul φ c', ← mul_assoc,
+        rw [smul_apply, smul_eq_mul, G0_apply, G0_apply, s_smul c' (bd k) (hbdL k), map_mul φ c', ← mul_assoc,
           ← mul_assoc]
         congr 1
         -- `(φ(v u))⁻¹ φ c' = q (φ t)⁻¹`

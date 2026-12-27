@@ -202,7 +202,7 @@ theorem coeff_bezoutUnit_left {a b : Pos_141} (hab : a ≠ b) :
   change (mono141 k u + mono141 k v).coeff u ≠ 0
   have hvu : v ≠ u := fun h => shift_meet_ne hab h.symm
   · simp only [mono141, AddMonoidAlgebra.coeff_add, coeff_single]
-    rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (Ne.symm hvu)]
+    rw [add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (Ne.symm hvu)]
     norm_num
 
 theorem coeff_bezoutUnit_right {a b : Pos_141} (hab : a ≠ b) :
@@ -213,7 +213,7 @@ theorem coeff_bezoutUnit_right {a b : Pos_141} (hab : a ≠ b) :
   change (mono141 k u + mono141 k v).coeff v ≠ 0
   have huv : u ≠ v := shift_meet_ne hab
   · simp only [mono141, AddMonoidAlgebra.coeff_add, coeff_single]
-    rw [Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (Ne.symm huv)]
+    rw [add_apply, Finsupp.single_eq_same, Finsupp.single_eq_of_ne (Ne.symm huv)]
     norm_num
 
 theorem isPrimitive_bezoutUnit {a b : Pos_141} (hab : a ≠ b) :

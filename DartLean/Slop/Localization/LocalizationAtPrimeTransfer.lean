@@ -59,7 +59,7 @@ theorem forall_isPrime_localizationAtPrime_localization
     (h : ∀ (p : Ideal R) [p.IsPrime], Q (Localization.AtPrime p))
     (q : Ideal (Localization S)) [q.IsPrime] : Q (Localization.AtPrime q) := by
   have : (q.comap (algebraMap R (Localization S))).IsPrime :=
-    Ideal.comap_isPrime (algebraMap R (Localization S)) q
+    Ideal.comap_isPrime q (algebraMap R (Localization S))
   exact hQ (localizationAtPrimeComapRingEquiv S q) (h _)
 
 end DartLean

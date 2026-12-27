@@ -41,7 +41,7 @@ namespace R_208
 theorem eq_zero_or_eq_zero_of_add_eq_single_one {σ : Type*} {j : σ} {a b : σ →₀ ℕ}
     (h : a + b = Finsupp.single j 1) : a = 0 ∨ b = 0 := by
   classical
-  have key : ∀ i, a i + b i = if j = i then 1 else 0 := by
+  have key : ∀ i, a i + b i = if i = j then 1 else 0 := by
     intro i
     have := congrArg (fun f : σ →₀ ℕ => f i) h
     simpa [Finsupp.single_apply] using this
@@ -50,12 +50,12 @@ theorem eq_zero_or_eq_zero_of_add_eq_single_one {σ : Type*} {j : σ} {a b : σ 
     refine Finsupp.ext fun i => ?_
     by_cases hij : j = i
     · subst hij; simpa using hj
-    · have := key i; simp [hij] at this; simp; omega
+    · have := key i; simp [show ¬ i = j from fun hc => hij hc.symm] at this; simp; omega
   · right
     refine Finsupp.ext fun i => ?_
     by_cases hij : j = i
     · subst hij; have := key j; simp at this; simp; omega
-    · have := key i; simp [hij] at this; simp; omega
+    · have := key i; simp [show ¬ i = j from fun hc => hij hc.symm] at this; simp; omega
 
 /-- A product of two polynomials without constant term has no degree-one monomials. -/
 theorem coeff_single_one_mul_eq_zero {σ S : Type*} [CommSemiring S] (j : σ)
@@ -76,7 +76,7 @@ theorem coeff_single_one_mul {σ S : Type*} [CommRing S] (j : σ) (a : MvPolynom
     (a * g).coeff (Finsupp.single j 1) = constantCoeff a * g.coeff (Finsupp.single j 1) := by
   have ha : a = C (constantCoeff a) + (a - C (constantCoeff a)) := by ring
   have ha0 : constantCoeff (a - C (constantCoeff a)) = 0 := by simp
-  rw [ha, add_mul, AddMonoidAlgebra.coeff_add, Finsupp.coe_add, Pi.add_apply,
+  rw [ha, add_mul, AddMonoidAlgebra.coeff_add, FunLike.coe_add, Pi.add_apply,
     coeff_single_one_mul_eq_zero j ha0 hg, add_zero, MvPolynomial.coeff_C_mul]
   simp
 
@@ -108,8 +108,8 @@ theorem lam208_X (i j : Fin n) : lam208 j (X i) = if i = j then 1 else 0 := by
   rw [lam208_apply, MvPolynomial.coeff_X]
   by_cases h : i = j
   · subst h; simp
-  · have h' : (Finsupp.single i 1 : Fin n →₀ ℕ) ≠ Finsupp.single j 1 := fun hcon =>
-      h (Finsupp.single_left_injective one_ne_zero hcon)
+  · have h' : (Finsupp.single j 1 : Fin n →₀ ℕ) ≠ Finsupp.single i 1 := fun hcon =>
+      h (Finsupp.single_left_injective one_ne_zero hcon).symm
     simp [h, h']
 
 /-! ### The annihilator of `⟦x⟧` in a single factor -/

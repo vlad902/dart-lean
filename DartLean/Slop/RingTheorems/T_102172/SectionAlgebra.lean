@@ -483,7 +483,7 @@ noncomputable def coefficientRow (g h : LaurentPolynomial A) :
   map_add' x y := by
     change (g * (x.1 + y.1) + h * (x.2 + y.2)).coeff (-1) = _
     rw [mul_add, mul_add]
-    simp only [AddMonoidAlgebra.coeff_add, Finsupp.add_apply]
+    simp only [AddMonoidAlgebra.coeff_add, add_apply]
     abel
   map_smul' a x := by
     change (g * (a • x.1) + h * (a • x.2)).coeff (-1) = _
@@ -884,7 +884,7 @@ theorem scale_infinityChart {n : ℤ} (m : ℤ) {x : LaurentPolynomial A × Laur
     rw [mem_supported]
     intro k hk
     have hne : m ≠ k := fun he => hk (Set.mem_Iic.mpr he.ge)
-    rw [T_apply, ite_eq_right hne]
+    rw [T_apply, ite_eq_right (Ne.symm hne)]
   refine ⟨?_, ?_⟩
   · have h := mul_mem_supported_Iic hT hx.1
     rwa [show m + -n = -(n - m) by omega] at h

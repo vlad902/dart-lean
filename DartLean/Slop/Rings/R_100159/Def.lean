@@ -316,11 +316,11 @@ theorem mem_span_of_finPart_eq_zero (y : ι → MC)
   have hv : ∀ i : ℕ, ∑ j, ((g j).l * (y j).v i + (g j).m * (y j).n i) = 0 := by
     intro i
     have := congrArg (fun x : MC => x.v i) hy
-    simpa [sum_v, Finsupp.finsetSum_apply, hl] using this
+    simpa [sum_v, _root_.sum_apply, hl] using this
   have hn : ∀ i : ℕ, ∑ j, (g j).a * (y j).n i = 0 := by
     intro i
     have := congrArg (fun x : MC => x.n i) hy
-    simpa [sum_n, Finsupp.finsetSum_apply, hl] using this
+    simpa [sum_n, _root_.sum_apply, hl] using this
   set c : ℕ → ι → ZMod 2 × ZMod 2 := fun i j => ((y j).v i, (y j).n i) with hc
   have hA : ∀ i, zc (c i) ∈ LinearMap.ker (Fintype.linearCombination MC g) := by
     intro i
@@ -347,9 +347,9 @@ theorem mem_span_of_finPart_eq_zero (y : ι → MC)
     · rw [sum_v]
       ext x
       simp only [Pi.smul_apply, smul_eq_mul, mul_v, hr, zc, hc, smul_zero, add_zero, zero_add,
-        Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
+        _root_.sum_apply, _root_.smul_apply, Finsupp.single_apply, smul_eq_mul,
         mul_ite, mul_one, mul_zero]
-      rw [Finset.sum_ite_eq']
+      rw [Finset.sum_ite_eq]
       split_ifs with hx
       · rfl
       · have : x ∉ (y j).v.support := fun hx' =>
@@ -358,9 +358,9 @@ theorem mem_span_of_finPart_eq_zero (y : ι → MC)
     · rw [sum_n]
       ext x
       simp only [Pi.smul_apply, smul_eq_mul, mul_n, hr, zc, hc, smul_zero, zero_add,
-        Finsupp.finsetSum_apply, Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul,
+        _root_.sum_apply, _root_.smul_apply, Finsupp.single_apply, smul_eq_mul,
         mul_ite, mul_one, mul_zero]
-      rw [Finset.sum_ite_eq']
+      rw [Finset.sum_ite_eq]
       split_ifs with hx
       · rfl
       · have : x ∉ (y j).n.support := fun hx' =>

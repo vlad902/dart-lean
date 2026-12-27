@@ -96,8 +96,8 @@ theorem eq_zero_of_const_add_mul_b_mul_eq_one {c c' : ℚ} {s s' : R_112}
   have hwlast : w.getLast? = some 1 := (Finsupp.mem_supported ℚ _).1 (ev_mul_b_mem s) hw
   have hev_p : ∀ u : Word, u ≠ [] → ev p u = ev (s * R_112.b) u := by
     intro u hu
-    rw [hp, ev_add, ev_algebraMap, Finsupp.add_apply, Finsupp.single_apply,
-      ite_eq_right (Ne.symm hu), zero_add]
+    rw [hp, ev_add, ev_algebraMap, add_apply, Finsupp.single_apply,
+      ite_eq_right hu, zero_add]
   have hwne : w ≠ [] := by rintro rfl; simp at hwlast
   have hwp : w ∈ (ev p).support := by
     rw [Finsupp.mem_support_iff, hev_p w hwne]; exact Finsupp.mem_support_iff.mp hw

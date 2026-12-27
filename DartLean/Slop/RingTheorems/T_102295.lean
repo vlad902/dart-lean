@@ -75,7 +75,7 @@ private theorem factor_of_minSupport
     · simpa [t, h] using hs j
   let p := ∑ j ∈ F.support, monomial j (t j)
   have hp (j : ℕ) : p.coeff j = if j ∈ F.support then t j else 0 := by
-    simp only [p, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq']
+    simp only [p, finsetSum_coeff, coeff_monomial, Finsupp.single_apply, Finset.sum_ite_eq]
   have hiF : i ∈ F.support := mem_support_iff.mpr hi
   refine ⟨p, by simp [hp, hiF, t], ?_⟩
   ext j

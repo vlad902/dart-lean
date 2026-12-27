@@ -117,7 +117,7 @@ lemma exists_approx_root [IsDomain R] [Ring.KrullDimLE 1 R] {ϖ : R} (h0 : ϖ �
     | zero => exact ⟨a₀, by simp, by simp [hc]⟩
     | succ k ih =>
       obtain ⟨b, hb1, hb2⟩ := ih
-      obtain ⟨q, hq⟩ := binomExpansion f b (-(f.eval b * u))
+      obtain ⟨q, hq⟩ := binom_expansion f b (-(f.eval b * u))
       have hcf : c ∣ f.eval b := (dvd_pow_self c (Nat.succ_ne_zero k)).trans hb2
       have hder : c ∣ f.derivative.eval b - f.derivative.eval a₀ :=
         hb1.trans (Polynomial.sub_dvd_eval_sub _ _ _)
@@ -914,7 +914,7 @@ theorem RankOneData.krullDimLE_one_of_comap [FiniteDimensional N E] (D : RankOne
         rw [h4, e, mul_one]
       rw [this]
       exact I.mul_mem_right _ (I.pow_mem_of_mem hyI k hk)
-    have hP : (I.comap φ).IsPrime := Ideal.comap_isPrime φ I
+    have hP : (I.comap φ).IsPrime := Ideal.comap_isPrime I φ
     have hP0 : I.comap φ ≠ ⊥ := by
       intro h
       have : (⟨c, hcO⟩ : O) ∈ I.comap φ := hcI

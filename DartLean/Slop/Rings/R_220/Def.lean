@@ -333,12 +333,12 @@ theorem pow_succ_dvd_of_dvd_mul {p d m k : ℕ} (hp : p.Prime) (hm0 : m ≠ 0) (
   apply hdm
   refine (Nat.factorization_le_iff_dvd hd0 hm0).1 (Finsupp.le_def.2 fun r ↦ ?_)
   have h1 := Finsupp.le_def.1 ((Nat.factorization_le_iff_dvd hd0 hpm).2 hd) r
-  rw [Nat.factorization_mul hp.ne_zero hm0, Finsupp.add_apply, hp.factorization] at h1
+  rw [Nat.factorization_mul hp.ne_zero hm0, add_apply, hp.factorization] at h1
   by_cases hr : r = p
   · subst hr
     have := (hp.pow_dvd_iff_le_factorization hm0).1 hm
     omega
-  · rw [Finsupp.single_apply, ite_eq_right (Ne.symm hr)] at h1
+  · rw [Finsupp.single_apply, ite_eq_right hr] at h1
     omega
 
 /-- **The ghost congruence `ψ_{pm} ≡ ψ_m (mod p^{v_p(pm)})`**: if `p^k ∣ m` then

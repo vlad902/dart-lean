@@ -33,9 +33,11 @@ variable {R : Type u} [Ring R]
 
 /-- Our elementwise `IsSemiperfectRing` is Tau Ceti's class. -/
 theorem isSemiperfectRing_iff_tc : IsSemiperfectRing R ↔ TauCeti.IsSemiperfectRing R := by
-  refine ⟨fun ⟨hss, hlift⟩ => ⟨hss, fun x hx => ?_⟩, fun h => ⟨h.isSemisimpleRing, ?_⟩⟩
-  · obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-    exact idempotentsLiftModJacobson_iff.mp hlift x hx
+  refine ⟨fun ⟨hss, hlift⟩ => ?_, fun h => ⟨h.isSemisimpleRing, ?_⟩⟩
+  · have : TauCeti.IsSemilocalRing R := ⟨hss⟩
+    refine ⟨fun e he => ?_⟩
+    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective e
+    exact idempotentsLiftModJacobson_iff.mp hlift a he
   · exact idempotentsLiftModJacobson_iff.mpr fun x hx => h.exists_isIdempotentElem_eq _ hx
 
 /-- DaRT's `P_25` ("semiperfect") is Tau Ceti's `IsSemiperfectRing`. -/

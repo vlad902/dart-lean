@@ -83,8 +83,8 @@ theorem exists_single_mul_unit (π : AddMonoidAlgebra k M →+* R)
   have hgc : g.coeff 0 = f.coeff a₀ := by
     have h1 : g.coeff 0 = ∑ a ∈ f.coeff.support, (if σ a = 0 then f.coeff a else 0) := by
       rw [hgdef, coeff_finsuppSum, Finsupp.sum]
-      rw [Finsupp.finsetSum_apply]
-      exact Finset.sum_congr rfl fun a _ => by simp [coeff_single, Finsupp.single_apply]
+      rw [sum_apply]
+      exact Finset.sum_congr rfl fun a _ => by simp [coeff_single, Finsupp.single_apply, eq_comm]
     rw [h1, Finset.sum_eq_single a₀]
     · simp [hσ0]
     · intro a ha hane; simp [hσne a ha hane]

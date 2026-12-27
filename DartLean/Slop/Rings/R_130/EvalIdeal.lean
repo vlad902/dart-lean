@@ -53,7 +53,7 @@ theorem evalIdeal_notMem_minimalPrimes (x : I) : evalIdeal x ∉ minimalPrimes C
     refine Continuous.ext_on (dense_compl_singleton x) y.continuous continuous_const ?_
     intro t ht
     have := congrArg (fun g : C(I, ℝ) => g t) hcy
-    simp only [coord, ContinuousMap.mul_apply, ContinuousMap.coe_mk, ContinuousMap.zero_apply,
+    simp only [coord, mul_apply, ContinuousMap.coe_mk, zero_apply,
       mul_eq_zero] at this
     refine this.resolve_left fun h => ht ?_
     exact Subtype.ext (sub_eq_zero.mp h)

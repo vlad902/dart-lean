@@ -282,7 +282,7 @@ theorem descent (hH : DartLean.FPFSocle.RightClosed H) (hNH : N ≤ H) (hN : Dar
   have hY₁ : Y ∪ (T₁ : Set R) ⊆ H := Set.union_subset hY hT₁H
   have hY₁μ : #(Y ∪ (T₁ : Set R) : Set R) < mu H N :=
     (mk_union_le _ _).trans_lt (add_lt_of_lt hμ hYμ
-      ((lt_aleph0_of_finite (T₁ : Set R)).trans_le hμ))
+      ((mk_lt_aleph0 (T₁ : Set R)).trans_le hμ))
   obtain ⟨T₂, hT₂, π₂, hπ₂, hw₂⟩ := ih P₀ hlt (Y ∪ T₁) π₁ hY₁ hY₁μ
   have hYT : Y ∪ ((T₁ ∪ T₂ : Finset R) : Set R) = Y ∪ (T₁ : Set R) ∪ T₂ := by
     push_cast; rw [Set.union_assoc]
@@ -469,14 +469,14 @@ theorem exists_separating (hH : DartLean.FPFSocle.RightClosed H) (hNH : N ≤ H)
         rwa [mk_ord_toType] at this
       by_cases hDf : m.val.1.Finite
       · have : Y.Finite := hDf.biUnion fun i _ => (m.val.2.1 i).finite_toSet
-        exact (lt_aleph0_iff_set_finite.mpr this).trans_le hμ
+        exact (mk_set_lt_aleph0_iff.mpr this).trans_le hμ
       · have hDinf : ℵ₀ ≤ #m.val.1 := by
           rw [Cardinal.aleph0_le_mk_iff]; exact Set.infinite_coe_iff.mpr hDf
         refine lt_of_le_of_lt ?_ hDμ
         calc #Y ≤ #m.val.1 * ⨆ i : m.val.1, #(m.val.2.1 i : Set R) := mk_biUnion_le _ _
           _ ≤ #m.val.1 * ℵ₀ := by
             gcongr
-            exact ciSup_le' fun i => (lt_aleph0_of_finite _).le
+            exact ciSup_le' fun i => (mk_lt_aleph0 _).le
           _ = #m.val.1 := mul_aleph0_eq hDinf
     obtain ⟨T, hTH, π', hπ', hw'⟩ := descent hH hNH hN hiso hμ (enum i₁)
       ((henumX i₁).trans hXH) Y m.val.2.2 hYH hYμ
@@ -587,7 +587,7 @@ theorem socle_mul_defect (hfpf : P_79.left R) (hxy : x * y = 1) :
   have hμ : ℵ₀ ≤ mu H N := by
     by_contra hlt
     push Not at hlt
-    have hXf : X.Finite := lt_aleph0_iff_set_finite.mp (hX ▸ hlt)
+    have hXf : X.Finite := mk_set_lt_aleph0_iff.mp (hX ▸ hlt)
     exact hc.2.2.2.1 (hA1 Ñ _ hc.1 hc.2.1 hc.2.2.1 (Submodule.span_le.mpr hc.2.2.2.2.1)
       (Submodule.fg_span hXf) hc.2.2.2.2.2)
   obtain ⟨π, -, hπ⟩ := exists_separating hH hNH hN hiso hμ hc hX

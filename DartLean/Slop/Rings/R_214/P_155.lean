@@ -50,7 +50,7 @@ theorem v3_mul_v5_ne_zero :
   rw [e1, e2, e3, e4]
   intro h0
   have := congrArg (fun v => v ((0 : ℕ), ({1, 2, 3, 4} : Finset ℕ))) h0
-  simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply, Finsupp.coe_zero,
+  simp only [FunLike.coe_add, FunLike.coe_sub, Pi.add_apply, Pi.sub_apply, FunLike.coe_zero,
     Pi.zero_apply] at this
   rw [Finsupp.single_eq_same, Finsupp.single_eq_of_ne (by decide),
     Finsupp.single_eq_of_ne (by decide)] at this

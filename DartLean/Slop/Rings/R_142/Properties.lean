@@ -153,7 +153,7 @@ theorem toEnd2_apply_single (x : R_142) (i j k l : ℕ) :
       rw [toEnd2_tmul_apply, finsuppTensorFinsupp'_apply_apply, coef2_tmul, R_93.coef_apply,
         R_93.coef_apply]
       rfl
-  | add x y hx hy => rw [map_add, LinearMap.add_apply, Finsupp.add_apply, hx, hy, map_add]
+  | add x y hx hy => rw [map_add, LinearMap.add_apply, add_apply, hx, hy, map_add]
 
 theorem toEnd2_injective : Function.Injective toEnd2 := by
   rw [injective_iff_map_eq_zero]
@@ -169,17 +169,17 @@ theorem toEnd2_injective : Function.Injective toEnd2 := by
   exact this.symm
 
 theorem toEnd2_rankOne_single (i j a b : ℕ) (c : ℚ) :
-    toEnd2 ((R_93.rankOneElt (Finsupp.lapply i) (Finsupp.single a c) ⊗ₜ[ℚ]
-        R_93.rankOneElt (Finsupp.lapply j) (Finsupp.single b 1) : TensorProduct ℚ R_93 R_93) :
+    toEnd2 ((R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single a c) ⊗ₜ[ℚ]
+        R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) (Finsupp.single b 1) : TensorProduct ℚ R_93 R_93) :
         R_142) = rankOne (i, j) (Finsupp.single (a, b) c) := by
   refine Finsupp.lhom_ext fun p r => ?_
   obtain ⟨k, l⟩ := p
   have hs : (Finsupp.single (k, l) r) =
       finsuppTensorFinsupp' ℚ ℕ ℕ (Finsupp.single k r ⊗ₜ Finsupp.single l 1) := by
     rw [finsuppTensorFinsupp'_single_tmul_single, mul_one]
-  have h1 : R_93.toEndAlg (R_93.rankOneElt (Finsupp.lapply i) (Finsupp.single a c))
+  have h1 : R_93.toEndAlg (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) i) (Finsupp.single a c))
       (Finsupp.single k r) = Finsupp.single k r i • Finsupp.single a c := rfl
-  have h2 : R_93.toEndAlg (R_93.rankOneElt (Finsupp.lapply j) (Finsupp.single b 1))
+  have h2 : R_93.toEndAlg (R_93.rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) j) (Finsupp.single b 1))
       (Finsupp.single l 1) = Finsupp.single l (1 : ℚ) j • Finsupp.single b 1 := rfl
   rw [hs, toEnd2_tmul_apply, h1, h2, rankOne_apply, finsuppTensorFinsupp'_apply_apply, smul_tmul_smul, map_smul,
     finsuppTensorFinsupp'_single_tmul_single, mul_one]

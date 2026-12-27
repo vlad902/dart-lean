@@ -94,14 +94,14 @@ theorem mem_Hs {m : ℕ} {x : FA K (Fin 3)} : x ∈ Hs K m ↔ IsHomog x m := If
 
 theorem coeff_finsetSum {ι : Type*} (s : Finset ι) (f : ι → FA K (Fin 3)) (w : Wd) :
     (∑ i ∈ s, f i).coeff w = ∑ i ∈ s, (f i).coeff w := by
-  simp [coeff_sum, Finsupp.finsetSum_apply]
+  simp [coeff_sum]
 
 theorem eq_sum_ofW (x : FA K (Fin 3)) :
     x = ∑ w ∈ x.coeff.support, x.coeff w • ofW w := by
   ext w
-  simp only [ofW, coeff_sum, coeff_smul, coeff_single, Finsupp.finsetSum_apply,
-    Finsupp.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
-    Finset.sum_ite_eq']
+  simp only [ofW, coeff_sum, coeff_smul, coeff_single, _root_.sum_apply,
+    _root_.smul_apply, Finsupp.single_apply, smul_eq_mul, mul_ite, mul_one, mul_zero,
+    Finset.sum_ite_eq]
   split_ifs with h <;> simp_all
 
 /-- **Induction on a homogeneous element** through its words. -/
@@ -204,8 +204,8 @@ noncomputable def W (K : Type*) [Field K] (n : Fin 3 → ℤ) : FA K (Fin 3) :=
 
 theorem coeff_W (n : Fin 3 → ℤ) (w : Wd) :
     (W K n).coeff w = if cnt w = n then 1 else 0 := by
-  simp only [W, ofW, coeff_sum, coeff_single, Finsupp.finsetSum_apply, Finsupp.single_apply,
-    Finset.sum_ite_eq', mem_wordsOf]
+  simp only [W, ofW, coeff_sum, coeff_single, _root_.sum_apply, Finsupp.single_apply,
+    Finset.sum_ite_eq, mem_wordsOf]
 
 theorem isHomog_W {n : Fin 3 → ℤ} {m : ℕ} (hn : tot n = m) : IsHomog (W K n) m := by
   refine isHomog_sum _ _ fun w hw => ?_
@@ -342,7 +342,7 @@ theorem eq_zero_of_sum_W_mul {p : ℕ} (y : (Fin 3 → ℤ) → FA K (Fin 3))
     have := tot_cnt u; rw [hcu, hat] at this; omega
   ext v
   have hv := congrArg (fun z : FA K (Fin 3) => z.coeff (u * v)) h
-  simp only [coeff_finsetSum, coeff_zero, Finsupp.coe_zero, Pi.zero_apply] at hv
+  simp only [coeff_finsetSum, coeff_zero, FunLike.coe_zero, Pi.zero_apply] at hv
   rw [Finset.sum_eq_single a] at hv
   · simp only [W, Finset.sum_mul, coeff_finsetSum] at hv
     rw [Finset.sum_eq_single u] at hv

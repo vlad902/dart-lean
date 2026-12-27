@@ -271,9 +271,9 @@ theorem letter_mul_mem {q : List (Fin 8)} (hq0 : q ≠ []) (hq : isR (headLtr q)
     rw [rho, Finsupp.linearCombination_apply, Finsupp.sum]
   rw [hsum] at hZ
   have hZ' := Finsupp.mem_support_iff.1 hZ
-  rw [Finsupp.finsetSum_apply] at hZ'
+  rw [sum_apply] at hZ'
   obtain ⟨W, hW, hZW⟩ := Finset.exists_ne_zero_of_sum_ne_zero hZ'
-  rw [Finsupp.smul_apply] at hZW
+  rw [smul_apply] at hZW
   have hZa : Z ∈ (act l W).support :=
     Finsupp.mem_support_iff.2 fun h0 => hZW (by rw [h0, smul_zero])
   have hqW := hx W hW
@@ -364,7 +364,7 @@ theorem K_ne_bot (n : ℕ) : K (qv n) (qv_ne_nil n) (qv_head n) ≠ ⊥ := by
   have h1 := psi_wd (red_qv n)
   rw [hmem, map_zero] at h1
   have h2 := congrArg (fun m : NM => m (qv n)) h1
-  simp only [Finsupp.zero_apply, Finsupp.single_eq_same] at h2
+  simp only [zero_apply, Finsupp.single_eq_same] at h2
   exact one_ne_zero h2.symm
 
 end R_35

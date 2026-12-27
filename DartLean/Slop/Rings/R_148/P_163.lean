@@ -109,7 +109,7 @@ theorem coeff_starFun (f : SkewPolynomial R_158) (m : ℕ) :
   classical
   rw [starFun, SkewPolynomial.sum_def, DartLean.SkewPolynomial.coeff_finset_sum]
   simp only [SkewPolynomial.coeff_monomial]
-  rw [Finset.sum_ite_eq']
+  rw [Finset.sum_ite_eq]
   split_ifs with hm
   · rfl
   · rw [SkewPolynomial.notMem_support_iff.mp hm, map_zero, phi_iterate_zero]

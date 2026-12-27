@@ -71,7 +71,7 @@ theorem trdeg_quotient_le_of_le {A : Type*} [CommRing A] [Algebra k A] {I J : Id
 theorem trdeg_quotient_add_one_le_of_lt {A : Type*} [CommRing A] [Algebra k A]
     {P P' : Ideal A} [P.IsPrime] [P'.IsPrime] (h : P < P') :
     trdeg k (A ⧸ P') + 1 ≤ trdeg k (A ⧸ P) := by
-  set J := P'.map (Ideal.Quotient.mkₐ k P)
+  set J := P'.map (Ideal.Quotient.mk P)
   have hJ : J.IsPrime := Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective
     (by rw [Ideal.mk_ker]; exact h.le)
   have hJ0 : J ≠ ⊥ := by

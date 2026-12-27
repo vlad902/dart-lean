@@ -129,10 +129,12 @@ theorem ringKrullDim_A_le_one : ringKrullDim (A prm) ≤ 1 := by
   set f : Polynomial prm.K →ₐ[prm.K] R_214Base prm := Polynomial.aeval (x_214 prm 1) with hfdef
   have hAeq : A prm = f.range := by
     rw [A]; exact Algebra.adjoin_singleton_eq_range_aeval prm.K (x_214 prm 1)
-  have he : (A prm) ≃ₐ[prm.K] Polynomial prm.K ⧸ RingHom.ker f :=
+  have he : (A prm) ≃ₐ[prm.K]
+      Polynomial prm.K ⧸ RingHom.ker (f : Polynomial prm.K →+* R_214Base prm) :=
     (Subalgebra.equivOfEq (A prm) f.range hAeq).trans (Ideal.quotientKerEquivRange f).symm
   rw [ringKrullDim_eq_of_ringEquiv he.toRingEquiv]
-  calc ringKrullDim (Polynomial prm.K ⧸ RingHom.ker f)
+  calc ringKrullDim (Polynomial prm.K ⧸
+        RingHom.ker (f : Polynomial prm.K →+* R_214Base prm))
       ≤ ringKrullDim (Polynomial prm.K) := ringKrullDim_quotient_le _
     _ = ringKrullDim prm.K + 1 := Polynomial.ringKrullDim_of_isNoetherianRing
     _ = 0 + 1 := by rw [ringKrullDim_eq_zero_of_field]

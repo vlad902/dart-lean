@@ -52,8 +52,8 @@ theorem eq_single_one_of_commute {x y : α} (hxy : x ≠ y) {a : MonoidAlgebra k
   split_ifs with h
   · rw [h]
   · by_contra hw
-    have h1 := coeff_eq_zero_of_commute hx hw (Ne.symm h)
-    have h2 := coeff_eq_zero_of_commute hy hw (Ne.symm h)
+    have h1 := coeff_eq_zero_of_commute hx hw h
+    have h2 := coeff_eq_zero_of_commute hy hw h
     rw [h1] at h2
     exact hxy (Option.some.inj h2)
 

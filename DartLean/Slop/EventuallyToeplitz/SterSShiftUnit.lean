@@ -44,8 +44,8 @@ theorem toepL_xInvL : toepL A (xInvL F) = shiftUp := by
   refine ext_entry fun i j => ?_
   rw [entry_toepL, xInvL, HahnSeries.coeff_single, entry_def, e, shiftUp_single,
     Finsupp.single_apply]
-  by_cases h : j + 1 = i
-  · simp [h, show ((j : ℤ) - i) = -1 by omega]
+  by_cases h : i = j + 1
+  · simp [h]
   · simp [h, show ((j : ℤ) - i) ≠ -1 by omega]
 
 /-! ### The Toeplitz unit of `(1 − X)⁻¹` -/
@@ -122,10 +122,10 @@ theorem exists_isUnit_rowsVanish_sub_shiftUp [Nontrivial A] {e u : ↥(sub A F)}
 def lowSub (A : Type u) [Ring A] (m : ℕ) : Submodule Aᵐᵒᵖ (W A) where
   carrier := {w | ∀ i, m ≤ i → w i = 0}
   add_mem' {w w'} hw hw' i hi := by
-    rw [Finsupp.add_apply, hw i hi, hw' i hi, add_zero]
+    rw [add_apply, hw i hi, hw' i hi, add_zero]
   zero_mem' _ _ := rfl
   smul_mem' c w hw i hi := by
-    rw [Finsupp.smul_apply, hw i hi, smul_zero]
+    rw [smul_apply, hw i hi, smul_zero]
 
 theorem mem_lowSub {m : ℕ} {w : W A} : w ∈ lowSub A m ↔ ∀ i, m ≤ i → w i = 0 := Iff.rfl
 
@@ -174,7 +174,7 @@ theorem nonempty_linearEquiv_of_rowsVanish_sub_shiftUp {U : E A} (hU : IsUnit U)
   let eU : W A ≃ₗ[Aᵐᵒᵖ] W A := LinearEquiv.ofBijective U hbij
   have hUσ : ∀ v : W A, ∀ i, h + 1 ≤ i → U v i = (shiftUp : E A) v i := fun v i hi => by
     have := hrows v i hi
-    rwa [LinearMap.sub_apply, Finsupp.sub_apply, sub_eq_zero] at this
+    rwa [LinearMap.sub_apply, sub_apply, sub_eq_zero] at this
   have hmap : (lowSub A h).map (eU : W A →ₗ[Aᵐᵒᵖ] W A) = lowSub A (h + 1) := by
     ext w
     constructor

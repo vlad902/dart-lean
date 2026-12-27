@@ -184,7 +184,7 @@ theorem single_ne_zero' {w : FreeMonoid σ} {c : K} (hc : c ≠ 0) : (single w c
   intro h
   have hw : (single w c : FA K σ).coeff w = (0 : FA K σ).coeff w := by rw [h]
   rw [MonoidAlgebra.coeff_single] at hw
-  simp only [Finsupp.single_eq_same, MonoidAlgebra.coeff_zero, Finsupp.coe_zero,
+  simp only [Finsupp.single_eq_same, MonoidAlgebra.coeff_zero, FunLike.coe_zero,
     Pi.zero_apply] at hw
   exact hc hw
 

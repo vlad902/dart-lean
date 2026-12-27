@@ -49,7 +49,7 @@ theorem P_31_of_krullDimLE_one [IsDomain A] [Ring.KrullDimLE 1 A]
   have : IsReduced (A ⧸ Ring.jacobson A) := isReduced_quotient_jacobson
   have : Ring.KrullDimLE 0 (A ⧸ Ring.jacobson A) := by
     refine Ring.KrullDimLE.mk₀ fun Q hQ => ?_
-    have hc : (Q.comap (Ideal.Quotient.mk (Ring.jacobson A))).IsPrime := Ideal.comap_isPrime _ Q
+    have hc : (Q.comap (Ideal.Quotient.mk (Ring.jacobson A))).IsPrime := Ideal.comap_isPrime Q (Ideal.Quotient.mk (Ring.jacobson A))
     have hle : Ring.jacobson A ≤ Q.comap (Ideal.Quotient.mk (Ring.jacobson A)) := fun x hx => by
       rw [Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hx]
       exact Q.zero_mem

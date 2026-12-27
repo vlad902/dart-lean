@@ -68,7 +68,7 @@ theorem ker_le_comap (φ : B →+* C) (q : Ideal C) : RingHom.ker φ ≤ Ideal.c
 /-- If `ker φ = (1 - e)` for an idempotent `e`, then `e` avoids the contraction of any prime. -/
 theorem idem_notMem_comap {φ : B →+* C} {e : B} (hker : RingHom.ker φ = Ideal.span {1 - e})
     (q : Ideal C) [hq : q.IsPrime] : e ∉ Ideal.comap φ q := by
-  have hQp : (Ideal.comap φ q).IsPrime := Ideal.comap_isPrime φ q
+  have hQp : (Ideal.comap φ q).IsPrime := Ideal.comap_isPrime q φ
   intro hmem
   have h1 : 1 - e ∈ Ideal.comap φ q :=
     ker_le_comap φ q (by rw [hker]; exact Ideal.mem_span_singleton_self _)
@@ -92,7 +92,7 @@ theorem nonempty_localizationAtPrime_ringEquiv (φ : B →+* C) (hφ : Function.
   have _ : IsLocalization.Away e C :=
     IsLocalization.away_of_isIdempotentElem he (by rw [halg]; exact hker) (by rw [halg]; exact hφ)
   set Q : Ideal B := Ideal.comap φ q with hQdef
-  have hQp : Q.IsPrime := Ideal.comap_isPrime φ q
+  have hQp : Q.IsPrime := Ideal.comap_isPrime q φ
   have heQ : e ∉ Q := idem_notMem_comap hker q
   have hpow : Submonoid.powers e ≤ Q.primeCompl := by
     rintro _ ⟨n, rfl⟩

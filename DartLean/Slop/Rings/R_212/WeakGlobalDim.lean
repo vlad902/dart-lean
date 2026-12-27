@@ -23,9 +23,11 @@ noncomputable def ρ (i : ℕ) : MvPolynomial (Fin n) K →ₐ[K] MvPolynomial (
   aeval fun j => if (j : ℕ) < i then 0 else X j
 
 /-- `𝔭ᵢ = (X₀, …, X_{i-1})`, as the kernel of `ρᵢ`. -/
-noncomputable def 𝔭 (i : ℕ) : Ideal (MvPolynomial (Fin n) K) := RingHom.ker (ρ K n i)
+noncomputable def 𝔭 (i : ℕ) : Ideal (MvPolynomial (Fin n) K) :=
+  RingHom.ker (ρ K n i).toRingHom
 
-instance 𝔭_isPrime (i : ℕ) : (𝔭 K n i).IsPrime := RingHom.ker_isPrime _
+instance 𝔭_isPrime (i : ℕ) : (𝔭 K n i).IsPrime :=
+  RingHom.ker_isPrime (ρ K n i).toRingHom
 
 theorem ρ_comp (i : ℕ) : (ρ K n (i + 1)).comp (ρ K n i) = ρ K n (i + 1) := by
   refine MvPolynomial.algHom_ext fun j => ?_

@@ -44,7 +44,7 @@ theorem mul_monomial_eq_zero {z : S_94} (hz : constantCoeff z = 0) {d : ℕ →�
     Finset.mem_add.mp (support_mul z (monomial d (1 : ℚ)) hm)
   have hm₁d : m₁ = d := by
     by_contra hne
-    rw [mem_support_iff, coeff_monomial, ite_eq_right (fun h ↦ hne h.symm)] at hm₁
+    rw [mem_support_iff, coeff_monomial, ite_eq_right hne] at hm₁
     exact hm₁ rfl
   have hm₀ne : m₀ ≠ 0 := by
     rintro rfl
@@ -55,7 +55,7 @@ theorem mul_monomial_eq_zero {z : S_94} (hz : constantCoeff z = 0) {d : ℕ →�
     push Not at hcon
     refine hm₀ne (Finsupp.ext fun k ↦ ?_)
     have hk := hcon k
-    simp only [Finsupp.coe_zero, Pi.zero_apply]
+    simp only [FunLike.coe_zero, Pi.zero_apply]
     omega
   obtain ⟨e, he, hle⟩ := h j
   refine ⟨e, he, hle.trans ?_⟩

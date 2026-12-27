@@ -104,24 +104,24 @@ theorem isUnit_of_blockTriangular {M Υ : E A} {m p : ℕ} (hΥ : IsUnit Υ)
   have hlowm : ∀ c : Fin m → A, lowOfFun m c = ∑ j : Fin m, MulOpposite.op (c j) • e (j : ℕ) := by
     intro c
     ext k
-    rw [lowOfFun_apply, Finsupp.finsetSum_apply]
-    simp only [Finsupp.smul_apply, e, Finsupp.single_apply, MulOpposite.smul_eq_mul_unop,
+    rw [lowOfFun_apply, sum_apply]
+    simp only [smul_apply, e, Finsupp.single_apply, MulOpposite.smul_eq_mul_unop,
       MulOpposite.unop_op]
     split_ifs with hk
     · rw [Finset.sum_eq_single ⟨k, hk⟩]
       · simp
       · intro b _ hb
-        rw [ite_eq_right (fun (h : (b : ℕ) = k) => absurd (Fin.ext h) hb)]
+        rw [ite_eq_right (fun (h : k = (b : ℕ)) => absurd (Fin.ext h.symm) hb)]
         simp
       · simp
     · refine (Finset.sum_eq_zero fun j _ => ?_).symm
-      rw [ite_eq_right (fun (h : (j : ℕ) = k) => absurd (h ▸ j.isLt) hk)]
+      rw [ite_eq_right (fun (h : k = (j : ℕ)) => absurd (h.symm ▸ j.isLt) hk)]
       simp
   have L1 : ∀ c : Fin m → A, M (lowOfFun m c) = lowOfFun p (K.mulVec c) := by
     intro c
     ext k
-    rw [hlowm, map_sum, Finsupp.finsetSum_apply, lowOfFun_apply]
-    simp only [map_smul, Finsupp.smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
+    rw [hlowm, map_sum, sum_apply, lowOfFun_apply]
+    simp only [map_smul, smul_apply, MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op]
     split_ifs with hk
     · simp [Matrix.mulVec, dotProduct, hK, entry_def]
     · exact Finset.sum_eq_zero fun j _ => by
@@ -148,7 +148,7 @@ theorem isUnit_of_blockTriangular {M Υ : E A} {m p : ℕ} (hΥ : IsUnit Υ)
     have hsplit : z - Sm (Dm z) = lowOfFun m (fun i : Fin m => (z - Sm (Dm z)) i) := by
       refine mem_low _ fun i hi => ?_
       obtain ⟨k, rfl⟩ : ∃ k, i = k + m := ⟨i - m, by omega⟩
-      rw [Finsupp.sub_apply, hSm_hi, hDm, sub_self]
+      rw [sub_apply, hSm_hi, hDm, sub_self]
     set c := fun i : Fin m => (z - Sm (Dm z)) i
     have hz' : z = lowOfFun m c + Sm (Dm z) := by rw [← hsplit]; abel
     have hDz : Dm z = 0 := by
@@ -175,7 +175,7 @@ theorem isUnit_of_blockTriangular {M Υ : E A} {m p : ℕ} (hΥ : IsUnit Υ)
     have hr : r = lowOfFun p (fun i : Fin p => r i) := by
       refine mem_low _ fun i hi => ?_
       obtain ⟨k, rfl⟩ : ∃ k, i = k + p := ⟨i - p, by omega⟩
-      rw [← hDp, map_sub, hΥ', hu, sub_self, Finsupp.zero_apply]
+      rw [← hDp, map_sub, hΥ', hu, sub_self, zero_apply]
     refine ⟨lowOfFun m (K'.mulVec (fun i : Fin p => r i)) + Sm u, ?_⟩
     rw [map_add, L1, Matrix.mulVec_mulVec, h2, Matrix.one_mulVec, ← hr]
     simp [r]

@@ -48,9 +48,11 @@ theorem exists_rankOne_data {φ : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ} {w : ℕ →
       p * q = coordElt 0 ∧ m * p = rankOneElt φ w ∧ n * rankOneElt φ w = p := by
   obtain ⟨u, hu⟩ := EndFinsupp.exists_apply_eq_one_of_ne_zero hφ
   obtain ⟨χ, hχ⟩ := EndFinsupp.exists_linearMap_apply_eq_one hw
-  have h0 : (Finsupp.lapply 0 : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) (Finsupp.single 0 1) = 1 := by simp
+  have h0 : (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0 : (ℕ →₀ ℚ) →ₗ[ℚ] ℚ) (Finsupp.single 0 1) = 1 := by
+    simp [FunLike.evalLinearMap_apply]
   refine ⟨rankOneElt φ u, rankOneElt φ (Finsupp.single 0 1),
-    rankOneElt (Finsupp.lapply 0) u, rankOneElt (Finsupp.lapply 0) w,
+    rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) u,
+    rankOneElt (FunLike.evalLinearMap ℚ (ℕ →₀ ℚ) 0) w,
     rankOneElt χ (Finsupp.single 0 1), ?_, ?_, ?_, ?_, ?_⟩
   · rw [rankOneElt_mul_rankOneElt, hu, one_smul]
   · rw [rankOneElt_mul_rankOneElt, h0, one_smul]

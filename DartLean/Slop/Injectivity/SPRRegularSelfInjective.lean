@@ -1033,6 +1033,7 @@ theorem exists_split_abelian (hreg : IsVonNeumannRegular R) (hcs : IsCSRing R) :
       (CleanContinuous.isLeftNonsingular_of_isVonNeumannRegular hregC)
       (isSemiprime_of_isVonNeumannRegular hregC) hno
 
+attribute [-instance] IsIdempotentElem.Corner.instAlgebra in
 /-- **A regular, left self-injective, strongly π-regular ring is a V ring on both sides**: it is
 Morita equivalent to the strongly regular corner at a full abelian idempotent (`T_379`,
 `MP_1_P_75`). -/

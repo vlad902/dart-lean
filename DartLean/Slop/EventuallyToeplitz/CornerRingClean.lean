@@ -52,13 +52,13 @@ variable {F F' : Type u} [Field F] [Field F'] [Algebra F F']
 
 /-- The coordinate projection `P_N` of `V = F'^{(ℕ)}` onto `δ₀, …, δ_{N−1}` (`F'`-linear). -/
 noncomputable def projN (N : ℕ) : S' F' :=
-  ∑ k ∈ Finset.range N, (Finsupp.lsingle k).comp (Finsupp.lapply k)
+  ∑ k ∈ Finset.range N, (Finsupp.lsingle k).comp (FunLike.evalLinearMap F' (V F') k)
 
 theorem projN_apply (N : ℕ) (v : V F') (m : ℕ) :
     projN N v m = if m < N then v m else 0 := by
-  simp only [projN, LinearMap.sum_apply, LinearMap.comp_apply, Finsupp.lapply_apply,
-    Finsupp.lsingle_apply, Finsupp.finsetSum_apply, Finsupp.single_apply]
-  rw [Finset.sum_ite_eq']
+  simp only [projN, LinearMap.sum_apply, LinearMap.comp_apply, FunLike.evalLinearMap_apply,
+    Finsupp.lsingle_apply, sum_apply, Finsupp.single_apply]
+  rw [Finset.sum_ite_eq]
   simp [Finset.mem_range]
 
 theorem projN_idem (N : ℕ) : projN (F' := F') N * projN N = projN N := by
@@ -69,7 +69,7 @@ theorem projN_idem (N : ℕ) : projN (F' := F') N * projN N = projN N := by
 theorem one_sub_projN_idem (N : ℕ) : IsIdempotentElem (1 - projN (F' := F') N) :=
   LinearMap.ext fun v => Finsupp.ext fun m => by
     simp only [mul_apply_eq_comp, LinearMap.sub_apply, one_apply_eq_self,
-      Finsupp.sub_apply, projN_apply]
+      sub_apply, projN_apply]
     split_ifs <;> simp
 
 theorem incl_projN_mul_eS {N : ℕ} (hN : 1 ≤ N) :

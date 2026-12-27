@@ -164,10 +164,11 @@ theorem isMultiHomogeneous_monomial {d : Vars N →₀ ℕ} {r : Fin N → ℕ}
     IsMultiHomogeneous (monomial d a) r := by
   classical
   intro e he
-  by_cases h : d = e
-  · subst e
+  by_cases h : e = d
+  · rw [h]
     exact hd
-  · simp [coeff_monomial, h] at he
+  · rw [coeff_monomial, ite_eq_right h] at he
+    exact absurd rfl he
 
 theorem IsMultiHomogeneous.add {p q : MvPolynomial (Vars N) k} {r : Fin N → ℕ}
     (hp : IsMultiHomogeneous p r) (hq : IsMultiHomogeneous q r) :
@@ -228,9 +229,11 @@ theorem hasBalancedSupport_monomial {d : Vars N →₀ ℕ} (hd : Balanced d) (a
     HasBalancedSupport (monomial d a) := by
   classical
   intro e he
-  by_cases h : d = e
-  · simpa [← h] using hd
-  · simp [coeff_monomial, h] at he
+  by_cases h : e = d
+  · rw [h]
+    exact hd
+  · rw [coeff_monomial, ite_eq_right h] at he
+    exact absurd rfl he
 
 theorem hasBalancedSupport_add {p q : MvPolynomial (Vars N) k}
     (hp : HasBalancedSupport p) (hq : HasBalancedSupport q) :
@@ -274,11 +277,14 @@ def segreExponent (j : Fin N → Fin 3) : Vars N →₀ ℕ :=
 @[simp] theorem segreExponent_apply (j : Fin N → Fin 3) (b : Fin N) (c : Fin 3) :
     segreExponent j (b, c) = if j b = c then 1 else 0 := by
   classical
-  simp only [segreExponent, Finsupp.finsetSum_apply]
+  simp only [segreExponent, sum_apply]
   rw [Finset.sum_eq_single b]
-  · simp [Finsupp.single_apply, Prod.mk.injEq]
+  · simp only [Finsupp.single_apply, Prod.mk.injEq]
+    by_cases h : j b = c
+    · simp [h]
+    · simp [h, Ne.symm h]
   · intro a _ ha
-    simp [Prod.mk.injEq, ha]
+    simp [Prod.mk.injEq, Ne.symm ha]
   · simp
 
 @[simp] theorem blockDegree_segreExponent (j : Fin N → Fin 3) (b : Fin N) :
@@ -429,7 +435,7 @@ theorem balancedPart_mem (p : MvPolynomial (Vars N) k) :
     exact balancedPart_of_mem (hasBalancedSupport_monomial hd a)
   · simp only [ite_eq_right hd]
     ext e
-    rw [coeff_balancedPart, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply]
+    rw [coeff_balancedPart, AddMonoidAlgebra.coeff_zero, _root_.zero_apply]
     by_cases he : Balanced e
     · rw [ite_eq_left he, coeff_monomial, ite_eq_right (by rintro rfl; exact hd he)]
     · rw [ite_eq_right he]
@@ -1309,7 +1315,7 @@ theorem coeffHom_intCast (z : ℤ) :
 
 theorem coeffHom_X : CoeffHom (Polynomial.X : Polynomial (HoleRing k N)) 0 := by
   intro j
-  by_cases h : 1 = j
+  by_cases h : j = 1
   · simpa only [Polynomial.coeff_X, ite_eq_left h, map_one] using
       multiHom_C (N := N) (1 : k)
   · simp only [Polynomial.coeff_X, ite_eq_right h, isMultiHomogeneous_zero]

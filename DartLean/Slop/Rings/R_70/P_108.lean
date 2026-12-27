@@ -84,7 +84,7 @@ theorem P_108_right_R_70 : P_108.right R_70 := by
   classical
   intro T f hfg
   set e₀ : V_70 ℚ := Finsupp.single 0 1
-  set φ₀ : Module.Dual ℚ (V_70 ℚ) := Finsupp.lapply 0
+  set φ₀ : Module.Dual ℚ (V_70 ℚ) := FunLike.evalLinearMap ℚ (V_70 ℚ) 0
   set Φ := Finsupp.linearCombination ℚ
     (fun p : T × V_70 ℚ => val70 (p.1 : R_70ᵐᵒᵖ).unop p.2)
   set Ψ := Finsupp.linearCombination ℚ
@@ -95,7 +95,7 @@ theorem P_108_right_R_70 : P_108.right R_70 := by
     set r : T × V_70 ℚ → R_70 := fun p => rk1 φ₀ (x p • p.2)
     set t' : T := ∑ p ∈ x.support, MulOpposite.op (r p) • p.1
     have hr : ∀ p, val70 (r p) e₀ = x p • p.2 := fun p => by
-      simp [r, φ₀, e₀]
+      simp [r, φ₀, e₀, FunLike.evalLinearMap_apply]
     have hval_mul : ∀ a b : R_70, val70 (a * b) = val70 a * val70 b := fun _ _ => rfl
     have hval_sum : ∀ (s : Finset (T × V_70 ℚ)) (g : T × V_70 ℚ → R_70),
         val70 (∑ p ∈ s, g p) = ∑ p ∈ s, val70 (g p) := fun s g =>
@@ -119,7 +119,7 @@ theorem P_108_right_R_70 : P_108.right R_70 := by
     have h1 := congrArg (fun z : R_70ᵐᵒᵖ => val70 z.unop e₀) (map_smul f (MulOpposite.op P) t')
     simp only [hP0, map_zero, MulOpposite.unop_zero, smul_eq_mul,
       MulOpposite.unop_mul, MulOpposite.unop_op] at h1
-    rw [hval_mul, mul_apply_eq_comp, show val70 P e₀ = e₀ by simp [P, φ₀, e₀]] at h1
+    rw [hval_mul, mul_apply_eq_comp, show val70 P e₀ = e₀ by simp [P, φ₀, e₀, FunLike.evalLinearMap_apply]] at h1
     rw [← hft']
     exact h1.symm
   obtain ⟨c, hc, hcrange⟩ := R_93.exists_comp_eq Φ Ψ hker

@@ -94,7 +94,7 @@ noncomputable def entry_70 (f : E_70 F) (i j : ℕ) : F := f (e_70 j) i
     entry_70 (f - g) i j = entry_70 f i j - entry_70 g i j := rfl
 
 theorem entry_70_one (i j : ℕ) : entry_70 (1 : E_70 F) i j = if j = i then 1 else 0 := by
-  simp [entry_70, e_70, Finsupp.single_apply]
+  simp [entry_70, e_70, Finsupp.single_apply, eq_comm]
 
 /-! ### Rows that vanish -/
 
@@ -118,7 +118,7 @@ theorem rowsVanish_of_entry {n : ℕ} {h : E_70 F} (H : ∀ i j, n ≤ i → ent
         simp
     _ = ∑ j ∈ v.support, v j * entry_70 h i j := by
         rw [Finsupp.sum]
-        rw [Finsupp.finsetSum_apply]
+        rw [sum_apply]
         rfl
     _ = 0 := by
         refine Finset.sum_eq_zero fun j _ => ?_
@@ -164,7 +164,7 @@ theorem exists_rowsVanish_mul (f : E_70 F) {n : ℕ} {u : E_70 F} (hu : RowsVani
         rw [map_finsuppSum]
         simp
     _ = ∑ j ∈ w.support, w j * f (e_70 j) i := by
-        rw [Finsupp.sum, Finsupp.finsetSum_apply]
+        rw [Finsupp.sum, sum_apply]
         rfl
     _ = 0 := by
         refine Finset.sum_eq_zero fun j hj => ?_
@@ -379,7 +379,7 @@ theorem toeplitz_70_rankOne (i : ℕ) (w : V_70 F) : Toeplitz_70 (EndFinsupp.ran
     have hle : k ≤ w.support.sup id := Finset.le_sup (f := id) hmem
     omega
   change (v i • w) k = 0
-  rw [Finsupp.smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
+  rw [smul_apply, Finsupp.notMem_support_iff.mp hk', smul_zero]
 
 attribute [dart_ring] R_70
 

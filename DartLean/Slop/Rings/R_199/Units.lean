@@ -191,8 +191,8 @@ theorem exists_qPoly_eq {Q : Matrix (Fin 2) (Fin 2) ℂ[X]} (hQ : IsQ sig (J2 �
       qOf (z.coeff n) (w.coeff n) := by
     intro n
     rw [finsetSum_coeff]
-    simp only [coeff_monomial, Finsupp.single_apply]
-    rw [Finset.sum_ite_eq']
+    simp only [coeff_monomial_apply]
+    rw [Finset.sum_ite_eq]
     split_ifs with hn
     · rfl
     · have hz : z.coeff n = 0 := coeff_eq_zero_of_natDegree_lt (by

@@ -163,7 +163,7 @@ theorem restrict_mem_supported {s : Set σ} {x : MvPolynomial σ K} (hx : x ∈ 
 
 theorem restrict_mem_span {f g x : MvPolynomial σ K} (h : x ∈ (Ideal.span {f, g} : Ideal _)) :
     restrict T x ∈ (Ideal.span {restrict T f, restrict T g} : Ideal _) := by
-  have := Ideal.mem_map_of_mem (restrict (K := K) T) h
+  have := Ideal.mem_map_of_mem (restrict (K := K) T).toRingHom h
   rwa [Ideal.map_span, Set.image_pair] at this
 
 theorem isRelPrime_restrict {f g : MvPolynomial σ K} (hf : f.vars ⊆ T) (hg : g.vars ⊆ T)
@@ -202,9 +202,15 @@ theorem mem_of_mul_mem_coprime {σ : Type*} (S : Set σ) {f₀ g₀ f g c a : Mv
   have ha' : restrict T a ∉ (Ideal.span {restrict T f, restrict T g} : Ideal _) := by
     intro h'
     apply ha
-    have := Ideal.mem_map_of_mem (rename (R := K) (Subtype.val : T → σ)) h'
-    rwa [Ideal.map_span, Set.image_pair, rename_restrict T sa,
-      rename_restrict T sf, rename_restrict T sg] at this
+    have hmem := Ideal.mem_map_of_mem (rename (R := K) (Subtype.val : T → σ)).toRingHom h'
+    change rename (R := K) (Subtype.val : T → σ) (restrict T a) ∈
+      Ideal.map (rename (R := K) (Subtype.val : T → σ)).toRingHom
+        (Ideal.span {restrict T f, restrict T g}) at hmem
+    rw [Ideal.map_span, Set.image_pair] at hmem
+    change rename (R := K) (Subtype.val : T → σ) (restrict T a) ∈
+      Ideal.span {rename (R := K) (Subtype.val : T → σ) (restrict T f),
+        rename (R := K) (Subtype.val : T → σ) (restrict T g)} at hmem
+    rwa [rename_restrict T sa, rename_restrict T sf, rename_restrict T sg] at hmem
   obtain ⟨Q, hQ, hQh, hQa⟩ := CoprimePair.exists_minimalPrime_of_not_mem
     (isRelPrime_restrict T sf sg hfg) ha'
   have hcQ : restrict T c ∈ Q := hQa _ (by simpa using restrict_mem_span T h)
@@ -279,8 +285,8 @@ theorem coprime_chain_stabilizes {σ : Type*} (f g : ℕ → MvPolynomial σ K)
     rw [hι]; exact map_injective _ (IsFractionRing.injective B L)
   let J : ℕ → Ideal (MvPolynomial σ K) := fun k => Ideal.span {f k, g k}
   let J' : ℕ →o Ideal (MvPolynomial {a // a ∈ S} L) :=
-    ⟨fun k => Ideal.map ι (Ideal.map e.toRingEquiv (J k)), fun i j hij =>
-      Ideal.map_mono (Ideal.map_mono (hmono hij))⟩
+    ⟨fun k => Ideal.map ι (Ideal.map e.toRingEquiv.toRingHom (J k)), fun i j hij =>
+      Ideal.map_mono (f := ι) (Ideal.map_mono (f := e.toRingEquiv.toRingHom) (hmono hij))⟩
   obtain ⟨k₀, hk₀⟩ := monotone_stabilizes_iff_noetherian.mpr inferInstance J'
   refine ⟨k₀, fun k hk => le_antisymm (fun a ha => ?_) (hmono hk)⟩
   have h1 : ι (e a) ∈ J' k := Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ ha)

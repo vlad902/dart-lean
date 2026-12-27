@@ -64,7 +64,7 @@ theorem Basis.repr_mem_range_of_mem_span {R : Type*} [CommRing R] [Algebra R K] 
   | zero => simp
   | add x y _ _ hx hy => simpa using add_mem hx hy
   | smul r x _ hx =>
-      rw [← algebraMap_smul K r x, map_smul, Finsupp.smul_apply, smul_eq_mul]
+      rw [← algebraMap_smul K r x, map_smul, smul_apply, smul_eq_mul]
       exact mul_mem ⟨r, rfl⟩ hx
 
 /-- **Local generators.**  Over a PID `R` between `A` and `K`, the `R`-span of a subset `B` of
@@ -214,16 +214,16 @@ theorem finite_integralClosure_of_local [IsDomain A]
       choose z hzO hz using fun j => hc j s
       have hβi : w.repr β i = ∑ j, (a s j : K) * w.repr (p s j) i := by
         conv_lhs => rw [← ha s]
-        simp only [map_sum, Finsupp.coe_finsetSum, Finset.sum_apply]
+        simp only [map_sum, FunLike.coe_sum, Finset.sum_apply]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [Subalgebra.smul_def, map_smul, Finsupp.smul_apply, smul_eq_mul]
+        rw [Subalgebra.smul_def, map_smul, smul_apply, smul_eq_mul]
       have hρi : w.repr ρ i = algebraMap A K d * -∑ j, ((a s j : K) * y j +
           z j * w.repr (p s j) i + algebraMap A K d * z j * y j) := by
-        rw [hρdef, map_sub, Finsupp.sub_apply, hβi, map_sum, Finsupp.coe_finsetSum,
+        rw [hρdef, map_sub, sub_apply, hβi, map_sum, FunLike.coe_sum,
           Finset.sum_apply, mul_neg, Finset.mul_sum, ← Finset.sum_sub_distrib,
           ← Finset.sum_neg_distrib]
         refine Finset.sum_congr rfl fun j _ => ?_
-        rw [← algebraMap_smul K (c j) (γ j), map_smul, Finsupp.smul_apply, smul_eq_mul,
+        rw [← algebraMap_smul K (c j) (γ j), map_smul, smul_apply, smul_eq_mul,
           hγrepr]
         linear_combination -(algebraMap A K (c j)) * hy j -
           (w.repr (p s j) i + algebraMap A K d * y j) * hz j

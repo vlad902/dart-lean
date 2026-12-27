@@ -130,7 +130,7 @@ theorem proj_mul (i j : ℕ) : (proj i : Module.End K (V K)) * proj j =
   · subst hij
     simp only [↓reduceIte, proj_apply]
     split_ifs <;> rfl
-  · simp only [hij, ↓reduceIte, LinearMap.zero_apply, Finsupp.coe_zero, Pi.zero_apply]
+  · simp only [hij, ↓reduceIte, LinearMap.zero_apply, FunLike.coe_zero, Pi.zero_apply]
     by_cases hi : blk i m
     · have hj : ¬ blk j m := fun hj => hij (hi.symm.trans hj)
       simp [hi, hj, proj_apply]
