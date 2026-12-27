@@ -137,6 +137,9 @@ theorem `T_<n>_<k>` stating exactly that row; mirrors and helpers take other nam
 statement (`P R → Q R`), not as binders (`(h : P R) : Q R`), which the attribute rejects. A rule
 about a variable value (`Ring.socle R = s ↔ …` for every `s`) can't be tagged.
 
+In `CITE*.yaml`/`PUB*.yaml`, quote free text (`location`, `title`, …), since an unquoted `: ` is invalid YAML;
+in double quotes, write `\` as `\\`.
+
 A `ring_subset_deduced(v, k)` / `ring_dim_deduced(v, side, k)` atom is an equation with the head
 `@[dart_ring_fact]` uses for that DART id (`dartFactSpecs` in `DartLean/Attributes.lean`), applied
 to `R` (left) or `Rᵐᵒᵖ` (right): `Ring.jacobson R = ⊥`, `Ring.socle Rᵐᵒᵖ = ⊤`,
