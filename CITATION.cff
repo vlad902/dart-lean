@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+title: "Lean formalization of the Database of Ring Theory (DaRT)"
+message: >-
+  If you use this software, please cite it using the metadata from this file.
+type: software
+authors:
+  - given-names: Vlad
+    family-names: Tsyrklevich
+repository-code: "https://github.com/vlad902/dart-lean"
+url: "https://vlad902.github.io/dart-lean"
+abstract: >-
+  A Lean 4 (auto)formalization of the Database of Ring Theory (DaRT), covering
+  ring properties, metaproperties, theorems (logic rules), rings, and ring
+  relations, as well as additional facts and entries not yet recorded in DaRT.
+keywords:
+  - lean
+  - lean4
+  - formalization
+  - mathlib
+  - ring-theory
+  - algebra
+  - dart
+license: Apache-2.0
+version: 0.1.0
+date-released: "2026-12-29"
+references:
+  - title: dart_data
+    type: dataset
+    authors:
+      - name: "Database of Ring Theory Community"
+      - given-names: "Ryan C."
+        family-names: Schwiebert
+    repository-code: "https://github.com/rschwiebert/dart_data"
+    license: CC-BY-4.0
